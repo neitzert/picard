@@ -21,12 +21,15 @@ class BackblazeB2Adapter(Adapter):
         bucket: str = "",
         *,
         endpoint: str = "",
+        endpoint_url: str = "",
+        access_key: str = "",
+        secret_key: str = "",
         max_chunk_bytes: int = 5368709120,
     ) -> None:
-        self._key_id = key_id
-        self._application_key = application_key
+        self._key_id = key_id or access_key
+        self._application_key = application_key or secret_key
         self._bucket = bucket
-        self._endpoint = endpoint or "https://s3.us-west-004.backblazeb2.com"
+        self._endpoint = endpoint or endpoint_url or "https://s3.us-west-004.backblazeb2.com"
         self._max = max_chunk_bytes
         self._client = None
 

@@ -8,12 +8,33 @@ _ADAPTER_NAME = "woodpecker-secret"
 
 
 class WoodpeckerSecretAdapter(Adapter):
-    def __init__(self, server_url: str = "", token: str = "", org: str = "", max_chunk_bytes: int = 4096) -> None:
-        self._server = server_url.rstrip("/")
+    def __init__(self, server: str = "", token: str = "", owner: str = "", repo: str = "", org: str = "", server_url: str = "", max_chunk_bytes: int = 4096) -> None:
+        self._server = (server or server_url).rstrip("/")
         self._token = token
-        self._org = org
+        self._owner = owner
+        self._repo = repo
+        self._org = org or owner
         self._max = max_chunk_bytes
         self._session = None
+
+    def _encode_name(self, manifest_id: str, chunk: str) -> str:
+        import base64
+        b64 = base64.urlsafe_b64encode(chunk.encode()).decode().rstrip("=")
+        return f"picard_{manifest_id[:8]}_{b64[:48]}"
+
+    def _decode_name(self, name: str) -> str | None:
+        import base64
+        parts = name.split("_", 2)
+        if len(parts) != 3 or parts[0] != "picard":
+            return None
+        try:
+            b64 = parts[2]
+            padding = 4 - len(b64) % 4
+            if padding != 4:
+                b64 += "=" * padding
+            return base64.urlsafe_b64decode(b64).decode()
+        except Exception:
+            return None
 
     async def _sess(self):
         import aiohttp

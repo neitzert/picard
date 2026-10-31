@@ -9,9 +9,9 @@ _API_BASE = "https://api.bitbucket.org/2.0"
 
 
 class BitbucketSnippetAdapter(Adapter):
-    def __init__(self, access_token: str = "", workspace: str = "", max_chunk_bytes: int = 65536) -> None:
-        self._token = access_token
-        self._workspace = workspace
+    def __init__(self, access_token: str = "", workspace: str = "", username: str = "", app_password: str = "", max_chunk_bytes: int = 65536) -> None:
+        self._token = access_token or app_password
+        self._workspace = workspace or username
         self._max = max_chunk_bytes
         self._session = None
 

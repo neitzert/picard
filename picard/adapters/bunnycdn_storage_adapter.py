@@ -78,7 +78,8 @@ class BunnyCDNStorageAdapter(Adapter):
             headers={"AccessKey": self._api_key},
         ) as resp:
             resp.raise_for_status()
-            return (await resp.read()).decode("utf-8")
+            raw = await resp.read()
+            return raw if isinstance(raw, str) else raw.decode("utf-8")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         session = await self._get_session()
