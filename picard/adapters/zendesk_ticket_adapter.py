@@ -1,92 +1,70 @@
+"""Zendesk adapter -- stores chunks in support ticket comment bodies."""
 from __future__ import annotations
-
 import json
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'zendesk-ticket'
-_API_BASE = 'https://example.zendesk.com/api/v2'
+_ADAPTER_NAME = "zendesk-ticket"
 
 
 class ZendeskTicketAdapter(Adapter):
-
-    def __init__(
-        self,
-        subdomain: str = "",
-        email: str = "",
-        api_token: str = "",
-    ) -> None:
+    def __init__(self, subdomain: str = "", email: str = "", api_token: str = "", max_chunk_bytes: int = 65536) -> None:
         self._subdomain = subdomain
         self._email = email
         self._token = api_token
-        self._cache: dict[str, str] = {}
+        self._max = max_chunk_bytes
         self._session = None
 
-    async def _sess(self) -> aiohttp.ClientSession:
+    def _base(self) -> str:
+        return f"https://{self._subdomain}.zendesk.com/api/v2"
+
+    async def _sess(self):
+        import aiohttp, base64
         if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
+            creds = base64.b64encode(f"{self._email}/token:{self._token}".encode()).decode()
+            self._session = aiohttp.ClientSession(headers={"Authorization": f"Basic {creds}", "Content-Type": "application/json"})
         return self._session
 
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"substrate": "customer-support"},
-        )
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, tags={"substrate": "zendesk-api"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import base64
-        sess = await self._sess()
-        creds = base64.b64encode(f"{self._email}/token:{self._token}".encode()).decode()
-        async with sess.post(
-            f"https://{self._subdomain}.zendesk.com/api/v2/tickets",
-            headers={"Authorization": f"Basic {creds}", "Content-Type": "application/json"},
-            json={"ticket": {"subject": "pchk", "comment": {"body": encoded_chunk}}},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            ticket_id = str(data.get("ticket", {}).get("id", ""))
-        loc = json.dumps({"id": ticket_id})
-        self._cache[loc] = encoded_chunk
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        s = await self._sess()
+        async with s.post(f"{self._base()}/tickets.json", json={"ticket": {"subject": f"picard-{token}", "comment": {"body": encoded_chunk}}}) as r:
+            r.raise_for_status()
+            data = await r.json()
+            ticket_id = data["ticket"]["id"]
+        loc = json.dumps({"ticket_id": ticket_id})
         return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is None:
-            raise KeyError(f"chunk not in cache: {ref.location}")
-        return cached
+        loc = json.loads(ref.location)
+        s = await self._sess()
+        async with s.get(f"{self._base()}/tickets/{loc['ticket_id']}/comments.json") as r:
+            r.raise_for_status()
+            data = await r.json()
+        comments = data.get("comments", [])
+        return comments[0]["body"] if comments else ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
+        loc = json.loads(ref.location)
+        s = await self._sess()
+        async with s.delete(f"{self._base()}/tickets/{loc['ticket_id']}.json") as r:
+            return r.status in (200, 204)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
+        return []
 
     async def health_check(self) -> bool:
         try:
-            import base64
-            sess = await self._sess()
-            creds = base64.b64encode(f"{self._email}/token:{self._token}".encode()).decode()
-            async with sess.get(f"https://{self._subdomain}.zendesk.com/api/v2/users/me", headers={"Authorization": f"Basic {creds}"}) as r:
+            s = await self._sess()
+            async with s.get(f"{self._base()}/users/me.json") as r:
                 return r.status == 200
         except Exception:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}
+    async def close(self) -> None:
+        if self._session and not self._session.closed:
+            await self._session.close()

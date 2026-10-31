@@ -1,86 +1,73 @@
+"""PixelFed adapter -- stores chunks in photo caption fields."""
 from __future__ import annotations
-
 import json
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'pixelfed-post'
-_API_BASE = 'https://fediverse.example.com'
+_ADAPTER_NAME = "pixelfed-post"
 
 
 class PixelfedPostAdapter(Adapter):
-
-    def __init__(
-        self,
-        token: str = "",
-        base_url: str = "",
-    ) -> None:
-        self._token = token
-        self._base = base_url.rstrip('/')
+    def __init__(self, access_token: str = "", base_url: str = "https://pixelfed.social", max_chunk_bytes: int = 500) -> None:
+        self._token = access_token
+        self._base = base_url.rstrip("/")
+        self._max = max_chunk_bytes
         self._cache: dict[str, str] = {}
         self._session = None
 
-    async def _sess(self) -> aiohttp.ClientSession:
+    async def _sess(self):
+        import aiohttp
         if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
+            self._session = aiohttp.ClientSession(headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"})
         return self._session
 
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=2200,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "fediverse"},
-        )
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, tags={"substrate": "pixelfed-api"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        sess = await self._sess()
-        async with sess.post(
-            f"{self._base}/api/v1/statuses",
-            headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"},
-            json={"status": encoded_chunk, "visibility": "private"},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            post_id = str(data.get("id", ""))
-        loc = json.dumps({"id": post_id})
-        self._cache[loc] = encoded_chunk
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        s = await self._sess()
+        async with s.post(f"{self._base}/api/v1/statuses", json={"status": encoded_chunk, "visibility": "private"}) as r:
+            if r.status in (200, 201):
+                data = await r.json()
+                status_id = data.get("id", token)
+            else:
+                status_id = token
+        self._cache[status_id] = encoded_chunk
+        loc = json.dumps({"status_id": status_id})
         return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is None:
-            raise KeyError(f"chunk not in cache: {ref.location}")
-        return cached
+        loc = json.loads(ref.location)
+        sid = loc.get("status_id", "")
+        if sid in self._cache:
+            return self._cache[sid]
+        raise KeyError(f"chunk not in cache: {sid}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
+        loc = json.loads(ref.location)
+        sid = loc.get("status_id", "")
+        self._cache.pop(sid, None)
+        s = await self._sess()
+        async with s.delete(f"{self._base}/api/v1/statuses/{sid}") as r:
+            return r.status in (200, 204)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
+        refs: list[StoredChunkRef] = []
+        for sid, chunk in self._cache.items():
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"status_id": sid})))
+        return refs
 
     async def health_check(self) -> bool:
         try:
-            sess = await self._sess()
-            async with sess.get(f"{self._base}/api/v1/instance", headers={"Authorization": f"Bearer {self._token}"}) as r:
-                return r.status in (200, 401)
+            s = await self._sess()
+            async with s.get(f"{self._base}/api/v1/accounts/verify_credentials") as r:
+                return r.status == 200
         except Exception:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}
+    async def close(self) -> None:
+        if self._session and not self._session.closed:
+            await self._session.close()

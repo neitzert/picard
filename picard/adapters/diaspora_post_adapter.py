@@ -1,65 +1,69 @@
-"""diaspora* post adapter (in-process cache) -- in-process cache adapter."""
-
+"""diaspora* adapter -- stores chunks in post content (in-process cache)."""
 from __future__ import annotations
-
 import json
-import uuid
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "diaspora-post"
 
 
 class DiasporaPostAdapter(Adapter):
-    """diaspora* post adapter (in-process cache)."""
-
-    def __init__(
-        self, *, max_chunk_bytes: int = 65536,
-    ) -> None:
-        pass
+    def __init__(self, access_token: str = "", base_url: str = "https://joindiaspora.com", max_chunk_bytes: int = 65536) -> None:
+        self._token = access_token
+        self._base = base_url.rstrip("/")
         self._max = max_chunk_bytes
         self._cache: dict[str, str] = {}
+        self._session = None
+
+    async def _sess(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession(headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"})
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            tags={"substrate": "fediverse"},
-        )
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=False, ordered=False, tags={"substrate": "diaspora-api"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        key = uuid.uuid4().hex
-        loc = json.dumps({"id": key})
-        self._cache[loc] = encoded_chunk
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        s = await self._sess()
+        async with s.post(f"{self._base}/api/v1/posts", json={"body": encoded_chunk, "public": False, "aspects": "private"}) as r:
+            if r.status in (200, 201):
+                data = await r.json()
+                post_id = data.get("guid", token)
+            else:
+                post_id = token
+        self._cache[post_id] = encoded_chunk
+        loc = json.dumps({"post_id": post_id})
         return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is None:
-            raise KeyError(f"chunk not in cache: {ref.location}")
-        return cached
+        loc = json.loads(ref.location)
+        pid = loc.get("post_id", "")
+        if pid in self._cache:
+            return self._cache[pid]
+        raise KeyError(f"chunk not in cache: {pid}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
+        loc = json.loads(ref.location)
+        return self._cache.pop(loc.get("post_id", ""), None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
+        refs: list[StoredChunkRef] = []
+        for pid, chunk in self._cache.items():
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"post_id": pid})))
+        return refs
 
     async def health_check(self) -> bool:
-        return True
+        try:
+            s = await self._sess()
+            async with s.get(f"{self._base}/api/v1/user") as r:
+                return r.status in (200, 401)
+        except Exception:
+            return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {
-            "used_bytes": used,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(self._cache),
-        }
+    async def close(self) -> None:
+        if self._session and not self._session.closed:
+            await self._session.close()

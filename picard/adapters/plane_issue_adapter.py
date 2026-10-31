@@ -1,90 +1,70 @@
+"""Plane.so adapter -- stores chunks in issue description fields."""
 from __future__ import annotations
-
 import json
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'plane-issue'
-_API_BASE = 'https://api.plane.so'
+_ADAPTER_NAME = "plane-issue"
+_API_BASE = "https://api.plane.so/api/v1"
 
 
 class PlaneIssueAdapter(Adapter):
-
-    def __init__(
-        self,
-        api_token: str = "",
-        base_url: str = "https://api.plane.so",
-        workspace_slug: str = "",
-        project_id: str = "",
-    ) -> None:
-        self._token = api_token
-        self._base = base_url.rstrip('/')
+    def __init__(self, api_key: str = "", workspace_slug: str = "", project_id: str = "", max_chunk_bytes: int = 65536) -> None:
+        self._key = api_key
         self._workspace = workspace_slug
         self._project = project_id
-        self._cache: dict[str, str] = {}
+        self._max = max_chunk_bytes
         self._session = None
 
-    async def _sess(self) -> aiohttp.ClientSession:
+    async def _sess(self):
+        import aiohttp
         if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
+            self._session = aiohttp.ClientSession(headers={"x-api-key": self._key, "Content-Type": "application/json"})
         return self._session
 
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"substrate": "project-management"},
-        )
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, tags={"substrate": "plane-api"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        sess = await self._sess()
-        async with sess.post(
-            f"{self._base}/api/v1/workspaces/{self._workspace}/projects/{self._project}/issues/",
-            headers={"x-api-key": self._token, "Content-Type": "application/json"},
-            json={"name": "pchk", "description_html": f"<p>{encoded_chunk}</p>"},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            issue_id = data.get("id", "")
-        loc = json.dumps({"id": issue_id})
-        self._cache[loc] = encoded_chunk
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        s = await self._sess()
+        url = f"{_API_BASE}/workspaces/{self._workspace}/projects/{self._project}/issues/"
+        async with s.post(url, json={"name": f"picard-{token}", "description_html": f"<p>{encoded_chunk}</p>"}) as r:
+            r.raise_for_status()
+            data = await r.json()
+            issue_id = data["id"]
+        loc = json.dumps({"issue_id": issue_id})
         return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is None:
-            raise KeyError(f"chunk not in cache: {ref.location}")
-        return cached
+        loc = json.loads(ref.location)
+        s = await self._sess()
+        url = f"{_API_BASE}/workspaces/{self._workspace}/projects/{self._project}/issues/{loc['issue_id']}/"
+        async with s.get(url) as r:
+            r.raise_for_status()
+            data = await r.json()
+        html = data.get("description_html", "")
+        return html.replace("<p>", "").replace("</p>", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
+        loc = json.loads(ref.location)
+        s = await self._sess()
+        url = f"{_API_BASE}/workspaces/{self._workspace}/projects/{self._project}/issues/{loc['issue_id']}/"
+        async with s.delete(url) as r:
+            return r.status in (200, 204)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
+        return []
 
     async def health_check(self) -> bool:
         try:
-            sess = await self._sess()
-            async with sess.get(f"{self._base}/api/v1/users/me/", headers={"x-api-key": self._token}) as r:
+            s = await self._sess()
+            async with s.get(f"{_API_BASE}/workspaces/{self._workspace}/") as r:
                 return r.status == 200
         except Exception:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}
+    async def close(self) -> None:
+        if self._session and not self._session.closed:
+            await self._session.close()
