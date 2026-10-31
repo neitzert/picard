@@ -1,4 +1,4 @@
-﻿"""
+"""
 Causeview adapter -- stores chunks in fundraising descriptions.
 """
 from __future__ import annotations

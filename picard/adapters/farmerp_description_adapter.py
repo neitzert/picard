@@ -1,4 +1,4 @@
-﻿"""
+"""
 FarmERP adapter -- stores chunks in farmerp module descriptions.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Observe Systems adapter -- stores chunks in farm sensor descriptions.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bayer Crop Science adapter -- stores chunks in crop science notes.
 """
 from __future__ import annotations

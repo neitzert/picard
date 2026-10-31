@@ -1,4 +1,4 @@
-﻿"""
+"""
 Assemble Systems adapter -- stores chunks in quantity takeoff descriptions.
 """
 from __future__ import annotations

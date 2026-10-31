@@ -1,4 +1,4 @@
-﻿"""
+"""
 AspenTech adapter -- stores chunks in process optimization descriptions.
 """
 from __future__ import annotations

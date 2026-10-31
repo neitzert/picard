@@ -1,4 +1,4 @@
-﻿"""
+"""
 Donorbox adapter -- stores chunks in donation form notes.
 """
 from __future__ import annotations

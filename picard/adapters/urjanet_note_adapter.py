@@ -1,4 +1,4 @@
-﻿"""
+"""
 Urjanet adapter -- stores chunks in utility data notes.
 """
 from __future__ import annotations

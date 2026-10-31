@@ -1,4 +1,4 @@
-﻿"""
+"""
 EnerNOC adapter -- stores chunks in demand response notes.
 """
 from __future__ import annotations

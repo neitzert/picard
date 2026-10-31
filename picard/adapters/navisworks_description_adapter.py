@@ -1,4 +1,4 @@
-﻿"""
+"""
 Navisworks adapter -- stores chunks in clash detection descriptions.
 """
 from __future__ import annotations

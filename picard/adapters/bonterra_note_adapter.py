@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bonterra adapter -- stores chunks in social good notes.
 """
 from __future__ import annotations

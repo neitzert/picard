@@ -1,4 +1,4 @@
-﻿"""
+"""
 AGCO adapter -- stores chunks in agco equipment notes.
 """
 from __future__ import annotations

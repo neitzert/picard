@@ -1,4 +1,4 @@
-﻿"""
+"""
 Powerley adapter -- stores chunks in home energy descriptions.
 """
 from __future__ import annotations

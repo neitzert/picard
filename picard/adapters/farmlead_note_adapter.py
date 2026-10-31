@@ -1,4 +1,4 @@
-﻿"""
+"""
 Farmlead adapter -- stores chunks in grain marketplace notes.
 """
 from __future__ import annotations

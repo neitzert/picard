@@ -1,4 +1,4 @@
-﻿"""
+"""
 Aclara adapter -- stores chunks in smart grid notes.
 """
 from __future__ import annotations

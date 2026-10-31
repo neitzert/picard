@@ -1,4 +1,4 @@
-﻿"""
+"""
 CrowdRise adapter -- stores chunks in crowdfunding notes.
 """
 from __future__ import annotations

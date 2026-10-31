@@ -1,4 +1,4 @@
-﻿"""
+"""
 Spectrum Construction adapter -- stores chunks in construction software notes.
 """
 from __future__ import annotations

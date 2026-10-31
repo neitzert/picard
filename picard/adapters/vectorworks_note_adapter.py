@@ -1,4 +1,4 @@
-﻿"""
+"""
 Vectorworks adapter -- stores chunks in design notes.
 """
 from __future__ import annotations

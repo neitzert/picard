@@ -1,4 +1,4 @@
-﻿"""
+"""
 SmartBid adapter -- stores chunks in bid management notes.
 """
 from __future__ import annotations

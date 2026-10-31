@@ -1,4 +1,4 @@
-﻿"""
+"""
 BIM 360 adapter -- stores chunks in bim coordination notes.
 """
 from __future__ import annotations

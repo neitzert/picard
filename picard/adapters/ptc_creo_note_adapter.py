@@ -1,4 +1,4 @@
-﻿"""
+"""
 PTC Creo adapter -- stores chunks in cad design notes.
 """
 from __future__ import annotations

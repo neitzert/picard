@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bid4Build adapter -- stores chunks in bid descriptions.
 """
 from __future__ import annotations

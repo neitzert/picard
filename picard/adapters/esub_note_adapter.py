@@ -1,4 +1,4 @@
-﻿"""
+"""
 eSUB adapter -- stores chunks in subcontractor field notes.
 """
 from __future__ import annotations

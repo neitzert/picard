@@ -1,4 +1,4 @@
-﻿"""
+"""
 Jonas Premier adapter -- stores chunks in construction erp descriptions.
 """
 from __future__ import annotations

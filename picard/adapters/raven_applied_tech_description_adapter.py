@@ -1,4 +1,4 @@
-﻿"""
+"""
 Raven Applied Technology adapter -- stores chunks in precision ag descriptions.
 """
 from __future__ import annotations

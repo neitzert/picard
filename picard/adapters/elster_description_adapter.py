@@ -1,4 +1,4 @@
-﻿"""
+"""
 Elster adapter -- stores chunks in gas meter descriptions.
 """
 from __future__ import annotations

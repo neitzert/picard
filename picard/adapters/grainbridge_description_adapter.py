@@ -1,4 +1,4 @@
-﻿"""
+"""
 Grainbridge adapter -- stores chunks in grainbridge offer descriptions.
 """
 from __future__ import annotations

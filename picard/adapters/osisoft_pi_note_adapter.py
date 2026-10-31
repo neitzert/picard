@@ -1,4 +1,4 @@
-﻿"""
+"""
 OSIsoft PI adapter -- stores chunks in pi system data notes.
 """
 from __future__ import annotations

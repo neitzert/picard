@@ -1,4 +1,4 @@
-﻿"""
+"""
 Prospera adapter -- stores chunks in ai crop monitoring notes.
 """
 from __future__ import annotations

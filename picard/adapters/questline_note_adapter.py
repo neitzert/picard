@@ -1,4 +1,4 @@
-﻿"""
+"""
 Questline adapter -- stores chunks in customer engagement notes.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bidgely adapter -- stores chunks in energy disaggregation descriptions.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Innowatts adapter -- stores chunks in ai energy descriptions.
 """
 from __future__ import annotations

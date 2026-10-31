@@ -1,4 +1,4 @@
-﻿"""
+"""
 Rhino CAD adapter -- stores chunks in 3d model descriptions.
 """
 from __future__ import annotations

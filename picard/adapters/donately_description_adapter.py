@@ -1,4 +1,4 @@
-﻿"""
+"""
 Donately adapter -- stores chunks in donation descriptions.
 """
 from __future__ import annotations

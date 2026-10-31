@@ -1,4 +1,4 @@
-﻿"""
+"""
 Landis Gyr adapter -- stores chunks in meter data notes.
 """
 from __future__ import annotations

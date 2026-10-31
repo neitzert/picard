@@ -1,4 +1,4 @@
-﻿"""
+"""
 Salsa CRM adapter -- stores chunks in nonprofit crm descriptions.
 """
 from __future__ import annotations

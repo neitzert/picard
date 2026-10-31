@@ -1,4 +1,4 @@
-﻿"""
+"""
 UtilityAPI adapter -- stores chunks in utility data descriptions.
 """
 from __future__ import annotations

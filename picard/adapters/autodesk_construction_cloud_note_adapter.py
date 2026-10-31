@@ -1,4 +1,4 @@
-﻿"""
+"""
 Autodesk Construction Cloud adapter -- stores chunks in construction project notes.
 """
 from __future__ import annotations

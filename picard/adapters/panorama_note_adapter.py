@@ -1,4 +1,4 @@
-﻿"""
+"""
 Panorama adapter -- stores chunks in education data notes.
 """
 from __future__ import annotations

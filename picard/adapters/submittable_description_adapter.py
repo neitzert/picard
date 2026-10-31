@@ -1,4 +1,4 @@
-﻿"""
+"""
 Submittable adapter -- stores chunks in grant application descriptions.
 """
 from __future__ import annotations

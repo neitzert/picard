@@ -1,4 +1,4 @@
-﻿"""
+"""
 Virtuous adapter -- stores chunks in responsive fundraising notes.
 """
 from __future__ import annotations

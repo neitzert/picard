@@ -1,4 +1,4 @@
-﻿"""
+"""
 Trimble ProjectSight adapter -- stores chunks in project management descriptions.
 """
 from __future__ import annotations

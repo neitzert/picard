@@ -1,4 +1,4 @@
-﻿"""
+"""
 Agrivi adapter -- stores chunks in farm management notes.
 """
 from __future__ import annotations

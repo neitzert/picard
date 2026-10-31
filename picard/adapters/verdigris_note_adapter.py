@@ -1,4 +1,4 @@
-﻿"""
+"""
 Verdigris adapter -- stores chunks in equipment energy notes.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Apricot adapter -- stores chunks in case management notes.
 """
 from __future__ import annotations

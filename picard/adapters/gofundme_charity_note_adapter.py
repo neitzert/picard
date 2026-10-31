@@ -1,4 +1,4 @@
-﻿"""
+"""
 GoFundMe Charity adapter -- stores chunks in charity campaign notes.
 """
 from __future__ import annotations

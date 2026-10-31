@@ -1,4 +1,4 @@
-﻿"""
+"""
 Taranis adapter -- stores chunks in crop intelligence notes.
 """
 from __future__ import annotations

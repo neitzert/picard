@@ -1,4 +1,4 @@
-﻿"""
+"""
 GridPoint adapter -- stores chunks in energy management notes.
 """
 from __future__ import annotations

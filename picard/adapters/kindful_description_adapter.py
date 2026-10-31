@@ -1,4 +1,4 @@
-﻿"""
+"""
 Kindful adapter -- stores chunks in donor engagement descriptions.
 """
 from __future__ import annotations

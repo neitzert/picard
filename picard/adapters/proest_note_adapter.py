@@ -1,4 +1,4 @@
-﻿"""
+"""
 ProEst adapter -- stores chunks in estimating notes.
 """
 from __future__ import annotations

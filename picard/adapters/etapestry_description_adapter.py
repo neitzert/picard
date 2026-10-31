@@ -1,4 +1,4 @@
-﻿"""
+"""
 eTapestry adapter -- stores chunks in donor management descriptions.
 """
 from __future__ import annotations

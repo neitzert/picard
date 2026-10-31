@@ -1,4 +1,4 @@
-﻿"""
+"""
 Glencore Ag adapter -- stores chunks in agricultural commodity descriptions.
 """
 from __future__ import annotations

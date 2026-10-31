@@ -1,4 +1,4 @@
-﻿"""
+"""
 Enervis adapter -- stores chunks in energy consulting descriptions.
 """
 from __future__ import annotations

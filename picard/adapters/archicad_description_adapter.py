@@ -1,4 +1,4 @@
-﻿"""
+"""
 ArchiCAD adapter -- stores chunks in building model descriptions.
 """
 from __future__ import annotations

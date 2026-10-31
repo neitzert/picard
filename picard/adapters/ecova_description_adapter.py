@@ -1,4 +1,4 @@
-﻿"""
+"""
 Ecova adapter -- stores chunks in utility management descriptions.
 """
 from __future__ import annotations

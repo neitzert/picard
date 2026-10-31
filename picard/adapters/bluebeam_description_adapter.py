@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bluebeam adapter -- stores chunks in pdf markup descriptions.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-﻿"""
+"""
 Syngenta Seeds adapter -- stores chunks in seed catalog descriptions.
 """
 from __future__ import annotations

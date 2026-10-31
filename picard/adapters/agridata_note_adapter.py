@@ -1,4 +1,4 @@
-﻿"""
+"""
 AgriData adapter -- stores chunks in agricultural data notes.
 """
 from __future__ import annotations

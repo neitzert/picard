@@ -1,4 +1,4 @@
-﻿"""
+"""
 Revit BIM adapter -- stores chunks in bim model notes.
 """
 from __future__ import annotations

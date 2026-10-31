@@ -1,4 +1,4 @@
-﻿"""
+"""
 Itron adapter -- stores chunks in smart meter descriptions.
 """
 from __future__ import annotations

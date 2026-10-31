@@ -1,4 +1,4 @@
-﻿"""
+"""
 AgriWebb adapter -- stores chunks in livestock management notes.
 """
 from __future__ import annotations

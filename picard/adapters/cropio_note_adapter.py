@@ -1,4 +1,4 @@
-﻿"""
+"""
 Cropio adapter -- stores chunks in crop monitoring notes.
 """
 from __future__ import annotations

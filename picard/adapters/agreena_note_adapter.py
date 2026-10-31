@@ -1,4 +1,4 @@
-﻿"""
+"""
 Agreena adapter -- stores chunks in carbon farming notes.
 """
 from __future__ import annotations

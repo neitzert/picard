@@ -1,4 +1,4 @@
-﻿"""
+"""
 Bidgee adapter -- stores chunks in energy analytics notes.
 """
 from __future__ import annotations

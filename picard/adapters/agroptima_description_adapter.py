@@ -1,4 +1,4 @@
-﻿"""
+"""
 Agroptima adapter -- stores chunks in agroptima task descriptions.
 """
 from __future__ import annotations
