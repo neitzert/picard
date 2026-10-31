@@ -58,11 +58,7 @@ def adapter(mock_platform_and_scapy):
     from picard.adapters.icmp_inflight_adapter import IcmpInflightAdapter
     a = IcmpInflightAdapter(interface="lo", icmp_id_base=1000)
     yield a
-    loop = asyncio.new_event_loop()
-    try:
-        loop.run_until_complete(a.close())
-    finally:
-        loop.close()
+    asyncio.run(a.close())
 
 
 # ---------------------------------------------------------------------------
@@ -70,11 +66,7 @@ def adapter(mock_platform_and_scapy):
 # ---------------------------------------------------------------------------
 
 def run(coro):
-    loop = asyncio.new_event_loop()
-    try:
-        return loop.run_until_complete(coro)
-    finally:
-        loop.close()
+    return asyncio.run(coro)
 
 
 SMALL_CHUNK = "hello-world-chunk"

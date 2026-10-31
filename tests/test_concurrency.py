@@ -31,11 +31,7 @@ def _make_orchestrator(tmp_path: Path, n_adapters: int = 2) -> Orchestrator:
 
 
 def _run_async(coro):
-    loop = asyncio.new_event_loop()
-    try:
-        return loop.run_until_complete(coro)
-    finally:
-        loop.close()
+    return asyncio.run(coro)
 
 
 # ---------------------------------------------------------------------------

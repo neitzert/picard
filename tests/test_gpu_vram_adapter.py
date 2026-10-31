@@ -10,11 +10,7 @@ PCHK_CHUNK = "PCHK:1:gpumid:0:0:1:YQ=="
 
 
 def _run(coro):
-    loop = asyncio.new_event_loop()
-    try:
-        return loop.run_until_complete(coro)
-    finally:
-        loop.close()
+    return asyncio.run(coro)
 
 
 def _no_companion(a):
