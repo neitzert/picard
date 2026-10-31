@@ -1,0 +1,21 @@
+import asyncio
+from picard.adapters.craft_docs_note import CraftDocsNoteAdapter
+
+
+def test_craft_docs_note_round_trip(tmp_path):
+    async def _run():
+        a = CraftDocsNoteAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
+        assert ref.adapter_name == "craft-docs-note"
+        out = await a.read_chunk(ref)
+        assert out == "PCHK:2:test123:0:0:1:dGVzdA=="
+        ok = await a.delete_chunk(ref)
+        assert ok
+    asyncio.run(_run())
+
+
+def test_craft_docs_note_health(tmp_path):
+    async def _run():
+        a = CraftDocsNoteAdapter(storage_dir=tmp_path)
+        assert await a.health_check()
+    asyncio.run(_run())
