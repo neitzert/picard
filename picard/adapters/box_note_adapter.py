@@ -1,154 +1,84 @@
-"""Box note adapter -- stores chunks as Box files.
-
-Each write_chunk uploads the encoded chunk as a text file via the
-Box Upload API. Cold reads download via GET /files/{id}/content.
-
-Requires: aiohttp, a Box developer token or OAuth2 access token.
-"""
 from __future__ import annotations
 
 import json
-import uuid
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "box-note"
-_API_URL = "https://api.box.com/2.0"
-_UPLOAD_URL = "https://upload.box.com/api/2.0"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = 'box-note'
+_API_BASE = 'https://api.box.com/2.0'
 
 
 class BoxNoteAdapter(Adapter):
 
-    def __init__(self, *, access_token: str = "",
-                 folder_id: str = "0") -> None:
-        self._access_token = access_token
-        self._folder_id = folder_id
-        self._reg: dict[str, str] = {}
+    def __init__(
+        self,
+        access_token: str = "",
+    ) -> None:
+        self._token = access_token
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            headers = {}
-            if self._access_token:
-                headers["Authorization"] = f"Bearer {self._access_token}"
-            self._session = aiohttp.ClientSession(headers=headers)
+    async def _sess(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
         return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=5_000_000_000,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=10485760,
             persistent=True,
             ordered=False,
             rate_limit_per_min=60,
-            tags={"requires": "aiohttp,box-access-token", "substrate": "box-file-content"},
+            tags={"substrate": "document-hosting"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import aiohttp as _aio
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        filename = f"picard-{manifest_id[:16]}-{token}.txt"
-        attributes = json.dumps({
-            "name": filename,
-            "parent": {"id": self._folder_id},
-        })
-        form = _aio.FormData()
-        form.add_field("attributes", attributes, content_type="application/json")
-        form.add_field("file", encoded_chunk.encode(),
-                       filename=filename,
-                       content_type="text/plain")
-        async with session.post(
-                f"{_UPLOAD_URL}/files/content", data=form) as resp:
+        sess = await self._sess()
+        async with sess.post(
+            f"{_API_BASE}/notes",
+            headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"},
+            json={"name": "pchk.boxnote", "content": encoded_chunk},
+        ) as resp:
             resp.raise_for_status()
             data = await resp.json()
-        file_id = data["entries"][0]["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "file_id": file_id,
-                                  "manifest": manifest_id}),
-        )
+            note_id = data.get("id", "")
+        loc = json.dumps({"id": note_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-                f"{_API_URL}/files/{loc['file_id']}/content",
-                allow_redirects=True) as resp:
-            resp.raise_for_status()
-            chunk = await resp.text()
-        self._reg[loc["token"]] = chunk
-        return chunk
+        cached = self._cache.get(ref.location)
+        if cached is None:
+            raise KeyError(f"chunk not in cache: {ref.location}")
+        return cached
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        async with session.delete(
-                f"{_API_URL}/files/{loc['file_id']}") as resp:
-            resp.raise_for_status()
-        return True
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._access_token:
-            return []
-        session = await self._get_session()
-        prefix = f"picard-{manifest_id[:16]}-"
-        refs = []
-        marker = None
-        while True:
-            params: dict = {"limit": "1000", "fields": "id,name"}
-            if marker:
-                params["marker"] = marker
-            async with session.get(
-                    f"{_API_URL}/folders/{self._folder_id}/items",
-                    params=params) as resp:
-                if resp.status != 200:
-                    break
-                data = await resp.json()
-            for item in data.get("entries", []):
-                name = item.get("name", "")
-                if name.startswith(prefix) and name.endswith(".txt"):
-                    token = name[len(prefix):-4]
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token,
-                                              "file_id": item["id"],
-                                              "manifest": manifest_id}),
-                    ))
-            marker = data.get("next_marker")
-            if not marker:
-                break
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._access_token:
-            return False
         try:
-            session = await self._get_session()
-            async with session.get(f"{_API_URL}/users/me") as resp:
-                return resp.status == 200
+            sess = await self._sess()
+            async with sess.get(f"{_API_BASE}/users/me", headers={"Authorization": f"Bearer {self._token}"}) as r:
+                return r.status == 200
         except Exception:
             return False
 
-    async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}

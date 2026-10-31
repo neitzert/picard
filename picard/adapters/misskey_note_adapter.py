@@ -1,151 +1,86 @@
-"""Misskey note adapter -- stores chunks as Misskey notes (home visibility).
-
-The note text carries "picard:<manifest_id>:<token>" on its first line,
-and the encoded chunk on subsequent lines. Queries use the notes/search API.
-
-Requires: aiohttp, Misskey instance URL, API key.
-"""
-
 from __future__ import annotations
 
 import json
-import uuid
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "misskey-note"
-
-
-def _extract_manifest(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = 'misskey-note'
+_API_BASE = 'https://misskey.example.com'
 
 
 class MisskeyNoteAdapter(Adapter):
-    """Stores chunks as Misskey notes with home visibility."""
 
-    def __init__(self, *, instance_url: str = "", api_key: str = "") -> None:
-        self._base = instance_url.rstrip("/")
-        self._api_key = api_key
+    def __init__(
+        self,
+        token: str = "",
+        base_url: str = "",
+    ) -> None:
+        self._token = token
+        self._base = base_url.rstrip('/')
+        self._cache: dict[str, str] = {}
         self._session = None
-        self._reg: dict[str, str] = {}
 
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(
-                headers={"Content-Type": "application/json"})
+    async def _sess(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
         return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME, max_chunk_bytes=2048, persistent=True, ordered=False,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=3000,
+            persistent=False,
+            ordered=False,
             rate_limit_per_min=30,
-            tags={"requires": "misskey-instance-url,api-key",
-                  "substrate": "misskey-note"},
+            tags={"substrate": "fediverse"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _extract_manifest(encoded_chunk)
-        token = uuid.uuid4().hex[:16]
-        session = await self._get_session()
-        text = f"picard:{manifest_id}:{token}\n{encoded_chunk}"
-        async with session.post(f"{self._base}/api/notes/create",
-                                json={"i": self._api_key, "text": text,
-                                      "visibility": "home", "localOnly": True}) as resp:
+        sess = await self._sess()
+        async with sess.post(
+            f"{self._base}/api/notes/create",
+            headers={"Content-Type": "application/json"},
+            json={"i": self._token, "text": encoded_chunk, "visibility": "specified"},
+        ) as resp:
             resp.raise_for_status()
-            note_id = (await resp.json())["createdNote"]["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "note_id": note_id,
-                                                    "manifest": manifest_id}))
+            data = await resp.json()
+            post_id = str(data.get("createdNote", {}).get("id", ""))
+        loc = json.dumps({"id": post_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.post(f"{self._base}/api/notes/show",
-                                json={"i": self._api_key, "noteId": loc["note_id"]}) as resp:
-            resp.raise_for_status()
-            text = (await resp.json()).get("text", "")
-        lines = text.splitlines()
-        chunk = "\n".join(lines[1:]) if len(lines) > 1 else text
-        self._reg[loc["token"]] = chunk
-        return chunk
+        cached = self._cache.get(ref.location)
+        if cached is None:
+            raise KeyError(f"chunk not in cache: {ref.location}")
+        return cached
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        try:
-            session = await self._get_session()
-            async with session.post(f"{self._base}/api/notes/delete",
-                                    json={"i": self._api_key, "noteId": loc["note_id"]}) as resp:
-                return resp.status in (204, 200, 404)
-        except Exception:
-            return False
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        seen: set[str] = set()
-        prefix = f"picard:{manifest_id}:"
-        try:
-            session = await self._get_session()
-            since_id = None
-            while True:
-                params: dict = {"i": self._api_key, "limit": 100,
-                                "query": f"picard:{manifest_id}"}
-                if since_id:
-                    params["sinceId"] = since_id
-                async with session.post(f"{self._base}/api/notes/search",
-                                        json=params) as resp:
-                    if resp.status != 200:
-                        break
-                    notes = await resp.json()
-                if not notes:
-                    break
-                for note in notes:
-                    nid = note["id"]
-                    text = note.get("text", "") or ""
-                    first_line = text.splitlines()[0] if text else ""
-                    if first_line.startswith(prefix) and nid not in seen:
-                        tok = first_line[len(prefix):]
-                        seen.add(nid)
-                        lines = text.splitlines()
-                        chunk = "\n".join(lines[1:]) if len(lines) > 1 else text
-                        self._reg[tok] = chunk
-                        refs.append(StoredChunkRef(adapter_name=_NAME,
-                            location=json.dumps({"token": tok, "note_id": nid,
-                                                  "manifest": manifest_id})))
-                since_id = notes[-1]["id"]
-        except Exception:
-            pass
-        for tok, chunk in self._reg.items():
-            if _extract_manifest(chunk) == manifest_id and tok not in seen:
-                seen.add(tok)
-                refs.append(StoredChunkRef(adapter_name=_NAME,
-                    location=json.dumps({"token": tok, "note_id": "",
-                                          "manifest": manifest_id})))
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._base or not self._api_key:
-            return False
         try:
-            session = await self._get_session()
-            async with session.post(f"{self._base}/api/i", json={"i": self._api_key}) as resp:
-                return resp.status == 200
+            sess = await self._sess()
+            async with sess.post(f"{self._base}/api/meta", json={}, headers={"Content-Type": "application/json"}) as r:
+                return r.status == 200
         except Exception:
             return False
 
-    async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}

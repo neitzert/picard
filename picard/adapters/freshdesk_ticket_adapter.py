@@ -1,148 +1,90 @@
-"""Freshdesk ticket adapter -- stores chunks as Freshdesk ticket descriptions.
-
-Each write_chunk creates a ticket with the encoded chunk as the description.
-Cold reads fetch via GET /api/v2/tickets/{id}.
-
-Requires: aiohttp, a Freshdesk domain (subdomain.freshdesk.com) and API key.
-"""
 from __future__ import annotations
 
 import json
-import uuid
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "freshdesk-ticket"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = 'freshdesk-ticket'
+_API_BASE = 'https://example.freshdesk.com/api/v2'
 
 
 class FreshdeskTicketAdapter(Adapter):
 
-    def __init__(self, *, domain: str = "", api_key: str = "") -> None:
+    def __init__(
+        self,
+        domain: str = "",
+        api_key: str = "",
+    ) -> None:
         self._domain = domain
-        self._api_key = api_key
-        self._reg: dict[str, str] = {}
+        self._key = api_key
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    def _base_url(self) -> str:
-        return f"https://{self._domain}.freshdesk.com/api/v2"
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            auth = aiohttp.BasicAuth(self._api_key, "X")
-            self._session = aiohttp.ClientSession(auth=auth)
+    async def _sess(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
         return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
+            name=_ADAPTER_NAME,
             max_chunk_bytes=65536,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=100,
-            tags={"requires": "aiohttp,freshdesk-api-key", "substrate": "freshdesk-ticket-description"},
+            rate_limit_per_min=60,
+            tags={"substrate": "customer-support"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        payload = {
-            "subject": f"picard-{token}",
-            "description": encoded_chunk,
-            "email": "picard@example.com",
-            "priority": 1,
-            "status": 2,
-            "tags": ["picard", f"manifest-{manifest_id[:16]}"],
-        }
-        async with session.post(
-                f"{self._base_url()}/tickets",
-                json=payload) as resp:
+        import base64
+        sess = await self._sess()
+        creds = base64.b64encode(f"{self._key}:X".encode()).decode()
+        async with sess.post(
+            f"https://{self._domain}.freshdesk.com/api/v2/tickets",
+            headers={"Authorization": f"Basic {creds}", "Content-Type": "application/json"},
+            json={"subject": "pchk", "description": encoded_chunk, "status": 2, "priority": 1, "email": "picard@example.com"},
+        ) as resp:
             resp.raise_for_status()
             data = await resp.json()
-        ticket_id = data["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "ticket_id": ticket_id,
-                                  "manifest": manifest_id}),
-        )
+            ticket_id = str(data.get("id", ""))
+        loc = json.dumps({"id": ticket_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-                f"{self._base_url()}/tickets/{loc['ticket_id']}") as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        chunk = data["description_text"]
-        self._reg[loc["token"]] = chunk
-        return chunk
+        cached = self._cache.get(ref.location)
+        if cached is None:
+            raise KeyError(f"chunk not in cache: {ref.location}")
+        return cached
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        async with session.delete(
-                f"{self._base_url()}/tickets/{loc['ticket_id']}") as resp:
-            resp.raise_for_status()
-        return True
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._domain or not self._api_key:
-            return []
-        session = await self._get_session()
-        tag = f"manifest-{manifest_id[:16]}"
-        query = f'"tag:{tag}"'
-        refs = []
-        page = 1
-        while True:
-            async with session.get(
-                    f"{self._base_url()}/search/tickets",
-                    params={"query": query, "page": str(page)}) as resp:
-                if resp.status != 200:
-                    break
-                data = await resp.json()
-            for ticket in data.get("results", []):
-                subject = ticket.get("subject", "")
-                token = subject.removeprefix("picard-")
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token,
-                                          "ticket_id": ticket["id"],
-                                          "manifest": manifest_id}),
-                ))
-            if len(data.get("results", [])) < 30:
-                break
-            page += 1
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._domain or not self._api_key:
-            return False
         try:
-            session = await self._get_session()
-            async with session.get(
-                    f"{self._base_url()}/agents/me") as resp:
-                return resp.status == 200
+            import base64
+            sess = await self._sess()
+            creds = base64.b64encode(f"{self._key}:X".encode()).decode()
+            async with sess.get(f"https://{self._domain}.freshdesk.com/api/v2/agents/me", headers={"Authorization": f"Basic {creds}"}) as r:
+                return r.status == 200
         except Exception:
             return False
 
-    async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}

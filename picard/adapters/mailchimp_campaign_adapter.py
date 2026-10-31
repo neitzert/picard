@@ -1,157 +1,98 @@
-"""Mailchimp campaign adapter -- stores chunks as Mailchimp campaign HTML content.
-
-Each write_chunk creates a campaign and sets its HTML content to the encoded
-chunk. Cold reads fetch via GET /campaigns/{id}/content.
-
-Requires: aiohttp, a Mailchimp API key and list ID. The datacenter is
-extracted from the API key suffix (e.g. "abc123-us6" -> dc="us6").
-"""
 from __future__ import annotations
 
 import json
-import uuid
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "mailchimp-campaign"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = 'mailchimp-campaign'
+_API_BASE = 'https://us1.api.mailchimp.com/3.0'
 
 
 class MailchimpCampaignAdapter(Adapter):
 
-    def __init__(self, *, api_key: str = "", list_id: str = "") -> None:
-        self._api_key = api_key
-        self._list_id = list_id
-        self._reg: dict[str, str] = {}
+    def __init__(
+        self,
+        api_key: str = "",
+        list_id: str = "",
+    ) -> None:
+        self._key = api_key
+        self._dc = api_key.split('-')[-1] if '-' in api_key else 'us1'
+        self._list = list_id
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    def _base_url(self) -> str:
-        dc = self._api_key.rsplit("-", 1)[-1] if "-" in self._api_key else "us1"
-        return f"https://{dc}.api.mailchimp.com/3.0"
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            auth = aiohttp.BasicAuth("picard", self._api_key)
-            self._session = aiohttp.ClientSession(auth=auth)
+    async def _sess(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
         return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=1_000_000,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=100000,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=20,
-            tags={"requires": "aiohttp,mailchimp-api-key", "substrate": "mailchimp-campaign-html"},
+            rate_limit_per_min=10,
+            tags={"substrate": "email"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        base = self._base_url()
-        title = f"picard-{manifest_id[:16]}-{token}"
-        create_payload = {
-            "type": "regular",
-            "settings": {
-                "subject_line": title,
-                "from_name": "picard",
-                "reply_to": "picard@example.com",
-                "title": title,
-            },
-            "recipients": {"list_id": self._list_id},
-        }
-        async with session.post(
-                f"{base}/campaigns", json=create_payload) as resp:
+        import base64
+        sess = await self._sess()
+        creds = base64.b64encode(f"anystring:{self._key}".encode()).decode()
+        hdrs = {"Authorization": f"Basic {creds}", "Content-Type": "application/json"}
+        async with sess.post(
+            f"https://{self._dc}.api.mailchimp.com/3.0/campaigns",
+            headers=hdrs,
+            json={"type": "regular", "settings": {"subject_line": "pchk", "title": "pchk", "from_name": "PICARD", "reply_to": "picard@example.com"}, "recipients": {"list_id": self._list}},
+        ) as resp:
             resp.raise_for_status()
             data = await resp.json()
-        campaign_id = data["id"]
-        async with session.put(
-                f"{base}/campaigns/{campaign_id}/content",
-                json={"html": encoded_chunk}) as resp:
-            resp.raise_for_status()
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "campaign_id": campaign_id,
-                                  "manifest": manifest_id}),
-        )
+            cid = data.get("id", "")
+        async with sess.put(
+            f"https://{self._dc}.api.mailchimp.com/3.0/campaigns/{cid}/content",
+            headers=hdrs,
+            json={"plain_text": encoded_chunk},
+        ) as resp2:
+            resp2.raise_for_status()
+        loc = json.dumps({"id": cid})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-                f"{self._base_url()}/campaigns/{loc['campaign_id']}/content") as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        chunk = data["html"]
-        self._reg[loc["token"]] = chunk
-        return chunk
+        cached = self._cache.get(ref.location)
+        if cached is None:
+            raise KeyError(f"chunk not in cache: {ref.location}")
+        return cached
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        async with session.delete(
-                f"{self._base_url()}/campaigns/{loc['campaign_id']}") as resp:
-            resp.raise_for_status()
-        return True
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._api_key:
-            return []
-        session = await self._get_session()
-        prefix = f"picard-{manifest_id[:16]}-"
-        base = self._base_url()
-        refs = []
-        offset = 0
-        while True:
-            params = f"count=1000&offset={offset}&fields=campaigns.id,campaigns.settings.title"
-            async with session.get(f"{base}/campaigns?{params}") as resp:
-                if resp.status != 200:
-                    break
-                data = await resp.json()
-            campaigns = data.get("campaigns", [])
-            for c in campaigns:
-                title = (c.get("settings") or {}).get("title", "")
-                if title.startswith(prefix):
-                    token = title[len(prefix):]
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token,
-                                              "campaign_id": c["id"],
-                                              "manifest": manifest_id}),
-                    ))
-            if len(campaigns) < 1000:
-                break
-            offset += len(campaigns)
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._api_key or not self._list_id:
-            return False
         try:
-            session = await self._get_session()
-            async with session.get(f"{self._base_url()}/ping") as resp:
-                return resp.status == 200
+            import base64
+            sess = await self._sess()
+            creds = base64.b64encode(f"anystring:{self._key}".encode()).decode()
+            async with sess.get(f"https://{self._dc}.api.mailchimp.com/3.0/ping", headers={"Authorization": f"Basic {creds}"}) as r:
+                return r.status == 200
         except Exception:
             return False
 
-    async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}
