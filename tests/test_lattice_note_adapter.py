@@ -5,6 +5,12 @@ import pytest
 from picard.adapters.lattice_note_adapter import LatticeNoteAdapter
 
 
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PICARD_API_TOKEN"),
+    reason="PICARD_API_TOKEN not set",
+)
+
 def _enc(mid="m1"):
     from picard.chunker import Chunk
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0,

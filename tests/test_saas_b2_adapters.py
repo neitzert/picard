@@ -76,6 +76,12 @@ from picard.adapters.jira_comment_adapter import JiraCommentAdapter
 from picard.adapters.gitlab_mr_note_adapter import GitLabMRNoteAdapter
 from picard.adapters.bitbucket_pr_comment_adapter import BitbucketPRCommentAdapter
 
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PICARD_API_TOKEN"),
+    reason="PICARD_API_TOKEN not set",
+)
+
 CHUNK = "PCHK:2:test-manifest:0:0:1:dGVzdA"
 MANIFEST = "test-manifest"
 

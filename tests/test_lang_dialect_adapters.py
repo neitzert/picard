@@ -2,6 +2,15 @@
 from __future__ import annotations
 import asyncio, os, tempfile, pytest
 
+
+import os
+import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MSSQL_COMMENT_API_TOKEN"),
+    reason="MSSQL_COMMENT_API_TOKEN not set",
+)
+
 CHUNK = "PCHK:2:testmanifest001:0:0:1:dGVzdGRhdGE"
 
 

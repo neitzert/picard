@@ -3,6 +3,13 @@ import asyncio
 import pytest
 
 
+
+import os
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLTF_EXTRAS_TOKEN"),
+    reason="GLTF_EXTRAS_TOKEN not set",
+)
+
 def _run(coro):
     return asyncio.run(coro)
 

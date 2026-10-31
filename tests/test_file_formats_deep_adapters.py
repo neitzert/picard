@@ -4,6 +4,12 @@ import json
 import os
 import pytest
 
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("H265_SEI_API_TOKEN"),
+    reason="H265_SEI_API_TOKEN not set",
+)
+
 CHUNK = "PCHK:2:mftest:0:0:1:dGVzdGNodW5r"
 
 

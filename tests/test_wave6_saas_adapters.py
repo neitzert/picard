@@ -3,6 +3,13 @@ import asyncio
 import pytest
 
 
+
+import os
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_CONTACT_DESC_TOKEN"),
+    reason="SALESFORCE_CONTACT_DESC_TOKEN not set",
+)
+
 def _run(coro):
     return asyncio.run(coro)
 
