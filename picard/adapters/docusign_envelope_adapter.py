@@ -125,6 +125,8 @@ class DocusignEnvelopeAdapter(Adapter):
                 envelope_id = item["envelopeId"]
                 chunk = self._reg.get(token, "")
                 if not chunk:
+                    chunk = item.get("emailBlurb", "")
+                if not chunk:
                     try:
                         eu = (f"{self._base_url}/accounts/{self._account_id}"
                               f"/envelopes/{envelope_id}")
