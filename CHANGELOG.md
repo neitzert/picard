@@ -1,6 +1,27 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.5.0 (2026-10-31)
+
+### Added
+- 4,959 new protocol adapters across 15 waves, bringing the total from 290 to 5,249 registered adapters.
+- Waves 1-15 cover: SaaS platforms, DNS providers, cloud infrastructure, IoT/embedded, messaging, blockchain, cipher/encoding substrates, file format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog/physical, cross-domain, and hundreds of niche protocols.
+- `register_adapter` alias in registry for more flexible plugin registration.
+- Test suite expanded from ~4,159 to 7,432 tests, with full coverage for all new adapters.
+
+### Fixed
+- Windows registry adapter test (`test_windows_registry_adapter.py`) no longer permanently replaces `winreg` in `sys.modules`, preventing `dateutil/tz/win` timezone read failures in subsequent tests.
+- `pocketbase_adapter.py`: corrected class name to `PocketBaseAdapter` (was `PocketAdapter`).
+- `test_opcua_variable_adapter.py`: use `monkeypatch.delitem` so adapter module removal is properly restored between tests.
+- `icmp_inflight_adapter.py`: test fixture now reloads the module after mocking scapy so `_SCAPY_OK` is evaluated correctly.
+- Various asyncio event loop contamination fixes (`asyncio.run` replaces `new_event_loop/run_until_complete/close` pattern in 7 test files).
+
+### Changed
+- Adapter count: 290 -> 5,249.
+- Version bumped to 0.5.0.
+
+---
+
+## 0.4.0 (2026-10-29)
 
 ### Added
 - `mempool_adapter.py`: Ethereum transaction mempool as a storage substrate. EIP-1559 type-2 transactions with `nonce=current+1000` and `maxFeePerGas=0` sit in the queued pool indefinitely; data lives in the `input` field. Delete via replace-by-fee. Up to 128 KB per transaction. Requires a local geth node (`--txpool.lifetime 438000h --txpool.journal`). Optional dep: `web3>=6.0`.
