@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "flatpak-description"
 
 
 @register_adapter
-class FlatpakDescAdapter(BaseAdapter):
+class FlatpakDescAdapter(Adapter):
     """Flatpak metainfo description element"""
 
     def __init__(self, **kwargs):

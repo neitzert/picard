@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "youtrack-note"
 
 
 @register_adapter
-class YoutrackNoteAdapter(BaseAdapter):
+class YoutrackNoteAdapter(Adapter):
     """YouTrack issue comment"""
 
     def __init__(self, **kwargs):

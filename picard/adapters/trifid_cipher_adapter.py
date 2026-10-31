@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "trifid-cipher"
 
 
 @register_adapter
-class TrifidCipherAdapter(BaseAdapter):
+class TrifidCipherAdapter(Adapter):
     """Trifid cipher encoding"""
 
     def __init__(self, **kwargs):

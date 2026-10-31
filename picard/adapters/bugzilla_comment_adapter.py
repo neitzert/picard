@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "bugzilla-comment"
 
 
 @register_adapter
-class BugzillaCommentAdapter(BaseAdapter):
+class BugzillaCommentAdapter(Adapter):
     """Bugzilla bug comment"""
 
     def __init__(self, **kwargs):

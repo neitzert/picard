@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "heroku-procfile-comment"
 
 
 @register_adapter
-class HerokuProcfileCommentAdapter(BaseAdapter):
+class HerokuProcfileCommentAdapter(Adapter):
     """Heroku Procfile comment line"""
 
     def __init__(self, **kwargs):

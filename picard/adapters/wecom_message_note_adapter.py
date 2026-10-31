@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "wecom-message-note"
 
 
 @register_adapter
-class WecomMessageNoteAdapter(BaseAdapter):
+class WecomMessageNoteAdapter(Adapter):
     """WeCom (WeChat Work) message description"""
 
     def __init__(self, **kwargs):

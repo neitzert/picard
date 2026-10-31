@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "esp32-nvs"
 
 
 @register_adapter
-class Esp32NvsAdapter(BaseAdapter):
+class Esp32NvsAdapter(Adapter):
     """ESP32 Non-Volatile Storage namespace/key simulation"""
 
     def __init__(self, **kwargs):

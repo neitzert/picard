@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "guix-package-desc"
 
 
 @register_adapter
-class GuixPackageDescAdapter(BaseAdapter):
+class GuixPackageDescAdapter(Adapter):
     """GNU Guix package description field"""
 
     def __init__(self, **kwargs):

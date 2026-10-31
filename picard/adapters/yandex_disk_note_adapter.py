@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "yandex-disk-note"
 
 
 @register_adapter
-class YandexDiskNoteAdapter(BaseAdapter):
+class YandexDiskNoteAdapter(Adapter):
     """Yandex Disk file description"""
 
     def __init__(self, **kwargs):

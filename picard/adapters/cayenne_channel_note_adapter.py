@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "cayenne-channel-note"
 
 
 @register_adapter
-class CayenneChannelNoteAdapter(BaseAdapter):
+class CayenneChannelNoteAdapter(Adapter):
     """Cayenne IoT channel description"""
 
     def __init__(self, **kwargs):

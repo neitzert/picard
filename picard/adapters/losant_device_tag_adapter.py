@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "losant-device-tag"
 
 
 @register_adapter
-class LosantDeviceTagAdapter(BaseAdapter):
+class LosantDeviceTagAdapter(Adapter):
     """Losant IoT device tag value"""
 
     def __init__(self, **kwargs):

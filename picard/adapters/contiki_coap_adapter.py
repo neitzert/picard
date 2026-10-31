@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "contiki-coap"
 
 
 @register_adapter
-class ContikiCoapAdapter(BaseAdapter):
+class ContikiCoapAdapter(Adapter):
     """Contiki-NG CoAP resource value simulation"""
 
     def __init__(self, **kwargs):

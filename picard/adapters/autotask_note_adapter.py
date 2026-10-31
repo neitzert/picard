@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "autotask-note"
 
 
 @register_adapter
-class AutotaskNoteAdapter(BaseAdapter):
+class AutotaskNoteAdapter(Adapter):
     """Autotask PSA ticket note"""
 
     def __init__(self, **kwargs):

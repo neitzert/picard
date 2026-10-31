@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "spread-spectrum"
 
 
 @register_adapter
-class SpreadSpectrumAdapter(BaseAdapter):
+class SpreadSpectrumAdapter(Adapter):
     """Pseudo-random spread spectrum encoding"""
 
     def __init__(self, **kwargs):

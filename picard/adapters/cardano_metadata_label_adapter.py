@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "cardano-metadata-label"
 
 
 @register_adapter
-class CardanoMetadataLabelAdapter(BaseAdapter):
+class CardanoMetadataLabelAdapter(Adapter):
     """Cardano transaction metadata label 674 (message)"""
 
     def __init__(self, **kwargs):

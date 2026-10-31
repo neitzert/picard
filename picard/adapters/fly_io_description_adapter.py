@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "fly-io-description"
 
 
 @register_adapter
-class FlyIoDescAdapter(BaseAdapter):
+class FlyIoDescAdapter(Adapter):
     """Fly.io fly.toml app description"""
 
     def __init__(self, **kwargs):

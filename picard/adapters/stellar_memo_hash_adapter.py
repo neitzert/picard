@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "stellar-memo-hash"
 
 
 @register_adapter
-class StellarMemoHashAdapter(BaseAdapter):
+class StellarMemoHashAdapter(Adapter):
     """Stellar transaction MEMO_HASH field (32 bytes)"""
 
     def __init__(self, **kwargs):

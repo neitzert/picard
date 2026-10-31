@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "terra-memo"
 
 
 @register_adapter
-class TerraMemoAdapter(BaseAdapter):
+class TerraMemoAdapter(Adapter):
     """Terra (LUNA) transaction memo field"""
 
     def __init__(self, **kwargs):

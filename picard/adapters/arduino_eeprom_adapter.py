@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "arduino-eeprom"
 
 
 @register_adapter
-class ArduinoEepromAdapter(BaseAdapter):
+class ArduinoEepromAdapter(Adapter):
     """Arduino EEPROM storage simulation (in-process, 1024 bytes)"""
 
     def __init__(self, **kwargs):

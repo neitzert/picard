@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "running-key-cipher"
 
 
 @register_adapter
-class RunningKeyCipherAdapter(BaseAdapter):
+class RunningKeyCipherAdapter(Adapter):
     """Running key cipher (text as key)"""
 
     def __init__(self, **kwargs):

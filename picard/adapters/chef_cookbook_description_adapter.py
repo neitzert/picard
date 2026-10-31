@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "chef-cookbook-desc"
 
 
 @register_adapter
-class ChefCookbookDescAdapter(BaseAdapter):
+class ChefCookbookDescAdapter(Adapter):
     """Chef cookbook metadata.rb description"""
 
     def __init__(self, **kwargs):

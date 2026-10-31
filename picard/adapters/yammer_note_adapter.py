@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "yammer-note"
 
 
 @register_adapter
-class YammerNoteAdapter(BaseAdapter):
+class YammerNoteAdapter(Adapter):
     """Yammer/Viva Engage message body"""
 
     def __init__(self, **kwargs):

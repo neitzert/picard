@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "mynewt-kv"
 
 
 @register_adapter
-class MynewtKvAdapter(BaseAdapter):
+class MynewtKvAdapter(Adapter):
     """Apache Mynewt key-value store simulation"""
 
     def __init__(self, **kwargs):

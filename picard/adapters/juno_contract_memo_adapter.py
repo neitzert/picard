@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "juno-contract-memo"
 
 
 @register_adapter
-class JunoContractMemoAdapter(BaseAdapter):
+class JunoContractMemoAdapter(Adapter):
     """Juno Network CosmWasm contract memo field"""
 
     def __init__(self, **kwargs):

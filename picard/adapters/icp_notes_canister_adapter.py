@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "icp-notes"
 
 
 @register_adapter
-class IcpNotesAdapter(BaseAdapter):
+class IcpNotesAdapter(Adapter):
     """Internet Computer Protocol canister note field"""
 
     def __init__(self, **kwargs):

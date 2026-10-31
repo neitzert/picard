@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "cosmos-ibc-memo-v2"
 
 
 @register_adapter
-class CosmosIbcMemoV2Adapter(BaseAdapter):
+class CosmosIbcMemoV2Adapter(Adapter):
     """Cosmos IBC transfer memo field (extended)"""
 
     def __init__(self, **kwargs):

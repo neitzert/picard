@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "afraid-dns-txt"
 
 
 @register_adapter
-class AfraidDnsTxtAdapter(BaseAdapter):
+class AfraidDnsTxtAdapter(Adapter):
     """FreeDNS (afraid.org) TXT record"""
 
     def __init__(self, **kwargs):

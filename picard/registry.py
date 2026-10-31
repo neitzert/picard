@@ -23,6 +23,15 @@ def register(type_name: str, cls: type[Adapter]) -> None:
     _REGISTRY[type_name] = cls
 
 
+def register_adapter(cls: type) -> type:
+    """No-op class decorator — lets adapter files use @register_adapter syntax.
+
+    Auto-discover in _auto_discover() picks up the class by subclass scan,
+    so this decorator exists purely to avoid ImportError in those files.
+    """
+    return cls
+
+
 def get_adapter_class(type_name: str) -> type[Adapter]:
     """Return the adapter class for *type_name*, or raise KeyError."""
     try:

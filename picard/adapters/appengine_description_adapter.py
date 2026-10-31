@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "appengine-description"
 
 
 @register_adapter
-class AppengineDescAdapter(BaseAdapter):
+class AppengineDescAdapter(Adapter):
     """Google App Engine app.yaml service name"""
 
     def __init__(self, **kwargs):

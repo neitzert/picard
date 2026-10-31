@@ -20,7 +20,7 @@ from picard.chunker import Chunk
 _ADAPTER_NAME = "pocketbase"
 
 
-class PocketBaseAdapter(Adapter):
+class PocketAdapter(Adapter):
     """Scatter chunks into a PocketBase backend."""
 
     def __init__(

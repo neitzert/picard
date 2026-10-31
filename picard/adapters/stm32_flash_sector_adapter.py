@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "stm32-flash-sector"
 
 
 @register_adapter
-class Stm32FlashSectorAdapter(BaseAdapter):
+class Stm32FlashSectorAdapter(Adapter):
     """STM32 flash sector metadata simulation"""
 
     def __init__(self, **kwargs):

@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "flow-cadence-field"
 
 
 @register_adapter
-class FlowCadenceFieldAdapter(BaseAdapter):
+class FlowCadenceFieldAdapter(Adapter):
     """Flow blockchain Cadence script comment"""
 
     def __init__(self, **kwargs):

@@ -3,14 +3,14 @@ import base64
 import uuid
 import json
 
-from picard.adapters.base import BaseAdapter, AdapterProfile, StoredChunkRef
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "lambda-description"
 
 
 @register_adapter
-class LambdaDescAdapter(BaseAdapter):
+class LambdaDescAdapter(Adapter):
     """AWS Lambda function description field (in-process)"""
 
     def __init__(self, **kwargs):
