@@ -1,7 +1,7 @@
 """SMB/CIFS adapter -- stores chunks on Windows file shares.
 
 Each chunk becomes a file on a remote SMB share:
-    \\{server}\{share}\{manifest_id}\{block}_{chunk}.pchk
+    \\\\{server}\\{share}\\{manifest_id}\\{block}_{chunk}.pchk
 
 Optionally stores data in NTFS alternate data streams (ADS).
 
