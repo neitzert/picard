@@ -59,10 +59,9 @@ class AvroOCFAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
-        record = {"token": token, "chunk": encoded_chunk, "manifest_id": c.manifest_id}
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
+        record = {"token": token, "chunk": encoded_chunk, "manifest_id": manifest_id}
         buf = io.BytesIO()
         parsed_schema = fastavro.parse_schema(_SCHEMA)
         fastavro.writer(buf, parsed_schema, [record])
@@ -98,14 +97,16 @@ class AvroOCFAdapter(Adapter):
             import fastavro
         except ImportError:
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.avro"):
             try:
                 with open(p, "rb") as f:
                     records = list(fastavro.reader(f))
-                if records and Chunk.decode(records[0]["chunk"]).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
+                if records:
+                    chunk_str = records[0]["chunk"]
+                    mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                    if mid == manifest_id:
+                        refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue
         return refs

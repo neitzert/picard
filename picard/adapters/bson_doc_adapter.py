@@ -48,10 +48,9 @@ class BSONDocAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
-        doc = {"token": token, "chunk": encoded_chunk, "manifest_id": c.manifest_id}
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
+        doc = {"token": token, "chunk": encoded_chunk, "manifest_id": manifest_id}
         raw = bson.encode(doc)
         path = self._dir / f"{token}.bson"
         path.write_bytes(raw)
@@ -82,12 +81,13 @@ class BSONDocAdapter(Adapter):
             import bson
         except ImportError:
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.bson"):
             try:
                 doc = bson.decode(p.read_bytes())
-                if Chunk.decode(doc["chunk"]).manifest_id == manifest_id:
+                chunk_str = doc["chunk"]
+                mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                if mid == manifest_id:
                     refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue

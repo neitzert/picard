@@ -46,10 +46,9 @@ class AmazonIonAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
-        doc = {"token": token, "chunk": encoded_chunk, "manifest_id": c.manifest_id}
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
+        doc = {"token": token, "chunk": encoded_chunk, "manifest_id": manifest_id}
         buf = io.BytesIO()
         ion.dump(doc, buf, binary=True)
         path = self._dir / f"{token}.ion"
@@ -81,13 +80,13 @@ class AmazonIonAdapter(Adapter):
             import amazon.ion.simpleion as ion
         except ImportError:
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.ion"):
             try:
                 doc = ion.load(io.BytesIO(p.read_bytes()))
                 chunk_str = str(doc["chunk"])
-                if Chunk.decode(chunk_str).manifest_id == manifest_id:
+                mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                if mid == manifest_id:
                     refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue

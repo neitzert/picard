@@ -96,10 +96,9 @@ class FlatBuffersAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
         token = hashlib.sha256(payload).hexdigest()[:24]
-        c = Chunk.decode(encoded_chunk)
-        raw = _build_flatbuffer(token, encoded_chunk, c.manifest_id)
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
+        raw = _build_flatbuffer(token, encoded_chunk, manifest_id)
         path = self._dir / f"{token}.fb"
         path.write_bytes(raw)
         return StoredChunkRef(adapter_name=_NAME, location=str(path))
@@ -129,12 +128,12 @@ class FlatBuffersAdapter(Adapter):
             import flatbuffers
         except ImportError:
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.fb"):
             try:
                 _, chunk_str, _ = _read_flatbuffer(p.read_bytes())
-                if Chunk.decode(chunk_str).manifest_id == manifest_id:
+                mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                if mid == manifest_id:
                     refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue
@@ -147,6 +146,3 @@ class FlatBuffersAdapter(Adapter):
             return self._dir.is_dir()
         except Exception:
             return False
-
-
-import hashlib

@@ -97,10 +97,9 @@ class ThriftBinaryAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
-        raw = _encode_thrift(token, encoded_chunk, c.manifest_id)
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
+        raw = _encode_thrift(token, encoded_chunk, manifest_id)
         path = self._dir / f"{token}.thrift.bin"
         path.write_bytes(raw)
         return StoredChunkRef(adapter_name=_NAME, location=str(path))
@@ -122,12 +121,12 @@ class ThriftBinaryAdapter(Adapter):
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         if not self._dir.exists():
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.thrift.bin"):
             try:
                 _, chunk_str, _ = _decode_fields(p.read_bytes())
-                if Chunk.decode(chunk_str).manifest_id == manifest_id:
+                mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                if mid == manifest_id:
                     refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue

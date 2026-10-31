@@ -46,16 +46,15 @@ class ORCRowAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
         path = self._dir / f"{token}.orc"
         with open(path, "wb") as f:
             with pyorc.Writer(
                 f,
                 "struct<token:string,chunk:string,manifest_id:string>",
             ) as writer:
-                writer.write((token, encoded_chunk, c.manifest_id))
+                writer.write((token, encoded_chunk, manifest_id))
         return StoredChunkRef(adapter_name=_NAME, location=str(path))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
@@ -85,7 +84,6 @@ class ORCRowAdapter(Adapter):
             import pyorc
         except ImportError:
             return []
-        from picard.chunker import Chunk
         refs = []
         for p in self._dir.glob("*.orc"):
             try:
@@ -93,7 +91,8 @@ class ORCRowAdapter(Adapter):
                     reader = pyorc.Reader(f)
                     row = next(iter(reader))
                 chunk_str = row[1]
-                if Chunk.decode(chunk_str).manifest_id == manifest_id:
+                mid = chunk_str.split(":")[2] if chunk_str.startswith("PCHK:") else ""
+                if mid == manifest_id:
                     refs.append(StoredChunkRef(adapter_name=_NAME, location=str(p)))
             except Exception:
                 continue

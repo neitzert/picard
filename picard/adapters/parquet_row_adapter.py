@@ -46,13 +46,12 @@ class ParquetRowAdapter(Adapter):
         if len(payload) > self._max:
             raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
         self._ensure_dir()
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
         token = hashlib.sha256(payload).hexdigest()[:24]
+        manifest_id = encoded_chunk.split(":")[2] if encoded_chunk.startswith("PCHK:") else token
         table = pa.table({
             "token": [token],
             "chunk": [encoded_chunk],
-            "manifest_id": [c.manifest_id],
+            "manifest_id": [manifest_id],
         })
         path = self._dir / f"{token}.parquet"
         pq.write_table(table, str(path))
