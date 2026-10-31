@@ -48,20 +48,22 @@ def _edgegrid_auth_header(
     parsed = urlparse(url)
     path_query = parsed.path + (f"?{parsed.query}" if parsed.query else "")
 
-    # Content hash (only for POST/PUT with body)
     if body and method.upper() in ("POST", "PUT"):
         content_hash = base64.b64encode(hashlib.sha256(body).digest()).decode()
     else:
         content_hash = ""
 
-    ah = f"EG1-HMAC-SHA256 client_token={client_token};access_token={access_token};timestamp={timestamp};nonce={nonce};"
+    ah = (
+        f"EG1-HMAC-SHA256 client_token={client_token};"
+        f"access_token={access_token};timestamp={timestamp};nonce={nonce};"
+    )
 
     data_to_sign = "\t".join([
         method.upper(),
         parsed.scheme,
         parsed.netloc,
         path_query,
-        "",  # canonicalized headers (none here)
+        "",
         content_hash,
         ah,
     ])

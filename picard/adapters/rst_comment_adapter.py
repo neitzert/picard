@@ -43,7 +43,9 @@ class RstCommentAdapter(Adapter):
                 c = Chunk.decode(encoded_chunk)
                 token = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
             except Exception:
-                token = uuid.uuid4().hex
+                parts = encoded_chunk.split(":")
+                mid = parts[2] if len(parts) >= 3 and parts[0] == "PCHK" else ""
+                token = f"{mid}_{uuid.uuid4().hex}" if mid else uuid.uuid4().hex
             path = self._dir / f"{token}.rst"
             # reStructuredText comment: ".. " followed by content on indented lines.
             comment = f".. picard:{token}:{encoded_chunk}\n"

@@ -5,7 +5,6 @@ Credentials: ZIGBEE2MQTT_HOST (default: localhost), MQTT_PORT (default: 1883)
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import os
 import uuid
@@ -16,7 +15,6 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "zigbee2mqtt-device-desc"
 _TOPIC_PREFIX = "zigbee2mqtt/bridge/config/device_options"
 
-# In-memory fallback store when MQTT is not available.
 _fallback_store: dict[str, str] = {}
 
 
@@ -74,13 +72,17 @@ class Zigbee2MqttDeviceDescAdapter(Adapter):
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        key = f"picard_{manifest_id}_{uuid.uuid4().hex[:12]}" if manifest_id else f"picard_{uuid.uuid4().hex[:12]}"
+        key = (
+            f"picard_{manifest_id}_{uuid.uuid4().hex[:12]}"
+            if manifest_id
+            else f"picard_{uuid.uuid4().hex[:12]}"
+        )
         _fallback_store[key] = encoded_chunk
         if self._check_mqtt():
             try:
                 await self._mqtt_publish(key, encoded_chunk)
             except Exception:
-                pass  # best-effort MQTT; fallback store already has it
+                pass
         return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"key": key}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
@@ -105,7 +107,6 @@ class Zigbee2MqttDeviceDescAdapter(Adapter):
 
     async def health_check(self) -> bool:
         if not self._check_mqtt():
-            # Fallback mode is always healthy
             return True
         try:
             import asyncio_mqtt as aiomqtt

@@ -62,18 +62,19 @@ class OpenHabItemAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        chunk_key = f"{manifest_id}_{uuid.uuid4().hex[:12]}" if manifest_id else uuid.uuid4().hex[:16]
+        chunk_key = (
+            f"{manifest_id}_{uuid.uuid4().hex[:12]}"
+            if manifest_id
+            else uuid.uuid4().hex[:16]
+        )
         item_name = self._item_name(chunk_key)
 
-        # Ensure the item exists first
         item_url = f"http://{self._host}/rest/items/{item_name}"
         item_body = {"type": "String", "name": item_name, "label": f"PICARD chunk {chunk_key}"}
         async with aiohttp.ClientSession() as session:
-            async with session.put(item_url, json=item_body, headers=self._headers()) as resp:
-                # 200 or 201 means created/updated; 400 if already exists is ok
+            async with session.put(item_url, json=item_body, headers=self._headers()):
                 pass
 
-            # Write the chunk as metadata
             meta_url = f"http://{self._host}/rest/items/{item_name}/metadata/{_METADATA_NS}"
             meta_body = {
                 "value": encoded_chunk,

@@ -64,7 +64,11 @@ class GitBucketIssueAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        title = f"picard:{manifest_id}:{uuid.uuid4().hex[:8]}" if manifest_id else f"picard:{uuid.uuid4().hex[:8]}"
+        title = (
+            f"picard:{manifest_id}:{uuid.uuid4().hex[:8]}"
+            if manifest_id
+            else f"picard:{uuid.uuid4().hex[:8]}"
+        )
         body = f"picard_chunk:{encoded_chunk}"
         async with aiohttp.ClientSession() as session:
             async with session.post(

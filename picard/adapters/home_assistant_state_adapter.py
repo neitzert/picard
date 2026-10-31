@@ -61,7 +61,11 @@ class HomeAssistantStateAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        chunk_key = f"{manifest_id}_{uuid.uuid4().hex[:12]}" if manifest_id else uuid.uuid4().hex[:16]
+        chunk_key = (
+            f"{manifest_id}_{uuid.uuid4().hex[:12]}"
+            if manifest_id
+            else uuid.uuid4().hex[:16]
+        )
         entity_id = self._entity_id(chunk_key)
         url = f"http://{self._host}/api/states/{entity_id}"
         body = {

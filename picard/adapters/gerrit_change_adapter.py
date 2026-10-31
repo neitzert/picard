@@ -2,7 +2,7 @@
 
 Requires: aiohttp
 Credentials: GERRIT_BASE_URL, GERRIT_USERNAME, GERRIT_PASSWORD
-Uses HTTP Digest authentication.
+Uses HTTP Basic authentication (Gerrit REST API uses Basic auth for /a/ endpoints).
 """
 from __future__ import annotations
 
@@ -58,7 +58,11 @@ class GerritChangeAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        subject = f"picard:{manifest_id}:{uuid.uuid4().hex[:8]}" if manifest_id else f"picard:{uuid.uuid4().hex[:8]}"
+        subject = (
+            f"picard:{manifest_id}:{uuid.uuid4().hex[:8]}"
+            if manifest_id
+            else f"picard:{uuid.uuid4().hex[:8]}"
+        )
         commit_message = f"{subject}\n\npicard_data:{encoded_chunk}\n"
         body = {
             "project": "picard-storage",
@@ -75,7 +79,6 @@ class GerritChangeAdapter(Adapter):
             ) as resp:
                 resp.raise_for_status()
                 text = await resp.text()
-                # Gerrit prepends ")]}'\n" to JSON responses
                 text = text.lstrip(")]}'\n")
                 data = json.loads(text)
         change_id = data["id"]
@@ -92,8 +95,6 @@ class GerritChangeAdapter(Adapter):
                 text = await resp.text()
         text = text.lstrip(")]}'\n")
         data = json.loads(text)
-        commit_msg = data.get("current_revision", {})
-        # Fetch commit message
         revisions = data.get("revisions", {})
         if revisions:
             rev_sha = list(revisions.keys())[0]

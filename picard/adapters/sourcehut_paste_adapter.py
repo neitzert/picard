@@ -49,7 +49,11 @@ class SourcehutPasteAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        filename = f"picard_{manifest_id}_{uuid.uuid4().hex}.txt" if manifest_id else f"picard_{uuid.uuid4().hex}.txt"
+        filename = (
+            f"picard_{manifest_id}_{uuid.uuid4().hex}.txt"
+            if manifest_id
+            else f"picard_{uuid.uuid4().hex}.txt"
+        )
         body = {
             "files": [{"filename": filename, "contents": encoded_chunk}],
             "visibility": "private",
@@ -59,7 +63,10 @@ class SourcehutPasteAdapter(Adapter):
                 resp.raise_for_status()
                 data = await resp.json()
         paste_id = data["sha"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"paste_id": paste_id, "filename": filename}))
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({"paste_id": paste_id, "filename": filename}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         import aiohttp

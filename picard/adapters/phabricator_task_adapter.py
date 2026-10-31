@@ -67,7 +67,11 @@ class PhabricatorTaskAdapter(Adapter):
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        title = f"picard-{manifest_id}-{uuid.uuid4().hex[:8]}" if manifest_id else f"picard-{uuid.uuid4().hex[:8]}"
+        title = (
+            f"picard-{manifest_id}-{uuid.uuid4().hex[:8]}"
+            if manifest_id
+            else f"picard-{uuid.uuid4().hex[:8]}"
+        )
         description = f"picard_chunk:{encoded_chunk}"
         result = await self._conduit(
             "maniphest.createtask",
@@ -88,7 +92,6 @@ class PhabricatorTaskAdapter(Adapter):
         raise ValueError(f"unexpected description format in task {task_id}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        # Phabricator does not expose a hard-delete via Conduit; close the task instead.
         task_id = json.loads(ref.location)["task_id"]
         try:
             await self._conduit(

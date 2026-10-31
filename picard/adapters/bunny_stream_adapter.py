@@ -55,8 +55,6 @@ class BunnyStreamAdapter(Adapter):
         import aiohttp
 
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        # Store the chunk in the video title field (title has generous limits).
-        # We create a minimal video entry and embed the chunk data in title.
         title = f"picard:{manifest_id}:{encoded_chunk}"
         url = f"{_BASE}/{self._lib}/videos"
         body = {"title": title}
@@ -77,7 +75,6 @@ class BunnyStreamAdapter(Adapter):
                 resp.raise_for_status()
                 data = await resp.json()
         title = data.get("title", "")
-        # title format: "picard:{manifest_id}:{encoded_chunk}"
         parts = title.split(":", 2)
         if len(parts) == 3 and parts[0] == "picard":
             return parts[2]
