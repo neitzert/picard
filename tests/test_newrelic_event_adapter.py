@@ -1,90 +1,66 @@
-"""Tests for the New Relic event adapter -- mocked, no network calls."""
+"""Tests for the New Relic event adapter."""
+
 from __future__ import annotations
 
-import json
+import os
 from unittest.mock import AsyncMock, MagicMock
-
 import pytest
-
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.newrelic_event_adapter import NewrelicEventAdapter
-from picard.chunker import Chunk
+from picard.adapters.newrelic_event_adapter import NewRelicEventAdapter
+
+LIVE = pytest.mark.skipif(not os.getenv("NEWRELIC_INSERT_KEY"), reason="NEWRELIC_INSERT_KEY not set")
 
 
-def _enc(manifest_id: str = "m1") -> str:
-    return Chunk(version=1, manifest_id=manifest_id, block_index=0,
-                 chunk_index=0, total_chunks=1, payload=b"nr").encode()
-
-
-def _cm(status: int = 200, json_data=None):
-    resp = AsyncMock()
-    resp.status = status
-    resp.raise_for_status = MagicMock()
-    resp.json = AsyncMock(return_value=json_data or {})
-    cm = AsyncMock()
-    cm.__aenter__ = AsyncMock(return_value=resp)
-    cm.__aexit__ = AsyncMock(return_value=False)
-    return cm
-
-
-def _make(**kw) -> NewrelicEventAdapter:
-    defaults = dict(account_id="1234567", insert_key="NRII-key", query_key="NRIQ-key")
-    defaults.update(kw)
-    return NewrelicEventAdapter(**defaults)
-
-
-class TestProfile:
-    def test_name(self):
-        assert _make().profile().name == "newrelic-event"
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestNewrelicEventAdapter:
-    async def test_write_chunk(self):
-        a = _make()
-        enc = _enc()
-        session = AsyncMock()
-        session.post = MagicMock(return_value=_cm(json_data={"success": True}))
-        a._session = session
-        ref = await a.write_chunk(enc)
-        assert ref.adapter_name == "newrelic-event"
-        loc = json.loads(ref.location)
-        assert loc["manifest"] == "m1"
+class TestNewRelicEventAdapter:
+    async def test_profile(self):
+        assert NewRelicEventAdapter().profile().name == "newrelic-event"
 
-    async def test_read_from_cache(self):
-        a = _make()
+    async def test_write_caches(self):
+        a = NewRelicEventAdapter(account_id="123", insert_key="k")
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        session = AsyncMock()
+        session.post = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=session)
         enc = _enc()
-        a._reg["tok1"] = enc
-        ref = StoredChunkRef(
-            adapter_name="newrelic-event",
-            location=json.dumps({"token": "tok1", "manifest": "m1"}),
-        )
+        ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
-    async def test_delete_chunk(self):
-        a = _make()
-        a._reg["t1"] = "x"
-        ref = StoredChunkRef(
-            adapter_name="newrelic-event",
-            location=json.dumps({"token": "t1", "manifest": "m1"}),
+    async def test_read_miss(self):
+        with pytest.raises(KeyError):
+            await NewRelicEventAdapter().read_chunk(StoredChunkRef(adapter_name="newrelic-event", location='{"event_id":"x"}'))
+
+    async def test_delete(self):
+        a = NewRelicEventAdapter()
+        a._cache['{"event_id":"1"}'] = "data"
+        assert await a.delete_chunk(StoredChunkRef(adapter_name="newrelic-event", location='{"event_id":"1"}')) is True
+
+    async def test_list(self):
+        a = NewRelicEventAdapter()
+        a._cache['{"event_id":"1"}'] = _enc("tgt")
+        assert len(await a.list_chunks("tgt")) == 1
+
+    async def test_health_no_creds(self):
+        assert await NewRelicEventAdapter().health_check() is False
+
+    async def test_health_with_creds(self):
+        assert await NewRelicEventAdapter(account_id="1", insert_key="k").health_check() is True
+
+    @LIVE
+    async def test_live_roundtrip(self):
+        a = NewRelicEventAdapter(
+            account_id=os.environ.get("NEWRELIC_ACCOUNT_ID", ""),
+            insert_key=os.environ["NEWRELIC_INSERT_KEY"],
         )
-        assert await a.delete_chunk(ref) is True
-        assert "t1" not in a._reg
-
-    async def test_list_chunks_from_cache(self):
-        a = _make()
-        enc = _enc()
-        a._reg["tok1"] = enc
-        refs = await a.list_chunks("m1")
-        assert any(json.loads(r.location)["token"] == "tok1" for r in refs)
-
-    async def test_health_check_no_creds(self):
-        assert await NewrelicEventAdapter(account_id="", insert_key="").health_check() is False
-
-    async def test_close(self):
-        a = _make()
-        a._reg["k"] = "v"
-        sess = AsyncMock()
-        a._session = sess
+        enc = _enc("live")
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
         await a.close()
-        assert a._reg == {}

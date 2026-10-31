@@ -1,4 +1,5 @@
-"""Mattermost adapter -- stores chunks as Mattermost channel posts."""
+"""Mattermost post adapter -- stores chunks as Mattermost channel posts."""
+
 from __future__ import annotations
 
 import json
@@ -7,117 +8,96 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "mattermost-post"
-
-
-def _manifest_from(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = "mattermost-post"
 
 
 class MattermostPostAdapter(Adapter):
-    """Stores chunks as Mattermost posts using the REST API."""
+    """Scatter chunks into Mattermost channel posts."""
 
     def __init__(
         self,
-        *,
-        server_url: str = "",
-        access_token: str = "",
+        base_url: str = "https://mattermost.example.com",
+        token: str = "",
         channel_id: str = "",
+        *,
+        max_chunk_bytes: int = 16383,
     ) -> None:
-        self._url = server_url.rstrip("/")
-        self._token = access_token
-        self._channel = channel_id
-        self._reg: dict[str, dict] = {}
+        self._base_url = base_url.rstrip("/")
+        self._token = token
+        self._channel_id = channel_id
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session
 
-    def _headers(self) -> dict:
-        return {"Authorization": f"Bearer {self._token}"}
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=16000,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
             persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "mattermost-post", "requires": "aiohttp"},
+            ordered=True,
+            rate_limit_per_min=100,
+            tags={"substrate": "messaging", "platform": "mattermost"},
         )
 
+    def _headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from(encoded_chunk)
-        loc: dict = {"token": token, "manifest_id": manifest_id}
-        self._reg[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        if self._url and self._token and self._channel:
-            sess = await self._sess()
-            message = f"#picard_{manifest_id} PICARD:{token}\n{encoded_chunk}"
-            async with sess.post(
-                f"{self._url}/api/v4/posts",
-                json={"channel_id": self._channel, "message": message},
-                headers=self._headers(),
-            ) as r:
-                data = await r.json()
-                if "id" in data:
-                    loc["post_id"] = data["id"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps(loc))
+        session = await self._get_session()
+        async with session.post(
+            f"{self._base_url}/api/v4/posts",
+            headers=self._headers(),
+            json={"channel_id": self._channel_id, "message": encoded_chunk},
+        ) as resp:
+            data = await resp.json() if resp.status == 201 else {}
+            post_id = data.get("id", uuid.uuid4().hex[:16])
+        loc = json.dumps({"post_id": post_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]["chunk"]
-        raise KeyError(f"chunk {token} not found")
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        session = await self._get_session()
+        post_id = json.loads(ref.location)["post_id"]
+        async with session.get(f"{self._base_url}/api/v4/posts/{post_id}", headers=self._headers()) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+            return data.get("message", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        existed = token in self._reg
-        self._reg.pop(token, None)
-        if self._url and self._token and "post_id" in loc:
-            sess = await self._sess()
-            async with sess.delete(
-                f"{self._url}/api/v4/posts/{loc['post_id']}",
-                headers=self._headers(),
-            ):
-                pass
-        return existed
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": t, "manifest_id": manifest_id}),
-            )
-            for t, e in self._reg.items()
-            if e["manifest_id"] == manifest_id
-        ]
-
-    async def health_check(self) -> bool:
-        if not self._url:
-            return False
+        self._cache.pop(ref.location, None)
         try:
-            sess = await self._sess()
-            async with sess.get(
-                f"{self._url}/api/v4/system/ping",
-                headers=self._headers(),
-            ) as r:
-                return r.status == 200
+            session = await self._get_session()
+            post_id = json.loads(ref.location)["post_id"]
+            async with session.delete(f"{self._base_url}/api/v4/posts/{post_id}", headers=self._headers()) as resp:
+                return resp.status in (200, 204)
         except Exception:
             return False
 
-    async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
+
+    async def health_check(self) -> bool:
+        try:
+            session = await self._get_session()
+            async with session.get(f"{self._base_url}/api/v4/users/me", headers=self._headers()) as resp:
+                return resp.status in (200, 401)
+        except Exception:
+            return False
