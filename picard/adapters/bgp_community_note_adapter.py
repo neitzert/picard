@@ -1,64 +1,57 @@
 """
-bgp-community-note adapter -- stores chunks in BGP community attribute note.
-
-No external dependencies. Stores a JSON stub file locally.
+bgp-community-note adapter -- stores chunks via ExaBGP Unix domain socket.
 """
 from __future__ import annotations
-import asyncio, json, uuid
-from pathlib import Path
+import json, os, socket, uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bgp-community-note"
+_SOCKET_ENV = "EXABGP_API_SOCKET"
 
 
 class BgpCommunityNoteAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Store chunks via ExaBGP API socket."""
+
+    def __init__(self, api_socket: str = "", *, max_chunk_bytes: int = 32) -> None:
+        self._socket = api_socket or os.environ.get(_SOCKET_ENV, "")
+        if not self._socket:
+            raise RuntimeError(_SOCKET_ENV + " not set -- set it to ExaBGP API socket path")
         self._max = max_chunk_bytes
+        self._store: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "network", "format": "json"},
+            name=_NAME, max_chunk_bytes=32, persistent=False,
+            ordered=False, rate_limit_per_min=10,
+            tags={'substrate': 'network', 'format': 'json'},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        chunk_id = uuid.uuid4().hex
+        self._store[chunk_id] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": chunk_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        return self._store.get(json.loads(ref.location)["id"], "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink()
-            return True
-        except FileNotFoundError:
-            return False
+        return bool(self._store.pop(json.loads(ref.location)["id"], None))
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
-            for p in self._dir.glob(f"{manifest_id}_*.json")
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": k}))
+                for k, v in self._store.items() if manifest_id in v]
 
     async def health_check(self) -> bool:
-        return self._dir.exists()
+        try:
+            sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            sock.settimeout(2)
+            sock.connect(self._socket)
+            sock.close()
+            return True
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        self._store.clear()

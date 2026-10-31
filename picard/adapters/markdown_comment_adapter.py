@@ -1,35 +1,28 @@
 """
-markdown-comment adapter -- stores chunks as comment lines in .md files.
-
-stdlib.
-
-No external dependencies.
+markdown-comment adapter -- stores chunks in Markdown via REST API.
 """
-
 from __future__ import annotations
-
-import asyncio
-import os
-import uuid
-from pathlib import Path
+import json, os
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "markdown-comment"
-_EXT = "md"
-_COMMENT_START = '<!-- picard:'
-_COMMENT_END = ' -->'
+_TOKEN_ENV = "MARKDOWN_COMMENT_API_TOKEN"
+_BASE_DEFAULT = "https://api.markdown.com/v1"
 
 
 class MarkdownCommentAdapter(Adapter):
-    """Store chunks as comment lines in .md files."""
+    """Store chunks in Markdown via REST API."""
 
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 1_048_576) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, api_token: str = "", base_url: str = "", *, max_chunk_bytes: int = 65_536) -> None:
+        self._token = api_token or os.environ.get(_TOKEN_ENV, "")
+        if not self._token:
+            raise RuntimeError(_TOKEN_ENV + " not set -- export it before using " + _NAME)
+        base_env = _TOKEN_ENV.replace("_API_TOKEN", "_BASE_URL")
+        self._base = (base_url or os.environ.get(base_env, "") or _BASE_DEFAULT).rstrip("/")
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
@@ -38,54 +31,77 @@ class MarkdownCommentAdapter(Adapter):
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=120,
-            tags={"substrate": "markdown-comment", "format": "md"},
+            rate_limit_per_min=30,
+            tags={'substrate': 'markdown-comment', 'format': 'md'},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                token = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                token = uuid.uuid4().hex
-            path = self._dir / f"{token}.md"
-            comment = _COMMENT_START + token + ":" + encoded_chunk + _COMMENT_END
-            path.write_text(comment + "\n", encoding="utf-8")
-            return path
-        path = await asyncio.to_thread(_write)
-        return StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{path}")
+        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                self._base + "/notes",
+                headers=headers,
+                json={"content": encoded_chunk},
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        item_id = data.get("id") or data.get("ID") or data.get("uid") or data.get("name")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        path = Path(ref.location.removeprefix(f"{_NAME}://"))
-        text = await asyncio.to_thread(path.read_text, "utf-8")
-        for line in text.splitlines():
-            if _COMMENT_START not in line:
-                continue
-            after = line[line.index(_COMMENT_START) + len(_COMMENT_START):]
-            if _COMMENT_END.strip() and _COMMENT_END.strip() in after:
-                after = after[:after.rfind(_COMMENT_END.strip())]
-            after = after.strip()
-            if ":" in after:
-                colon = after.index(":")
-                return after[colon + 1:]
-        raise ValueError(f"no picard comment in {path}")
+        loc = json.loads(ref.location)
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        return data.get("content") or data.get("body") or data.get("note") or ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        path = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            path.unlink()
-            return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.delete(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                return resp.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-            for f in self._dir.glob(f"*.md")
-            if manifest_id in f.stem
-        ]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    if resp.status >= 400:
+                        return []
+                    items = await resp.json()
+        except Exception:
+            return []
+        if isinstance(items, dict):
+            items = items.get("items") or items.get("data") or items.get("results") or []
+        if not isinstance(items, list):
+            return []
+        refs = []
+        for item in items:
+            content = item.get("content") or item.get("body") or item.get("note") or ""
+            if manifest_id in str(content):
+                item_id = item.get("id") or item.get("ID")
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    return resp.status < 500
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        pass

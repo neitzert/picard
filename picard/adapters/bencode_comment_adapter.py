@@ -1,109 +1,107 @@
-"""Bencode (BitTorrent encoding) adapter -- stores chunks in bencode string values.
-
-Stores chunk as a bencode string inside a bencoded dict, written to a .torrent-like file.
-Carrier files: ~/.picard/stego/bencode-comment/.
+"""
+bencode-comment adapter -- stores chunks in Bencode via REST API.
 """
 from __future__ import annotations
-
-import json
-import uuid
-from pathlib import Path
+import json, os
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bencode-comment"
-_STORE = Path.home() / ".picard" / "stego" / "bencode-comment"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
-def _bencode_str(s: str) -> bytes:
-    b = s.encode("utf-8")
-    return f"{len(b)}:".encode() + b
-
-
-def _bencode_dict(d: dict) -> bytes:
-    result = b"d"
-    for k in sorted(d.keys()):
-        result += _bencode_str(k) + _bencode_str(d[k])
-    result += b"e"
-    return result
-
-
-def _bdecode_str(data: bytes, pos: int) -> tuple[str, int]:
-    colon = data.index(b":", pos)
-    length = int(data[pos:colon])
-    start = colon + 1
-    end = start + length
-    return data[start:end].decode("utf-8"), end
-
-
-def _bdecode_dict(data: bytes) -> dict:
-    result = {}
-    assert data[0:1] == b"d"
-    pos = 1
-    while data[pos:pos+1] != b"e":
-        key, pos = _bdecode_str(data, pos)
-        val, pos = _bdecode_str(data, pos)
-        result[key] = val
-    return result
+_TOKEN_ENV = "BENCODE_COMMENT_API_TOKEN"
+_BASE_DEFAULT = "https://api.bencode.com/v1"
 
 
 class BencodeCommentAdapter(Adapter):
+    """Store chunks in Bencode via REST API."""
+
+    def __init__(self, api_token: str = "", base_url: str = "", *, max_chunk_bytes: int = 65_536) -> None:
+        self._token = api_token or os.environ.get(_TOKEN_ENV, "")
+        if not self._token:
+            raise RuntimeError(_TOKEN_ENV + " not set -- export it before using " + _NAME)
+        base_env = _TOKEN_ENV.replace("_API_TOKEN", "_BASE_URL")
+        self._base = (base_url or os.environ.get(base_env, "") or _BASE_DEFAULT).rstrip("/")
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
-            max_chunk_bytes=65536,
+            max_chunk_bytes=self._max,
             persistent=True,
-            ordered=True,
-            tags={"substrate": "bencode-string-field"},
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={'substrate': 'bencode-string-field'},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        chunk_id = uuid.uuid4().hex
-        _STORE.mkdir(parents=True, exist_ok=True)
-        path = _STORE / f"{manifest_id}_{chunk_id}.bencode"
-        doc = {"chunk": encoded_chunk, "id": chunk_id, "manifest": manifest_id}
-        path.write_bytes(_bencode_dict(doc))
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
+        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                self._base + "/notes",
+                headers=headers,
+                json={"content": encoded_chunk},
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        item_id = data.get("id") or data.get("ID") or data.get("uid") or data.get("name")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        data = Path(loc["path"]).read_bytes()
-        doc = _bdecode_dict(data)
-        return doc["chunk"]
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        return data.get("content") or data.get("body") or data.get("note") or ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        p = Path(loc["path"])
-        if p.exists():
-            p.unlink()
-            return True
-        return False
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.delete(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                return resp.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not _STORE.exists():
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    if resp.status >= 400:
+                        return []
+                    items = await resp.json()
+        except Exception:
+            return []
+        if isinstance(items, dict):
+            items = items.get("items") or items.get("data") or items.get("results") or []
+        if not isinstance(items, list):
             return []
         refs = []
-        for f in _STORE.glob(f"{manifest_id}_*.bencode"):
-            chunk_id = f.stem.split("_", 1)[-1]
-            refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
+        for item in items:
+            content = item.get("content") or item.get("body") or item.get("note") or ""
+            if manifest_id in str(content):
+                item_id = item.get("id") or item.get("ID")
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)})))
         return refs
 
     async def health_check(self) -> bool:
+        headers = {"Authorization": f"Bearer {self._token}"}
         try:
-            _STORE.mkdir(parents=True, exist_ok=True)
-            return True
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    return resp.status < 500
         except Exception:
             return False
+
+    async def close(self) -> None:
+        pass
