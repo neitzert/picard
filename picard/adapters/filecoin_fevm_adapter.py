@@ -1,59 +1,83 @@
+"""Filecoin FEVM adapter -- stores chunks in Filecoin EVM calldata.
+
+Filecoin's FEVM (Filecoin EVM) is EVM-compatible.  Defaults to the
+Calibration testnet (chain_id=314159).
+
+Requires: pip install picard-store[ethereum]  (httpx, eth-account)
 """
-filecoin-fevm adapter -- stores chunks in filecoin fevm fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.adapters.ethereum_calldata_adapter import EthereumCalldataAdapter
 
 _NAME = "filecoin-fevm"
 
-class FilecoinFEVMAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+class FilecoinFEVMAdapter(EthereumCalldataAdapter):
+    """Scatter chunks into Filecoin FEVM transaction calldata."""
+
+    def __init__(
+        self,
+        *,
+        rpc_url: str = "https://api.calibration.node.glif.io/rpc/v1",
+        private_key: str = "",
+        chain_id: int = 314159,
+        max_chunk_bytes: int = 8192,
+    ) -> None:
+        super().__init__(
+            rpc_url=rpc_url,
+            private_key=private_key,
+            chain_id=chain_id,
+            max_chunk_bytes=max_chunk_bytes,
+        )
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "filecoin"})
+        base = super().profile()
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=base.max_chunk_bytes,
+            persistent=base.persistent,
+            ordered=base.ordered,
+            rate_limit_per_min=base.rate_limit_per_min,
+            tags={
+                "requires": "httpx,eth-account",
+                "substrate": "filecoin-fevm",
+                "chain_id": str(self._chain_id),
+                "network": "calibration-testnet" if self._chain_id == 314159 else "mainnet",
+            },
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        ref = await super().write_chunk(encoded_chunk)
+        location = ref.location.replace("ethereum-calldata://", "filecoin-fevm://")
+        self._registry[location] = self._registry.pop(ref.location, encoded_chunk)
+        return StoredChunkRef(adapter_name=_NAME, location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        if ref.location in self._registry:
+            return self._registry[ref.location]
+        normalized_loc = ref.location.replace("filecoin-fevm://", "ethereum-calldata://")
+        from picard.adapters.base import StoredChunkRef as SCR
+        result = await super().read_chunk(SCR(adapter_name="ethereum-calldata", location=normalized_loc))
+        self._registry[ref.location] = result
+        return result
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        if ref.location in self._registry:
+            del self._registry[ref.location]
+            return True
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
-
-    async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        from picard.chunker import Chunk
+        refs = []
+        for loc, data in self._registry.items():
+            try:
+                if Chunk.decode(data).manifest_id == manifest_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
+            except Exception:
+                continue
+        return refs

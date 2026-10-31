@@ -1,59 +1,124 @@
-"""
-postgresql adapter -- stores chunks in postgresql fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""PostgreSQL adapter — stores chunks as rows in a PostgreSQL table.
 
-_NAME = "postgresql"
+Each chunk becomes a row with its encoded data in a TEXT column.
+
+Requires: pip install picard-store[postgresql]  (asyncpg)
+"""
+
+from __future__ import annotations
+
+import re
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
+_VALID_TABLE_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]{0,62}$")
+
 
 class PostgresqlAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into PostgreSQL rows."""
+
+    def __init__(
+        self,
+        dsn: str,
+        *,
+        table: str = "picard_chunks",
+        max_chunk_bytes: int = 100_000_000,
+    ) -> None:
+        if not _VALID_TABLE_RE.match(table):
+            raise ValueError(f"invalid table name: {table!r}")
+        self._dsn = dsn
+        self._table = table
         self._max = max_chunk_bytes
+        self._pool: object | None = None
+
+    async def _ensure_pool(self):
+        if self._pool is not None:
+            return self._pool
+        import asyncpg
+
+        self._pool = await asyncpg.create_pool(self._dsn)
+        async with self._pool.acquire() as conn:
+            await conn.execute(f"""
+                CREATE TABLE IF NOT EXISTS {self._table} (
+                    id TEXT PRIMARY KEY,
+                    manifest_id TEXT NOT NULL,
+                    data TEXT NOT NULL,
+                    created_at TIMESTAMPTZ DEFAULT NOW()
+                )
+            """)
+        return self._pool
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "postgresql"})
+        return AdapterProfile(
+            name="postgresql",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=5000,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        pool = await self._ensure_pool()
+        chunk = Chunk.decode(encoded_chunk)
+        row_id = uuid.uuid4().hex
+        async with pool.acquire() as conn:
+            await conn.execute(
+                f"INSERT INTO {self._table} (id, manifest_id, data) "
+                f"VALUES ($1, $2, $3)",
+                row_id,
+                chunk.manifest_id,
+                encoded_chunk,
+            )
+        return StoredChunkRef(adapter_name="postgresql", location=row_id)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        pool = await self._ensure_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                f"SELECT data FROM {self._table} WHERE id = $1",
+                ref.location,
+            )
+        if row is None:
+            raise ValueError(f"chunk not found: {ref.location}")
+        return row["data"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        pool = await self._ensure_pool()
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            async with pool.acquire() as conn:
+                result = await conn.execute(
+                    f"DELETE FROM {self._table} WHERE id = $1",
+                    ref.location,
+                )
+                return result == "DELETE 1"
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
-
-    async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        pool = await self._ensure_pool()
+        async with pool.acquire() as conn:
+            rows = await conn.fetch(
+                f"SELECT id FROM {self._table} WHERE manifest_id = $1",
+                manifest_id,
+            )
+        return [
+            StoredChunkRef(adapter_name="postgresql", location=row["id"])
+            for row in rows
+        ]
 
     async def close(self) -> None:
-        pass
+        if self._pool is not None:
+            await self._pool.close()
+            self._pool = None
+
+    async def health_check(self) -> bool:
+        try:
+            pool = await self._ensure_pool()
+            async with pool.acquire() as conn:
+                await conn.fetchval("SELECT 1")
+            return True
+        except Exception:
+            return False

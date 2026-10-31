@@ -1,59 +1,113 @@
-"""
-consul adapter -- stores chunks in consul fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Consul KV adapter — stores chunks as key-value entries in Consul.
 
-_NAME = "consul"
+Each chunk becomes a KV entry under a configurable prefix, keyed by
+manifest/block/chunk identity.
+
+Requires: pip install picard-store[consul]  (just httpx)
+"""
+
+from __future__ import annotations
+
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class ConsulAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Consul KV store."""
+
+    def __init__(
+        self,
+        *,
+        endpoint: str = "http://localhost:8500",
+        prefix: str = "picard/",
+        token: str | None = None,
+        max_chunk_bytes: int = 500_000,
+    ) -> None:
+        self._endpoint = endpoint.rstrip("/")
+        self._prefix = prefix
+        self._token = token
         self._max = max_chunk_bytes
+        self._client: object | None = None
+
+    async def _ensure_client(self):
+        if self._client is not None:
+            return self._client
+        import httpx
+
+        headers: dict[str, str] = {}
+        if self._token:
+            headers["X-Consul-Token"] = self._token
+        self._client = httpx.AsyncClient(headers=headers, timeout=30.0)
+        return self._client
+
+    def _key(self, manifest_id: str, block: int, chunk_index: int) -> str:
+        return f"{self._prefix}{manifest_id}/b{block}_c{chunk_index}"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "consul"})
+        return AdapterProfile(
+            name="consul",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=1000,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        client = await self._ensure_client()
+        chunk = Chunk.decode(encoded_chunk)
+        key = self._key(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
+        await client.put(
+            f"{self._endpoint}/v1/kv/{key}",
+            content=encoded_chunk.encode(),
+        )
+        return StoredChunkRef(adapter_name="consul", location=key)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        client = await self._ensure_client()
+        resp = await client.get(
+            f"{self._endpoint}/v1/kv/{ref.location}",
+            params={"raw": "true"},
+        )
+        resp.raise_for_status()
+        return resp.text
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        client = await self._ensure_client()
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            resp = await client.delete(
+                f"{self._endpoint}/v1/kv/{ref.location}"
+            )
+            return resp.status_code == 200
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        client = await self._ensure_client()
+        prefix = f"{self._prefix}{manifest_id}/"
+        resp = await client.get(
+            f"{self._endpoint}/v1/kv/{prefix}",
+            params={"keys": "true"},
+        )
+        if resp.status_code == 404:
+            return []
+        resp.raise_for_status()
+        keys = resp.json()
+        return [
+            StoredChunkRef(adapter_name="consul", location=k)
+            for k in keys
+            if k.startswith(prefix)
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            client = await self._ensure_client()
+            resp = await client.get(f"{self._endpoint}/v1/status/leader")
+            return resp.status_code == 200 and len(resp.text) > 0
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._client is not None:
+            await self._client.aclose()

@@ -1,59 +1,133 @@
-"""
-dynamodb adapter -- stores chunks in dynamodb fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""DynamoDB adapter — stores chunks as items in a DynamoDB table.
 
-_NAME = "dynamodb"
+Each chunk becomes an item with composite key (pk=manifest, sk=block/chunk).
+
+Requires: pip install picard-store[dynamodb]  (boto3)
+"""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
+
+def _pack_location(pk: str, sk: str) -> str:
+    return f"{pk}|{sk}"
+
+
+def _unpack_location(location: str) -> tuple[str, str]:
+    pk, sk = location.split("|", 1)
+    return pk, sk
+
 
 class DynamoDbAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into DynamoDB items."""
+
+    def __init__(
+        self,
+        *,
+        table_name: str = "picard-chunks",
+        region: str = "us-east-1",
+        aws_access_key_id: str | None = None,
+        aws_secret_access_key: str | None = None,
+        max_chunk_bytes: int = 400_000,
+    ) -> None:
+        self._table_name = table_name
+        self._region = region
+        self._access_key = aws_access_key_id
+        self._secret_key = aws_secret_access_key
         self._max = max_chunk_bytes
+        self._table: object | None = None
+
+    def _ensure_table(self):
+        if self._table is not None:
+            return self._table
+        import boto3
+
+        kwargs: dict = {"region_name": self._region}
+        if self._access_key:
+            kwargs["aws_access_key_id"] = self._access_key
+            kwargs["aws_secret_access_key"] = self._secret_key
+        dynamodb = boto3.resource("dynamodb", **kwargs)
+        self._table = dynamodb.Table(self._table_name)
+        return self._table
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "protocol", "provider": "dynamodb"})
+        return AdapterProfile(
+            name="dynamodb",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=2000,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        table = self._ensure_table()
+        chunk = Chunk.decode(encoded_chunk)
+        pk = f"PCHK#{chunk.manifest_id}"
+        sk = f"b{chunk.block_index}#c{chunk.chunk_index}"
+
+        def _put():
+            table.put_item(Item={"pk": pk, "sk": sk, "data": encoded_chunk})
+
+        await asyncio.to_thread(_put)
+        return StoredChunkRef(
+            adapter_name="dynamodb", location=_pack_location(pk, sk)
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        table = self._ensure_table()
+        pk, sk = _unpack_location(ref.location)
+
+        def _get():
+            resp = table.get_item(Key={"pk": pk, "sk": sk})
+            item = resp.get("Item")
+            if item is None:
+                raise ValueError(f"chunk not found: {ref.location}")
+            return item["data"]
+
+        return await asyncio.to_thread(_get)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        table = self._ensure_table()
+        pk, sk = _unpack_location(ref.location)
+
+        def _delete():
+            try:
+                table.delete_item(Key={"pk": pk, "sk": sk})
+                return True
+            except Exception:
+                return False
+
+        return await asyncio.to_thread(_delete)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        table = self._ensure_table()
+        pk = f"PCHK#{manifest_id}"
+
+        def _query():
+            from boto3.dynamodb.conditions import Key
+
+            resp = table.query(
+                KeyConditionExpression=Key("pk").eq(pk),
+            )
+            return [
+                StoredChunkRef(
+                    adapter_name="dynamodb",
+                    location=_pack_location(item["pk"], item["sk"]),
+                )
+                for item in resp.get("Items", [])
+            ]
+
+        return await asyncio.to_thread(_query)
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            table = self._ensure_table()
+            await asyncio.to_thread(lambda: table.table_status)
+            return True
+        except Exception:
+            return False

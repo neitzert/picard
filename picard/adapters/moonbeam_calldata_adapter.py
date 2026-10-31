@@ -1,59 +1,116 @@
 """
-moonbeam-calldata adapter -- stores chunks in moonbeam calldata fields.
+Moonbeam adapter -- stores chunks in L2 transaction calldata.
+
+Each chunk is sent as calldata in a self-referencing transaction on
+Moonbeam.  Reads are free via eth_getTransactionByHash.
 """
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "moonbeam-calldata"
 
 class MoonbeamCalldataAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Moonbeam transaction calldata."""
+
+    NAME = "moonbeam-calldata"
+    DEFAULT_RPC = "https://rpc.api.moonbeam.network"
+    CHAIN_ID = 1284
+
+    def __init__(
+        self,
+        rpc_url: str = DEFAULT_RPC,
+        private_key: str = "",
+        *,
+        chain_id: int = CHAIN_ID,
+        max_chunk_bytes: int = 32_768,
+    ) -> None:
+        self._rpc_url = rpc_url
+        self._private_key = private_key
+        self._chain_id = chain_id
         self._max = max_chunk_bytes
+        self._session = None
+
+    async def _ensure_session(self):
+        if self._session is None:
+            import aiohttp
+            self._session = aiohttp.ClientSession()
+        return self._session
+
+    async def _rpc(self, method: str, params: list) -> dict:
+        session = await self._ensure_session()
+        payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+        async with session.post(self._rpc_url, json=payload) as resp:
+            return await resp.json()
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "moonbeam"})
+        return AdapterProfile(
+            name=self.NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"chain": "moonbeam", "chain_id": str(self.CHAIN_ID)},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        from eth_account import Account
+
+        acct = Account.from_key(self._private_key)
+        nonce = int(
+            (await self._rpc("eth_getTransactionCount", [acct.address, "pending"]))
+            .get("result", "0x0"), 16
+        )
+        gas_price = int(
+            (await self._rpc("eth_gasPrice", [])).get("result", "0x3b9aca00"), 16
+        )
+        calldata = "0x" + encoded_chunk.encode().hex()
+        tx = {
+            "chainId": self._chain_id,
+            "nonce": nonce,
+            "maxFeePerGas": gas_price * 2,
+            "maxPriorityFeePerGas": gas_price,
+            "gas": 50_000 + len(encoded_chunk) * 68,
+            "to": acct.address,
+            "value": 0,
+            "data": calldata,
+        }
+        signed = acct.sign_transaction(tx)
+        result = await self._rpc("eth_sendRawTransaction", ["0x" + signed.raw_transaction.hex()])
+        tx_hash = result.get("result", "")
+        if not tx_hash:
+            raise RuntimeError(f"eth_sendRawTransaction failed: {result}")
+        return StoredChunkRef(adapter_name=self.NAME, location=f"{self.NAME}://{tx_hash}")
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        tx_hash = ref.location.split("://", 1)[-1]
+        result = await self._rpc("eth_getTransactionByHash", [tx_hash])
+        tx = result.get("result")
+        if not tx:
+            raise ValueError(f"transaction not found: {tx_hash}")
+        input_data = tx.get("input", "0x")
+        if input_data == "0x" or len(input_data) <= 2:
+            raise ValueError(f"no calldata in tx {tx_hash}")
+        return bytes.fromhex(input_data[2:]).decode()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            result = await self._rpc("eth_blockNumber", [])
+            return "result" in result
+        except Exception:
+            return False
+
+    async def capacity(self) -> dict[str, int | None]:
+        return {"used_bytes": None, "free_bytes": None, "total_bytes": None, "chunk_count": None}
 
     async def close(self) -> None:
-        pass
+        if self._session is not None:
+            await self._session.close()

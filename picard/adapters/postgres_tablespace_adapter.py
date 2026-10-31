@@ -1,59 +1,143 @@
-"""
-postgres-tablespace adapter -- stores chunks in postgres tablespace fields.
+"""PostgreSQL event-trigger comment adapter -- stores chunks in event trigger COMMENTs.
+
+Each write_chunk creates an event trigger (picard_{token}) with a stub handler
+function and stores the encoded chunk as its COMMENT. Event triggers live in
+pg_event_trigger.
+
+Requires: pip install asyncpg
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import re
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "postgres-tablespace"
+_EVT_RE = re.compile(r"^picard_[0-9a-f]{16}$")
+_HANDLER_FN = "picard_evt_noop"
+
+
+def _manifest_id(chunk: str) -> str:
+    try:
+        parts = chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
 
 class PostgresTablespaceAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Stores chunks as COMMENTs on PostgreSQL event triggers."""
+
+    def __init__(self, *, host: str = "127.0.0.1", port: int = 5432,
+                 user: str = "postgres", password: str = "",
+                 db: str = "picard") -> None:
+        self._host = host
+        self._port = port
+        self._user = user
+        self._password = password
+        self._db = db
+        self._pool = None
+        self._reg: dict[str, str] = {}
+
+    async def _get_pool(self):
+        if self._pool is None:
+            import asyncpg
+            dsn = (f"postgresql://{self._user}:{self._password}"
+                   f"@{self._host}:{self._port}/{self._db}")
+            self._pool = await asyncpg.create_pool(dsn, min_size=1, max_size=5)
+            async with self._pool.acquire() as conn:
+                await conn.execute(
+                    f"CREATE OR REPLACE FUNCTION {_HANDLER_FN}() "
+                    f"RETURNS event_trigger LANGUAGE plpgsql AS "
+                    f"$$BEGIN END;$$"
+                )
+        return self._pool
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "postgres"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=1_000_000,
+            persistent=True,
+            ordered=False,
+            tags={"requires": "asyncpg", "substrate": "postgres-event-trigger-comment"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        token = uuid.uuid4().hex[:16]
+        evt_name = f"picard_{token}"
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(
+                f"CREATE EVENT TRIGGER {evt_name} ON ddl_command_end "
+                f"EXECUTE FUNCTION {_HANDLER_FN}()"
+            )
+            await conn.execute(
+                f"COMMENT ON EVENT TRIGGER {evt_name} IS "
+                f"$picard${encoded_chunk}$picard$"
+            )
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME,
+                              location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        token = json.loads(ref.location)["token"]
+        if token in self._reg:
+            return self._reg[token]
+        evt_name = f"picard_{token}"
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                "SELECT obj_description(oid, 'pg_event_trigger') AS c "
+                "FROM pg_event_trigger WHERE evtname = $1",
+                evt_name,
+            )
+        if not row or row["c"] is None:
+            raise KeyError(f"postgres-tablespace chunk not found: {token}")
+        return row["c"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        token = json.loads(ref.location)["token"]
+        self._reg.pop(token, None)
+        evt_name = f"picard_{token}"
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(f"DROP EVENT TRIGGER IF EXISTS {evt_name}")
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT evtname, obj_description(oid, 'pg_event_trigger') AS c "
+                "FROM pg_event_trigger WHERE evtname LIKE 'picard_%'"
+            )
+        refs = []
+        for row in rows:
+            if not _EVT_RE.match(row["evtname"]):
+                continue
+            comment = row["c"] or ""
+            if _manifest_id(comment) == manifest_id:
+                token = row["evtname"][len("picard_"):]
+                refs.append(StoredChunkRef(adapter_name=_NAME,
+                                           location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            pool = await self._get_pool()
+            async with pool.acquire() as conn:
+                await conn.fetchval("SELECT 1")
+            return True
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        self._reg.clear()
+        if self._pool is not None:
+            await self._pool.close()
+            self._pool = None

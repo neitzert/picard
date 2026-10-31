@@ -1,59 +1,111 @@
+"""TOML adapter — stores chunks in a TOML config file.
+
+Each chunk becomes a table entry keyed by its UUID.
+Uses the stdlib tomllib for reading (Python 3.11+) and
+a simple serialiser for writing.
+
+Supports file persistence when file_path is provided.
 """
-toml adapter -- stores chunks in toml fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
+
+import uuid
 from pathlib import Path
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "toml"
 
 class TOMLAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into TOML table entries."""
+
+    def __init__(
+        self,
+        *,
+        file_path: str | None = None,
+        max_chunk_bytes: int = 8192,
+    ) -> None:
         self._max = max_chunk_bytes
+        self._file_path = Path(file_path) if file_path else None
+        self._cache: dict[str, str] = {}
+        if self._file_path and self._file_path.exists():
+            self._load_from_file()
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "toml"})
+        return AdapterProfile(
+            name="toml",
+            max_chunk_bytes=self._max,
+            persistent=self._file_path is not None,
+            ordered=True,
+            rate_limit_per_min=120,
+        )
+
+    def _build_toml(self) -> str:
+        lines = ['[picard]\n']
+        for loc, data in self._cache.items():
+            key = loc.rsplit("/", 1)[-1]
+            escaped = data.replace("\\", "\\\\").replace('"', '\\"')
+            lines.append(f'[picard.chunks."{key}"]\n')
+            lines.append(f'data = "{escaped}"\n\n')
+        return "".join(lines)
+
+    def _flush(self) -> None:
+        if self._file_path is None:
+            return
+        self._file_path.parent.mkdir(parents=True, exist_ok=True)
+        self._file_path.write_text(self._build_toml(), encoding="utf-8")
+
+    def _load_from_file(self) -> None:
+        import tomllib
+
+        try:
+            raw = self._file_path.read_bytes()
+            data = tomllib.loads(raw.decode("utf-8"))
+            chunks = data.get("picard", {}).get("chunks", {})
+            for key, entry in chunks.items():
+                loc = f"toml://chunks/{key}"
+                self._cache[loc] = entry.get("data", "") if isinstance(entry, dict) else str(entry)
+        except Exception:
+            pass
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        chunk_id = uuid.uuid4().hex[:12]
+        location = f"toml://chunks/{chunk_id}"
+        self._cache[location] = encoded_chunk
+        self._flush()
+        return StoredChunkRef(adapter_name="toml", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        if ref.location in self._cache:
+            return self._cache[ref.location]
+        if self._file_path and self._file_path.exists():
+            self._load_from_file()
+            if ref.location in self._cache:
+                return self._cache[ref.location]
+        raise KeyError(f"chunk not found: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        existed = self._cache.pop(ref.location, None) is not None
+        if existed:
+            self._flush()
+        return existed
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return [
+            StoredChunkRef(adapter_name="toml", location=loc)
+            for loc in self._cache
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        if self._file_path:
+            return self._file_path.parent.exists()
+        return True
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._cache),
+        }

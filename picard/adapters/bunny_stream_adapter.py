@@ -1,59 +1,129 @@
-"""
-bunny-stream adapter -- stores chunks in bunny stream fields.
+"""bunny-stream adapter -- stores chunks in Bunny.net Stream video title/caption.
+
+Requires: aiohttp
+Credentials: BUNNYNET_API_KEY, BUNNYNET_LIBRARY_ID
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import os
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bunny-stream"
+_BASE = "https://video.bunnycdn.com/library"
+
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
 
 class BunnyStreamAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Store chunks embedded in Bunny.net Stream video titles."""
+
+    def __init__(
+        self,
+        *,
+        api_key: str = "",
+        library_id: str = "",
+    ) -> None:
+        self._key = api_key or os.getenv("BUNNYNET_API_KEY", "")
+        self._lib = library_id or os.getenv("BUNNYNET_LIBRARY_ID", "")
+
+    def _headers(self) -> dict:
+        return {"AccessKey": self._key, "Content-Type": "application/json"}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "bunny"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=500,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=60,
+            tags={"substrate": "bunny-stream", "type": "cdn-video"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import aiohttp
+
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+        title = f"picard:{manifest_id}:{encoded_chunk}"
+        url = f"{_BASE}/{self._lib}/videos"
+        body = {"title": title}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(url, json=body, headers=self._headers()) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        video_id = data["guid"]
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"video_id": video_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        import aiohttp
+
+        video_id = json.loads(ref.location)["video_id"]
+        url = f"{_BASE}/{self._lib}/videos/{video_id}"
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, headers=self._headers()) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        title = data.get("title", "")
+        parts = title.split(":", 2)
+        if len(parts) == 3 and parts[0] == "picard":
+            return parts[2]
+        raise ValueError(f"unexpected title format for video {video_id}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        import aiohttp
+
+        video_id = json.loads(ref.location)["video_id"]
+        url = f"{_BASE}/{self._lib}/videos/{video_id}"
+        async with aiohttp.ClientSession() as session:
+            async with session.delete(url, headers=self._headers()) as resp:
+                return resp.status in (200, 204)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        import aiohttp
+
+        refs = []
+        page = 1
+        search = f"picard:{manifest_id}:"
+        async with aiohttp.ClientSession() as session:
+            while True:
+                url = f"{_BASE}/{self._lib}/videos"
+                params = {"page": page, "itemsPerPage": 100, "search": search}
+                async with session.get(url, params=params, headers=self._headers()) as resp:
+                    resp.raise_for_status()
+                    data = await resp.json()
+                items = data.get("items", [])
+                for item in items:
+                    if item.get("title", "").startswith(search):
+                        refs.append(
+                            StoredChunkRef(
+                                adapter_name=_NAME,
+                                location=json.dumps({"video_id": item["guid"]}),
+                            )
+                        )
+                if len(items) < 100:
+                    break
+                page += 1
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            import aiohttp
 
-    async def close(self) -> None:
-        pass
+            url = f"{_BASE}/{self._lib}/videos"
+            params = {"page": 1, "itemsPerPage": 1}
+            async with aiohttp.ClientSession() as session:
+                async with session.get(url, params=params, headers=self._headers()) as resp:
+                    return resp.status == 200
+        except Exception:
+            return False

@@ -1,59 +1,157 @@
-"""
-mlflow-param adapter -- stores chunks in mlflow param fields.
+"""MLflow tracking adapter -- stores chunks as run parameters.
+
+Uses a local or remote MLflow tracking server. No credentials needed
+for a local file-based store (the default).
+
+Requires: mlflow
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mlflow-param"
 
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
+
 class MlflowParamAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(
+        self,
+        *,
+        tracking_uri: str = "",
+        experiment_name: str = "picard-chunks",
+    ) -> None:
+        self._tracking_uri = tracking_uri
+        self._experiment_name = experiment_name
+        self._reg: dict[str, tuple[str, str]] = {}  # token -> (run_id, encoded_chunk)
+
+    def _client(self):
+        import mlflow
+        if self._tracking_uri:
+            mlflow.set_tracking_uri(self._tracking_uri)
+        from mlflow.tracking import MlflowClient
+        return MlflowClient()
+
+    def _ensure_experiment(self) -> str:
+        import mlflow
+        if self._tracking_uri:
+            mlflow.set_tracking_uri(self._tracking_uri)
+        exp = mlflow.get_experiment_by_name(self._experiment_name)
+        if exp is None:
+            return mlflow.create_experiment(self._experiment_name)
+        return exp.experiment_id
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "mlflow"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=True,
+            ordered=False,
+            tags={"substrate": "mlflow", "type": "experiment-tracking"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import asyncio
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+
+        def _write():
+            import mlflow
+            if self._tracking_uri:
+                mlflow.set_tracking_uri(self._tracking_uri)
+            exp_id = self._ensure_experiment()
+            client = self._client()
+            run = client.create_run(experiment_id=exp_id)
+            run_id = run.info.run_id
+            client.log_param(run_id, f"picard_{token}", encoded_chunk)
+            client.set_tag(run_id, "picard_manifest", manifest_id)
+            client.set_tag(run_id, "picard_token", token)
+            return run_id
+
+        run_id = await asyncio.to_thread(_write)
+        self._reg[token] = (run_id, encoded_chunk)
+        location = json.dumps({"run_id": run_id, "token": token})
+        return StoredChunkRef(adapter_name=_NAME, location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        import asyncio
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token][1]
+
+        def _read():
+            client = self._client()
+            run = client.get_run(loc["run_id"])
+            return run.data.params.get(f"picard_{token}", "")
+
+        return await asyncio.to_thread(_read)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        import asyncio
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        run_id = loc["run_id"]
+
+        def _delete():
+            client = self._client()
+            client.set_tag(run_id, f"picard_deleted_{token}", "1")
+
+        await asyncio.to_thread(_delete)
+        self._reg.pop(token, None)
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        import asyncio
+
+        def _list():
+            import mlflow
+            if self._tracking_uri:
+                mlflow.set_tracking_uri(self._tracking_uri)
+            runs = mlflow.search_runs(
+                experiment_names=[self._experiment_name],
+                filter_string=f"tags.picard_manifest = '{manifest_id}'",
+                output_format="list",
+            )
+            refs = []
+            for run in runs:
+                token = run.data.tags.get("picard_token", "")
+                if not token:
+                    continue
+                deleted_key = f"picard_deleted_{token}"
+                if deleted_key in run.data.tags:
+                    continue
+                loc = json.dumps({"run_id": run.info.run_id, "token": token})
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
+            return refs
+
+        return await asyncio.to_thread(_list)
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            import asyncio
 
-    async def close(self) -> None:
-        pass
+            def _check():
+                from mlflow.tracking import MlflowClient
+                if self._tracking_uri:
+                    import mlflow
+                    mlflow.set_tracking_uri(self._tracking_uri)
+                MlflowClient().search_experiments(max_results=1)
+
+            await asyncio.to_thread(_check)
+            return True
+        except Exception:
+            return False

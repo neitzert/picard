@@ -1,59 +1,89 @@
-"""
-snapshot-proposal adapter -- stores chunks in snapshot proposal fields.
-"""
+"""Snapshot governance adapter -- stores chunks in proposal body text."""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "snapshot-proposal"
+_API = "https://hub.snapshot.org/graphql"
+
 
 class SnapshotProposalAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Store chunks as Snapshot governance proposal body text."""
+
+    NAME = "snapshot-proposal"
+
+    def __init__(self, snapshot_token: str = "", snapshot_space: str = "") -> None:
+        self._token = snapshot_token
+        self._space = snapshot_space
+        self._session = None
+
+    async def _ensure_session(self):
+        if self._session is None:
+            import aiohttp
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "snapshot"})
+        return AdapterProfile(
+            name=self.NAME,
+            max_chunk_bytes=16_384,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=5,
+            tags={"protocol": "snapshot", "field": "proposal.body"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        session = await self._ensure_session()
+        headers = {"Authorization": f"Bearer {self._token}"}
+        mutation = """
+        mutation CreateProposal($space: String!, $type: String!, $title: String!, $body: String!) {
+          proposal(space: $space, type: $type, title: $title, body: $body) { id }
+        }
+        """
+        payload = {
+            "query": mutation,
+            "variables": {
+                "space": self._space,
+                "type": "single-choice",
+                "title": "PICARD chunk storage",
+                "body": encoded_chunk,
+            },
+        }
+        async with session.post(_API, json=payload, headers=headers) as resp:
+            data = await resp.json()
+        proposal_id = data.get("data", {}).get("proposal", {}).get("id", "")
+        if not proposal_id:
+            raise RuntimeError(f"Snapshot proposal creation failed: {data}")
+        return StoredChunkRef(adapter_name=self.NAME, location=json.dumps({"space": self._space, "id": proposal_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        session = await self._ensure_session()
+        query = """
+        query Proposal($id: String!) { proposal(id: $id) { body } }
+        """
+        async with session.post(_API, json={"query": query, "variables": {"id": loc["id"]}}) as resp:
+            data = await resp.json()
+        return data["data"]["proposal"]["body"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            session = await self._ensure_session()
+            async with session.post(_API, json={"query": "{ space(id: \"yam.eth\") { id } }"}) as resp:
+                return resp.status == 200
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._session is not None:
+            await self._session.close()

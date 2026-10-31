@@ -1,59 +1,85 @@
-"""
-hashnode-post adapter -- stores chunks in hashnode post fields.
-"""
+"""Hashnode adapter -- stores chunks in blog post draft content."""
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+import json
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "hashnode-post"
+_ADAPTER_NAME = "hashnode-post"
+_API_BASE = "https://gql.hashnode.com"
+
 
 class HashnodePostAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, access_token: str = "", publication_id: str = "", max_chunk_bytes: int = 65536) -> None:
+        self._token = access_token
+        self._publication_id = publication_id
         self._max = max_chunk_bytes
+        self._session = None
+
+    async def _sess(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession(headers={"Authorization": self._token, "Content-Type": "application/json"})
+        return self._session
+
+    async def _gql(self, query: str, variables: dict) -> dict:
+        s = await self._sess()
+        async with s.post(_API_BASE, json={"query": query, "variables": variables}) as r:
+            r.raise_for_status()
+            return await r.json()
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "hashnode"})
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, tags={"substrate": "hashnode-graphql"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        data = await self._gql(
+            """mutation CreateDraft($input: CreateDraftInput!) { createDraft(input: $input) { draft { id } } }""",
+            {"input": {"title": f"picard-{token}", "contentMarkdown": encoded_chunk, "publicationId": self._publication_id}}
+        )
+        draft_id = data["data"]["createDraft"]["draft"]["id"]
+        loc = json.dumps({"draft_id": draft_id})
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        data = await self._gql(
+            """query GetDraft($id: ObjectId!) { draft(id: $id) { content { markdown } } }""",
+            {"id": loc["draft_id"]}
+        )
+        return data["data"]["draft"]["content"]["markdown"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        loc = json.loads(ref.location)
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            await self._gql(
+                """mutation DeleteDraft($id: ObjectId!) { deleteDraft(id: $id) { draft { id } } }""",
+                {"id": loc["draft_id"]}
+            )
+            return True
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        data = await self._gql(
+            """query ListDrafts($publicationId: ObjectId!) { publication(id: $publicationId) { drafts(first: 50) { edges { node { id content { markdown } } } } } }""",
+            {"publicationId": self._publication_id}
+        )
+        refs: list[StoredChunkRef] = []
+        for edge in data.get("data", {}).get("publication", {}).get("drafts", {}).get("edges", []):
+            node = edge.get("node", {})
+            content = node.get("content", {}).get("markdown", "")
+            if manifest_id in content:
+                refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"draft_id": node["id"]})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            data = await self._gql("query { me { id } }", {})
+            return "data" in data
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._session and not self._session.closed:
+            await self._session.close()

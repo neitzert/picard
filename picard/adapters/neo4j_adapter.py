@@ -1,59 +1,156 @@
-"""
-neo4j adapter -- stores chunks in neo4j fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Neo4j adapter — stores chunks as graph nodes.
 
-_NAME = "neo4j"
+Each chunk becomes a :Chunk node with key, data, and manifest_id properties.
+
+Requires: pip install picard-store[neo4j]  (neo4j)
+"""
+
+from __future__ import annotations
+
+import asyncio
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class Neo4jAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Neo4j graph nodes."""
+
+    def __init__(
+        self,
+        uri: str = "bolt://localhost:7687",
+        username: str = "neo4j",
+        password: str = "neo4j",
+        database: str = "neo4j",
+        *,
+        max_chunk_bytes: int = 2_097_152,
+    ) -> None:
+        self._uri = uri
+        self._username = username
+        self._password = password
+        self._database = database
         self._max = max_chunk_bytes
+        self._driver = None
+
+    def _get_driver(self):
+        import neo4j
+
+        if self._driver is None:
+            self._driver = neo4j.GraphDatabase.driver(
+                self._uri, auth=(self._username, self._password)
+            )
+        return self._driver
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "neo4j"})
+        return AdapterProfile(
+            name="neo4j",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=1000,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            key = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
+            manifest_id = chunk.manifest_id
+        except ValueError:
+            key = uuid.uuid4().hex
+            manifest_id = ""
+
+        def _write():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                session.run(
+                    "MERGE (c:Chunk {key: $key}) "
+                    "SET c.data = $data, c.manifest_id = $mid",
+                    key=key, data=encoded_chunk, mid=manifest_id,
+                )
+
+        await asyncio.to_thread(_write)
+        loc = f"neo4j://{self._database}/Chunk/{key}"
+        return StoredChunkRef(adapter_name="neo4j", location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        key = ref.location.split("/Chunk/", 1)[-1]
+
+        def _read():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                result = session.run(
+                    "MATCH (c:Chunk {key: $key}) RETURN c.data AS data",
+                    key=key,
+                )
+                record = result.single()
+                if record is None:
+                    raise KeyError(f"chunk not found: {ref.location}")
+                return record["data"]
+
+        return await asyncio.to_thread(_read)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        key = ref.location.split("/Chunk/", 1)[-1]
+
+        def _delete():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                result = session.run(
+                    "MATCH (c:Chunk {key: $key}) DELETE c RETURN count(c) AS cnt",
+                    key=key,
+                )
+                record = result.single()
+                return record["cnt"] > 0
+
+        return await asyncio.to_thread(_delete)
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        def _list():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                result = session.run(
+                    "MATCH (c:Chunk {manifest_id: $mid}) RETURN c.key AS key",
+                    mid=manifest_id,
+                )
+                return [
+                    StoredChunkRef(
+                        adapter_name="neo4j",
+                        location=f"neo4j://{self._database}/Chunk/{record['key']}",
+                    )
+                    for record in result
+                ]
+
+        return await asyncio.to_thread(_list)
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        def _check():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                session.run("RETURN 1")
 
-    async def close(self) -> None:
-        pass
+        try:
+            await asyncio.to_thread(_check)
+            return True
+        except Exception:
+            return False
+
+    async def capacity(self) -> dict[str, int | None]:
+        def _stats():
+            driver = self._get_driver()
+            with driver.session(database=self._database) as session:
+                result = session.run("MATCH (c:Chunk) RETURN count(c) AS cnt")
+                record = result.single()
+                return record["cnt"]
+
+        try:
+            count = await asyncio.to_thread(_stats)
+            return {
+                "used_bytes": None,
+                "free_bytes": None,
+                "total_bytes": None,
+                "chunk_count": count,
+            }
+        except Exception:
+            return {"used_bytes": None, "free_bytes": None, "total_bytes": None, "chunk_count": None}

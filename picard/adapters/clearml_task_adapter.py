@@ -1,59 +1,136 @@
-"""
-clearml-task adapter -- stores chunks in clearml task fields.
+"""ClearML adapter -- stores chunks as task parameters.
+
+Requires: clearml
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "clearml-task"
 
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
+
 class ClearmlTaskAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(
+        self,
+        *,
+        api_host: str = "",
+        api_access_key: str = "",
+        api_secret_key: str = "",
+        project_name: str = "picard-chunks",
+    ) -> None:
+        self._api_host = api_host
+        self._api_access_key = api_access_key
+        self._api_secret_key = api_secret_key
+        self._project_name = project_name
+        self._reg: dict[str, tuple[str, str]] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "clearml"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=True,
+            ordered=False,
+            tags={"substrate": "clearml", "type": "experiment-tracking"},
+        )
+
+    def _init_clearml(self):
+        if self._api_host:
+            from clearml import Task
+            Task.set_credentials(
+                api_host=self._api_host,
+                access_key=self._api_access_key,
+                secret_key=self._api_secret_key,
+            )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import asyncio
+        token = uuid.uuid4().hex[:16]
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+
+        def _write():
+            from clearml import Task
+            self._init_clearml()
+            task = Task.init(
+                project_name=self._project_name,
+                task_name=f"picard-{token}",
+                auto_connect_frameworks=False,
+                auto_connect_arg_parser=False,
+            )
+            task.connect({
+                "token": token,
+                "chunk": encoded_chunk,
+                "manifest": manifest_id,
+            })
+            task.add_tags([f"picard-{manifest_id}"])
+            task_id = task.id
+            task.close()
+            return task_id
+
+        task_id = await asyncio.to_thread(_write)
+        self._reg[token] = (task_id, encoded_chunk)
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"task_id": task_id, "token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        import asyncio
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token][1]
+
+        def _read():
+            from clearml import Task
+            self._init_clearml()
+            task = Task.get_task(task_id=loc["task_id"])
+            params = task.get_parameters()
+            return params.get("General/chunk", "")
+
+        return await asyncio.to_thread(_read)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        self._reg.pop(loc.get("token", ""), None)
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        import asyncio
+
+        def _list():
+            from clearml import Task
+            self._init_clearml()
+            tasks = Task.query_tasks(
+                project_name=self._project_name,
+                tags=[f"picard-{manifest_id}"],
+            )
+            refs = []
+            for task_id in tasks:
+                task = Task.get_task(task_id=task_id)
+                params = task.get_parameters()
+                token = params.get("General/token", "")
+                if token:
+                    loc = json.dumps({"task_id": task_id, "token": token})
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
+            return refs
+
+        return await asyncio.to_thread(_list)
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            import clearml  # noqa: F401
+            return True
+        except ImportError:
+            return False

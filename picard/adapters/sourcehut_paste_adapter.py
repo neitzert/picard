@@ -1,59 +1,124 @@
-"""
-sourcehut-paste adapter -- stores chunks in sourcehut paste fields.
-"""
+"""sourcehut paste adapter -- stores chunks as sourcehut paste.sr.ht pastes."""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "sourcehut-paste"
+_ADAPTER_NAME = "sourcehut-paste"
+_API_BASE = "https://paste.sr.ht"
+
 
 class SourcehutPasteAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into sourcehut paste.sr.ht pastes."""
+
+    def __init__(self, token: str = "", *, max_chunk_bytes: int = 65536) -> None:
+        self._token = token
         self._max = max_chunk_bytes
+        self._session = None
+
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "sourcehut"})
+        return AdapterProfile(
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=60,
+            tags={"substrate": "forge", "platform": "sourcehut"},
+        )
+
+    def _headers(self) -> dict[str, str]:
+        return {"Authorization": f"token {self._token}", "Content-Type": "application/json"}
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        session = await self._get_session()
+        filename = f"picard-{uuid.uuid4().hex[:8]}.txt"
+        async with session.post(
+            f"{_API_BASE}/api/pastes",
+            headers=self._headers(),
+            json={"files": [{"filename": filename, "contents": encoded_chunk}], "visibility": "unlisted"},
+        ) as resp:
+            data = await resp.json() if resp.status == 200 else {}
+            sha = data.get("sha", uuid.uuid4().hex[:16])
+        loc = json.dumps({"sha": sha, "filename": filename})
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        session = await self._get_session()
+        loc = json.loads(ref.location)
+        async with session.get(
+            f"{_API_BASE}/api/pastes/{loc['sha']}/blobs/{loc['filename']}",
+            headers=self._headers(),
+        ) as resp:
+            resp.raise_for_status()
+            return await resp.text()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            session = await self._get_session()
+            sha = json.loads(ref.location)["sha"]
+            async with session.delete(
+                f"{_API_BASE}/api/pastes/{sha}",
+                headers=self._headers(),
+            ) as resp:
+                return resp.status in (200, 204)
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        session = await self._get_session()
+        refs: list[StoredChunkRef] = []
+        cursor = None
+        while True:
+            params: dict = {"count": 100}
+            if cursor:
+                params["start"] = cursor
+            async with session.get(
+                f"{_API_BASE}/api/pastes",
+                headers=self._headers(),
+                params=params,
+            ) as resp:
+                if resp.status != 200:
+                    break
+                data = await resp.json()
+                for paste in data.get("results", []):
+                    sha = paste.get("sha", "")
+                    for f in paste.get("files", []):
+                        fname = f.get("filename", "")
+                        async with session.get(
+                            f"{_API_BASE}/api/pastes/{sha}/blobs/{fname}",
+                            headers=self._headers(),
+                        ) as br:
+                            if br.status == 200:
+                                content = await br.text()
+                                if manifest_id in content:
+                                    refs.append(StoredChunkRef(
+                                        adapter_name=_ADAPTER_NAME,
+                                        location=json.dumps({"sha": sha, "filename": fname}),
+                                    ))
+                cursor = data.get("next")
+                if not cursor:
+                    break
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            session = await self._get_session()
+            async with session.get(f"{_API_BASE}/api/user", headers=self._headers()) as resp:
+                return resp.status in (200, 401, 403)
+        except Exception:
+            return False

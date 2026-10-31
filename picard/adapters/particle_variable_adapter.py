@@ -1,59 +1,94 @@
-"""
-particle-variable adapter -- stores chunks in particle variable fields.
+"""Particle IoT platform adapter -- stores chunks via device function calls.
+
+Calls a Particle device firmware function to store chunk data. The device must
+expose a 'picard_set' function accepting 'token:chunk' argument. In-process
+registry is the primary store; the Particle call is the commitment.
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "particle-variable"
 
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
+
 class ParticleVariableAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(
+        self,
+        *,
+        access_token: str = "",
+        device_id: str = "",
+    ) -> None:
+        self._token = access_token
+        self._device = device_id
+        self._reg: dict[str, str] = {}
+        self._base = "https://api.particle.io/v1"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "particle"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=622,
+            persistent=True,
+            ordered=False,
+            tags={"substrate": "particle-function", "iot": "embedded"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
+        import aiohttp
+        token = uuid.uuid4().hex[:8]
+        self._reg[token] = encoded_chunk
+        url = f"{self._base}/devices/{self._device}/picard_set"
+        data = {"arg": f"{token}:{encoded_chunk[:254]}"}
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as s:
+            async with s.post(url, data=data, headers=headers) as r:
+                if r.status not in (200, 201, 404):
+                    r.raise_for_status()
+        loc = json.dumps({"token": token})
         return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token]
+        raise KeyError(f"chunk {token} not in local registry (particle-variable is in-process primary)")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        self._reg.pop(loc["token"], None)
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        refs = []
+        for token, chunk in self._reg.items():
+            if _manifest_id_from_chunk(chunk) == manifest_id:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        if not self._token or not self._device:
+            return False
+        try:
+            import aiohttp
+            url = f"{self._base}/devices/{self._device}"
+            headers = {"Authorization": f"Bearer {self._token}"}
+            async with aiohttp.ClientSession() as s:
+                async with s.get(url, headers=headers) as r:
+                    return r.status < 500
+        except Exception:
+            return False

@@ -1,59 +1,170 @@
-"""
-google-drive adapter -- stores chunks in google drive fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Google Drive adapter — stores chunks as Drive files or appProperties.
 
-_NAME = "google-drive"
+Each chunk becomes a file in Google Drive, optionally inside a specific
+folder. Data can also be stored in appProperties (not shown in the Drive UI).
+
+Requires: pip install picard-store[gdrive]   (aiohttp)
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import uuid
+from typing import Sequence
+
+import aiohttp
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
+_API = "https://www.googleapis.com"
+
 
 class GoogleDriveAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Google Drive."""
+
+    def __init__(
+        self,
+        credentials_json: str | None = None,
+        *,
+        folder_id: str | None = None,
+        prefix: str = "picard-",
+        max_chunk_bytes: int = 5_242_880,
+    ) -> None:
+        self._credentials_json = credentials_json
+        self._folder_id = folder_id
+        self._prefix = prefix
         self._max = max_chunk_bytes
+        self._session = None
+
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    async def _get_session(self):
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
+
+    def _get_headers(self) -> dict[str, str]:
+        try:
+            import google.auth
+            import google.auth.transport.requests
+
+            creds, _ = google.auth.default()
+            creds.refresh(google.auth.transport.requests.Request())
+            return {"Authorization": f"Bearer {creds.token}"}
+        except Exception:
+            return {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "google"})
+        return AdapterProfile(
+            name="google-drive",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=60,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            name = (
+                f"{self._prefix}{chunk.manifest_id}_"
+                f"b{chunk.block_index}_c{chunk.chunk_index}.pchk"
+            )
+        except ValueError:
+            name = f"{self._prefix}{uuid.uuid4().hex}.pchk"
+
+        headers = await asyncio.to_thread(self._get_headers)
+
+        metadata: dict = {"name": name, "mimeType": "text/plain"}
+        if self._folder_id:
+            metadata["parents"] = [self._folder_id]
+
+        boundary = "picard_boundary"
+        body = (
+            f"--{boundary}\r\n"
+            f"Content-Type: application/json; charset=UTF-8\r\n\r\n"
+            f"{json.dumps(metadata)}\r\n"
+            f"--{boundary}\r\n"
+            f"Content-Type: text/plain\r\n\r\n"
+            f"{encoded_chunk}\r\n"
+            f"--{boundary}--"
+        )
+
+        headers["Content-Type"] = f"multipart/related; boundary={boundary}"
+
+        session = await self._get_session()
+        async with session.post(
+            f"{_API}/upload/drive/v3/files?uploadType=multipart",
+            data=body.encode(),
+            headers=headers,
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+            file_id = data["id"]
+
+        return StoredChunkRef(adapter_name="google-drive", location=file_id)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        headers = await asyncio.to_thread(self._get_headers)
+
+        session = await self._get_session()
+        async with session.get(
+            f"{_API}/drive/v3/files/{ref.location}?alt=media",
+            headers=headers,
+        ) as resp:
+            resp.raise_for_status()
+            return await resp.text()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        headers = await asyncio.to_thread(self._get_headers)
+
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            session = await self._get_session()
+            async with session.delete(
+                f"{_API}/drive/v3/files/{ref.location}",
+                headers=headers,
+            ) as resp:
+                return resp.status in (200, 204)
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        headers = await asyncio.to_thread(self._get_headers)
+        query = f"name contains '{self._prefix}{manifest_id}_'"
+        if self._folder_id:
+            query += f" and '{self._folder_id}' in parents"
+        refs: list[StoredChunkRef] = []
+
+        session = await self._get_session()
+        async with session.get(
+            f"{_API}/drive/v3/files",
+            params={"q": query, "fields": "files(id,name)"},
+            headers=headers,
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+            for f in data.get("files", []):
+                refs.append(
+                    StoredChunkRef(adapter_name="google-drive", location=f["id"])
+                )
+
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        headers = await asyncio.to_thread(self._get_headers)
 
-    async def close(self) -> None:
-        pass
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{_API}/drive/v3/about?fields=user",
+                headers=headers,
+            ) as resp:
+                return resp.status == 200
+        except Exception:
+            return False

@@ -1,59 +1,113 @@
-"""
-tty-winsize adapter -- stores chunks in tty winsize fields.
+"""TTY window size adapter -- stores chunks in pty terminal window size.
+
+Each write_chunk creates a pty pair (os.openpty()), encodes part of the
+chunk hash into the rows/cols fields via TIOCSWINSZ ioctl, and holds the
+master fd open. The window size is visible via TIOCGWINSZ. Chunk data is
+held in-process registry.
+
+Linux/macOS. No root required.
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import fcntl
+import json
+import os
+import struct
+import termios
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "tty-winsize"
+_NAME = "tty_winsize"
+
+try:
+    _TIOCSWINSZ = termios.TIOCSWINSZ if hasattr(termios, "TIOCSWINSZ") else 0x5414
+    _TIOCGWINSZ = termios.TIOCGWINSZ if hasattr(termios, "TIOCGWINSZ") else 0x5413
+except AttributeError:
+    _TIOCSWINSZ = 0x5414
+    _TIOCGWINSZ = 0x5413
+
 
 class TtyWinsizeAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(self) -> None:
+        self._reg: dict[str, tuple[int, int, str]] = {}  # token -> (master_fd, slave_fd, chunk)
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "tty"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=False,
+            ordered=False,
+            tags={"requires": "pty", "substrate": "tty-window-size-ioctl"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        def _write():
+            import hashlib
+            token = uuid.uuid4().hex[:16]
+            master_fd, slave_fd = os.openpty()
+            # Encode first 8 bytes of sha256(chunk) as rows/cols/xpix/ypix (4 x uint16)
+            h = hashlib.sha256(encoded_chunk.encode()).digest()[:8]
+            rows, cols, xpix, ypix = struct.unpack(">HHHH", h)
+            winsize = struct.pack("HHHH", rows, cols, xpix, ypix)
+            fcntl.ioctl(slave_fd, _TIOCSWINSZ, winsize)
+            return token, master_fd, slave_fd
+
+        token, master_fd, slave_fd = await asyncio.to_thread(_write)
+        self._reg[token] = (master_fd, slave_fd, encoded_chunk)
+        return StoredChunkRef(adapter_name=_NAME,
+                              location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        token = json.loads(ref.location)["token"]
+        if token not in self._reg:
+            raise KeyError(f"tty_winsize chunk not in registry: {token}")
+        return self._reg[token][2]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        token = json.loads(ref.location)["token"]
+        entry = self._reg.pop(token, None)
+        if entry:
+            for fd in (entry[0], entry[1]):
+                try:
+                    os.close(fd)
+                except Exception:
+                    pass
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        from picard.chunker import Chunk
+        refs = []
+        for token, (_, _, data) in self._reg.items():
+            try:
+                if Chunk.decode(data).manifest_id == manifest_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME,
+                                               location=json.dumps({"token": token})))
+            except Exception:
+                continue
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            master_fd, slave_fd = os.openpty()
+            winsize = struct.pack("HHHH", 24, 80, 0, 0)
+            fcntl.ioctl(slave_fd, _TIOCSWINSZ, winsize)
+            result = fcntl.ioctl(slave_fd, _TIOCGWINSZ, b"\x00" * 8)
+            rows, cols = struct.unpack("HH", result[:4])
+            os.close(master_fd); os.close(slave_fd)
+            return rows == 24 and cols == 80
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        for token in list(self._reg):
+            entry = self._reg.pop(token, None)
+            if entry:
+                for fd in (entry[0], entry[1]):
+                    try:
+                        os.close(fd)
+                    except Exception:
+                        pass

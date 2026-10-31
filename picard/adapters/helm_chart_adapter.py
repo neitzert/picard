@@ -1,59 +1,157 @@
-"""
-helm-chart adapter -- stores chunks in helm chart fields.
+"""Helm chart OCI adapter -- stores chunks in Chart.yaml description fields.
+
+Pushes minimal charts to an OCI registry via helm CLI subprocess.
+Requires: helm CLI, OCI registry credentials.
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import json
+import os
+import shutil
+import tempfile
+import textwrap
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "helm-chart"
 
+
+def _manifest_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
+
 class HelmChartAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(
+        self,
+        *,
+        oci_registry: str = "",
+        chart_name_prefix: str = "picard-chunk",
+        username: str = "",
+        password: str = "",
+    ) -> None:
+        self._registry = oci_registry.rstrip("/")
+        self._prefix = chart_name_prefix
+        self._username = username
+        self._password = password
+        self._logged_in = False
+        self._reg: dict[str, str] = {}
+
+    async def _ensure_login(self) -> None:
+        if self._logged_in or not self._username:
+            return
+        host = self._registry.removeprefix("oci://").split("/")[0]
+        proc = await asyncio.create_subprocess_exec(
+            "helm", "registry", "login", host,
+            "--username", self._username, "--password-stdin",
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        await proc.communicate(input=self._password.encode())
+        self._logged_in = True
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "helm"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=512,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=10,
+            tags={"substrate": "helm-chart-description", "requires": "helm-cli,oci-registry"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        await self._ensure_login()
+        token = uuid.uuid4().hex[:12]
+        manifest_id = _manifest_from_chunk(encoded_chunk)
+        chart_name = f"{self._prefix}-{token}"
+        version = "0.1.0"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            chart_dir = os.path.join(tmpdir, chart_name)
+            os.makedirs(chart_dir)
+            chart_yaml = textwrap.dedent(f"""\
+                apiVersion: v2
+                name: {chart_name}
+                version: {version}
+                description: {encoded_chunk}
+                appVersion: "1.0"
+                annotations:
+                  picard/manifest: "{manifest_id}"
+            """)
+            with open(os.path.join(chart_dir, "Chart.yaml"), "w") as f:
+                f.write(chart_yaml)
+            pkg_proc = await asyncio.create_subprocess_exec(
+                "helm", "package", chart_dir, "--destination", tmpdir,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            )
+            stdout, stderr = await pkg_proc.communicate()
+            if pkg_proc.returncode != 0:
+                raise RuntimeError(f"helm package failed: {stderr.decode()}")
+            tgz = os.path.join(tmpdir, f"{chart_name}-{version}.tgz")
+            push_proc = await asyncio.create_subprocess_exec(
+                "helm", "push", tgz, self._registry,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            )
+            _, push_err = await push_proc.communicate()
+            if push_proc.returncode != 0:
+                raise RuntimeError(f"helm push failed: {push_err.decode()}")
+
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({
+                "token": token, "chart": chart_name,
+                "version": version, "manifest": manifest_id,
+            }),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token]
+        await self._ensure_login()
+        chart_ref = f"{self._registry}/{loc['chart']}:{loc['version']}"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            proc = await asyncio.create_subprocess_exec(
+                "helm", "pull", chart_ref, "--destination", tmpdir, "--untar",
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            )
+            await proc.communicate()
+            chart_yaml = os.path.join(tmpdir, loc["chart"], "Chart.yaml")
+            if not os.path.exists(chart_yaml):
+                raise KeyError(f"helm-chart chunk not found: {token}")
+            with open(chart_yaml) as f:
+                content = f.read()
+        import re
+        m = re.search(r"^description:\s*(.+)$", content, re.MULTILINE)
+        if not m:
+            raise KeyError(f"helm-chart description missing: {token}")
+        chunk = m.group(1).strip()
+        self._reg[token] = chunk
+        return chunk
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        self._reg.pop(loc["token"], None)
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        return shutil.which("helm") is not None
 
     async def close(self) -> None:
-        pass
+        self._reg.clear()

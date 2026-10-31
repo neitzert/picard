@@ -1,59 +1,163 @@
+"""Google Calendar adapter — stores chunks as calendar event descriptions.
+
+Creates calendar events with chunk data in the description field.
+
+Requires: pip install picard-store[gcal]  (google-api-python-client, google-auth)
 """
-calendar adapter -- stores chunks in calendar fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "calendar"
 
 class GoogleCalendarAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Google Calendar event descriptions."""
+
+    def __init__(
+        self,
+        credentials_json: str,
+        *,
+        calendar_id: str = "primary",
+        max_chunk_bytes: int = 8192,
+    ) -> None:
+        self._credentials_json = credentials_json
+        self._calendar_id = calendar_id
         self._max = max_chunk_bytes
+        self._service = None
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "calendar"})
+        return AdapterProfile(
+            name="google-calendar",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=True,
+            rate_limit_per_min=60,
+        )
+
+    def _get_service(self):
+        if self._service is None:
+            from google.oauth2.service_account import Credentials
+            from googleapiclient.discovery import build
+
+            creds = Credentials.from_service_account_file(
+                self._credentials_json,
+                scopes=["https://www.googleapis.com/auth/calendar"],
+            )
+            self._service = build("calendar", "v3", credentials=creds)
+        return self._service
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        try:
+            from picard.chunker import Chunk
+            chunk = Chunk.decode(encoded_chunk)
+            chunk_id = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
+        except (ValueError, Exception):
+            chunk_id = uuid.uuid4().hex
+
+        def _create():
+            service = self._get_service()
+            event = {
+                "summary": f"picard-{chunk_id}",
+                "description": encoded_chunk,
+                "start": {"dateTime": "2099-01-01T00:00:00Z"},
+                "end": {"dateTime": "2099-01-01T01:00:00Z"},
+                "visibility": "private",
+            }
+            result = (
+                service.events()
+                .insert(calendarId=self._calendar_id, body=event)
+                .execute()
+            )
+            return result["id"]
+
+        event_id = await asyncio.to_thread(_create)
+        location = f"gcal://{self._calendar_id}/{event_id}"
+        self._cache[location] = encoded_chunk
+        return StoredChunkRef(adapter_name="google-calendar", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        if ref.location in self._cache:
+            return self._cache[ref.location]
+
+        parts = ref.location.removeprefix("gcal://").split("/", 1)
+        cal_id = parts[0]
+        event_id = parts[1] if len(parts) > 1 else ""
+
+        def _read():
+            service = self._get_service()
+            event = (
+                service.events()
+                .get(calendarId=cal_id, eventId=event_id)
+                .execute()
+            )
+            return event.get("description", "")
+
+        return await asyncio.to_thread(_read)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        self._cache.pop(ref.location, None)
+
+        parts = ref.location.removeprefix("gcal://").split("/", 1)
+        cal_id = parts[0]
+        event_id = parts[1] if len(parts) > 1 else ""
+
+        def _delete():
+            service = self._get_service()
+            service.events().delete(
+                calendarId=cal_id, eventId=event_id
+            ).execute()
+
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            await asyncio.to_thread(_delete)
+            return True
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        def _list():
+            service = self._get_service()
+            results = (
+                service.events()
+                .list(
+                    calendarId=self._calendar_id,
+                    q=f"picard-{manifest_id}",
+                    maxResults=2500,
+                )
+                .execute()
+            )
+            refs = []
+            for event in results.get("items", []):
+                refs.append(
+                    StoredChunkRef(
+                        adapter_name="google-calendar",
+                        location=f"gcal://{self._calendar_id}/{event['id']}",
+                    )
+                )
+            return refs
+
+        return await asyncio.to_thread(_list)
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        def _check():
+            service = self._get_service()
+            service.calendarList().list(maxResults=1).execute()
+            return True
 
-    async def close(self) -> None:
-        pass
+        try:
+            return await asyncio.to_thread(_check)
+        except Exception:
+            return False
+
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._cache),
+        }

@@ -1,59 +1,167 @@
+"""OpsGenie adapter -- stores chunks as alert details.
+
+Data is stored inside OpsGenie alert fields.
+
+Requires: pip install picard-store[opsgenie]  (uses aiohttp)
 """
-opsgenie adapter -- stores chunks in opsgenie fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "opsgenie"
+_API_URL = "https://api.opsgenie.com/v2"
+
 
 class OpsGenieAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into OpsGenie alerts."""
+
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        max_chunk_bytes: int = 8000,
+    ) -> None:
+        self._api_key = api_key
         self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
+        self._session = None
+
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "opsgenie"})
+        return AdapterProfile(
+            name="opsgenie",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=60,
+            ttl_seconds=None,
+        )
+
+    def _headers(self) -> dict[str, str]:
+        return {
+            "Authorization": f"GenieKey {self._api_key}",
+            "Content-Type": "application/json",
+        }
+
+    def _manifest_id_from_chunk(self, chunk: str) -> str:
+        try:
+            parts = chunk.split(":")
+            if parts[0] == "PCHK" and len(parts) >= 3:
+                return parts[2]
+        except Exception:
+            pass
+        return ""
+
+    async def _resolve_alert_id(self, request_id: str) -> str:
+        """Resolve an async OpsGenie requestId to the actual alert ID."""
+        import asyncio
+        session = await self._get_session()
+        for _ in range(5):
+            async with session.get(
+                f"{_API_URL}/alerts/requests/{request_id}",
+                headers=self._headers(),
+            ) as resp:
+                if resp.status == 200:
+                    data = await resp.json()
+                    alert_id = data.get("data", {}).get("alertId", "")
+                    if alert_id:
+                        return alert_id
+            await asyncio.sleep(0.5)
+        return request_id  # fall back to requestId when alertId is not yet available
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        chunk_id = uuid.uuid4().hex[:12]
+        payload = {
+            "message": f"PICARD:{chunk_id}",
+            "description": encoded_chunk,
+            "priority": "P5",
+            "tags": ["picard", "store"],
+        }
+
+        session = await self._get_session()
+        async with session.post(
+            f"{_API_URL}/alerts",
+            json=payload,
+            headers=self._headers(),
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+
+        request_id = data.get("requestId", chunk_id)
+        alert_id = await self._resolve_alert_id(request_id)
+        location = f"opsgenie://alerts/{alert_id}"
+        self._cache[location] = encoded_chunk
+        return StoredChunkRef(adapter_name="opsgenie", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        if ref.location in self._cache:
+            return self._cache[ref.location]
+        alert_id = ref.location.rsplit("/", 1)[-1]
+        session = await self._get_session()
+        async with session.get(
+            f"{_API_URL}/alerts/{alert_id}",
+            headers=self._headers(),
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        chunk = data.get("data", {}).get("description", "")
+        if not chunk:
+            raise KeyError(f"opsgenie alert {alert_id} has no description")
+        self._cache[ref.location] = chunk
+        return chunk
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        self._cache.pop(ref.location, None)
+        alert_id = ref.location.rsplit("/", 1)[-1]
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            session = await self._get_session()
+            async with session.post(
+                f"{_API_URL}/alerts/{alert_id}/close",
+                json={"note": "deleted by picard"},
+                headers=self._headers(),
+            ) as resp:
+                return resp.status in (200, 202, 404)
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return [
+            StoredChunkRef(adapter_name="opsgenie", location=loc)
+            for loc, chunk in self._cache.items()
+            if self._manifest_id_from_chunk(chunk) == manifest_id
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            headers = {"Authorization": f"GenieKey {self._api_key}"}
+            session = await self._get_session()
+            async with session.get(
+                f"{_API_URL}/heartbeats",
+                headers=headers,
+            ) as resp:
+                return resp.status == 200
+        except Exception:
+            return False
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._cache),
+        }

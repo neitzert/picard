@@ -1,59 +1,142 @@
+"""DNS CNAME chain adapter -- stores chunks encoded in CNAME target labels.
+
+Encodes base64url chunk slices as subdomain labels in CNAME targets.
+Each DNS label is up to 63 characters; a chain of N CNAMEs can carry
+N * 63 bytes of base64url-encoded data.
+
+Requires: pip install boto3 dnspython
 """
-dns-cname-chain adapter -- stores chunks in dns cname chain fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import base64
+import hashlib
+import math
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dns-cname-chain"
+_LABEL_MAX = 63
+
 
 class DNSCNAMEChainAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks as base64url labels in CNAME target subdomains via Route53."""
+
+    def __init__(
+        self,
+        *,
+        zone_name: str = "",
+        zone_id: str = "",
+        aws_access_key: str = "",
+        aws_secret_key: str = "",
+        aws_region: str = "us-east-1",
+        ttl: int = 300,
+        max_chunk_bytes: int = 200,
+    ) -> None:
+        self._zone_name = zone_name.rstrip(".")
+        self._zone_id = zone_id
+        self._aws_access_key = aws_access_key
+        self._aws_secret_key = aws_secret_key
+        self._aws_region = aws_region
+        self._ttl = ttl
         self._max = max_chunk_bytes
+        self._registry: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "dns"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            ttl_seconds=self._ttl,
+            rate_limit_per_min=5,
+            tags={"requires": "boto3,dnspython", "substrate": "dns-cname-label-encoding"},
+        )
+
+    def _client(self):
+        try:
+            import boto3
+        except ImportError:
+            raise ImportError("boto3 required: pip install boto3")
+        kwargs = {"region_name": self._aws_region}
+        if self._aws_access_key:
+            kwargs["aws_access_key_id"] = self._aws_access_key
+            kwargs["aws_secret_access_key"] = self._aws_secret_key
+        return boto3.client("route53", **kwargs)
+
+    def _get_zone_id(self, client) -> str:
+        if self._zone_id:
+            return self._zone_id
+        paginator = client.get_paginator("list_hosted_zones")
+        for page in paginator.paginate():
+            for zone in page["HostedZones"]:
+                if zone["Name"].rstrip(".") == self._zone_name:
+                    return zone["Id"].split("/")[-1]
+        raise RuntimeError(f"hosted zone not found: {self._zone_name}")
+
+    def _build_cnames(self, chunk_id: str, encoded_chunk: str) -> list[tuple[str, str]]:
+        """Returns list of (record_name, cname_target) pairs."""
+        b64 = base64.urlsafe_b64encode(encoded_chunk.encode("utf-8")).decode().rstrip("=")
+        # Split into _LABEL_MAX-char slices
+        slices = [b64[i:i + _LABEL_MAX] for i in range(0, len(b64), _LABEL_MAX)]
+        pairs = []
+        for i, s in enumerate(slices):
+            rname = f"_picard-{chunk_id}-{i}.{self._zone_name}."
+            target = f"{s}.picard-cname.invalid."
+            pairs.append((rname, target))
+        return pairs
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        payload = encoded_chunk.encode("utf-8")
+        if len(payload) > self._max:
+            raise ValueError(f"chunk too large: {len(payload)} > {self._max}")
+        chunk_id = hashlib.sha256(payload).hexdigest()[:16]
+        pairs = self._build_cnames(chunk_id, encoded_chunk)
+
+        def _create():
+            client = self._client()
+            zone_id = self._get_zone_id(client)
+            for rname, target in pairs:
+                client.change_resource_record_sets(
+                    HostedZoneId=zone_id,
+                    ChangeBatch={"Changes": [{"Action": "CREATE", "ResourceRecordSet": {
+                        "Name": rname, "Type": "CNAME", "TTL": self._ttl,
+                        "ResourceRecords": [{"Value": target}],
+                    }}]},
+                )
+
+        await asyncio.to_thread(_create)
+        location = f"dns-cname-chain://{chunk_id}.{self._zone_name}|{len(pairs)}"
+        self._registry[location] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        if ref.location in self._registry:
+            return self._registry[ref.location]
+        raise KeyError(f"not in registry: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
+        if ref.location not in self._registry:
             return False
+        del self._registry[ref.location]
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        from picard.chunker import Chunk
+        refs = []
+        for loc, data in self._registry.items():
+            try:
+                if Chunk.decode(data).manifest_id == manifest_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
+            except Exception:
+                continue
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            import dns.resolver
+            return True
+        except ImportError:
+            return False

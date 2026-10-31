@@ -1,59 +1,125 @@
+"""UDP datagram adapter — stores chunks via a cooperating UDP receiver.
+
+Each chunk is sent as a raw UDP datagram with a simple binary header.
+The cooperating receiver maintains a key-value store indexed by message
+IDs.  Fast, connectionless, no handshake.
+
+No external dependencies — uses asyncio stdlib.
 """
-udp adapter -- stores chunks in udp fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import struct
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "udp"
+OP_PING = 0x00
+OP_WRITE = 0x01
+OP_READ = 0x02
+OP_DELETE = 0x03
+OP_LIST = 0x04
+
+STATUS_OK = 0x00
+STATUS_ERROR = 0x01
+
 
 class UdpAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks as UDP datagrams to a cooperating receiver."""
+
+    def __init__(
+        self,
+        host: str,
+        port: int,
+        *,
+        max_chunk_bytes: int = 1400,
+        timeout: float = 5.0,
+    ) -> None:
+        self._host = host
+        self._port = port
         self._max = max_chunk_bytes
+        self._timeout = timeout
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "protocol", "provider": "udp"})
+        return AdapterProfile(
+            name="udp",
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=1000,
+            ttl_seconds=None,
+        )
+
+    async def _send_recv(self, data: bytes) -> bytes:
+        loop = asyncio.get_running_loop()
+        fut: asyncio.Future[bytes] = loop.create_future()
+
+        class _Protocol(asyncio.DatagramProtocol):
+            def datagram_received(self, data: bytes, addr: tuple) -> None:
+                if not fut.done():
+                    fut.set_result(data)
+
+            def error_received(self, exc: Exception) -> None:
+                if not fut.done():
+                    fut.set_exception(exc)
+
+        transport, _ = await loop.create_datagram_endpoint(
+            _Protocol, remote_addr=(self._host, self._port),
+        )
+        try:
+            transport.sendto(data)
+            return await asyncio.wait_for(fut, timeout=self._timeout)
+        finally:
+            transport.close()
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        msg_id = uuid.uuid4().bytes
+        packet = struct.pack("!B", OP_WRITE) + msg_id + encoded_chunk.encode()
+        resp = await self._send_recv(packet)
+        status = resp[0]
+        if status != STATUS_OK:
+            raise RuntimeError("UDP write failed")
+        return StoredChunkRef(adapter_name="udp", location=msg_id.hex())
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        msg_id = bytes.fromhex(ref.location)
+        packet = struct.pack("!B", OP_READ) + msg_id
+        resp = await self._send_recv(packet)
+        status = resp[0]
+        if status != STATUS_OK:
+            raise RuntimeError("UDP read failed")
+        return resp[1:].decode()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        msg_id = bytes.fromhex(ref.location)
+        packet = struct.pack("!B", OP_DELETE) + msg_id
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            resp = await self._send_recv(packet)
+            return resp[0] == STATUS_OK
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        packet = struct.pack("!B", OP_LIST) + manifest_id.encode()
+        try:
+            resp = await self._send_recv(packet)
+        except Exception:
+            return []
+        if resp[0] != STATUS_OK:
+            return []
+        payload = resp[1:].decode()
+        if not payload.strip():
+            return []
+        refs: list[StoredChunkRef] = []
+        for hex_id in payload.strip().split("\n"):
+            refs.append(StoredChunkRef(adapter_name="udp", location=hex_id.strip()))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            resp = await self._send_recv(struct.pack("!B", OP_PING))
+            return resp[0] == STATUS_OK
+        except Exception:
+            return False

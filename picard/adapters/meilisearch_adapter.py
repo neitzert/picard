@@ -1,59 +1,161 @@
-"""
-meilisearch adapter -- stores chunks in meilisearch fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Meilisearch adapter — stores chunks as search documents.
 
-_NAME = "meilisearch"
+Stores chunks as documents in a Meilisearch instance. Meilisearch is
+a lightweight search engine popular for site search.
+
+Requires: pip install picard-store[meilisearch]  (aiohttp)
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from typing import Sequence
+
+import aiohttp
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class MeilisearchAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Meilisearch documents."""
+
+    def __init__(
+        self,
+        url: str = "http://localhost:7700",
+        api_key: str | None = None,
+        index: str = "picard",
+        *,
+        max_chunk_bytes: int = 1_048_576,
+    ) -> None:
+        self._url = url.rstrip("/")
+        self._api_key = api_key
+        self._index = index
         self._max = max_chunk_bytes
+        self._session = None
+
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    async def _get_session(self):
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "meilisearch"})
+        return AdapterProfile(
+            name="meilisearch",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=1000,
+        )
+
+    def _headers(self) -> dict:
+        h = {"Content-Type": "application/json"}
+        if self._api_key:
+            h["Authorization"] = f"Bearer {self._api_key}"
+        return h
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            key = f"{chunk.manifest_id}-{chunk.block_index}-{chunk.chunk_index}"
+            manifest_id = chunk.manifest_id
+        except ValueError:
+            key = uuid.uuid4().hex
+            manifest_id = ""
+
+        doc = [{"id": key, "data": encoded_chunk, "manifest_id": manifest_id}]
+        url = f"{self._url}/indexes/{self._index}/documents"
+
+        session = await self._get_session()
+        async with session.post(
+            url, headers=self._headers(), data=json.dumps(doc)
+        ) as resp:
+            resp.raise_for_status()
+
+        loc = f"meili://{self._index}/{key}"
+        return StoredChunkRef(adapter_name="meilisearch", location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        parts = ref.location.removeprefix("meili://").split("/", 1)
+        index, key = parts[0], parts[1]
+        url = f"{self._url}/indexes/{index}/documents/{key}"
+
+        session = await self._get_session()
+        async with session.get(url, headers=self._headers()) as resp:
+            if resp.status == 404:
+                raise KeyError(f"chunk not found: {ref.location}")
+            resp.raise_for_status()
+            body = await resp.json()
+            return body["data"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        parts = ref.location.removeprefix("meili://").split("/", 1)
+        index, key = parts[0], parts[1]
+        url = f"{self._url}/indexes/{index}/documents/{key}"
+
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            session = await self._get_session()
+            async with session.delete(url, headers=self._headers()) as resp:
+                return resp.status in (200, 202)
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        url = f"{self._url}/indexes/{self._index}/search"
+        payload = {
+            "q": "",
+            "filter": f"manifest_id = '{manifest_id}'",
+            "limit": 10000,
+        }
+
+        try:
+            session = await self._get_session()
+            async with session.post(
+                url, headers=self._headers(), data=json.dumps(payload)
+            ) as resp:
+                resp.raise_for_status()
+                body = await resp.json()
+                return [
+                    StoredChunkRef(
+                        adapter_name="meilisearch",
+                        location=f"meili://{self._index}/{hit['id']}",
+                    )
+                    for hit in body.get("hits", [])
+                ]
+        except Exception:
+            return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{self._url}/health", headers=self._headers()
+            ) as resp:
+                return resp.status == 200
+        except Exception:
+            return False
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{self._url}/indexes/{self._index}/stats",
+                headers=self._headers(),
+            ) as resp:
+                resp.raise_for_status()
+                body = await resp.json()
+                return {
+                    "used_bytes": body.get("rawDocumentDbSize", None),
+                    "free_bytes": None,
+                    "total_bytes": None,
+                    "chunk_count": body.get("numberOfDocuments", None),
+                }
+        except Exception:
+            return {"used_bytes": None, "free_bytes": None, "total_bytes": None, "chunk_count": None}

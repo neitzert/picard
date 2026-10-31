@@ -1,59 +1,100 @@
-"""
-echo-protocol adapter -- stores chunks in echo protocol fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Echo protocol adapter (RFC 862) -- in-process server.
 
-_NAME = "echo-protocol"
+Each chunk gets its own port binding. Connecting echoes back that chunk.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
+_ADAPTER_NAME = "echo-protocol"
+
 
 class EchoProtocolAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """RFC 862 Echo server where each chunk gets its own dedicated port."""
+
+    def __init__(self, host: str = "127.0.0.1") -> None:
+        self._host = host
+        self._store: dict[str, tuple[str, int, asyncio.AbstractServer]] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "echo"})
+        return AdapterProfile(
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=65_536,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=60,
+            tags={"substrate": "echo-rfc862", "layer": "transport"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        token = uuid.uuid4().hex[:16]
+        chunk_bytes = encoded_chunk.encode()
+
+        def make_factory(data: bytes) -> type:
+            class _EchoProtocol(asyncio.Protocol):
+                def connection_made(self, transport: asyncio.BaseTransport) -> None:
+                    transport.write(data)  # type: ignore[arg-type]
+                    transport.close()  # type: ignore[attr-defined]
+            return _EchoProtocol
+
+        server = await asyncio.get_event_loop().create_server(
+            make_factory(chunk_bytes), self._host, 0
+        )
+        port = server.sockets[0].getsockname()[1]  # type: ignore[union-attr]
+        self._store[token] = (encoded_chunk, port, server)
+        return StoredChunkRef(
+            adapter_name=_ADAPTER_NAME,
+            location=json.dumps({"token": token, "port": port}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        token = json.loads(ref.location)["token"]
+        if token not in self._store:
+            raise KeyError(f"chunk {token!r} not found")
+        return self._store[token][0]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
+        token = json.loads(ref.location)["token"]
+        if token not in self._store:
             return False
+        _, _, server = self._store.pop(token)
+        server.close()
+        await server.wait_closed()
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        refs = []
+        for token, (encoded, port, _) in list(self._store.items()):
+            try:
+                if Chunk.decode(encoded).manifest_id == manifest_id:
+                    refs.append(StoredChunkRef(
+                        adapter_name=_ADAPTER_NAME,
+                        location=json.dumps({"token": token, "port": port}),
+                    ))
+            except Exception:
+                pass
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            server = await asyncio.get_event_loop().create_server(
+                asyncio.Protocol, self._host, 0
+            )
+            server.close()
+            await server.wait_closed()
+            return True
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        for _, _, server in list(self._store.values()):
+            server.close()
+            await server.wait_closed()
+        self._store.clear()

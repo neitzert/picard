@@ -1,59 +1,159 @@
+"""OSPF adapter — store chunks in OSPF Opaque LSAs (RFC 5250).
+
+Stores chunk data in Opaque LSAs in the OSPF LSDB via a router
+management API (FRRouting REST, BIRD, or Quagga).
+
+WARNING: Only use with OSPF routers you own and operate.  Injecting
+LSAs into shared infrastructure is a network abuse violation.
+
+Note: Opaque LSAs flood across the entire OSPF area — every router
+in the area stores a copy of the chunk in its LSDB.
+
+Requires: pip install picard-store[ospf]  (aiohttp)
 """
-ospf adapter -- stores chunks in ospf fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import base64
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "ospf"
 
 class OspfAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into OSPF Opaque LSAs."""
+
+    def __init__(
+        self,
+        router_api_url: str,
+        *,
+        area_id: str = "0.0.0.0",
+        opaque_type: int = 128,
+        max_chunk_bytes: int = 1024,
+    ) -> None:
+        self._api_url = router_api_url.rstrip("/")
+        self._area_id = area_id
+        self._opaque_type = opaque_type
         self._max = max_chunk_bytes
+        self._session = None
+
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "ospf"})
+        return AdapterProfile(
+            name="ospf",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=10,
+        )
+
+    def _chunk_key(self, encoded_chunk: str) -> str:
+        from picard.chunker import Chunk
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            return f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"
+        except (ValueError, Exception):
+            return uuid.uuid4().hex
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        key = self._chunk_key(encoded_chunk)
+        opaque_id = hash(key) & 0xFFFFFF
+        data_b64 = base64.b64encode(encoded_chunk.encode()).decode()
+
+        payload = {
+            "area": self._area_id,
+            "opaque_type": self._opaque_type,
+            "opaque_id": opaque_id,
+            "data": data_b64,
+        }
+
+        session = await self._get_session()
+        async with session.post(
+            f"{self._api_url}/ospf/opaque-lsa", json=payload
+        ) as resp:
+            resp.raise_for_status()
+
+        loc = f"ospf://{self._area_id}/{self._opaque_type}/{opaque_id}"
+        return StoredChunkRef(adapter_name="ospf", location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        parts = ref.location.replace("ospf://", "").split("/")
+        area = parts[0]
+        opaque_type = int(parts[1])
+        opaque_id = int(parts[2])
+
+        session = await self._get_session()
+        async with session.get(
+            f"{self._api_url}/ospf/opaque-lsa",
+            params={
+                "area": area,
+                "opaque_type": opaque_type,
+                "opaque_id": opaque_id,
+            },
+        ) as resp:
+            resp.raise_for_status()
+            result = await resp.json()
+
+        return base64.b64decode(result["data"]).decode()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        parts = ref.location.replace("ospf://", "").split("/")
+        area = parts[0]
+        opaque_type = int(parts[1])
+        opaque_id = int(parts[2])
+
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            session = await self._get_session()
+            async with session.delete(
+                f"{self._api_url}/ospf/opaque-lsa",
+                params={
+                    "area": area,
+                    "opaque_type": opaque_type,
+                    "opaque_id": opaque_id,
+                },
+            ) as resp:
+                return resp.status in (200, 204)
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{self._api_url}/ospf/opaque-lsa",
+                params={"area": self._area_id, "opaque_type": self._opaque_type},
+            ) as resp:
+                resp.raise_for_status()
+                result = await resp.json()
+
+            return [
+                StoredChunkRef(
+                    adapter_name="ospf",
+                    location=f"ospf://{self._area_id}/{self._opaque_type}/{lsa['opaque_id']}",
+                )
+                for lsa in result.get("lsas", [])
+            ]
+        except Exception:
+            return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{self._api_url}/ospf/neighbors"
+            ) as resp:
+                return resp.status == 200
+        except Exception:
+            return False

@@ -1,59 +1,93 @@
+"""Environment variables adapter — stores chunks as env vars.
+
+Each chunk is stored as an environment variable with a PICARD_
+prefix. The variable name includes the chunk UUID.
+
+In-process only — changes are visible only within the current
+process (os.environ is process-local).
 """
-env-vars adapter -- stores chunks in env vars fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import os
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "env-vars"
+_PREFIX = "PICARD_CHUNK_"
+
 
 class EnvVarsAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into environment variables."""
+
+    def __init__(
+        self,
+        *,
+        max_chunk_bytes: int = 4096,
+    ) -> None:
         self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "protocol", "provider": "env"})
+        return AdapterProfile(
+            name="env_vars",
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=1000,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        chunk_id = uuid.uuid4().hex[:12]
+        var_name = f"{_PREFIX}{chunk_id}"
+        os.environ[var_name] = encoded_chunk
+        location = f"env://{var_name}"
+        self._cache[location] = encoded_chunk
+        return StoredChunkRef(adapter_name="env_vars", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        var_name = ref.location.replace("env://", "")
+        value = os.environ.get(var_name)
+        if value is not None:
+            return value
+        if ref.location in self._cache:
+            return self._cache[ref.location]
+        raise KeyError(f"chunk not found: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        var_name = ref.location.replace("env://", "")
+        self._cache.pop(ref.location, None)
+        if var_name in os.environ:
+            del os.environ[var_name]
+            return True
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        refs = []
+        for key in os.environ:
+            if key.startswith(_PREFIX):
+                refs.append(
+                    StoredChunkRef(
+                        adapter_name="env_vars",
+                        location=f"env://{key}",
+                    )
+                )
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        return True
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        count = 0
+        used = 0
+        for key, value in os.environ.items():
+            if key.startswith(_PREFIX):
+                count += 1
+                used += len(value.encode())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": count,
+        }

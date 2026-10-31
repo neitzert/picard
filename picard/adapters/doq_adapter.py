@@ -1,59 +1,133 @@
-"""
-doq adapter -- stores chunks in doq fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""DNS-over-QUIC adapter — chunks as TXT records via DNS over QUIC (RFC 9250).
 
-_NAME = "doq"
+QUIC traffic looks like generic UDP, and the DNS content is encrypted,
+giving this adapter strong transport-layer privacy.
+
+Requires: pip install picard-store[dns,quic]  (aioquic, dnspython)
+"""
+
+from __future__ import annotations
+
+import asyncio
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class DoqAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into DNS TXT records via DNS-over-QUIC."""
+
+    def __init__(
+        self,
+        zone: str,
+        resolver: str = "dns.adguard-dns.com",
+        *,
+        port: int = 853,
+        ttl: int = 300,
+        tsig_keyname: str | None = None,
+        tsig_key: str | None = None,
+        max_chunk_bytes: int = 200,
+    ) -> None:
+        self._zone = zone.rstrip(".")
+        self._resolver = resolver
+        self._port = port
+        self._ttl = ttl
+        self._tsig_keyname = tsig_keyname
+        self._tsig_key = tsig_key
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "doq"})
+        return AdapterProfile(
+            name="dns-over-quic",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=100,
+        )
+
+    def _fqdn(self, manifest_id: str, block_index: int, chunk_index: int) -> str:
+        return f"c{chunk_index}.b{block_index}.{manifest_id}.{self._zone}"
+
+    async def _quic_exchange(self, wire: bytes) -> bytes:
+        from aioquic.asyncio import connect
+        from aioquic.quic.configuration import QuicConfiguration
+
+        config = QuicConfiguration(alpn_protocols=["doq"], is_client=True)
+        config.verify_mode = False
+
+        async with connect(self._resolver, self._port, configuration=config) as protocol:
+            stream_id = protocol._quic.get_next_available_stream_id()
+            protocol._quic.send_stream_data(stream_id, wire, end_stream=True)
+            protocol.transmit()
+            data = await protocol._queue.get()
+            return data
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import dns.update
+
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            fqdn = self._fqdn(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
+            name = f"c{chunk.chunk_index}.b{chunk.block_index}.{chunk.manifest_id}"
+        except ValueError:
+            uid = uuid.uuid4().hex
+            fqdn = f"{uid}.{self._zone}"
+            name = uid
+
+        update = dns.update.Update(self._zone)
+        if self._tsig_keyname and self._tsig_key:
+            import dns.tsigkeyring
+            keyring = dns.tsigkeyring.from_text({self._tsig_keyname: self._tsig_key})
+            update.use_tsig(keyring)
+        update.replace(name, self._ttl, "TXT", f'"{encoded_chunk}"')
+        wire = update.to_wire()
+        await self._quic_exchange(wire)
+        return StoredChunkRef(adapter_name="dns-over-quic", location=fqdn)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        import dns.message
+        import dns.rdatatype
+
+        query = dns.message.make_query(ref.location, dns.rdatatype.TXT)
+        wire = query.to_wire()
+        resp_wire = await self._quic_exchange(wire)
+        resp = dns.message.from_wire(resp_wire)
+        parts = []
+        for rrset in resp.answer:
+            for rdata in rrset:
+                for s in rdata.strings:
+                    parts.append(s.decode("utf-8"))
+        return "".join(parts)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        import dns.update
+
+        relative = ref.location.removesuffix(f".{self._zone}").removesuffix(".")
+        update = dns.update.Update(self._zone)
+        if self._tsig_keyname and self._tsig_key:
+            import dns.tsigkeyring
+            keyring = dns.tsigkeyring.from_text({self._tsig_keyname: self._tsig_key})
+            update.use_tsig(keyring)
+        update.delete(relative, "TXT")
+        wire = update.to_wire()
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            await self._quic_exchange(wire)
+            return True
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        import dns.message
+        import dns.rdatatype
 
-    async def close(self) -> None:
-        pass
+        try:
+            query = dns.message.make_query(self._zone, dns.rdatatype.SOA)
+            await self._quic_exchange(query.to_wire())
+            return True
+        except Exception:
+            return False

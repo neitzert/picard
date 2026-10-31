@@ -1,59 +1,113 @@
+"""RAPL power cap adapter -- stores chunks via Intel RAPL power cap sysfs commitment.
+
+In-process dict is the primary storage.  The first 8 bytes of the chunk are
+encoded as an integer and written to the RAPL power_limit_uw (microwatt) file
+as a visible commitment (observable via `powertop`/`rapl-read`).
+Linux Intel RAPL required.  Writing may require root.
+
+No external deps beyond stdlib.
 """
-rapl-power adapter -- stores chunks in rapl power fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import glob
+import json
+import sys
+import uuid
 from typing import Sequence
+
+if sys.platform != "linux":
+    raise ImportError("rapl-power adapter requires Linux")
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rapl-power"
+_RAPL_BASE = "/sys/class/powercap/intel-rapl"
+
 
 class RaplPowerAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks via Intel RAPL power cap sysfs commitment."""
+
+    def __init__(
+        self,
+        *,
+        rapl_path: str = "",
+        max_chunk_bytes: int = 65536,
+    ) -> None:
+        self._rapl_path = rapl_path or self._find_rapl()
         self._max = max_chunk_bytes
+        self._registry: dict[str, str] = {}
+
+    @staticmethod
+    def _find_rapl() -> str:
+        matches = glob.glob(f"{_RAPL_BASE}/intel-rapl:*/constraint_0_power_limit_uw")
+        if matches:
+            return matches[0]
+        direct = f"{_RAPL_BASE}/constraint_0_power_limit_uw"
+        import os
+        return direct if os.path.exists(direct) else ""
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "rapl"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"substrate": "rapl-power", "platform": "linux", "covert-channel": "power"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
+        data = encoded_chunk.encode("utf-8")
+        if len(data) > self._max:
+            raise ValueError(f"chunk too large: {len(data)} > {self._max}")
+
+        token = uuid.uuid4().hex
+
+        if self._rapl_path and data:
+            padded = data[:8].ljust(8, b"\x00")
+            power_val = int.from_bytes(padded, "big") % 200_000_000
+            power_val = max(1_000_000, power_val)
             try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+                with open(self._rapl_path, "w") as f:
+                    f.write(f"{power_val}\n")
+            except OSError:
+                pass
+
+        location = json.dumps({"token": token})
+        self._registry[token] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        token = loc["token"]
+        if token in self._registry:
+            return self._registry[token]
+        raise KeyError(f"chunk not in in-process registry: {token}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        token = loc.get("token", "")
+        if token in self._registry:
+            del self._registry[token]
+            return True
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        from picard.chunker import Chunk
+        out = []
+        for token, data in self._registry.items():
+            try:
+                if Chunk.decode(data).manifest_id == manifest_id:
+                    out.append(StoredChunkRef(
+                        adapter_name=_NAME,
+                        location=json.dumps({"token": token}),
+                    ))
+            except Exception:
+                continue
+        return out
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        import os
+        return bool(self._rapl_path and os.path.exists(self._rapl_path))

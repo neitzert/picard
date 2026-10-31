@@ -1,59 +1,99 @@
-"""
-redis adapter -- stores chunks in redis fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Redis adapter — stores chunks as Redis string keys.
 
-_NAME = "redis"
+Each chunk becomes a key-value pair in Redis.  Supports optional TTL
+for automatic expiry.
+
+Requires: pip install picard-store[redis]
+"""
+
+from __future__ import annotations
+
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class RedisAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Redis string keys."""
+
+    def __init__(
+        self,
+        url: str = "redis://localhost:6379",
+        *,
+        prefix: str = "picard:",
+        ttl_seconds: int | None = None,
+        max_chunk_bytes: int = 500_000_000,
+    ) -> None:
+        self._url = url
+        self._prefix = prefix
+        self._ttl = ttl_seconds
         self._max = max_chunk_bytes
+        self._client: object | None = None
+
+    async def _ensure_client(self):
+        if self._client is not None:
+            return self._client
+        import redis.asyncio as aioredis
+
+        self._client = aioredis.from_url(self._url)
+        return self._client
+
+    def _key(self, manifest_id: str, block: int, chunk_index: int) -> str:
+        return f"{self._prefix}{manifest_id}:b{block}:c{chunk_index}"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "redis"})
+        return AdapterProfile(
+            name="redis",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=10000,
+            ttl_seconds=self._ttl,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        client = await self._ensure_client()
+        chunk = Chunk.decode(encoded_chunk)
+        key = self._key(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
+        kwargs: dict = {}
+        if self._ttl is not None:
+            kwargs["ex"] = self._ttl
+        await client.set(key, encoded_chunk, **kwargs)
+        return StoredChunkRef(adapter_name="redis", location=key)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        client = await self._ensure_client()
+        value = await client.get(ref.location)
+        if value is None:
+            raise ValueError(f"chunk not found: {ref.location}")
+        if isinstance(value, bytes):
+            return value.decode()
+        return value
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        client = await self._ensure_client()
+        result = await client.delete(ref.location)
+        return result > 0
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
-
-    async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        client = await self._ensure_client()
+        pattern = f"{self._prefix}{manifest_id}:*"
+        keys = await client.keys(pattern)
+        refs: list[StoredChunkRef] = []
+        for k in keys:
+            key_str = k.decode() if isinstance(k, bytes) else k
+            refs.append(StoredChunkRef(adapter_name="redis", location=key_str))
+        return refs
 
     async def close(self) -> None:
-        pass
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
+
+    async def health_check(self) -> bool:
+        try:
+            client = await self._ensure_client()
+            return await client.ping()
+        except Exception:
+            return False

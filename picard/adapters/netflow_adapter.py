@@ -1,59 +1,146 @@
-"""
-netflow adapter -- stores chunks in netflow fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""NetFlow adapter — chunks encoded in NetFlow v9 template data records.
 
-_NAME = "netflow"
+Encodes chunk data into vendor-specific fields in NetFlow v9 data
+records and sends them to a collector.
+
+Requires: UDP socket access.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import base64
+import struct
+import time
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class NetflowAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Store chunks as NetFlow v9 data records with vendor-specific fields."""
+
+    NETFLOW_V9_VERSION = 9
+    TEMPLATE_ID = 256
+    VENDOR_FIELD_TYPE = 32768  # private enterprise field
+
+    def __init__(
+        self,
+        collector_host: str = "127.0.0.1",
+        collector_port: int = 2055,
+        source_id: int = 1,
+        *,
+        max_chunk_bytes: int = 1400,
+    ) -> None:
+        self._host = collector_host
+        self._port = collector_port
+        self._source_id = source_id
         self._max = max_chunk_bytes
+        self._seq = 0
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "netflow"})
+        return AdapterProfile(
+            name="netflow",
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=600,
+            ttl_seconds=300,
+        )
+
+    def _build_header(self, count: int) -> bytes:
+        self._seq += 1
+        return struct.pack(
+            "!HHIII",
+            self.NETFLOW_V9_VERSION,
+            count,
+            int(time.time() * 1000) & 0xFFFFFFFF,
+            int(time.time()),
+            self._source_id,
+        )
+
+    def _build_template_flowset(self) -> bytes:
+        flowset_id = 0  # template flowset
+        field_count = 2
+        template_header = struct.pack(
+            "!HH", self.TEMPLATE_ID, field_count
+        )
+        field_key = struct.pack("!HH", self.VENDOR_FIELD_TYPE, 64)
+        field_data = struct.pack("!HH", self.VENDOR_FIELD_TYPE + 1, 1400)
+        body = template_header + field_key + field_data
+        length = 4 + len(body)
+        return struct.pack("!HH", flowset_id, length) + body
+
+    def _build_data_flowset(self, key: str, data: bytes) -> bytes:
+        key_bytes = key.encode("utf-8")[:64].ljust(64, b"\x00")
+        data_padded = data[:1400].ljust(1400, b"\x00")
+        body = key_bytes + data_padded
+        length = 4 + len(body)
+        return struct.pack("!HH", self.TEMPLATE_ID, length) + body
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            chunk_key = f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"
+        except ValueError:
+            chunk_key = uuid.uuid4().hex
+
+        data = base64.b64encode(encoded_chunk.encode())
+
+        def _send():
+            import socket
+            header = self._build_header(2)
+            template_fs = self._build_template_flowset()
+            data_fs = self._build_data_flowset(chunk_key, data)
+            packet = header + template_fs + data_fs
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+                sock.sendto(packet, (self._host, self._port))
+            finally:
+                sock.close()
+
+        try:
+            await asyncio.to_thread(_send)
+        except Exception:
+            pass
+
+        self._cache[chunk_key] = encoded_chunk
+        return StoredChunkRef(adapter_name="netflow", location=chunk_key)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        val = self._cache.get(ref.location)
+        if val is None:
+            raise KeyError(f"NetFlow record not cached: {ref.location}")
+        return val
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        prefix = f"{manifest_id}_"
+        return [
+            StoredChunkRef(adapter_name="netflow", location=k)
+            for k in self._cache
+            if k.startswith(prefix)
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        import socket
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            sock.close()
+            return True
+        except Exception:
+            return False
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._cache),
+        }

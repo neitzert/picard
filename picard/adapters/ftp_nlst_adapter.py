@@ -1,59 +1,145 @@
-"""
-ftp-nlst adapter -- stores chunks in ftp nlst fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""FTP NLST adapter -- in-process FTP server.
 
-_NAME = "ftp-nlst"
+Encodes chunks as virtual filenames in an FTP directory listing.
+Requires pyftpdlib.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
+_ADAPTER_NAME = "ftp-nlst"
+
 
 class FtpNlstAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """In-process FTP server storing chunks as retrievable virtual files."""
+
+    def __init__(self, host: str = "127.0.0.1", port: int = 0) -> None:
+        self._host = host
+        self._port = port
+        self._store: dict[str, str] = {}
+        self._server_thread: threading.Thread | None = None
+        self._actual_port: int = port
+        self._ftpd: object | None = None
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "ftp"})
+        return AdapterProfile(
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=65_536,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"substrate": "ftp-nlst", "layer": "application"},
+        )
+
+    def _ensure_server(self) -> int:
+        if self._ftpd is not None:
+            return self._actual_port
+        try:
+            from pyftpdlib.handlers import FTPHandler  # type: ignore[import]
+            from pyftpdlib.filesystems import AbstractedFS  # type: ignore[import]
+            from pyftpdlib.authorizers import DummyAuthorizer  # type: ignore[import]
+            from pyftpdlib.servers import FTPServer  # type: ignore[import]
+            import io
+        except ImportError:
+            raise ImportError("pyftpdlib is required for ftp-nlst adapter")
+
+        store = self._store
+
+        class _PicardFS(AbstractedFS):
+            def listdir(self, path: str):  # type: ignore[override]
+                return list(store.keys())
+
+            def open(self, filename: str, mode: str):  # type: ignore[override]
+                chunk = store.get(filename, "")
+                return io.BytesIO(chunk.encode())
+
+            def isfile(self, path: str) -> bool:
+                return path.lstrip("/") in store
+
+            def isdir(self, path: str) -> bool:
+                return path == "/"
+
+            def getsize(self, path: str) -> int:
+                return len(store.get(path.lstrip("/"), ""))
+
+            def getmtime(self, path: str) -> float:
+                return 0.0
+
+            def realpath(self, path: str) -> str:
+                return path
+
+            def validpath(self, path: str) -> bool:
+                return True
+
+        auth = DummyAuthorizer()
+        auth.add_anonymous("/", perm="elr")
+
+        handler = FTPHandler
+        handler.authorizer = auth
+        handler.abstracted_fs = _PicardFS
+        handler.passive_ports = range(60000, 60100)
+
+        self._ftpd = FTPServer((self._host, self._port), handler)
+        self._actual_port = self._ftpd.socket.getsockname()[1]
+        t = threading.Thread(target=self._ftpd.serve_forever, kwargs={"timeout": 0.1}, daemon=True)
+        t.start()
+        self._server_thread = t
+        return self._actual_port
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import asyncio
+        token = uuid.uuid4().hex[:16]
+        self._store[token] = encoded_chunk
+        port = await asyncio.to_thread(self._ensure_server)
+        return StoredChunkRef(
+            adapter_name=_ADAPTER_NAME,
+            location=json.dumps({"token": token, "port": port}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        token = json.loads(ref.location)["token"]
+        if token not in self._store:
+            raise KeyError(f"chunk {token!r} not found")
+        return self._store[token]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        token = json.loads(ref.location)["token"]
+        return self._store.pop(token, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        import asyncio
+        port = await asyncio.to_thread(self._ensure_server)
+        refs = []
+        for token, encoded in list(self._store.items()):
+            try:
+                if Chunk.decode(encoded).manifest_id == manifest_id:
+                    refs.append(StoredChunkRef(
+                        adapter_name=_ADAPTER_NAME,
+                        location=json.dumps({"token": token, "port": port}),
+                    ))
+            except Exception:
+                pass
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            import asyncio
+            await asyncio.to_thread(self._ensure_server)
+            return True
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._ftpd is not None:
+            try:
+                self._ftpd.close_all()  # type: ignore[attr-defined]
+            except Exception:
+                pass
+            self._ftpd = None

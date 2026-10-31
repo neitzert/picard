@@ -1,59 +1,166 @@
-"""
-modbus adapter -- stores chunks in modbus fields.
-"""
-from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
-from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+"""Modbus adapter — stores chunks in PLC/RTU holding registers.
 
-_NAME = "modbus"
+Each chunk is packed into 16-bit holding registers starting at a
+configurable base address.  The first two registers store the data
+length (big-endian uint32), followed by the raw chunk bytes padded
+to register boundaries.
+
+Requires: pip install picard-store[modbus]  (pymodbus)
+"""
+
+from __future__ import annotations
+
+import asyncio
+import struct
+import uuid
+from typing import Sequence
+
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class ModbusAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into Modbus holding registers on PLCs/RTUs."""
+
+    def __init__(
+        self,
+        host: str,
+        *,
+        port: int = 502,
+        unit_id: int = 1,
+        start_register: int = 1000,
+        max_chunk_bytes: int = 250,
+    ) -> None:
+        self._host = host
+        self._port = port
+        self._unit = unit_id
+        self._start = start_register
         self._max = max_chunk_bytes
+        self._alloc: dict[str, tuple[int, int]] = {}
+        self._next_reg = start_register
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "protocol", "provider": "modbus"})
+        return AdapterProfile(
+            name="modbus",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=True,
+            rate_limit_per_min=60,
+        )
+
+    def _registers_needed(self, data_len: int) -> int:
+        return 2 + (data_len + 1) // 2
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
+        from pymodbus.client import AsyncModbusTcpClient
+
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+            key = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
+        except ValueError:
+            key = uuid.uuid4().hex
+
+        raw = encoded_chunk.encode("utf-8")
+        if len(raw) > self._max:
+            raise ValueError(f"chunk too large: {len(raw)} > {self._max}")
+
+        n_regs = self._registers_needed(len(raw))
+        base_reg = self._next_reg
+        self._next_reg += n_regs
+
+        length_regs = list(struct.unpack(">HH", struct.pack(">I", len(raw))))
+        data_regs = []
+        padded = raw + b"\x00" * (len(raw) % 2)
+        for i in range(0, len(padded), 2):
+            data_regs.append(struct.unpack(">H", padded[i : i + 2])[0])
+
+        values = length_regs + data_regs
+
+        async def _write():
+            client = AsyncModbusTcpClient(self._host, port=self._port)
+            await client.connect()
             try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+                await client.write_registers(base_reg, values, slave=self._unit)
+            finally:
+                client.close()
+
+        await _write()
+
+        loc = f"modbus://{self._host}:{self._port}/{self._unit}/hr/{base_reg}-{base_reg + n_regs - 1}"
+        self._alloc[loc] = (base_reg, n_regs)
+        return StoredChunkRef(adapter_name="modbus", location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        from pymodbus.client import AsyncModbusTcpClient
+
+        base_reg, n_regs = self._alloc[ref.location]
+
+        async def _read():
+            client = AsyncModbusTcpClient(self._host, port=self._port)
+            await client.connect()
+            try:
+                result = await client.read_holding_registers(
+                    base_reg, n_regs, slave=self._unit
+                )
+                return result.registers
+            finally:
+                client.close()
+
+        registers = await _read()
+        length = struct.unpack(">I", struct.pack(">HH", registers[0], registers[1]))[0]
+        data_bytes = b""
+        for reg in registers[2:]:
+            data_bytes += struct.pack(">H", reg)
+        return data_bytes[:length].decode("utf-8")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
+        if ref.location not in self._alloc:
             return False
+        from pymodbus.client import AsyncModbusTcpClient
+
+        base_reg, n_regs = self._alloc.pop(ref.location)
+
+        async def _zero():
+            client = AsyncModbusTcpClient(self._host, port=self._port)
+            await client.connect()
+            try:
+                await client.write_registers(
+                    base_reg, [0] * n_regs, slave=self._unit
+                )
+            finally:
+                client.close()
+
+        try:
+            await _zero()
+        except Exception:
+            pass
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return [
+            StoredChunkRef(adapter_name="modbus", location=loc)
+            for loc in self._alloc
+            if manifest_id in loc
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        from pymodbus.client import AsyncModbusTcpClient
 
-    async def close(self) -> None:
-        pass
+        try:
+            client = AsyncModbusTcpClient(self._host, port=self._port)
+            await client.connect()
+            result = await client.read_holding_registers(
+                self._start, 1, slave=self._unit
+            )
+            client.close()
+            return not result.isError()
+        except Exception:
+            return False
+
+    async def capacity(self) -> dict[str, int | None]:
+        return {
+            "used_bytes": sum(n * 2 for _, n in self._alloc.values()),
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._alloc),
+        }

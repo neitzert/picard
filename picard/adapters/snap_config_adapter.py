@@ -1,59 +1,118 @@
-"""
-snap-config adapter -- stores chunks in snap config fields.
+"""Snap configuration adapter -- stores chunks as snap app configuration values.
+
+Snap apps have a key/value configuration store accessible via 'snapctl' (inside
+snaps) or 'snap set/get <snapname> key=value' (outside).
+This adapter uses the external 'snap set/get' CLI.
+
+Each chunk is stored as a dotted-path key under a picard.manifest namespace.
+
+Requires: snap CLI (snapd installed), and a snap app name to target
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import json
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "snap-config"
 
+
+def _manifest_id(encoded: str) -> str:
+    try:
+        parts = encoded.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return "default"
+
+
 class SnapConfigAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Scatter chunks as snap app configuration key/value entries."""
+
+    def __init__(self, snap_name: str = "picard") -> None:
+        self._snap = snap_name
+
+    async def _run(self, *args: str) -> str:
+        proc = await asyncio.create_subprocess_exec(
+            "snap", *args,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        out, err = await proc.communicate()
+        if proc.returncode != 0:
+            raise RuntimeError(f"snap {args[0]} failed: {err.decode()}")
+        return out.decode().strip()
+
+    def _key(self, mid: str, token: str) -> str:
+        return f"picard.{mid[:8]}.{token}"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "snap"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=4_000,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"requires": "snapd", "substrate": "snap-config", "platform": "linux"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        mid = _manifest_id(encoded_chunk)
+        token = uuid.uuid4().hex[:8]
+        key = self._key(mid, token)
+        await self._run("set", self._snap, f"{key}={encoded_chunk}")
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({"key": key, "manifest": mid}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        out = await self._run("get", self._snap, loc["key"])
+        return out
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        loc = json.loads(ref.location)
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            await self._run("unset", self._snap, loc["key"])
+            return True
+        except RuntimeError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        prefix = f"picard.{manifest_id[:8]}."
+        try:
+            out = await self._run("get", "-d", self._snap, f"picard.{manifest_id[:8]}")
+            data = json.loads(out)
+        except (RuntimeError, json.JSONDecodeError):
+            return []
+        refs = []
+
+        def _walk(obj: dict, path: str = "") -> None:
+            for k, v in obj.items():
+                full_key = f"{path}.{k}" if path else k
+                if isinstance(v, dict):
+                    _walk(v, full_key)
+                elif isinstance(v, str):
+                    refs.append(StoredChunkRef(
+                        adapter_name=_NAME,
+                        location=json.dumps({"key": full_key, "manifest": manifest_id}),
+                    ))
+
+        _walk(data)
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "snap", "version",
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+            )
+            await proc.communicate()
+            return proc.returncode == 0
+        except Exception:
+            return False

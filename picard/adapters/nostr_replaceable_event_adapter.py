@@ -1,59 +1,217 @@
+"""Nostr replaceable event adapter -- stores chunks as kind-10001 events.
+
+Each chunk is published as a NIP-16 replaceable event tagged with
+["picard", manifest_id] for discovery. Uses stdlib-only secp256k1.
+
+Requires: pip install picard-store[nostr]
 """
-nostr-replaceable-event adapter -- stores chunks in nostr replaceable event fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import hashlib
+import json
+import time
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nostr-replaceable-event"
+_P  = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+_N  = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+_Gx = 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798
+_Gy = 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
+
+
+def _ec_add(P, Q):
+    if P is None: return Q
+    if Q is None: return P
+    px, py = P; qx, qy = Q
+    if px == qx:
+        if py != qy: return None
+        lam = (3 * px * px * pow(2 * py, _P - 2, _P)) % _P
+    else:
+        lam = ((qy - py) * pow(qx - px, _P - 2, _P)) % _P
+    x = (lam * lam - px - qx) % _P
+    return (x, (lam * (px - x) - py) % _P)
+
+
+def _ec_mul(k, P):
+    R = None
+    while k:
+        if k & 1: R = _ec_add(R, P)
+        P = _ec_add(P, P)
+        k >>= 1
+    return R
+
+
+def _pubkey_from_privkey(privkey_hex: str) -> str:
+    P = _ec_mul(int(privkey_hex, 16), (_Gx, _Gy))
+    return format(P[0], "064x")
+
+
+def _sign_event(ev: dict, privkey_hex: str) -> str:
+    k = int(privkey_hex, 16)
+    serialized = json.dumps(
+        [0, ev["pubkey"], ev["created_at"], ev["kind"], ev["tags"], ev["content"]],
+        separators=(",", ":"), ensure_ascii=False,
+    ).encode()
+    msg = hashlib.sha256(serialized).digest()
+    ev["id"] = msg.hex()
+    import hmac as _hmac
+    pb = k.to_bytes(32, "big")
+    K = b"\x00" * 32; V = b"\x01" * 32
+    K = _hmac.new(K, V + b"\x00" + pb + msg, hashlib.sha256).digest()
+    V = _hmac.new(K, V, hashlib.sha256).digest()
+    K = _hmac.new(K, V + b"\x01" + pb + msg, hashlib.sha256).digest()
+    V = _hmac.new(K, V, hashlib.sha256).digest()
+    nonce = int.from_bytes(_hmac.new(K, V, hashlib.sha256).digest(), "big") % _N
+    P = _ec_mul(k, (_Gx, _Gy))
+    R = _ec_mul(nonce, (_Gx, _Gy))
+    rx = R[0]
+    e = int(hashlib.sha256(rx.to_bytes(32, "big") + P[0].to_bytes(32, "big") + msg).hexdigest(), 16) % _N
+    s = (nonce + e * k) % _N
+    return format(rx, "064x") + format(s, "064x")
+
+
+def _extract_manifest(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
 
 class NostrReplaceableEventAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Stores chunks as Nostr NIP-16 replaceable events (kind 10001)."""
+
+    def __init__(self, *, relay_url: str = "", privkey_hex: str = "") -> None:
+        self._relay_url = relay_url
+        self._privkey = privkey_hex
+        self._session = None
+        self._reg: dict[str, str] = {}
+
+    async def _get_session(self):
+        if self._session is None:
+            import aiohttp
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "protocol", "provider": "nostr"})
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=4096, persistent=True, ordered=False,
+            rate_limit_per_min=60,
+            tags={"requires": "nostr-relay-url,privkey-hex",
+                  "substrate": "nostr-replaceable-event"},
+        )
+
+    async def _publish_event(self, ev: dict) -> None:
+        session = await self._get_session()
+        import aiohttp
+        async with session.ws_connect(self._relay_url) as ws:
+            await ws.send_json(["EVENT", ev])
+            async for msg in ws:
+                if msg.type == aiohttp.WSMsgType.TEXT:
+                    data = json.loads(msg.data)
+                    if isinstance(data, list) and data[0] in ("OK", "NOTICE"):
+                        break
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        manifest_id = _extract_manifest(encoded_chunk)
+        token = uuid.uuid4().hex[:16]
+        pubkey = _pubkey_from_privkey(self._privkey)
+        ev = {"pubkey": pubkey, "created_at": int(time.time()), "kind": 10001,
+              "tags": [["picard", manifest_id]], "content": encoded_chunk}
+        ev["sig"] = _sign_event(ev, self._privkey)
+        await self._publish_event(ev)
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME,
+                              location=json.dumps({"token": token, "event_id": ev["id"],
+                                                    "manifest": manifest_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        if loc["token"] in self._reg:
+            return self._reg[loc["token"]]
+        session = await self._get_session()
+        sub_id = uuid.uuid4().hex[:8]
+        import aiohttp
+        async with session.ws_connect(self._relay_url) as ws:
+            await ws.send_json(["REQ", sub_id, {"ids": [loc["event_id"]]}])
+            async for msg in ws:
+                if msg.type == aiohttp.WSMsgType.TEXT:
+                    data = json.loads(msg.data)
+                    if isinstance(data, list) and data[0] == "EVENT" and data[1] == sub_id:
+                        chunk = data[2].get("content", "")
+                        self._reg[loc["token"]] = chunk
+                        return chunk
+                    if isinstance(data, list) and data[0] == "EOSE":
+                        break
+        return ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        loc = json.loads(ref.location)
+        self._reg.pop(loc["token"], None)
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            pubkey = _pubkey_from_privkey(self._privkey)
+            del_ev = {"pubkey": pubkey, "created_at": int(time.time()), "kind": 5,
+                      "tags": [["e", loc["event_id"]]], "content": ""}
+            del_ev["sig"] = _sign_event(del_ev, self._privkey)
+            await self._publish_event(del_ev)
+            return True
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        refs = []
+        seen: set[str] = set()
+        try:
+            session = await self._get_session()
+            sub_id = uuid.uuid4().hex[:8]
+            pubkey = _pubkey_from_privkey(self._privkey)
+            import aiohttp
+            async with session.ws_connect(self._relay_url) as ws:
+                await ws.send_json(["REQ", sub_id, {"kinds": [10001], "authors": [pubkey],
+                                                      "#picard": [manifest_id]}])
+                async for msg in ws:
+                    if msg.type == aiohttp.WSMsgType.TEXT:
+                        data = json.loads(msg.data)
+                        if isinstance(data, list) and data[0] == "EVENT" and data[1] == sub_id:
+                            ev = data[2]
+                            eid = ev["id"]
+                            if eid not in seen:
+                                seen.add(eid)
+                                tok = uuid.uuid4().hex[:16]
+                                self._reg[tok] = ev.get("content", "")
+                                refs.append(StoredChunkRef(adapter_name=_NAME,
+                                    location=json.dumps({"token": tok, "event_id": eid,
+                                                          "manifest": manifest_id})))
+                        if isinstance(data, list) and data[0] == "EOSE":
+                            break
+        except Exception:
+            pass
+        for tok, chunk in self._reg.items():
+            if _extract_manifest(chunk) == manifest_id and tok not in seen:
+                seen.add(tok)
+                refs.append(StoredChunkRef(adapter_name=_NAME,
+                    location=json.dumps({"token": tok, "event_id": "", "manifest": manifest_id})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        if not self._relay_url or not self._privkey:
+            return False
+        try:
+            session = await self._get_session()
+            import aiohttp
+            async with session.ws_connect(self._relay_url) as ws:
+                return not ws.closed
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        self._reg.clear()
+        if self._session is not None:
+            await self._session.close()
+            self._session = None

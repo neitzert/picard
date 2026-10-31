@@ -1,59 +1,183 @@
+"""POP3 adapter — stores chunks as self-addressed emails.
+
+Write via SMTP, retrieve via POP3 scanning for X-Picard-Chunk headers.
+    pop3://{host}/{message_id}
+
+Requires: standard library (poplib, smtplib)
 """
-pop3 adapter -- stores chunks in pop3 fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import email.mime.text
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "pop3"
 
 class Pop3Adapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks into an email inbox via SMTP, retrieve via POP3."""
+
+    def __init__(
+        self,
+        host: str,
+        username: str,
+        password: str,
+        *,
+        port: int = 995,
+        use_ssl: bool = True,
+        smtp_host: str | None = None,
+        smtp_port: int = 587,
+        max_chunk_bytes: int = 50_000,
+    ) -> None:
+        self._host = host
+        self._username = username
+        self._password = password
+        self._port = port
+        self._use_ssl = use_ssl
+        self._smtp_host = smtp_host or host
+        self._smtp_port = smtp_port
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "pop3"})
+        return AdapterProfile(
+            name="pop3",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import smtplib
+
+        chunk_id = uuid.uuid4().hex
+
+        msg = email.mime.text.MIMEText(encoded_chunk)
+        msg["Subject"] = f"PICARD-{chunk_id}"
+        msg["From"] = self._username
+        msg["To"] = self._username
+        msg["X-Picard-Chunk"] = chunk_id
+
+        def _send():
+            with smtplib.SMTP(self._smtp_host, self._smtp_port) as smtp:
+                smtp.starttls()
+                smtp.login(self._username, self._password)
+                smtp.send_message(msg)
+
+        await asyncio.to_thread(_send)
+        location = f"pop3://{self._host}/{chunk_id}"
+        return StoredChunkRef(adapter_name="pop3", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        import poplib
+
+        chunk_id = ref.location.rsplit("/", 1)[1]
+
+        def _read():
+            if self._use_ssl:
+                pop = poplib.POP3_SSL(self._host, self._port)
+            else:
+                pop = poplib.POP3(self._host, self._port)
+            try:
+                pop.user(self._username)
+                pop.pass_(self._password)
+                count, _ = pop.stat()
+                for i in range(count, 0, -1):
+                    _, lines, _ = pop.retr(i)
+                    raw = b"\r\n".join(lines)
+                    parsed = email.message_from_bytes(raw)
+                    if parsed.get("X-Picard-Chunk") == chunk_id:
+                        payload = parsed.get_payload(decode=True)
+                        if payload:
+                            return payload.decode()
+                        return parsed.get_payload()
+            finally:
+                pop.quit()
+            raise KeyError(f"chunk not found: {chunk_id}")
+
+        return await asyncio.to_thread(_read)
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
+        import poplib
+
+        chunk_id = ref.location.rsplit("/", 1)[1]
+
+        def _delete():
+            if self._use_ssl:
+                pop = poplib.POP3_SSL(self._host, self._port)
+            else:
+                pop = poplib.POP3(self._host, self._port)
+            try:
+                pop.user(self._username)
+                pop.pass_(self._password)
+                count, _ = pop.stat()
+                for i in range(1, count + 1):
+                    _, lines, _ = pop.retr(i)
+                    raw = b"\r\n".join(lines)
+                    parsed = email.message_from_bytes(raw)
+                    if parsed.get("X-Picard-Chunk") == chunk_id:
+                        pop.dele(i)
+                        return True
+            finally:
+                pop.quit()
             return False
 
+        return await asyncio.to_thread(_delete)
+
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        import poplib
 
-    async def close(self) -> None:
-        pass
+        def _check():
+            if self._use_ssl:
+                pop = poplib.POP3_SSL(self._host, self._port)
+            else:
+                pop = poplib.POP3(self._host, self._port)
+            try:
+                pop.user(self._username)
+                pop.pass_(self._password)
+                pop.stat()
+                return True
+            finally:
+                pop.quit()
+
+        try:
+            return await asyncio.to_thread(_check)
+        except Exception:
+            return False
+
+    async def capacity(self) -> dict[str, int | None]:
+        import poplib
+
+        def _cap():
+            if self._use_ssl:
+                pop = poplib.POP3_SSL(self._host, self._port)
+            else:
+                pop = poplib.POP3(self._host, self._port)
+            try:
+                pop.user(self._username)
+                pop.pass_(self._password)
+                count, size = pop.stat()
+                return {"used_bytes": size, "chunk_count": count}
+            finally:
+                pop.quit()
+
+        try:
+            info = await asyncio.to_thread(_cap)
+            return {
+                "used_bytes": info["used_bytes"],
+                "free_bytes": None,
+                "total_bytes": None,
+                "chunk_count": info["chunk_count"],
+            }
+        except Exception:
+            return {
+                "used_bytes": None,
+                "free_bytes": None,
+                "total_bytes": None,
+                "chunk_count": None,
+            }

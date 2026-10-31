@@ -1,59 +1,96 @@
+"""Filesystem adapter — stores chunks as individual files on disk.
+
+Useful for local testing with persistent state across runs without
+needing any external service.
 """
-filesystem adapter -- stores chunks in filesystem fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
+
+import os
 from pathlib import Path
 from typing import Sequence
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "filesystem"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.chunker import Chunk
+
 
 class FilesystemAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Each chunk becomes a small text file under *root_dir*."""
+
+    def __init__(
+        self,
+        root_dir: str | Path,
+        *,
+        max_chunk_bytes: int = 4096,
+    ) -> None:
+        self._root = Path(root_dir)
+        self._root.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "filesystem"})
+        return AdapterProfile(
+            name="filesystem",
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=True,
+        )
+
+    def _chunk_path(self, manifest_id: str, block_index: int, chunk_index: int) -> Path:
+        d = self._root / manifest_id
+        d.mkdir(parents=True, exist_ok=True)
+        return d / f"b{block_index}_c{chunk_index}.pchk"
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        chunk = Chunk.decode(encoded_chunk)
+        p = self._chunk_path(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
+        p.write_text(encoded_chunk, encoding="utf-8")
+        loc = str(p.resolve())
+        return StoredChunkRef(adapter_name="filesystem", location=loc)
+
+    def _check_path(self, p: Path) -> None:
+        resolved = p.resolve()
+        if not resolved.is_relative_to(self._root.resolve()):
+            raise ValueError(f"path escapes root: {p}")
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        p = Path(ref.location)
+        self._check_path(p)
+        if not p.is_file():
+            raise FileNotFoundError(f"chunk file not found: {ref.location}")
+        return p.read_text(encoding="utf-8")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        p = Path(ref.location)
+        self._check_path(p)
+        if p.is_file():
+            p.unlink()
+            return True
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        d = self._root / manifest_id
+        if not d.is_dir():
+            return []
+        return [
+            StoredChunkRef(adapter_name="filesystem", location=str(f.resolve()))
+            for f in sorted(d.glob("*.pchk"))
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        return self._root.is_dir() and os.access(self._root, os.W_OK)
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        import shutil
+
+        usage = shutil.disk_usage(self._root)
+        chunk_count = 0
+        used = 0
+        for f in self._root.rglob("*.pchk"):
+            chunk_count += 1
+            used += f.stat().st_size
+        return {
+            "used_bytes": used,
+            "free_bytes": usage.free,
+            "total_bytes": usage.total,
+            "chunk_count": chunk_count,
+        }

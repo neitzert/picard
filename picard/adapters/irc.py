@@ -1,59 +1,166 @@
+"""IRC adapter — stores chunks via PRIVMSG to an IRC channel.
+
+Chunks are sent as PRIVMSG lines to a channel where a cooperating
+daemon collects them.  Reads and deletes use a simple request/response
+protocol (PCHK-REQ / PCHK-RSP / PCHK-DEL) over the same channel.
+
+This is an ephemeral, non-persistent transport — similar to the ICMP
+adapter.  No external library required (uses asyncio TCP sockets).
 """
-irc adapter -- stores chunks in irc fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "irc"
 
 class IrcAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks as IRC PRIVMSG lines via raw TCP."""
+
+    def __init__(
+        self,
+        server: str,
+        nickname: str,
+        channel: str,
+        *,
+        port: int = 6667,
+        password: str | None = None,
+        use_ssl: bool = False,
+        max_chunk_bytes: int = 400,
+        timeout: float = 10.0,
+    ) -> None:
+        self._server = server
+        self._port = port
+        self._nickname = nickname
+        self._channel = channel if channel.startswith("#") else f"#{channel}"
+        self._password = password
+        self._use_ssl = use_ssl
         self._max = max_chunk_bytes
+        self._timeout = timeout
+        self._reader: asyncio.StreamReader | None = None
+        self._writer: asyncio.StreamWriter | None = None
+
+    async def _connect(self) -> None:
+        if self._writer is not None:
+            return
+        self._reader, self._writer = await asyncio.open_connection(
+            self._server, self._port, ssl=self._use_ssl,
+        )
+        if self._password:
+            self._send_raw(f"PASS {self._password}")
+        self._send_raw(f"NICK {self._nickname}")
+        self._send_raw(f"USER {self._nickname} 0 * :{self._nickname}")
+        await self._wait_for("001")
+        self._send_raw(f"JOIN {self._channel}")
+        await self._wait_for("JOIN")
+
+    def _send_raw(self, line: str) -> None:
+        self._writer.write(f"{line}\r\n".encode("utf-8"))
+
+    async def _wait_for(self, keyword: str, timeout: float | None = None) -> str:
+        deadline = timeout or self._timeout
+        end = asyncio.get_event_loop().time() + deadline
+        while True:
+            remaining = end - asyncio.get_event_loop().time()
+            if remaining <= 0:
+                raise TimeoutError(f"timed out waiting for {keyword}")
+            line_bytes = await asyncio.wait_for(
+                self._reader.readline(), timeout=remaining,
+            )
+            line = line_bytes.decode("utf-8", errors="replace").strip()
+            if line.startswith("PING"):
+                pong_token = line.split(" ", 1)[1] if " " in line else ""
+                self._send_raw(f"PONG {pong_token}")
+                continue
+            if keyword in line:
+                return line
+
+    async def _collect_responses(
+        self, prefix: str, timeout: float | None = None,
+    ) -> list[str]:
+        deadline = timeout or self._timeout
+        end = asyncio.get_event_loop().time() + deadline
+        results: list[str] = []
+        while True:
+            remaining = end - asyncio.get_event_loop().time()
+            if remaining <= 0:
+                break
+            try:
+                line_bytes = await asyncio.wait_for(
+                    self._reader.readline(), timeout=remaining,
+                )
+            except (asyncio.TimeoutError, TimeoutError):
+                break
+            line = line_bytes.decode("utf-8", errors="replace").strip()
+            if line.startswith("PING"):
+                pong_token = line.split(" ", 1)[1] if " " in line else ""
+                self._send_raw(f"PONG {pong_token}")
+                continue
+            idx = line.find(prefix)
+            if idx >= 0:
+                results.append(line[idx:])
+        return results
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "irc"})
+        return AdapterProfile(
+            name="irc",
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=20,
+            ttl_seconds=None,
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        await self._connect()
+        msg_id = uuid.uuid4().hex[:12]
+        self._send_raw(
+            f"PRIVMSG {self._channel} :PCHK-STR:{msg_id}:{encoded_chunk}"
+        )
+        return StoredChunkRef(adapter_name="irc", location=msg_id)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        await self._connect()
+        self._send_raw(
+            f"PRIVMSG {self._channel} :PCHK-REQ:{ref.location}"
+        )
+        prefix = f"PCHK-RSP:{ref.location}:"
+        line = await self._wait_for(prefix)
+        idx = line.find(prefix)
+        return line[idx + len(prefix):]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        await self._connect()
         try:
-            p.unlink(); return True
-        except FileNotFoundError:
+            self._send_raw(
+                f"PRIVMSG {self._channel} :PCHK-DEL:{ref.location}"
+            )
+            return True
+        except Exception:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        await self._connect()
+        self._send_raw(
+            f"PRIVMSG {self._channel} :PCHK-LST:{manifest_id}"
+        )
+        prefix = "PCHK-ENT:"
+        lines = await self._collect_responses(prefix)
+        refs: list[StoredChunkRef] = []
+        for line in lines:
+            entry = line[len(prefix):]
+            msg_id = entry.split(":", 1)[0]
+            refs.append(StoredChunkRef(adapter_name="irc", location=msg_id))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-
-    async def close(self) -> None:
-        pass
+        try:
+            await self._connect()
+            self._send_raw(f"PING :picard-health")
+            await self._wait_for("PONG", timeout=5.0)
+            return True
+        except Exception:
+            return False

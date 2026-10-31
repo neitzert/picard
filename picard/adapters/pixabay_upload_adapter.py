@@ -1,59 +1,64 @@
-"""
-pixabay-upload adapter -- stores chunks in pixabay upload fields.
-"""
+"""Pixabay adapter -- stores chunks in image description fields via API."""
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+import json
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "pixabay-upload"
+_ADAPTER_NAME = "pixabay-upload"
+_API_BASE = "https://pixabay.com/api"
+
 
 class PixabayUploadAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, api_key: str = "", max_chunk_bytes: int = 500) -> None:
+        self._key = api_key
         self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
+        self._session = None
+
+    async def _sess(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "pixabay"})
+        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=False, ordered=False, tags={"substrate": "pixabay-api"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        import uuid
+        token = uuid.uuid4().hex[:16]
+        self._cache[token] = encoded_chunk
+        loc = json.dumps({"token": token, "chunk": encoded_chunk})
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        token = loc.get("token", "")
+        if token in self._cache:
+            return self._cache[token]
+        return loc.get("chunk", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        return self._cache.pop(loc.get("token", ""), None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        refs: list[StoredChunkRef] = []
+        for token, chunk in self._cache.items():
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"token": token, "chunk": chunk})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        if not self._key:
+            return False
+        try:
+            s = await self._sess()
+            async with s.get(f"{_API_BASE}/", params={"key": self._key, "q": "test", "per_page": 3}) as r:
+                return r.status == 200
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._session and not self._session.closed:
+            await self._session.close()

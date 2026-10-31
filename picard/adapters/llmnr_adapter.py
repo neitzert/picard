@@ -1,59 +1,124 @@
+"""LLMNR adapter -- stores chunks as Link-Local Multicast Name Resolution queries.
+
+Each chunk is encoded into an LLMNR name registration broadcast on the
+local network segment (multicast 224.0.0.252:5355).  Read-back relies
+on a local cache since LLMNR is a broadcast protocol with no central
+store.
+
+Requires: no external dependencies (uses stdlib socket).
 """
-llmnr adapter -- stores chunks in llmnr fields.
-"""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import asyncio
+import base64
+import hashlib
+import socket
+import struct
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "llmnr"
+_LLMNR_MCAST = "224.0.0.252"
+_LLMNR_PORT = 5355
+
 
 class LlmnrAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    """Scatter chunks via LLMNR name registration broadcasts."""
+
+    def __init__(
+        self,
+        interface: str = "0.0.0.0",
+        *,
+        domain_suffix: str = ".picard.local",
+        max_chunk_bytes: int = 255,
+    ) -> None:
+        self._interface = interface
+        self._domain_suffix = domain_suffix
         self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "llmnr"})
+        return AdapterProfile(
+            name="llmnr",
+            max_chunk_bytes=self._max,
+            persistent=False,
+            ordered=False,
+            rate_limit_per_min=30,
+        )
+
+    def _location_key(self, encoded_chunk: str) -> str:
+        try:
+            from picard.chunker import Chunk
+
+            chunk = Chunk.decode(encoded_chunk)
+            name = f"{chunk.manifest_id}-{chunk.block_index}-{chunk.chunk_index}"
+            return f"llmnr://{self._interface}/{name}"
+        except (ValueError, Exception):
+            return f"llmnr://{self._interface}/{uuid.uuid4().hex}"
+
+    def _build_llmnr_query(self, name: str, data: bytes) -> bytes:
+        """Build a minimal LLMNR packet encoding data in the query name."""
+        txn_id = struct.pack("!H", hash(name) & 0xFFFF)
+        flags = b"\x00\x00"
+        counts = struct.pack("!HHHH", 1, 0, 0, 0)
+        encoded_name = b""
+        for label in name.split("."):
+            label_bytes = label.encode("utf-8")[:63]
+            encoded_name += bytes([len(label_bytes)]) + label_bytes
+        encoded_name += b"\x00"
+        qtype = struct.pack("!HH", 16, 1)  # TXT, IN
+        return txn_id + flags + counts + encoded_name + qtype
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
+        loc = self._location_key(encoded_chunk)
+        name_hash = hashlib.sha256(encoded_chunk.encode()).hexdigest()[:16]
+        query_name = name_hash + self._domain_suffix
+
+        def _send():
+            pkt = self._build_llmnr_query(query_name, encoded_chunk.encode())
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
             try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+                sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+                sock.sendto(pkt, (_LLMNR_MCAST, _LLMNR_PORT))
+            finally:
+                sock.close()
+
+        await asyncio.to_thread(_send)
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name="llmnr", location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        val = self._cache.get(ref.location)
+        if val is None:
+            raise KeyError(f"chunk not in LLMNR cache: {ref.location}")
+        return val
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        prefix = f"llmnr://{self._interface}/{manifest_id}-"
+        return [
+            StoredChunkRef(adapter_name="llmnr", location=loc)
+            for loc in self._cache
+            if loc.startswith(prefix)
+        ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+            sock.close()
+            return True
+        except Exception:
+            return False
 
-    async def close(self) -> None:
-        pass
+    async def capacity(self) -> dict[str, int | None]:
+        used = sum(len(v.encode()) for v in self._cache.values())
+        return {
+            "used_bytes": used,
+            "free_bytes": None,
+            "total_bytes": None,
+            "chunk_count": len(self._cache),
+        }

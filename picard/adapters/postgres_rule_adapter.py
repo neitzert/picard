@@ -1,59 +1,138 @@
-"""
-postgres-rule adapter -- stores chunks in postgres rule fields.
+"""PostgreSQL rule-comment adapter -- stores chunks in PostgreSQL rule COMMENTs.
+
+Each write_chunk creates a rewrite rule on a scratch view in schema
+picard_rule whose COMMENT stores the encoded chunk.
+
+Requires: pip install asyncpg
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
+import re
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "postgres-rule"
+_NAME = "postgres_rule"
+_RULE_RE = re.compile(r"^picard_[0-9a-f]{16}$")
+_SCHEMA = "picard_rule"
+
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
+
 
 class PostgresRuleAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+
+    def __init__(self, *, host: str = "127.0.0.1", port: int = 5432,
+                 user: str = "postgres", password: str = "",
+                 db: str = "picard") -> None:
+        self._host = host
+        self._port = port
+        self._user = user
+        self._password = password
+        self._db = db
+        self._pool = None
+
+    async def _get_pool(self):
+        if self._pool is None:
+            import asyncpg
+            dsn = (f"postgresql://{self._user}:{self._password}"
+                   f"@{self._host}:{self._port}/{self._db}")
+            self._pool = await asyncpg.create_pool(dsn, min_size=1, max_size=5)
+            async with self._pool.acquire() as conn:
+                await conn.execute(f"CREATE SCHEMA IF NOT EXISTS {_SCHEMA}")
+                await conn.execute(
+                    f"CREATE TABLE IF NOT EXISTS {_SCHEMA}.scratch (id INT PRIMARY KEY)"
+                )
+        return self._pool
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "postgres"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=1_000_000,
+            persistent=True,
+            ordered=False,
+            tags={"requires": "asyncpg", "substrate": "postgres-rule-comment"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        token = uuid.uuid4().hex[:16]
+        rule_name = f"picard_{token}"
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(
+                f"CREATE RULE {rule_name} AS ON INSERT TO {_SCHEMA}.scratch DO NOTHING"
+            )
+            await conn.execute(
+                f"COMMENT ON RULE {rule_name} ON {_SCHEMA}.scratch IS "
+                f"$picard${encoded_chunk}$picard$"
+            )
+        return StoredChunkRef(adapter_name=_NAME,
+                              location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        token = json.loads(ref.location)["token"]
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow(
+                "SELECT obj_description(r.oid, 'pg_rewrite') AS c "
+                "FROM pg_rewrite r JOIN pg_class c ON c.oid = r.ev_class "
+                "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                "WHERE n.nspname=$1 AND c.relname='scratch' AND r.rulename=$2",
+                _SCHEMA, f"picard_{token}",
+            )
+        if not row or row["c"] is None:
+            raise KeyError(f"postgres_rule chunk not found: {token}")
+        return row["c"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        token = json.loads(ref.location)["token"]
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(
+                f"DROP RULE IF EXISTS picard_{token} ON {_SCHEMA}.scratch"
+            )
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        pool = await self._get_pool()
+        async with pool.acquire() as conn:
+            rows = await conn.fetch(
+                "SELECT r.rulename, obj_description(r.oid, 'pg_rewrite') AS comment "
+                "FROM pg_rewrite r JOIN pg_class c ON c.oid = r.ev_class "
+                "JOIN pg_namespace n ON n.oid = c.relnamespace "
+                "WHERE n.nspname=$1 AND c.relname='scratch' AND r.rulename LIKE 'picard_%'",
+                _SCHEMA,
+            )
+        refs = []
+        for row in rows:
+            if not _RULE_RE.match(row["rulename"]):
+                continue
+            comment = row["comment"] or ""
+            if _manifest_id_from_chunk(comment) == manifest_id:
+                token = row["rulename"][len("picard_"):]
+                refs.append(StoredChunkRef(adapter_name=_NAME,
+                                           location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            pool = await self._get_pool()
+            async with pool.acquire() as conn:
+                await conn.fetchval("SELECT 1")
+            return True
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._pool is not None:
+            await self._pool.close()
+            self._pool = None

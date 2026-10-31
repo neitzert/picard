@@ -1,59 +1,78 @@
-"""
-foundation-description adapter -- stores chunks in foundation description fields.
-"""
+"""Foundation artwork description adapter -- stores chunks in Foundation NFT description."""
+
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+
+import json
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "foundation-description"
+_API = "https://api.foundation.app/graphql"
+
 
 class FoundationDescriptionAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Store chunks as Foundation artwork description."""
+
+    NAME = "foundation-desc"
+
+    def __init__(self, foundation_token: str = "") -> None:
+        self._token = foundation_token
+        self._session = None
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "foundation"})
+        return AdapterProfile(
+            name=self.NAME,
+            max_chunk_bytes=4096,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=10,
+            tags={"protocol": "foundation", "field": "artwork.description"},
+        )
+
+    async def _ensure_session(self):
+        if self._session is None:
+            import aiohttp
+            self._session = aiohttp.ClientSession()
+        return self._session
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        session = await self._ensure_session()
+        headers = {"Authorization": f"Bearer {self._token}"}
+        mutation = """
+        mutation MintNFT($input: MintInput!) {
+          mintNFT(input: $input) { nft { tokenId } }
+        }
+        """
+        async with session.post(_API, json={"query": mutation, "variables": {"input": {"description": encoded_chunk}}}, headers=headers) as resp:
+            data = await resp.json()
+        token_id = data.get("data", {}).get("mintNFT", {}).get("nft", {}).get("tokenId", "")
+        if not token_id:
+            raise RuntimeError(f"Foundation mint failed: {data}")
+        return StoredChunkRef(adapter_name=self.NAME, location=json.dumps({"token_id": token_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        data = json.loads(ref.location)
+        session = await self._ensure_session()
+        headers = {"Authorization": f"Bearer {self._token}"}
+        query = "query NFT($id: String!) { nft(id: $id) { description } }"
+        async with session.post(_API, json={"query": query, "variables": {"id": data["token_id"]}}, headers=headers) as resp:
+            result = await resp.json()
+        return result["data"]["nft"]["description"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink(); return True
-        except FileNotFoundError:
-            return False
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+        return []
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        try:
+            session = await self._ensure_session()
+            async with session.post(_API, json={"query": "{ __typename }"}) as resp:
+                return resp.status == 200
+        except Exception:
+            return False
 
     async def close(self) -> None:
-        pass
+        if self._session is not None:
+            await self._session.close()
