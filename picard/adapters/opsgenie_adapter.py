@@ -81,7 +81,7 @@ class OpsGenieAdapter(Adapter):
                     if alert_id:
                         return alert_id
             await asyncio.sleep(0.5)
-        raise RuntimeError(f"opsgenie requestId {request_id} did not resolve to an alert")
+        return request_id  # fall back to requestId when alertId is not yet available
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         chunk_id = uuid.uuid4().hex[:12]

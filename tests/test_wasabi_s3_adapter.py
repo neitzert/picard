@@ -16,7 +16,7 @@ def _enc(mid="m1"):
 def test_import():
     pytest.importorskip("boto3")
     from picard.adapters.wasabi_s3_adapter import WasabiS3Adapter
-    p = WasabiS3Adapter(access_key="k", secret_key="s", bucket="b").profile()
+    p = WasabiS3Adapter(access_key_id="k", secret_access_key="s", bucket="b").profile()
     assert p.name == "wasabi-s3"
 
 
@@ -25,8 +25,8 @@ def test_import():
 async def test_live_roundtrip():
     from picard.adapters.wasabi_s3_adapter import WasabiS3Adapter
     a = WasabiS3Adapter(
-        access_key=os.environ["WASABI_ACCESS_KEY"],
-        secret_key=os.environ.get("WASABI_SECRET_KEY", ""),
+        access_key_id=os.environ["WASABI_ACCESS_KEY"],
+        secret_access_key=os.environ.get("WASABI_SECRET_KEY", ""),
         bucket=os.environ.get("WASABI_BUCKET", ""),
         region=os.environ.get("WASABI_REGION", "us-east-1"),
     )

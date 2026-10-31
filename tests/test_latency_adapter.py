@@ -156,13 +156,18 @@ async def test_read_chunk_decodes_correct_bits(adapter):
 
     from picard.adapters.base import StoredChunkRef
     ref = StoredChunkRef(adapter_name="latency", location=loc)
+    adapter._registry[loc] = "m1"  # register so read_chunk doesn't reject it
 
     # Ping returns high RTT for 1-bits, low for 0-bits.
     call_count = 0
 
     async def fake_exec(*args, **kwargs):
         nonlocal call_count
-        bit = bits_A[call_count % 8]
+        if call_count == 0:
+            # baseline call to 127.0.0.1 -- always fast so live_base is small
+            call_count += 1
+            return _make_proc(_make_ping_output(0.05))
+        bit = bits_A[(call_count - 1) % 8]
         call_count += 1
         rtt = 20.0 if bit else 0.05  # 20ms >> threshold/2=7.5ms for 1; 0.05 for 0
         return _make_proc(_make_ping_output(rtt))

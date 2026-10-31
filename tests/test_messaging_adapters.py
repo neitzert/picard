@@ -2,7 +2,32 @@
 from __future__ import annotations
 
 import os
+from unittest.mock import AsyncMock, MagicMock
 import pytest
+
+
+def _ctx(status=200, json_data=None):
+    resp = AsyncMock()
+    resp.__aenter__ = AsyncMock(return_value=resp)
+    resp.__aexit__ = AsyncMock(return_value=False)
+    resp.status = status
+    resp.raise_for_status = MagicMock()
+    resp.json = AsyncMock(return_value=json_data or {})
+    return resp
+
+
+def _sess(post=None, get=None, put=None, delete=None):
+    s = AsyncMock()
+    s.closed = False
+    if post is not None:
+        s.post = MagicMock(return_value=post)
+    if get is not None:
+        s.get = MagicMock(return_value=get)
+    if put is not None:
+        s.put = MagicMock(return_value=put)
+    if delete is not None:
+        s.delete = MagicMock(return_value=delete)
+    return s
 
 pytestmark = pytest.mark.asyncio
 
@@ -102,10 +127,13 @@ async def test_mattermost_post_inprocess():
     from picard.adapters.mattermost_post_adapter import MattermostPostAdapter
     a = MattermostPostAdapter()
     chunk = "PCHK:2:mmmost:0:0:1:dGVzdA"
+    sess = _sess(post=_ctx(201, {"id": "post-abc"}), delete=_ctx(200))
+    a._get_session = AsyncMock(return_value=sess)
     ref = await a.write_chunk(chunk)
     assert await a.read_chunk(ref) == chunk
     chunks = await a.list_chunks("mmmost")
     assert len(chunks) == 1
+    sess.delete = MagicMock(return_value=_ctx(200))
     assert await a.delete_chunk(ref)
 
 
@@ -120,16 +148,20 @@ async def test_matrix_message_inprocess():
     from picard.adapters.matrix_message_adapter import MatrixMessageAdapter
     a = MatrixMessageAdapter()
     chunk = "PCHK:2:mmatrix:0:0:1:dGVzdA"
+    sess = _sess(put=_ctx(200, {"event_id": "evt-abc"}))
+    a._get_session = AsyncMock(return_value=sess)
     ref = await a.write_chunk(chunk)
     assert await a.read_chunk(ref) == chunk
     chunks = await a.list_chunks("mmatrix")
     assert len(chunks) == 1
+    sess.put = MagicMock(return_value=_ctx(200))
     assert await a.delete_chunk(ref)
 
 
 async def test_matrix_message_health_no_creds():
     from picard.adapters.matrix_message_adapter import MatrixMessageAdapter
-    assert not await MatrixMessageAdapter().health_check()
+    a = MatrixMessageAdapter(homeserver="https://matrix.example.invalid")
+    assert not await a.health_check()
 
 
 # rocketchat-message
@@ -138,8 +170,11 @@ async def test_rocketchat_message_inprocess():
     from picard.adapters.rocketchat_message_adapter import RocketChatMessageAdapter
     a = RocketChatMessageAdapter()
     chunk = "PCHK:2:mrocket:0:0:1:dGVzdA"
+    sess = _sess(post=_ctx(200, {"message": {"_id": "msg-abc"}}))
+    a._get_session = AsyncMock(return_value=sess)
     ref = await a.write_chunk(chunk)
     assert await a.read_chunk(ref) == chunk
+    sess.post = MagicMock(return_value=_ctx(200))
     assert await a.delete_chunk(ref)
 
 
@@ -154,8 +189,11 @@ async def test_zulip_message_inprocess():
     from picard.adapters.zulip_message_adapter import ZulipMessageAdapter
     a = ZulipMessageAdapter()
     chunk = "PCHK:2:mzulip:0:0:1:dGVzdA"
+    sess = _sess(post=_ctx(200, {"id": 1234}), delete=_ctx(200))
+    a._get_session = AsyncMock(return_value=sess)
     ref = await a.write_chunk(chunk)
     assert await a.read_chunk(ref) == chunk
+    sess.delete = MagicMock(return_value=_ctx(200))
     assert await a.delete_chunk(ref)
 
 

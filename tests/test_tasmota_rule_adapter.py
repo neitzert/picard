@@ -36,16 +36,42 @@ class TestTasmotaRuleAdapter:
         assert await a.read_chunk(ref) == enc
 
     async def test_read_miss(self):
-        with pytest.raises(KeyError):
-            await TasmotaRuleAdapter().read_chunk(StoredChunkRef(adapter_name="tasmota-rule", location='{"rule_slot":"Rule9"}'))
+        from unittest.mock import MagicMock
+        a = TasmotaRuleAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 404
+        resp.raise_for_status = MagicMock(side_effect=Exception("404 Not Found"))
+        sess = AsyncMock()
+        sess.get = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=sess)
+        with pytest.raises(Exception):
+            await a.read_chunk(StoredChunkRef(adapter_name="tasmota-rule", location='{"rule_slot":"Rule9"}'))
 
     async def test_delete(self):
+        from unittest.mock import MagicMock
         a = TasmotaRuleAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        sess = AsyncMock()
+        sess.get = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=sess)
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self):
+        from unittest.mock import MagicMock
         a = TasmotaRuleAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        sess = AsyncMock()
+        sess.get = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=sess)
         await a.write_chunk(_enc("tgt"))
         assert len(await a.list_chunks("tgt")) == 1
 

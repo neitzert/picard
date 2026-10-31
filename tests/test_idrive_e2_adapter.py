@@ -16,7 +16,7 @@ def _enc(mid="m1"):
 def test_import():
     pytest.importorskip("boto3")
     from picard.adapters.idrive_e2_adapter import IDriveE2Adapter
-    p = IDriveE2Adapter(access_key="k", secret_key="s", bucket="b", endpoint_url="https://x.e2.idrivee2-1.com").profile()
+    p = IDriveE2Adapter(access_key="k", secret_key="s", bucket="b", endpoint="https://x.e2.idrivee2-1.com").profile()
     assert p.name == "idrive-e2"
 
 
@@ -28,7 +28,7 @@ async def test_live_roundtrip():
         access_key=os.environ["IDRIVE_E2_ACCESS_KEY"],
         secret_key=os.environ.get("IDRIVE_E2_SECRET_KEY", ""),
         bucket=os.environ.get("IDRIVE_E2_BUCKET", ""),
-        endpoint_url=os.environ.get("IDRIVE_E2_ENDPOINT_URL", ""),
+        endpoint=os.environ.get("IDRIVE_E2_ENDPOINT_URL", ""),
     )
     enc = _enc("live")
     ref = await a.write_chunk(enc)

@@ -96,8 +96,7 @@ class PushoverAdapter(Adapter):
         raise NotImplementedError("pushover has no message retrieval API; data is push-only")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        self._cache.pop(ref.location, None)
-        return False
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         return [

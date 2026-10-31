@@ -46,7 +46,7 @@ class FigshareItemAdapter(Adapter):
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
-            max_chunk_bytes=65536,
+            max_chunk_bytes=10_000_000,
             persistent=True,
             ordered=False,
             rate_limit_per_min=30,

@@ -88,8 +88,7 @@ class NewRelicAdapter(Adapter):
         )
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        self._cache.pop(ref.location, None)
-        return False
+        return self._cache.pop(ref.location, None) is not None
 
     def _manifest_id_from_chunk(self, chunk: str) -> str:
         try:

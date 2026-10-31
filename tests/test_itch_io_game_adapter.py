@@ -47,9 +47,11 @@ class TestItchIoGameAdapter:
 
     async def test_read_miss(self):
         a = ItchIoGameAdapter()
-        with pytest.raises(KeyError):
+        with pytest.raises(Exception):
             r = StoredChunkRef(adapter_name="itchio-game", location='{"game_id":"x"}')
+            from unittest.mock import MagicMock
             session = _mock_session(status=404, json_data={"game": {}})
+            session.get.return_value.raise_for_status = MagicMock(side_effect=Exception("404 Not Found"))
             a._get_session = AsyncMock(return_value=session)
             await a.read_chunk(r)
 

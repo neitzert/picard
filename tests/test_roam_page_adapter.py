@@ -41,7 +41,17 @@ class TestRoamPageAdapter:
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        assert await RoamPageAdapter().health_check() is True
+        from unittest.mock import AsyncMock, MagicMock
+        a = RoamPageAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        sess = AsyncMock()
+        sess.closed = False
+        sess.post = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=sess)
+        assert await a.health_check() is True
 
     @LIVE
     async def test_live_roundtrip(self):

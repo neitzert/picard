@@ -32,7 +32,22 @@ class TestWixCmsItemAdapter:
             await WixCmsItemAdapter().read_chunk(StoredChunkRef(adapter_name="wix-cms-item", location='{"item_id":"x"}'))
 
     async def test_delete(self):
+        from unittest.mock import AsyncMock, MagicMock
         a = WixCmsItemAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        resp.json = AsyncMock(return_value={"dataItem": {"id": "test-id"}})
+        del_resp = AsyncMock()
+        del_resp.__aenter__ = AsyncMock(return_value=del_resp)
+        del_resp.__aexit__ = AsyncMock(return_value=False)
+        del_resp.status = 200
+        sess = AsyncMock()
+        sess.closed = False
+        sess.post = MagicMock(return_value=resp)
+        sess.delete = MagicMock(return_value=del_resp)
+        a._get_session = AsyncMock(return_value=sess)
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
@@ -48,7 +63,7 @@ class TestWixCmsItemAdapter:
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 401
         session = AsyncMock()
-        session.get = MagicMock(return_value=resp)
+        session.post = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
         assert await a.health_check() is True
 

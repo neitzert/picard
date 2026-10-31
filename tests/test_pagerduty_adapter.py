@@ -25,8 +25,11 @@ def _mock_response(status=200, json_data=None):
 
 def _mock_session(resp):
     session = AsyncMock()
+    session.closed = False
     session.post = MagicMock(return_value=resp)
     session.get = MagicMock(return_value=resp)
+    session.put = MagicMock(return_value=resp)
+    session.delete = MagicMock(return_value=resp)
     session.__aenter__ = AsyncMock(return_value=session)
     session.__aexit__ = AsyncMock(return_value=False)
     return session
@@ -80,18 +83,23 @@ class TestRead:
 
     async def test_read_uncached_raises(self, adapter):
         ref = StoredChunkRef(adapter_name="pagerduty", location="pagerduty://x/nope")
-        with pytest.raises(KeyError):
+        resp = _mock_response(404)
+        resp.raise_for_status = MagicMock(side_effect=Exception("404 Not Found"))
+        session = _mock_session(resp)
+        adapter._session = session
+        with pytest.raises(Exception):
             await adapter.read_chunk(ref)
 
 
 @pytest.mark.asyncio
 class TestDelete:
     async def test_delete_cached(self, adapter):
-        resp = _mock_response(200, {"incident": {"id": "INC-DEL"}})
-        session = _mock_session(resp)
-
-        with patch("aiohttp.ClientSession", return_value=session):
-            ref = await adapter.write_chunk("del")
+        write_resp = _mock_response(200, {"incident": {"id": "INC-DEL"}})
+        del_resp = _mock_response(200)
+        session = _mock_session(write_resp)
+        session.put = MagicMock(return_value=del_resp)
+        adapter._session = session
+        ref = await adapter.write_chunk("del")
         assert await adapter.delete_chunk(ref) is True
 
     async def test_delete_uncached(self, adapter):
@@ -108,9 +116,9 @@ class TestListChunks:
     async def test_list_after_write(self, adapter):
         resp = _mock_response(200, {"incident": {"id": "INC-LIST"}})
         session = _mock_session(resp)
-
-        with patch("aiohttp.ClientSession", return_value=session):
-            await adapter.write_chunk("listed")
+        adapter._session = session
+        chunk = "PCHK:2:manifest-1:0:0:1:dGVzdA=="
+        await adapter.write_chunk(chunk)
         chunks = await adapter.list_chunks("manifest-1")
         assert len(chunks) == 1
 
