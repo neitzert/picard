@@ -76,7 +76,7 @@ except ImportError:
 
 
 def _require_scapy() -> None:
-    if not _SCAPY_OK and "scapy" not in sys.modules:
+    if not _SCAPY_OK:
         raise ImportError(
             "scapy is required for icmp-inflight: pip install scapy>=2.5"
         )
