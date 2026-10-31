@@ -8,7 +8,7 @@ import pytest
 from picard.adapters.base import StoredChunkRef
 from picard.adapters.notion_block_adapter import NotionBlockAdapter
 
-LIVE = pytest.mark.skipif(not os.getenv("NOTION_API_KEY"), reason="NOTION_API_KEY not set")
+LIVE = pytest.mark.skipif(not os.getenv("NOTION_TOKEN"), reason="NOTION_TOKEN not set")
 
 
 def _enc(mid="m1"):
@@ -22,7 +22,7 @@ class TestNotionBlockAdapter:
         assert NotionBlockAdapter().profile().name == "notion-block"
 
     async def test_write_caches(self):
-        a = NotionBlockAdapter(api_key="k", page_id="page1")
+        a = NotionBlockAdapter(token="k", parent_page_id="page1")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -36,26 +36,31 @@ class TestNotionBlockAdapter:
         assert await a.read_chunk(ref) == enc
 
     async def test_read_from_api(self):
-        a = NotionBlockAdapter(api_key="k")
+        a = NotionBlockAdapter(token="k")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
-        resp.json = AsyncMock(return_value={"paragraph": {"rich_text": [{"plain_text": "api-text"}]}})
-        resp.raise_for_status = AsyncMock()
+        resp.raise_for_status = MagicMock()
+        resp.json = AsyncMock(return_value={
+            "paragraph": {"rich_text": [{"text": {"content": "api-text"}}]}
+        })
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="notion-block", location='{"block_id":"blk1"}'))
+        result = await a.read_chunk(StoredChunkRef(
+            adapter_name="notion-block", location='{"block_id": "blk1"}'))
         assert result == "api-text"
 
     async def test_list(self):
-        a = NotionBlockAdapter()
-        a._cache['{"block_id":"1"}'] = _enc("tgt")
+        a = NotionBlockAdapter(token="k")
+        import json
+        loc = json.dumps({"block_id": "1"})
+        a._cache[loc] = _enc("tgt")
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = NotionBlockAdapter(api_key="k")
+        a = NotionBlockAdapter(token="k")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -68,8 +73,8 @@ class TestNotionBlockAdapter:
     @LIVE
     async def test_live_roundtrip(self):
         a = NotionBlockAdapter(
-            api_key=os.environ["NOTION_API_KEY"],
-            page_id=os.environ.get("NOTION_PAGE_ID", ""),
+            token=os.environ["NOTION_TOKEN"],
+            parent_page_id=os.environ.get("NOTION_PAGE_ID", ""),
         )
         enc = _enc("live")
         ref = await a.write_chunk(enc)

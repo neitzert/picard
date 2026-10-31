@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
 from picard.adapters.base import StoredChunkRef
 from picard.adapters.shopify_product_desc_adapter import ShopifyProductDescAdapter
 
-LIVE = pytest.mark.skipif(not os.getenv("SHOPIFY_ADMIN_TOKEN"), reason="SHOPIFY_ADMIN_TOKEN not set")
+LIVE = pytest.mark.skipif(not os.getenv("SHOPIFY_ACCESS_TOKEN"), reason="SHOPIFY_ACCESS_TOKEN not set")
 
 
 def _enc(mid="m1"):
@@ -22,40 +23,41 @@ class TestShopifyProductDescAdapter:
         assert ShopifyProductDescAdapter().profile().name == "shopify-product-desc"
 
     async def test_write_caches(self):
-        a = ShopifyProductDescAdapter(shop="myshop.myshopify.com", admin_token="t")
+        a = ShopifyProductDescAdapter(store_domain="myshop.myshopify.com", access_token="t")
+        enc = _enc()
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
-        resp.json = AsyncMock(return_value={"product": {"id": 1, "body_html": "x"}})
+        resp.json = AsyncMock(return_value={"product": {"id": 1, "body_html": enc}})
         session = AsyncMock()
         session.post = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_read_from_api(self):
-        a = ShopifyProductDescAdapter(shop="myshop.myshopify.com", admin_token="t")
+        a = ShopifyProductDescAdapter(store_domain="myshop.myshopify.com", access_token="t")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
+        resp.raise_for_status = MagicMock()
         resp.json = AsyncMock(return_value={"product": {"body_html": "api-html"}})
-        resp.raise_for_status = AsyncMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="shopify-product-desc", location='{"product_id":"1"}'))
+        loc = json.dumps({"product_id": "1"})
+        result = await a.read_chunk(StoredChunkRef(adapter_name="shopify-product-desc", location=loc))
         assert result == "api-html"
 
     async def test_list(self):
-        a = ShopifyProductDescAdapter()
-        a._cache['{"product_id":"1"}'] = _enc("tgt")
+        a = ShopifyProductDescAdapter(store_domain="myshop.myshopify.com", access_token="t")
+        loc = json.dumps({"product_id": "1"})
+        a._cache[loc] = _enc("tgt")
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = ShopifyProductDescAdapter(shop="myshop.myshopify.com", admin_token="t")
+        a = ShopifyProductDescAdapter(store_domain="myshop.myshopify.com", access_token="t")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -68,8 +70,8 @@ class TestShopifyProductDescAdapter:
     @LIVE
     async def test_live_roundtrip(self):
         a = ShopifyProductDescAdapter(
-            shop=os.environ.get("SHOPIFY_SHOP", ""),
-            admin_token=os.environ["SHOPIFY_ADMIN_TOKEN"],
+            store_domain=os.environ.get("SHOPIFY_STORE_DOMAIN", ""),
+            access_token=os.environ["SHOPIFY_ACCESS_TOKEN"],
         )
         enc = _enc("live")
         ref = await a.write_chunk(enc)

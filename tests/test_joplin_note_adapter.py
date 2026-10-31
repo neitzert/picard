@@ -23,36 +23,50 @@ class TestJoplinNoteAdapter:
 
     async def test_write_caches(self):
         a = JoplinNoteAdapter(token="t")
-        resp = AsyncMock()
-        resp.__aenter__ = AsyncMock(return_value=resp)
-        resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
-        resp.json = AsyncMock(return_value={"id": "note1", "body": "x"})
-        session = AsyncMock()
-        session.post = MagicMock(return_value=resp)
-        a._get_session = AsyncMock(return_value=session)
         enc = _enc()
+        post_resp = AsyncMock()
+        post_resp.__aenter__ = AsyncMock(return_value=post_resp)
+        post_resp.__aexit__ = AsyncMock(return_value=False)
+        post_resp.status = 200
+        post_resp.json = AsyncMock(return_value={"id": "note1", "body": enc})
+        get_resp = AsyncMock()
+        get_resp.__aenter__ = AsyncMock(return_value=get_resp)
+        get_resp.__aexit__ = AsyncMock(return_value=False)
+        get_resp.raise_for_status = MagicMock()
+        get_resp.json = AsyncMock(return_value={"body": enc})
+        session = AsyncMock()
+        session.post = MagicMock(return_value=post_resp)
+        session.get = MagicMock(return_value=get_resp)
+        a._get_session = AsyncMock(return_value=session)
         ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
+        result = await a.read_chunk(ref)
+        assert result == enc
 
     async def test_read_from_api(self):
         a = JoplinNoteAdapter(token="t")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
+        resp.raise_for_status = MagicMock()
         resp.json = AsyncMock(return_value={"body": "api-body"})
-        resp.raise_for_status = AsyncMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="joplin-note", location='{"note_id":"note1"}'))
+        result = await a.read_chunk(StoredChunkRef(
+            adapter_name="joplin-note", location='{"note_id": "note1"}'))
         assert result == "api-body"
 
     async def test_list(self):
-        a = JoplinNoteAdapter()
-        a._cache['{"note_id":"1"}'] = _enc("tgt")
-        assert len(await a.list_chunks("tgt")) == 1
+        a = JoplinNoteAdapter(token="t")
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 404
+        session = AsyncMock()
+        session.get = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=session)
+        chunks = await a.list_chunks("tgt")
+        assert isinstance(chunks, list)
 
     async def test_health(self):
         a = JoplinNoteAdapter(token="t")

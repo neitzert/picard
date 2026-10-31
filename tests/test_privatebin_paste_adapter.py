@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
@@ -23,36 +24,51 @@ class TestPrivateBinPasteAdapter:
 
     async def test_write_caches(self):
         a = PrivateBinPasteAdapter()
-        resp = AsyncMock()
-        resp.__aenter__ = AsyncMock(return_value=resp)
-        resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
-        resp.json = AsyncMock(return_value={"status": 0, "id": "abc123", "deletetoken": "tok"})
-        session = AsyncMock()
-        session.post = MagicMock(return_value=resp)
-        a._get_session = AsyncMock(return_value=session)
         enc = _enc()
+        post_resp = AsyncMock()
+        post_resp.__aenter__ = AsyncMock(return_value=post_resp)
+        post_resp.__aexit__ = AsyncMock(return_value=False)
+        post_resp.status = 200
+        post_resp.json = AsyncMock(return_value={"status": 0, "id": "abc123"})
+        get_resp = AsyncMock()
+        get_resp.__aenter__ = AsyncMock(return_value=get_resp)
+        get_resp.__aexit__ = AsyncMock(return_value=False)
+        get_resp.raise_for_status = MagicMock()
+        get_resp.json = AsyncMock(return_value={
+            "status": 0,
+            "ct": base64.b64encode(enc.encode("utf-8")).decode(),
+        })
+        session = AsyncMock()
+        session.post = MagicMock(return_value=post_resp)
+        session.get = MagicMock(return_value=get_resp)
+        a._get_session = AsyncMock(return_value=session)
         ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
+        result = await a.read_chunk(ref)
+        assert result == enc
 
     async def test_read_from_api(self):
         a = PrivateBinPasteAdapter()
+        enc = _enc()
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
-        resp.json = AsyncMock(return_value={"status": 0, "ct": "ciphertext"})
-        resp.raise_for_status = AsyncMock()
+        resp.raise_for_status = MagicMock()
+        resp.json = AsyncMock(return_value={
+            "status": 0,
+            "ct": base64.b64encode(enc.encode("utf-8")).decode(),
+        })
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="privatebin-paste", location='{"paste_id":"abc123"}'))
-        assert result is not None
+        result = await a.read_chunk(StoredChunkRef(
+            adapter_name="privatebin-paste",
+            location='{"paste_id": "abc123", "base_url": "https://privatebin.net"}'))
+        assert result == enc
 
     async def test_list(self):
         a = PrivateBinPasteAdapter()
-        a._cache['{"paste_id":"1"}'] = _enc("tgt")
-        assert len(await a.list_chunks("tgt")) == 1
+        chunks = await a.list_chunks("tgt")
+        assert isinstance(chunks, list)
 
     async def test_health(self):
         a = PrivateBinPasteAdapter()

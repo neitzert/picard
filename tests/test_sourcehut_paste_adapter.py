@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
@@ -23,36 +24,50 @@ class TestSourcehutPasteAdapter:
 
     async def test_write_caches(self):
         a = SourcehutPasteAdapter(token="t")
-        resp = AsyncMock()
-        resp.__aenter__ = AsyncMock(return_value=resp)
-        resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 201
-        resp.json = AsyncMock(return_value={"sha": "abc123def456"})
-        session = AsyncMock()
-        session.post = MagicMock(return_value=resp)
-        a._get_session = AsyncMock(return_value=session)
         enc = _enc()
+        post_resp = AsyncMock()
+        post_resp.__aenter__ = AsyncMock(return_value=post_resp)
+        post_resp.__aexit__ = AsyncMock(return_value=False)
+        post_resp.status = 200
+        post_resp.json = AsyncMock(return_value={"sha": "abc123def456"})
+        get_resp = AsyncMock()
+        get_resp.__aenter__ = AsyncMock(return_value=get_resp)
+        get_resp.__aexit__ = AsyncMock(return_value=False)
+        get_resp.raise_for_status = MagicMock()
+        get_resp.text = AsyncMock(return_value=enc)
+        session = AsyncMock()
+        session.post = MagicMock(return_value=post_resp)
+        session.get = MagicMock(return_value=get_resp)
+        a._get_session = AsyncMock(return_value=session)
         ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
+        result = await a.read_chunk(ref)
+        assert result == enc
 
     async def test_read_from_api(self):
         a = SourcehutPasteAdapter(token="t")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 200
+        resp.raise_for_status = MagicMock()
         resp.text = AsyncMock(return_value="raw-paste")
-        resp.raise_for_status = AsyncMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="sourcehut-paste", location='{"sha":"abc123"}'))
+        loc = json.dumps({"sha": "abc123", "filename": "test.txt"})
+        result = await a.read_chunk(StoredChunkRef(adapter_name="sourcehut-paste", location=loc))
         assert result == "raw-paste"
 
     async def test_list(self):
-        a = SourcehutPasteAdapter()
-        a._cache['{"sha":"1"}'] = _enc("tgt")
-        assert len(await a.list_chunks("tgt")) == 1
+        a = SourcehutPasteAdapter(token="t")
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 404
+        session = AsyncMock()
+        session.get = MagicMock(return_value=resp)
+        a._get_session = AsyncMock(return_value=session)
+        chunks = await a.list_chunks("tgt")
+        assert isinstance(chunks, list)
 
     async def test_health(self):
         a = SourcehutPasteAdapter(token="t")

@@ -23,17 +23,25 @@ class TestGiteaIssueBodyAdapter:
 
     async def test_write_caches(self):
         a = GiteaIssueBodyAdapter(base_url="https://gitea.example.com", token="t", owner="me", repo="myrepo")
-        resp = AsyncMock()
-        resp.__aenter__ = AsyncMock(return_value=resp)
-        resp.__aexit__ = AsyncMock(return_value=False)
-        resp.status = 201
-        resp.json = AsyncMock(return_value={"number": 42, "body": "x"})
-        session = AsyncMock()
-        session.post = MagicMock(return_value=resp)
-        a._get_session = AsyncMock(return_value=session)
         enc = _enc()
+        post_resp = AsyncMock()
+        post_resp.__aenter__ = AsyncMock(return_value=post_resp)
+        post_resp.__aexit__ = AsyncMock(return_value=False)
+        post_resp.status = 201
+        post_resp.json = AsyncMock(return_value={"number": 42})
+        get_resp = AsyncMock()
+        get_resp.__aenter__ = AsyncMock(return_value=get_resp)
+        get_resp.__aexit__ = AsyncMock(return_value=False)
+        get_resp.status = 200
+        get_resp.raise_for_status = MagicMock()
+        get_resp.json = AsyncMock(return_value={"body": enc})
+        session = AsyncMock()
+        session.post = MagicMock(return_value=post_resp)
+        session.get = MagicMock(return_value=get_resp)
+        a._get_session = AsyncMock(return_value=session)
         ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
+        result = await a.read_chunk(ref)
+        assert result == enc
 
     async def test_read_from_api(self):
         a = GiteaIssueBodyAdapter(base_url="https://gitea.example.com", token="t", owner="me", repo="myrepo")
@@ -41,18 +49,33 @@ class TestGiteaIssueBodyAdapter:
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
+        resp.raise_for_status = MagicMock()
         resp.json = AsyncMock(return_value={"body": "api-body"})
-        resp.raise_for_status = AsyncMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="gitea-issue-body", location='{"number":"42"}'))
+        result = await a.read_chunk(StoredChunkRef(
+            adapter_name="gitea-issue-body", location='{"issue_number": 42}'))
         assert result == "api-body"
 
     async def test_list(self):
-        a = GiteaIssueBodyAdapter()
-        a._cache['{"number":"1"}'] = _enc("tgt")
-        assert len(await a.list_chunks("tgt")) == 1
+        a = GiteaIssueBodyAdapter(base_url="https://gitea.example.com", token="t", owner="me", repo="myrepo")
+        enc = _enc("tgt")
+        page1_resp = AsyncMock()
+        page1_resp.__aenter__ = AsyncMock(return_value=page1_resp)
+        page1_resp.__aexit__ = AsyncMock(return_value=False)
+        page1_resp.status = 200
+        page1_resp.json = AsyncMock(return_value=[{"number": 1, "body": enc}])
+        page2_resp = AsyncMock()
+        page2_resp.__aenter__ = AsyncMock(return_value=page2_resp)
+        page2_resp.__aexit__ = AsyncMock(return_value=False)
+        page2_resp.status = 200
+        page2_resp.json = AsyncMock(return_value=[])
+        session = AsyncMock()
+        session.get = MagicMock(side_effect=[page1_resp, page2_resp])
+        a._get_session = AsyncMock(return_value=session)
+        refs = await a.list_chunks("tgt")
+        assert len(refs) == 1
 
     async def test_health(self):
         a = GiteaIssueBodyAdapter(base_url="https://gitea.example.com", token="t")

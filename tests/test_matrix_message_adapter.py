@@ -42,7 +42,7 @@ class TestMatrixMessageAdapter:
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
         resp.json = AsyncMock(return_value={"content": {"body": "api-body"}})
-        resp.raise_for_status = AsyncMock()
+        resp.raise_for_status = MagicMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)

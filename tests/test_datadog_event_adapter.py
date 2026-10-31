@@ -23,7 +23,7 @@ def _mock_resp(status=202, json_data=None):
     resp.__aexit__ = AsyncMock(return_value=False)
     resp.status = status
     resp.json = AsyncMock(return_value=json_data or {"event": {"id": "42"}})
-    resp.raise_for_status = AsyncMock()
+    resp.raise_for_status = MagicMock()
     return resp
 
 

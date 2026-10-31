@@ -22,7 +22,7 @@ class TestZulipMessageAdapter:
         assert ZulipMessageAdapter().profile().name == "zulip-message"
 
     async def test_write_caches(self):
-        a = ZulipMessageAdapter(realm_url="https://z.example.com", email="bot@z.example.com", api_key="k", stream="gen", topic="t")
+        a = ZulipMessageAdapter(base_url="https://z.example.com", email="bot@z.example.com", api_key="k", stream="gen", topic="t")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -36,31 +36,33 @@ class TestZulipMessageAdapter:
         assert await a.read_chunk(ref) == enc
 
     async def test_read_from_api(self):
-        a = ZulipMessageAdapter(realm_url="https://z.example.com", email="bot@z.example.com", api_key="k")
+        a = ZulipMessageAdapter(base_url="https://z.example.com", email="bot@z.example.com", api_key="k")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
+        resp.raise_for_status = MagicMock()
         resp.json = AsyncMock(return_value={"result": "success", "message": {"content": "api-content"}})
-        resp.raise_for_status = AsyncMock()
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        result = await a.read_chunk(StoredChunkRef(adapter_name="zulip-message", location='{"msg_id":"77"}'))
+        result = await a.read_chunk(StoredChunkRef(
+            adapter_name="zulip-message", location='{"message_id": "77"}'))
         assert result == "api-content"
 
     async def test_list(self):
         a = ZulipMessageAdapter()
-        a._cache['{"msg_id":"1"}'] = _enc("tgt")
+        import json
+        loc = json.dumps({"message_id": "1"})
+        a._cache[loc] = _enc("tgt")
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = ZulipMessageAdapter(realm_url="https://z.example.com", email="bot@z.example.com", api_key="k")
+        a = ZulipMessageAdapter(base_url="https://z.example.com", email="bot@z.example.com", api_key="k")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 200
-        resp.json = AsyncMock(return_value={"result": "success"})
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
@@ -69,7 +71,7 @@ class TestZulipMessageAdapter:
     @LIVE
     async def test_live_roundtrip(self):
         a = ZulipMessageAdapter(
-            realm_url=os.environ.get("ZULIP_REALM_URL", ""),
+            base_url=os.environ.get("ZULIP_BASE_URL", ""),
             email=os.environ.get("ZULIP_EMAIL", ""),
             api_key=os.environ["ZULIP_API_KEY"],
         )
