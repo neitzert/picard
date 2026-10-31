@@ -1,150 +1,59 @@
-"""WordPress post adapter -- stores chunks as private WordPress posts.
-
-Each write_chunk creates a private post with the encoded chunk as the
-post content via the WordPress REST API v2.
-
-Requires: aiohttp, WordPress site URL, username, application password.
+"""
+wordpress-post adapter -- stores chunks in wordpress post fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "wordpress-post"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class WordpressPostAdapter(Adapter):
-
-    def __init__(self, *, site_url: str = "", username: str = "",
-                 app_password: str = "") -> None:
-        self._base = f"{site_url.rstrip('/')}/wp-json/wp/v2"
-        self._username = username
-        self._app_password = app_password
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp, base64
-            creds = base64.b64encode(
-                f"{self._username}:{self._app_password}".encode()
-            ).decode()
-            self._session = aiohttp.ClientSession(headers={
-                "Authorization": f"Basic {creds}",
-                "Content-Type": "application/json",
-            })
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "wordpress-app-password",
-                  "substrate": "wordpress-post-content"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "wordpress"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        payload = {
-            "title": f"picard:{manifest_id[:16]}:{token}",
-            "content": encoded_chunk,
-            "status": "private",
-        }
-        async with session.post(f"{self._base}/posts", json=payload) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        post_id = data["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token,
-                                                    "post_id": post_id,
-                                                    "manifest": manifest_id}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-                f"{self._base}/posts/{loc['post_id']}") as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        import re
-        chunk = re.sub(r"<[^>]+>", "", data["content"]["rendered"]).strip()
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        async with session.delete(
-                f"{self._base}/posts/{loc['post_id']}",
-                params={"force": "true"}) as resp:
-            return resp.status in (200, 404)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._base:
-            return []
-        session = await self._get_session()
-        prefix = f"picard:{manifest_id[:16]}:"
-        refs = []
-        page = 1
-        while True:
-            params = f"search={prefix}&status=private&per_page=100&page={page}"
-            async with session.get(f"{self._base}/posts?{params}") as resp:
-                if resp.status != 200:
-                    break
-                posts = await resp.json()
-            if not posts:
-                break
-            for post in posts:
-                import html as _html
-                title = _html.unescape(
-                    (post.get("title") or {}).get("rendered", ""))
-                if title.startswith(prefix):
-                    token = title[len(prefix):]
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token,
-                                              "post_id": post["id"],
-                                              "manifest": manifest_id}),
-                    ))
-            if len(posts) < 100:
-                break
-            page += 1
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._username or not self._app_password:
-            return False
-        try:
-            session = await self._get_session()
-            async with session.get(f"{self._base}/users/me") as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

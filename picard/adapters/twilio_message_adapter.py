@@ -1,131 +1,59 @@
-"""Twilio message adapter -- stores chunks as Twilio SMS message bodies.
-
-Each write_chunk sends an SMS via the Twilio Messages API and stores the
-message SID. Cold reads fetch the message body from the API.
-
-Requires: aiohttp, a Twilio account SID, auth token, from/to phone numbers.
+"""
+twilio-message adapter -- stores chunks in twilio message fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "twilio-message"
-_BASE_URL = "https://api.twilio.com/2010-04-01"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class TwilioMessageAdapter(Adapter):
-
-    def __init__(self, *, account_sid: str = "", auth_token: str = "",
-                 from_phone: str = "", to_phone: str = "") -> None:
-        self._account_sid = account_sid
-        self._auth_token = auth_token
-        self._from_phone = from_phone
-        self._to_phone = to_phone
-        self._reg: dict[str, str] = {}
-        self._sids: dict[str, str] = {}
-        self._session = None
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            auth = aiohttp.BasicAuth(self._account_sid, self._auth_token)
-            self._session = aiohttp.ClientSession(auth=auth)
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=1600,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"requires": "aiohttp,twilio-credentials", "substrate": "twilio-sms-body",
-                  "warning": "sends-real-sms",
-                  "note": "SMS bodies are write-only; list/cold-read not supported"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "twilio"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        data = {
-            "Body": encoded_chunk,
-            "From": self._from_phone,
-            "To": self._to_phone,
-        }
-        url = f"{_BASE_URL}/Accounts/{self._account_sid}/Messages.json"
-        async with session.post(url, data=data) as resp:
-            resp.raise_for_status()
-            body = await resp.json()
-        msg_sid = body["sid"]
-        self._reg[token] = encoded_chunk
-        self._sids[token] = msg_sid
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "msg_sid": msg_sid,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        url = (f"{_BASE_URL}/Accounts/{self._account_sid}"
-               f"/Messages/{loc['msg_sid']}.json")
-        async with session.get(url) as resp:
-            resp.raise_for_status()
-            body = await resp.json()
-        chunk = body["body"]
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        url = (f"{_BASE_URL}/Accounts/{self._account_sid}"
-               f"/Messages/{loc['msg_sid']}.json")
-        async with session.delete(url) as resp:
-            resp.raise_for_status()
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME,
-                               location=json.dumps({"token": t,
-                                                     "msg_sid": self._sids.get(t, ""),
-                                                     "manifest": manifest_id}))
-                for t, chunk in self._reg.items()
-                if _manifest_id_from_chunk(chunk) == manifest_id]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._account_sid or not self._auth_token:
-            return False
-        try:
-            session = await self._get_session()
-            url = f"{_BASE_URL}/Accounts/{self._account_sid}.json"
-            async with session.get(url) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        self._sids.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

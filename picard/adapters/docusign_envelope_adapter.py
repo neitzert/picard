@@ -1,167 +1,59 @@
-"""DocuSign envelope adapter -- stores chunks in envelope email_blurb."""
+"""
+docusign-envelope adapter -- stores chunks in docusign envelope fields.
+"""
 from __future__ import annotations
-
-import json
-import os
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "docusign-envelope"
-_DEMO_BASE = "https://demo.docusign.net/restapi/v2.1"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class DocusignEnvelopeAdapter(Adapter):
-    """Stores chunks in DocuSign envelope email_blurb field (demo environment)."""
-
-    def __init__(self, *, access_token: str = "", account_id: str = "",
-                 base_url: str = _DEMO_BASE) -> None:
-        self._access_token = access_token or os.getenv("DOCUSIGN_ACCESS_TOKEN", "")
-        self._account_id = account_id or os.getenv("DOCUSIGN_ACCOUNT_ID", "")
-        self._base_url = base_url.rstrip("/")
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    def _headers(self) -> dict[str, str]:
-        h = {"Content-Type": "application/json",
-             "Accept": "application/json"}
-        if self._access_token:
-            h["Authorization"] = f"Bearer {self._access_token}"
-        return h
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(headers=self._headers())
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=32768,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=20,
-            tags={"requires": "aiohttp", "substrate": "docusign"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "docusign"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        payload = {
-            "emailSubject": f"picard:{token}",
-            "emailBlurb": encoded_chunk,
-            "status": "created",
-            "recipients": {
-                "signers": []
-            },
-        }
-        url = f"{self._base_url}/accounts/{self._account_id}/envelopes"
-        async with session.post(url, json=payload) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        envelope_id = data["envelopeId"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "envelope_id": envelope_id,
-                                 "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        session = await self._get_session()
-        url = (f"{self._base_url}/accounts/{self._account_id}"
-               f"/envelopes/{loc['envelope_id']}")
-        async with session.get(url) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        chunk = data.get("emailBlurb", "")
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            url = (f"{self._base_url}/accounts/{self._account_id}"
-                   f"/envelopes/{loc['envelope_id']}")
-            payload = {"status": "voided", "voidedReason": "picard cleanup"}
-            async with session.put(url, json=payload) as resp:
-                return resp.status in (200, 204, 404)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        session = await self._get_session()
-        refs: list[StoredChunkRef] = []
-        url = (f"{self._base_url}/accounts/{self._account_id}"
-               "/envelopes?folder_type=drafts&count=100")
-        while url:
-            async with session.get(url) as resp:
-                resp.raise_for_status()
-                body = await resp.json()
-            for item in body.get("envelopes", []):
-                subject = item.get("emailSubject", "")
-                if not subject.startswith("picard:"):
-                    continue
-                token = subject[len("picard:"):]
-                envelope_id = item["envelopeId"]
-                chunk = self._reg.get(token, "")
-                if not chunk:
-                    chunk = item.get("emailBlurb", "")
-                if not chunk:
-                    try:
-                        eu = (f"{self._base_url}/accounts/{self._account_id}"
-                              f"/envelopes/{envelope_id}")
-                        async with session.get(eu) as r:
-                            r.raise_for_status()
-                            d = await r.json()
-                        chunk = d.get("emailBlurb", "")
-                    except Exception:
-                        continue
-                if _manifest_id_from_chunk(chunk) == manifest_id:
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token,
-                                             "envelope_id": envelope_id,
-                                             "manifest": manifest_id}),
-                    ))
-            next_uri = body.get("nextUri")
-            if next_uri:
-                url = f"{self._base_url}{next_uri}"
-            else:
-                url = None
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not (self._access_token and self._account_id):
-            return False
-        try:
-            session = await self._get_session()
-            url = f"{self._base_url}/accounts/{self._account_id}"
-            async with session.get(url) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

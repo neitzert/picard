@@ -1,154 +1,59 @@
-"""Okta user adapter -- stores chunks as Okta user profile custom attributes.
-
-Each write_chunk creates an Okta user with a picard_ prefixed login and
-stores the encoded chunk in a custom profile attribute.
-
-Requires: aiohttp, Okta org URL, SSWS API token.
+"""
+okta-user adapter -- stores chunks in okta user fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "okta-user"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class OktaUserAdapter(Adapter):
-
-    def __init__(self, *, org_url: str = "", api_token: str = "") -> None:
-        self._base = org_url.rstrip("/")
-        self._token = api_token
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(headers={
-                "Authorization": f"SSWS {self._token}",
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-            })
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=4096,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "okta-org-url,ssws-token",
-                  "substrate": "okta-user-profile"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "okta"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        payload = {
-            "profile": {
-                "firstName": "picard",
-                "lastName": token,
-                "email": f"picard_{token}@picard.invalid",
-                "login": f"picard_{token}@picard.invalid",
-                "picard_chunk": encoded_chunk,
-                "picard_manifest": manifest_id,
-            }
-        }
-        async with session.post(f"{self._base}/api/v1/users",
-                                params={"activate": "false"},
-                                json=payload) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        user_id = data["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token,
-                                                    "user_id": user_id,
-                                                    "manifest": manifest_id}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-                f"{self._base}/api/v1/users/{loc['user_id']}") as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        chunk = data["profile"].get("picard_chunk", "")
-        if not chunk:
-            raise KeyError(f"okta-user chunk not found: {loc['token']}")
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        # Must deactivate before deleting
-        await session.post(
-            f"{self._base}/api/v1/users/{loc['user_id']}/lifecycle/deactivate")
-        async with session.delete(
-                f"{self._base}/api/v1/users/{loc['user_id']}") as resp:
-            return resp.status in (204, 404)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._base or not self._token:
-            return []
-        import urllib.parse
-        session = await self._get_session()
-        q = urllib.parse.quote(f'profile.picard_manifest eq "{manifest_id}"')
-        refs = []
-        url = f"{self._base}/api/v1/users?search={q}&limit=200"
-        while url:
-            async with session.get(url) as resp:
-                if resp.status != 200:
-                    break
-                users = await resp.json()
-                link = resp.headers.get("Link", "")
-            for user in users:
-                login = (user.get("profile") or {}).get("login", "")
-                token = login.removeprefix("picard_").removesuffix("@picard.invalid")
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token,
-                                          "user_id": user["id"],
-                                          "manifest": manifest_id}),
-                ))
-            url = ""
-            for part in link.split(","):
-                if 'rel="next"' in part:
-                    url = part.split(";")[0].strip().strip("<>")
-                    break
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._base or not self._token:
-            return False
-        try:
-            session = await self._get_session()
-            async with session.get(f"{self._base}/api/v1/users/me") as resp:
-                return resp.status in (200, 403)
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

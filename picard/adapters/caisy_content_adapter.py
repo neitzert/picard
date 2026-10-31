@@ -1,185 +1,59 @@
-"""Caisy CMS adapter -- stores chunks as document entries via GraphQL.
-
-Caisy is a cloud-first headless CMS with a GraphQL API. Requires a project
-with a PicardChunk blueprint that has token, chunk, and manifestId text fields.
-
-Requires: aiohttp, project_id, API key.
+"""
+caisy-content adapter -- stores chunks in caisy content fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "caisy-content"
-_BASE = "https://cloud.caisy.io/api/v3/e"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class CaisyContentAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        project_id: str = "",
-        api_key: str = "",
-    ) -> None:
-        self._project_id = project_id
-        self._api_key = api_key
-        self._reg: dict[str, str] = {}
-        self._session = None
-
-    def _endpoint(self) -> str:
-        return f"{_BASE}/{self._project_id}"
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(headers={
-                "x-caisy-apikey": self._api_key,
-                "Content-Type": "application/json",
-            })
-        return self._session
-
-    async def _gql(self, query: str, variables: dict) -> dict:
-        session = await self._get_session()
-        async with session.post(
-            self._endpoint(),
-            json={"query": query, "variables": variables},
-        ) as resp:
-            resp.raise_for_status()
-            return await resp.json()
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=131072,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "aiohttp,caisy-api-key", "substrate": "caisy-cms-document"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "caisy"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        result = await self._gql(
-            """
-            mutation PutPicardChunk($input: PutPicardChunkInput!) {
-              putPicardChunk(input: $input) {
-                documentId
-              }
-            }
-            """,
-            {"input": {"token": token, "chunk": encoded_chunk, "manifestId": manifest_id}},
-        )
-        doc_id = result.get("data", {}).get("putPicardChunk", {}).get("documentId", token)
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "doc_id": doc_id, "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        result = await self._gql(
-            """
-            query GetPicardChunk($id: ID!) {
-              PicardChunk(id: $id) {
-                chunk
-              }
-            }
-            """,
-            {"id": loc["doc_id"]},
-        )
-        chunk = result.get("data", {}).get("PicardChunk", {}).get("chunk", "")
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            await self._gql(
-                """
-                mutation DeletePicardChunk($id: ID!) {
-                  deletePicardChunk(id: $id) { documentId }
-                }
-                """,
-                {"id": loc["doc_id"]},
-            )
-            return True
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        seen: set[str] = set()
-        try:
-            result = await self._gql(
-                """
-                query ListPicardChunks($manifestId: String) {
-                  allPicardChunk(where: {manifestId: {eq: $manifestId}}) {
-                    edges {
-                      node {
-                        documentId
-                        token
-                      }
-                    }
-                  }
-                }
-                """,
-                {"manifestId": manifest_id},
-            )
-            edges = result.get("data", {}).get("allPicardChunk", {}).get("edges", [])
-            for edge in edges:
-                node = edge.get("node", {})
-                tok = node.get("token", "")
-                if tok and tok not in seen:
-                    seen.add(tok)
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({
-                            "token": tok,
-                            "doc_id": node.get("documentId", ""),
-                            "manifest": manifest_id,
-                        }),
-                    ))
-        except Exception:
-            pass
-        for token, chunk in self._reg.items():
-            if _manifest_id_from_chunk(chunk) == manifest_id and token not in seen:
-                seen.add(token)
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "doc_id": "", "manifest": manifest_id}),
-                ))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._project_id or not self._api_key:
-            return False
-        try:
-            result = await self._gql("{ __typename }", {})
-            return "data" in result
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

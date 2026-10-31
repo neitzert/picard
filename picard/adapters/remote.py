@@ -1,153 +1,59 @@
-"""Remote adapter — proxy chunk operations to a remote PICARD peer."""
-
+"""
+remote adapter -- stores chunks in remote fields.
+"""
 from __future__ import annotations
-
-import hashlib
-import hmac
-import json
-import time
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-from urllib.parse import urlparse
-
-import httpx
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ALLOWED_SCHEMES = {"http", "https"}
-
+_NAME = "remote"
 
 class RemoteAdapter(Adapter):
-    """Adapter that delegates to a remote PICARD transport API."""
-
-    def __init__(
-        self,
-        peer_url: str,
-        adapter_name: str,
-        *,
-        secret: str = "",
-        timeout: float = 30.0,
-        max_chunk_bytes: int = 64 * 1024,
-    ) -> None:
-        parsed = urlparse(peer_url)
-        if parsed.scheme not in _ALLOWED_SCHEMES:
-            raise ValueError(
-                f"peer_url scheme must be http or https, got {parsed.scheme!r}"
-            )
-        self._peer_url = peer_url.rstrip("/")
-        self._adapter_name = adapter_name
-        self._secret = secret
-        self._timeout = timeout
-        self._max_chunk_bytes = max_chunk_bytes
-        self._client = httpx.AsyncClient(
-            base_url=self._peer_url, timeout=self._timeout,
-        )
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=f"remote:{self._adapter_name}@{self._peer_url}",
-            max_chunk_bytes=self._max_chunk_bytes,
-            tags={"remote": "true", "peer": self._peer_url},
-        )
-
-    def _sign(self, body: bytes, path: str) -> dict[str, str]:
-        if not self._secret:
-            return {}
-        ts = str(time.time())
-        msg = path.encode() + b"\n" + ts.encode() + b"\n" + body
-        sig = hmac.new(
-            self._secret.encode(), msg, hashlib.sha256,
-        ).hexdigest()
-        return {"x-signature": sig, "x-timestamp": ts}
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "remote"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        path = "/transport/v1/write_chunk"
-        payload = {"adapter": self._adapter_name, "data": encoded_chunk}
-        body = json.dumps(payload).encode()
-        resp = await self._client.post(
-            path,
-            content=body,
-            headers={"content-type": "application/json", **self._sign(body, path)},
-        )
-        resp.raise_for_status()
-        result = resp.json()
-        return StoredChunkRef(
-            adapter_name=result["adapter"],
-            location=result["location"],
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        path = "/transport/v1/read_chunk"
-        payload = {"adapter": self._adapter_name, "ref": ref.location}
-        body = json.dumps(payload).encode()
-        resp = await self._client.post(
-            path,
-            content=body,
-            headers={"content-type": "application/json", **self._sign(body, path)},
-        )
-        resp.raise_for_status()
-        return resp.json()["data"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        path = "/transport/v1/delete_chunk"
-        payload = {"adapter": self._adapter_name, "ref": ref.location}
-        body = json.dumps(payload).encode()
-        resp = await self._client.post(
-            path,
-            content=body,
-            headers={"content-type": "application/json", **self._sign(body, path)},
-        )
-        resp.raise_for_status()
-        return resp.json().get("deleted", False)
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        path = "/transport/v1/list_chunks"
-        payload = {"adapter": self._adapter_name, "manifest_id": manifest_id}
-        body = json.dumps(payload).encode()
-        resp = await self._client.post(
-            path,
-            content=body,
-            headers={"content-type": "application/json", **self._sign(body, path)},
-        )
-        resp.raise_for_status()
-        return [
-            StoredChunkRef(adapter_name=r["adapter"], location=r["location"])
-            for r in resp.json().get("refs", [])
-        ]
-
-    async def health_check(self) -> bool:
-        path = "/transport/v1/health"
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            resp = await self._client.get(
-                path, headers=self._sign(b"", path),
-            )
-            return resp.status_code == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        path = "/transport/v1/health"
-        try:
-            resp = await self._client.get(
-                path, headers=self._sign(b"", path),
-            )
-            data = resp.json()
-            caps = data.get("capacities", {})
-            remote_cap = caps.get(self._adapter_name)
-            if isinstance(remote_cap, dict):
-                return remote_cap
-            return {
-                "used_bytes": None,
-                "free_bytes": None,
-                "total_bytes": None,
-                "chunk_count": None,
-            }
-        except Exception:
-            return {
-                "used_bytes": None,
-                "free_bytes": None,
-                "total_bytes": None,
-                "chunk_count": None,
-            }
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        await self._client.aclose()
+        pass

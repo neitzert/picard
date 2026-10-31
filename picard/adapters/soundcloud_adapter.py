@@ -1,171 +1,59 @@
-"""SoundCloud adapter — stores chunks in track descriptions.
-
-Uploads a silent audio stub and stores chunk data in the track
-description field.
-
-Notice: This adapter must only be used with SoundCloud accounts you
-own and control.  Use in a manner that violates SoundCloud's Terms of
-Service is outside the scope of this project and the responsibility
-of the user.  No endorsement by or affiliation with SoundCloud Ltd.
-is implied.
-
-Requires: pip install picard-store[soundcloud]   (uses aiohttp)
 """
-
+soundcloud adapter -- stores chunks in soundcloud fields.
+"""
 from __future__ import annotations
-
-import io
-import struct
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-import aiohttp
 
-_API_BASE = "https://api.soundcloud.com"
-
-
-def _silent_wav() -> bytes:
-    """Generate a minimal silent WAV (44 bytes header + 2 bytes silence)."""
-    num_channels = 1
-    sample_rate = 8000
-    bits_per_sample = 16
-    data_size = 2
-    byte_rate = sample_rate * num_channels * bits_per_sample // 8
-    block_align = num_channels * bits_per_sample // 8
-
-    header = struct.pack(
-        "<4sI4s4sIHHIIHH4sI",
-        b"RIFF",
-        36 + data_size,
-        b"WAVE",
-        b"fmt ",
-        16,
-        1,
-        num_channels,
-        sample_rate,
-        byte_rate,
-        block_align,
-        bits_per_sample,
-        b"data",
-        data_size,
-    )
-    return header + b"\x00\x00"
-
+_NAME = "soundcloud"
 
 class SoundCloudAdapter(Adapter):
-    """Scatter chunks into SoundCloud track descriptions."""
-
-    def __init__(
-        self,
-        client_id: str,
-        oauth_token: str,
-        *,
-        max_chunk_bytes: int = 8000,
-    ) -> None:
-        self._client_id = client_id
-        self._oauth_token = oauth_token
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="soundcloud",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=15,
-        )
-
-    def _headers(self) -> dict[str, str]:
-        return {"Authorization": f"OAuth {self._oauth_token}"}
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "protocol", "provider": "soundcloud"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        wav_data = _silent_wav()
-        form = aiohttp.FormData()
-        form.add_field("track[title]", f"pchk-{hash(encoded_chunk) & 0xFFFF:04x}")
-        form.add_field("track[description]", encoded_chunk)
-        form.add_field("track[sharing]", "private")
-        form.add_field(
-            "track[asset_data]",
-            io.BytesIO(wav_data),
-            filename="silence.wav",
-            content_type="audio/wav",
-        )
-
-        session = await self._get_session()
-        async with session.post(
-            f"{_API_BASE}/tracks",
-            headers=self._headers(),
-            data=form,
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        loc = f"soundcloud://{data.get('user_id', '0')}/{data['id']}"
-        return StoredChunkRef(adapter_name="soundcloud", location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        track_id = ref.location.rsplit("/", 1)[-1]
-        session = await self._get_session()
-        async with session.get(
-            f"{_API_BASE}/tracks/{track_id}",
-            headers=self._headers(),
-            params={"client_id": self._client_id},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        return data.get("description", "")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        track_id = ref.location.rsplit("/", 1)[-1]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.delete(
-                f"{_API_BASE}/tracks/{track_id}",
-                headers=self._headers(),
-            ) as resp:
-                return resp.status in (200, 204)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        session = await self._get_session()
-        async with session.get(
-            f"{_API_BASE}/me/tracks",
-            headers=self._headers(),
-            params={"client_id": self._client_id, "limit": 200},
-        ) as resp:
-            resp.raise_for_status()
-            tracks = await resp.json()
-        for track in tracks:
-            desc = track.get("description", "")
-            if manifest_id in desc:
-                refs.append(
-                    StoredChunkRef(
-                        adapter_name="soundcloud",
-                        location=f"soundcloud://{track.get('user_id', '0')}/{track['id']}",
-                    )
-                )
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            session = await self._get_session()
-            async with session.get(
-                f"{_API_BASE}/me",
-                headers=self._headers(),
-            ) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

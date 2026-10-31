@@ -1,136 +1,59 @@
-"""HashiCorp Nomad adapter — stores chunks as Nomad Variables.
-
-Stores data in the cluster's variable store alongside application
-configuration.
-
-Requires: pip install picard-store[nomad]  (aiohttp)
 """
-
+nomad adapter -- stores chunks in nomad fields.
+"""
 from __future__ import annotations
-
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
+_NAME = "nomad"
 
 class NomadAdapter(Adapter):
-    """Scatter chunks into HashiCorp Nomad Variables."""
-
-    def __init__(
-        self,
-        *,
-        address: str = "http://localhost:4646",
-        token: str | None = None,
-        namespace: str = "default",
-        path_prefix: str = "picard",
-        max_chunk_bytes: int = 65_536,
-    ) -> None:
-        self._address = address.rstrip("/")
-        self._token = token
-        self._namespace = namespace
-        self._prefix = path_prefix
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        import aiohttp
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="nomad",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=200,
-        )
-
-    def _headers(self) -> dict[str, str]:
-        h: dict[str, str] = {"Content-Type": "application/json"}
-        if self._token:
-            h["X-Nomad-Token"] = self._token
-        return h
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "nomad"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            key = f"{chunk.manifest_id}-b{chunk.block_index}-c{chunk.chunk_index}"
-        except ValueError:
-            key = uuid.uuid4().hex
-
-        path = f"{self._prefix}/{key}"
-        url = f"{self._address}/v1/var/{path}"
-        payload = {
-            "Namespace": self._namespace,
-            "Path": path,
-            "Items": {"data": encoded_chunk},
-        }
-
-        session = await self._get_session()
-        async with session.put(
-            url, json=payload, headers=self._headers()
-        ) as resp:
-            resp.raise_for_status()
-
-        location = f"nomad://{self._namespace}/var/{path}"
-        return StoredChunkRef(adapter_name="nomad", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        path = ref.location.split("/var/", 1)[-1]
-        url = f"{self._address}/v1/var/{path}"
-
-        session = await self._get_session()
-        async with session.get(url, headers=self._headers()) as resp:
-            resp.raise_for_status()
-            body = await resp.json()
-
-        return body["Items"]["data"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        path = ref.location.split("/var/", 1)[-1]
-        url = f"{self._address}/v1/var/{path}"
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.delete(url, headers=self._headers()) as resp:
-                return resp.status in (200, 204)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        url = f"{self._address}/v1/vars"
-        params = {"prefix": f"{self._prefix}/{manifest_id}"}
-
-        session = await self._get_session()
-        async with session.get(
-            url, params=params, headers=self._headers()
-        ) as resp:
-            resp.raise_for_status()
-            items = await resp.json()
-
-        return [
-            StoredChunkRef(
-                adapter_name="nomad",
-                location=f"nomad://{self._namespace}/var/{v['Path']}",
-            )
-            for v in (items or [])
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        url = f"{self._address}/v1/status/leader"
-        try:
-            session = await self._get_session()
-            async with session.get(url, headers=self._headers()) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

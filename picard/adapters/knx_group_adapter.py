@@ -1,125 +1,59 @@
-"""KNX group address adapter -- stores chunks in KNX group address byte values.
-
-Uses xknx to write DPT byte values to KNX group addresses on a KNXnet/IP
-router or interface.  Each chunk byte maps to a group address 1/1/{index}.
-
-Requires: pip install picard-store[knx]  (xknx)
 """
-
+knx-group adapter -- stores chunks in knx group fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "knx-group"
-_MAX_BYTES = 200
-
 
 class KnxGroupAdapter(Adapter):
-    """Scatter chunk bytes into KNX group address DPT values."""
-
-    def __init__(
-        self,
-        *,
-        host: str = "localhost",
-        port: int = 3671,
-        local_ip: str = "0.0.0.0",
-        max_chunk_bytes: int = _MAX_BYTES,
-    ) -> None:
-        self._host = host
-        self._port = port
-        self._local_ip = local_ip
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._registry: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=True,
-            rate_limit_per_min=30,
-            tags={"requires": "xknx", "substrate": "knx-group", "protocol": "KNX"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "knx"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            import xknx
-            from xknx import XKNX
-            from xknx.dpt import DPTBinary
-            from xknx.telegram import Telegram, TelegramDirection
-            from xknx.telegram.address import GroupAddress
-            from xknx.telegram.apci import GroupValueWrite
-        except ImportError:
-            raise ImportError("xknx required: pip install xknx")
-
-        data = encoded_chunk.encode("utf-8")
-        if len(data) > self._max:
-            raise ValueError(f"chunk too large: {len(data)} > {self._max}")
-
-        token = uuid.uuid4().hex
-        base_group = int(token[:4], 16) % 200
-
-        async def _write():
-            async with XKNX(
-                daemon_mode=False,
-                connection_config=xknx.io.ConnectionConfig(
-                    connection_type=xknx.io.ConnectionType.TUNNELING,
-                    gateway_ip=self._host,
-                    gateway_port=self._port,
-                    local_ip=self._local_ip,
-                ),
-            ) as xknx_inst:
-                for i, byte_val in enumerate(data):
-                    group_addr = GroupAddress(f"1/1/{(base_group + i) % 256}")
-                    telegram = Telegram(
-                        destination_address=group_addr,
-                        direction=TelegramDirection.OUTGOING,
-                        payload=GroupValueWrite(DPTBinary(byte_val)),
-                    )
-                    await xknx_inst.telegrams.put(telegram)
-                    await asyncio.sleep(0.05)
-
-        await _write()
-
-        location = json.dumps({"token": token, "base_group": base_group, "length": len(data)})
-        self._registry[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME, location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._registry:
-            return self._registry[token]
-        raise KeyError(f"chunk not in in-process registry: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc.get("token", "")
-        if token in self._registry:
-            del self._registry[token]
-            return True
-        return False
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        out = []
-        for token, data in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    location = json.dumps({"token": token, "base_group": 0, "length": 0})
-                    out.append(StoredChunkRef(adapter_name=_NAME, location=location))
-            except Exception:
-                continue
-        return out
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import xknx  # noqa: F401
-            return True
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

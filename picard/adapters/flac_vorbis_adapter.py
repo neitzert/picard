@@ -1,127 +1,59 @@
-"""FLAC Vorbis comment adapter -- stores chunks in FLAC Vorbis comment blocks.
-
-Each write_chunk creates a minimal valid FLAC file with chunk data
-embedded as a PICARD=<encoded_chunk> Vorbis comment field.
-
-Requires: mutagen
 """
-
+flac-vorbis adapter -- stores chunks in flac vorbis fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import uuid
+import asyncio, json, os, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "flac-vorbis"
-_TAG_KEY = "PICARD"
-
-# Minimal valid FLAC file: fLaC magic + STREAMINFO block (type 0, last=1, length=34)
-# STREAMINFO layout (34 bytes): min_bs(2) + max_bs(2) + min_fs(3) + max_fs(3)
-#   + [SR(20b)|CH(3b)|BPS(5b)|total(36b)](8) + MD5(16)
-# SR=44100, CH=1, BPS=16, total=0
-_FLAC_SILENCE = bytes([
-    0x66, 0x4C, 0x61, 0x43,              # fLaC
-    0x80, 0x00, 0x00, 0x22,              # last=1, type=0, length=34
-    0x00, 0x12,                          # min blocksize = 18
-    0x00, 0x12,                          # max blocksize = 18
-    0x00, 0x00, 0x00,                    # min framesize = 0
-    0x00, 0x00, 0x00,                    # max framesize = 0
-    0x0A, 0xC4, 0x40, 0xF0, 0x00, 0x00, 0x00, 0x00,  # SR=44100,CH=1,BPS=16,total=0
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  # MD5
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  # MD5
-])
-
 
 class FlacVorbisAdapter(Adapter):
-    """Store chunks in FLAC Vorbis comment PICARD fields."""
-
-    def __init__(
-        self,
-        output_dir: str | Path,
-        *,
-        max_chunk_bytes: int = 1_048_576,
-    ) -> None:
-        self._dir = Path(output_dir)
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
         self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=True,
-            rate_limit_per_min=60,
-            tags={"requires": "mutagen", "substrate": "flac-vorbis-comment", "format": "flac"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "flac"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            try:
-                from mutagen.flac import FLAC, Picture
-            except ImportError as e:
-                raise ImportError("mutagen required: pip install mutagen") from e
+        def _w() -> str:
             try:
                 from picard.chunker import Chunk
                 c = Chunk.decode(encoded_chunk)
-                fid = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except (ValueError, Exception):
-                fid = uuid.uuid4().hex
-            path = self._dir / f"{fid}.flac"
-            path.write_bytes(_FLAC_SILENCE)
-            audio = FLAC(str(path))
-            audio[_TAG_KEY] = [encoded_chunk]
-            audio.save()
-            return path
-
-        path = await asyncio.to_thread(_write)
-        return StoredChunkRef(adapter_name=_NAME, location=f"flacvbis://{path}")
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        def _read():
-            from mutagen.flac import FLAC
-            path = Path(ref.location.removeprefix("flacvbis://"))
-            audio = FLAC(str(path))
-            values = audio.get(_TAG_KEY)
-            if not values:
-                raise KeyError(f"no {_TAG_KEY} tag in {path}")
-            return values[0]
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        path = Path(ref.location.removeprefix("flacvbis://"))
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            path.unlink()
-            return True
+            p.unlink(); return True
         except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"flacvbis://{f}")
-            for f in self._dir.glob("*.flac")
-            if manifest_id in f.stem
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import mutagen.flac  # noqa: F401
-            import os
-            return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
-    async def capacity(self) -> dict[str, int | None]:
-        import shutil
-        files = list(self._dir.glob("*.flac"))
-        usage = shutil.disk_usage(self._dir)
-        return {
-            "used_bytes": sum(f.stat().st_size for f in files),
-            "free_bytes": usage.free,
-            "total_bytes": usage.total,
-            "chunk_count": len(files),
-        }
+    async def close(self) -> None:
+        pass

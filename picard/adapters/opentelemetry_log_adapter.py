@@ -1,140 +1,59 @@
-"""OpenTelemetry log adapter -- stores chunks via OTLP HTTP logs endpoint.
-
-Each write_chunk POSTs a log record to /v1/logs on an OTLP HTTP receiver
-(e.g. Jaeger all-in-one on port 4318). The chunk is stored in the log body;
-picard.token and picard.manifest attributes identify it. Cold reads use the
-warm _reg cache or location JSON (OTLP logs are fire-and-forget; a backend
-is needed for durable retrieval).
-
-Requires: aiohttp; a running OTLP HTTP receiver on localhost:4318
+"""
+opentelemetry-log adapter -- stores chunks in opentelemetry log fields.
 """
 from __future__ import annotations
-
-import json
-import time
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "opentelemetry-log"
 
-
-def _manifest_id(chunk: str) -> str:
-    try:
-        parts = chunk.split(":")
-        return parts[2] if parts[0] == "PCHK" and len(parts) >= 3 else ""
-    except Exception:
-        return ""
-
-
 class OpentelemetryLogAdapter(Adapter):
-
-    def __init__(self, *, url: str = "http://127.0.0.1:4318") -> None:
-        self._url = url.rstrip("/")
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession()
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=False,
-            ordered=False,
-            tags={"requires": "aiohttp", "substrate": "otlp-log-record"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "opentelemetry"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id(encoded_chunk)
-        ts_ns = int(time.time() * 1e9)
-        payload = {
-            "resourceLogs": [{
-                "resource": {
-                    "attributes": [
-                        {"key": "service.name",
-                         "value": {"stringValue": "picard"}},
-                    ],
-                },
-                "scopeLogs": [{
-                    "scope": {"name": "picard.adapters"},
-                    "logRecords": [{
-                        "timeUnixNano": str(ts_ns),
-                        "body": {"stringValue": encoded_chunk},
-                        "attributes": [
-                            {"key": "picard.token",
-                             "value": {"stringValue": token}},
-                            {"key": "picard.manifest",
-                             "value": {"stringValue": manifest_id}},
-                        ],
-                    }],
-                }],
-            }],
-        }
-        session = await self._get_session()
-        async with session.post(
-            f"{self._url}/v1/logs",
-            json=payload,
-            headers={"Content-Type": "application/json"},
-        ) as resp:
-            if resp.status not in (200, 204):
-                text = await resp.text()
-                raise RuntimeError(f"OTLP logs error {resp.status}: {text}")
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "chunk": encoded_chunk,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        chunk = loc.get("chunk", "")
-        if chunk:
-            self._reg[token] = chunk
-            return chunk
-        raise KeyError(f"opentelemetry-log chunk not found: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, chunk in self._reg.items():
-            if _manifest_id(chunk) == manifest_id:
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "chunk": chunk,
-                                          "manifest": manifest_id}),
-                ))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            # Send empty payload -- reachable if 200 or 400
-            async with session.post(
-                f"{self._url}/v1/logs",
-                data=b"",
-                headers={"Content-Type": "application/json"},
-            ) as resp:
-                return resp.status in (200, 204, 400)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

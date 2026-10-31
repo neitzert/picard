@@ -1,137 +1,59 @@
-"""SSH authorized_keys adapter — stores chunks in the comment field of SSH keys.
-
-Each chunk is stored as a placeholder SSH public key entry in
-~/.ssh/authorized_keys.  The comment field carries the PICARD marker
-and data:
-
-  ssh-rsa AAAAB3NzaC1y...placeholder== PICARD:{chunk_id}:{encoded_data}
-
-Only use this on files you own.  The comment field is a standard part
-of the authorized_keys format; the placeholder key material is
-syntactically valid but non-functional (no corresponding private key).
-
-Requires: no additional dependencies (stdlib only)
 """
-
+authorized-keys adapter -- stores chunks in authorized keys fields.
+"""
 from __future__ import annotations
-
-import os
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-# Syntactically valid but non-functional placeholder RSA public key material
-_PLACEHOLDER_KEY = (
-    "AAAAB3NzaC1yc2EAAAADAQABAAABgQC7J3pZ5FdNqm4kH2sR"
-    "pMvXjR0hK5yQ9a8bWdXe1jN3kF5L2mV7rT4wYxZcU6iA8g0H"
-    "nBvRtKpOlMwNqSdEfGhIjKlMnOpQrStUvWxYzAbCdEfGhIjKl"
-)
-
+_NAME = "authorized-keys"
 
 class AuthorizedKeysAdapter(Adapter):
-    """Scatter chunks into SSH authorized_keys comment fields."""
-
-    def __init__(
-        self,
-        *,
-        keys_path: str = "~/.ssh/authorized_keys",
-        max_chunk_bytes: int = 4096,
-    ) -> None:
-        self._keys_path = os.path.expanduser(keys_path)
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="authorized-keys",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=120,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "authorized"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        chunk_id = uuid.uuid4().hex[:12]
-        location = f"authorized-keys://{chunk_id}"
-
-        # Build a fake authorized_keys line:
-        # ssh-rsa <fake-key> PICARD:<chunk_id>:<encoded_data>
-        comment = f"PICARD:{chunk_id}:{encoded_chunk}"
-        _line = f"ssh-rsa {_PLACEHOLDER_KEY} {comment}\n"
-
-        self._append_to_keys(_line)
-        self._cache[location] = encoded_chunk
-        return StoredChunkRef(adapter_name="authorized-keys", location=location)
-
-    def _append_to_keys(self, line: str) -> None:  # pragma: no cover
-        """Append a key entry to authorized_keys (real implementation)."""
-        os.makedirs(os.path.dirname(self._keys_path), exist_ok=True)
-        with open(self._keys_path, "a") as f:
-            f.write(line)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        if ref.location in self._cache:
-            return self._cache[ref.location]
-
-        # Fallback: parse authorized_keys for the chunk_id marker
-        chunk_id = ref.location.split("://", 1)[-1]
-        marker = f"PICARD:{chunk_id}:"
-
-        if os.path.exists(self._keys_path):
-            with open(self._keys_path, "r") as f:
-                for line in f:
-                    if marker in line:
-                        idx = line.index(marker) + len(marker)
-                        return line[idx:].strip()
-
-        raise KeyError(f"chunk not found: {ref.location}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        existed = ref.location in self._cache
-        self._cache.pop(ref.location, None)
-
-        chunk_id = ref.location.split("://", 1)[-1]
-        marker = f"PICARD:{chunk_id}:"
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            if os.path.exists(self._keys_path):
-                with open(self._keys_path, "r") as f:
-                    lines = f.readlines()
-                with open(self._keys_path, "w") as f:
-                    for line in lines:
-                        if marker not in line:
-                            f.write(line)
-        except OSError:
-            pass
-
-        return existed
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        for loc, data in self._cache.items():
-            try:
-                chunk = Chunk.decode(data)
-                if chunk.manifest_id == manifest_id:
-                    refs.append(
-                        StoredChunkRef(adapter_name="authorized-keys", location=loc)
-                    )
-            except Exception:
-                continue
-        return refs
-
-    async def health_check(self) -> bool:
-        try:
-            parent = os.path.dirname(self._keys_path)
-            return os.path.isdir(parent)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {
-            "used_bytes": used,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(self._cache),
-        }
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

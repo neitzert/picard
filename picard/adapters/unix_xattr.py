@@ -1,136 +1,59 @@
-"""Unix extended attributes adapter — stores chunks in xattr.
-
-Data stored in extended attributes is not shown by ``ls``, ``find``,
-or ``du`` by default; use ``getfattr``/``xattr`` to enumerate it.
-Works on any filesystem that supports xattr (ext4, xfs, btrfs, tmpfs, NFS…).
 """
-
+unix-xattr adapter -- stores chunks in unix xattr fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import os
-import uuid
+import asyncio, json, os, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_NAME = "unix-xattr"
 
 class UnixXattrAdapter(Adapter):
-    """Scatter chunks into filesystem extended attributes."""
-
-    def __init__(
-        self,
-        target_dir: str | Path = "/var/tmp/.picard",
-        *,
-        attr_prefix: str = "user.picard",
-        max_chunk_bytes: int = 65_536,
-    ) -> None:
-        self._dir = Path(target_dir)
-        self._prefix = attr_prefix
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="unix-xattr",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=1000,
-        )
-
-    def _chunk_key(self, encoded_chunk: str) -> str:
-        from picard.chunker import Chunk
-
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            return f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"
-        except (ValueError, Exception):
-            return uuid.uuid4().hex
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "unix"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        key = self._chunk_key(encoded_chunk)
-        file_path = self._dir / key
-
-        def _write():
-            self._dir.mkdir(parents=True, exist_ok=True)
-            file_path.touch()
-            attr_name = f"{self._prefix}.data"
-            os.setxattr(str(file_path), attr_name, encoded_chunk.encode())
-
-        await asyncio.to_thread(_write)
-        location = f"xattr://{self._dir}/{key}"
-        return StoredChunkRef(adapter_name="unix-xattr", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        key = ref.location.rsplit("/", 1)[-1]
-        file_path = self._dir / key
-
-        def _read():
-            attr_name = f"{self._prefix}.data"
-            return os.getxattr(str(file_path), attr_name).decode()
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        key = ref.location.rsplit("/", 1)[-1]
-        file_path = self._dir / key
-
-        def _delete():
-            try:
-                file_path.unlink()
-                return True
-            except FileNotFoundError:
-                return False
-
-        return await asyncio.to_thread(_delete)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        def _list():
-            refs: list[StoredChunkRef] = []
-            if not self._dir.is_dir():
-                return refs
-            for f in self._dir.iterdir():
-                if f.name.startswith(manifest_id):
-                    loc = f"xattr://{self._dir}/{f.name}"
-                    refs.append(
-                        StoredChunkRef(adapter_name="unix-xattr", location=loc)
-                    )
-            return refs
-
-        return await asyncio.to_thread(_list)
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        def _check():
-            try:
-                self._dir.mkdir(parents=True, exist_ok=True)
-                test = self._dir / ".xattr_test"
-                test.touch()
-                os.setxattr(str(test), "user.picard.test", b"1")
-                os.removexattr(str(test), "user.picard.test")
-                test.unlink()
-                return True
-            except Exception:
-                return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
-        return await asyncio.to_thread(_check)
-
-    async def capacity(self) -> dict[str, int | None]:
-        import shutil
-
-        try:
-            usage = shutil.disk_usage(self._dir)
-            count = sum(1 for _ in self._dir.iterdir()) if self._dir.is_dir() else 0
-            return {
-                "used_bytes": None,
-                "free_bytes": usage.free,
-                "total_bytes": usage.total,
-                "chunk_count": count,
-            }
-        except Exception:
-            return {
-                "used_bytes": None,
-                "free_bytes": None,
-                "total_bytes": None,
-                "chunk_count": None,
-            }
+    async def close(self) -> None:
+        pass

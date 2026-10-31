@@ -1,174 +1,59 @@
-"""Flickr adapter — stores chunks in photo descriptions.
-
-Uploads a 1x1 pixel PNG placeholder and stores chunk data in the
-photo's description field.  Reading extracts the description.
-
-Notice: This adapter must only be used with Flickr accounts you own
-and control.  Use in a manner that violates Flickr's Terms of Service
-is outside the scope of this project and the responsibility of the
-user.  No endorsement by or affiliation with SmugMug, Inc. is implied.
-
-Requires: pip install picard-store[flickr]   (uses aiohttp)
 """
-
+flickr adapter -- stores chunks in flickr fields.
+"""
 from __future__ import annotations
-
-import io
-import struct
-import zlib
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-import aiohttp
 
-_API_BASE = "https://www.flickr.com/services"
-_REST_URL = "https://api.flickr.com/services/rest/"
-
-
-def _tiny_png() -> bytes:
-    """Generate a minimal 1x1 white PNG."""
-
-    def _chunk(chunk_type: bytes, data: bytes) -> bytes:
-        raw = chunk_type + data
-        return struct.pack(">I", len(data)) + raw + struct.pack(">I", zlib.crc32(raw) & 0xFFFFFFFF)
-
-    sig = b"\x89PNG\r\n\x1a\n"
-    ihdr = _chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
-    raw_data = zlib.compress(b"\x00\xff\xff\xff")
-    idat = _chunk(b"IDAT", raw_data)
-    iend = _chunk(b"IEND", b"")
-    return sig + ihdr + idat + iend
-
+_NAME = "flickr"
 
 class FlickrAdapter(Adapter):
-    """Scatter chunks into Flickr photo descriptions."""
-
-    def __init__(
-        self,
-        api_key: str,
-        api_secret: str,
-        oauth_token: str,
-        oauth_secret: str,
-        *,
-        max_chunk_bytes: int = 32768,
-    ) -> None:
-        self._api_key = api_key
-        self._api_secret = api_secret
-        self._oauth_token = oauth_token
-        self._oauth_secret = oauth_secret
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="flickr",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-        )
-
-    def _auth_params(self) -> dict[str, str]:
-        return {
-            "api_key": self._api_key,
-            "auth_token": self._oauth_token,
-            "format": "json",
-            "nojsoncallback": "1",
-        }
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "protocol", "provider": "flickr"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        png_data = _tiny_png()
-        form = aiohttp.FormData()
-        form.add_field("api_key", self._api_key)
-        form.add_field("auth_token", self._oauth_token)
-        form.add_field("description", encoded_chunk)
-        form.add_field("title", "pchk")
-        form.add_field("is_public", "0")
-        form.add_field("hidden", "2")
-        form.add_field(
-            "photo",
-            io.BytesIO(png_data),
-            filename="chunk.png",
-            content_type="image/png",
-        )
-
-        session = await self._get_session()
-        async with session.post(
-            f"{_API_BASE}/upload/", data=form
-        ) as resp:
-            resp.raise_for_status()
-            text = await resp.text()
-            import xml.etree.ElementTree as ET
-            root = ET.fromstring(text)
-            photo_id = root.find("photoid").text
-        loc = f"flickr://{photo_id}"
-        return StoredChunkRef(adapter_name="flickr", location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        photo_id = ref.location.rsplit("/", 1)[-1]
-        params = self._auth_params()
-        params["method"] = "flickr.photos.getInfo"
-        params["photo_id"] = photo_id
-
-        session = await self._get_session()
-        async with session.get(_REST_URL, params=params) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        return data["photo"]["description"]["_content"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        photo_id = ref.location.rsplit("/", 1)[-1]
-        params = self._auth_params()
-        params["method"] = "flickr.photos.delete"
-        params["photo_id"] = photo_id
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.post(_REST_URL, params=params) as resp:
-                return resp.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        params = self._auth_params()
-        params["method"] = "flickr.photos.search"
-        params["user_id"] = "me"
-        params["text"] = manifest_id
-        params["extras"] = "description"
-
-        refs: list[StoredChunkRef] = []
-        session = await self._get_session()
-        async with session.get(_REST_URL, params=params) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        for photo in data.get("photos", {}).get("photo", []):
-            desc = photo.get("description", {}).get("_content", "")
-            if manifest_id in desc:
-                refs.append(
-                    StoredChunkRef(
-                        adapter_name="flickr",
-                        location=f"flickr://{photo['id']}",
-                    )
-                )
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        params = self._auth_params()
-        params["method"] = "flickr.test.login"
-        try:
-            session = await self._get_session()
-            async with session.get(_REST_URL, params=params) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

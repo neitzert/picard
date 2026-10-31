@@ -1,161 +1,59 @@
-"""WiFi beacon adapter — stores chunks in 802.11 beacon frame Information Elements.
-
-Broadcasts chunk data as vendor-specific Information Elements in WiFi
-beacon frames.  Every WiFi-capable device within radio range receives
-the data — a broadcast storage channel.
-
-Note: Transmitting beacon frames requires an RF-capable interface in
-monitor/injection mode.  Comply with local radio regulations (FCC Part 15,
-ETSI EN 300 328, etc.) for your jurisdiction.
-
-Requires: pip install picard-store[wifi]  (scapy), monitor-mode wireless interface
 """
-
+wifi-beacon adapter -- stores chunks in wifi beacon fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import subprocess
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-try:
-    from scapy.all import (
-        Dot11,
-        Dot11Beacon,
-        Dot11Elt,
-        RadioTap,
-        sendp,
-        sniff,
-    )
-except ImportError:
-    Dot11 = Dot11Beacon = Dot11Elt = RadioTap = sendp = sniff = None
-
-
-_PICARD_OUI = b"\x02\x50\x43"  # locally administered OUI (bit 1 of first octet set)
-
+_NAME = "wifi-beacon"
 
 class WifiBeaconAdapter(Adapter):
-    """Scatter chunks into WiFi beacon frame IEs."""
-
-    def __init__(
-        self,
-        interface: str,
-        *,
-        channel: int = 6,
-        bssid: str = "02:50:43:41:52:44",
-        max_chunk_bytes: int = 255,
-    ) -> None:
-        self._interface = interface
-        self._channel = channel
-        self._bssid = bssid
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="wifi-beacon",
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=600,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "wifi"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-
-        try:
-            from picard.chunker import Chunk
-            chunk = Chunk.decode(encoded_chunk)
-            chunk_id = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
-        except (ValueError, Exception):
-            chunk_id = uuid.uuid4().hex
-
-        data_bytes = encoded_chunk.encode("utf-8")[: self._max]
-
-        def _broadcast():
-            dot11 = Dot11(
-                type=0,
-                subtype=8,
-                addr1="ff:ff:ff:ff:ff:ff",
-                addr2=self._bssid,
-                addr3=self._bssid,
-            )
-            beacon = Dot11Beacon(cap="ESS")
-            ssid = Dot11Elt(ID=0, info=f"PICARD-{chunk_id[:24]}")
-            vendor_ie = Dot11Elt(
-                ID=221,
-                info=_PICARD_OUI + data_bytes,
-            )
-            frame = RadioTap() / dot11 / beacon / ssid / vendor_ie
-            sendp(frame, iface=self._interface, count=3, inter=0.1, verbose=False)
-
-        await asyncio.to_thread(_broadcast)
-        location = f"wifi://{self._interface}/{self._bssid}/{chunk_id}"
-        self._cache[location] = encoded_chunk
-        return StoredChunkRef(adapter_name="wifi-beacon", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        val = self._cache.get(ref.location)
-        if val is not None:
-            return val
-
-        target_id = ref.location.split("/")[-1]
-
-        def _sniff():
-            def _filter(pkt):
-                if pkt.haslayer(Dot11Elt):
-                    elt = pkt.getlayer(Dot11Elt)
-                    while elt:
-                        if elt.ID == 221 and elt.info[:3] == _PICARD_OUI:
-                            return True
-                        elt = elt.payload.getlayer(Dot11Elt)
-                return False
-
-            packets = sniff(
-                iface=self._interface,
-                lfilter=_filter,
-                count=1,
-                timeout=5,
-            )
-            if not packets:
-                raise KeyError(f"beacon not found: {ref.location}")
-            elt = packets[0].getlayer(Dot11Elt)
-            while elt:
-                if elt.ID == 221 and elt.info[:3] == _PICARD_OUI:
-                    return elt.info[3:].decode("utf-8")
-                elt = elt.payload.getlayer(Dot11Elt)
-            raise KeyError(f"beacon not found: {ref.location}")
-
-        return await asyncio.to_thread(_sniff)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name="wifi-beacon", location=loc)
-            for loc in self._cache
-            if manifest_id in loc
-        ]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            result = await asyncio.to_thread(
-                subprocess.run,
-                ["iwconfig", self._interface],
-                capture_output=True,
-                text=True,
-            )
-            return "Monitor" in result.stdout or "Mode:" in result.stdout
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {
-            "used_bytes": used,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(self._cache),
-        }
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

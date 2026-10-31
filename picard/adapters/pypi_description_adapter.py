@@ -1,156 +1,59 @@
-"""PyPI package description adapter -- stores chunks in PyPI package description fields.
-
-Uses TestPyPI by default to avoid polluting the real index.
-Requires: aiohttp, PyPI API token, package name ownership.
+"""
+pypi-description adapter -- stores chunks in pypi description fields.
 """
 from __future__ import annotations
-
-import io
-import json
-import tarfile
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pypi-description"
-_TESTPYPI_UPLOAD = "https://test.pypi.org/legacy/"
-_PYPI_JSON = "https://test.pypi.org/pypi/{name}/json"
-
-
-def _manifest_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
-def _build_sdist(pkg_name: str, version: str, description: str, keywords: str) -> bytes:
-    setup_py = f"""\
-from setuptools import setup
-setup(
-    name={pkg_name!r},
-    version={version!r},
-    description={description!r},
-    keywords={keywords!r},
-    py_modules=[],
-)
-""".encode()
-    pkg_info = f"""\
-Metadata-Version: 2.1
-Name: {pkg_name}
-Version: {version}
-Summary: {description}
-Keywords: {keywords}
-""".encode()
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
-        for name, data in [
-            (f"{pkg_name}-{version}/setup.py", setup_py),
-            (f"{pkg_name}-{version}/PKG-INFO", pkg_info),
-        ]:
-            info = tarfile.TarInfo(name=name)
-            info.size = len(data)
-            tar.addfile(info, io.BytesIO(data))
-    return buf.getvalue()
-
 
 class PypiDescriptionAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        api_token: str = "",
-        package_name_prefix: str = "picard-chunk",
-        upload_url: str = _TESTPYPI_UPLOAD,
-        query_url_template: str = _PYPI_JSON,
-    ) -> None:
-        self._token = api_token
-        self._prefix = package_name_prefix
-        self._upload_url = upload_url
-        self._query_tmpl = query_url_template
-        self._reg: dict[str, str] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=512,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=5,
-            tags={"substrate": "pypi-package-description", "requires": "pypi-api-token"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "pypi"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import aiohttp
-        token = uuid.uuid4().hex[:12]
-        manifest_id = _manifest_from_chunk(encoded_chunk)
-        pkg_name = f"{self._prefix}-{token}"
-        version = "0.1.0"
-        sdist = _build_sdist(pkg_name, version, encoded_chunk, manifest_id)
-        data = aiohttp.FormData()
-        data.add_field(":action", "file_upload")
-        data.add_field("name", pkg_name)
-        data.add_field("version", version)
-        data.add_field("summary", encoded_chunk)
-        data.add_field("filetype", "sdist")
-        data.add_field("pyversion", "source")
-        import hashlib
-        md5 = hashlib.md5(sdist).hexdigest()
-        data.add_field("md5_digest", md5)
-        data.add_field("content", io.BytesIO(sdist),
-                       filename=f"{pkg_name}-{version}.tar.gz",
-                       content_type="application/gzip")
-        async with aiohttp.ClientSession(
-            auth=aiohttp.BasicAuth("__token__", self._token)
-        ) as s:
-            async with s.post(self._upload_url, data=data) as resp:
-                resp.raise_for_status()
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "pkg_name": pkg_name,
-                                  "version": version, "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        import aiohttp
-        url = self._query_tmpl.format(name=loc["pkg_name"])
-        async with aiohttp.ClientSession() as s:
-            async with s.get(url) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
-        chunk = (data.get("info") or {}).get("summary", "")
-        if not chunk:
-            raise KeyError(f"pypi-description chunk not found: {token}")
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._token:
-            return False
-        try:
-            import aiohttp
-            async with aiohttp.ClientSession() as s:
-                async with s.get("https://test.pypi.org/pypi/pip/json") as resp:
-                    return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
+        pass

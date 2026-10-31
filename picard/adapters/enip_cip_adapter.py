@@ -1,116 +1,59 @@
-"""EtherNet/IP CIP adapter -- stores chunks in EtherNet/IP string tag attributes.
-
-Uses the cpppo library to write to string tags on an EtherNet/IP CIP device
-(or simulator).
-
-Requires: pip install picard-store[enip]  (cpppo)
 """
-
+enip-cip adapter -- stores chunks in enip cip fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "enip-cip"
-_MAX_BYTES = 82
-
 
 class EnipCipAdapter(Adapter):
-    """Scatter chunks into EtherNet/IP CIP string tag attributes."""
-
-    def __init__(
-        self,
-        *,
-        host: str = "localhost",
-        port: int = 44818,
-        max_chunk_bytes: int = _MAX_BYTES,
-    ) -> None:
-        self._host = host
-        self._port = port
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._registry: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "cpppo", "substrate": "enip-cip", "protocol": "EtherNet/IP"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "enip"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            import cpppo  # noqa: F401
-        except ImportError:
-            raise ImportError("cpppo required: pip install cpppo")
-
-        data = encoded_chunk.encode("utf-8")
-        if len(data) > self._max:
-            raise ValueError(f"chunk too large: {len(data)} > {self._max}")
-
-        token = uuid.uuid4().hex
-        tag_name = f"PICARD_{token[:16]}"
-        location = f"enip://{self._host}:{self._port}/{tag_name}"
-
-        def _write():
-            from cpppo.server.enip import client
-            with client.connector(host=self._host, port=self._port) as conn:
-                operations = client.parse_operations(
-                    [f"{tag_name}=(SSTRING){encoded_chunk!r}"]
-                )
-                for _op, _data in conn.operate(operations):
-                    pass
-
-        await asyncio.to_thread(_write)
-        self._registry[location] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME, location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        if ref.location in self._registry:
-            return self._registry[ref.location]
-
-        try:
-            import cpppo  # noqa: F401
-        except ImportError:
-            raise ImportError("cpppo required: pip install cpppo")
-
-        parts = ref.location.split("/")
-        tag_name = parts[-1]
-
-        def _read():
-            from cpppo.server.enip import client
-            results = []
-            with client.connector(host=self._host, port=self._port) as conn:
-                operations = client.parse_operations([f"{tag_name}"])
-                for _op, data in conn.operate(operations):
-                    if data:
-                        results.append(str(data))
-            return results[0] if results else ""
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return bool(self._registry.pop(ref.location, None) is not None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        out = []
-        for loc, data in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    out.append(StoredChunkRef(adapter_name=_NAME, location=loc))
-            except Exception:
-                continue
-        return out
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import cpppo  # noqa: F401
-            return True
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

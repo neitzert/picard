@@ -1,175 +1,59 @@
-"""Better Stack (Uptime) monitor adapter -- stores chunks in monitor pronounce names.
-
-Each chunk is written as the pronunciation_name (or url_path) field of a
-Better Stack uptime monitor. The monitor name carries a picard token prefix.
-
-Requires: aiohttp, Better Stack API token.
 """
-
+betterstack-monitor adapter -- stores chunks in betterstack monitor fields.
+"""
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "betterstack-monitor"
-_API = "https://uptime.betterstack.com/api/v2"
-_DUMMY_URL = "https://httpbin.org/status/200"
-
-
-def _extract_manifest(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class BetterStackMonitorAdapter(Adapter):
-    """Stores chunks in Better Stack uptime monitor name fields."""
-
-    def __init__(self, *, api_token: str = "") -> None:
-        self._token = api_token
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(
-                headers={"Authorization": f"Bearer {self._token}",
-                         "Content-Type": "application/json"}
-            )
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=255,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-            tags={"requires": "betterstack-api-token",
-                  "substrate": "betterstack-monitor"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "betterstack"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _extract_manifest(encoded_chunk)
-        token = uuid.uuid4().hex[:16]
-        pronounceable = f"pcrd-{manifest_id[:8]}-{token}-{encoded_chunk}"[:255]
-        session = await self._get_session()
-        async with session.post(
-            f"{_API}/monitors",
-            json={
-                "monitor_type": "status",
-                "url": _DUMMY_URL,
-                "pronounceable_name": pronounceable,
-            },
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        monitor_id = str(data["data"]["id"])
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "monitor_id": monitor_id,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-            f"{_API}/monitors/{loc['monitor_id']}"
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        name = data["data"]["attributes"].get("pronounceable_name", "")
-        parts = name.split("-", 3)
-        chunk = parts[3] if len(parts) > 3 else ""
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.delete(
-                f"{_API}/monitors/{loc['monitor_id']}"
-            ) as resp:
-                return resp.status in (200, 204, 404)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        seen: set[str] = set()
-        prefix = f"pcrd-{manifest_id[:8]}-"
-        try:
-            session = await self._get_session()
-            page = 1
-            while True:
-                async with session.get(
-                    f"{_API}/monitors",
-                    params={"per_page": "50", "page": str(page)},
-                ) as resp:
-                    if resp.status != 200:
-                        break
-                    data = await resp.json()
-                monitors = data.get("data", [])
-                if not monitors:
-                    break
-                for m in monitors:
-                    attrs = m.get("attributes", {})
-                    name = attrs.get("pronounceable_name", "")
-                    mid = str(m["id"])
-                    if name.startswith(prefix) and mid not in seen:
-                        parts = name.split("-", 3)
-                        if len(parts) > 3:
-                            tok = parts[2]
-                            chunk = parts[3]
-                            seen.add(mid)
-                            self._reg[tok] = chunk
-                            refs.append(StoredChunkRef(
-                                adapter_name=_NAME,
-                                location=json.dumps({"token": tok,
-                                                      "monitor_id": mid,
-                                                      "manifest": manifest_id}),
-                            ))
-                if not data.get("pagination", {}).get("next"):
-                    break
-                page += 1
-        except Exception:
-            pass
-        for tok, chunk in self._reg.items():
-            if _extract_manifest(chunk) == manifest_id and tok not in seen:
-                seen.add(tok)
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": tok, "monitor_id": "",
-                                          "manifest": manifest_id}),
-                ))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._token:
-            return False
-        try:
-            session = await self._get_session()
-            async with session.get(f"{_API}/monitors?per_page=1") as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

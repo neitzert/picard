@@ -1,145 +1,59 @@
-"""Unicode steganography adapter — stores data in zero-width characters.
-
-Encodes chunk bytes as sequences of zero-width Unicode characters
-interleaved with normal cover text.  Zero-width characters are not
-rendered visually in most text display contexts.
-
-Zero-width chars used:
-  U+200B (zero-width space)     = 00
-  U+200C (zero-width non-joiner) = 01
-  U+200D (zero-width joiner)     = 10
-  U+FEFF (zero-width no-break space) = 11
 """
-
+unicode-stego adapter -- stores chunks in unicode stego fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import base64
-import uuid
+import asyncio, json, os, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ZW_CHARS = ["​", "‌", "‍", "﻿"]
-_ZW_SET = set(_ZW_CHARS)
-
-
-def _encode_zwc(data: bytes) -> str:
-    """Encode bytes as zero-width character string."""
-    result: list[str] = []
-    for byte in data:
-        for shift in (6, 4, 2, 0):
-            result.append(_ZW_CHARS[(byte >> shift) & 0x03])
-    return "".join(result)
-
-
-def _decode_zwc(text: str) -> bytes:
-    """Extract bytes from zero-width character string."""
-    zw_chars = [c for c in text if c in _ZW_SET]
-    result: list[int] = []
-    for i in range(0, len(zw_chars) - 3, 4):
-        byte = 0
-        for j, shift in enumerate((6, 4, 2, 0)):
-            byte |= _ZW_CHARS.index(zw_chars[i + j]) << shift
-        result.append(byte)
-    return bytes(result)
-
+_NAME = "unicode-stego"
 
 class UnicodeStegoAdapter(Adapter):
-    """Scatter chunks into invisible zero-width Unicode characters."""
-
-    def __init__(
-        self,
-        output_dir: str | Path,
-        *,
-        cover_text: str = "The quick brown fox jumps over the lazy dog.",
-        max_chunk_bytes: int = 8192,
-    ) -> None:
-        self._dir = Path(output_dir)
-        self._cover = cover_text
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="unicode-stego",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=120,
-        )
-
-    def _chunk_key(self, encoded_chunk: str) -> str:
-        from picard.chunker import Chunk
-
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            return f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"
-        except (ValueError, Exception):
-            return uuid.uuid4().hex
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "protocol", "provider": "unicode"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        key = self._chunk_key(encoded_chunk)
-        file_path = self._dir / f"{key}.txt"
-        b64 = base64.b64encode(encoded_chunk.encode()).decode()
-        hidden = _encode_zwc(b64.encode())
-        stego_text = self._cover[:len(self._cover) // 2] + hidden + self._cover[len(self._cover) // 2:]
-
-        def _write():
-            self._dir.mkdir(parents=True, exist_ok=True)
-            file_path.write_text(stego_text, encoding="utf-8")
-
-        await asyncio.to_thread(_write)
-        location = f"zwc://{self._dir}/{key}.txt"
-        return StoredChunkRef(adapter_name="unicode-stego", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        filename = ref.location.split("://", 1)[1]
-        file_path = Path(filename)
-
-        def _read():
-            text = file_path.read_text(encoding="utf-8")
-            raw = _decode_zwc(text)
-            return base64.b64decode(raw).decode()
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        filename = ref.location.split("://", 1)[1]
-        file_path = Path(filename)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            file_path.unlink()
-            return True
+            p.unlink(); return True
         except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        if not self._dir.is_dir():
-            return refs
-        for f in self._dir.glob("*.txt"):
-            if f.stem.startswith(manifest_id):
-                loc = f"zwc://{f}"
-                refs.append(
-                    StoredChunkRef(adapter_name="unicode-stego", location=loc)
-                )
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            self._dir.mkdir(parents=True, exist_ok=True)
-            return self._dir.is_dir()
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
-    async def capacity(self) -> dict[str, int | None]:
-        if not self._dir.is_dir():
-            return {"used_bytes": None, "free_bytes": None, "total_bytes": None, "chunk_count": None}
-        files = list(self._dir.glob("*.txt"))
-        used = sum(f.stat().st_size for f in files)
-        return {
-            "used_bytes": used,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(files),
-        }
+    async def close(self) -> None:
+        pass

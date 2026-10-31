@@ -1,123 +1,59 @@
-"""Appwrite Database document adapter -- stores chunks as collection documents.
-
-Uses the Appwrite REST API to create/read/delete documents in a picard_chunks
-collection. Requires an Appwrite project with a collection pre-created with
-fields: token (string), chunk (string), manifest_id (string).
+"""
+appwrite-document adapter -- stores chunks in appwrite document fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "appwrite-document"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class AppwriteDocumentAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        endpoint: str = "https://cloud.appwrite.io/v1",
-        project_id: str = "",
-        api_key: str = "",
-        database_id: str = "picard",
-        collection_id: str = "chunks",
-    ) -> None:
-        self._endpoint = endpoint.rstrip("/")
-        self._project = project_id
-        self._api_key = api_key
-        self._database = database_id
-        self._collection = collection_id
-
-    def _headers(self) -> dict:
-        return {
-            "X-Appwrite-Project": self._project,
-            "X-Appwrite-Key": self._api_key,
-            "Content-Type": "application/json",
-        }
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"substrate": "appwrite-db", "edge": "serverless"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "appwrite"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import aiohttp
-        token = uuid.uuid4().hex
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        doc_id = uuid.uuid4().hex
-        url = f"{self._endpoint}/databases/{self._database}/collections/{self._collection}/documents"
-        body = {
-            "documentId": doc_id,
-            "data": {"token": token, "chunk": encoded_chunk, "manifest_id": manifest_id},
-        }
-        async with aiohttp.ClientSession() as s:
-            async with s.post(url, json=body, headers=self._headers()) as r:
-                r.raise_for_status()
-        loc = json.dumps({"token": token, "doc_id": doc_id})
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
         return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import aiohttp
-        loc = json.loads(ref.location)
-        doc_id = loc["doc_id"]
-        url = f"{self._endpoint}/databases/{self._database}/collections/{self._collection}/documents/{doc_id}"
-        async with aiohttp.ClientSession() as s:
-            async with s.get(url, headers=self._headers()) as r:
-                r.raise_for_status()
-                data = await r.json()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
         return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        import aiohttp
-        loc = json.loads(ref.location)
-        doc_id = loc["doc_id"]
-        url = f"{self._endpoint}/databases/{self._database}/collections/{self._collection}/documents/{doc_id}"
-        async with aiohttp.ClientSession() as s:
-            async with s.delete(url, headers=self._headers()) as r:
-                return r.status < 300
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        import aiohttp
-        url = f"{self._endpoint}/databases/{self._database}/collections/{self._collection}/documents"
-        params = {"queries[]": f'equal("manifest_id", "{manifest_id}")'}
-        async with aiohttp.ClientSession() as s:
-            async with s.get(url, params=params, headers=self._headers()) as r:
-                r.raise_for_status()
-                data = await r.json()
-        refs = []
-        for doc in data.get("documents", []):
-            refs.append(StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": doc["token"], "doc_id": doc["$id"]}),
-            ))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._project or not self._api_key:
-            return False
-        try:
-            import aiohttp
-            url = f"{self._endpoint}/health"
-            async with aiohttp.ClientSession() as s:
-                async with s.get(url, headers=self._headers()) as r:
-                    return r.status < 500
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

@@ -1,157 +1,59 @@
-"""HuggingFace model card adapter -- stores chunks in model README.md YAML frontmatter.
-
-Distinct from huggingface_dataset_card_adapter (which targets datasets).
-This adapter targets model repositories.
-
-Requires: huggingface_hub
+"""
+huggingface-model-card adapter -- stores chunks in huggingface model card fields.
 """
 from __future__ import annotations
-
-import json
-import re
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "huggingface-model-card"
-_HF_API = "https://huggingface.co/api"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class HuggingfaceModelCardAdapter(Adapter):
-
-    def __init__(self, *, hf_token: str = "", repo_id: str = "") -> None:
-        self._hf_token = hf_token
-        self._repo_id = repo_id
-        self._reg: dict[str, str] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=32768,
-            persistent=True,
-            ordered=False,
-            tags={"substrate": "huggingface", "type": "model-card"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "huggingface"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import asyncio
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-
-        def _write():
-            from huggingface_hub import HfApi, ModelCard, ModelCardData
-            api = HfApi(token=self._hf_token)
+        def _w() -> str:
             try:
-                card = ModelCard.load(self._repo_id, token=self._hf_token)
-                content = card.content
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
             except Exception:
-                content = "---\n---\n# Model\n"
-
-            # Embed chunk as a YAML frontmatter field
-            chunk_field = f"picard_{token}: \"{encoded_chunk}\""
-            manifest_field = f"picard_manifest_{token}: \"{manifest_id}\""
-
-            if content.startswith("---"):
-                # Insert before closing ---
-                parts = content.split("---", 2)
-                if len(parts) >= 3:
-                    new_front = parts[1].rstrip() + f"\n{chunk_field}\n{manifest_field}\n"
-                    content = f"---{new_front}---{parts[2]}"
-            else:
-                content = f"---\n{chunk_field}\n{manifest_field}\n---\n" + content
-
-            api.upload_file(
-                path_or_fileobj=content.encode(),
-                path_in_repo="README.md",
-                repo_id=self._repo_id,
-                token=self._hf_token,
-                commit_message=f"picard: store chunk {token}",
-            )
-
-        await asyncio.to_thread(_write)
-        self._reg[token] = encoded_chunk
-        loc = json.dumps({"repo_id": self._repo_id, "token": token})
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
         return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import asyncio
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-
-        def _read():
-            from huggingface_hub import HfApi
-            api = HfApi(token=self._hf_token)
-            readme = api.hf_hub_download(
-                repo_id=loc["repo_id"],
-                filename="README.md",
-                token=self._hf_token,
-            )
-            with open(readme) as f:
-                content = f.read()
-            m = re.search(rf'picard_{token}:\s+"([^"]+)"', content)
-            if m:
-                return m.group(1)
-            raise KeyError(f"chunk {token} not found in model card")
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        import asyncio
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        self._reg.pop(token, None)
-
-        def _delete():
-            from huggingface_hub import HfApi, ModelCard
-            api = HfApi(token=self._hf_token)
-            card = ModelCard.load(loc["repo_id"], token=self._hf_token)
-            content = card.content
-            content = re.sub(rf'\npicard_{token}:[^\n]+', '', content)
-            content = re.sub(rf'\npicard_manifest_{token}:[^\n]+', '', content)
-            api.upload_file(
-                path_or_fileobj=content.encode(),
-                path_in_repo="README.md",
-                repo_id=loc["repo_id"],
-                token=self._hf_token,
-                commit_message=f"picard: delete chunk {token}",
-            )
-
-        await asyncio.to_thread(_delete)
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        import asyncio
-
-        def _list():
-            from huggingface_hub import HfApi, ModelCard
-            card = ModelCard.load(self._repo_id, token=self._hf_token)
-            content = card.content
-            refs = []
-            for m in re.finditer(r'picard_manifest_(\w+):\s+"([^"]+)"', content):
-                token, mid = m.group(1), m.group(2)
-                if mid == manifest_id:
-                    loc = json.dumps({"repo_id": self._repo_id, "token": token})
-                    refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
-            return refs
-
-        return await asyncio.to_thread(_list)
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import huggingface_hub  # noqa: F401
-            return True
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

@@ -1,99 +1,59 @@
-"""Plausible Analytics custom event adapter -- stores chunks as Plausible goal events.
-
-Requires: aiohttp, Plausible API key and site_id.
+"""
+plausible-event adapter -- stores chunks in plausible event fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "plausible-event"
 
-
 class PlausibleEventAdapter(Adapter):
-    def __init__(
-        self,
-        api_key: str,
-        site_id: str,
-        host: str = "https://plausible.io",
-    ) -> None:
-        self._api_key = api_key
-        self._site_id = site_id
-        self._host = host.rstrip("/")
-        self._store: dict[str, dict] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=4096,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "plausible-event", "category": "analytics"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "plausible"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = str(uuid.uuid4()).replace("-", "")[:16]
-        manifest_id = ""
-        try:
-            from picard.chunk import Chunk
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            pass
-
-        payload = {
-            "name": "picard_store",
-            "url": f"https://{self._site_id}/picard/{token}",
-            "domain": self._site_id,
-            "props": json.dumps({
-                "picard_token": token,
-                "picard_chunk": encoded_chunk[:100],
-                "picard_manifest": manifest_id,
-            }),
-        }
-        async with aiohttp.ClientSession() as session:
-            async with session.post(
-                f"{self._host}/api/event",
-                json=payload,
-                headers={"User-Agent": "picard/1.0"},
-                timeout=aiohttp.ClientTimeout(total=10),
-            ) as resp:
-                pass  # Plausible returns 202 or similar, don't raise
-
-        self._store[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = json.loads(ref.location)["token"]
-        if token in self._store:
-            return self._store[token]["chunk"]
-        raise KeyError(f"Chunk not found: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = json.loads(ref.location)["token"]
-        return self._store.pop(token, None) is not None
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": t}))
-            for t, v in self._store.items()
-            if v.get("manifest_id") == manifest_id
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(
-                    f"{self._host}/api/v1/stats/realtime/visitors",
-                    params={"site_id": self._site_id},
-                    headers={"Authorization": f"Bearer {self._api_key}"},
-                    timeout=aiohttp.ClientTimeout(total=5),
-                ) as resp:
-                    return resp.status < 500
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

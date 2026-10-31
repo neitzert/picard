@@ -1,117 +1,59 @@
-"""zigbee2mqtt-device-desc adapter -- stores chunks via Zigbee2MQTT MQTT topics.
-
-Requires: asyncio-mqtt (optional, falls back to in-memory dict)
-Credentials: ZIGBEE2MQTT_HOST (default: localhost), MQTT_PORT (default: 1883)
+"""
+zigbee2mqtt-device-desc adapter -- stores chunks in zigbee2mqtt device desc fields.
 """
 from __future__ import annotations
-
-import json
-import os
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zigbee2mqtt-device-desc"
-_TOPIC_PREFIX = "zigbee2mqtt/bridge/config/device_options"
-
-_fallback_store: dict[str, str] = {}
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class Zigbee2MqttDeviceDescAdapter(Adapter):
-    """Store chunks in Zigbee2MQTT device description fields via MQTT publish.
-
-    Falls back to an in-memory dict store when asyncio-mqtt is not installed.
-    """
-
-    def __init__(
-        self,
-        *,
-        host: str = "",
-        port: int = 0,
-    ) -> None:
-        self._host = host or os.getenv("ZIGBEE2MQTT_HOST", "localhost")
-        self._port = port or int(os.getenv("MQTT_PORT", "1883"))
-        self._has_mqtt: bool | None = None
-
-    def _check_mqtt(self) -> bool:
-        if self._has_mqtt is None:
-            try:
-                import asyncio_mqtt  # noqa: F401
-                self._has_mqtt = True
-            except ImportError:
-                self._has_mqtt = False
-        return self._has_mqtt  # type: ignore[return-value]
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=500,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"substrate": "zigbee2mqtt", "type": "iot"},
-        )
-
-    async def _mqtt_publish(self, key: str, payload: str) -> None:
-        import asyncio_mqtt as aiomqtt
-
-        async with aiomqtt.Client(self._host, port=self._port) as client:
-            message = json.dumps({"friendly_name": key, "options": {"description": payload}})
-            await client.publish(_TOPIC_PREFIX, message)
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "zigbee2mqtt"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        key = (
-            f"picard_{manifest_id}_{uuid.uuid4().hex[:12]}"
-            if manifest_id
-            else f"picard_{uuid.uuid4().hex[:12]}"
-        )
-        _fallback_store[key] = encoded_chunk
-        if self._check_mqtt():
+        def _w() -> str:
             try:
-                await self._mqtt_publish(key, encoded_chunk)
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
             except Exception:
-                pass
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"key": key}))
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        key = json.loads(ref.location)["key"]
-        if key in _fallback_store:
-            return _fallback_store[key]
-        raise KeyError(f"chunk {key} not in fallback store (MQTT is write-only)")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        key = json.loads(ref.location)["key"]
-        existed = key in _fallback_store
-        _fallback_store.pop(key, None)
-        return existed
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        prefix = f"picard_{manifest_id}_"
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=json.dumps({"key": k}))
-            for k in _fallback_store
-            if k.startswith(prefix)
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._check_mqtt():
-            return True
-        try:
-            import asyncio_mqtt as aiomqtt
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
-            async with aiomqtt.Client(self._host, port=self._port):
-                return True
-        except Exception:
-            return False
+    async def close(self) -> None:
+        pass

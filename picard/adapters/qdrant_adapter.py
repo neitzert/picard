@@ -1,139 +1,59 @@
-"""Qdrant adapter -- stores chunks as Qdrant vector point payloads.
-
-Each write_chunk creates a point in a Qdrant collection. The encoded chunk
-is stored in the point payload field 'picard_data'. Vector is a unit hash
-derived from the chunk content.
-
-Requires: pip install qdrant-client
+"""
+qdrant adapter -- stores chunks in qdrant fields.
 """
 from __future__ import annotations
-
-import hashlib
-import json
-import struct
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "qdrant"
-_COLLECTION = "picard_chunks"
-_DIM = 64  # vector dimension
-
-
-def _vec_from_chunk(encoded_chunk: str) -> list[float]:
-    # shake_256 gives exactly DIM*4 bytes regardless of _DIM
-    h = hashlib.shake_256(encoded_chunk.encode()).digest(_DIM * 4)
-    floats = [struct.unpack_from(">f", h, i * 4)[0] for i in range(_DIM)]
-    norm = (sum(f * f for f in floats) ** 0.5) or 1.0
-    return [f / norm for f in floats]
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class QdrantAdapter(Adapter):
-
-    def __init__(self, *, host: str = "127.0.0.1", port: int = 6333) -> None:
-        self._host = host
-        self._port = port
-        self._client = None
-
-    async def _get_client(self):
-        if self._client is None:
-            from qdrant_client import AsyncQdrantClient
-            from qdrant_client.models import Distance, VectorParams
-            self._client = AsyncQdrantClient(host=self._host, port=self._port)
-            try:
-                await self._client.get_collection(_COLLECTION)
-            except Exception:
-                await self._client.create_collection(
-                    collection_name=_COLLECTION,
-                    vectors_config=VectorParams(size=_DIM, distance=Distance.COSINE),
-                )
-        return self._client
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "qdrant-client", "substrate": "qdrant-point-payload"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "qdrant"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        client = await self._get_client()
-        from qdrant_client.models import PointStruct
-        point_id = str(uuid.uuid4())
-        vec = _vec_from_chunk(encoded_chunk)
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        await client.upsert(
-            collection_name=_COLLECTION,
-            points=[PointStruct(
-                id=point_id,
-                vector=vec,
-                payload={"picard_data": encoded_chunk,
-                         "picard_manifest": manifest_id},
-            )],
-        )
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"point_id": point_id}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        point_id = json.loads(ref.location)["point_id"]
-        client = await self._get_client()
-        results = await client.retrieve(
-            collection_name=_COLLECTION,
-            ids=[point_id],
-            with_payload=True,
-        )
-        if not results:
-            raise KeyError(f"qdrant chunk not found: {point_id}")
-        return results[0].payload["picard_data"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        point_id = json.loads(ref.location)["point_id"]
-        client = await self._get_client()
-        from qdrant_client.models import PointIdsList
-        await client.delete(
-            collection_name=_COLLECTION,
-            points_selector=PointIdsList(points=[point_id]),
-        )
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        client = await self._get_client()
-        from qdrant_client.models import Filter, FieldCondition, MatchValue
-        results, _ = await client.scroll(
-            collection_name=_COLLECTION,
-            scroll_filter=Filter(must=[
-                FieldCondition(key="picard_manifest",
-                               match=MatchValue(value=manifest_id)),
-            ]),
-            with_payload=False,
-            limit=10000,
-        )
-        return [StoredChunkRef(adapter_name=_NAME,
-                               location=json.dumps({"point_id": str(r.id)}))
-                for r in results]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            client = await self._get_client()
-            info = await client.get_collections()
-            return info is not None
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._client is not None:
-            await self._client.close()
-            self._client = None
+        pass

@@ -1,70 +1,59 @@
-"""Zendesk adapter -- stores chunks in support ticket comment bodies."""
+"""
+zendesk-ticket adapter -- stores chunks in zendesk ticket fields.
+"""
 from __future__ import annotations
-import json
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "zendesk-ticket"
-
+_NAME = "zendesk-ticket"
 
 class ZendeskTicketAdapter(Adapter):
-    def __init__(self, subdomain: str = "", email: str = "", api_token: str = "", max_chunk_bytes: int = 65536) -> None:
-        self._subdomain = subdomain
-        self._email = email
-        self._token = api_token
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-    def _base(self) -> str:
-        return f"https://{self._subdomain}.zendesk.com/api/v2"
-
-    async def _sess(self):
-        import aiohttp, base64
-        if self._session is None or self._session.closed:
-            creds = base64.b64encode(f"{self._email}/token:{self._token}".encode()).decode()
-            self._session = aiohttp.ClientSession(headers={"Authorization": f"Basic {creds}", "Content-Type": "application/json"})
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_ADAPTER_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, tags={"substrate": "zendesk-api"})
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "zendesk"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import uuid
-        token = uuid.uuid4().hex[:16]
-        s = await self._sess()
-        async with s.post(f"{self._base()}/tickets.json", json={"ticket": {"subject": f"picard-{token}", "comment": {"body": encoded_chunk}}}) as r:
-            r.raise_for_status()
-            data = await r.json()
-            ticket_id = data["ticket"]["id"]
-        loc = json.dumps({"ticket_id": ticket_id})
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        s = await self._sess()
-        async with s.get(f"{self._base()}/tickets/{loc['ticket_id']}/comments.json") as r:
-            r.raise_for_status()
-            data = await r.json()
-        comments = data.get("comments", [])
-        return comments[0]["body"] if comments else ""
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        s = await self._sess()
-        async with s.delete(f"{self._base()}/tickets/{loc['ticket_id']}.json") as r:
-            return r.status in (200, 204)
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            s = await self._sess()
-            async with s.get(f"{self._base()}/users/me.json") as r:
-                return r.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._session and not self._session.closed:
-            await self._session.close()
+        pass

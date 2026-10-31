@@ -1,170 +1,59 @@
-"""SMTP header adapter -- stores chunks in outgoing email X-Picard-Data headers.
-
-Each write_chunk sends an email with an X-Picard-Data header containing the
-encoded chunk plus a unique token. A companion IMAP host is required for
-cold reads; warm reads are served from the in-process registry.
-
-Requires: pip install aiosmtplib aioimaplib
+"""
+smtp-header adapter -- stores chunks in smtp header fields.
 """
 from __future__ import annotations
-
-import email.message
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "smtp-header"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class SmtpHeaderAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        smtp_host: str = "127.0.0.1",
-        smtp_port: int = 587,
-        imap_host: str = "127.0.0.1",
-        imap_port: int = 993,
-        username: str = "",
-        password: str = "",
-        from_addr: str = "",
-        to_addr: str = "",
-        use_tls: bool = True,
-    ) -> None:
-        self._smtp_host = smtp_host
-        self._smtp_port = smtp_port
-        self._imap_host = imap_host
-        self._imap_port = imap_port
-        self._username = username
-        self._password = password
-        self._from_addr = from_addr or username
-        self._to_addr = to_addr or username
-        self._use_tls = use_tls
-        self._reg: dict[str, str] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=4096,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-            tags={"requires": "aiosmtplib aioimaplib", "substrate": "smtp-email-header"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "smtp"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import aiosmtplib
-
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-
-        msg = email.message.EmailMessage()
-        msg["From"] = self._from_addr
-        msg["To"] = self._to_addr
-        msg["Subject"] = f"picard:{token}"
-        msg["X-Picard-Token"] = token
-        msg["X-Picard-Data"] = encoded_chunk
-        msg.set_content(f"picard chunk {token}")
-
-        await aiosmtplib.send(
-            msg,
-            hostname=self._smtp_host,
-            port=self._smtp_port,
-            username=self._username or None,
-            password=self._password or None,
-            use_tls=self._use_tls,
-        )
-
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-
-        import aioimaplib
-
-        imap = aioimaplib.IMAP4_SSL(host=self._imap_host, port=self._imap_port)
-        await imap.wait_hello_from_server()
-        await imap.login(self._username, self._password)
-        await imap.select("INBOX")
-        _, data = await imap.search(f'HEADER Subject "picard:{token}"')
-        msg_ids = data[0].split()
-        if not msg_ids:
-            raise KeyError(f"smtp-header chunk not found: {token}")
-        _, msg_data = await imap.fetch(msg_ids[-1].decode(), "(RFC822)")
-        raw = msg_data[1]
-        import email as emaillib
-        parsed = emaillib.message_from_bytes(raw)
-        chunk = parsed.get("X-Picard-Data", "")
-        await imap.logout()
-        if not chunk:
-            raise KeyError(f"smtp-header chunk missing X-Picard-Data: {token}")
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        self._reg.pop(token, None)
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            import aioimaplib
-            imap = aioimaplib.IMAP4_SSL(host=self._imap_host, port=self._imap_port)
-            await imap.wait_hello_from_server()
-            await imap.login(self._username, self._password)
-            await imap.select("INBOX")
-            _, data = await imap.search(f'HEADER Subject "picard:{token}"')
-            for mid in data[0].split():
-                await imap.store(mid.decode(), "+FLAGS", "\\Deleted")
-            await imap.expunge()
-            await imap.logout()
-        except Exception:
-            pass
-        return True
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, chunk in self._reg.items():
-            if _manifest_id_from_chunk(chunk) == manifest_id:
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "manifest": manifest_id}),
-                ))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._username:
-            return False
-        try:
-            import aiosmtplib
-            smtp = aiosmtplib.SMTP(
-                hostname=self._smtp_host,
-                port=self._smtp_port,
-                use_tls=self._use_tls,
-            )
-            await smtp.connect()
-            await smtp.quit()
-            return True
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
+        pass

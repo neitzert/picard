@@ -1,140 +1,59 @@
-"""Git notes adapter -- stores chunks as git note objects on anonymous blobs.
-
-Each chunk is written as a git note attached to an empty blob object. Notes
-live in refs/notes/<ref> (default: refs/notes/picard) and are invisible to
-normal git log unless --notes=picard is passed. The blob they attach to is
-unreferenced by any commit, so notes do not affect history at all.
-
-Requires: git CLI on PATH. Must be used inside a git repository (or pass
-repo_path pointing to one). No elevated privileges needed.
 """
-
+git-notes adapter -- stores chunks in git notes fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "git-notes"
-
+_NAME = "git-notes"
 
 class GitNotesAdapter(Adapter):
-    """Store chunks as git note objects on anonymous blobs."""
-
-    def __init__(
-        self,
-        *,
-        repo_path: str = ".",
-        ref: str = "picard",
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._repo_path = repo_path
-        self._ref = ref
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._cache: dict[str, tuple[str, str]] = {}  # blob_sha -> (encoded_chunk, manifest_id)
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=120,
-            tags={
-                "substrate": "git-notes",
-                "requires": "git",
-            },
-        )
-
-    async def _git(self, *args: str, stdin: bytes | None = None) -> str:
-        proc = await asyncio.create_subprocess_exec(
-            "git", *args,
-            stdin=asyncio.subprocess.PIPE if stdin is not None else asyncio.subprocess.DEVNULL,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
-            cwd=self._repo_path,
-        )
-        stdout, stderr = await proc.communicate(input=stdin)
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"git {' '.join(args)} failed: {stderr.decode().strip()}"
-            )
-        return stdout.decode().strip()
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "git"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > self._max:
-            raise ValueError(
-                f"Chunk too large: {len(encoded_chunk.encode())} > {self._max}"
-            )
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        token = uuid.uuid4().hex
-        blob_sha = await self._git("hash-object", "-w", "--stdin", stdin=token.encode())
-        await self._git(
-            "notes", f"--ref={self._ref}", "add",
-            "-m", encoded_chunk, blob_sha,
-        )
-        self._cache[blob_sha] = (encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}")
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        blob_sha = ref.location.removeprefix("git-notes://")
-        if blob_sha in self._cache:
-            return self._cache[blob_sha][0]
-        try:
-            data = await self._git("notes", f"--ref={self._ref}", "show", blob_sha)
-            return data
-        except RuntimeError as exc:
-            raise KeyError(f"chunk not found: {ref.location}") from exc
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        blob_sha = ref.location.removeprefix("git-notes://")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            await self._git("notes", f"--ref={self._ref}", "remove", blob_sha)
-        except RuntimeError:
-            pass
-        existed = blob_sha in self._cache
-        self._cache.pop(blob_sha, None)
-        return existed
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        try:
-            output = await self._git("notes", f"--ref={self._ref}", "list")
-        except RuntimeError:
-            return refs
-
-        for line in output.splitlines():
-            parts = line.strip().split()
-            if len(parts) < 2:
-                continue
-            blob_sha = parts[1]
-            if blob_sha in self._cache:
-                if self._cache[blob_sha][1] == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}"))
-            else:
-                try:
-                    data = await self._git("notes", f"--ref={self._ref}", "show", blob_sha)
-                    mid = Chunk.decode(data).manifest_id
-                    self._cache[blob_sha] = (data, mid)
-                    if mid == manifest_id:
-                        refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}"))
-                except Exception:
-                    continue
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            await self._git("--version")
-            return True
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

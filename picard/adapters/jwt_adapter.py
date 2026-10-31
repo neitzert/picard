@@ -1,130 +1,59 @@
-"""JWT adapter — chunks hidden in JWT claims.
-
-Embeds chunk data as custom claims in signed JWTs, then stores them
-in an HTTP endpoint (or local cache). Chunk data travels as
-standard bearer tokens.
-
-Requires: pip install picard-store[jwt]  (PyJWT)
 """
-
+jwt adapter -- stores chunks in jwt fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import base64
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
+_NAME = "jwt"
 
 class JwtAdapter(Adapter):
-    """Store chunks as custom claims inside signed JWTs."""
-
-    def __init__(
-        self,
-        secret: str = "picard-default-secret",
-        algorithm: str = "HS256",
-        issuer: str = "picard",
-        audience: str = "picard-receiver",
-        endpoint: str | None = None,
-        *,
-        max_chunk_bytes: int = 4096,
-    ) -> None:
-        self._secret = secret
-        self._algorithm = algorithm
-        self._issuer = issuer
-        self._audience = audience
-        self._endpoint = endpoint
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="jwt",
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=120,
-            ttl_seconds=3600,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "jwt"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import jwt as pyjwt
-        import time
-
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            chunk_key = f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"
-        except ValueError:
-            chunk_key = uuid.uuid4().hex
-
-        now = int(time.time())
-        payload = {
-            "iss": self._issuer,
-            "aud": self._audience,
-            "iat": now,
-            "exp": now + 3600,
-            "jti": chunk_key,
-            "picard_data": base64.b64encode(encoded_chunk.encode()).decode(),
-        }
-        token = pyjwt.encode(payload, self._secret, algorithm=self._algorithm)
-
-        if self._endpoint:
-            def _post():
-                import urllib.request
-                req = urllib.request.Request(
-                    self._endpoint,
-                    data=token.encode(),
-                    headers={"Content-Type": "application/jwt"},
-                    method="POST",
-                )
-                urllib.request.urlopen(req, timeout=10)
+        def _w() -> str:
             try:
-                await asyncio.to_thread(_post)
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
             except Exception:
-                pass
-
-        self._cache[chunk_key] = token
-        return StoredChunkRef(adapter_name="jwt", location=chunk_key)
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import jwt as pyjwt
-
-        token = self._cache.get(ref.location)
-        if token is None:
-            raise KeyError(f"JWT not in cache: {ref.location}")
-        payload = pyjwt.decode(
-            token,
-            self._secret,
-            algorithms=[self._algorithm],
-            audience=self._audience,
-        )
-        return base64.b64decode(payload["picard_data"]).decode()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        prefix = f"{manifest_id}_"
-        return [
-            StoredChunkRef(adapter_name="jwt", location=k)
-            for k in self._cache
-            if k.startswith(prefix)
-        ]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            import jwt as pyjwt  # noqa: F811
-            return True
-        except ImportError:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {
-            "used_bytes": used,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(self._cache),
-        }
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

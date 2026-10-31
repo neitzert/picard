@@ -1,123 +1,59 @@
-"""Ollama tag adapter -- stores chunks as Ollama blob objects.
-
-Each write_chunk pushes the encoded chunk as a raw blob via POST
-/api/blobs/sha256:{sha256(content)}. The blob persists in Ollama's blob
-store. Presence is verifiable via HEAD; the chunk is also stored in the
-location JSON for reliable cold reads (Ollama blobs are content-addressed
-write-once stores with no GET endpoint).
-
-Requires: a running Ollama instance (any version with blob API support).
+"""
+ollama-tag adapter -- stores chunks in ollama tag fields.
 """
 from __future__ import annotations
-
-import hashlib
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ollama-tag"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
-def _blob_digest(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
-
-
 class OllamaTagAdapter(Adapter):
-
-    def __init__(self, *, url: str = "http://127.0.0.1:11434") -> None:
-        self._url = url.rstrip("/")
-        self._reg: dict[str, str] = {}
-        self._session = None
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession()
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "ollama", "substrate": "ollama-blob"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "ollama"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        data = encoded_chunk.encode("utf-8")
-        digest = _blob_digest(data)
-        session = await self._get_session()
-        async with session.post(
-            f"{self._url}/api/blobs/sha256:{digest}",
-            data=data,
-            headers={"Content-Type": "application/octet-stream"},
-        ) as resp:
-            resp.raise_for_status()
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "digest": digest,
-                                  "chunk": encoded_chunk,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        # Cold read: chunk is stored in location (blob GET not supported)
-        chunk = loc.get("chunk", "")
-        if chunk:
-            self._reg[token] = chunk
-            return chunk
-        raise KeyError(f"ollama-tag chunk not found: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        # Ollama blob DELETE is not supported (405) -- blobs are GC'd automatically
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, chunk in self._reg.items():
-            if _manifest_id_from_chunk(chunk) == manifest_id:
-                data = chunk.encode("utf-8")
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token,
-                                          "digest": _blob_digest(data),
-                                          "chunk": chunk,
-                                          "manifest": manifest_id}),
-                ))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.get(f"{self._url}/api/version") as resp:
-                return resp.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

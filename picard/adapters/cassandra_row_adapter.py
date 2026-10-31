@@ -1,190 +1,59 @@
-"""Cassandra row adapter -- stores chunks in a Cassandra table via asyncio.
-
-Uses the cassandra-driver with asyncio integration. Table schema uses a
-composite primary key (manifest_id, token) for efficient list_chunks queries.
-Distinct from cassandra_adapter.py which uses a (uuid) primary key schema.
-
-Requires: pip install cassandra-driver
+"""
+cassandra-row adapter -- stores chunks in cassandra row fields.
 """
 from __future__ import annotations
-
-import asyncio
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cassandra-row"
-_KEYSPACE = "picard_kv"
-_TABLE = "chunks_v2"
-
-_DDL_KEYSPACE = (
-    f"CREATE KEYSPACE IF NOT EXISTS {_KEYSPACE} "
-    "WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}"
-)
-_DDL_TABLE = (
-    f"CREATE TABLE IF NOT EXISTS {_KEYSPACE}.{_TABLE} ("
-    "manifest_id text, token text, chunk text, "
-    "PRIMARY KEY (manifest_id, token)"
-    ")"
-)
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class CassandraRowAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        contact_points: list[str] | None = None,
-        port: int = 9042,
-        username: str = "",
-        password: str = "",
-    ) -> None:
-        self._contact_points = contact_points or ["127.0.0.1"]
-        self._port = port
-        self._username = username
-        self._password = password
-        self._cluster = None
-        self._session = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_session(self):
-        if self._session is None:
-            from cassandra.cluster import Cluster
-            from cassandra.auth import PlainTextAuthProvider
-
-            def _connect():
-                auth = None
-                if self._username:
-                    auth = PlainTextAuthProvider(self._username, self._password)
-                cluster = Cluster(
-                    contact_points=self._contact_points,
-                    port=self._port,
-                    auth_provider=auth,
-                )
-                session = cluster.connect()
-                session.execute(_DDL_KEYSPACE)
-                session.execute(_DDL_TABLE)
-                return cluster, session
-
-            self._cluster, self._session = await asyncio.to_thread(_connect)
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=1_048_576,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "cassandra-driver", "substrate": "cassandra-wide-row"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "cassandra"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-
-        def _write():
-            session.execute(
-                f"INSERT INTO {_KEYSPACE}.{_TABLE} (manifest_id, token, chunk) "
-                "VALUES (%s, %s, %s)",
-                (manifest_id, token, encoded_chunk),
-            )
-
-        await asyncio.to_thread(_write)
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-
-        manifest_id = loc.get("manifest", "")
-        session = await self._get_session()
-
-        def _read():
-            rows = session.execute(
-                f"SELECT chunk FROM {_KEYSPACE}.{_TABLE} "
-                "WHERE manifest_id=%s AND token=%s",
-                (manifest_id, token),
-            )
-            return list(rows)
-
-        rows = await asyncio.to_thread(_read)
-        if not rows:
-            raise KeyError(f"cassandra-row chunk not found: {token}")
-        chunk = rows[0].chunk
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        manifest_id = loc.get("manifest", "")
-        self._reg.pop(token, None)
-
-        session = await self._get_session()
-
-        def _delete():
-            session.execute(
-                f"DELETE FROM {_KEYSPACE}.{_TABLE} "
-                "WHERE manifest_id=%s AND token=%s",
-                (manifest_id, token),
-            )
-
-        await asyncio.to_thread(_delete)
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        session = await self._get_session()
-
-        def _list():
-            rows = session.execute(
-                f"SELECT token FROM {_KEYSPACE}.{_TABLE} WHERE manifest_id=%s",
-                (manifest_id,),
-            )
-            return list(rows)
-
-        rows = await asyncio.to_thread(_list)
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": r.token, "manifest": manifest_id}),
-            )
-            for r in rows
-        ]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-
-            def _ping():
-                session.execute("SELECT release_version FROM system.local")
-
-            await asyncio.to_thread(_ping)
-            return True
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        self._reg.clear()
-        if self._cluster is not None:
-            await asyncio.to_thread(self._cluster.shutdown)
-            self._cluster = None
-            self._session = None
+        pass

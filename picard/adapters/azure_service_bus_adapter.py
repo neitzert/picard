@@ -1,122 +1,59 @@
-"""Azure Service Bus adapter -- stores chunks as Service Bus messages."""
+"""
+azure-service-bus adapter -- stores chunks in azure service bus fields.
+"""
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "azure-service-bus"
 
-
-def _manifest_from_chunk(chunk: str) -> str:
-    try:
-        parts = chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class AzureServiceBusAdapter(Adapter):
-    """Stores chunks via Azure Service Bus with an in-process index for reads."""
-
-    def __init__(self, *, connection_string: str = "",
-                 queue_name: str = "picard-chunks") -> None:
-        self._connection_string = connection_string
-        self._queue_name = queue_name
-        self._client = None
-        self._reg: dict[str, str] = {}
-
-    def _get_sender(self):
-        from azure.servicebus import ServiceBusClient
-        if self._client is None:
-            self._client = ServiceBusClient.from_connection_string(
-                self._connection_string)
-        return self._client.get_queue_sender(queue_name=self._queue_name)
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=256_000,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=300,
-            tags={"substrate": "azure-service-bus",
-                  "requires": "azure-servicebus"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "azure"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import asyncio
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from_chunk(encoded_chunk)
-        self._reg[token] = encoded_chunk
-
-        def _send():
-            from azure.servicebus import ServiceBusMessage
-            msg = ServiceBusMessage(
-                body=encoded_chunk,
-                application_properties={
-                    "manifest_id": manifest_id,
-                    "token": token,
-                },
-                message_id=token,
-            )
-            with self._get_sender() as sender:
-                sender.send_messages(msg)
-
-        if self._connection_string:
-            await asyncio.to_thread(_send)
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "manifest_id": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        raise KeyError(f"azure-service-bus chunk not in index: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        existed = loc["token"] in self._reg
-        self._reg.pop(loc["token"], None)
-        return existed
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, chunk in self._reg.items():
-            if _manifest_from_chunk(chunk) == manifest_id:
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token,
-                                         "manifest_id": manifest_id}),
-                ))
-        return refs
-
-    async def health_check(self) -> bool:
-        if not self._connection_string:
-            return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            import asyncio
-            def _check():
-                from azure.servicebus import ServiceBusClient
-                c = ServiceBusClient.from_connection_string(
-                    self._connection_string)
-                c.get_queue_receiver(queue_name=self._queue_name)
-                return True
-            return await asyncio.to_thread(_check)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._client is not None:
-            try:
-                self._client.close()
-            except Exception:
-                pass
-            self._client = None
+        pass

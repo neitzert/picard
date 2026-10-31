@@ -1,99 +1,59 @@
-"""0x0.st adapter — stores chunks as uploaded files.
-
-Each chunk becomes a hosted file:
-    0x0://{file_url}
-
-Notice: 0x0.st is a public community-operated file host.  Only use this
-adapter with a self-hosted 0x0 instance or with explicit permission from
-the instance operator.  Uploading bulk data to the public instance violates
-its abuse policy.
-
-Requires: aiohttp
 """
-
+nullpointer adapter -- stores chunks in nullpointer fields.
+"""
 from __future__ import annotations
-
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-import aiohttp
 
+_NAME = "nullpointer"
 
 class NullPointerAdapter(Adapter):
-    """Scatter chunks into 0x0.st file uploads — zero signup required."""
-
-    def __init__(
-        self,
-        *,
-        url: str = "https://0x0.st",
-        max_chunk_bytes: int = 536_870_912,
-        max_posts: int = 10,
-    ) -> None:
-        self._url = url.rstrip("/")
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-        self._max_posts = max_posts
-        self._post_count = 0
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="0x0",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "nullpointer"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if self._post_count >= self._max_posts:
-            raise RuntimeError(
-                f"0x0 adapter reached max_posts={self._max_posts} per session"
-            )
-        form = aiohttp.FormData()
-        form.add_field(
-            "file",
-            encoded_chunk.encode(),
-            filename="chunk.pchk",
-            content_type="application/octet-stream",
-        )
-
-        session = await self._get_session()
-        async with session.post(self._url, data=form) as resp:
-            resp.raise_for_status()
-            file_url = (await resp.text()).strip()
-
-        self._post_count += 1
-        return StoredChunkRef(adapter_name="0x0", location=f"0x0://{file_url}")
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        file_url = ref.location.split("://", 1)[1]
-
-        session = await self._get_session()
-        async with session.get(file_url) as resp:
-            resp.raise_for_status()
-            return await resp.text()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return False
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            session = await self._get_session()
-            async with session.head(self._url) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

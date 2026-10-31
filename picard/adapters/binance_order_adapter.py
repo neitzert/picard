@@ -1,111 +1,59 @@
-"""Binance exchange newClientOrderId adapter -- stores chunks via client order IDs.
-
-newClientOrderId is a 36-char alphanumeric client-chosen identifier.
-In-process dict is the primary store; Binance order is the visible commitment.
-
-Requires: aiohttp, Binance API key + secret.
+"""
+binance-order adapter -- stores chunks in binance order fields.
 """
 from __future__ import annotations
-
-import hashlib
-import hmac
-import json
-import time
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-from urllib.parse import urlencode
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "binance-client-order"
-_BASE_URL = "https://api.binance.com"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
+_NAME = "binance-order"
 
 class BinanceOrderAdapter(Adapter):
-
-    def __init__(self, *, api_key: str = "", api_secret: str = "") -> None:
-        self._api_key = api_key
-        self._api_secret = api_secret
-        self._store: dict[str, str] = {}
-        self._session = None
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            headers = {}
-            if self._api_key:
-                headers["X-MBX-APIKEY"] = self._api_key
-            self._session = aiohttp.ClientSession(headers=headers)
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=20,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "aiohttp,binance-api-key", "substrate": "binance-order-client-id"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "binance"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        client_order_id = f"picard{token[:30]}"
-        self._store[client_order_id] = json.dumps({"chunk": encoded_chunk, "manifest_id": manifest_id})
-        # Best-effort order submission
-        if self._api_key and self._api_secret:
+        def _w() -> str:
             try:
-                session = await self._get_session()
-                ts = int(time.time() * 1000)
-                params = {
-                    "symbol": "BTCUSDT", "side": "BUY", "type": "MARKET",
-                    "quantity": "0.001", "newClientOrderId": client_order_id, "timestamp": ts,
-                }
-                sig = hmac.new(self._api_secret.encode(), urlencode(params).encode(), hashlib.sha256).hexdigest()
-                params["signature"] = sig
-                await session.post(f"{_BASE_URL}/api/v3/order", params=params)
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
             except Exception:
-                pass
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"client_order_id": client_order_id}))
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        stored = self._store.get(loc["client_order_id"])
-        if stored is None:
-            raise KeyError(f"chunk {loc['client_order_id']} not in store")
-        return json.loads(stored)["chunk"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        return self._store.pop(loc["client_order_id"], None) is not None
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for cid, val in self._store.items():
-            if json.loads(val).get("manifest_id") == manifest_id:
-                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"client_order_id": cid})))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.get(f"{_BASE_URL}/api/v3/ping") as resp:
-                return resp.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+        pass

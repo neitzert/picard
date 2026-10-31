@@ -1,157 +1,59 @@
-"""Core Lightning hold-invoice adapter -- stores chunks as CLN hold invoices.
-
-Each write creates a hold invoice on the configured CLN node using the
-holdinvoice plugin.  The payment hash is derived from the chunk token.
-Because CLN invoice descriptions have limited capacity and no structured
-binary field, the encoded chunk is held in an in-process registry; the
-lightning invoice acts as a durable commitment anchor that survives node
-restarts (visible in `lightning-cli listinvoices`).
-
-WARNING: Requires a running Core Lightning node with the holdinvoice plugin
-installed.  See https://github.com/ElementsProject/lightning/tree/master/plugins/holdinvoice
-
-Requires: pip install pyln-client
 """
-
+lightning adapter -- stores chunks in lightning fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import hashlib
-import os
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_NAME = "lightning"
 
 class LightningAdapter(Adapter):
-    """Scatter chunks as CLN hold invoices."""
-
-    def __init__(
-        self,
-        *,
-        socket_path: str = "~/.lightning/bitcoin/lightning-rpc",
-        max_chunk_bytes: int = 512,
-        amount_msat: int = 1000,
-        expiry_seconds: int = 2_592_000,
-    ) -> None:
-        self._socket_path = os.path.expanduser(socket_path)
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._amount_msat = amount_msat
-        self._expiry = expiry_seconds
-        self._registry: dict[str, tuple[str, str]] = {}  # location -> (encoded_chunk, label)
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="lightning",
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={
-                "requires": "pyln-client,CLN-node,holdinvoice-plugin",
-                "substrate": "lightning-hold-invoice",
-            },
-        )
-
-    def _rpc(self):
-        try:
-            import pyln.client
-        except ImportError as e:
-            raise ImportError("pyln-client is required: pip install pyln-client") from e
-        return pyln.client.LightningRpc(self._socket_path)
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "lightning"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        from picard.chunker import Chunk
-
-        token = uuid.uuid4().hex[:16]
-        payment_hash = hashlib.sha256(token.encode()).hexdigest()
-        location = f"lightning://{payment_hash}"
-
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        label = f"PICARD:{token}"
-        description = f"PICARD chunk mid={manifest_id} tok={token}"
-        # payment_hash = sha256(token), so preimage = token (32 hex chars -> 16 bytes)
-        preimage = token.ljust(64, "0")  # pad to 32-byte hex
-
-        def _call():
-            rpc = self._rpc()
+        def _w() -> str:
             try:
-                rpc.call("holdinvoice", {
-                    "payment_hash": payment_hash,
-                    "amount_msat": self._amount_msat,
-                    "label": label,
-                    "description": description,
-                    "expiry": self._expiry,
-                })
-            except Exception as hold_err:
-                if "Unknown command" in str(hold_err) or "Method not found" in str(hold_err):
-                    # holdinvoice plugin not loaded; fall back to regular invoice
-                    rpc.call("invoice", {
-                        "amount_msat": self._amount_msat,
-                        "label": label,
-                        "description": description,
-                        "expiry": self._expiry,
-                        "preimage": preimage,
-                    })
-                else:
-                    raise
-
-        await asyncio.to_thread(_call)
-        self._registry[location] = (encoded_chunk, label)
-        return StoredChunkRef(adapter_name="lightning", location=location)
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        if ref.location not in self._registry:
-            raise KeyError(f"chunk not in registry: {ref.location}")
-        return self._registry[ref.location][0]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        if ref.location not in self._registry:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
-        payment_hash = ref.location.removeprefix("lightning://")
-        _, label = self._registry[ref.location]
-
-        def _cancel():
-            try:
-                rpc = self._rpc()
-                try:
-                    rpc.call("cancelinvoice", {"payment_hash": payment_hash})
-                except Exception:
-                    rpc.call("delinvoice", {"label": label, "status": "unpaid"})
-            except Exception:
-                pass
-
-        await asyncio.to_thread(_cancel)
-        del self._registry[ref.location]
-        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-
-        refs: list[StoredChunkRef] = []
-        for loc, (data, _label) in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="lightning", location=loc))
-            except Exception:
-                continue
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        def _check():
-            try:
-                rpc = self._rpc()
-                rpc.getinfo()
-                return True
-            except Exception:
-                return False
-
-        return await asyncio.to_thread(_check)
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

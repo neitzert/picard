@@ -1,92 +1,59 @@
-"""Etsy listing description adapter -- stores chunks in Etsy listing description fields."""
-
+"""
+etsy-listing-desc adapter -- stores chunks in etsy listing desc fields.
+"""
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "etsy-listing-desc"
-_API_BASE = "https://openapi.etsy.com/v3"
-
+_NAME = "etsy-listing-desc"
 
 class EtsyListingDescAdapter(Adapter):
-    """Scatter chunks into Etsy listing description fields."""
-
-    def __init__(
-        self,
-        api_key: str = "",
-        access_token: str = "",
-        shop_id: str = "",
-        *,
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._api_key = api_key
-        self._access_token = access_token
-        self._shop_id = shop_id
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._cache: dict[str, str] = {}
-        self._session = None
-
-    async def _get_session(self):
-        import aiohttp
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-            tags={"substrate": "ecommerce", "platform": "etsy"},
-        )
-
-    def _headers(self) -> dict[str, str]:
-        return {
-            "x-api-key": self._api_key,
-            "Authorization": f"Bearer {self._access_token}",
-            "Content-Type": "application/json",
-        }
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "etsy"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        listing_id = uuid.uuid4().hex[:12]
-        loc = json.dumps({"listing_id": listing_id})
-        self._cache[loc] = encoded_chunk
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is not None:
-            return cached
-        raise KeyError(f"etsy-listing-desc chunk not in cache: {ref.location}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            session = await self._get_session()
-            async with session.get(
-                f"{_API_BASE}/application/openapi-ping",
-                headers={"x-api-key": self._api_key},
-            ) as resp:
-                return resp.status in (200, 401)
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

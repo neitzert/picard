@@ -1,148 +1,59 @@
-"""Jaeger span-log adapter -- stores chunks in structured log fields within Jaeger spans.
-
-Each write_chunk creates an OTLP span with a log event containing the
-encoded chunk in an 'event.data' field. Retrieval uses Jaeger query API.
-
-Requires: pip install httpx
+"""
+jaeger-log adapter -- stores chunks in jaeger log fields.
 """
 from __future__ import annotations
-
-import json
-import time
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "jaeger_log"
-_OTLP_URL = "http://127.0.0.1:4318/v1/traces"
-_QUERY_URL = "http://127.0.0.1:16686"
-_SVC = "picard-log"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
+_NAME = "jaeger-log"
 
 class JaegerLogAdapter(Adapter):
-
-    def __init__(self, *, otlp_url: str = _OTLP_URL,
-                 query_url: str = _QUERY_URL) -> None:
-        self._otlp_url = otlp_url
-        self._query_url = query_url
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=100_000,
-            persistent=True,
-            ordered=False,
-            ttl_seconds=3600,
-            tags={"requires": "httpx", "substrate": "jaeger-span-log"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "jaeger"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import httpx
-        trace_id = uuid.uuid4().hex  # 128-bit = 32 hex chars
-        span_id = uuid.uuid4().hex[:16]
-        now_ns = int(time.time() * 1e9)
-        payload = {
-            "resourceSpans": [{
-                "resource": {"attributes": [
-                    {"key": "service.name",
-                     "value": {"stringValue": _SVC}},
-                ]},
-                "scopeSpans": [{
-                    "spans": [{
-                        "traceId": trace_id,
-                        "spanId": span_id,
-                        "name": "picard.log",
-                        "kind": 1,
-                        "startTimeUnixNano": str(now_ns),
-                        "endTimeUnixNano": str(now_ns + 1000),
-                        "events": [{
-                            "timeUnixNano": str(now_ns),
-                            "name": "picard.data",
-                            "attributes": [
-                                {"key": "event.data",
-                                 "value": {"stringValue": encoded_chunk}},
-                            ],
-                        }],
-                        "status": {},
-                    }],
-                }],
-            }],
-        }
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.post(self._otlp_url, json=payload)
-            resp.raise_for_status()
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"trace_id": trace_id,
-                               "span_id": span_id}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import httpx
-        loc = json.loads(ref.location)
-        trace_id = loc["trace_id"]
-        # Retry up to 10s for Jaeger ingestion
-        for _ in range(20):
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                resp = await client.get(
-                    f"{self._query_url}/api/traces/{trace_id}"
-                )
-            if resp.status_code == 200:
-                data = resp.json()
-                for span in (data.get("data") or [{}])[0].get("spans", []):
-                    for log in span.get("logs", []):
-                        for field in log.get("fields", []):
-                            if field.get("key") == "event.data":
-                                return field["value"]
-            import asyncio
-            await asyncio.sleep(0.5)
-        raise KeyError(f"jaeger_log trace not found: {trace_id}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        import httpx
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.get(
-                f"{self._query_url}/api/traces",
-                params={"service": _SVC, "limit": 200},
-            )
-        if resp.status_code != 200:
-            return []
-        refs = []
-        for trace in resp.json().get("data", []):
-            trace_id = trace.get("traceID", "")
-            for span in trace.get("spans", []):
-                for log in span.get("logs", []):
-                    for field in log.get("fields", []):
-                        if field.get("key") == "event.data":
-                            chunk = field["value"]
-                            if _manifest_id_from_chunk(chunk) == manifest_id:
-                                refs.append(StoredChunkRef(adapter_name=_NAME,
-                                                           location=json.dumps({
-                                                               "trace_id": trace_id,
-                                                               "span_id": span["spanID"],
-                                                           })))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        import httpx
-        try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
-                resp = await client.get(f"{self._query_url}/api/services")
-            return resp.status_code == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

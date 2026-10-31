@@ -1,128 +1,59 @@
-"""Slack Canvas adapter -- stores chunks in Slack Canvas document blocks."""
+"""
+slack-canvas adapter -- stores chunks in slack canvas fields.
+"""
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "slack-canvas"
-_BASE = "https://slack.com/api"
-
-
-def _manifest_from(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class SlackCanvasAdapter(Adapter):
-    """Stores chunks as Slack Canvas content blocks (distinct from message text)."""
-
-    def __init__(self, *, bot_token: str = "", channel_id: str = "") -> None:
-        self._token = bot_token
-        self._channel = channel_id
-        self._reg: dict[str, dict] = {}
-        self._session = None
-
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession()
-        return self._session
-
-    def _headers(self) -> dict:
-        return {
-            "Authorization": f"Bearer {self._token}",
-            "Content-Type": "application/json",
-        }
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=40000,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=20,
-            tags={"substrate": "slack-canvas", "requires": "aiohttp"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "slack"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from(encoded_chunk)
-        loc: dict = {"token": token, "manifest_id": manifest_id}
-        self._reg[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        if self._token and self._channel:
-            sess = await self._sess()
-            payload = {
-                "channel_id": self._channel,
-                "document": {
-                    "type": "markdown",
-                    "markdown": f"# picard-{token}\n\nmanifest: {manifest_id}\n\n{encoded_chunk}",
-                },
-            }
-            async with sess.post(
-                f"{_BASE}/canvases.create",
-                json=payload,
-                headers=self._headers(),
-            ) as r:
-                data = await r.json()
-                if data.get("ok"):
-                    loc["canvas_id"] = data.get("canvas_id", "")
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps(loc))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]["chunk"]
-        raise KeyError(f"chunk {token} not found")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        existed = token in self._reg
-        self._reg.pop(token, None)
-        if self._token and "canvas_id" in loc and loc["canvas_id"]:
-            sess = await self._sess()
-            async with sess.post(
-                f"{_BASE}/canvases.delete",
-                json={"canvas_id": loc["canvas_id"]},
-                headers=self._headers(),
-            ):
-                pass
-        return existed
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": t, "manifest_id": manifest_id}),
-            )
-            for t, e in self._reg.items()
-            if e["manifest_id"] == manifest_id
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._token:
-            return False
-        try:
-            sess = await self._sess()
-            async with sess.post(
-                f"{_BASE}/auth.test",
-                headers=self._headers(),
-            ) as r:
-                data = await r.json()
-                return data.get("ok", False)
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+        pass

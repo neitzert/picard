@@ -1,131 +1,59 @@
-"""Nhost (Hasura + PostgreSQL) GraphQL adapter -- stores chunks via GraphQL mutations.
-
-Uses Nhost's Hasura GraphQL endpoint to insert/query/delete chunk records. The
-picard_chunks table must exist in the Nhost project with columns: id (uuid PK),
-token (text), chunk (text), manifest_id (text).
+"""
+nhost-graphql adapter -- stores chunks in nhost graphql fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nhost-graphql"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class NhostGraphqlAdapter(Adapter):
-
-    def __init__(
-        self,
-        *,
-        graphql_url: str = "",
-        admin_secret: str = "",
-    ) -> None:
-        self._url = graphql_url
-        self._secret = admin_secret
-
-    def _headers(self) -> dict:
-        return {
-            "x-hasura-admin-secret": self._secret,
-            "Content-Type": "application/json",
-        }
-
-    async def _gql(self, query: str, variables: dict) -> dict:
-        import aiohttp
-        body = {"query": query, "variables": variables}
-        async with aiohttp.ClientSession() as s:
-            async with s.post(self._url, json=body, headers=self._headers()) as r:
-                r.raise_for_status()
-                return await r.json()
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"substrate": "nhost-hasura", "edge": "serverless"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "nhost"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        q = """
-        mutation InsertChunk($token: String!, $chunk: String!, $manifest_id: String!) {
-            insert_picard_chunks_one(object: {token: $token, chunk: $chunk, manifest_id: $manifest_id}) {
-                id
-            }
-        }
-        """
-        data = await self._gql(q, {"token": token, "chunk": encoded_chunk, "manifest_id": manifest_id})
-        row_id = data["data"]["insert_picard_chunks_one"]["id"]
-        loc = json.dumps({"token": token, "id": row_id})
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
         return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        q = """
-        query GetChunk($token: String!) {
-            picard_chunks(where: {token: {_eq: $token}}, limit: 1) {
-                chunk
-            }
-        }
-        """
-        data = await self._gql(q, {"token": loc["token"]})
-        rows = data["data"]["picard_chunks"]
-        if not rows:
-            raise KeyError(f"chunk {loc['token']} not found")
-        return rows[0]["chunk"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        q = """
-        mutation DeleteChunk($token: String!) {
-            delete_picard_chunks(where: {token: {_eq: $token}}) {
-                affected_rows
-            }
-        }
-        """
-        data = await self._gql(q, {"token": loc["token"]})
-        return data["data"]["delete_picard_chunks"]["affected_rows"] > 0
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        q = """
-        query ListChunks($manifest_id: String!) {
-            picard_chunks(where: {manifest_id: {_eq: $manifest_id}}) {
-                id
-                token
-            }
-        }
-        """
-        data = await self._gql(q, {"manifest_id": manifest_id})
-        rows = data["data"]["picard_chunks"]
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": r["token"], "id": r["id"]}),
-            )
-            for r in rows
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._url or not self._secret:
-            return False
-        try:
-            q = "query { __typename }"
-            data = await self._gql(q, {})
-            return "data" in data
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

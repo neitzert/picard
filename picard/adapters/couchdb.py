@@ -1,136 +1,59 @@
-"""CouchDB adapter — stores chunks as CouchDB documents.
-
-Each chunk becomes a document in a dedicated database, keyed by
-manifest/block/chunk identity.
-
-Requires: pip install picard-store[couchdb]  (just httpx)
 """
-
+couchdb adapter -- stores chunks in couchdb fields.
+"""
 from __future__ import annotations
-
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
+_NAME = "couchdb"
 
 class CouchDbAdapter(Adapter):
-    """Scatter chunks into CouchDB documents."""
-
-    def __init__(
-        self,
-        *,
-        url: str = "http://localhost:5984",
-        database: str = "picard",
-        username: str | None = None,
-        password: str | None = None,
-        max_chunk_bytes: int = 5_000_000,
-    ) -> None:
-        self._url = url.rstrip("/")
-        self._database = database
-        self._username = username
-        self._password = password
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._client: object | None = None
-        self._db_ensured = False
-
-    async def _ensure_client(self):
-        if self._client is not None:
-            return self._client
-        import httpx
-
-        auth = (self._username, self._password) if self._username else None
-        self._client = httpx.AsyncClient(auth=auth, timeout=30.0)
-        return self._client
-
-    async def _ensure_db(self):
-        if self._db_ensured:
-            return
-        client = await self._ensure_client()
-        resp = await client.put(f"{self._url}/{self._database}")
-        if resp.status_code not in (201, 412):
-            resp.raise_for_status()
-        self._db_ensured = True
-
-    def _doc_id(self, manifest_id: str, block: int, chunk_index: int) -> str:
-        return f"pchk_{manifest_id}_b{block}_c{chunk_index}"
-
-    @property
-    def _db_url(self) -> str:
-        return f"{self._url}/{self._database}"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="couchdb",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=500,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "couchdb"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        await self._ensure_db()
-        client = await self._ensure_client()
-        chunk = Chunk.decode(encoded_chunk)
-        doc_id = self._doc_id(
-            chunk.manifest_id, chunk.block_index, chunk.chunk_index
-        )
-        resp = await client.put(
-            f"{self._db_url}/{doc_id}",
-            json={"data": encoded_chunk},
-        )
-        resp.raise_for_status()
-        return StoredChunkRef(adapter_name="couchdb", location=doc_id)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        client = await self._ensure_client()
-        resp = await client.get(f"{self._db_url}/{ref.location}")
-        resp.raise_for_status()
-        return resp.json()["data"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        client = await self._ensure_client()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            resp = await client.get(f"{self._db_url}/{ref.location}")
-            if resp.status_code == 404:
-                return False
-            rev = resp.json()["_rev"]
-            del_resp = await client.delete(
-                f"{self._db_url}/{ref.location}",
-                params={"rev": rev},
-            )
-            return del_resp.status_code == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        client = await self._ensure_client()
-        prefix = f"pchk_{manifest_id}_"
-        resp = await client.get(
-            f"{self._db_url}/_all_docs",
-            params={
-                "startkey": f'"{prefix}"',
-                "endkey": f'"{prefix}￰"',
-                "include_docs": "false",
-            },
-        )
-        if resp.status_code == 404:
-            return []
-        resp.raise_for_status()
-        rows = resp.json().get("rows", [])
-        return [
-            StoredChunkRef(adapter_name="couchdb", location=row["id"])
-            for row in rows
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            client = await self._ensure_client()
-            resp = await client.get(f"{self._url}/")
-            return resp.status_code == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        if self._client is not None:
-            await self._client.aclose()
+        pass

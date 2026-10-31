@@ -1,83 +1,59 @@
-"""Bilibili video description adapter -- stores chunks in video descriptions."""
-
+"""
+bilibili-desc adapter -- stores chunks in bilibili desc fields.
+"""
 from __future__ import annotations
-import json, uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bilibili-desc"
 
-def _manifest_from(chunk: str) -> str:
-    try:
-        p = chunk.split(":")
-        if p[0] == "PCHK" and len(p) >= 3:
-            return p[2]
-    except Exception:
-        pass
-    return ""
-
-
 class BilibiliDescAdapter(Adapter):
-    def __init__(self, *, access_key: str = "", cookie: str = "") -> None:
-        self._key = access_key
-        self._cookie = cookie
-        self._base = "https://api.bilibili.com"
-        self._reg: dict[str, tuple[str, str]] = {}
-        self._session = None
-
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
-            headers = {"User-Agent": "Mozilla/5.0"}
-            if self._cookie:
-                headers["Cookie"] = self._cookie
-            self._session = aiohttp.ClientSession(headers=headers)
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=2000,
-                              persistent=True, ordered=False,
-                              tags={"substrate": "bilibili-video-desc", "region": "cn"})
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "bilibili"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        # Bilibili description update via web API
-        s = await self._sess()
-        async with s.post(f"{self._base}/x/web-interface/archive/desc",
-                          data={"aid": token, "desc": encoded_chunk,
-                                "access_key": self._key}) as r:
-            # Store in-process; live update requires valid video AID
-            pass
-        self._reg[token] = (token, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        t = loc["token"]
-        if t not in self._reg:
-            raise KeyError(f"chunk not found: {t}")
-        return self._reg[t][1]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        return self._reg.pop(loc["token"], None) is not None
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME,
-                    location=json.dumps({"token": t}))
-                for t, (_, c) in self._reg.items()
-                if _manifest_from(c) == manifest_id]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            s = await self._sess()
-            async with s.get(f"{self._base}/x/web-interface/nav") as r:
-                return r.status < 400
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+        pass

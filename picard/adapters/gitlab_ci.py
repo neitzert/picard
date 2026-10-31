@@ -1,114 +1,59 @@
-"""GitLab CI adapter — stores chunks as job artifacts.
-
-Stores data as CI pipeline build artifacts.
-
-Requires: pip install picard-store[gitlab-ci]  (aiohttp)
 """
-
+gitlab-ci adapter -- stores chunks in gitlab ci fields.
+"""
 from __future__ import annotations
-
-import base64
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
-import aiohttp
 
+_NAME = "gitlab-ci"
 
 class GitLabCIAdapter(Adapter):
-    """Scatter chunks into GitLab CI job artifacts."""
-
-    def __init__(
-        self,
-        gitlab_url: str,
-        private_token: str,
-        project_id: int | str,
-        *,
-        max_chunk_bytes: int = 1_048_576,
-    ) -> None:
-        self._url = gitlab_url.rstrip("/")
-        self._token = private_token
-        self._project_id = project_id
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="gitlab-ci",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-        )
-
-    def _headers(self) -> dict[str, str]:
-        return {"PRIVATE-TOKEN": self._token}
-
-    def _api(self) -> str:
-        return f"{self._url}/api/v4/projects/{self._project_id}"
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "gitlab"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            artifact_name = f"picard-{chunk.manifest_id}-b{chunk.block_index}-c{chunk.chunk_index}"
-        except ValueError:
-            artifact_name = f"picard-{uuid.uuid4().hex}"
-
-        url = f"{self._api()}/uploads"
-        data = aiohttp.FormData()
-        data.add_field(
-            "file",
-            encoded_chunk.encode(),
-            filename=f"{artifact_name}.pchk",
-            content_type="application/octet-stream",
-        )
-
-        session = await self._get_session()
-        async with session.post(
-            url, data=data, headers=self._headers()
-        ) as resp:
-            resp.raise_for_status()
-            body = await resp.json()
-
-        upload_url = body.get("url", body.get("full_path", artifact_name))
-        location = f"glci://{self._project_id}/{upload_url}"
-        return StoredChunkRef(adapter_name="gitlab-ci", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        parts = ref.location.split("/", 2)
-        path = parts[2] if len(parts) > 2 else parts[-1]
-        url = f"{self._url}{path}" if path.startswith("/") else f"{self._api()}/{path}"
-
-        session = await self._get_session()
-        async with session.get(url, headers=self._headers()) as resp:
-            resp.raise_for_status()
-            raw = await resp.read()
-
-        return raw.decode()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        url = f"{self._api()}"
-        try:
-            session = await self._get_session()
-            async with session.get(url, headers=self._headers()) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

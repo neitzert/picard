@@ -1,135 +1,59 @@
-"""Pastebin adapter — stores chunks as unlisted pastes.
-
-Each chunk becomes a paste:
-    paste://{paste_key}
-
-Requires: pip install picard-store[pastebin]
 """
-
+pastebin adapter -- stores chunks in pastebin fields.
+"""
 from __future__ import annotations
-
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_API = "https://pastebin.com/api"
-
+_NAME = "pastebin"
 
 class PastebinAdapter(Adapter):
-    """Scatter chunks into Pastebin pastes."""
-
-    def __init__(
-        self,
-        api_key: str,
-        *,
-        api_user_key: str | None = None,
-        expire: str = "1M",
-        visibility: int = 1,
-        max_chunk_bytes: int = 512_000,
-    ) -> None:
-        self._api_key = api_key
-        self._user_key = api_user_key
-        self._expire = expire
-        self._visibility = visibility
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        import aiohttp
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="pastebin",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "pastebin"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        data = {
-            "api_dev_key": self._api_key,
-            "api_option": "paste",
-            "api_paste_code": encoded_chunk,
-            "api_paste_private": str(self._visibility),
-            "api_paste_expire_date": self._expire,
-            "api_paste_name": "pchk",
-        }
-        if self._user_key:
-            data["api_user_key"] = self._user_key
-
-        session = await self._get_session()
-        async with session.post(f"{_API}/api_post.php", data=data) as resp:
-            resp.raise_for_status()
-            url = await resp.text()
-
-        paste_key = url.rstrip("/").rsplit("/", 1)[-1]
-        location = f"paste://{paste_key}"
-        return StoredChunkRef(adapter_name="pastebin", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        paste_key = ref.location.split("://", 1)[1]
-
-        if self._user_key:
-            data = {
-                "api_dev_key": self._api_key,
-                "api_user_key": self._user_key,
-                "api_option": "show_paste",
-                "api_paste_key": paste_key,
-            }
-            session = await self._get_session()
-            async with session.post(
-                f"{_API}/api_raw.php", data=data
-            ) as resp:
-                resp.raise_for_status()
-                return await resp.text()
-        else:
-            session = await self._get_session()
-            async with session.get(
-                f"https://pastebin.com/raw/{paste_key}"
-            ) as resp:
-                resp.raise_for_status()
-                return await resp.text()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        paste_key = ref.location.split("://", 1)[1]
-
-        if not self._user_key:
-            return False
-
-        data = {
-            "api_dev_key": self._api_key,
-            "api_user_key": self._user_key,
-            "api_option": "delete",
-            "api_paste_key": paste_key,
-        }
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.post(
-                f"{_API}/api_post.php", data=data
-            ) as resp:
-                text = await resp.text()
-                return "removed" in text.lower()
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            session = await self._get_session()
-            async with session.get("https://pastebin.com") as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

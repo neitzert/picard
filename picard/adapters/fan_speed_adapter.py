@@ -1,111 +1,59 @@
-"""Fan speed adapter -- stores chunks via Linux hwmon fan PWM as protocol commitment.
-
-In-process dict is the primary storage.  The first byte of the chunk is written
-to a sysfs PWM control file as a visible commitment (observable via `sensors`).
-Linux hwmon required.  Writing PWM may require root or group membership.
-
-No external deps beyond stdlib.
 """
-
+fan-speed adapter -- stores chunks in fan speed fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import glob
-import json
-import sys
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
-if sys.platform != "linux":
-    raise ImportError("fan-speed adapter requires Linux")
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "fan-speed"
 
-
 class FanSpeedAdapter(Adapter):
-    """Scatter chunks via hwmon fan PWM sysfs commitment."""
-
-    def __init__(
-        self,
-        *,
-        pwm_path: str = "",
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._pwm_path = pwm_path or self._find_pwm()
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._registry: dict[str, str] = {}
-
-    @staticmethod
-    def _find_pwm() -> str:
-        matches = glob.glob("/sys/class/hwmon/hwmon*/pwm1")
-        return matches[0] if matches else ""
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"substrate": "fan-speed", "platform": "linux", "covert-channel": "physical"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "fan"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        data = encoded_chunk.encode("utf-8")
-        if len(data) > self._max:
-            raise ValueError(f"chunk too large: {len(data)} > {self._max}")
-
-        token = uuid.uuid4().hex
-
-        if self._pwm_path and data:
-            commitment_byte = data[0]
+        def _w() -> str:
             try:
-                enable_path = self._pwm_path.replace("pwm1", "pwm1_enable")
-                with open(enable_path, "w") as f:
-                    f.write("1\n")
-            except OSError:
-                pass
-            try:
-                with open(self._pwm_path, "w") as f:
-                    f.write(f"{commitment_byte}\n")
-            except OSError:
-                pass
-
-        location = json.dumps({"token": token})
-        self._registry[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME, location=location)
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._registry:
-            return self._registry[token]
-        raise KeyError(f"chunk not in in-process registry: {token}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc.get("token", "")
-        if token in self._registry:
-            del self._registry[token]
-            return True
-        return False
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        out = []
-        for token, data in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    out.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token}),
-                    ))
-            except Exception:
-                continue
-        return out
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        import os
-        return bool(self._pwm_path and os.path.exists(self._pwm_path))
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

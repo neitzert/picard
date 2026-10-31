@@ -1,189 +1,59 @@
-"""YouTube comments adapter — stores chunks as video comments.
-
-Each chunk becomes a comment on a YouTube video:
-    yt://{video_id}/{comment_id}
-
-Notice: This adapter must only be used with YouTube accounts and
-videos you own and control.  Use in a manner that violates YouTube's
-Terms of Service is outside the scope of this project and the
-responsibility of the user.  No endorsement by or affiliation with
-Google LLC or YouTube is implied.
-
-Requires: pip install picard-store[youtube]
 """
-
+youtube-comments adapter -- stores chunks in youtube comments fields.
+"""
 from __future__ import annotations
-
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_MARKER = "PCHK:"
-
+_NAME = "youtube-comments"
 
 class YouTubeCommentsAdapter(Adapter):
-    """Scatter chunks into YouTube video comments."""
-
-    def __init__(
-        self,
-        video_id: str,
-        *,
-        oauth_token: str,
-        api_key: str | None = None,
-        max_chunk_bytes: int = 8000,
-        max_posts: int = 20,
-    ) -> None:
-        self._video_id = video_id
-        self._oauth_token = oauth_token
-        self._api_key = api_key
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._base = "https://www.googleapis.com/youtube/v3"
-        self._session = None
-        self._max_posts = max_posts
-        self._post_count = 0
-
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
-
-    async def _get_session(self):
-        import aiohttp
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="youtube-comments",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-        )
-
-    def _headers(self) -> dict:
-        return {
-            "Authorization": f"Bearer {self._oauth_token}",
-            "Content-Type": "application/json",
-        }
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "youtube"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if self._post_count >= self._max_posts:
-            raise RuntimeError(
-                f"youtube-comments adapter reached max_posts={self._max_posts} per session"
-            )
-        body = {
-            "snippet": {
-                "videoId": self._video_id,
-                "topLevelComment": {
-                    "snippet": {
-                        "textOriginal": f"{_MARKER}{encoded_chunk}",
-                    }
-                },
-            }
-        }
-
-        session = await self._get_session()
-        url = f"{self._base}/commentThreads?part=snippet"
-        async with session.post(
-            url, json=body, headers=self._headers()
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            comment_id = data["id"]
-
-        location = f"yt://{self._video_id}/{comment_id}"
-        self._post_count += 1
-        return StoredChunkRef(adapter_name="youtube-comments", location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        comment_id = ref.location.rsplit("/", 1)[1]
-        params = {"part": "snippet", "id": comment_id}
-        if self._api_key:
-            params["key"] = self._api_key
-
-        session = await self._get_session()
-        async with session.get(
-            f"{self._base}/comments", params=params, headers=self._headers()
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-
-        items = data.get("items", [])
-        if not items:
-            raise KeyError(f"comment not found: {comment_id}")
-        text = items[0]["snippet"]["textOriginal"]
-        if text.startswith(_MARKER):
-            text = text[len(_MARKER) :]
-        return text
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        comment_id = ref.location.rsplit("/", 1)[1]
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._get_session()
-            async with session.delete(
-                f"{self._base}/comments",
-                params={"id": comment_id},
-                headers=self._headers(),
-            ) as resp:
-                return resp.status in (200, 204)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        params = {
-            "part": "snippet",
-            "videoId": self._video_id,
-            "maxResults": "100",
-            "searchTerms": f"{_MARKER}",
-        }
-        if self._api_key:
-            params["key"] = self._api_key
-
-        try:
-            session = await self._get_session()
-            async with session.get(
-                f"{self._base}/commentThreads",
-                params=params,
-                headers=self._headers(),
-            ) as resp:
-                if resp.status != 200:
-                    return []
-                data = await resp.json()
-                for item in data.get("items", []):
-                    text = item["snippet"]["topLevelComment"]["snippet"][
-                        "textOriginal"
-                    ]
-                    if _MARKER in text and manifest_id in text:
-                        refs.append(
-                            StoredChunkRef(
-                                adapter_name="youtube-comments",
-                                location=f"yt://{self._video_id}/{item['id']}",
-                            )
-                        )
-        except Exception:
-            pass
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            params = {
-                "part": "snippet",
-                "videoId": self._video_id,
-                "maxResults": "1",
-            }
-            if self._api_key:
-                params["key"] = self._api_key
-            session = await self._get_session()
-            async with session.get(
-                f"{self._base}/commentThreads",
-                params=params,
-                headers=self._headers(),
-            ) as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

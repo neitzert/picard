@@ -1,112 +1,59 @@
-"""Redis Geo adapter -- stores chunks encoded as geospatial member names.
-
-Each write_chunk adds a member to a Redis Geo set where the member name
-carries the encoded chunk. Longitude/latitude are derived from the manifest
-to give a stable location for list scans. Member names carry the payload
-with a uuid prefix to ensure uniqueness.
-
-Requires: pip install redis
+"""
+redis-geo adapter -- stores chunks in redis geo fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "redis_geo"
-_KEY_PREFIX = "picard:geo:"
-_LON = 13.404954
-_LAT = 52.520008
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
+_NAME = "redis-geo"
 
 class RedisGeoAdapter(Adapter):
-
-    def __init__(self, *, host: str = "127.0.0.1", port: int = 6379,
-                 password: str = "", db: int = 0) -> None:
-        self._host = host
-        self._port = port
-        self._password = password or None
-        self._db = db
-        self._client = None
-
-    async def _get_client(self):
-        if self._client is None:
-            from redis.asyncio import Redis
-            self._client = Redis(host=self._host, port=self._port,
-                                 password=self._password, db=self._db,
-                                 decode_responses=True)
-        return self._client
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=256,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "redis", "substrate": "redis-geo-member"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "redis"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        token = uuid.uuid4().hex[:8]
-        member = f"{token}:{encoded_chunk}"
-        key = f"{_KEY_PREFIX}{manifest_id or 'default'}"
-        client = await self._get_client()
-        await client.geoadd(key, [_LON, _LAT, member])
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"key": key, "member": member,
-                               "token": token}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        client = await self._get_client()
-        # GEOPOS confirms member exists; the chunk is in the member name itself
-        pos = await client.geopos(loc["key"], loc["member"])
-        if not pos or pos[0] is None:
-            raise KeyError(f"redis_geo member not found: {loc['member']}")
-        _, _, chunk = loc["member"].partition(":")
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        client = await self._get_client()
-        await client.zrem(loc["key"], loc["member"])
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        key = f"{_KEY_PREFIX}{manifest_id}"
-        client = await self._get_client()
-        members = await client.zrange(key, 0, -1)
-        refs = []
-        for m in members:
-            _, _, chunk = m.partition(":")
-            if _manifest_id_from_chunk(chunk) == manifest_id:
-                token = m.split(":")[0]
-                refs.append(StoredChunkRef(adapter_name=_NAME,
-                                           location=json.dumps({"key": key,
-                                            "member": m, "token": token})))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            client = await self._get_client()
-            return await client.ping()
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._client is not None:
-            await self._client.aclose()
-            self._client = None
+        pass

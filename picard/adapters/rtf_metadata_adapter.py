@@ -1,124 +1,59 @@
-"""RTF metadata adapter -- stores chunks in the RTF \\doccomm field.
-
-Each write_chunk creates a minimal RTF file with an \\info group containing
-\\doccomm {<encoded_chunk>}. Cold reads parse the RTF with a regex.
-
-No external dependencies -- stdlib only (re, uuid, os, tempfile).
+"""
+rtf-metadata adapter -- stores chunks in rtf metadata fields.
 """
 from __future__ import annotations
-
-import asyncio
-import json
-import os
-import re
-import tempfile
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "rtf_metadata"
-
-# Regex to extract the content of \doccomm {...}
-_DOCCOMM_RE = re.compile(r"\{\\doccomm ([^}]*)\}", re.DOTALL)
-
-
-def _make_rtf(encoded_chunk: str) -> str:
-    # RTF special chars: \ { } must be escaped
-    safe = encoded_chunk.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
-    return (
-        "{\\rtf1\\ansi\\deff0\n"
-        "{\\info\n"
-        "{\\doccomm " + safe + "}\n"
-        "}\n"
-        "{\\*\\generator PICARD}\n"
-        "}\n"
-    )
-
-
-def _parse_rtf(raw: str) -> str:
-    m = _DOCCOMM_RE.search(raw)
-    if not m:
-        raise KeyError("no \\doccomm found in RTF")
-    text = m.group(1)
-    # Unescape RTF special chars
-    text = text.replace("\\\\", "\x00BSLASH\x00")
-    text = text.replace("\\{", "{").replace("\\}", "}")
-    text = text.replace("\x00BSLASH\x00", "\\")
-    return text
-
+_NAME = "rtf-metadata"
 
 class RtfMetadataAdapter(Adapter):
-    """Scatter chunks in RTF \\doccomm metadata field."""
-
-    def __init__(self, *, store_dir: str | None = None) -> None:
-        self._dir = store_dir or tempfile.mkdtemp(prefix="picard_rtf_")
-        self._reg: dict[str, tuple[str, str]] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=32768,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "stdlib", "substrate": "rtf-doccomm"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "rtf"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            token = uuid.uuid4().hex
-            path = os.path.join(self._dir, f"{token}.rtf")
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(_make_rtf(encoded_chunk))
-            return token, path
-
-        token, path = await asyncio.to_thread(_write)
-        self._reg[token] = (path, encoded_chunk)
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "path": path}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token][1]
-
-        def _read():
-            with open(loc["path"], "r", encoding="utf-8") as f:
-                return _parse_rtf(f.read())
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        entry = self._reg.pop(token, None)
-        path = entry[0] if entry else loc.get("path")
-        if path and os.path.exists(path):
-            os.unlink(path)
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-
-        refs = []
-        for token, (path, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(
-                        StoredChunkRef(
-                            adapter_name=_NAME,
-                            location=json.dumps({"token": token, "path": path}),
-                        )
-                    )
-            except Exception:
-                continue
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        return True
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

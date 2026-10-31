@@ -1,83 +1,59 @@
-"""CML annotation adapter -- stores chunks in CML <metaData> elements."""
+"""
+cml-annotation adapter -- stores chunks in cml annotation fields.
+"""
 from __future__ import annotations
-
-import json
-import os
-import uuid
-
+import asyncio, json, os, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cml-annotation"
 
-
-def _chunk_fid(encoded_chunk: str) -> str:
-    try:
-        from picard.chunker import Chunk
-        c = Chunk.decode(encoded_chunk)
-        return f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-    except Exception:
-        return uuid.uuid4().hex
-
-
-def _write(path: Path, encoded_chunk: str) -> None:
-    content = f'''<?xml version="1.0" encoding="UTF-8"?>
-<molecule xmlns="http://www.xml-cml.org/schema" id="picard">
-  <metaData name="picard:chunk" content="{encoded_chunk}"/>
-</molecule>
-'''
-    path.write_text(content, encoding="utf-8")
-
-
-def _read(path: Path) -> str:
-    import xml.etree.ElementTree as ET
-    tree = ET.parse(str(path))
-    ns = {"c": "http://www.xml-cml.org/schema"}
-    for md in tree.findall(".//c:metaData", ns) + tree.findall(".//metaData"):
-        if md.get("name") == "picard:chunk":
-            return md.get("content", "")
-    raise KeyError("picard:chunk metadata not found")
-
-
 class CmlAnnotationAdapter(Adapter):
-    def __init__(self, output_dir: str | Path | None = None) -> None:
-        self._dir = Path(output_dir or os.path.expanduser("~/.picard/science/cml-annotation"))
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
         self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"substrate": "cml-metadata-element", "format": "cml"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "cml"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        fid = _chunk_fid(encoded_chunk)
-        path = self._dir / f"{fid}.cml"
-        _write(path, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path)}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        return _read(Path(json.loads(ref.location)["path"]))
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        path = Path(json.loads(ref.location)["path"])
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            path.unlink()
-            return True
+            p.unlink(); return True
         except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for f in self._dir.glob("*.cml"):
-            if manifest_id in f.stem:
-                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f)})))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir()
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

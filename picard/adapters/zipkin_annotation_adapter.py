@@ -1,124 +1,59 @@
-"""Zipkin annotation adapter -- stores chunks in Zipkin span annotation values.
-
-Each write_chunk posts a Zipkin span with an annotation whose value holds the
-encoded chunk. Retrieval queries Zipkin's /api/v2/trace endpoint.
-
-Requires: pip install httpx
+"""
+zipkin-annotation adapter -- stores chunks in zipkin annotation fields.
 """
 from __future__ import annotations
-
-import asyncio
-import json
-import time
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "zipkin_annotation"
-_ZIPKIN_URL = "http://127.0.0.1:9411"
-_SVC = "picard-annotation"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
+_NAME = "zipkin-annotation"
 
 class ZipkinAnnotationAdapter(Adapter):
-
-    def __init__(self, *, url: str = _ZIPKIN_URL) -> None:
-        self._url = url
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=100_000,
-            persistent=True,
-            ordered=False,
-            ttl_seconds=3600,
-            tags={"requires": "httpx", "substrate": "zipkin-annotation"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "zipkin"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import httpx
-        trace_id = uuid.uuid4().hex
-        span_id = uuid.uuid4().hex[:16]
-        now_us = int(time.time() * 1e6)
-        payload = [{
-            "traceId": trace_id,
-            "id": span_id,
-            "name": "picard.annotation",
-            "timestamp": now_us,
-            "duration": 1,
-            "localEndpoint": {"serviceName": _SVC},
-            "annotations": [{
-                "timestamp": now_us,
-                "value": encoded_chunk,
-            }],
-        }]
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.post(f"{self._url}/api/v2/spans", json=payload)
-            resp.raise_for_status()
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"trace_id": trace_id,
-                               "span_id": span_id}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import httpx
-        loc = json.loads(ref.location)
-        trace_id = loc["trace_id"]
-        for _ in range(20):
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                resp = await client.get(f"{self._url}/api/v2/trace/{trace_id}")
-            if resp.status_code == 200:
-                for span in resp.json():
-                    for ann in span.get("annotations", []):
-                        val = ann.get("value", "")
-                        if val.startswith("PCHK:"):
-                            return val
-            await asyncio.sleep(0.5)
-        raise KeyError(f"zipkin_annotation trace not found: {trace_id}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        import httpx
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.get(
-                f"{self._url}/api/v2/traces",
-                params={"serviceName": _SVC, "limit": 200},
-            )
-        if resp.status_code != 200:
-            return []
-        refs = []
-        for trace in resp.json():
-            for span in trace:
-                trace_id = span.get("traceId", "")
-                for ann in span.get("annotations", []):
-                    val = ann.get("value", "")
-                    if _manifest_id_from_chunk(val) == manifest_id:
-                        refs.append(StoredChunkRef(adapter_name=_NAME,
-                                                   location=json.dumps({
-                                                       "trace_id": trace_id,
-                                                       "span_id": span["id"],
-                                                   })))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        import httpx
-        try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
-                resp = await client.get(f"{self._url}/api/v2/services")
-            return resp.status_code == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

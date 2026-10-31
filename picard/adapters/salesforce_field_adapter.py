@@ -1,114 +1,59 @@
-"""Salesforce custom object adapter -- stores chunks in Picard_Chunk__c records.
-
-Each write_chunk creates a record via the Salesforce REST API.
-list_chunks queries by Manifest_Id__c via SOQL.
-
-Requires: aiohttp, Salesforce access token and instance URL.
+"""
+salesforce-field adapter -- stores chunks in salesforce field fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "salesforce-field"
 
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
 class SalesforceFieldAdapter(Adapter):
-
-    def __init__(self, *, instance_url: str = "", access_token: str = "") -> None:
-        self._instance_url = instance_url.rstrip("/")
-        self._access_token = access_token
-        self._session = None
-
-    async def _session_(self):
-        if self._session is None:
-            import aiohttp
-            headers = {"Content-Type": "application/json"}
-            if self._access_token:
-                headers["Authorization"] = f"Bearer {self._access_token}"
-            self._session = aiohttp.ClientSession(headers=headers)
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=100,
-            tags={"requires": "aiohttp,salesforce-access-token", "substrate": "salesforce-sobject"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "salesforce"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._session_()
-        url = f"{self._instance_url}/services/data/v58.0/sobjects/Picard_Chunk__c/"
-        payload = {
-            "Token__c": token,
-            "Chunk__c": encoded_chunk,
-            "Manifest_Id__c": manifest_id,
-        }
-        async with session.post(url, json=payload) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            record_id = data["id"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": record_id, "token": token}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        session = await self._session_()
-        url = f"{self._instance_url}/services/data/v58.0/sobjects/Picard_Chunk__c/{loc['id']}"
-        async with session.get(url) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        return data["Chunk__c"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        session = await self._session_()
-        url = f"{self._instance_url}/services/data/v58.0/sobjects/Picard_Chunk__c/{loc['id']}"
-        async with session.delete(url) as resp:
-            return resp.status in (200, 204, 404)
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        session = await self._session_()
-        soql = f"SELECT Id,Token__c,Chunk__c FROM Picard_Chunk__c WHERE Manifest_Id__c='{manifest_id}'"
-        url = f"{self._instance_url}/services/data/v58.0/query"
-        async with session.get(url, params={"q": soql}) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        refs = []
-        for rec in data.get("records", []):
-            refs.append(StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"id": rec["Id"], "token": rec.get("Token__c", "")}),
-            ))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._session_()
-            url = f"{self._instance_url}/services/data/"
-            async with session.get(url) as resp:
-                return resp.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+        pass

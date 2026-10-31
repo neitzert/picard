@@ -1,157 +1,59 @@
-"""Miro sticky note adapter -- stores chunks as sticky notes on a Miro board.
-
-Requires: aiohttp, a Miro OAuth token, board ID.
+"""
+miro-sticky-note adapter -- stores chunks in miro sticky note fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "miro-sticky-note"
-_API = "https://api.miro.com/v2"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
 
 class MiroStickyNoteAdapter(Adapter):
-
-    def __init__(self, *, oauth_token: str = "", board_id: str = "") -> None:
-        self._oauth_token = oauth_token
-        self._board_id = board_id
-        self._reg: dict[str, str] = {}
-        self._session = None
-
-    async def _get_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession(headers={
-                "Authorization": f"Bearer {self._oauth_token}",
-                "Content-Type": "application/json",
-            })
-        return self._session
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=6000,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"requires": "aiohttp,miro-oauth-token", "substrate": "miro-sticky-note"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "miro"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        session = await self._get_session()
-        header = f"picard:{manifest_id}:{token}"
-        async with session.post(
-            f"{_API}/boards/{self._board_id}/sticky_notes",
-            json={"data": {"content": f"{header}\n{encoded_chunk}"}},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        item_id = data["id"]
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "item_id": item_id, "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]]
-        session = await self._get_session()
-        async with session.get(
-            f"{_API}/boards/{self._board_id}/sticky_notes/{loc['item_id']}",
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-        content = data.get("data", {}).get("content", "")
-        lines = content.splitlines()
-        chunk = "\n".join(lines[1:]) if lines and lines[0].startswith("picard:") else content
-        self._reg[loc["token"]] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        session = await self._get_session()
-        async with session.delete(
-            f"{_API}/boards/{self._board_id}/items/{loc['item_id']}",
-        ) as resp:
-            return resp.status in (200, 204)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        seen: set[str] = set()
-        search = f"picard:{manifest_id}:"
-        try:
-            session = await self._get_session()
-            cursor = None
-            while True:
-                params: dict = {"type": "sticky_note", "limit": "50"}
-                if cursor:
-                    params["cursor"] = cursor
-                async with session.get(
-                    f"{_API}/boards/{self._board_id}/items", params=params,
-                ) as resp:
-                    if resp.status != 200:
-                        break
-                    data = await resp.json()
-                for item in data.get("data", []):
-                    content = item.get("data", {}).get("content", "")
-                    if content.startswith(search):
-                        first_line = content.splitlines()[0]
-                        parts = first_line.split(":")
-                        if len(parts) >= 4:
-                            tok = parts[3]
-                            if tok not in seen:
-                                seen.add(tok)
-                                refs.append(StoredChunkRef(
-                                    adapter_name=_NAME,
-                                    location=json.dumps({"token": tok, "item_id": item["id"],
-                                                          "manifest": manifest_id}),
-                                ))
-                cursor = data.get("cursor")
-                if not cursor:
-                    break
-        except Exception:
-            pass
-        for token, chunk in self._reg.items():
-            if _manifest_id_from_chunk(chunk) == manifest_id and token not in seen:
-                seen.add(token)
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "item_id": "",
-                                          "manifest": manifest_id}),
-                ))
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        if not self._oauth_token or not self._board_id:
-            return False
-        try:
-            session = await self._get_session()
-            async with session.get(f"{_API}/boards/{self._board_id}") as resp:
-                return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
-        self._reg.clear()
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        pass

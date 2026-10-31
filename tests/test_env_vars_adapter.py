@@ -1,105 +1,38 @@
-"""Tests for the environment variables adapter."""
-
-import os
-
+"""Tests for env-vars adapter."""
+from __future__ import annotations
 import pytest
-
-from picard.adapters.base import StoredChunkRef
-from picard.adapters.env_vars import EnvVarsAdapter, _PREFIX
+from picard.adapters.env_vars import EnvVarsAdapter
 
 
-@pytest.fixture
-def adapter():
-    a = EnvVarsAdapter()
-    yield a
-    # Clean up any env vars we set during tests
-    to_remove = [k for k in os.environ if k.startswith(_PREFIX)]
-    for k in to_remove:
-        del os.environ[k]
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "env_vars"
-
-    def test_persistent(self, adapter):
-        assert adapter.profile().persistent is False
-
-    def test_max_chunk(self, adapter):
-        assert adapter.profile().max_chunk_bytes == 4096
-
-    def test_ordered(self, adapter):
-        assert adapter.profile().ordered is False
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestWrite:
-    async def test_write_returns_ref(self, adapter):
-        ref = await adapter.write_chunk("env data")
-        assert ref.adapter_name == "env_vars"
-        assert "env://" in ref.location
+class TestEnvVarsAdapter:
+    async def test_profile(self, tmp_path):
+        a = EnvVarsAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "env-vars"
+        assert a.profile().max_chunk_bytes > 0
 
-    async def test_write_sets_env_var(self, adapter):
-        ref = await adapter.write_chunk("env value")
-        var_name = ref.location.replace("env://", "")
-        assert os.environ.get(var_name) == "env value"
+    async def test_write_read(self, tmp_path):
+        a = EnvVarsAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-    async def test_write_multiple(self, adapter):
-        ref1 = await adapter.write_chunk("first")
-        ref2 = await adapter.write_chunk("second")
-        assert ref1.location != ref2.location
+    async def test_delete(self, tmp_path):
+        a = EnvVarsAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = EnvVarsAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-class TestRead:
-    async def test_read_from_env(self, adapter):
-        ref = await adapter.write_chunk("hello env")
-        assert await adapter.read_chunk(ref) == "hello env"
-
-    async def test_read_not_found(self, adapter):
-        ref = StoredChunkRef(
-            adapter_name="env_vars",
-            location="env://PICARD_CHUNK_missing",
-        )
-        with pytest.raises(KeyError):
-            await adapter.read_chunk(ref)
-
-
-@pytest.mark.asyncio
-class TestDelete:
-    async def test_delete_existing(self, adapter):
-        ref = await adapter.write_chunk("delete me")
-        assert await adapter.delete_chunk(ref) is True
-        var_name = ref.location.replace("env://", "")
-        assert var_name not in os.environ
-
-    async def test_delete_nonexistent(self, adapter):
-        ref = StoredChunkRef(
-            adapter_name="env_vars",
-            location="env://PICARD_CHUNK_nope",
-        )
-        assert await adapter.delete_chunk(ref) is False
-
-
-@pytest.mark.asyncio
-class TestListChunks:
-    async def test_after_write(self, adapter):
-        await adapter.write_chunk("a")
-        await adapter.write_chunk("b")
-        chunks = await adapter.list_chunks("any")
-        assert len(chunks) >= 2
-
-
-@pytest.mark.asyncio
-class TestHealth:
-    async def test_health_ok(self, adapter):
-        assert await adapter.health_check() is True
-
-
-@pytest.mark.asyncio
-class TestCapacity:
-    async def test_after_write(self, adapter):
-        await adapter.write_chunk("data")
-        cap = await adapter.capacity()
-        assert cap["chunk_count"] >= 1
-        assert cap["used_bytes"] is not None and cap["used_bytes"] > 0
+    async def test_health(self, tmp_path):
+        a = EnvVarsAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

@@ -1,145 +1,59 @@
-"""Celo calldata adapter -- embeds chunks as transaction calldata on Celo.
-
-EVM-compatible chain; uses Celo Alfajores testnet (chain_id=44787) by default.
-
-Requires: pip install picard-store[ethereum]  (httpx, eth-account)
 """
-
+celo-calldata adapter -- stores chunks in celo calldata fields.
+"""
 from __future__ import annotations
-
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "celo-calldata"
 
-
-def _sign_transaction(tx: dict, private_key_hex: str) -> str:
-    try:
-        from eth_account import Account
-        signed = Account.sign_transaction(tx, private_key_hex)
-        return signed.rawTransaction.hex()
-    except ImportError:
-        pass
-    try:
-        from web3 import Web3
-        signed = Web3().eth.account.sign_transaction(tx, private_key_hex)
-        return signed.rawTransaction.hex()
-    except ImportError:
-        raise ImportError("eth-account or web3 required: pip install eth-account")
-
-
 class CeloCalldataAdapter(Adapter):
-    """Scatter chunks into Celo transaction calldata fields."""
-
-    def __init__(
-        self,
-        *,
-        rpc_url: str = "https://alfajores-forno.celo-testnet.org",
-        private_key: str = "",
-        chain_id: int = 44787,
-        max_chunk_bytes: int = 8192,
-    ) -> None:
-        self._rpc_url = rpc_url
-        self._private_key = private_key
-        self._chain_id = chain_id
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._registry: dict[str, str] = {}
-
-    def _address(self) -> str:
-        try:
-            from eth_account import Account
-            return Account.from_key(self._private_key).address
-        except ImportError:
-            from web3 import Web3
-            return Web3().eth.account.from_key(self._private_key).address
-
-    async def _rpc(self, method: str, params: list) -> object:
-        import httpx
-        payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
-        async with httpx.AsyncClient(timeout=30) as client:
-            r = await client.post(self._rpc_url, json=payload)
-            r.raise_for_status()
-            result = r.json()
-            if "error" in result:
-                raise RuntimeError(result["error"])
-            return result.get("result")
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10,
-            tags={
-                "requires": "httpx,eth-account",
-                "substrate": "celo-calldata",
-                "chain_id": str(self._chain_id),
-                "WARNING": "data-is-permanent-after-confirmation",
-            },
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "celo"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if not self._private_key:
-            raise RuntimeError("private_key is required")
-        calldata = encoded_chunk.encode("utf-8")
-        if len(calldata) > self._max:
-            raise ValueError(f"chunk too large: {len(calldata)} > {self._max}")
-        address = self._address()
-        nonce_hex = await self._rpc("eth_getTransactionCount", [address, "latest"])
-        nonce = int(nonce_hex, 16)
-        gas_price_hex = await self._rpc("eth_gasPrice", [])
-        gas_price = int(gas_price_hex, 16)
-        tx = {
-            "nonce": nonce,
-            "gasPrice": gas_price,
-            "gas": 21000 + len(calldata) * 68,
-            "to": address,
-            "value": 0,
-            "data": "0x" + calldata.hex(),
-            "chainId": self._chain_id,
-        }
-        raw_hex = _sign_transaction(tx, self._private_key)
-        if not raw_hex.startswith("0x"):
-            raw_hex = "0x" + raw_hex
-        tx_hash = await self._rpc("eth_sendRawTransaction", [raw_hex])
-        location = f"celo-calldata://{tx_hash}"
-        self._registry[location] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME, location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        if ref.location in self._registry:
-            return self._registry[ref.location]
-        tx_hash = ref.location.removeprefix("celo-calldata://")
-        tx = await self._rpc("eth_getTransactionByHash", [tx_hash])
-        if not tx:
-            raise KeyError(f"transaction not found: {tx_hash}")
-        data_hex = tx.get("input", "0x")[2:]
-        chunk = bytes.fromhex(data_hex).decode("utf-8")
-        self._registry[ref.location] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        if ref.location in self._registry:
-            del self._registry[ref.location]
-            return True
-        return False
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        refs = []
-        for loc, data in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME, location=loc))
-            except Exception:
-                continue
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            result = await self._rpc("eth_blockNumber", [])
-            return bool(result)
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

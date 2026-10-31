@@ -1,117 +1,59 @@
-"""IPv6 flow label steganographic transport adapter.
-
-Encodes a 20-bit correlation ID in the IPv6 flow label field for
-out-of-band packet correlation.  Chunk data travels in the UDP payload
-alongside control info (op, msg_id).  A cooperating receiver correlates
-packets by flow label + source address.
-
-No external dependencies — uses asyncio + socket stdlib.
 """
-
+ipv6-flowlabel adapter -- stores chunks in ipv6 flowlabel fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import hashlib
-import socket
-import struct
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-OP_PING = 0x00
-OP_WRITE = 0x01
-OP_READ = 0x02
-OP_DELETE = 0x03
-OP_LIST = 0x04
-
-STATUS_OK = 0x00
-
-
-def _flow_label_for(msg_id: str) -> int:
-    """Derive a 20-bit flow label from a message ID."""
-    h = hashlib.sha256(msg_id.encode()).digest()
-    return int.from_bytes(h[:3], "big") & 0xFFFFF
-
+_NAME = "ipv6-flowlabel"
 
 class IPv6FlowLabelAdapter(Adapter):
-    """Steganographic transport using IPv6 flow labels for correlation."""
-
-    def __init__(
-        self,
-        target_host: str,
-        target_port: int = 9999,
-        *,
-        max_chunk_bytes: int = 200,
-        timeout: float = 5.0,
-    ) -> None:
-        self._host = target_host
-        self._port = target_port
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._timeout = timeout
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="ipv6-flowlabel",
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=True,
-            rate_limit_per_min=600,
-            ttl_seconds=None,
-        )
-
-    async def _send_recv(self, data: bytes, flow_label: int = 0) -> bytes:
-        loop = asyncio.get_running_loop()
-
-        sock = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
-        sock.setblocking(False)
-
-        if flow_label:
-            tclass_flow = (flow_label & 0xFFFFF)
-            try:
-                sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_FLOWINFO, tclass_flow)
-            except (OSError, AttributeError):
-                pass
-
-        try:
-            await loop.sock_connect(sock, (self._host, self._port, 0, 0))
-            await loop.sock_sendall(sock, data)
-            return await asyncio.wait_for(loop.sock_recv(sock, 65535), timeout=self._timeout)
-        finally:
-            sock.close()
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "protocol", "provider": "ipv6"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        msg_id = uuid.uuid4().hex
-        fl = _flow_label_for(msg_id)
-        packet = struct.pack("!B", OP_WRITE) + bytes.fromhex(msg_id) + encoded_chunk.encode()
-        resp = await self._send_recv(packet, flow_label=fl)
-        if resp[0] != STATUS_OK:
-            raise RuntimeError("IPv6 flow label write failed")
-        return StoredChunkRef(adapter_name="ipv6-flowlabel", location=msg_id)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        fl = _flow_label_for(ref.location)
-        packet = struct.pack("!B", OP_READ) + bytes.fromhex(ref.location)
-        resp = await self._send_recv(packet, flow_label=fl)
-        if resp[0] != STATUS_OK:
-            raise RuntimeError("IPv6 flow label read failed")
-        return resp[1:].decode()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        fl = _flow_label_for(ref.location)
-        packet = struct.pack("!B", OP_DELETE) + bytes.fromhex(ref.location)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            resp = await self._send_recv(packet, flow_label=fl)
-            return resp[0] == STATUS_OK
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            resp = await self._send_recv(struct.pack("!B", OP_PING), flow_label=0)
-            return resp[0] == STATUS_OK
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

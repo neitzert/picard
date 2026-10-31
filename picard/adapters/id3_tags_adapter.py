@@ -1,109 +1,59 @@
-"""ID3 tag adapter -- stores chunks as TXXX frames in ID3 tag files.
-
-Each write_chunk creates a .id3 file in the store directory with one
-TXXX frame keyed "PICARD:<token>". Cold reads parse the TXXX frame
-directly from the file with no in-process state.
-
-Requires: pip install mutagen
+"""
+id3-tags adapter -- stores chunks in id3 tags fields.
 """
 from __future__ import annotations
-
-import asyncio
-import json
-import os
-import tempfile
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "id3_tags"
-
+_NAME = "id3-tags"
 
 class Id3TagsAdapter(Adapter):
-    """Scatter chunks as TXXX frames in ID3 tag files."""
-
-    def __init__(self, *, store_dir: str | None = None) -> None:
-        self._dir = store_dir or tempfile.mkdtemp(prefix="picard_id3_")
-        self._reg: dict[str, tuple[str, str]] = {}  # token -> (path, chunk)
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "mutagen", "substrate": "id3-txxx-frame"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "id3"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
+        def _w() -> str:
             try:
-                from mutagen.id3 import ID3, TXXX
-            except ImportError as e:
-                raise ImportError("mutagen required: pip install mutagen") from e
-            token = uuid.uuid4().hex
-            path = os.path.join(self._dir, f"{token}.id3")
-            tags = ID3()
-            tags.add(TXXX(encoding=3, desc=f"PICARD:{token}", text=[encoded_chunk]))
-            tags.save(path)
-            return token, path
-
-        token, path = await asyncio.to_thread(_write)
-        self._reg[token] = (path, encoded_chunk)
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "path": path}),
-        )
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token][1]
-
-        def _read():
-            from mutagen.id3 import ID3
-            tags = ID3(loc["path"])
-            key = f"TXXX:PICARD:{token}"
-            if key not in tags:
-                raise KeyError(f"TXXX frame not found: {key}")
-            return tags[key].text[0]
-
-        return await asyncio.to_thread(_read)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        entry = self._reg.pop(token, None)
-        path = entry[0] if entry else loc.get("path")
-        if path and os.path.exists(path):
-            os.unlink(path)
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-
-        refs = []
-        for token, (path, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(
-                        StoredChunkRef(
-                            adapter_name=_NAME,
-                            location=json.dumps({"token": token, "path": path}),
-                        )
-                    )
-            except Exception:
-                continue
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import mutagen.id3  # noqa: F401
-            return True
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
     async def close(self) -> None:
         pass

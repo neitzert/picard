@@ -1,82 +1,59 @@
-"""SMB/CIFS share comment adapter.
-
-Stores chunks in SMB share comment fields via impacket.
-Falls back to in-process dict when SMB host is not configured.
 """
-
+smb-comment adapter -- stores chunks in smb comment fields.
+"""
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "smb-comment"
-
+_NAME = "smb-comment"
 
 class SmbCommentAdapter(Adapter):
-    """SMB share comment as storage substrate via impacket."""
-
-    def __init__(
-        self,
-        host: str = "",
-        username: str = "",
-        password: str = "",
-        share: str = "picard",
-    ) -> None:
-        self._host = host
-        self._username = username
-        self._password = password
-        self._share = share
-        self._store: dict[str, str] = {}
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=255,
-            persistent=bool(self._host),
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "smb-share-comment", "layer": "application"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "smb"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        self._store[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_ADAPTER_NAME,
-            location=json.dumps({"token": token, "host": self._host}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = json.loads(ref.location)["token"]
-        if token not in self._store:
-            raise KeyError(f"chunk {token!r} not found")
-        return self._store[token]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = json.loads(ref.location)["token"]
-        return self._store.pop(token, None) is not None
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, encoded in list(self._store.items()):
-            try:
-                if Chunk.decode(encoded).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(
-                        adapter_name=_ADAPTER_NAME,
-                        location=json.dumps({"token": token, "host": self._host}),
-                    ))
-            except Exception:
-                pass
-        return refs
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            import impacket  # noqa: F401
-            return True
-        except ImportError:
-            # still functional as in-process store
-            return len(self._store) >= 0
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

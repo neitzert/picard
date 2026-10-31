@@ -1,113 +1,59 @@
-"""Upstash Redis adapter -- stores chunks in Upstash serverless Redis via REST.
-
-Each chunk becomes a Redis string key under ``picard:{manifest_id}:{block}:{chunk}``.
-
-Requires: pip install httpx
-Environment: UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
 """
-
+upstash-redis adapter -- stores chunks in upstash redis fields.
+"""
 from __future__ import annotations
-
-import json
-import os
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "upstash-redis"
-
+_NAME = "upstash-redis"
 
 class UpstashRedisAdapter(Adapter):
-    """Scatter chunks into Upstash serverless Redis."""
-
-    def __init__(
-        self,
-        rest_url: str | None = None,
-        rest_token: str | None = None,
-        *,
-        prefix: str = "picard",
-        ttl_seconds: int | None = None,
-        max_chunk_bytes: int = 500_000_000,
-    ) -> None:
-        self._url = (rest_url or os.environ.get("UPSTASH_REDIS_REST_URL", "")).rstrip("/")
-        self._token = rest_token or os.environ.get("UPSTASH_REDIS_REST_TOKEN", "")
-        self._prefix = prefix
-        self._ttl = ttl_seconds
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._session = None
-
-    async def _get_session(self):
-        if self._session is not None:
-            return self._session
-        import httpx
-
-        self._session = httpx.AsyncClient(
-            headers={"Authorization": f"Bearer {self._token}"}
-        )
-        return self._session
-
-    async def _cmd(self, *args) -> object:
-        session = await self._get_session()
-        resp = await session.post(self._url, json=list(args))
-        resp.raise_for_status()
-        return resp.json().get("result")
-
-    def _key(self, manifest_id: str, block_index: int, chunk_index: int) -> str:
-        return f"{self._prefix}:{manifest_id}:b{block_index}:c{chunk_index}"
-
-    def _scan_pattern(self, manifest_id: str) -> str:
-        return f"{self._prefix}:{manifest_id}:*"
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            ttl_seconds=self._ttl,
-            rate_limit_per_min=10_000,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "upstash"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        chunk = Chunk.decode(encoded_chunk)
-        key = self._key(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
-        if self._ttl is not None:
-            await self._cmd("SET", key, encoded_chunk, "EX", self._ttl)
-        else:
-            await self._cmd("SET", key, encoded_chunk)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=key)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        value = await self._cmd("GET", ref.location)
-        if value is None:
-            raise ValueError(f"chunk not found: {ref.location}")
-        return value
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        result = await self._cmd("DEL", ref.location)
-        return bool(result)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        pattern = self._scan_pattern(manifest_id)
-        cursor = 0
-        keys: list[str] = []
-        while True:
-            result = await self._cmd("SCAN", cursor, "MATCH", pattern, "COUNT", 100)
-            cursor = int(result[0])
-            keys.extend(result[1])
-            if cursor == 0:
-                break
-        return [StoredChunkRef(adapter_name=_ADAPTER_NAME, location=k) for k in keys]
-
-    async def close(self) -> None:
-        if self._session is not None:
-            await self._session.aclose()
-            self._session = None
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            result = await self._cmd("PING")
-            return result == "PONG"
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

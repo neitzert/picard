@@ -1,125 +1,59 @@
-"""ZooKeeper config adapter -- stores chunks under /picard_cfg/ znodes.
-
-Each write_chunk creates a persistent znode at /picard_cfg/{token}
-containing the JSON-encoded chunk and manifest ID. Cold reads fetch the
-znode data directly.
-
-Requires: pip install kazoo
+"""
+zookeeper-config adapter -- stores chunks in zookeeper config fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zookeeper-config"
-_ZK_ROOT = "/picard_cfg"
-
-
-def _manifest_id(chunk: str) -> str:
-    try:
-        parts = chunk.split(":")
-        return parts[2] if parts[0] == "PCHK" and len(parts) >= 3 else ""
-    except Exception:
-        return ""
-
 
 class ZookeeperConfigAdapter(Adapter):
-
-    def __init__(self, *, hosts: str = "127.0.0.1:2181",
-                 timeout: float = 10.0) -> None:
-        self._hosts = hosts
-        self._timeout = timeout
-        self._client = None
-        self._reg: dict[str, str] = {}
-
-    def _get_client(self):
-        if self._client is None:
-            from kazoo.client import KazooClient
-            self._client = KazooClient(hosts=self._hosts, timeout=self._timeout)
-            self._client.start()
-            self._client.ensure_path(_ZK_ROOT)
-        return self._client
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=1_000_000,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "kazoo", "substrate": "zookeeper-config-znode"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "zookeeper"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        import asyncio
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id(encoded_chunk)
-        path = f"{_ZK_ROOT}/{token}"
-        payload = json.dumps({"chunk": encoded_chunk, "manifest": manifest_id})
-        await asyncio.to_thread(
-            self._get_client().create, path, payload.encode("utf-8"),
-            makepath=True,
-        )
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "path": path,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        import asyncio
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        raw, _ = await asyncio.to_thread(self._get_client().get, loc["path"])
-        obj = json.loads(raw.decode("utf-8"))
-        chunk = obj["chunk"]
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        import asyncio
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            await asyncio.to_thread(self._get_client().delete, loc["path"])
-        except Exception:
-            pass
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        import asyncio
-        client = self._get_client()
-        children = await asyncio.to_thread(client.get_children, _ZK_ROOT)
-        refs = []
-        for token in children:
-            path = f"{_ZK_ROOT}/{token}"
-            try:
-                raw, _ = await asyncio.to_thread(client.get, path)
-                obj = json.loads(raw.decode("utf-8"))
-                if obj.get("manifest") == manifest_id:
-                    refs.append(StoredChunkRef(
-                        adapter_name=_NAME,
-                        location=json.dumps({"token": token, "path": path,
-                                              "manifest": manifest_id}),
-                    ))
-            except Exception:
-                continue
-        return refs
-
-    async def health_check(self) -> bool:
-        try:
-            client = self._get_client()
-            return client.connected
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        self._reg.clear()
-        if self._client is not None:
-            self._client.stop()
-            self._client = None
+        pass

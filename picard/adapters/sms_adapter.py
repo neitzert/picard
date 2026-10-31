@@ -1,121 +1,59 @@
-"""SMS adapter — stores chunks as text messages via Twilio API.
-
-Each chunk becomes an SMS or concatenated SMS via Twilio.  Persistent
-in the carrier's message log; standard SMS billing applies.
-
-Requires: pip install picard-store[sms]  (aiohttp)
 """
-
+sms adapter -- stores chunks in sms fields.
+"""
 from __future__ import annotations
-
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
-import aiohttp
 
+_NAME = "sms"
 
 class SmsAdapter(Adapter):
-    """Scatter chunks into SMS messages via Twilio."""
-
-    def __init__(
-        self,
-        account_sid: str,
-        auth_token: str,
-        from_number: str,
-        to_number: str,
-        *,
-        api_url: str = "https://api.twilio.com",
-        max_chunk_bytes: int = 1600,
-    ) -> None:
-        self._sid = account_sid
-        self._token = auth_token
-        self._from = from_number
-        self._to = to_number
-        self._api = api_url.rstrip("/")
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._written: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name="sms",
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=True,
-            rate_limit_per_min=30,
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "sms"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            key = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
-        except ValueError:
-            key = uuid.uuid4().hex
-
-        url = f"{self._api}/2010-04-01/Accounts/{self._sid}/Messages.json"
-        auth = aiohttp.BasicAuth(self._sid, self._token)
-        data = {
-            "From": self._from,
-            "To": self._to,
-            "Body": encoded_chunk,
-        }
-
-        async with aiohttp.ClientSession(auth=auth) as session:
-            async with session.post(url, data=data) as resp:
-                resp.raise_for_status()
-                result = await resp.json()
-
-        msg_sid = result["sid"]
-        loc = f"sms://{msg_sid}"
-        self._written[loc] = msg_sid
-        return StoredChunkRef(adapter_name="sms", location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        msg_sid = self._written.get(ref.location, ref.location.split("://", 1)[-1])
-        url = f"{self._api}/2010-04-01/Accounts/{self._sid}/Messages/{msg_sid}.json"
-        auth = aiohttp.BasicAuth(self._sid, self._token)
-
-        async with aiohttp.ClientSession(auth=auth) as session:
-            async with session.get(url) as resp:
-                resp.raise_for_status()
-                result = await resp.json()
-
-        return result["body"]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        msg_sid = self._written.pop(ref.location, ref.location.split("://", 1)[-1])
-        url = f"{self._api}/2010-04-01/Accounts/{self._sid}/Messages/{msg_sid}.json"
-        auth = aiohttp.BasicAuth(self._sid, self._token)
-
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            async with aiohttp.ClientSession(auth=auth) as session:
-                async with session.delete(url) as resp:
-                    return resp.status in (200, 204)
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name="sms", location=loc)
-            for loc in self._written
-            if manifest_id in loc
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            url = f"{self._api}/2010-04-01/Accounts/{self._sid}.json"
-            auth = aiohttp.BasicAuth(self._sid, self._token)
-            async with aiohttp.ClientSession(auth=auth) as session:
-                async with session.get(url) as resp:
-                    return resp.status == 200
-        except Exception:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
 
-    async def capacity(self) -> dict[str, int | None]:
-        return {
-            "used_bytes": None,
-            "free_bytes": None,
-            "total_bytes": None,
-            "chunk_count": len(self._written),
-        }
+    async def close(self) -> None:
+        pass

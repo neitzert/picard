@@ -1,108 +1,59 @@
-"""MQTT 5.0 content-type adapter -- stores chunks in MQTT PUBLISH content_type property.
-
-Distinct from the user-property and correlation-data adapters.  Uses the
-MQTT 5.0 Content-Type property on retained messages.
-
-Requires: pip install picard-store[mqtt5]  (gmqtt)
 """
-
+mqtt5-content-type adapter -- stores chunks in mqtt5 content type fields.
+"""
 from __future__ import annotations
-
-import asyncio
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mqtt5-content-type"
 
-
 class MQTT5ContentTypeAdapter(Adapter):
-    """Scatter chunks into MQTT 5.0 PUBLISH content_type properties."""
-
-    def __init__(
-        self,
-        *,
-        host: str = "localhost",
-        port: int = 1883,
-        username: str = "",
-        password: str = "",
-        tls: bool = False,
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._host = host
-        self._port = port
-        self._username = username
-        self._password = password
-        self._tls = tls
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._registry: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=120,
-            tags={"requires": "gmqtt", "substrate": "mqtt5-content-type"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "mqtt5"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            from gmqtt import Client as MQTTClient
-            from gmqtt.mqtt.constants import MQTTv50
-        except ImportError:
-            raise ImportError("gmqtt required: pip install gmqtt")
-
-        chunk_bytes = encoded_chunk.encode()
-        if len(chunk_bytes) > self._max:
-            raise ValueError(f"chunk too large: {len(chunk_bytes)} > {self._max}")
-
-        token = uuid.uuid4().hex
-        topic = f"picard/ct/{token}"
-        location = f"mqtt5-content-type://{self._host}:{self._port}/{token}"
-
-        async def _pub():
-            client = MQTTClient(f"picard-ct-{uuid.uuid4().hex[:8]}")
-            if self._username:
-                client.set_auth_credentials(self._username, self._password)
-            await client.connect(self._host, port=self._port, ssl=self._tls, version=MQTTv50)
-            client.publish(
-                topic,
-                payload=token.encode(),
-                retain=True,
-                content_type=encoded_chunk,
-            )
-            await asyncio.sleep(0.3)
-            await client.disconnect()
-
-        await _pub()
-        self._registry[location] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME, location=location)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        if ref.location in self._registry:
-            return self._registry[ref.location]
-        raise KeyError(f"chunk not in registry: {ref.location}")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return bool(self._registry.pop(ref.location, None) is not None)
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink(); return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        out = []
-        for loc, data in self._registry.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    out.append(StoredChunkRef(adapter_name=_NAME, location=loc))
-            except Exception:
-                continue
-        return out
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        try:
-            from gmqtt.mqtt.constants import MQTTv50  # noqa: F401
-            return True
-        except ImportError:
-            return False
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

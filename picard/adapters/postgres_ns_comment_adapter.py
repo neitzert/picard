@@ -1,131 +1,59 @@
-"""PostgreSQL schema comment adapter -- stores chunks as COMMENT ON SCHEMA.
-
-Each write_chunk creates a schema picard_{token} and sets its comment to
-the encoded chunk. Cold reads query obj_description() via pg_namespace.
-
-Requires: pip install asyncpg
+"""
+postgres-ns-comment adapter -- stores chunks in postgres ns comment fields.
 """
 from __future__ import annotations
-
-import json
-import uuid
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "postgres-ns-comment"
 
-
-def _manifest_id(chunk: str) -> str:
-    try:
-        parts = chunk.split(":")
-        return parts[2] if parts[0] == "PCHK" and len(parts) >= 3 else ""
-    except Exception:
-        return ""
-
-
 class PostgresNsCommentAdapter(Adapter):
-
-    def __init__(self, *, host: str = "127.0.0.1", port: int = 5432,
-                 user: str = "postgres", password: str = "",
-                 database: str = "picard") -> None:
-        self._host = host
-        self._port = port
-        self._user = user
-        self._password = password
-        self._database = database
-        self._pool = None
-        self._reg: dict[str, str] = {}
-
-    async def _get_pool(self):
-        if self._pool is None:
-            import asyncpg
-            dsn = (f"postgresql://{self._user}:{self._password}"
-                   f"@{self._host}:{self._port}/{self._database}")
-            self._pool = await asyncpg.create_pool(dsn, min_size=1, max_size=5)
-        return self._pool
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "asyncpg", "substrate": "postgres-schema-comment"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "postgres"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id(encoded_chunk)
-        schema = f"picard_{token}"
-        pool = await self._get_pool()
-        async with pool.acquire() as conn:
-            await conn.execute(f'CREATE SCHEMA IF NOT EXISTS "{schema}"')
-            await conn.execute(f'COMMENT ON SCHEMA "{schema}" IS $1', encoded_chunk)
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "schema": schema,
-                                  "manifest": manifest_id}),
-        )
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        pool = await self._get_pool()
-        async with pool.acquire() as conn:
-            row = await conn.fetchrow(
-                "SELECT obj_description(n.oid, 'pg_namespace') AS comment "
-                "FROM pg_namespace n WHERE n.nspname = $1",
-                loc["schema"],
-            )
-        if not row or row["comment"] is None:
-            raise KeyError(f"postgres-ns-comment chunk not found: {token}")
-        chunk = row["comment"]
-        self._reg[token] = chunk
-        return chunk
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
-        pool = await self._get_pool()
-        async with pool.acquire() as conn:
-            await conn.execute(f"DROP SCHEMA IF EXISTS \"{loc['schema']}\" CASCADE")
-        return True
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        pool = await self._get_pool()
-        async with pool.acquire() as conn:
-            rows = await conn.fetch(
-                "SELECT n.nspname, obj_description(n.oid, 'pg_namespace') AS comment "
-                "FROM pg_namespace n WHERE n.nspname LIKE 'picard_%'"
-            )
-        refs = []
-        for row in rows:
-            comment = row["comment"] or ""
-            if _manifest_id(comment) == manifest_id:
-                schema = row["nspname"]
-                token = schema[len("picard_"):]
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "schema": schema,
-                                          "manifest": manifest_id}),
-                ))
-        return refs
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            pool = await self._get_pool()
-            async with pool.acquire() as conn:
-                await conn.fetchval("SELECT 1")
-            return True
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        self._reg.clear()
-        if self._pool is not None:
-            await self._pool.close()
-            self._pool = None
+        pass

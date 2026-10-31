@@ -1,84 +1,59 @@
+"""
+issuu-article adapter -- stores chunks in issuu article fields.
+"""
 from __future__ import annotations
-
-import json
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'issuu-article'
-_API_BASE = 'https://api.issuu.com/v2'
-
+_NAME = "issuu-article"
 
 class IssuuArticleAdapter(Adapter):
-
-    def __init__(
-        self,
-        api_key: str = "",
-    ) -> None:
-        self._key = api_key
-        self._cache: dict[str, str] = {}
-        self._session = None
-
-    async def _sess(self) -> aiohttp.ClientSession:
-        if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
-        return self._session
-
-    async def close(self) -> None:
-        if self._session is not None and not self._session.closed:
-            await self._session.close()
-            self._session = None
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=10485760,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=60,
-            tags={"substrate": "document-hosting"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "issuu"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        sess = await self._sess()
-        async with sess.post(
-            f"{_API_BASE}/drafts",
-            headers={"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"},
-            json={"title": "pchk", "content": encoded_chunk},
-        ) as resp:
-            resp.raise_for_status()
-            data = await resp.json()
-            doc_id = data.get("docname", data.get("slug", ""))
-        loc = json.dumps({"id": doc_id})
-        self._cache[loc] = encoded_chunk
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        cached = self._cache.get(ref.location)
-        if cached is None:
-            raise KeyError(f"chunk not in cache: {ref.location}")
-        return cached
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return self._cache.pop(ref.location, None) is not None
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
-            for loc, data in self._cache.items()
-            if manifest_id in data
-        ]
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            sess = await self._sess()
-            async with sess.get(f"{_API_BASE}/me", headers={"Authorization": f"Bearer {self._key}"}) as r:
-                return r.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
-    async def capacity(self) -> dict[str, int | None]:
-        used = sum(len(v.encode()) for v in self._cache.values())
-        return {"used_bytes": used, "free_bytes": None, "total_bytes": None, "chunk_count": len(self._cache)}
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

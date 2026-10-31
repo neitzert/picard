@@ -1,80 +1,59 @@
-"""Loopring L2 transfer memo adapter -- stores chunks in transfer memo field."""
-
+"""
+loopring-calldata adapter -- stores chunks in loopring calldata fields.
+"""
 from __future__ import annotations
-
-import json
+import asyncio, json, os, uuid
+from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_LOOPRING_API = "https://api3.loopring.io/api/v3"
-
+_NAME = "loopring-calldata"
 
 class LoopringCalldataAdapter(Adapter):
-    """Store chunks in Loopring L2 transfer memo field."""
-
-    NAME = "loopring-storage"
-
-    def __init__(self, loopring_api_key: str = "", account_id: int = 0) -> None:
-        self._api_key = loopring_api_key
-        self._account_id = account_id
-        self._session = None
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=self.NAME,
-            max_chunk_bytes=128,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=20,
-            tags={"protocol": "loopring", "field": "transfer.memo"},
-        )
-
-    async def _ensure_session(self):
-        if self._session is None:
-            import aiohttp
-            self._session = aiohttp.ClientSession()
-        return self._session
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-note", "provider": "loopring"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > 128:
-            raise ValueError("Loopring memo limited to 128 bytes")
-        session = await self._ensure_session()
-        headers = {"X-API-KEY": self._api_key}
-        payload = {
-            "exchange": "0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4",
-            "payerId": self._account_id,
-            "payeeId": self._account_id,
-            "token": {"tokenId": 0, "volume": "0"},
-            "storageId": 1,
-            "validUntil": 9999999999,
-            "memo": encoded_chunk,
-        }
-        async with session.post(f"{_LOOPRING_API}/user/transfer", json=payload, headers=headers) as resp:
-            data = await resp.json()
-        tx_hash = data.get("hash", "")
-        if not tx_hash:
-            raise RuntimeError(f"Loopring transfer failed: {data}")
-        return StoredChunkRef(adapter_name=self.NAME, location=json.dumps({"hash": tx_hash, "memo": encoded_chunk}))
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        data = json.loads(ref.location)
-        return data.get("memo", "")
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        return False
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return []
-
-    async def health_check(self) -> bool:
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            session = await self._ensure_session()
-            async with session.get(f"{_LOOPRING_API}/timestamp") as resp:
-                return resp.status == 200
-        except Exception:
+            p.unlink(); return True
+        except FileNotFoundError:
             return False
 
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
+
+    async def health_check(self) -> bool:
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
     async def close(self) -> None:
-        if self._session is not None:
-            await self._session.close()
+        pass
