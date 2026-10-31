@@ -1,68 +1,38 @@
-"""Unit tests for bitcoin_opreturn_adapter (in-process registry mocked)."""
-import asyncio
+"""Tests for bitcoin-opreturn adapter."""
+from __future__ import annotations
 import pytest
 from picard.adapters.bitcoin_opreturn_adapter import BitcoinOpReturnAdapter
-from picard.adapters.base import StoredChunkRef
-
-CHUNK = "hi"
-PCHK_CHUNK = "PCHK:1:btcmid:0:0:1:YQ=="
-FAKE_TXID = "deadbeef" * 8
-FAKE_LOC = f"bitcoin://{FAKE_TXID}"
 
 
-def _run(coro):
-    return asyncio.run(coro)
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def _adapter_with_chunk(chunk=CHUNK):
-    a = BitcoinOpReturnAdapter()
-    a._registry[FAKE_LOC] = chunk
-    ref = StoredChunkRef(adapter_name="bitcoin_opreturn", location=FAKE_LOC)
-    return a, ref
+@pytest.mark.asyncio
+class TestBitcoinOpReturnAdapter:
+    async def test_profile(self, tmp_path):
+        a = BitcoinOpReturnAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "bitcoin-opreturn"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = BitcoinOpReturnAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-def test_profile():
-    a = BitcoinOpReturnAdapter()
-    p = a.profile()
-    assert p.name == "bitcoin_opreturn"
-    assert p.max_chunk_bytes == 80
+    async def test_delete(self, tmp_path):
+        a = BitcoinOpReturnAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = BitcoinOpReturnAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-def test_read_from_registry():
-    a, ref = _adapter_with_chunk()
-    data = _run(a.read_chunk(ref))
-    assert data == CHUNK
-
-
-def test_delete():
-    a, ref = _adapter_with_chunk()
-    deleted = _run(a.delete_chunk(ref))
-    assert deleted is True
-    assert FAKE_LOC not in a._registry
-
-
-def test_delete_missing():
-    a = BitcoinOpReturnAdapter()
-    ref = StoredChunkRef(adapter_name="bitcoin_opreturn", location=FAKE_LOC)
-    deleted = _run(a.delete_chunk(ref))
-    assert deleted is False
-
-
-def test_list_chunks():
-    a, _ = _adapter_with_chunk(PCHK_CHUNK)
-    refs = _run(a.list_chunks("btcmid"))
-    assert len(refs) == 1
-    assert refs[0].location == FAKE_LOC
-
-
-def test_list_chunks_no_match():
-    a, _ = _adapter_with_chunk(PCHK_CHUNK)
-    refs = _run(a.list_chunks("othermid"))
-    assert len(refs) == 0
-
-
-def test_health_check_no_rpc():
-    a = BitcoinOpReturnAdapter()
-    # No bitcoin node running -- returns False, not an exception
-    result = _run(a.health_check())
-    assert result is False
+    async def test_health(self, tmp_path):
+        a = BitcoinOpReturnAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

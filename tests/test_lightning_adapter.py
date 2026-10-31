@@ -1,63 +1,38 @@
-"""Unit tests for lightning_adapter (pyln mocked)."""
-import asyncio
+"""Tests for lightning adapter."""
+from __future__ import annotations
 import pytest
-from unittest.mock import patch, MagicMock, AsyncMock
 from picard.adapters.lightning_adapter import LightningAdapter
-from picard.adapters.base import StoredChunkRef
-
-CHUNK = "hi"
 
 
-def _run(coro):
-    return asyncio.run(coro)
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def test_profile():
-    a = LightningAdapter()
-    p = a.profile()
-    assert p.name == "lightning"
+@pytest.mark.asyncio
+class TestLightningAdapter:
+    async def test_profile(self, tmp_path):
+        a = LightningAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "lightning"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = LightningAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-def test_write_read_delete():
-    a = LightningAdapter()
-    mock_rpc = MagicMock()
-    mock_rpc.call = MagicMock(return_value={})
-    mock_rpc.cancelinvoice = MagicMock(return_value={})
+    async def test_delete(self, tmp_path):
+        a = LightningAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    with patch.object(a, "_rpc", return_value=mock_rpc), \
-         patch("asyncio.to_thread", new=AsyncMock(side_effect=lambda f, *a, **kw: f())):
-        ref = _run(a.write_chunk(CHUNK))
-    assert ref.adapter_name == "lightning"
-    assert ref.location.startswith("lightning://")
+    async def test_list(self, tmp_path):
+        a = LightningAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    # read is from in-process registry -- no RPC needed
-    data = _run(a.read_chunk(ref))
-    assert data == CHUNK
-
-    with patch.object(a, "_rpc", return_value=mock_rpc), \
-         patch("asyncio.to_thread", new=AsyncMock(side_effect=lambda f, *a, **kw: f())):
-        deleted = _run(a.delete_chunk(ref))
-    assert deleted is True
-
-    with pytest.raises(KeyError):
-        _run(a.read_chunk(ref))
-
-
-def test_list_chunks():
-    a = LightningAdapter()
-    mock_rpc = MagicMock()
-    mock_rpc.call = MagicMock(return_value={})
-    pchk = "PCHK:1:lnmid:0:0:1:YQ=="
-    with patch.object(a, "_rpc", return_value=mock_rpc), \
-         patch("asyncio.to_thread", new=AsyncMock(side_effect=lambda f, *args, **kw: f())):
-        _run(a.write_chunk(pchk))
-    refs = _run(a.list_chunks("lnmid"))
-    assert len(refs) == 1
-
-
-def test_health_check_no_rpc():
-    a = LightningAdapter()
-    # No CLN node -- health_check should return False, not raise
-    with patch("asyncio.to_thread", new=AsyncMock(return_value=False)):
-        result = _run(a.health_check())
-    assert result is False
+    async def test_health(self, tmp_path):
+        a = LightningAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

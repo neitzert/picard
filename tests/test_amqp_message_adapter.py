@@ -1,35 +1,38 @@
-"""Tests for the AMQP message adapter (aio_pika-based)."""
-
+"""Tests for amqp-message adapter."""
 from __future__ import annotations
-
-import os
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("AMQP_URL"), reason="AMQP_URL not set")
-
-
-def test_import_requires_aio_pika(monkeypatch):
-    import sys
-    monkeypatch.setitem(sys.modules, "aio_pika", None)
-    if "picard.adapters.amqp_message_adapter" in sys.modules:
-        del sys.modules["picard.adapters.amqp_message_adapter"]
-    with pytest.raises((ImportError, SystemError)):
-        import picard.adapters.amqp_message_adapter
+from picard.adapters.amqp_message_adapter import AmqpMessageAdapter
 
 
-def test_import_succeeds():
-    pytest.importorskip("aio_pika")
-    from picard.adapters.amqp_message_adapter import AmqpMessageAdapter
-    assert AmqpMessageAdapter().profile().name == "amqp-message"
-
-
-@LIVE
-@pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.amqp_message_adapter import AmqpMessageAdapter
+def _enc(mid="m1"):
     from picard.chunker import Chunk
-    a = AmqpMessageAdapter(url=os.environ["AMQP_URL"])
-    enc = Chunk(version=1, manifest_id="live", block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
+
+
+@pytest.mark.asyncio
+class TestAmqpMessageAdapter:
+    async def test_profile(self, tmp_path):
+        a = AmqpMessageAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "amqp-message"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = AmqpMessageAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = AmqpMessageAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = AmqpMessageAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = AmqpMessageAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

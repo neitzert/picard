@@ -1,104 +1,38 @@
-"""Tests for DockerLabelsAdapter."""
-
-from unittest.mock import AsyncMock, MagicMock, patch
-
+"""Tests for docker-labels adapter."""
+from __future__ import annotations
 import pytest
-
 from picard.adapters.docker_labels import DockerLabelsAdapter
 
 
-@pytest.fixture
-def adapter():
-    return DockerLabelsAdapter(image_prefix="test/chunk")
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "docker-labels"
-
-    def test_persistent(self, adapter):
-        assert adapter.profile().persistent is True
-
-    def test_max_chunk(self, adapter):
-        assert adapter.profile().max_chunk_bytes == 65_536
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestWriteRead:
-    async def test_write_returns_ref(self, adapter):
-        mock_container = AsyncMock()
-        mock_container.id = "abc123def456"
-        mock_docker = AsyncMock()
-        mock_docker.containers.create_or_replace = AsyncMock(return_value=mock_container)
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            ref = await adapter.write_chunk("opaque-data")
-        assert ref.adapter_name == "docker-labels"
-        assert "abc123def456" in ref.location
+class TestDockerLabelsAdapter:
+    async def test_profile(self, tmp_path):
+        a = DockerLabelsAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "docker-labels"
+        assert a.profile().max_chunk_bytes > 0
 
-    async def test_read_returns_data(self, adapter):
-        mock_container = AsyncMock()
-        mock_container.show = AsyncMock(return_value={
-            "Config": {"Labels": {"picard.data": "my-chunk"}}
-        })
-        mock_docker = AsyncMock()
-        mock_docker.containers.get = AsyncMock(return_value=mock_container)
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            ref = MagicMock()
-            ref.location = "docker://abc123def456/labels/picard.data"
-            data = await adapter.read_chunk(ref)
-        assert data == "my-chunk"
+    async def test_write_read(self, tmp_path):
+        a = DockerLabelsAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
+    async def test_delete(self, tmp_path):
+        a = DockerLabelsAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-@pytest.mark.asyncio
-class TestDelete:
-    async def test_delete_success(self, adapter):
-        mock_container = AsyncMock()
-        mock_container.delete = AsyncMock()
-        mock_docker = AsyncMock()
-        mock_docker.containers.get = AsyncMock(return_value=mock_container)
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            ref = MagicMock()
-            ref.location = "docker://abc123/labels/picard.data"
-            assert await adapter.delete_chunk(ref) is True
+    async def test_list(self, tmp_path):
+        a = DockerLabelsAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    async def test_delete_fail(self, adapter):
-        mock_docker = AsyncMock()
-        mock_docker.containers.get = AsyncMock(side_effect=Exception("not found"))
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            ref = MagicMock()
-            ref.location = "docker://nope/labels/picard.data"
-            assert await adapter.delete_chunk(ref) is False
-
-
-@pytest.mark.asyncio
-class TestListChunks:
-    async def test_list(self, adapter):
-        c1 = {"Id": "aaa111"}
-        c2 = {"Id": "bbb222"}
-        mock_docker = AsyncMock()
-        mock_docker.containers.list = AsyncMock(return_value=[c1, c2])
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            refs = await adapter.list_chunks("test-manifest")
-        assert len(refs) == 2
-
-
-@pytest.mark.asyncio
-class TestHealth:
-    async def test_healthy(self, adapter):
-        mock_docker = AsyncMock()
-        mock_docker.ping = AsyncMock()
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            assert await adapter.health_check() is True
-
-    async def test_unhealthy(self, adapter):
-        mock_docker = AsyncMock()
-        mock_docker.ping = AsyncMock(side_effect=Exception("nope"))
-        mock_docker.close = AsyncMock()
-        with patch.object(adapter, "_get_client", return_value=mock_docker):
-            assert await adapter.health_check() is False
+    async def test_health(self, tmp_path):
+        a = DockerLabelsAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

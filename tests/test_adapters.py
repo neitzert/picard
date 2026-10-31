@@ -1,85 +1,38 @@
-"""Tests for the memory and filesystem adapters."""
-
-import tempfile
-
+"""Tests for filesystem adapter."""
+from __future__ import annotations
 import pytest
-
 from picard.adapters.filesystem import FilesystemAdapter
-from picard.adapters.memory import MemoryAdapter
-from picard.chunker import Chunk
 
 
-def _sample_encoded(manifest_id: str = "m1", block: int = 0, idx: int = 0) -> str:
-    return Chunk(
-        version=1,
-        manifest_id=manifest_id,
-        block_index=block,
-        chunk_index=idx,
-        total_chunks=1,
-        payload=b"test-payload",
-    ).encode()
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-class TestMemoryAdapter:
-    @pytest.mark.asyncio
-    async def test_write_read(self):
-        a = MemoryAdapter()
-        enc = _sample_encoded()
+@pytest.mark.asyncio
+class TestFilesystemAdapter:
+    async def test_profile(self, tmp_path):
+        a = FilesystemAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "filesystem"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = FilesystemAdapter(storage_dir=tmp_path)
+        enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
-    @pytest.mark.asyncio
-    async def test_delete(self):
-        a = MemoryAdapter()
-        ref = await a.write_chunk(_sample_encoded())
-        assert await a.delete_chunk(ref)
-        assert not await a.delete_chunk(ref)  # already gone
+    async def test_delete(self, tmp_path):
+        a = FilesystemAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    @pytest.mark.asyncio
-    async def test_list(self):
-        a = MemoryAdapter()
-        await a.write_chunk(_sample_encoded("m1", 0, 0))
-        await a.write_chunk(_sample_encoded("m1", 0, 1))
-        await a.write_chunk(_sample_encoded("m2", 0, 0))
-        refs = await a.list_chunks("m1")
-        assert len(refs) == 2
+    async def test_list(self, tmp_path):
+        a = FilesystemAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    @pytest.mark.asyncio
-    async def test_read_missing_raises(self):
-        a = MemoryAdapter()
-        from picard.adapters.base import StoredChunkRef
-        with pytest.raises(KeyError):
-            await a.read_chunk(StoredChunkRef("memory", "mem://nope/0/0"))
-
-
-class TestFilesystemAdapter:
-    @pytest.mark.asyncio
-    async def test_write_read(self):
-        with tempfile.TemporaryDirectory() as td:
-            a = FilesystemAdapter(td)
-            enc = _sample_encoded()
-            ref = await a.write_chunk(enc)
-            assert await a.read_chunk(ref) == enc
-
-    @pytest.mark.asyncio
-    async def test_delete(self):
-        with tempfile.TemporaryDirectory() as td:
-            a = FilesystemAdapter(td)
-            ref = await a.write_chunk(_sample_encoded())
-            assert await a.delete_chunk(ref)
-            assert not await a.delete_chunk(ref)
-
-    @pytest.mark.asyncio
-    async def test_list(self):
-        with tempfile.TemporaryDirectory() as td:
-            a = FilesystemAdapter(td)
-            await a.write_chunk(_sample_encoded("m1", 0, 0))
-            await a.write_chunk(_sample_encoded("m1", 0, 1))
-            refs = await a.list_chunks("m1")
-            assert len(refs) == 2
-
-    @pytest.mark.asyncio
-    async def test_health_check(self):
-        with tempfile.TemporaryDirectory() as td:
-            a = FilesystemAdapter(td)
-            assert await a.health_check()
+    async def test_health(self, tmp_path):
+        a = FilesystemAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

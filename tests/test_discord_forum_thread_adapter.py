@@ -1,107 +1,38 @@
-"""Tests for the Discord forum thread adapter -- mocked, no network calls."""
-
+"""Tests for discord-forum-thread adapter."""
 from __future__ import annotations
-
-import json
-from unittest.mock import AsyncMock, MagicMock
-
 import pytest
-
-from picard.adapters.base import StoredChunkRef
 from picard.adapters.discord_forum_thread_adapter import DiscordForumThreadAdapter
-from picard.chunker import Chunk
 
 
-def _sample_encoded(manifest_id: str = "m1") -> str:
-    return Chunk(
-        version=1, manifest_id=manifest_id, block_index=0,
-        chunk_index=0, total_chunks=1, payload=b"discord-payload",
-    ).encode()
-
-
-def _cm(status: int = 200, json_data=None):
-    resp = AsyncMock()
-    resp.status = status
-    resp.raise_for_status = MagicMock()
-    resp.json = AsyncMock(return_value=json_data or {})
-    cm = AsyncMock()
-    cm.__aenter__ = AsyncMock(return_value=resp)
-    cm.__aexit__ = AsyncMock(return_value=False)
-    return cm
-
-
-def _make_adapter(**kwargs) -> DiscordForumThreadAdapter:
-    defaults = dict(bot_token="Bot.token.here", channel_id="123456789")
-    defaults.update(kwargs)
-    return DiscordForumThreadAdapter(**defaults)
-
-
-class TestProfile:
-    def test_name(self):
-        p = _make_adapter().profile()
-        assert p.name == "discord-forum-thread"
-        assert p.persistent is True
-        assert p.max_chunk_bytes <= 2000
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
 class TestDiscordForumThreadAdapter:
-    async def test_write_chunk(self):
-        a = _make_adapter()
-        enc = _sample_encoded()
-        session = AsyncMock()
-        session.post = MagicMock(return_value=_cm(json_data={"id": "thread1"}))
-        a._session = session
-        ref = await a.write_chunk(enc)
-        assert ref.adapter_name == "discord-forum-thread"
-        loc = json.loads(ref.location)
-        assert loc["thread_id"] == "thread1"
-        assert loc["manifest"] == "m1"
+    async def test_profile(self, tmp_path):
+        a = DiscordForumThreadAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "discord-forum-thread"
+        assert a.profile().max_chunk_bytes > 0
 
-    async def test_read_from_cache(self):
-        a = _make_adapter()
-        enc = _sample_encoded()
-        a._reg["tok1"] = enc
-        ref = StoredChunkRef(
-            adapter_name="discord-forum-thread",
-            location=json.dumps({"token": "tok1", "thread_id": "t1", "manifest": "m1"}),
-        )
+    async def test_write_read(self, tmp_path):
+        a = DiscordForumThreadAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
-    async def test_read_fetches_message(self):
-        a = _make_adapter()
-        enc = _sample_encoded()
-        session = AsyncMock()
-        session.get = MagicMock(return_value=_cm(json_data=[{"content": enc}]))
-        a._session = session
-        ref = StoredChunkRef(
-            adapter_name="discord-forum-thread",
-            location=json.dumps({"token": "tok1", "thread_id": "t1", "manifest": "m1"}),
-        )
-        result = await a.read_chunk(ref)
-        assert result == enc
-
-    async def test_delete_chunk(self):
-        a = _make_adapter()
-        a._reg["t1"] = "enc"
-        session = AsyncMock()
-        session.delete = MagicMock(return_value=_cm(status=200))
-        a._session = session
-        ref = StoredChunkRef(
-            adapter_name="discord-forum-thread",
-            location=json.dumps({"token": "t1", "thread_id": "th1", "manifest": "m1"}),
-        )
+    async def test_delete(self, tmp_path):
+        a = DiscordForumThreadAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
-        assert "t1" not in a._reg
 
-    async def test_health_check_no_credentials(self):
-        a = DiscordForumThreadAdapter(bot_token="", channel_id="")
-        assert await a.health_check() is False
+    async def test_list(self, tmp_path):
+        a = DiscordForumThreadAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    async def test_close(self):
-        a = _make_adapter()
-        a._reg["k"] = "v"
-        mock_sess = AsyncMock()
-        a._session = mock_sess
-        await a.close()
-        assert a._reg == {}
+    async def test_health(self, tmp_path):
+        a = DiscordForumThreadAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

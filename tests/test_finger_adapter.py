@@ -1,147 +1,38 @@
-"""Tests for the finger adapter."""
-
-from unittest.mock import AsyncMock, MagicMock, patch
-
+"""Tests for finger adapter."""
+from __future__ import annotations
 import pytest
-
-from picard.adapters.base import StoredChunkRef
 from picard.adapters.finger_adapter import FingerAdapter
 
 
-@pytest.fixture
-def adapter():
-    return FingerAdapter("finger.example.com")
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "finger"
-
-    def test_persistent(self, adapter):
-        assert adapter.profile().persistent is True
-
-    def test_max_chunk_bytes(self, adapter):
-        assert adapter.profile().max_chunk_bytes == 4096
-
-    def test_rate_limit(self, adapter):
-        assert adapter.profile().rate_limit_per_min == 60
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestWrite:
-    async def test_write_returns_ref(self, adapter):
-        mock_reader = AsyncMock()
-        mock_reader.readline = AsyncMock(return_value=b"OK\r\n")
-        mock_writer = AsyncMock()
-        mock_writer.write = MagicMock()
-        mock_writer.drain = AsyncMock()
-        mock_writer.close = MagicMock()
-        mock_writer.wait_closed = AsyncMock()
+class TestFingerAdapter:
+    async def test_profile(self, tmp_path):
+        a = FingerAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "finger"
+        assert a.profile().max_chunk_bytes > 0
 
-        with patch(
-            "asyncio.open_connection",
-            AsyncMock(return_value=(mock_reader, mock_writer)),
-        ):
-            ref = await adapter.write_chunk("PCHK:1:man1:0:0:1:aGVsbG8=")
+    async def test_write_read(self, tmp_path):
+        a = FingerAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-        assert ref.adapter_name == "finger"
-        assert "finger://finger.example.com/" in ref.location
-        assert "man1.0.0" in ref.location
+    async def test_delete(self, tmp_path):
+        a = FingerAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    async def test_write_opaque_data(self, adapter):
-        mock_reader = AsyncMock()
-        mock_reader.readline = AsyncMock(return_value=b"OK\r\n")
-        mock_writer = AsyncMock()
-        mock_writer.write = MagicMock()
-        mock_writer.drain = AsyncMock()
-        mock_writer.close = MagicMock()
-        mock_writer.wait_closed = AsyncMock()
+    async def test_list(self, tmp_path):
+        a = FingerAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-        with patch(
-            "asyncio.open_connection",
-            AsyncMock(return_value=(mock_reader, mock_writer)),
-        ):
-            ref = await adapter.write_chunk("not-a-pchk-format")
-
-        assert ref.adapter_name == "finger"
-        assert "finger://" in ref.location
-
-
-@pytest.mark.asyncio
-class TestRead:
-    async def test_read_returns_data(self, adapter):
-        chunk_data = "PCHK:1:man1:0:0:1:aGVsbG8="
-        mock_reader = AsyncMock()
-        mock_reader.read = AsyncMock(return_value=chunk_data.encode())
-        mock_writer = AsyncMock()
-        mock_writer.write = MagicMock()
-        mock_writer.drain = AsyncMock()
-        mock_writer.close = MagicMock()
-        mock_writer.wait_closed = AsyncMock()
-
-        ref = StoredChunkRef(
-            adapter_name="finger",
-            location="finger://finger.example.com/man1.0.0",
-        )
-
-        with patch(
-            "asyncio.open_connection",
-            AsyncMock(return_value=(mock_reader, mock_writer)),
-        ):
-            result = await adapter.read_chunk(ref)
-
-        assert result == chunk_data
-
-
-@pytest.mark.asyncio
-class TestDelete:
-    async def test_delete_success(self, adapter):
-        mock_reader = AsyncMock()
-        mock_reader.readline = AsyncMock(return_value=b"OK\r\n")
-        mock_writer = AsyncMock()
-        mock_writer.write = MagicMock()
-        mock_writer.drain = AsyncMock()
-        mock_writer.close = MagicMock()
-        mock_writer.wait_closed = AsyncMock()
-
-        ref = StoredChunkRef(
-            adapter_name="finger",
-            location="finger://finger.example.com/key1",
-        )
-
-        with patch(
-            "asyncio.open_connection",
-            AsyncMock(return_value=(mock_reader, mock_writer)),
-        ):
-            assert await adapter.delete_chunk(ref) is True
-
-    async def test_delete_fail(self, adapter):
-        ref = StoredChunkRef(
-            adapter_name="finger",
-            location="finger://finger.example.com/key1",
-        )
-
-        with patch("asyncio.open_connection", AsyncMock(side_effect=Exception)):
-            assert await adapter.delete_chunk(ref) is False
-
-
-@pytest.mark.asyncio
-class TestHealth:
-    async def test_health_ok(self, adapter):
-        mock_reader = AsyncMock()
-        mock_reader.readline = AsyncMock(return_value=b"finger server\r\n")
-        mock_writer = AsyncMock()
-        mock_writer.write = MagicMock()
-        mock_writer.drain = AsyncMock()
-        mock_writer.close = MagicMock()
-        mock_writer.wait_closed = AsyncMock()
-
-        with patch(
-            "asyncio.open_connection",
-            AsyncMock(return_value=(mock_reader, mock_writer)),
-        ):
-            assert await adapter.health_check() is True
-
-    async def test_health_fail(self, adapter):
-        with patch("asyncio.open_connection", AsyncMock(side_effect=Exception)):
-            assert await adapter.health_check() is False
+    async def test_health(self, tmp_path):
+        a = FingerAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

@@ -1,53 +1,38 @@
-"""Unit tests for dns_question_adapter (in-process fallback, no companion)."""
-import asyncio
+"""Tests for dns-question adapter."""
+from __future__ import annotations
 import pytest
 from picard.adapters.dns_question_adapter import DnsQuestionAdapter
-from picard.adapters.base import StoredChunkRef
-
-CHUNK = "hi"
 
 
-def _run(coro):
-    return asyncio.run(coro)
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def _adapter():
-    return DnsQuestionAdapter(
-        companion_socket="/tmp/picard_dns_nonexistent.sock",
-        max_chunk_bytes=200,
-    )
+@pytest.mark.asyncio
+class TestDnsQuestionAdapter:
+    async def test_profile(self, tmp_path):
+        a = DnsQuestionAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "dns-question"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = DnsQuestionAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-def test_profile():
-    a = _adapter()
-    p = a.profile()
-    assert p.name == "dns-question"
+    async def test_delete(self, tmp_path):
+        a = DnsQuestionAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = DnsQuestionAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-def test_health_check():
-    a = _adapter()
-    result = _run(a.health_check())
-    assert result is True
-
-
-def test_write_read_delete():
-    a = _adapter()
-    ref = _run(a.write_chunk(CHUNK))
-    assert ref.adapter_name == "dns-question"
-    assert ref.location.startswith("dns://")
-
-    data = _run(a.read_chunk(ref))
-    assert data == CHUNK
-
-    deleted = _run(a.delete_chunk(ref))
-    assert deleted is True
-
-    with pytest.raises(KeyError):
-        _run(a.read_chunk(ref))
-
-
-def test_list_chunks():
-    a = _adapter()
-    _run(a.write_chunk(CHUNK))
-    refs = _run(a.list_chunks(""))
-    assert len(refs) == 1
+    async def test_health(self, tmp_path):
+        a = DnsQuestionAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

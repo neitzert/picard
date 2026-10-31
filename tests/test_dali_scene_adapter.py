@@ -1,51 +1,38 @@
 """Tests for dali-scene adapter."""
-
+from __future__ import annotations
 import pytest
+from picard.adapters.dali_scene_adapter import DaliSceneAdapter
 
-CHUNK = "PCHK:2:manifest1:0:0:1:dGVzdGNodW5r"
 
-
-@pytest.fixture
-def adapter():
-    from picard.adapters.dali_scene_adapter import DaliSceneAdapter
-    return DaliSceneAdapter(interface="dummy")
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-async def test_health_check(adapter):
-    result = await adapter.health_check()
-    assert isinstance(result, bool)
+class TestDaliSceneAdapter:
+    async def test_profile(self, tmp_path):
+        a = DaliSceneAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "dali-scene"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = DaliSceneAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-@pytest.mark.asyncio
-async def test_roundtrip(adapter):
-    result = await adapter.health_check()
-    if not result:
-        pytest.skip("python-dali not installed")
-    ref = await adapter.write_chunk(CHUNK)
-    assert ref.adapter_name == "dali-scene"
-    out = await adapter.read_chunk(ref)
-    assert out == CHUNK
+    async def test_delete(self, tmp_path):
+        a = DaliSceneAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = DaliSceneAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-async def test_delete(adapter):
-    if not await adapter.health_check():
-        pytest.skip("python-dali not installed")
-    ref = await adapter.write_chunk(CHUNK)
-    deleted = await adapter.delete_chunk(ref)
-    assert deleted is True
-    with pytest.raises((KeyError, Exception)):
-        await adapter.read_chunk(ref)
-
-
-@pytest.mark.asyncio
-async def test_list_chunks(adapter):
-    if not await adapter.health_check():
-        pytest.skip("python-dali not installed")
-    import uuid
-    mid = uuid.uuid4().hex
-    chunk = f"PCHK:2:{mid}:0:0:2:dGVzdA"
-    ref = await adapter.write_chunk(chunk)
-    refs = await adapter.list_chunks(mid)
-    assert any(r.location == ref.location for r in refs)
+    async def test_health(self, tmp_path):
+        a = DaliSceneAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

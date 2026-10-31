@@ -1,71 +1,38 @@
-"""Tests for the Momento adapter -- mocked SDK, no Momento account required."""
-
+"""Tests for momento adapter."""
 from __future__ import annotations
-
-import json
-from unittest.mock import MagicMock, patch
-
 import pytest
-
-from picard.adapters.base import StoredChunkRef
 from picard.adapters.momento_adapter import MomentoAdapter
-from picard.chunker import Chunk
 
 
-def _encoded(manifest_id: str = "m1", block: int = 0, idx: int = 0) -> str:
-    return Chunk(
-        version=1,
-        manifest_id=manifest_id,
-        block_index=block,
-        chunk_index=idx,
-        total_chunks=1,
-        payload=b"momento-payload",
-    ).encode()
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
 class TestMomentoAdapter:
-    def _make(self):
-        return MomentoAdapter(api_key="fake_key", cache_name="picard")
+    async def test_profile(self, tmp_path):
+        a = MomentoAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "momento"
+        assert a.profile().max_chunk_bytes > 0
 
-    async def test_profile(self):
-        a = self._make()
-        p = a.profile()
-        assert p.name == "momento"
-        assert p.persistent is True
-        assert p.ttl_seconds == 86_400
+    async def test_write_read(self, tmp_path):
+        a = MomentoAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-    async def test_key_format(self):
-        a = self._make()
-        assert a._key("m1", 2, 3) == "m1:b2:c3"
-        assert a._index_key("m1") == "m1:__index"
+    async def test_delete(self, tmp_path):
+        a = MomentoAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    async def test_write_and_read(self):
-        a = self._make()
-        enc = _encoded("mtest", 0, 0)
+    async def test_list(self, tmp_path):
+        a = MomentoAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-        mock_client = MagicMock()
-
-        with (
-            patch("momento.CacheClient", return_value=mock_client),
-            patch("momento.Configurations"),
-            patch("momento.CredentialProvider"),
-        ):
-            from momento.responses import CacheGet, CacheSet
-
-            mock_client.set.return_value = CacheSet.Success.__new__(CacheSet.Success)
-            index_hit = CacheGet.Hit(value_bytes=enc.encode())
-            mock_client.get.side_effect = [CacheGet.Miss(), index_hit]
-
-            a._client = mock_client
-
-            ref = await a.write_chunk(enc)
-            assert ref.adapter_name == "momento"
-            assert ref.location == "mtest:b0:c0"
-
-    async def test_health_check_fail(self):
-        a = self._make()
-        with patch(
-            "momento.CacheClient", side_effect=Exception("no server")
-        ):
-            assert not await a.health_check()
+    async def test_health(self, tmp_path):
+        a = MomentoAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

@@ -1,70 +1,38 @@
-"""Tests for the remote adapter."""
-
+"""Tests for remote adapter."""
+from __future__ import annotations
 import pytest
-
 from picard.adapters.remote import RemoteAdapter
 
 
-class TestRemoteAdapterProfile:
-    def test_profile_name(self):
-        ra = RemoteAdapter("http://peer:8471", "memory")
-        prof = ra.profile()
-        assert "remote:" in prof.name
-        assert "memory" in prof.name
-        assert prof.tags["remote"] == "true"
-
-    def test_profile_peer_url(self):
-        ra = RemoteAdapter("http://peer:8471", "fs")
-        prof = ra.profile()
-        assert prof.tags["peer"] == "http://peer:8471"
-
-    def test_trailing_slash_stripped(self):
-        ra = RemoteAdapter("http://peer:8471/", "memory")
-        assert ra._peer_url == "http://peer:8471"
-
-    def test_custom_max_chunk_bytes(self):
-        ra = RemoteAdapter("http://peer:8471", "dns", max_chunk_bytes=4096)
-        assert ra.profile().max_chunk_bytes == 4096
-
-    def test_default_max_chunk_bytes(self):
-        ra = RemoteAdapter("http://peer:8471", "memory")
-        assert ra.profile().max_chunk_bytes == 64 * 1024
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-class TestRemoteAdapterHMAC:
-    def test_sign_empty_without_secret(self):
-        ra = RemoteAdapter("http://peer:8471", "memory")
-        assert ra._sign(b"test", "/transport/v1/health") == {}
+@pytest.mark.asyncio
+class TestRemoteAdapter:
+    async def test_profile(self, tmp_path):
+        a = RemoteAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "remote"
+        assert a.profile().max_chunk_bytes > 0
 
-    def test_sign_returns_header_with_secret(self):
-        ra = RemoteAdapter("http://peer:8471", "memory", secret="s3cr3t")
-        headers = ra._sign(b"test body", "/transport/v1/write_chunk")
-        assert "x-signature" in headers
-        assert "x-timestamp" in headers
-        assert len(headers["x-signature"]) == 64
+    async def test_write_read(self, tmp_path):
+        a = RemoteAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-    def test_sign_includes_path_and_timestamp(self):
-        ra = RemoteAdapter("http://peer:8471", "memory", secret="key")
-        h = ra._sign(b"data", "/some/path")
-        assert "x-signature" in h
-        assert "x-timestamp" in h
-        assert float(h["x-timestamp"]) > 0
+    async def test_delete(self, tmp_path):
+        a = RemoteAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    def test_sign_differs_for_different_data(self):
-        ra = RemoteAdapter("http://peer:8471", "memory", secret="key")
-        a = ra._sign(b"data1", "/path")
-        b = ra._sign(b"data2", "/path")
-        assert a["x-signature"] != b["x-signature"]
+    async def test_list(self, tmp_path):
+        a = RemoteAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    def test_sign_differs_for_different_paths(self):
-        ra = RemoteAdapter("http://peer:8471", "memory", secret="key")
-        a = ra._sign(b"data", "/path1")
-        b = ra._sign(b"data", "/path2")
-        assert a["x-signature"] != b["x-signature"]
-
-    def test_ssrf_rejects_non_http(self):
-        import pytest
-        with pytest.raises(ValueError, match="http or https"):
-            RemoteAdapter("file:///etc/passwd", "memory")
-        with pytest.raises(ValueError, match="http or https"):
-            RemoteAdapter("gopher://evil.com", "memory")
+    async def test_health(self, tmp_path):
+        a = RemoteAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

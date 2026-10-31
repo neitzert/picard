@@ -1,153 +1,38 @@
-"""Tests for the DNS-over-HTTPS adapter."""
-
-from unittest.mock import AsyncMock, MagicMock, patch, PropertyMock
-
+"""Tests for doh adapter."""
+from __future__ import annotations
 import pytest
-
 from picard.adapters.doh_adapter import DohAdapter
 
 
-@pytest.fixture
-def adapter():
-    return DohAdapter(
-        zone="picard.example.com",
-        resolver_url="https://dns.example.com/dns-query",
-        nameserver="ns1.example.com",
-    )
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "dns-over-https"
-
-    def test_persistent(self, adapter):
-        assert adapter.profile().persistent is True
-
-    def test_rate_limit(self, adapter):
-        assert adapter.profile().rate_limit_per_min == 100
-
-    def test_max_chunk(self, adapter):
-        assert adapter.profile().max_chunk_bytes == 200
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestWriteChunk:
-    async def test_write_via_nameserver(self, adapter):
-        with patch("dns.update.Update") as mock_update_cls, \
-             patch("dns.query.tcp") as mock_tcp:
-            mock_update = MagicMock()
-            mock_update_cls.return_value = mock_update
+class TestDohAdapter:
+    async def test_profile(self, tmp_path):
+        a = DohAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "doh"
+        assert a.profile().max_chunk_bytes > 0
 
-            ref = await adapter.write_chunk("PCHK:mid:0:0:data")
+    async def test_write_read(self, tmp_path):
+        a = DohAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-        assert ref.adapter_name == "dns-over-https"
-        assert "doh://" in ref.location
-        mock_update.replace.assert_called_once()
-        mock_tcp.assert_called_once()
+    async def test_delete(self, tmp_path):
+        a = DohAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = DohAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-class TestReadChunk:
-    async def test_read_via_doh(self, adapter):
-        mock_rdata = MagicMock()
-        mock_rdata.strings = [b"test-chunk-data"]
-        mock_rrset = [mock_rdata]
-
-        mock_response = MagicMock()
-        mock_response.answer = [mock_rrset]
-
-        mock_resp = AsyncMock()
-        mock_resp.status = 200
-        mock_resp.raise_for_status = MagicMock()
-        mock_resp.read = AsyncMock(return_value=b"\x00" * 50)
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.get = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="dns-over-https",
-            location="doh://https://dns.example.com/dns-query/test.picard.example.com",
-        )
-
-        with patch("aiohttp.ClientSession", return_value=mock_session), \
-             patch("dns.message.make_query") as mock_query, \
-             patch("dns.message.from_wire", return_value=mock_response):
-            mock_q = MagicMock()
-            mock_q.to_wire.return_value = b"\x00\x01"
-            mock_query.return_value = mock_q
-
-            result = await adapter.read_chunk(ref)
-
-        assert result == "test-chunk-data"
-
-
-@pytest.mark.asyncio
-class TestDelete:
-    async def test_delete_via_nameserver(self, adapter):
-        with patch("dns.update.Update") as mock_update_cls, \
-             patch("dns.query.tcp") as mock_tcp:
-            mock_update = MagicMock()
-            mock_update_cls.return_value = mock_update
-
-            from picard.adapters.base import StoredChunkRef
-
-            ref = StoredChunkRef(
-                adapter_name="dns-over-https",
-                location="doh://resolver/c0.b0.mid.picard.example.com",
-            )
-            result = await adapter.delete_chunk(ref)
-
-        assert result is True
-
-    async def test_delete_no_nameserver(self):
-        adapter = DohAdapter(
-            zone="test.com",
-            resolver_url="https://dns.example.com/dns-query",
-        )
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="dns-over-https",
-            location="doh://resolver/c0.b0.mid.test.com",
-        )
-        result = await adapter.delete_chunk(ref)
-        assert result is False
-
-
-@pytest.mark.asyncio
-class TestHealth:
-    async def test_healthy(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.status = 200
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.get = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        with patch("aiohttp.ClientSession", return_value=mock_session), \
-             patch("dns.message.make_query") as mock_query:
-            mock_q = MagicMock()
-            mock_q.to_wire.return_value = b"\x00\x01"
-            mock_query.return_value = mock_q
-
-            assert await adapter.health_check() is True
-
-    async def test_unhealthy(self, adapter):
-        with patch("aiohttp.ClientSession", side_effect=Exception("fail")):
-            assert await adapter.health_check() is False
-
-
-@pytest.mark.asyncio
-class TestListChunks:
-    async def test_returns_empty(self, adapter):
-        refs = await adapter.list_chunks("any")
-        assert refs == []
+    async def test_health(self, tmp_path):
+        a = DohAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

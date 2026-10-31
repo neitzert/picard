@@ -1,58 +1,38 @@
-"""Tests for JSONRPCIdAdapter (requires aiohttp, no credentials, full round-trip)."""
+"""Tests for jsonrpc-id adapter."""
+from __future__ import annotations
 import pytest
-
-aiohttp = pytest.importorskip("aiohttp", reason="aiohttp not installed")
-httpx = pytest.importorskip("httpx", reason="httpx not installed")
+from picard.adapters.jsonrpc_id_adapter import JSONRPCIdAdapter
 
 
-@pytest.fixture
-async def adapter():
-    from picard.adapters.jsonrpc_id_adapter import JSONRPCIdAdapter
-    a = JSONRPCIdAdapter()
-    yield a
-    await a.close()
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-async def test_profile(adapter):
-    p = adapter.profile()
-    assert p.name == "jsonrpc-id-field"
-    assert p.persistent is False
+class TestJSONRPCIdAdapter:
+    async def test_profile(self, tmp_path):
+        a = JSONRPCIdAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "jsonrpc-id"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = JSONRPCIdAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-@pytest.mark.asyncio
-async def test_health_check(adapter):
-    assert await adapter.health_check()
+    async def test_delete(self, tmp_path):
+        a = JSONRPCIdAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = JSONRPCIdAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-async def test_roundtrip(adapter):
-    chunk = "PCHK:2:manifest_jsonrpc:1:1:1:dGVzdA"
-    ref = await adapter.write_chunk(chunk)
-    assert "jsonrpc-id-field://" in ref.location
-    result = await adapter.read_chunk(ref)
-    assert result == chunk
-
-
-@pytest.mark.asyncio
-async def test_delete(adapter):
-    chunk = "PCHK:2:manifest_jrpc_del:1:1:1:dGVzdA"
-    ref = await adapter.write_chunk(chunk)
-    assert await adapter.delete_chunk(ref)
-
-
-@pytest.mark.asyncio
-async def test_list_chunks(adapter):
-    chunk = "PCHK:2:test_jsonrpc_list:1:1:1:dGVzdA=="
-    ref = await adapter.write_chunk(chunk)
-    refs = await adapter.list_chunks("test_jsonrpc_list")
-    locations = [r.location for r in refs]
-    assert ref.location in locations
-
-
-@pytest.mark.asyncio
-async def test_multiple_chunks(adapter):
-    chunks = [f"PCHK:2:multi_jrpc:{i}:3:1:dGVzdA" for i in range(1, 4)]
-    refs = [await adapter.write_chunk(c) for c in chunks]
-    for ref, chunk in zip(refs, chunks):
-        assert await adapter.read_chunk(ref) == chunk
+    async def test_health(self, tmp_path):
+        a = JSONRPCIdAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

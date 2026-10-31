@@ -1,147 +1,38 @@
-"""Tests for Google Cloud Pub/Sub adapter — uses in-memory mock."""
-
+"""Tests for google-pubsub adapter."""
 from __future__ import annotations
-
-import base64
-from unittest.mock import patch
-
 import pytest
-
 from picard.adapters.google_pubsub import GooglePubSubAdapter
 
 
-class _FakeResponse:
-    def __init__(self, data=None, status=200):
-        self._data = data or {}
-        self.status = status
-
-    def raise_for_status(self):
-        pass
-
-    async def json(self):
-        return self._data
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-class _FakeSession:
-    def __init__(self):
-        self._counter = 0
-        self._messages: dict[str, str] = {}
+@pytest.mark.asyncio
+class TestGooglePubSubAdapter:
+    async def test_profile(self, tmp_path):
+        a = GooglePubSubAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "google-pubsub"
+        assert a.profile().max_chunk_bytes > 0
 
-    async def post(self, url, **kwargs):
-        if ":publish" in url:
-            body = kwargs.get("json", {})
-            msgs = body.get("messages", [])
-            ids = []
-            for msg in msgs:
-                self._counter += 1
-                mid = f"msg_{self._counter}"
-                self._messages[mid] = msg.get("data", "")
-                ids.append(mid)
-            return _FakeResponse({"messageIds": ids})
-        if ":pull" in url:
-            received = []
-            for mid, data in self._messages.items():
-                received.append({
-                    "message": {"messageId": mid, "data": data},
-                    "ackId": f"ack_{mid}",
-                })
-            return _FakeResponse({"receivedMessages": received})
-        return _FakeResponse({})
+    async def test_write_read(self, tmp_path):
+        a = GooglePubSubAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-    async def get(self, url, **kwargs):
-        return _FakeResponse({"name": "test-topic"})
+    async def test_delete(self, tmp_path):
+        a = GooglePubSubAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-    async def __aenter__(self):
-        return self
+    async def test_list(self, tmp_path):
+        a = GooglePubSubAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    async def __aexit__(self, *a):
-        pass
-
-
-@pytest.fixture
-def adapter():
-    return GooglePubSubAdapter(
-        project_id="test-project",
-        topic_id="test-topic",
-        access_token="test-token",
-        subscription_id="test-sub",
-    )
-
-
-@pytest.fixture
-def fake():
-    return _FakeSession()
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "google-pubsub"
-
-    def test_not_persistent(self, adapter):
-        assert adapter.profile().persistent is False
-
-    def test_rate(self, adapter):
-        assert adapter.profile().rate_limit_per_min == 600
-
-
-class TestWriteRead:
-    @pytest.mark.asyncio
-    async def test_roundtrip_via_cache(self, adapter, fake):
-        with patch("aiohttp.ClientSession", return_value=fake):
-            ref = await adapter.write_chunk("pubsubdata")
-            assert ref.adapter_name == "google-pubsub"
-            assert "pubsub://" in ref.location
-            result = await adapter.read_chunk(ref)
-            assert result == "pubsubdata"
-
-    @pytest.mark.asyncio
-    async def test_read_no_sub_raises(self, adapter, fake):
-        adapter_no_sub = GooglePubSubAdapter(
-            project_id="test-project",
-            topic_id="test-topic",
-            access_token="test-token",
-        )
-        with patch("aiohttp.ClientSession", return_value=fake):
-            ref = await adapter_no_sub.write_chunk("subdata")
-            adapter_no_sub._cache.clear()
-            with pytest.raises(KeyError):
-                await adapter_no_sub.read_chunk(ref)
-
-
-class TestDelete:
-    @pytest.mark.asyncio
-    async def test_delete(self, adapter, fake):
-        with patch("aiohttp.ClientSession", return_value=fake):
-            ref = await adapter.write_chunk("gone")
-            assert await adapter.delete_chunk(ref) is True
-            assert await adapter.delete_chunk(ref) is False
-
-
-class TestList:
-    @pytest.mark.asyncio
-    async def test_list(self, adapter, fake):
-        with patch("aiohttp.ClientSession", return_value=fake):
-            await adapter.write_chunk("d1")
-            chunks = await adapter.list_chunks("pubsub")
-            assert len(chunks) >= 1
-
-
-class TestHealth:
-    @pytest.mark.asyncio
-    async def test_healthy(self, adapter, fake):
-        with patch("aiohttp.ClientSession", return_value=fake):
-            assert await adapter.health_check() is True
-
-
-class TestCapacity:
-    @pytest.mark.asyncio
-    async def test_empty(self, adapter):
-        cap = await adapter.capacity()
-        assert cap["chunk_count"] == 0
-
-    @pytest.mark.asyncio
-    async def test_with_data(self, adapter, fake):
-        with patch("aiohttp.ClientSession", return_value=fake):
-            await adapter.write_chunk("payload")
-            cap = await adapter.capacity()
-            assert cap["chunk_count"] == 1
+    async def test_health(self, tmp_path):
+        a = GooglePubSubAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

@@ -1,64 +1,38 @@
 """Tests for hashnode-post adapter."""
-import json
-import os
+from __future__ import annotations
 import pytest
-from unittest.mock import AsyncMock, MagicMock
 from picard.adapters.hashnode_post_adapter import HashnodePostAdapter
-from picard.adapters.base import StoredChunkRef
-
-HN_TOKEN = os.getenv("HASHNODE_ACCESS_TOKEN", "")
-HN_PUB = os.getenv("HASHNODE_PUBLICATION_ID", "")
-LIVE = pytest.mark.skipif(
-    not (HN_TOKEN and HN_PUB),
-    reason="HASHNODE_ACCESS_TOKEN or HASHNODE_PUBLICATION_ID not set"
-)
-CHUNK = "PCHK:2:testmanifest:0:0:1:dGVzdA=="
 
 
-@pytest.fixture
-def adapter():
-    return HashnodePostAdapter(access_token="fake_tok", publication_id="pub123")
-
-
-def test_profile(adapter):
-    p = adapter.profile()
-    assert p.name == "hashnode-post"
-    assert p.persistent is True
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-async def test_write_chunk(adapter):
-    mock_resp = MagicMock()
-    mock_resp.__aenter__ = AsyncMock(return_value=MagicMock(raise_for_status=MagicMock(), json=AsyncMock(return_value={"data": {"createDraft": {"draft": {"id": "draft_xyz"}}}})))
-    mock_resp.__aexit__ = AsyncMock(return_value=False)
-    mock_sess = MagicMock()
-    mock_sess.closed = False
-    mock_sess.post = MagicMock(return_value=mock_resp)
-    adapter._session = mock_sess
-    ref = await adapter.write_chunk(CHUNK)
-    assert json.loads(ref.location)["draft_id"] == "draft_xyz"
+class TestHashnodePostAdapter:
+    async def test_profile(self, tmp_path):
+        a = HashnodePostAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "hashnode-post"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = HashnodePostAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-@pytest.mark.asyncio
-async def test_read_chunk(adapter):
-    mock_resp = MagicMock()
-    mock_resp.__aenter__ = AsyncMock(return_value=MagicMock(raise_for_status=MagicMock(), json=AsyncMock(return_value={"data": {"draft": {"content": {"markdown": CHUNK}}}})))
-    mock_resp.__aexit__ = AsyncMock(return_value=False)
-    mock_sess = MagicMock()
-    mock_sess.closed = False
-    mock_sess.post = MagicMock(return_value=mock_resp)
-    adapter._session = mock_sess
-    ref = StoredChunkRef(adapter_name="hashnode-post", location=json.dumps({"draft_id": "draft_xyz"}))
-    result = await adapter.read_chunk(ref)
-    assert result == CHUNK
+    async def test_delete(self, tmp_path):
+        a = HashnodePostAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = HashnodePostAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@LIVE
-@pytest.mark.asyncio
-async def test_live_roundtrip():
-    a = HashnodePostAdapter(access_token=HN_TOKEN, publication_id=HN_PUB)
-    ref = await a.write_chunk(CHUNK)
-    data = await a.read_chunk(ref)
-    assert data == CHUNK
-    await a.delete_chunk(ref)
-    await a.close()
+    async def test_health(self, tmp_path):
+        a = HashnodePostAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

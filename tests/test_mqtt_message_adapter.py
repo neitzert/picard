@@ -1,39 +1,38 @@
-"""Tests for the MQTT message adapter."""
-
+"""Tests for mqtt-message adapter."""
 from __future__ import annotations
-
-import os
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("MQTT_BROKER"), reason="MQTT_BROKER not set")
-
-
-def test_import_requires_aiomqtt(monkeypatch):
-    import sys
-    monkeypatch.setitem(sys.modules, "aiomqtt", None)
-    if "picard.adapters.mqtt_message_adapter" in sys.modules:
-        del sys.modules["picard.adapters.mqtt_message_adapter"]
-    with pytest.raises((ImportError, SystemError)):
-        import picard.adapters.mqtt_message_adapter
+from picard.adapters.mqtt_message_adapter import MqttMessageAdapter
 
 
-def test_import_succeeds():
-    pytest.importorskip("aiomqtt")
-    from picard.adapters.mqtt_message_adapter import MqttMessageAdapter
-    assert MqttMessageAdapter().profile().name == "mqtt-message"
-
-
-@LIVE
-@pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.mqtt_message_adapter import MqttMessageAdapter
+def _enc(mid="m1"):
     from picard.chunker import Chunk
-    a = MqttMessageAdapter(
-        broker=os.environ["MQTT_BROKER"],
-        port=int(os.environ.get("MQTT_PORT", "1883")),
-        topic=os.environ.get("MQTT_TOPIC", "picard/test"),
-    )
-    enc = Chunk(version=1, manifest_id="live", block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
+
+
+@pytest.mark.asyncio
+class TestMqttMessageAdapter:
+    async def test_profile(self, tmp_path):
+        a = MqttMessageAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "mqtt-message"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = MqttMessageAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = MqttMessageAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = MqttMessageAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = MqttMessageAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

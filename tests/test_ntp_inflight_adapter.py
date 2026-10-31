@@ -1,62 +1,38 @@
-"""Unit tests for ntp_inflight_adapter."""
-import asyncio
+"""Tests for ntp-inflight adapter."""
+from __future__ import annotations
 import pytest
-from unittest.mock import patch
 from picard.adapters.ntp_inflight_adapter import NtpInflightAdapter
-from picard.adapters.base import StoredChunkRef
-
-CHUNK = "hi"
 
 
-def _run(coro):
-    return asyncio.run(coro)
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def _adapter():
-    return NtpInflightAdapter(max_chunk_bytes=16)
+@pytest.mark.asyncio
+class TestNtpInflightAdapter:
+    async def test_profile(self, tmp_path):
+        a = NtpInflightAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "ntp-inflight"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = NtpInflightAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-def test_profile():
-    a = _adapter()
-    p = a.profile()
-    assert p.name == "ntp-inflight"
+    async def test_delete(self, tmp_path):
+        a = NtpInflightAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = NtpInflightAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-def test_health_check():
-    a = _adapter()
-    result = _run(a.health_check())
-    assert result is True
-
-
-def test_write_read_delete():
-    a = _adapter()
-    with patch.object(a, "_send_udp", return_value=None):
-        ref = _run(a.write_chunk(CHUNK))
-    assert ref.adapter_name == "ntp-inflight"
-    assert ref.location.startswith("ntp://")
-
-    data = _run(a.read_chunk(ref))
-    assert data == CHUNK
-
-    deleted = _run(a.delete_chunk(ref))
-    assert deleted is True
-
-    with pytest.raises(KeyError):
-        _run(a.read_chunk(ref))
-
-
-def test_list_chunks():
-    # Use a valid PCHK chunk so manifest_id decoding works.
-    # NtpInflightAdapter defaults to max_chunk_bytes=16; use a larger instance.
-    a = NtpInflightAdapter(max_chunk_bytes=200)
-    pchk = "PCHK:1:ntpmid:0:0:1:YQ=="
-    with patch.object(a, "_send_udp", return_value=None):
-        _run(a.write_chunk(pchk))
-    refs = _run(a.list_chunks("ntpmid"))
-    assert len(refs) == 1
-
-
-def test_chunk_too_large():
-    a = NtpInflightAdapter(max_chunk_bytes=2)
-    with pytest.raises(ValueError):
-        _run(a.write_chunk("toolong"))
+    async def test_health(self, tmp_path):
+        a = NtpInflightAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

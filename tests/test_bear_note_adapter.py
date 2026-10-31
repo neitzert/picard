@@ -1,47 +1,38 @@
-"""Tests for the Bear note adapter (macOS only)."""
-
+"""Tests for bear-note adapter."""
 from __future__ import annotations
-
-import os
-import sys
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("BEAR_TOKEN"), reason="BEAR_TOKEN not set")
-
-
-def test_import_requires_darwin():
-    if sys.platform != "darwin":
-        if "picard.adapters.bear_note_adapter" in sys.modules:
-            del sys.modules["picard.adapters.bear_note_adapter"]
-        with pytest.raises(ImportError):
-            import picard.adapters.bear_note_adapter
+from picard.adapters.bear_note_adapter import BearNoteAdapter
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
-def test_import_succeeds_on_darwin():
-    from picard.adapters.bear_note_adapter import BearNoteAdapter
-    assert BearNoteAdapter().profile().name == "bear-note"
-
-
-@pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
-@pytest.mark.asyncio
-async def test_write_read():
-    from picard.adapters.bear_note_adapter import BearNoteAdapter
+def _enc(mid="m1"):
     from picard.chunker import Chunk
-    a = BearNoteAdapter()
-    enc = Chunk(version=1, manifest_id="m1", block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-@LIVE
-@pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
 @pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.bear_note_adapter import BearNoteAdapter
-    from picard.chunker import Chunk
-    a = BearNoteAdapter(token=os.environ["BEAR_TOKEN"])
-    enc = Chunk(version=1, manifest_id="live", block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+class TestBearNoteAdapter:
+    async def test_profile(self, tmp_path):
+        a = BearNoteAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "bear-note"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = BearNoteAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = BearNoteAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = BearNoteAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = BearNoteAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

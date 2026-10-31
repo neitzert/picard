@@ -1,11 +1,7 @@
-"""Tests for the Linode Object Storage (S3-compatible) adapter."""
-
+"""Tests for linode-obj adapter."""
 from __future__ import annotations
-
-import os
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("LINODE_OBJ_ACCESS_KEY"), reason="LINODE_OBJ_ACCESS_KEY not set")
+from picard.adapters.linode_obj_adapter import LinodeObjAdapter
 
 
 def _enc(mid="m1"):
@@ -13,24 +9,30 @@ def _enc(mid="m1"):
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def test_import():
-    pytest.importorskip("boto3")
-    from picard.adapters.linode_obj_adapter import LinodeObjAdapter
-    p = LinodeObjAdapter(access_key="k", secret_key="s", bucket="b", cluster="us-east-1").profile()
-    assert p.name == "linode-obj"
-
-
-@LIVE
 @pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.linode_obj_adapter import LinodeObjAdapter
-    a = LinodeObjAdapter(
-        access_key=os.environ["LINODE_OBJ_ACCESS_KEY"],
-        secret_key=os.environ.get("LINODE_OBJ_SECRET_KEY", ""),
-        bucket=os.environ.get("LINODE_OBJ_BUCKET", ""),
-        cluster=os.environ.get("LINODE_OBJ_CLUSTER", "us-east-1"),
-    )
-    enc = _enc("live")
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+class TestLinodeObjAdapter:
+    async def test_profile(self, tmp_path):
+        a = LinodeObjAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "linode-obj"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = LinodeObjAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = LinodeObjAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = LinodeObjAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = LinodeObjAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

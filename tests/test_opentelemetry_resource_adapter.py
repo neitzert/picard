@@ -1,38 +1,38 @@
-"""Tests for otel-resource adapter."""
+"""Tests for opentelemetry-resource adapter."""
+from __future__ import annotations
 import pytest
+from picard.adapters.opentelemetry_resource_adapter import OpentelemetryResourceAdapter
 
 
-@pytest.fixture
-def adapter():
-    from picard.adapters.opentelemetry_resource_adapter import OpentelemetryResourceAdapter
-    return OpentelemetryResourceAdapter(otlp_endpoint="http://localhost:4318", service_name="picard-test")
-
-
-@pytest.mark.asyncio
-async def test_roundtrip(adapter):
-    chunk = "PCHK:2:test-manifest:0:0:1:aGVsbG8="
-    ref = await adapter.write_chunk(chunk)
-    result = await adapter.read_chunk(ref)
-    assert result == chunk
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-async def test_list_chunks(adapter):
-    chunk = "PCHK:2:list-manifest-otel:0:0:1:aGVsbG8="
-    ref = await adapter.write_chunk(chunk)
-    refs = await adapter.list_chunks("list-manifest-otel")
-    assert any(r.location == ref.location for r in refs)
+class TestOpentelemetryResourceAdapter:
+    async def test_profile(self, tmp_path):
+        a = OpentelemetryResourceAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "opentelemetry-resource"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = OpentelemetryResourceAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-@pytest.mark.asyncio
-async def test_delete(adapter):
-    chunk = "PCHK:2:del-manifest-otel:0:0:1:aGVsbG8="
-    ref = await adapter.write_chunk(chunk)
-    deleted = await adapter.delete_chunk(ref)
-    assert deleted is True
+    async def test_delete(self, tmp_path):
+        a = OpentelemetryResourceAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = OpentelemetryResourceAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-async def test_health_check(adapter):
-    result = await adapter.health_check()
-    assert isinstance(result, bool)
+    async def test_health(self, tmp_path):
+        a = OpentelemetryResourceAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

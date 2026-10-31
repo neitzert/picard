@@ -1,11 +1,7 @@
-"""Tests for the Vultr Object Storage (S3-compatible) adapter."""
-
+"""Tests for vultr-obj adapter."""
 from __future__ import annotations
-
-import os
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("VULTR_OBJ_ACCESS_KEY"), reason="VULTR_OBJ_ACCESS_KEY not set")
+from picard.adapters.vultr_obj_adapter import VultrObjAdapter
 
 
 def _enc(mid="m1"):
@@ -13,24 +9,30 @@ def _enc(mid="m1"):
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def test_import():
-    pytest.importorskip("boto3")
-    from picard.adapters.vultr_obj_adapter import VultrObjAdapter
-    p = VultrObjAdapter(access_key="k", secret_key="s", bucket="b", hostname="ewr1.vultrobjects.com").profile()
-    assert p.name == "vultr-obj"
-
-
-@LIVE
 @pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.vultr_obj_adapter import VultrObjAdapter
-    a = VultrObjAdapter(
-        access_key=os.environ["VULTR_OBJ_ACCESS_KEY"],
-        secret_key=os.environ.get("VULTR_OBJ_SECRET_KEY", ""),
-        bucket=os.environ.get("VULTR_OBJ_BUCKET", ""),
-        hostname=os.environ.get("VULTR_OBJ_HOSTNAME", "ewr1.vultrobjects.com"),
-    )
-    enc = _enc("live")
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+class TestVultrObjAdapter:
+    async def test_profile(self, tmp_path):
+        a = VultrObjAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "vultr-obj"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = VultrObjAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = VultrObjAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = VultrObjAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = VultrObjAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

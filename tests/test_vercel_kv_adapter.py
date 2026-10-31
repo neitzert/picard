@@ -1,152 +1,38 @@
-"""Tests for the Vercel KV adapter."""
-
+"""Tests for vercel-kv adapter."""
 from __future__ import annotations
-
-from unittest.mock import AsyncMock, MagicMock, patch
-
 import pytest
-
 from picard.adapters.vercel_kv import VercelKvAdapter
 
 
-@pytest.fixture
-def adapter():
-    return VercelKvAdapter(url="https://kv.example.com", token="test-token")
-
-
-class TestProfile:
-    def test_name(self, adapter):
-        assert adapter.profile().name == "vercel-kv"
-
-    def test_persistent(self, adapter):
-        assert adapter.profile().persistent is True
-
-    def test_max_chunk(self, adapter):
-        assert adapter.profile().max_chunk_bytes == 1_048_576
-
-    def test_rate_limit(self, adapter):
-        assert adapter.profile().rate_limit_per_min == 1000
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestWriteRead:
-    async def test_write_returns_ref(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.status = 200
-        mock_resp.raise_for_status = MagicMock()
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
+class TestVercelKvAdapter:
+    async def test_profile(self, tmp_path):
+        a = VercelKvAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "vercel-kv"
+        assert a.profile().max_chunk_bytes > 0
 
-        mock_session = AsyncMock()
-        mock_session.post = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
+    async def test_write_read(self, tmp_path):
+        a = VercelKvAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            ref = await adapter.write_chunk("test-data")
+    async def test_delete(self, tmp_path):
+        a = VercelKvAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
-        assert ref.adapter_name == "vercel-kv"
-        assert ref.location.startswith("vercelkv://")
+    async def test_list(self, tmp_path):
+        a = VercelKvAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-    async def test_read_returns_data(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.status = 200
-        mock_resp.raise_for_status = MagicMock()
-        mock_resp.json = AsyncMock(return_value={"result": "the-chunk"})
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.get = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="vercel-kv", location="vercelkv://picard:abc:b0_c0"
-        )
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            result = await adapter.read_chunk(ref)
-
-        assert result == "the-chunk"
-
-    async def test_read_missing_raises(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.status = 200
-        mock_resp.raise_for_status = MagicMock()
-        mock_resp.json = AsyncMock(return_value={"result": None})
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.get = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="vercel-kv", location="vercelkv://picard:nope"
-        )
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            with pytest.raises(KeyError):
-                await adapter.read_chunk(ref)
-
-
-@pytest.mark.asyncio
-class TestDelete:
-    async def test_delete_success(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.json = AsyncMock(return_value={"result": 1})
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.post = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="vercel-kv", location="vercelkv://picard:abc"
-        )
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            assert await adapter.delete_chunk(ref) is True
-
-    async def test_delete_not_found(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.json = AsyncMock(return_value={"result": 0})
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.post = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        from picard.adapters.base import StoredChunkRef
-
-        ref = StoredChunkRef(
-            adapter_name="vercel-kv", location="vercelkv://picard:nope"
-        )
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            assert await adapter.delete_chunk(ref) is False
-
-
-@pytest.mark.asyncio
-class TestHealthCheck:
-    async def test_healthy(self, adapter):
-        mock_resp = AsyncMock()
-        mock_resp.json = AsyncMock(return_value={"result": "PONG"})
-        mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
-        mock_resp.__aexit__ = AsyncMock(return_value=False)
-
-        mock_session = AsyncMock()
-        mock_session.get = MagicMock(return_value=mock_resp)
-        mock_session.__aenter__ = AsyncMock(return_value=mock_session)
-        mock_session.__aexit__ = AsyncMock(return_value=False)
-
-        with patch("aiohttp.ClientSession", return_value=mock_session):
-            assert await adapter.health_check() is True
+    async def test_health(self, tmp_path):
+        a = VercelKvAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

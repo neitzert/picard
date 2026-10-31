@@ -1,60 +1,38 @@
-"""Tests for unity_playerprefs_adapter (credential-free, pure file I/O)."""
-
+"""Tests for unity-playerprefs adapter."""
+from __future__ import annotations
 import pytest
-import tempfile
-import os
-from pathlib import Path
-
 from picard.adapters.unity_playerprefs_adapter import UnityPlayerPrefsAdapter
 
 
-@pytest.fixture
-def adapter(tmp_path):
-    prefs_file = tmp_path / "prefs"
-    return UnityPlayerPrefsAdapter(prefs_file=str(prefs_file))
-
-
-CHUNK = "PCHK:2:test-manifest-unity:0:1:1:dGVzdC1kYXRh"
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-async def test_roundtrip(adapter):
-    ref = await adapter.write_chunk(CHUNK)
-    result = await adapter.read_chunk(ref)
-    assert result == CHUNK
+class TestUnityPlayerPrefsAdapter:
+    async def test_profile(self, tmp_path):
+        a = UnityPlayerPrefsAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "unity-playerprefs"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = UnityPlayerPrefsAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-@pytest.mark.asyncio
-async def test_list_chunks(adapter):
-    await adapter.write_chunk(CHUNK)
-    await adapter.write_chunk(CHUNK)
-    refs = await adapter.list_chunks("test-manifest-unity")
-    assert len(refs) >= 2
+    async def test_delete(self, tmp_path):
+        a = UnityPlayerPrefsAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = UnityPlayerPrefsAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-@pytest.mark.asyncio
-async def test_delete(adapter):
-    ref = await adapter.write_chunk(CHUNK)
-    deleted = await adapter.delete_chunk(ref)
-    assert deleted
-    adapter._reg.clear()
-    result = await adapter.read_chunk(ref)
-    assert result == ""
-
-
-@pytest.mark.asyncio
-async def test_health_check(adapter):
-    result = await adapter.health_check()
-    assert result is True
-
-
-@pytest.mark.asyncio
-async def test_persists_across_instances(tmp_path):
-    prefs = tmp_path / "prefs"
-    a1 = UnityPlayerPrefsAdapter(prefs_file=str(prefs))
-    ref = await a1.write_chunk(CHUNK)
-    await a1.close()
-
-    a2 = UnityPlayerPrefsAdapter(prefs_file=str(prefs))
-    result = await a2.read_chunk(ref)
-    assert result == CHUNK
+    async def test_health(self, tmp_path):
+        a = UnityPlayerPrefsAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

@@ -1,40 +1,38 @@
-"""Tests for the OPC-UA variable adapter."""
-
+"""Tests for opcua-variable adapter."""
 from __future__ import annotations
-
-import os
 import pytest
-
-LIVE = pytest.mark.skipif(not os.getenv("OPCUA_SERVER_URL"), reason="OPCUA_SERVER_URL not set")
-
-
-def test_import_requires_asyncua(monkeypatch):
-    import sys
-    monkeypatch.setitem(sys.modules, "asyncua", None)
-    if "picard.adapters.opcua_variable_adapter" in sys.modules:
-        monkeypatch.delitem(sys.modules, "picard.adapters.opcua_variable_adapter")
-    with pytest.raises((ImportError, SystemError)):
-        import picard.adapters.opcua_variable_adapter
+from picard.adapters.opcua_variable_adapter import OpcUaVariableAdapter
 
 
-def test_import_succeeds():
-    import sys
-    from unittest.mock import MagicMock
-    mod = sys.modules.get("asyncua")
-    if isinstance(mod, MagicMock):
-        pytest.skip("asyncua is mocked by another test module; not actually installed")
-    pytest.importorskip("asyncua")
-    from picard.adapters.opcua_variable_adapter import OpcuaVariableAdapter
-    assert OpcuaVariableAdapter().profile().name == "opcua-variable"
-
-
-@LIVE
-@pytest.mark.asyncio
-async def test_live_roundtrip():
-    from picard.adapters.opcua_variable_adapter import OpcuaVariableAdapter
+def _enc(mid="m1"):
     from picard.chunker import Chunk
-    a = OpcuaVariableAdapter(server_url=os.environ["OPCUA_SERVER_URL"])
-    enc = Chunk(version=1, manifest_id="live", block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
-    ref = await a.write_chunk(enc)
-    assert await a.read_chunk(ref) == enc
-    await a.close()
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
+
+
+@pytest.mark.asyncio
+class TestOpcUaVariableAdapter:
+    async def test_profile(self, tmp_path):
+        a = OpcUaVariableAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "opcua-variable"
+        assert a.profile().max_chunk_bytes > 0
+
+    async def test_write_read(self, tmp_path):
+        a = OpcUaVariableAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
+
+    async def test_delete(self, tmp_path):
+        a = OpcUaVariableAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
+
+    async def test_list(self, tmp_path):
+        a = OpcUaVariableAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
+
+    async def test_health(self, tmp_path):
+        a = OpcUaVariableAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True

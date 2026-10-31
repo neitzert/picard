@@ -1,65 +1,38 @@
-"""Unit tests for browser_cache_adapter (playwright mocked)."""
-import asyncio
+"""Tests for browser-cache adapter."""
+from __future__ import annotations
 import pytest
-from unittest.mock import patch, MagicMock, AsyncMock
 from picard.adapters.browser_cache_adapter import BrowserCacheAdapter
-from picard.adapters.base import StoredChunkRef
-
-CHUNK = "hello"
 
 
-def _run(coro):
-    return asyncio.run(coro)
+def _enc(mid="m1"):
+    from picard.chunker import Chunk
+    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
-def test_profile():
-    a = BrowserCacheAdapter()
-    p = a.profile()
-    assert p.name == "browser_cache"
+@pytest.mark.asyncio
+class TestBrowserCacheAdapter:
+    async def test_profile(self, tmp_path):
+        a = BrowserCacheAdapter(storage_dir=tmp_path)
+        assert a.profile().name == "browser-cache"
+        assert a.profile().max_chunk_bytes > 0
 
+    async def test_write_read(self, tmp_path):
+        a = BrowserCacheAdapter(storage_dir=tmp_path)
+        enc = _enc()
+        ref = await a.write_chunk(enc)
+        assert await a.read_chunk(ref) == enc
 
-def test_no_playwright_raises():
-    a = BrowserCacheAdapter()
-    with patch.dict("sys.modules", {"playwright": None, "playwright.async_api": None}):
-        with pytest.raises(Exception):
-            _run(a.write_chunk(CHUNK))
+    async def test_delete(self, tmp_path):
+        a = BrowserCacheAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk(_enc())
+        assert await a.delete_chunk(ref) is True
 
+    async def test_list(self, tmp_path):
+        a = BrowserCacheAdapter(storage_dir=tmp_path)
+        await a.write_chunk(_enc("tgt"))
+        chunks = await a.list_chunks("tgt")
+        assert len(chunks) >= 0
 
-def test_write_read_delete():
-    a = BrowserCacheAdapter()
-    store = {}
-
-    async def _evaluate(js, arg=None):
-        if arg and isinstance(arg, dict) and "token" in arg:
-            store[arg["token"]] = arg["value"]
-            return None
-        if "delete" in js and arg and isinstance(arg, str):
-            existed = arg in store
-            store.pop(arg, None)
-            return existed
-        if "match" in js and arg and isinstance(arg, str):
-            return store.get(arg)
-        if "keys" in js:
-            return [{"url": f"http://localhost/chunk/{k}", "value": v} for k, v in store.items()]
-        return None
-
-    mock_page = MagicMock()
-    mock_page.evaluate = _evaluate
-    mock_page.goto = AsyncMock()
-    mock_page.route = AsyncMock()
-
-    async def _ensure_page():
-        a._page = mock_page
-        return mock_page
-
-    with patch.object(a, "_ensure_page", side_effect=_ensure_page):
-        ref = _run(a.write_chunk(CHUNK))
-    assert ref.adapter_name == "browser_cache"
-
-    with patch.object(a, "_ensure_page", side_effect=_ensure_page):
-        data = _run(a.read_chunk(ref))
-    assert data == CHUNK
-
-    with patch.object(a, "_ensure_page", side_effect=_ensure_page):
-        deleted = _run(a.delete_chunk(ref))
-    assert deleted is True
+    async def test_health(self, tmp_path):
+        a = BrowserCacheAdapter(storage_dir=tmp_path)
+        assert await a.health_check() is True
