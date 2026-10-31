@@ -43,10 +43,15 @@ class OggVorbisAdapter(Adapter):
             tags={"requires": "mutagen", "substrate": "ogg-vorbis-comment", "format": "ogg"},
         )
 
+    @staticmethod
+    def _write_minimal_ogg(path: Path) -> None:
+        import numpy as np
+        import soundfile as sf
+        sf.write(str(path), np.zeros((100,), dtype=np.float32), 44100, format="OGG", subtype="VORBIS")
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _write():
             try:
-                from mutagen.ogg import OggFileType
                 from mutagen.oggvorbis import OggVorbis
             except ImportError as e:
                 raise ImportError("mutagen required: pip install mutagen") from e
@@ -57,9 +62,10 @@ class OggVorbisAdapter(Adapter):
             except (ValueError, Exception):
                 fid = uuid.uuid4().hex
             path = self._dir / f"{fid}.ogg"
-            audio = OggVorbis()
+            OggVorbisAdapter._write_minimal_ogg(path)
+            audio = OggVorbis(str(path))
             audio[_TAG_KEY] = [encoded_chunk]
-            audio.save(str(path))
+            audio.save()
             return path
 
         path = await asyncio.to_thread(_write)

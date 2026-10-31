@@ -4,8 +4,6 @@ Carrier files live in ~/.picard/stego/svg-comment/.
 """
 from __future__ import annotations
 
-import json
-import os
 import uuid
 from pathlib import Path
 from typing import Sequence
@@ -13,8 +11,8 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "svg-comment"
-_STORE = Path.home() / ".picard" / "stego" / "svg-comment"
-_SVG_TEMPLATE = '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"><!-- {chunk} --></svg>\n'
+_DEFAULT_STORE = Path.home() / ".picard" / "stego" / "svg-comment"
+_SVG_TEMPLATE = '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"><!-- PICARD:{chunk} --></svg>\n'
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:
@@ -29,6 +27,9 @@ def _manifest_id_from_chunk(encoded_chunk: str) -> str:
 
 class SvgCommentAdapter(Adapter):
 
+    def __init__(self, output_dir: "str | Path | None" = None) -> None:
+        self._store = Path(output_dir) if output_dir is not None else _DEFAULT_STORE
+
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
@@ -41,38 +42,38 @@ class SvgCommentAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
         chunk_id = uuid.uuid4().hex
-        _STORE.mkdir(parents=True, exist_ok=True)
-        path = _STORE / f"{manifest_id}_{chunk_id}.svg"
+        self._store.mkdir(parents=True, exist_ok=True)
+        path = self._store / f"{manifest_id}_{chunk_id}.svg"
         path.write_text(_SVG_TEMPLATE.format(chunk=encoded_chunk), encoding="utf-8")
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
+        return StoredChunkRef(adapter_name=_NAME, location=f"svgcmt://{path}")
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        content = Path(loc["path"]).read_text(encoding="utf-8")
-        start = content.index("<!-- ") + 5
-        end = content.index(" -->")
+        path = Path(ref.location.removeprefix("svgcmt://"))
+        content = path.read_text(encoding="utf-8")
+        prefix = "<!-- PICARD:"
+        start = content.index(prefix) + len(prefix)
+        end = content.index(" -->", start)
         return content[start:end]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        p = Path(loc["path"])
-        if p.exists():
+        p = Path(ref.location.removeprefix("svgcmt://"))
+        try:
             p.unlink()
             return True
-        return False
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not _STORE.exists():
+        if not self._store.exists():
             return []
-        refs = []
-        for f in _STORE.glob(f"{manifest_id}_*.svg"):
-            chunk_id = f.stem.split("_", 1)[-1]
-            refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_NAME, location=f"svgcmt://{f}")
+            for f in self._store.glob(f"{manifest_id}_*.svg")
+        ]
 
     async def health_check(self) -> bool:
         try:
-            _STORE.mkdir(parents=True, exist_ok=True)
+            self._store.mkdir(parents=True, exist_ok=True)
             return True
         except Exception:
             return False
