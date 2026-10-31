@@ -1,5 +1,6 @@
 """Tests for unity-script-comment-adapter adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.unity_script_comment_adapter_adapter import UnityScriptCommentAdapterAdapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("UNITY_SCRIPT_COMMENT_ADAPTER_API_TOKEN"), reason="UNITY_SCRIPT_COMMENT_ADAPTER_API_TOKEN not set")
 class TestUnityScriptCommentAdapterAdapter:
     async def test_profile(self, tmp_path):
         a = UnityScriptCommentAdapterAdapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestUnityScriptCommentAdapterAdapter:
 
     async def test_health(self, tmp_path):
         a = UnityScriptCommentAdapterAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

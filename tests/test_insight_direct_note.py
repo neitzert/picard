@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.insight_direct_note_adapter import InsightDirectNoteAdapter
 
-def test_insight_direct_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSIGHT_DIRECT_TOKEN"), reason="INSIGHT_DIRECT_TOKEN not set")
+
+def test_insight_direct_note_round_trip():
     async def _run():
-        a = InsightDirectNoteAdapter(storage_dir=tmp_path)
+        a = InsightDirectNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "insight-direct-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_insight_direct_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_insight_direct_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSIGHT_DIRECT_TOKEN"), reason="INSIGHT_DIRECT_TOKEN not set")
+
+def test_insight_direct_note_health():
     async def _run():
-        a = InsightDirectNoteAdapter(storage_dir=tmp_path)
+        a = InsightDirectNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

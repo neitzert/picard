@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ditto_music_note_adapter import DittoMusicNoteAdapter
 
 
-def test_ditto_music_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DITTO_MUSIC_TOKEN"), reason="DITTO_MUSIC_TOKEN not set")
+
+
+def test_ditto_music_note_round_trip():
     async def _run():
-        a = DittoMusicNoteAdapter(storage_dir=tmp_path)
+        a = DittoMusicNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ditto-music-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_ditto_music_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_ditto_music_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DITTO_MUSIC_TOKEN"), reason="DITTO_MUSIC_TOKEN not set")
+
+
+def test_ditto_music_note_health():
     async def _run():
-        a = DittoMusicNoteAdapter(storage_dir=tmp_path)
+        a = DittoMusicNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

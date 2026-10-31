@@ -1,5 +1,6 @@
 """Tests for matrix-message adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.matrix_message_adapter import MatrixMessageAdapter
 
@@ -12,27 +13,27 @@ def _enc(mid="m1"):
 @pytest.mark.asyncio
 class TestMatrixMessageAdapter:
     async def test_profile(self, tmp_path):
-        a = MatrixMessageAdapter(storage_dir=tmp_path)
+        a = MatrixMessageAdapter()
         assert a.profile().name == "matrix-message"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):
-        a = MatrixMessageAdapter(storage_dir=tmp_path)
+        a = MatrixMessageAdapter()
         enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_delete(self, tmp_path):
-        a = MatrixMessageAdapter(storage_dir=tmp_path)
+        a = MatrixMessageAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self, tmp_path):
-        a = MatrixMessageAdapter(storage_dir=tmp_path)
+        a = MatrixMessageAdapter()
         await a.write_chunk(_enc("tgt"))
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
     async def test_health(self, tmp_path):
-        a = MatrixMessageAdapter(storage_dir=tmp_path)
+        a = MatrixMessageAdapter()
         assert await a.health_check() is True

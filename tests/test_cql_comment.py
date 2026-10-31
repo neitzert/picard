@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.cql_comment_adapter import CqlCommentAdapter
 
-def test_cql_comment_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CQL_COMMENT_API_TOKEN"), reason="CQL_COMMENT_API_TOKEN not set")
+
+def test_cql_comment_round_trip():
     async def _run():
-        a = CqlCommentAdapter(storage_dir=tmp_path)
+        a = CqlCommentAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "cql-comment"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_cql_comment_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_cql_comment_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CQL_COMMENT_API_TOKEN"), reason="CQL_COMMENT_API_TOKEN not set")
+
+def test_cql_comment_health():
     async def _run():
-        a = CqlCommentAdapter(storage_dir=tmp_path)
+        a = CqlCommentAdapter()
         assert await a.health_check()
     asyncio.run(_run())

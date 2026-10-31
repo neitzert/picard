@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.bizzabo_note_adapter import BizzaboNoteAdapter
 
-def test_bizzabo_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIZZABO_TOKEN"), reason="BIZZABO_TOKEN not set")
+
+def test_bizzabo_note_round_trip():
     async def _run():
-        a = BizzaboNoteAdapter(storage_dir=tmp_path)
+        a = BizzaboNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "bizzabo-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_bizzabo_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_bizzabo_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIZZABO_TOKEN"), reason="BIZZABO_TOKEN not set")
+
+def test_bizzabo_note_health():
     async def _run():
-        a = BizzaboNoteAdapter(storage_dir=tmp_path)
+        a = BizzaboNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

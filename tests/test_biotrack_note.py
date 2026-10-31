@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.biotrack_note_adapter import BiotrackNoteAdapter
 
 
-def test_biotrack_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIOTRACK_TOKEN"), reason="BIOTRACK_TOKEN not set")
+
+
+def test_biotrack_note_round_trip():
     async def _run():
-        a = BiotrackNoteAdapter(storage_dir=tmp_path)
+        a = BiotrackNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "biotrack-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_biotrack_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_biotrack_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIOTRACK_TOKEN"), reason="BIOTRACK_TOKEN not set")
+
+
+def test_biotrack_note_health():
     async def _run():
-        a = BiotrackNoteAdapter(storage_dir=tmp_path)
+        a = BiotrackNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

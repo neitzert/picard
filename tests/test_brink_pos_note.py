@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.brink_pos_note_adapter import BrinkPosNoteAdapter
 
 
-def test_brink_pos_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BRINK_POS_TOKEN"), reason="BRINK_POS_TOKEN not set")
+
+
+def test_brink_pos_note_round_trip():
     async def _run():
-        a = BrinkPosNoteAdapter(storage_dir=tmp_path)
+        a = BrinkPosNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "brink-pos-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_brink_pos_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_brink_pos_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BRINK_POS_TOKEN"), reason="BRINK_POS_TOKEN not set")
+
+
+def test_brink_pos_note_health():
     async def _run():
-        a = BrinkPosNoteAdapter(storage_dir=tmp_path)
+        a = BrinkPosNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

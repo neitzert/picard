@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.neon_db_note_adapter import NeonDbNoteAdapter
 
 
-def test_neon_db_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("NEON_DB_TOKEN"), reason="NEON_DB_TOKEN not set")
+
+
+def test_neon_db_note_round_trip():
     async def _run():
-        a = NeonDbNoteAdapter(storage_dir=tmp_path)
+        a = NeonDbNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "neon-db-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_neon_db_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_neon_db_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("NEON_DB_TOKEN"), reason="NEON_DB_TOKEN not set")
+
+
+def test_neon_db_note_health():
     async def _run():
-        a = NeonDbNoteAdapter(storage_dir=tmp_path)
+        a = NeonDbNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

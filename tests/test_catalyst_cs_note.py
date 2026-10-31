@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.catalyst_cs_note_adapter import CatalystCsNoteAdapter
 
-def test_catalyst_cs_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CATALYST_CS_TOKEN"), reason="CATALYST_CS_TOKEN not set")
+
+def test_catalyst_cs_note_round_trip():
     async def _run():
-        a = CatalystCsNoteAdapter(storage_dir=tmp_path)
+        a = CatalystCsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "catalyst-cs-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_catalyst_cs_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_catalyst_cs_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CATALYST_CS_TOKEN"), reason="CATALYST_CS_TOKEN not set")
+
+def test_catalyst_cs_note_health():
     async def _run():
-        a = CatalystCsNoteAdapter(storage_dir=tmp_path)
+        a = CatalystCsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.talend_catalog_note_adapter import TalendCatalogNoteAdapter
 
-def test_talend_catalog_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("TALEND_CATALOG_TOKEN"), reason="TALEND_CATALOG_TOKEN not set")
+
+def test_talend_catalog_note_round_trip():
     async def _run():
-        a = TalendCatalogNoteAdapter(storage_dir=tmp_path)
+        a = TalendCatalogNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "talend-catalog-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_talend_catalog_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_talend_catalog_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("TALEND_CATALOG_TOKEN"), reason="TALEND_CATALOG_TOKEN not set")
+
+def test_talend_catalog_note_health():
     async def _run():
-        a = TalendCatalogNoteAdapter(storage_dir=tmp_path)
+        a = TalendCatalogNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

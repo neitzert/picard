@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.dns_caa_note_adapter import DnsCaaNoteAdapter
 
 
-def test_dns_caa_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DNS_CAA_TOKEN"), reason="DNS_CAA_TOKEN not set")
+
+
+def test_dns_caa_note_round_trip():
     async def _run():
-        a = DnsCaaNoteAdapter(storage_dir=tmp_path)
+        a = DnsCaaNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "dns-caa-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_dns_caa_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_dns_caa_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DNS_CAA_TOKEN"), reason="DNS_CAA_TOKEN not set")
+
+
+def test_dns_caa_note_health():
     async def _run():
-        a = DnsCaaNoteAdapter(storage_dir=tmp_path)
+        a = DnsCaaNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

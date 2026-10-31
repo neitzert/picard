@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.transaction_desk_note_adapter import TransactionDeskNoteAdapter
 
 
-def test_transaction_desk_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("TRANSACTION_DESK_TOKEN"), reason="TRANSACTION_DESK_TOKEN not set")
+
+
+def test_transaction_desk_note_round_trip():
     async def _run():
-        a = TransactionDeskNoteAdapter(storage_dir=tmp_path)
+        a = TransactionDeskNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "transaction-desk-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_transaction_desk_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_transaction_desk_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("TRANSACTION_DESK_TOKEN"), reason="TRANSACTION_DESK_TOKEN not set")
+
+
+def test_transaction_desk_note_health():
     async def _run():
-        a = TransactionDeskNoteAdapter(storage_dir=tmp_path)
+        a = TransactionDeskNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

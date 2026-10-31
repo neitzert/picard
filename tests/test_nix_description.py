@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.nix_description_adapter import NixDescriptionAdapter
 
 
-def test_nix_description_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("NIX_TOKEN"), reason="NIX_TOKEN not set")
+
+
+def test_nix_description_round_trip():
     async def _run():
-        a = NixDescriptionAdapter(storage_dir=tmp_path)
+        a = NixDescriptionAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "nix-description"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_nix_description_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_nix_description_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("NIX_TOKEN"), reason="NIX_TOKEN not set")
+
+
+def test_nix_description_health():
     async def _run():
-        a = NixDescriptionAdapter(storage_dir=tmp_path)
+        a = NixDescriptionAdapter()
         assert await a.health_check()
     asyncio.run(_run())

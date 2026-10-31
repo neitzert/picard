@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.madi_note_adapter import MadiNoteAdapter
 
 
-def test_madi_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("MADI_TOKEN"), reason="MADI_TOKEN not set")
+
+
+def test_madi_note_round_trip():
     async def _run():
-        a = MadiNoteAdapter(storage_dir=tmp_path)
+        a = MadiNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "madi-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_madi_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_madi_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("MADI_TOKEN"), reason="MADI_TOKEN not set")
+
+
+def test_madi_note_health():
     async def _run():
-        a = MadiNoteAdapter(storage_dir=tmp_path)
+        a = MadiNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

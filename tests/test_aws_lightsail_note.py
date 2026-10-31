@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.aws_lightsail_note_adapter import AwsLightsailNoteAdapter
 
-def test_aws_lightsail_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("AWS_LIGHTSAIL_TOKEN"), reason="AWS_LIGHTSAIL_TOKEN not set")
+
+def test_aws_lightsail_note_round_trip():
     async def _run():
-        a = AwsLightsailNoteAdapter(storage_dir=tmp_path)
+        a = AwsLightsailNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "aws-lightsail-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_aws_lightsail_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_aws_lightsail_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("AWS_LIGHTSAIL_TOKEN"), reason="AWS_LIGHTSAIL_TOKEN not set")
+
+def test_aws_lightsail_note_health():
     async def _run():
-        a = AwsLightsailNoteAdapter(storage_dir=tmp_path)
+        a = AwsLightsailNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

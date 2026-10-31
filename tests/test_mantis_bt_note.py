@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.mantis_bt_note_adapter import MantisBtNoteAdapter
 
-def test_mantis_bt_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("MANTIS_BT_TOKEN"), reason="MANTIS_BT_TOKEN not set")
+
+def test_mantis_bt_note_round_trip():
     async def _run():
-        a = MantisBtNoteAdapter(storage_dir=tmp_path)
+        a = MantisBtNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "mantis-bt-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_mantis_bt_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_mantis_bt_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("MANTIS_BT_TOKEN"), reason="MANTIS_BT_TOKEN not set")
+
+def test_mantis_bt_note_health():
     async def _run():
-        a = MantisBtNoteAdapter(storage_dir=tmp_path)
+        a = MantisBtNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.atom_summary_adapter import AtomSummaryAdapter
 
 
-def test_atom_summary_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ATOM_SUMMARY_TOKEN"), reason="ATOM_SUMMARY_TOKEN not set")
+
+
+def test_atom_summary_round_trip():
     async def _run():
-        a = AtomSummaryAdapter(storage_dir=tmp_path)
+        a = AtomSummaryAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "atom-summary"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_atom_summary_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_atom_summary_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ATOM_SUMMARY_TOKEN"), reason="ATOM_SUMMARY_TOKEN not set")
+
+
+def test_atom_summary_health():
     async def _run():
-        a = AtomSummaryAdapter(storage_dir=tmp_path)
+        a = AtomSummaryAdapter()
         assert await a.health_check()
     asyncio.run(_run())

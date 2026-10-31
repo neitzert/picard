@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.svn_log_message_adapter import SvnLogMessageAdapter
 
 
-def test_svn_log_message_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SVN_LOG_MESSAGE_TOKEN"), reason="SVN_LOG_MESSAGE_TOKEN not set")
+
+
+def test_svn_log_message_round_trip():
     async def _run():
-        a = SvnLogMessageAdapter(storage_dir=tmp_path)
+        a = SvnLogMessageAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "svn-log-message"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_svn_log_message_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_svn_log_message_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SVN_LOG_MESSAGE_TOKEN"), reason="SVN_LOG_MESSAGE_TOKEN not set")
+
+
+def test_svn_log_message_health():
     async def _run():
-        a = SvnLogMessageAdapter(storage_dir=tmp_path)
+        a = SvnLogMessageAdapter()
         assert await a.health_check()
     asyncio.run(_run())

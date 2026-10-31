@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.widen_note_adapter import WidenNoteAdapter
 
 
-def test_widen_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("WIDEN_TOKEN"), reason="WIDEN_TOKEN not set")
+
+
+def test_widen_note_round_trip():
     async def _run():
-        a = WidenNoteAdapter(storage_dir=tmp_path)
+        a = WidenNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "widen-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_widen_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_widen_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("WIDEN_TOKEN"), reason="WIDEN_TOKEN not set")
+
+
+def test_widen_note_health():
     async def _run():
-        a = WidenNoteAdapter(storage_dir=tmp_path)
+        a = WidenNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

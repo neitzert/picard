@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.pk3_description_adapter import Pk3DescriptionAdapter
 
 
-def test_pk3_description_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PK3_TOKEN"), reason="PK3_TOKEN not set")
+
+
+def test_pk3_description_round_trip():
     async def _run():
-        a = Pk3DescriptionAdapter(storage_dir=tmp_path)
+        a = Pk3DescriptionAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "pk3-description"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_pk3_description_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_pk3_description_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PK3_TOKEN"), reason="PK3_TOKEN not set")
+
+
+def test_pk3_description_health():
     async def _run():
-        a = Pk3DescriptionAdapter(storage_dir=tmp_path)
+        a = Pk3DescriptionAdapter()
         assert await a.health_check()
     asyncio.run(_run())

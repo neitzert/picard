@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.e57_note_adapter import E57NoteAdapter
 
 
-def test_e57_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("E57_TOKEN"), reason="E57_TOKEN not set")
+
+
+def test_e57_note_round_trip():
     async def _run():
-        a = E57NoteAdapter(storage_dir=tmp_path)
+        a = E57NoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "e57-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_e57_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_e57_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("E57_TOKEN"), reason="E57_TOKEN not set")
+
+
+def test_e57_note_health():
     async def _run():
-        a = E57NoteAdapter(storage_dir=tmp_path)
+        a = E57NoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

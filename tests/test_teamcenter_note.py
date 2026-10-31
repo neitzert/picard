@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.teamcenter_note_adapter import TeamcenterNoteAdapter
 
-def test_teamcenter_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("TEAMCENTER_TOKEN"), reason="TEAMCENTER_TOKEN not set")
+
+def test_teamcenter_note_round_trip():
     async def _run():
-        a = TeamcenterNoteAdapter(storage_dir=tmp_path)
+        a = TeamcenterNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "teamcenter-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_teamcenter_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_teamcenter_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("TEAMCENTER_TOKEN"), reason="TEAMCENTER_TOKEN not set")
+
+def test_teamcenter_note_health():
     async def _run():
-        a = TeamcenterNoteAdapter(storage_dir=tmp_path)
+        a = TeamcenterNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

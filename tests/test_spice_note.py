@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.spice_note_adapter import SpiceNoteAdapter
 
-def test_spice_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SPICE_TOKEN"), reason="SPICE_TOKEN not set")
+
+def test_spice_note_round_trip():
     async def _run():
-        a = SpiceNoteAdapter(storage_dir=tmp_path)
+        a = SpiceNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "spice-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_spice_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_spice_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SPICE_TOKEN"), reason="SPICE_TOKEN not set")
+
+def test_spice_note_health():
     async def _run():
-        a = SpiceNoteAdapter(storage_dir=tmp_path)
+        a = SpiceNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

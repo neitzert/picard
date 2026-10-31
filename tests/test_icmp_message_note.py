@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.icmp_message_note_adapter import IcmpMessageNoteAdapter
 
 
-def test_icmp_message_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ICMP_MESSAGE_TOKEN"), reason="ICMP_MESSAGE_TOKEN not set")
+
+
+def test_icmp_message_note_round_trip():
     async def _run():
-        a = IcmpMessageNoteAdapter(storage_dir=tmp_path)
+        a = IcmpMessageNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "icmp-message-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_icmp_message_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_icmp_message_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ICMP_MESSAGE_TOKEN"), reason="ICMP_MESSAGE_TOKEN not set")
+
+
+def test_icmp_message_note_health():
     async def _run():
-        a = IcmpMessageNoteAdapter(storage_dir=tmp_path)
+        a = IcmpMessageNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

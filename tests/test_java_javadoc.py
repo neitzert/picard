@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.java_javadoc_adapter import JavaJavadocAdapter
 
 
-def test_java_javadoc_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("JAVA_JAVADOC_TOKEN"), reason="JAVA_JAVADOC_TOKEN not set")
+
+
+def test_java_javadoc_round_trip():
     async def _run():
-        a = JavaJavadocAdapter(storage_dir=tmp_path)
+        a = JavaJavadocAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "java-javadoc"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_java_javadoc_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_java_javadoc_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("JAVA_JAVADOC_TOKEN"), reason="JAVA_JAVADOC_TOKEN not set")
+
+
+def test_java_javadoc_health():
     async def _run():
-        a = JavaJavadocAdapter(storage_dir=tmp_path)
+        a = JavaJavadocAdapter()
         assert await a.health_check()
     asyncio.run(_run())

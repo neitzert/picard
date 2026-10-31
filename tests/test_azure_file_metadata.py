@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.azure_file_metadata_adapter import AzureFileMetadataAdapter
 
 
-def test_azure_file_metadata_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("AZURE_FILE_METADATA_TOKEN"), reason="AZURE_FILE_METADATA_TOKEN not set")
+
+
+def test_azure_file_metadata_round_trip():
     async def _run():
-        a = AzureFileMetadataAdapter(storage_dir=tmp_path)
+        a = AzureFileMetadataAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "azure-file-metadata"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_azure_file_metadata_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_azure_file_metadata_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("AZURE_FILE_METADATA_TOKEN"), reason="AZURE_FILE_METADATA_TOKEN not set")
+
+
+def test_azure_file_metadata_health():
     async def _run():
-        a = AzureFileMetadataAdapter(storage_dir=tmp_path)
+        a = AzureFileMetadataAdapter()
         assert await a.health_check()
     asyncio.run(_run())

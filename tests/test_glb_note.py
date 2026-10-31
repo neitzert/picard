@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.glb_note_adapter import GlbNoteAdapter
 
 
-def test_glb_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GLB_TOKEN"), reason="GLB_TOKEN not set")
+
+
+def test_glb_note_round_trip():
     async def _run():
-        a = GlbNoteAdapter(storage_dir=tmp_path)
+        a = GlbNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "glb-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_glb_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_glb_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GLB_TOKEN"), reason="GLB_TOKEN not set")
+
+
+def test_glb_note_health():
     async def _run():
-        a = GlbNoteAdapter(storage_dir=tmp_path)
+        a = GlbNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

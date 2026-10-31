@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.cloudflare_durable_note_adapter import CloudflareDurableNoteAdapter
 
 
-def test_cloudflare_durable_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CLOUDFLARE_DURABLE_TOKEN"), reason="CLOUDFLARE_DURABLE_TOKEN not set")
+
+
+def test_cloudflare_durable_note_round_trip():
     async def _run():
-        a = CloudflareDurableNoteAdapter(storage_dir=tmp_path)
+        a = CloudflareDurableNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "cloudflare-durable-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_cloudflare_durable_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_cloudflare_durable_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CLOUDFLARE_DURABLE_TOKEN"), reason="CLOUDFLARE_DURABLE_TOKEN not set")
+
+
+def test_cloudflare_durable_note_health():
     async def _run():
-        a = CloudflareDurableNoteAdapter(storage_dir=tmp_path)
+        a = CloudflareDurableNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

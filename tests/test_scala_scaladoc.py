@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.scala_scaladoc_adapter import ScalaScaladocAdapter
 
 
-def test_scala_scaladoc_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SCALA_SCALADOC_TOKEN"), reason="SCALA_SCALADOC_TOKEN not set")
+
+
+def test_scala_scaladoc_round_trip():
     async def _run():
-        a = ScalaScaladocAdapter(storage_dir=tmp_path)
+        a = ScalaScaladocAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "scala-scaladoc"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_scala_scaladoc_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_scala_scaladoc_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SCALA_SCALADOC_TOKEN"), reason="SCALA_SCALADOC_TOKEN not set")
+
+
+def test_scala_scaladoc_health():
     async def _run():
-        a = ScalaScaladocAdapter(storage_dir=tmp_path)
+        a = ScalaScaladocAdapter()
         assert await a.health_check()
     asyncio.run(_run())

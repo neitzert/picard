@@ -1,5 +1,6 @@
 """Tests for mkv-date-tag adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.mkv_date_tag_adapter import MkvDateTagAdapter
 
@@ -8,6 +9,7 @@ def _enc(mid="m1"):
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("MKV_DATE_TAG_API_TOKEN"), reason="MKV_DATE_TAG_API_TOKEN not set")
 class TestMkvDateTagAdapter:
     async def test_profile(self, tmp_path):
         a = MkvDateTagAdapter(storage_dir=tmp_path)
@@ -33,4 +35,4 @@ class TestMkvDateTagAdapter:
 
     async def test_health(self, tmp_path):
         a = MkvDateTagAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

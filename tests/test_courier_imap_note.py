@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.courier_imap_note_adapter import CourierImapNoteAdapter
 
 
-def test_courier_imap_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("COURIER_IMAP_TOKEN"), reason="COURIER_IMAP_TOKEN not set")
+
+
+def test_courier_imap_note_round_trip():
     async def _run():
-        a = CourierImapNoteAdapter(storage_dir=tmp_path)
+        a = CourierImapNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "courier-imap-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_courier_imap_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_courier_imap_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("COURIER_IMAP_TOKEN"), reason="COURIER_IMAP_TOKEN not set")
+
+
+def test_courier_imap_note_health():
     async def _run():
-        a = CourierImapNoteAdapter(storage_dir=tmp_path)
+        a = CourierImapNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

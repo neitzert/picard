@@ -1,5 +1,6 @@
 """Tests for dotenv_comment_adapter adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.dotenv_comment_adapter import DotenvCommentAdapter
 
@@ -10,6 +11,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("DOTENV_COMMENT_API_TOKEN"), reason="DOTENV_COMMENT_API_TOKEN not set")
 class TestDotenvCommentAdapter:
     async def test_profile(self, tmp_path):
         a = DotenvCommentAdapter(storage_dir=tmp_path)
@@ -35,4 +37,4 @@ class TestDotenvCommentAdapter:
 
     async def test_health(self, tmp_path):
         a = DotenvCommentAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

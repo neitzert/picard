@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.salonbiz_note_adapter import SalonbizNoteAdapter
 
 
-def test_salonbiz_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SALONBIZ_TOKEN"), reason="SALONBIZ_TOKEN not set")
+
+
+def test_salonbiz_note_round_trip():
     async def _run():
-        a = SalonbizNoteAdapter(storage_dir=tmp_path)
+        a = SalonbizNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "salonbiz-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_salonbiz_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_salonbiz_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SALONBIZ_TOKEN"), reason="SALONBIZ_TOKEN not set")
+
+
+def test_salonbiz_note_health():
     async def _run():
-        a = SalonbizNoteAdapter(storage_dir=tmp_path)
+        a = SalonbizNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

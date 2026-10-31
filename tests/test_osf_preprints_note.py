@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.osf_preprints_note_adapter import OsfPreprintsNoteAdapter
 
 
-def test_osf_preprints_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("OSF_PREPRINTS_TOKEN"), reason="OSF_PREPRINTS_TOKEN not set")
+
+
+def test_osf_preprints_note_round_trip():
     async def _run():
-        a = OsfPreprintsNoteAdapter(storage_dir=tmp_path)
+        a = OsfPreprintsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "osf-preprints-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_osf_preprints_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_osf_preprints_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("OSF_PREPRINTS_TOKEN"), reason="OSF_PREPRINTS_TOKEN not set")
+
+
+def test_osf_preprints_note_health():
     async def _run():
-        a = OsfPreprintsNoteAdapter(storage_dir=tmp_path)
+        a = OsfPreprintsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

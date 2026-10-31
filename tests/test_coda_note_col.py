@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.coda_note_col_adapter import CodaNoteColAdapter
 
 
-def test_coda_note_col_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CODA_COL_TOKEN"), reason="CODA_COL_TOKEN not set")
+
+
+def test_coda_note_col_round_trip():
     async def _run():
-        a = CodaNoteColAdapter(storage_dir=tmp_path)
+        a = CodaNoteColAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "coda-note-col"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_coda_note_col_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_coda_note_col_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CODA_COL_TOKEN"), reason="CODA_COL_TOKEN not set")
+
+
+def test_coda_note_col_health():
     async def _run():
-        a = CodaNoteColAdapter(storage_dir=tmp_path)
+        a = CodaNoteColAdapter()
         assert await a.health_check()
     asyncio.run(_run())

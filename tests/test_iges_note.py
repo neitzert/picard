@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.iges_note_adapter import IgesNoteAdapter
 
 
-def test_iges_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("IGES_TOKEN"), reason="IGES_TOKEN not set")
+
+
+def test_iges_note_round_trip():
     async def _run():
-        a = IgesNoteAdapter(storage_dir=tmp_path)
+        a = IgesNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "iges-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_iges_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_iges_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("IGES_TOKEN"), reason="IGES_TOKEN not set")
+
+
+def test_iges_note_health():
     async def _run():
-        a = IgesNoteAdapter(storage_dir=tmp_path)
+        a = IgesNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

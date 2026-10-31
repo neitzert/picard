@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.bim360_note_adapter import Bim360NoteAdapter
 
-def test_bim360_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIM360_TOKEN"), reason="BIM360_TOKEN not set")
+
+def test_bim360_note_round_trip():
     async def _run():
-        a = Bim360NoteAdapter(storage_dir=tmp_path)
+        a = Bim360NoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "bim360-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_bim360_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_bim360_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BIM360_TOKEN"), reason="BIM360_TOKEN not set")
+
+def test_bim360_note_health():
     async def _run():
-        a = Bim360NoteAdapter(storage_dir=tmp_path)
+        a = Bim360NoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

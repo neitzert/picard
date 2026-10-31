@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.clojure_docstring_adapter import ClojureDocstringAdapter
 
 
-def test_clojure_docstring_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CLOJURE_DOCSTRING_TOKEN"), reason="CLOJURE_DOCSTRING_TOKEN not set")
+
+
+def test_clojure_docstring_round_trip():
     async def _run():
-        a = ClojureDocstringAdapter(storage_dir=tmp_path)
+        a = ClojureDocstringAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "clojure-docstring"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_clojure_docstring_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_clojure_docstring_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CLOJURE_DOCSTRING_TOKEN"), reason="CLOJURE_DOCSTRING_TOKEN not set")
+
+
+def test_clojure_docstring_health():
     async def _run():
-        a = ClojureDocstringAdapter(storage_dir=tmp_path)
+        a = ClojureDocstringAdapter()
         assert await a.health_check()
     asyncio.run(_run())

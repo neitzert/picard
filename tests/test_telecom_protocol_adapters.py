@@ -1,4 +1,4 @@
-﻿"""Tests for telecommunications protocol adapters."""
+"""Tests for telecommunications protocol adapters."""
 import asyncio
 import pytest
 from picard.chunker import Chunk

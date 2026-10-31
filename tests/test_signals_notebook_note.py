@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.signals_notebook_note_adapter import SignalsNotebookNoteAdapter
 
 
-def test_signals_notebook_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SIGNALSBOOK_TOKEN"), reason="SIGNALSBOOK_TOKEN not set")
+
+
+def test_signals_notebook_note_round_trip():
     async def _run():
-        a = SignalsNotebookNoteAdapter(storage_dir=tmp_path)
+        a = SignalsNotebookNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "signals-notebook-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_signals_notebook_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_signals_notebook_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SIGNALSBOOK_TOKEN"), reason="SIGNALSBOOK_TOKEN not set")
+
+
+def test_signals_notebook_note_health():
     async def _run():
-        a = SignalsNotebookNoteAdapter(storage_dir=tmp_path)
+        a = SignalsNotebookNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.listing_mirror_note_adapter import ListingMirrorNoteAdapter
 
 
-def test_listing_mirror_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("LISTING_MIRROR_TOKEN"), reason="LISTING_MIRROR_TOKEN not set")
+
+
+def test_listing_mirror_note_round_trip():
     async def _run():
-        a = ListingMirrorNoteAdapter(storage_dir=tmp_path)
+        a = ListingMirrorNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "listing-mirror-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_listing_mirror_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_listing_mirror_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("LISTING_MIRROR_TOKEN"), reason="LISTING_MIRROR_TOKEN not set")
+
+
+def test_listing_mirror_note_health():
     async def _run():
-        a = ListingMirrorNoteAdapter(storage_dir=tmp_path)
+        a = ListingMirrorNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

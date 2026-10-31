@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.storypark_note_adapter import StoryparkNoteAdapter
 
 
-def test_storypark_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("STORYPARK_TOKEN"), reason="STORYPARK_TOKEN not set")
+
+
+def test_storypark_note_round_trip():
     async def _run():
-        a = StoryparkNoteAdapter(storage_dir=tmp_path)
+        a = StoryparkNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "storypark-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_storypark_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_storypark_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("STORYPARK_TOKEN"), reason="STORYPARK_TOKEN not set")
+
+
+def test_storypark_note_health():
     async def _run():
-        a = StoryparkNoteAdapter(storage_dir=tmp_path)
+        a = StoryparkNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.thycotic_note_adapter import ThycoticNoteAdapter
 
 
-def test_thycotic_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("THYCOTIC_TOKEN"), reason="THYCOTIC_TOKEN not set")
+
+
+def test_thycotic_note_round_trip():
     async def _run():
-        a = ThycoticNoteAdapter(storage_dir=tmp_path)
+        a = ThycoticNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "thycotic-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_thycotic_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_thycotic_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("THYCOTIC_TOKEN"), reason="THYCOTIC_TOKEN not set")
+
+
+def test_thycotic_note_health():
     async def _run():
-        a = ThycoticNoteAdapter(storage_dir=tmp_path)
+        a = ThycoticNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

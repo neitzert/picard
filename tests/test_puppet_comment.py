@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.puppet_comment_adapter import PuppetCommentAdapter
 
 
-def test_puppet_comment_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PUPPET_COMMENT_API_TOKEN"), reason="PUPPET_COMMENT_API_TOKEN not set")
+
+
+def test_puppet_comment_round_trip():
     async def _run():
-        a = PuppetCommentAdapter(storage_dir=tmp_path)
+        a = PuppetCommentAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "puppet-comment"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_puppet_comment_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_puppet_comment_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PUPPET_COMMENT_API_TOKEN"), reason="PUPPET_COMMENT_API_TOKEN not set")
+
+
+def test_puppet_comment_health():
     async def _run():
-        a = PuppetCommentAdapter(storage_dir=tmp_path)
+        a = PuppetCommentAdapter()
         assert await a.health_check()
     asyncio.run(_run())

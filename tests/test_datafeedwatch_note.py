@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.datafeedwatch_note_adapter import DatafeedwatchNoteAdapter
 
 
-def test_datafeedwatch_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DATAFEEDWATCH_TOKEN"), reason="DATAFEEDWATCH_TOKEN not set")
+
+
+def test_datafeedwatch_note_round_trip():
     async def _run():
-        a = DatafeedwatchNoteAdapter(storage_dir=tmp_path)
+        a = DatafeedwatchNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "datafeedwatch-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_datafeedwatch_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_datafeedwatch_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DATAFEEDWATCH_TOKEN"), reason="DATAFEEDWATCH_TOKEN not set")
+
+
+def test_datafeedwatch_note_health():
     async def _run():
-        a = DatafeedwatchNoteAdapter(storage_dir=tmp_path)
+        a = DatafeedwatchNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

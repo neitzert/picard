@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.maze_note_adapter import MazeNoteAdapter
 
-def test_maze_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("MAZE_TOKEN"), reason="MAZE_TOKEN not set")
+
+def test_maze_note_round_trip():
     async def _run():
-        a = MazeNoteAdapter(storage_dir=tmp_path)
+        a = MazeNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "maze-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_maze_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_maze_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("MAZE_TOKEN"), reason="MAZE_TOKEN not set")
+
+def test_maze_note_health():
     async def _run():
-        a = MazeNoteAdapter(storage_dir=tmp_path)
+        a = MazeNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

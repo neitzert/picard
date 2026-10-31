@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.vscode_snippet_note_adapter import VscodeSnippetNoteAdapter
 
-def test_vscode_snippet_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("VSCODE_SNIPPET_TOKEN"), reason="VSCODE_SNIPPET_TOKEN not set")
+
+def test_vscode_snippet_note_round_trip():
     async def _run():
-        a = VscodeSnippetNoteAdapter(storage_dir=tmp_path)
+        a = VscodeSnippetNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "vscode-snippet-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_vscode_snippet_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_vscode_snippet_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("VSCODE_SNIPPET_TOKEN"), reason="VSCODE_SNIPPET_TOKEN not set")
+
+def test_vscode_snippet_note_health():
     async def _run():
-        a = VscodeSnippetNoteAdapter(storage_dir=tmp_path)
+        a = VscodeSnippetNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

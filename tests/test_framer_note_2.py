@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.framer_note_2_adapter import FramerNote2Adapter
 
 
-def test_framer_note_2_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FRAMER_2_TOKEN"), reason="FRAMER_2_TOKEN not set")
+
+
+def test_framer_note_2_round_trip():
     async def _run():
-        a = FramerNote2Adapter(storage_dir=tmp_path)
+        a = FramerNote2Adapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "framer-note-2"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_framer_note_2_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_framer_note_2_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FRAMER_2_TOKEN"), reason="FRAMER_2_TOKEN not set")
+
+
+def test_framer_note_2_health():
     async def _run():
-        a = FramerNote2Adapter(storage_dir=tmp_path)
+        a = FramerNote2Adapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ko_fi_note_adapter import KoFiNoteAdapter
 
-def test_ko_fi_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("KO_FI_TOKEN"), reason="KO_FI_TOKEN not set")
+
+def test_ko_fi_note_round_trip():
     async def _run():
-        a = KoFiNoteAdapter(storage_dir=tmp_path)
+        a = KoFiNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ko-fi-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_ko_fi_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_ko_fi_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("KO_FI_TOKEN"), reason="KO_FI_TOKEN not set")
+
+def test_ko_fi_note_health():
     async def _run():
-        a = KoFiNoteAdapter(storage_dir=tmp_path)
+        a = KoFiNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

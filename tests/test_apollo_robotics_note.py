@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.apollo_robotics_note_adapter import ApolloRoboticsNoteAdapter
 
-def test_apollo_robotics_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("APOLLO_ROBOTICS_TOKEN"), reason="APOLLO_ROBOTICS_TOKEN not set")
+
+def test_apollo_robotics_note_round_trip():
     async def _run():
-        a = ApolloRoboticsNoteAdapter(storage_dir=tmp_path)
+        a = ApolloRoboticsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "apollo-robotics-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_apollo_robotics_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_apollo_robotics_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("APOLLO_ROBOTICS_TOKEN"), reason="APOLLO_ROBOTICS_TOKEN not set")
+
+def test_apollo_robotics_note_health():
     async def _run():
-        a = ApolloRoboticsNoteAdapter(storage_dir=tmp_path)
+        a = ApolloRoboticsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

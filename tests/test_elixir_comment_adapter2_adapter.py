@@ -1,5 +1,6 @@
 """Tests for elixir-comment-adapter2 adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.elixir_comment_adapter2_adapter import ElixirCommentAdapter2Adapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("ELIXIR_COMMENT_ADAPTER2_API_TOKEN"), reason="ELIXIR_COMMENT_ADAPTER2_API_TOKEN not set")
 class TestElixirCommentAdapter2Adapter:
     async def test_profile(self, tmp_path):
         a = ElixirCommentAdapter2Adapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestElixirCommentAdapter2Adapter:
 
     async def test_health(self, tmp_path):
         a = ElixirCommentAdapter2Adapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

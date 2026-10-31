@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.jib_note_adapter import JibNoteAdapter
 
 
-def test_jib_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("JIB_TOKEN"), reason="JIB_TOKEN not set")
+
+
+def test_jib_note_round_trip():
     async def _run():
-        a = JibNoteAdapter(storage_dir=tmp_path)
+        a = JibNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "jib-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_jib_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_jib_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("JIB_TOKEN"), reason="JIB_TOKEN not set")
+
+
+def test_jib_note_health():
     async def _run():
-        a = JibNoteAdapter(storage_dir=tmp_path)
+        a = JibNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

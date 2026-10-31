@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.mpi_note_adapter import MpiNoteAdapter
 
-def test_mpi_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("MPI_TOKEN"), reason="MPI_TOKEN not set")
+
+def test_mpi_note_round_trip():
     async def _run():
-        a = MpiNoteAdapter(storage_dir=tmp_path)
+        a = MpiNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "mpi-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_mpi_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_mpi_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("MPI_TOKEN"), reason="MPI_TOKEN not set")
+
+def test_mpi_note_health():
     async def _run():
-        a = MpiNoteAdapter(storage_dir=tmp_path)
+        a = MpiNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

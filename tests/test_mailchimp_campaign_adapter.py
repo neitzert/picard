@@ -1,5 +1,6 @@
 """Tests for mailchimp-campaign adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.mailchimp_campaign_adapter import MailchimpCampaignAdapter
 
@@ -12,27 +13,27 @@ def _enc(mid="m1"):
 @pytest.mark.asyncio
 class TestMailchimpCampaignAdapter:
     async def test_profile(self, tmp_path):
-        a = MailchimpCampaignAdapter(storage_dir=tmp_path)
+        a = MailchimpCampaignAdapter()
         assert a.profile().name == "mailchimp-campaign"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):
-        a = MailchimpCampaignAdapter(storage_dir=tmp_path)
+        a = MailchimpCampaignAdapter()
         enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_delete(self, tmp_path):
-        a = MailchimpCampaignAdapter(storage_dir=tmp_path)
+        a = MailchimpCampaignAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self, tmp_path):
-        a = MailchimpCampaignAdapter(storage_dir=tmp_path)
+        a = MailchimpCampaignAdapter()
         await a.write_chunk(_enc("tgt"))
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
     async def test_health(self, tmp_path):
-        a = MailchimpCampaignAdapter(storage_dir=tmp_path)
+        a = MailchimpCampaignAdapter()
         assert await a.health_check() is True

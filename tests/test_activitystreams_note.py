@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.activitystreams_note_adapter import ActivitystreamsNoteAdapter
 
 
-def test_activitystreams_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ACTIVITYSTREAMS_TOKEN"), reason="ACTIVITYSTREAMS_TOKEN not set")
+
+
+def test_activitystreams_note_round_trip():
     async def _run():
-        a = ActivitystreamsNoteAdapter(storage_dir=tmp_path)
+        a = ActivitystreamsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "activitystreams-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_activitystreams_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_activitystreams_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ACTIVITYSTREAMS_TOKEN"), reason="ACTIVITYSTREAMS_TOKEN not set")
+
+
+def test_activitystreams_note_health():
     async def _run():
-        a = ActivitystreamsNoteAdapter(storage_dir=tmp_path)
+        a = ActivitystreamsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

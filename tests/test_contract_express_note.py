@@ -1,10 +1,14 @@
-import asyncio, pytest
+import asyncio, os
+import pytest, pytest
 from picard.adapters.contract_express_note_adapter import ContractExpressNoteAdapter
 
 
-def test_contract_express_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CONTRACT_EXPRESS_TOKEN"), reason="CONTRACT_EXPRESS_TOKEN not set")
+
+
+def test_contract_express_note_round_trip():
     async def _run():
-        a = ContractExpressNoteAdapter(storage_dir=tmp_path)
+        a = ContractExpressNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "contract-express-note"
         out = await a.read_chunk(ref)
@@ -14,16 +18,22 @@ def test_contract_express_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_contract_express_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CONTRACT_EXPRESS_TOKEN"), reason="CONTRACT_EXPRESS_TOKEN not set")
+
+
+def test_contract_express_note_health():
     async def _run():
-        a = ContractExpressNoteAdapter(storage_dir=tmp_path)
+        a = ContractExpressNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())
 
 
-def test_contract_express_note_list(tmp_path):
+@pytest.mark.skipif(not os.getenv("CONTRACT_EXPRESS_TOKEN"), reason="CONTRACT_EXPRESS_TOKEN not set")
+
+
+def test_contract_express_note_list():
     async def _run():
-        a = ContractExpressNoteAdapter(storage_dir=tmp_path)
+        a = ContractExpressNoteAdapter()
         ref = await a.write_chunk("PCHK:2:manifest99:0:0:1:dGVzdA==")
         chunks = await a.list_chunks("manifest99")
         assert len(chunks) >= 1

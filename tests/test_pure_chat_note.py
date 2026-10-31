@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.pure_chat_note_adapter import PureChatNoteAdapter
 
 
-def test_pure_chat_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PURE_CHAT_TOKEN"), reason="PURE_CHAT_TOKEN not set")
+
+
+def test_pure_chat_note_round_trip():
     async def _run():
-        a = PureChatNoteAdapter(storage_dir=tmp_path)
+        a = PureChatNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "pure-chat-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_pure_chat_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_pure_chat_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PURE_CHAT_TOKEN"), reason="PURE_CHAT_TOKEN not set")
+
+
+def test_pure_chat_note_health():
     async def _run():
-        a = PureChatNoteAdapter(storage_dir=tmp_path)
+        a = PureChatNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

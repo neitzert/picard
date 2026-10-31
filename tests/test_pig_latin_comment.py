@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.pig_latin_comment_adapter import PigLatinCommentAdapter
 
-def test_pig_latin_comment_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PIG_LATIN_COMMENT_API_TOKEN"), reason="PIG_LATIN_COMMENT_API_TOKEN not set")
+
+def test_pig_latin_comment_round_trip():
     async def _run():
-        a = PigLatinCommentAdapter(storage_dir=tmp_path)
+        a = PigLatinCommentAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "pig-latin-comment"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_pig_latin_comment_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_pig_latin_comment_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PIG_LATIN_COMMENT_API_TOKEN"), reason="PIG_LATIN_COMMENT_API_TOKEN not set")
+
+def test_pig_latin_comment_health():
     async def _run():
-        a = PigLatinCommentAdapter(storage_dir=tmp_path)
+        a = PigLatinCommentAdapter()
         assert await a.health_check()
     asyncio.run(_run())

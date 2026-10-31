@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.bill4time_note_adapter import Bill4timeNoteAdapter
 
-def test_bill4time_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BILL4TIME_TOKEN"), reason="BILL4TIME_TOKEN not set")
+
+def test_bill4time_note_round_trip():
     async def _run():
-        a = Bill4timeNoteAdapter(storage_dir=tmp_path)
+        a = Bill4timeNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "bill4time-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_bill4time_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_bill4time_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BILL4TIME_TOKEN"), reason="BILL4TIME_TOKEN not set")
+
+def test_bill4time_note_health():
     async def _run():
-        a = Bill4timeNoteAdapter(storage_dir=tmp_path)
+        a = Bill4timeNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

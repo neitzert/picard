@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.rq4_note_adapter import Rq4NoteAdapter
 
-def test_rq4_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("RQ4_TOKEN"), reason="RQ4_TOKEN not set")
+
+def test_rq4_note_round_trip():
     async def _run():
-        a = Rq4NoteAdapter(storage_dir=tmp_path)
+        a = Rq4NoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "rq4-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_rq4_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_rq4_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("RQ4_TOKEN"), reason="RQ4_TOKEN not set")
+
+def test_rq4_note_health():
     async def _run():
-        a = Rq4NoteAdapter(storage_dir=tmp_path)
+        a = Rq4NoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

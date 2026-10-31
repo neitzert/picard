@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.docker_label_adapter import DockerLabelAdapter
 
 
-def test_docker_label_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DOCKER_LABEL_TOKEN"), reason="DOCKER_LABEL_TOKEN not set")
+
+
+def test_docker_label_round_trip():
     async def _run():
-        a = DockerLabelAdapter(storage_dir=tmp_path)
+        a = DockerLabelAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "docker-label"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_docker_label_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_docker_label_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DOCKER_LABEL_TOKEN"), reason="DOCKER_LABEL_TOKEN not set")
+
+
+def test_docker_label_health():
     async def _run():
-        a = DockerLabelAdapter(storage_dir=tmp_path)
+        a = DockerLabelAdapter()
         assert await a.health_check()
     asyncio.run(_run())

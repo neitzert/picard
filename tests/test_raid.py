@@ -1,4 +1,4 @@
-﻿"""Tests for the RAID controller -- uses real MemoryAdapters."""
+"""Tests for the RAID controller -- uses real MemoryAdapters."""
 
 from __future__ import annotations
 

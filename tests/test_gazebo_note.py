@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.gazebo_note_adapter import GazeboNoteAdapter
 
-def test_gazebo_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GAZEBO_TOKEN"), reason="GAZEBO_TOKEN not set")
+
+def test_gazebo_note_round_trip():
     async def _run():
-        a = GazeboNoteAdapter(storage_dir=tmp_path)
+        a = GazeboNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "gazebo-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_gazebo_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_gazebo_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GAZEBO_TOKEN"), reason="GAZEBO_TOKEN not set")
+
+def test_gazebo_note_health():
     async def _run():
-        a = GazeboNoteAdapter(storage_dir=tmp_path)
+        a = GazeboNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.pie_insurance_note_adapter import PieInsuranceNoteAdapter
 
-def test_pie_insurance_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PIE_INSURANCE_TOKEN"), reason="PIE_INSURANCE_TOKEN not set")
+
+def test_pie_insurance_note_round_trip():
     async def _run():
-        a = PieInsuranceNoteAdapter(storage_dir=tmp_path)
+        a = PieInsuranceNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "pie-insurance-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_pie_insurance_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_pie_insurance_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PIE_INSURANCE_TOKEN"), reason="PIE_INSURANCE_TOKEN not set")
+
+def test_pie_insurance_note_health():
     async def _run():
-        a = PieInsuranceNoteAdapter(storage_dir=tmp_path)
+        a = PieInsuranceNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

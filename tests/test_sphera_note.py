@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.sphera_note_adapter import SpheraNoteAdapter
 
 
-def test_sphera_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SPHERA_TOKEN"), reason="SPHERA_TOKEN not set")
+
+
+def test_sphera_note_round_trip():
     async def _run():
-        a = SpheraNoteAdapter(storage_dir=tmp_path)
+        a = SpheraNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "sphera-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_sphera_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_sphera_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SPHERA_TOKEN"), reason="SPHERA_TOKEN not set")
+
+
+def test_sphera_note_health():
     async def _run():
-        a = SpheraNoteAdapter(storage_dir=tmp_path)
+        a = SpheraNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

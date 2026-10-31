@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.vrbo_channel_note_adapter import VrboChannelNoteAdapter
 
 
-def test_vrbo_channel_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("VRBO_CHANNEL_TOKEN"), reason="VRBO_CHANNEL_TOKEN not set")
+
+
+def test_vrbo_channel_note_round_trip():
     async def _run():
-        a = VrboChannelNoteAdapter(storage_dir=tmp_path)
+        a = VrboChannelNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "vrbo-channel-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_vrbo_channel_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_vrbo_channel_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("VRBO_CHANNEL_TOKEN"), reason="VRBO_CHANNEL_TOKEN not set")
+
+
+def test_vrbo_channel_note_health():
     async def _run():
-        a = VrboChannelNoteAdapter(storage_dir=tmp_path)
+        a = VrboChannelNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

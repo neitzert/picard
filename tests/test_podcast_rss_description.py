@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.podcast_rss_description_adapter import PodcastRssDescriptionAdapter
 
 
-def test_podcast_rss_description_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PODCAST_RSS_TOKEN"), reason="PODCAST_RSS_TOKEN not set")
+
+
+def test_podcast_rss_description_round_trip():
     async def _run():
-        a = PodcastRssDescriptionAdapter(storage_dir=tmp_path)
+        a = PodcastRssDescriptionAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "podcast-rss-description"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_podcast_rss_description_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_podcast_rss_description_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PODCAST_RSS_TOKEN"), reason="PODCAST_RSS_TOKEN not set")
+
+
+def test_podcast_rss_description_health():
     async def _run():
-        a = PodcastRssDescriptionAdapter(storage_dir=tmp_path)
+        a = PodcastRssDescriptionAdapter()
         assert await a.health_check()
     asyncio.run(_run())

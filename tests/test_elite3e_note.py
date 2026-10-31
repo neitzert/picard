@@ -1,10 +1,14 @@
-import asyncio, pytest
+import asyncio, os
+import pytest, pytest
 from picard.adapters.elite3e_note_adapter import Elite3eNoteAdapter
 
 
-def test_elite3e_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ELITE3E_TOKEN"), reason="ELITE3E_TOKEN not set")
+
+
+def test_elite3e_note_round_trip():
     async def _run():
-        a = Elite3eNoteAdapter(storage_dir=tmp_path)
+        a = Elite3eNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "elite3e-note"
         out = await a.read_chunk(ref)
@@ -14,16 +18,22 @@ def test_elite3e_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_elite3e_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ELITE3E_TOKEN"), reason="ELITE3E_TOKEN not set")
+
+
+def test_elite3e_note_health():
     async def _run():
-        a = Elite3eNoteAdapter(storage_dir=tmp_path)
+        a = Elite3eNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())
 
 
-def test_elite3e_note_list(tmp_path):
+@pytest.mark.skipif(not os.getenv("ELITE3E_TOKEN"), reason="ELITE3E_TOKEN not set")
+
+
+def test_elite3e_note_list():
     async def _run():
-        a = Elite3eNoteAdapter(storage_dir=tmp_path)
+        a = Elite3eNoteAdapter()
         ref = await a.write_chunk("PCHK:2:manifest99:0:0:1:dGVzdA==")
         chunks = await a.list_chunks("manifest99")
         assert len(chunks) >= 1

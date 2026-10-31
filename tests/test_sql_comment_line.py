@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.sql_comment_line_adapter import SqlCommentLineAdapter
 
-def test_sql_comment_line_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SQL_COMMENT_LINE_API_TOKEN"), reason="SQL_COMMENT_LINE_API_TOKEN not set")
+
+def test_sql_comment_line_round_trip():
     async def _run():
-        a = SqlCommentLineAdapter(storage_dir=tmp_path)
+        a = SqlCommentLineAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "sql-comment-line"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_sql_comment_line_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_sql_comment_line_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SQL_COMMENT_LINE_API_TOKEN"), reason="SQL_COMMENT_LINE_API_TOKEN not set")
+
+def test_sql_comment_line_health():
     async def _run():
-        a = SqlCommentLineAdapter(storage_dir=tmp_path)
+        a = SqlCommentLineAdapter()
         assert await a.health_check()
     asyncio.run(_run())

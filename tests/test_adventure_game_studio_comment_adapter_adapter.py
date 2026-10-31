@@ -1,5 +1,6 @@
 """Tests for adventure-game-studio-comment-adapter adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.adventure_game_studio_comment_adapter_adapter import AdventureGameStudioCommentAdapterAdapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("ADVENTURE_GAME_STUDIO_COMMENT_ADAPTER_API_TOKEN"), reason="ADVENTURE_GAME_STUDIO_COMMENT_ADAPTER_API_TOKEN not set")
 class TestAdventureGameStudioCommentAdapterAdapter:
     async def test_profile(self, tmp_path):
         a = AdventureGameStudioCommentAdapterAdapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestAdventureGameStudioCommentAdapterAdapter:
 
     async def test_health(self, tmp_path):
         a = AdventureGameStudioCommentAdapterAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

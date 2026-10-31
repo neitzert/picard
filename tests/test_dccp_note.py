@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.dccp_note_adapter import DccpNoteAdapter
 
 
-def test_dccp_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DCCP_TOKEN"), reason="DCCP_TOKEN not set")
+
+
+def test_dccp_note_round_trip():
     async def _run():
-        a = DccpNoteAdapter(storage_dir=tmp_path)
+        a = DccpNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "dccp-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_dccp_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_dccp_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DCCP_TOKEN"), reason="DCCP_TOKEN not set")
+
+
+def test_dccp_note_health():
     async def _run():
-        a = DccpNoteAdapter(storage_dir=tmp_path)
+        a = DccpNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

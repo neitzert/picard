@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.adesa_note_adapter import AdesaNoteAdapter
 
-def test_adesa_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ADESA_TOKEN"), reason="ADESA_TOKEN not set")
+
+def test_adesa_note_round_trip():
     async def _run():
-        a = AdesaNoteAdapter(storage_dir=tmp_path)
+        a = AdesaNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "adesa-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_adesa_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_adesa_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ADESA_TOKEN"), reason="ADESA_TOKEN not set")
+
+def test_adesa_note_health():
     async def _run():
-        a = AdesaNoteAdapter(storage_dir=tmp_path)
+        a = AdesaNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

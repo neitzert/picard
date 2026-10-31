@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.enel_x_note_adapter import EnelXNoteAdapter
 
 
-def test_enel_x_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ENEL_X_TOKEN"), reason="ENEL_X_TOKEN not set")
+
+
+def test_enel_x_note_round_trip():
     async def _run():
-        a = EnelXNoteAdapter(storage_dir=tmp_path)
+        a = EnelXNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "enel-x-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_enel_x_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_enel_x_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ENEL_X_TOKEN"), reason="ENEL_X_TOKEN not set")
+
+
+def test_enel_x_note_health():
     async def _run():
-        a = EnelXNoteAdapter(storage_dir=tmp_path)
+        a = EnelXNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

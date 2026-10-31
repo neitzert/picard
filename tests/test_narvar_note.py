@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.narvar_note_adapter import NarvarNoteAdapter
 
-def test_narvar_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("NARVAR_TOKEN"), reason="NARVAR_TOKEN not set")
+
+def test_narvar_note_round_trip():
     async def _run():
-        a = NarvarNoteAdapter(storage_dir=tmp_path)
+        a = NarvarNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "narvar-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_narvar_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_narvar_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("NARVAR_TOKEN"), reason="NARVAR_TOKEN not set")
+
+def test_narvar_note_health():
     async def _run():
-        a = NarvarNoteAdapter(storage_dir=tmp_path)
+        a = NarvarNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

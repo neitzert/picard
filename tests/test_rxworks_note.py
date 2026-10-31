@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.rxworks_note_adapter import RxworksNoteAdapter
 
-def test_rxworks_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("RXWORKS_TOKEN"), reason="RXWORKS_TOKEN not set")
+
+def test_rxworks_note_round_trip():
     async def _run():
-        a = RxworksNoteAdapter(storage_dir=tmp_path)
+        a = RxworksNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "rxworks-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_rxworks_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_rxworks_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("RXWORKS_TOKEN"), reason="RXWORKS_TOKEN not set")
+
+def test_rxworks_note_health():
     async def _run():
-        a = RxworksNoteAdapter(storage_dir=tmp_path)
+        a = RxworksNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

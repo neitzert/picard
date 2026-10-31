@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.final_cut_pro_note_adapter import FinalCutProNoteAdapter
 
 
-def test_final_cut_pro_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FINAL_CUT_PRO_TOKEN"), reason="FINAL_CUT_PRO_TOKEN not set")
+
+
+def test_final_cut_pro_note_round_trip():
     async def _run():
-        a = FinalCutProNoteAdapter(storage_dir=tmp_path)
+        a = FinalCutProNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "final-cut-pro-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_final_cut_pro_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_final_cut_pro_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FINAL_CUT_PRO_TOKEN"), reason="FINAL_CUT_PRO_TOKEN not set")
+
+
+def test_final_cut_pro_note_health():
     async def _run():
-        a = FinalCutProNoteAdapter(storage_dir=tmp_path)
+        a = FinalCutProNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

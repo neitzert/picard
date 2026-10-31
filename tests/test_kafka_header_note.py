@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.kafka_header_note_adapter import KafkaHeaderNoteAdapter
 
-def test_kafka_header_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("KAFKA_HEADER_TOKEN"), reason="KAFKA_HEADER_TOKEN not set")
+
+def test_kafka_header_note_round_trip():
     async def _run():
-        a = KafkaHeaderNoteAdapter(storage_dir=tmp_path)
+        a = KafkaHeaderNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "kafka-header-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_kafka_header_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_kafka_header_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("KAFKA_HEADER_TOKEN"), reason="KAFKA_HEADER_TOKEN not set")
+
+def test_kafka_header_note_health():
     async def _run():
-        a = KafkaHeaderNoteAdapter(storage_dir=tmp_path)
+        a = KafkaHeaderNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

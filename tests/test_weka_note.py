@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.weka_note_adapter import WekaNoteAdapter
 
-def test_weka_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("WEKA_TOKEN"), reason="WEKA_TOKEN not set")
+
+def test_weka_note_round_trip():
     async def _run():
-        a = WekaNoteAdapter(storage_dir=tmp_path)
+        a = WekaNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "weka-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_weka_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_weka_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("WEKA_TOKEN"), reason="WEKA_TOKEN not set")
+
+def test_weka_note_health():
     async def _run():
-        a = WekaNoteAdapter(storage_dir=tmp_path)
+        a = WekaNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

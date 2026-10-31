@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ms_project_note_adapter import MsProjectNoteAdapter
 
 
-def test_ms_project_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("MS_PROJECT_TOKEN"), reason="MS_PROJECT_TOKEN not set")
+
+
+def test_ms_project_note_round_trip():
     async def _run():
-        a = MsProjectNoteAdapter(storage_dir=tmp_path)
+        a = MsProjectNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ms-project-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_ms_project_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_ms_project_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("MS_PROJECT_TOKEN"), reason="MS_PROJECT_TOKEN not set")
+
+
+def test_ms_project_note_health():
     async def _run():
-        a = MsProjectNoteAdapter(storage_dir=tmp_path)
+        a = MsProjectNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

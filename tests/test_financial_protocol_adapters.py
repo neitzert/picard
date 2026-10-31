@@ -1,4 +1,4 @@
-﻿"""Tests for financial and trading protocol adapters."""
+"""Tests for financial and trading protocol adapters."""
 import asyncio
 import pytest
 from picard.chunker import Chunk

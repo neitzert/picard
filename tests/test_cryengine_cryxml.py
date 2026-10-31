@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.cryengine_cryxml_adapter import CryengineCryxmlAdapter
 
 
-def test_cryengine_cryxml_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CRYENGINE_CRYXML_TOKEN"), reason="CRYENGINE_CRYXML_TOKEN not set")
+
+
+def test_cryengine_cryxml_round_trip():
     async def _run():
-        a = CryengineCryxmlAdapter(storage_dir=tmp_path)
+        a = CryengineCryxmlAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "cryengine-cryxml"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_cryengine_cryxml_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_cryengine_cryxml_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CRYENGINE_CRYXML_TOKEN"), reason="CRYENGINE_CRYXML_TOKEN not set")
+
+
+def test_cryengine_cryxml_health():
     async def _run():
-        a = CryengineCryxmlAdapter(storage_dir=tmp_path)
+        a = CryengineCryxmlAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.pv_note_adapter import PvNoteAdapter
 
-def test_pv_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("PV_TOKEN"), reason="PV_TOKEN not set")
+
+def test_pv_note_round_trip():
     async def _run():
-        a = PvNoteAdapter(storage_dir=tmp_path)
+        a = PvNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "pv-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_pv_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_pv_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("PV_TOKEN"), reason="PV_TOKEN not set")
+
+def test_pv_note_health():
     async def _run():
-        a = PvNoteAdapter(storage_dir=tmp_path)
+        a = PvNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

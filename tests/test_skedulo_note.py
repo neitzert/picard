@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.skedulo_note_adapter import SkeduloNoteAdapter
 
 
-def test_skedulo_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SKEDULO_TOKEN"), reason="SKEDULO_TOKEN not set")
+
+
+def test_skedulo_note_round_trip():
     async def _run():
-        a = SkeduloNoteAdapter(storage_dir=tmp_path)
+        a = SkeduloNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "skedulo-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_skedulo_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_skedulo_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SKEDULO_TOKEN"), reason="SKEDULO_TOKEN not set")
+
+
+def test_skedulo_note_health():
     async def _run():
-        a = SkeduloNoteAdapter(storage_dir=tmp_path)
+        a = SkeduloNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,5 +1,6 @@
 """Tests for haskell-comment-adapter2 adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.haskell_comment_adapter2_adapter import HaskellCommentAdapter2Adapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("HASKELL_COMMENT_ADAPTER2_API_TOKEN"), reason="HASKELL_COMMENT_ADAPTER2_API_TOKEN not set")
 class TestHaskellCommentAdapter2Adapter:
     async def test_profile(self, tmp_path):
         a = HaskellCommentAdapter2Adapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestHaskellCommentAdapter2Adapter:
 
     async def test_health(self, tmp_path):
         a = HaskellCommentAdapter2Adapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

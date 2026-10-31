@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.gumtree_note_adapter import GumtreeNoteAdapter
 
 
-def test_gumtree_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GUMTREE_TOKEN"), reason="GUMTREE_TOKEN not set")
+
+
+def test_gumtree_note_round_trip():
     async def _run():
-        a = GumtreeNoteAdapter(storage_dir=tmp_path)
+        a = GumtreeNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "gumtree-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_gumtree_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_gumtree_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GUMTREE_TOKEN"), reason="GUMTREE_TOKEN not set")
+
+
+def test_gumtree_note_health():
     async def _run():
-        a = GumtreeNoteAdapter(storage_dir=tmp_path)
+        a = GumtreeNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

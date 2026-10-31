@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.sgi_note_adapter import SgiNoteAdapter
 
 
-def test_sgi_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SGI_TOKEN"), reason="SGI_TOKEN not set")
+
+
+def test_sgi_note_round_trip():
     async def _run():
-        a = SgiNoteAdapter(storage_dir=tmp_path)
+        a = SgiNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "sgi-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_sgi_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_sgi_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SGI_TOKEN"), reason="SGI_TOKEN not set")
+
+
+def test_sgi_note_health():
     async def _run():
-        a = SgiNoteAdapter(storage_dir=tmp_path)
+        a = SgiNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

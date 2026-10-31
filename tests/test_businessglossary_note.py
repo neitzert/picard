@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.businessglossary_note_adapter import BusinessglossaryNoteAdapter
 
-def test_businessglossary_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUSINESSGLOSSARY_TOKEN"), reason="BUSINESSGLOSSARY_TOKEN not set")
+
+def test_businessglossary_note_round_trip():
     async def _run():
-        a = BusinessglossaryNoteAdapter(storage_dir=tmp_path)
+        a = BusinessglossaryNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "businessglossary-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_businessglossary_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_businessglossary_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUSINESSGLOSSARY_TOKEN"), reason="BUSINESSGLOSSARY_TOKEN not set")
+
+def test_businessglossary_note_health():
     async def _run():
-        a = BusinessglossaryNoteAdapter(storage_dir=tmp_path)
+        a = BusinessglossaryNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

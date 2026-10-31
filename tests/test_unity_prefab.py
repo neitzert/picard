@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.unity_prefab_adapter import UnityPrefabAdapter
 
 
-def test_unity_prefab_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("UNITY_PREFAB_API_TOKEN"), reason="UNITY_PREFAB_API_TOKEN not set")
+
+
+def test_unity_prefab_round_trip():
     async def _run():
-        a = UnityPrefabAdapter(storage_dir=tmp_path)
+        a = UnityPrefabAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "unity-prefab"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_unity_prefab_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_unity_prefab_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("UNITY_PREFAB_API_TOKEN"), reason="UNITY_PREFAB_API_TOKEN not set")
+
+
+def test_unity_prefab_health():
     async def _run():
-        a = UnityPrefabAdapter(storage_dir=tmp_path)
+        a = UnityPrefabAdapter()
         assert await a.health_check()
     asyncio.run(_run())

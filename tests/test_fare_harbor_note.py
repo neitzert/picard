@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.fare_harbor_note_adapter import FareHarborNoteAdapter
 
 
-def test_fare_harbor_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FARE_HARBOR_TOKEN"), reason="FARE_HARBOR_TOKEN not set")
+
+
+def test_fare_harbor_note_round_trip():
     async def _run():
-        a = FareHarborNoteAdapter(storage_dir=tmp_path)
+        a = FareHarborNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "fare-harbor-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_fare_harbor_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_fare_harbor_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FARE_HARBOR_TOKEN"), reason="FARE_HARBOR_TOKEN not set")
+
+
+def test_fare_harbor_note_health():
     async def _run():
-        a = FareHarborNoteAdapter(storage_dir=tmp_path)
+        a = FareHarborNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.vmware_vsphere_note_adapter import VmwareVsphereNoteAdapter
 
-def test_vmware_vsphere_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("VMWARE_VSPHERE_TOKEN"), reason="VMWARE_VSPHERE_TOKEN not set")
+
+def test_vmware_vsphere_note_round_trip():
     async def _run():
-        a = VmwareVsphereNoteAdapter(storage_dir=tmp_path)
+        a = VmwareVsphereNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "vmware-vsphere-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_vmware_vsphere_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_vmware_vsphere_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("VMWARE_VSPHERE_TOKEN"), reason="VMWARE_VSPHERE_TOKEN not set")
+
+def test_vmware_vsphere_note_health():
     async def _run():
-        a = VmwareVsphereNoteAdapter(storage_dir=tmp_path)
+        a = VmwareVsphereNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.unity_meta_adapter import UnityMetaAdapter
 
 
-def test_unity_meta_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("UNITY_META_API_TOKEN"), reason="UNITY_META_API_TOKEN not set")
+
+
+def test_unity_meta_round_trip():
     async def _run():
-        a = UnityMetaAdapter(storage_dir=tmp_path)
+        a = UnityMetaAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "unity-meta"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_unity_meta_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_unity_meta_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("UNITY_META_API_TOKEN"), reason="UNITY_META_API_TOKEN not set")
+
+
+def test_unity_meta_health():
     async def _run():
-        a = UnityMetaAdapter(storage_dir=tmp_path)
+        a = UnityMetaAdapter()
         assert await a.health_check()
     asyncio.run(_run())

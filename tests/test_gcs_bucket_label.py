@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.gcs_bucket_label_adapter import GcsBucketLabelAdapter
 
 
-def test_gcs_bucket_label_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GCS_BUCKET_LABEL_TOKEN"), reason="GCS_BUCKET_LABEL_TOKEN not set")
+
+
+def test_gcs_bucket_label_round_trip():
     async def _run():
-        a = GcsBucketLabelAdapter(storage_dir=tmp_path)
+        a = GcsBucketLabelAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "gcs-bucket-label"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_gcs_bucket_label_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_gcs_bucket_label_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GCS_BUCKET_LABEL_TOKEN"), reason="GCS_BUCKET_LABEL_TOKEN not set")
+
+
+def test_gcs_bucket_label_health():
     async def _run():
-        a = GcsBucketLabelAdapter(storage_dir=tmp_path)
+        a = GcsBucketLabelAdapter()
         assert await a.health_check()
     asyncio.run(_run())

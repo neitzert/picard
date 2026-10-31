@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.darcs_patch_note_adapter import DarcsPatchNoteAdapter
 
 
-def test_darcs_patch_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DARCS_PATCH_TOKEN"), reason="DARCS_PATCH_TOKEN not set")
+
+
+def test_darcs_patch_note_round_trip():
     async def _run():
-        a = DarcsPatchNoteAdapter(storage_dir=tmp_path)
+        a = DarcsPatchNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "darcs-patch-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_darcs_patch_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_darcs_patch_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DARCS_PATCH_TOKEN"), reason="DARCS_PATCH_TOKEN not set")
+
+
+def test_darcs_patch_note_health():
     async def _run():
-        a = DarcsPatchNoteAdapter(storage_dir=tmp_path)
+        a = DarcsPatchNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

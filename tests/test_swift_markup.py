@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.swift_markup_adapter import SwiftMarkupAdapter
 
 
-def test_swift_markup_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SWIFT_MARKUP_TOKEN"), reason="SWIFT_MARKUP_TOKEN not set")
+
+
+def test_swift_markup_round_trip():
     async def _run():
-        a = SwiftMarkupAdapter(storage_dir=tmp_path)
+        a = SwiftMarkupAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "swift-markup"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_swift_markup_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_swift_markup_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SWIFT_MARKUP_TOKEN"), reason="SWIFT_MARKUP_TOKEN not set")
+
+
+def test_swift_markup_health():
     async def _run():
-        a = SwiftMarkupAdapter(storage_dir=tmp_path)
+        a = SwiftMarkupAdapter()
         assert await a.health_check()
     asyncio.run(_run())

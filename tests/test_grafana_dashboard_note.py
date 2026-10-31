@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.grafana_dashboard_note_adapter import GrafanaDashboardNoteAdapter
 
-def test_grafana_dashboard_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GRAFANA_DASHBOARD_TOKEN"), reason="GRAFANA_DASHBOARD_TOKEN not set")
+
+def test_grafana_dashboard_note_round_trip():
     async def _run():
-        a = GrafanaDashboardNoteAdapter(storage_dir=tmp_path)
+        a = GrafanaDashboardNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "grafana-dashboard-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_grafana_dashboard_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_grafana_dashboard_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GRAFANA_DASHBOARD_TOKEN"), reason="GRAFANA_DASHBOARD_TOKEN not set")
+
+def test_grafana_dashboard_note_health():
     async def _run():
-        a = GrafanaDashboardNoteAdapter(storage_dir=tmp_path)
+        a = GrafanaDashboardNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

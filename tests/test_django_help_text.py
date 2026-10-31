@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.django_help_text_adapter import DjangoHelpTextAdapter
 
 
-def test_django_help_text_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DJANGO_HELP_TEXT_TOKEN"), reason="DJANGO_HELP_TEXT_TOKEN not set")
+
+
+def test_django_help_text_round_trip():
     async def _run():
-        a = DjangoHelpTextAdapter(storage_dir=tmp_path)
+        a = DjangoHelpTextAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "django-help-text"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_django_help_text_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_django_help_text_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DJANGO_HELP_TEXT_TOKEN"), reason="DJANGO_HELP_TEXT_TOKEN not set")
+
+
+def test_django_help_text_health():
     async def _run():
-        a = DjangoHelpTextAdapter(storage_dir=tmp_path)
+        a = DjangoHelpTextAdapter()
         assert await a.health_check()
     asyncio.run(_run())

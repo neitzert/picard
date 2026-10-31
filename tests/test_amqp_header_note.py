@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.amqp_header_note_adapter import AmqpHeaderNoteAdapter
 
-def test_amqp_header_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("AMQP_HEADER_TOKEN"), reason="AMQP_HEADER_TOKEN not set")
+
+def test_amqp_header_note_round_trip():
     async def _run():
-        a = AmqpHeaderNoteAdapter(storage_dir=tmp_path)
+        a = AmqpHeaderNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "amqp-header-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_amqp_header_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_amqp_header_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("AMQP_HEADER_TOKEN"), reason="AMQP_HEADER_TOKEN not set")
+
+def test_amqp_header_note_health():
     async def _run():
-        a = AmqpHeaderNoteAdapter(storage_dir=tmp_path)
+        a = AmqpHeaderNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

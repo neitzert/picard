@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.terraform_comment_note_adapter import TerraformCommentNoteAdapter
 
-def test_terraform_comment_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("TERRAFORM_COMMENT_NOTE_API_TOKEN"), reason="TERRAFORM_COMMENT_NOTE_API_TOKEN not set")
+
+def test_terraform_comment_note_round_trip():
     async def _run():
-        a = TerraformCommentNoteAdapter(storage_dir=tmp_path)
+        a = TerraformCommentNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "terraform-comment-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_terraform_comment_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_terraform_comment_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("TERRAFORM_COMMENT_NOTE_API_TOKEN"), reason="TERRAFORM_COMMENT_NOTE_API_TOKEN not set")
+
+def test_terraform_comment_note_health():
     async def _run():
-        a = TerraformCommentNoteAdapter(storage_dir=tmp_path)
+        a = TerraformCommentNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

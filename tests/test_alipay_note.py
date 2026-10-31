@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.alipay_note_adapter import AlipayNoteAdapter
 
 
-def test_alipay_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ALIPAY_TOKEN"), reason="ALIPAY_TOKEN not set")
+
+
+def test_alipay_note_round_trip():
     async def _run():
-        a = AlipayNoteAdapter(storage_dir=tmp_path)
+        a = AlipayNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "alipay-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_alipay_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_alipay_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ALIPAY_TOKEN"), reason="ALIPAY_TOKEN not set")
+
+
+def test_alipay_note_health():
     async def _run():
-        a = AlipayNoteAdapter(storage_dir=tmp_path)
+        a = AlipayNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

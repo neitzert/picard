@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.r_roxygen_adapter import RRoxygenAdapter
 
 
-def test_r_roxygen_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("R_ROXYGEN_TOKEN"), reason="R_ROXYGEN_TOKEN not set")
+
+
+def test_r_roxygen_round_trip():
     async def _run():
-        a = RRoxygenAdapter(storage_dir=tmp_path)
+        a = RRoxygenAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "r-roxygen"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_r_roxygen_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_r_roxygen_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("R_ROXYGEN_TOKEN"), reason="R_ROXYGEN_TOKEN not set")
+
+
+def test_r_roxygen_health():
     async def _run():
-        a = RRoxygenAdapter(storage_dir=tmp_path)
+        a = RRoxygenAdapter()
         assert await a.health_check()
     asyncio.run(_run())

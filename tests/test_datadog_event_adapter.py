@@ -1,5 +1,6 @@
 """Tests for datadog-event adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.datadog_event_adapter import DatadogEventAdapter
 
@@ -12,27 +13,27 @@ def _enc(mid="m1"):
 @pytest.mark.asyncio
 class TestDatadogEventAdapter:
     async def test_profile(self, tmp_path):
-        a = DatadogEventAdapter(storage_dir=tmp_path)
+        a = DatadogEventAdapter()
         assert a.profile().name == "datadog-event"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):
-        a = DatadogEventAdapter(storage_dir=tmp_path)
+        a = DatadogEventAdapter()
         enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_delete(self, tmp_path):
-        a = DatadogEventAdapter(storage_dir=tmp_path)
+        a = DatadogEventAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self, tmp_path):
-        a = DatadogEventAdapter(storage_dir=tmp_path)
+        a = DatadogEventAdapter()
         await a.write_chunk(_enc("tgt"))
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
     async def test_health(self, tmp_path):
-        a = DatadogEventAdapter(storage_dir=tmp_path)
+        a = DatadogEventAdapter()
         assert await a.health_check() is True

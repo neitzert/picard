@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.notion_db_note_adapter import NotionDbNoteAdapter
 
 
-def test_notion_db_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("NOTION_DB_TOKEN"), reason="NOTION_DB_TOKEN not set")
+
+
+def test_notion_db_note_round_trip():
     async def _run():
-        a = NotionDbNoteAdapter(storage_dir=tmp_path)
+        a = NotionDbNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "notion-db-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_notion_db_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_notion_db_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("NOTION_DB_TOKEN"), reason="NOTION_DB_TOKEN not set")
+
+
+def test_notion_db_note_health():
     async def _run():
-        a = NotionDbNoteAdapter(storage_dir=tmp_path)
+        a = NotionDbNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

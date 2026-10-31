@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.neotoma_note_adapter import NeotomaNoteAdapter
 
 
-def test_neotoma_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("NEOTOMA_TOKEN"), reason="NEOTOMA_TOKEN not set")
+
+
+def test_neotoma_note_round_trip():
     async def _run():
-        a = NeotomaNoteAdapter(storage_dir=tmp_path)
+        a = NeotomaNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "neotoma-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_neotoma_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_neotoma_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("NEOTOMA_TOKEN"), reason="NEOTOMA_TOKEN not set")
+
+
+def test_neotoma_note_health():
     async def _run():
-        a = NeotomaNoteAdapter(storage_dir=tmp_path)
+        a = NeotomaNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

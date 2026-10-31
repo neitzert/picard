@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.cran_description_adapter import CranDescriptionAdapter
 
 
-def test_cran_description_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("CRAN_TOKEN"), reason="CRAN_TOKEN not set")
+
+
+def test_cran_description_round_trip():
     async def _run():
-        a = CranDescriptionAdapter(storage_dir=tmp_path)
+        a = CranDescriptionAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "cran-description"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_cran_description_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_cran_description_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("CRAN_TOKEN"), reason="CRAN_TOKEN not set")
+
+
+def test_cran_description_health():
     async def _run():
-        a = CranDescriptionAdapter(storage_dir=tmp_path)
+        a = CranDescriptionAdapter()
         assert await a.health_check()
     asyncio.run(_run())

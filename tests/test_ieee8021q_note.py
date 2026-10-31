@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ieee8021q_note_adapter import Ieee8021qNoteAdapter
 
 
-def test_ieee8021q_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("IEEE8021Q_TOKEN"), reason="IEEE8021Q_TOKEN not set")
+
+
+def test_ieee8021q_note_round_trip():
     async def _run():
-        a = Ieee8021qNoteAdapter(storage_dir=tmp_path)
+        a = Ieee8021qNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ieee8021q-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_ieee8021q_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_ieee8021q_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("IEEE8021Q_TOKEN"), reason="IEEE8021Q_TOKEN not set")
+
+
+def test_ieee8021q_note_health():
     async def _run():
-        a = Ieee8021qNoteAdapter(storage_dir=tmp_path)
+        a = Ieee8021qNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

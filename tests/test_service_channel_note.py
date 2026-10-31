@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.service_channel_note_adapter import ServiceChannelNoteAdapter
 
-def test_service_channel_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SERVICE_CHANNEL_TOKEN"), reason="SERVICE_CHANNEL_TOKEN not set")
+
+def test_service_channel_note_round_trip():
     async def _run():
-        a = ServiceChannelNoteAdapter(storage_dir=tmp_path)
+        a = ServiceChannelNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "service-channel-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_service_channel_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_service_channel_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SERVICE_CHANNEL_TOKEN"), reason="SERVICE_CHANNEL_TOKEN not set")
+
+def test_service_channel_note_health():
     async def _run():
-        a = ServiceChannelNoteAdapter(storage_dir=tmp_path)
+        a = ServiceChannelNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

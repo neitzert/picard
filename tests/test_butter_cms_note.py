@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.butter_cms_note_adapter import ButterCmsNoteAdapter
 
-def test_butter_cms_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUTTER_CMS_TOKEN"), reason="BUTTER_CMS_TOKEN not set")
+
+def test_butter_cms_note_round_trip():
     async def _run():
-        a = ButterCmsNoteAdapter(storage_dir=tmp_path)
+        a = ButterCmsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "butter-cms-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_butter_cms_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_butter_cms_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUTTER_CMS_TOKEN"), reason="BUTTER_CMS_TOKEN not set")
+
+def test_butter_cms_note_health():
     async def _run():
-        a = ButterCmsNoteAdapter(storage_dir=tmp_path)
+        a = ButterCmsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

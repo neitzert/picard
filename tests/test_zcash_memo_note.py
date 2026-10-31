@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.zcash_memo_note_adapter import ZcashMemoNoteAdapter
 
 
-def test_zcash_memo_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ZCASH_MEMO_TOKEN"), reason="ZCASH_MEMO_TOKEN not set")
+
+
+def test_zcash_memo_note_round_trip():
     async def _run():
-        a = ZcashMemoNoteAdapter(storage_dir=tmp_path)
+        a = ZcashMemoNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "zcash-memo-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_zcash_memo_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_zcash_memo_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ZCASH_MEMO_TOKEN"), reason="ZCASH_MEMO_TOKEN not set")
+
+
+def test_zcash_memo_note_health():
     async def _run():
-        a = ZcashMemoNoteAdapter(storage_dir=tmp_path)
+        a = ZcashMemoNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

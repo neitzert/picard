@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.khan_academy_note_adapter import KhanAcademyNoteAdapter
 
-def test_khan_academy_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("KHAN_ACADEMY_TOKEN"), reason="KHAN_ACADEMY_TOKEN not set")
+
+def test_khan_academy_note_round_trip():
     async def _run():
-        a = KhanAcademyNoteAdapter(storage_dir=tmp_path)
+        a = KhanAcademyNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "khan-academy-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_khan_academy_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_khan_academy_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("KHAN_ACADEMY_TOKEN"), reason="KHAN_ACADEMY_TOKEN not set")
+
+def test_khan_academy_note_health():
     async def _run():
-        a = KhanAcademyNoteAdapter(storage_dir=tmp_path)
+        a = KhanAcademyNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

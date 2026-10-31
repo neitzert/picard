@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.oppo_store_note_adapter import OppoStoreNoteAdapter
 
-def test_oppo_store_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("OPPO_STORE_TOKEN"), reason="OPPO_STORE_TOKEN not set")
+
+def test_oppo_store_note_round_trip():
     async def _run():
-        a = OppoStoreNoteAdapter(storage_dir=tmp_path)
+        a = OppoStoreNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "oppo-store-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_oppo_store_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_oppo_store_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("OPPO_STORE_TOKEN"), reason="OPPO_STORE_TOKEN not set")
+
+def test_oppo_store_note_health():
     async def _run():
-        a = OppoStoreNoteAdapter(storage_dir=tmp_path)
+        a = OppoStoreNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.instaproofs_note_adapter import InstaproofsNoteAdapter
 
 
-def test_instaproofs_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSTAPROOFS_TOKEN"), reason="INSTAPROOFS_TOKEN not set")
+
+
+def test_instaproofs_note_round_trip():
     async def _run():
-        a = InstaproofsNoteAdapter(storage_dir=tmp_path)
+        a = InstaproofsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "instaproofs-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_instaproofs_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_instaproofs_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSTAPROOFS_TOKEN"), reason="INSTAPROOFS_TOKEN not set")
+
+
+def test_instaproofs_note_health():
     async def _run():
-        a = InstaproofsNoteAdapter(storage_dir=tmp_path)
+        a = InstaproofsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

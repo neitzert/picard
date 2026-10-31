@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.stibo_note_adapter import StiboNoteAdapter
 
-def test_stibo_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("STIBO_TOKEN"), reason="STIBO_TOKEN not set")
+
+def test_stibo_note_round_trip():
     async def _run():
-        a = StiboNoteAdapter(storage_dir=tmp_path)
+        a = StiboNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "stibo-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_stibo_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_stibo_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("STIBO_TOKEN"), reason="STIBO_TOKEN not set")
+
+def test_stibo_note_health():
     async def _run():
-        a = StiboNoteAdapter(storage_dir=tmp_path)
+        a = StiboNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

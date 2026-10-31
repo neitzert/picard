@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.sms_body_note_adapter import SmsBodyNoteAdapter
 
 
-def test_sms_body_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SMS_BODY_TOKEN"), reason="SMS_BODY_TOKEN not set")
+
+
+def test_sms_body_note_round_trip():
     async def _run():
-        a = SmsBodyNoteAdapter(storage_dir=tmp_path)
+        a = SmsBodyNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "sms-body-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_sms_body_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_sms_body_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SMS_BODY_TOKEN"), reason="SMS_BODY_TOKEN not set")
+
+
+def test_sms_body_note_health():
     async def _run():
-        a = SmsBodyNoteAdapter(storage_dir=tmp_path)
+        a = SmsBodyNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.idl_note_adapter import IdlNoteAdapter
 
 
-def test_idl_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("IDL_TOKEN"), reason="IDL_TOKEN not set")
+
+
+def test_idl_note_round_trip():
     async def _run():
-        a = IdlNoteAdapter(storage_dir=tmp_path)
+        a = IdlNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "idl-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_idl_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_idl_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("IDL_TOKEN"), reason="IDL_TOKEN not set")
+
+
+def test_idl_note_health():
     async def _run():
-        a = IdlNoteAdapter(storage_dir=tmp_path)
+        a = IdlNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

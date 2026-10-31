@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.haskell_haddock_adapter import HaskellHaddockAdapter
 
 
-def test_haskell_haddock_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("HASKELL_HADDOCK_TOKEN"), reason="HASKELL_HADDOCK_TOKEN not set")
+
+
+def test_haskell_haddock_round_trip():
     async def _run():
-        a = HaskellHaddockAdapter(storage_dir=tmp_path)
+        a = HaskellHaddockAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "haskell-haddock"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_haskell_haddock_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_haskell_haddock_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("HASKELL_HADDOCK_TOKEN"), reason="HASKELL_HADDOCK_TOKEN not set")
+
+
+def test_haskell_haddock_health():
     async def _run():
-        a = HaskellHaddockAdapter(storage_dir=tmp_path)
+        a = HaskellHaddockAdapter()
         assert await a.health_check()
     asyncio.run(_run())

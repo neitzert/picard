@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ethereum_log_note_adapter import EthereumLogNoteAdapter
 
 
-def test_ethereum_log_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ETHEREUM_LOG_TOKEN"), reason="ETHEREUM_LOG_TOKEN not set")
+
+
+def test_ethereum_log_note_round_trip():
     async def _run():
-        a = EthereumLogNoteAdapter(storage_dir=tmp_path)
+        a = EthereumLogNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ethereum-log-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_ethereum_log_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_ethereum_log_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ETHEREUM_LOG_TOKEN"), reason="ETHEREUM_LOG_TOKEN not set")
+
+
+def test_ethereum_log_note_health():
     async def _run():
-        a = EthereumLogNoteAdapter(storage_dir=tmp_path)
+        a = EthereumLogNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.flutterwave_note_adapter import FlutterwaveNoteAdapter
 
-def test_flutterwave_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FLUTTERWAVE_TOKEN"), reason="FLUTTERWAVE_TOKEN not set")
+
+def test_flutterwave_note_round_trip():
     async def _run():
-        a = FlutterwaveNoteAdapter(storage_dir=tmp_path)
+        a = FlutterwaveNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "flutterwave-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_flutterwave_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_flutterwave_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FLUTTERWAVE_TOKEN"), reason="FLUTTERWAVE_TOKEN not set")
+
+def test_flutterwave_note_health():
     async def _run():
-        a = FlutterwaveNoteAdapter(storage_dir=tmp_path)
+        a = FlutterwaveNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.deacom_erp_note_adapter import DeacomErpNoteAdapter
 
 
-def test_deacom_erp_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DEACOM_ERP_TOKEN"), reason="DEACOM_ERP_TOKEN not set")
+
+
+def test_deacom_erp_note_round_trip():
     async def _run():
-        a = DeacomErpNoteAdapter(storage_dir=tmp_path)
+        a = DeacomErpNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "deacom-erp-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_deacom_erp_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_deacom_erp_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DEACOM_ERP_TOKEN"), reason="DEACOM_ERP_TOKEN not set")
+
+
+def test_deacom_erp_note_health():
     async def _run():
-        a = DeacomErpNoteAdapter(storage_dir=tmp_path)
+        a = DeacomErpNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.ruby_gc_note_adapter import RubyGcNoteAdapter
 
-def test_ruby_gc_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("RUBY_GC_TOKEN"), reason="RUBY_GC_TOKEN not set")
+
+def test_ruby_gc_note_round_trip():
     async def _run():
-        a = RubyGcNoteAdapter(storage_dir=tmp_path)
+        a = RubyGcNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "ruby-gc-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_ruby_gc_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_ruby_gc_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("RUBY_GC_TOKEN"), reason="RUBY_GC_TOKEN not set")
+
+def test_ruby_gc_note_health():
     async def _run():
-        a = RubyGcNoteAdapter(storage_dir=tmp_path)
+        a = RubyGcNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

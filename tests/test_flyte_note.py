@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.flyte_note_adapter import FlyteNoteAdapter
 
-def test_flyte_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FLYTE_TOKEN"), reason="FLYTE_TOKEN not set")
+
+def test_flyte_note_round_trip():
     async def _run():
-        a = FlyteNoteAdapter(storage_dir=tmp_path)
+        a = FlyteNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "flyte-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_flyte_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_flyte_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FLYTE_TOKEN"), reason="FLYTE_TOKEN not set")
+
+def test_flyte_note_health():
     async def _run():
-        a = FlyteNoteAdapter(storage_dir=tmp_path)
+        a = FlyteNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

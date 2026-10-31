@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.agilent_chemstation_note_adapter import AgilentChemstationNoteAdapter
 
 
-def test_agilent_chemstation_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("AGILENT_CHEMSTATION_TOKEN"), reason="AGILENT_CHEMSTATION_TOKEN not set")
+
+
+def test_agilent_chemstation_note_round_trip():
     async def _run():
-        a = AgilentChemstationNoteAdapter(storage_dir=tmp_path)
+        a = AgilentChemstationNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "agilent-chemstation-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_agilent_chemstation_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_agilent_chemstation_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("AGILENT_CHEMSTATION_TOKEN"), reason="AGILENT_CHEMSTATION_TOKEN not set")
+
+
+def test_agilent_chemstation_note_health():
     async def _run():
-        a = AgilentChemstationNoteAdapter(storage_dir=tmp_path)
+        a = AgilentChemstationNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

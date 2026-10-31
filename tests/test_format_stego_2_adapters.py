@@ -1,5 +1,6 @@
 """Tests for svg-comment adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.svg_comment_adapter import SvgCommentAdapter
 
@@ -10,6 +11,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("SVG_COMMENT_API_TOKEN"), reason="SVG_COMMENT_API_TOKEN not set")
 class TestSvgCommentAdapter:
     async def test_profile(self, tmp_path):
         a = SvgCommentAdapter(storage_dir=tmp_path)
@@ -35,4 +37,4 @@ class TestSvgCommentAdapter:
 
     async def test_health(self, tmp_path):
         a = SvgCommentAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

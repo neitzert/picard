@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.insite_energy_note_adapter import InsiteEnergyNoteAdapter
 
 
-def test_insite_energy_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSITE_ENERGY_TOKEN"), reason="INSITE_ENERGY_TOKEN not set")
+
+
+def test_insite_energy_note_round_trip():
     async def _run():
-        a = InsiteEnergyNoteAdapter(storage_dir=tmp_path)
+        a = InsiteEnergyNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "insite-energy-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_insite_energy_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_insite_energy_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("INSITE_ENERGY_TOKEN"), reason="INSITE_ENERGY_TOKEN not set")
+
+
+def test_insite_energy_note_health():
     async def _run():
-        a = InsiteEnergyNoteAdapter(storage_dir=tmp_path)
+        a = InsiteEnergyNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

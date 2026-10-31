@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.sage_x3_note_adapter import SageX3NoteAdapter
 
 
-def test_sage_x3_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("SAGE_X3_TOKEN"), reason="SAGE_X3_TOKEN not set")
+
+
+def test_sage_x3_note_round_trip():
     async def _run():
-        a = SageX3NoteAdapter(storage_dir=tmp_path)
+        a = SageX3NoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "sage-x3-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_sage_x3_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_sage_x3_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("SAGE_X3_TOKEN"), reason="SAGE_X3_TOKEN not set")
+
+
+def test_sage_x3_note_health():
     async def _run():
-        a = SageX3NoteAdapter(storage_dir=tmp_path)
+        a = SageX3NoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

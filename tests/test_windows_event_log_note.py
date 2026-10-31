@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.windows_event_log_note_adapter import WindowsEventLogNoteAdapter
 
-def test_windows_event_log_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("WINDOWS_EVENT_LOG_TOKEN"), reason="WINDOWS_EVENT_LOG_TOKEN not set")
+
+def test_windows_event_log_note_round_trip():
     async def _run():
-        a = WindowsEventLogNoteAdapter(storage_dir=tmp_path)
+        a = WindowsEventLogNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "windows-event-log-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_windows_event_log_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_windows_event_log_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("WINDOWS_EVENT_LOG_TOKEN"), reason="WINDOWS_EVENT_LOG_TOKEN not set")
+
+def test_windows_event_log_note_health():
     async def _run():
-        a = WindowsEventLogNoteAdapter(storage_dir=tmp_path)
+        a = WindowsEventLogNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

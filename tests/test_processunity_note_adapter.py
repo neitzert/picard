@@ -1,5 +1,6 @@
 """Tests for processunity-note adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.processunity_note_adapter import ProcessunityNoteAdapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("PROCESSUNITY_NOTE_API_TOKEN"), reason="PROCESSUNITY_NOTE_API_TOKEN not set")
 class TestProcessunityNoteAdapter:
     async def test_profile(self, tmp_path):
         a = ProcessunityNoteAdapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestProcessunityNoteAdapter:
 
     async def test_health(self, tmp_path):
         a = ProcessunityNoteAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

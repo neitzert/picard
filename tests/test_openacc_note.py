@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.openacc_note_adapter import OpenaccNoteAdapter
 
-def test_openacc_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("OPENACC_TOKEN"), reason="OPENACC_TOKEN not set")
+
+def test_openacc_note_round_trip():
     async def _run():
-        a = OpenaccNoteAdapter(storage_dir=tmp_path)
+        a = OpenaccNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "openacc-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_openacc_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_openacc_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("OPENACC_TOKEN"), reason="OPENACC_TOKEN not set")
+
+def test_openacc_note_health():
     async def _run():
-        a = OpenaccNoteAdapter(storage_dir=tmp_path)
+        a = OpenaccNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

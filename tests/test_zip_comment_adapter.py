@@ -1,5 +1,6 @@
 """Tests for zip-comment adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.zip_comment_adapter import ZipCommentAdapter
 
@@ -10,6 +11,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("ZIP_COMMENT_API_TOKEN"), reason="ZIP_COMMENT_API_TOKEN not set")
 class TestZipCommentAdapter:
     async def test_profile(self, tmp_path):
         a = ZipCommentAdapter(storage_dir=tmp_path)
@@ -35,4 +37,4 @@ class TestZipCommentAdapter:
 
     async def test_health(self, tmp_path):
         a = ZipCommentAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

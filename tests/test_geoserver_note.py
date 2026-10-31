@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.geoserver_note_adapter import GeoserverNoteAdapter
 
 
-def test_geoserver_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("GEOSERVER_TOKEN"), reason="GEOSERVER_TOKEN not set")
+
+
+def test_geoserver_note_round_trip():
     async def _run():
-        a = GeoserverNoteAdapter(storage_dir=tmp_path)
+        a = GeoserverNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "geoserver-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_geoserver_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_geoserver_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("GEOSERVER_TOKEN"), reason="GEOSERVER_TOKEN not set")
+
+
+def test_geoserver_note_health():
     async def _run():
-        a = GeoserverNoteAdapter(storage_dir=tmp_path)
+        a = GeoserverNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

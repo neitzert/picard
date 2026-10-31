@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.dynamodb_attr_adapter import DynamodbAttrAdapter
 
 
-def test_dynamodb_attr_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("DYNAMODB_ATTR_TOKEN"), reason="DYNAMODB_ATTR_TOKEN not set")
+
+
+def test_dynamodb_attr_round_trip():
     async def _run():
-        a = DynamodbAttrAdapter(storage_dir=tmp_path)
+        a = DynamodbAttrAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "dynamodb-attr"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_dynamodb_attr_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_dynamodb_attr_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("DYNAMODB_ATTR_TOKEN"), reason="DYNAMODB_ATTR_TOKEN not set")
+
+
+def test_dynamodb_attr_health():
     async def _run():
-        a = DynamodbAttrAdapter(storage_dir=tmp_path)
+        a = DynamodbAttrAdapter()
         assert await a.health_check()
     asyncio.run(_run())

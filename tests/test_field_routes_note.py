@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.field_routes_note_adapter import FieldRoutesNoteAdapter
 
-def test_field_routes_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("FIELD_ROUTES_TOKEN"), reason="FIELD_ROUTES_TOKEN not set")
+
+def test_field_routes_note_round_trip():
     async def _run():
-        a = FieldRoutesNoteAdapter(storage_dir=tmp_path)
+        a = FieldRoutesNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "field-routes-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_field_routes_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_field_routes_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("FIELD_ROUTES_TOKEN"), reason="FIELD_ROUTES_TOKEN not set")
+
+def test_field_routes_note_health():
     async def _run():
-        a = FieldRoutesNoteAdapter(storage_dir=tmp_path)
+        a = FieldRoutesNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

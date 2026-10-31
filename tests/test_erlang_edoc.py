@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.erlang_edoc_adapter import ErlangEdocAdapter
 
 
-def test_erlang_edoc_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("ERLANG_EDOC_TOKEN"), reason="ERLANG_EDOC_TOKEN not set")
+
+
+def test_erlang_edoc_round_trip():
     async def _run():
-        a = ErlangEdocAdapter(storage_dir=tmp_path)
+        a = ErlangEdocAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "erlang-edoc"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_erlang_edoc_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_erlang_edoc_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("ERLANG_EDOC_TOKEN"), reason="ERLANG_EDOC_TOKEN not set")
+
+
+def test_erlang_edoc_health():
     async def _run():
-        a = ErlangEdocAdapter(storage_dir=tmp_path)
+        a = ErlangEdocAdapter()
         assert await a.health_check()
     asyncio.run(_run())

@@ -1,5 +1,6 @@
 """Tests for codeberg-issue-body adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.codeberg_issue_body_adapter import CodebergIssueBodyAdapter
 
@@ -12,27 +13,27 @@ def _enc(mid="m1"):
 @pytest.mark.asyncio
 class TestCodebergIssueBodyAdapter:
     async def test_profile(self, tmp_path):
-        a = CodebergIssueBodyAdapter(storage_dir=tmp_path)
+        a = CodebergIssueBodyAdapter()
         assert a.profile().name == "codeberg-issue-body"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):
-        a = CodebergIssueBodyAdapter(storage_dir=tmp_path)
+        a = CodebergIssueBodyAdapter()
         enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_delete(self, tmp_path):
-        a = CodebergIssueBodyAdapter(storage_dir=tmp_path)
+        a = CodebergIssueBodyAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self, tmp_path):
-        a = CodebergIssueBodyAdapter(storage_dir=tmp_path)
+        a = CodebergIssueBodyAdapter()
         await a.write_chunk(_enc("tgt"))
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
     async def test_health(self, tmp_path):
-        a = CodebergIssueBodyAdapter(storage_dir=tmp_path)
+        a = CodebergIssueBodyAdapter()
         assert await a.health_check() is True

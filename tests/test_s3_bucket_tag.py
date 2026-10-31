@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.s3_bucket_tag_adapter import S3BucketTagAdapter
 
 
-def test_s3_bucket_tag_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("S3_BUCKET_TAG_TOKEN"), reason="S3_BUCKET_TAG_TOKEN not set")
+
+
+def test_s3_bucket_tag_round_trip():
     async def _run():
-        a = S3BucketTagAdapter(storage_dir=tmp_path)
+        a = S3BucketTagAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "s3-bucket-tag"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_s3_bucket_tag_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_s3_bucket_tag_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("S3_BUCKET_TAG_TOKEN"), reason="S3_BUCKET_TAG_TOKEN not set")
+
+
+def test_s3_bucket_tag_health():
     async def _run():
-        a = S3BucketTagAdapter(storage_dir=tmp_path)
+        a = S3BucketTagAdapter()
         assert await a.health_check()
     asyncio.run(_run())

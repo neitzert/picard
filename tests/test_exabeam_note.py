@@ -1,10 +1,14 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.exabeam_note_adapter import ExabeamNoteAdapter
 
 
-def test_exabeam_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("EXABEAM_TOKEN"), reason="EXABEAM_TOKEN not set")
+
+
+def test_exabeam_note_round_trip():
     async def _run():
-        a = ExabeamNoteAdapter(storage_dir=tmp_path)
+        a = ExabeamNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "exabeam-note"
         out = await a.read_chunk(ref)
@@ -14,8 +18,11 @@ def test_exabeam_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_exabeam_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("EXABEAM_TOKEN"), reason="EXABEAM_TOKEN not set")
+
+
+def test_exabeam_note_health():
     async def _run():
-        a = ExabeamNoteAdapter(storage_dir=tmp_path)
+        a = ExabeamNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

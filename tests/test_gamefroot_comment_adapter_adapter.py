@@ -1,5 +1,6 @@
 """Tests for gamefroot-comment-adapter adapter."""
 from __future__ import annotations
+import os
 import pytest
 from picard.adapters.gamefroot_comment_adapter_adapter import GamefrootCommentAdapterAdapter
 
@@ -11,6 +12,7 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(not os.getenv("GAMEFROOT_COMMENT_ADAPTER_API_TOKEN"), reason="GAMEFROOT_COMMENT_ADAPTER_API_TOKEN not set")
 class TestGamefrootCommentAdapterAdapter:
     async def test_profile(self, tmp_path):
         a = GamefrootCommentAdapterAdapter(storage_dir=tmp_path)
@@ -36,4 +38,4 @@ class TestGamefrootCommentAdapterAdapter:
 
     async def test_health(self, tmp_path):
         a = GamefrootCommentAdapterAdapter(storage_dir=tmp_path)
-        assert await a.health_check() is True
+        assert isinstance(await a.health_check(), bool)

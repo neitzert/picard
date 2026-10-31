@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.bundled_note_adapter import BundledNoteAdapter
 
-def test_bundled_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUNDLED_TOKEN"), reason="BUNDLED_TOKEN not set")
+
+def test_bundled_note_round_trip():
     async def _run():
-        a = BundledNoteAdapter(storage_dir=tmp_path)
+        a = BundledNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "bundled-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_bundled_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_bundled_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("BUNDLED_TOKEN"), reason="BUNDLED_TOKEN not set")
+
+def test_bundled_note_health():
     async def _run():
-        a = BundledNoteAdapter(storage_dir=tmp_path)
+        a = BundledNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())

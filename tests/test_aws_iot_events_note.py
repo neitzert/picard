@@ -1,9 +1,12 @@
-import asyncio
+import asyncio, os
+import pytest
 from picard.adapters.aws_iot_events_note_adapter import AwsIotEventsNoteAdapter
 
-def test_aws_iot_events_note_round_trip(tmp_path):
+@pytest.mark.skipif(not os.getenv("AWS_IOT_EVENTS_TOKEN"), reason="AWS_IOT_EVENTS_TOKEN not set")
+
+def test_aws_iot_events_note_round_trip():
     async def _run():
-        a = AwsIotEventsNoteAdapter(storage_dir=tmp_path)
+        a = AwsIotEventsNoteAdapter()
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "aws-iot-events-note"
         out = await a.read_chunk(ref)
@@ -12,8 +15,10 @@ def test_aws_iot_events_note_round_trip(tmp_path):
         assert ok
     asyncio.run(_run())
 
-def test_aws_iot_events_note_health(tmp_path):
+@pytest.mark.skipif(not os.getenv("AWS_IOT_EVENTS_TOKEN"), reason="AWS_IOT_EVENTS_TOKEN not set")
+
+def test_aws_iot_events_note_health():
     async def _run():
-        a = AwsIotEventsNoteAdapter(storage_dir=tmp_path)
+        a = AwsIotEventsNoteAdapter()
         assert await a.health_check()
     asyncio.run(_run())
