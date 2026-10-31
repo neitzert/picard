@@ -6,8 +6,6 @@ import pytest
 
 pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="Linux only")
 
-pytest_plugins = ("anyio",)
-
 
 def _make_chunk(n: int = 8, idx: int = 0, mid: str = "test-manifest") -> str:
     import base64, os
