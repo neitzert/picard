@@ -1,5 +1,5 @@
 """
-1password-note adapter -- stores chunks in 1Password Teams item note.
+1password-note adapter -- stores chunks as 1password note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
@@ -12,8 +12,8 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "1password-note"
 
 
-class 1passwordNoteAdapter(Adapter):
-    """Store chunks as 1Password Teams item note."""
+class N1passwordNoteAdapter(Adapter):
+    """Store chunks as 1password note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
@@ -26,7 +26,7 @@ class 1passwordNoteAdapter(Adapter):
         return AdapterProfile(
             name=_NAME, max_chunk_bytes=self._max, persistent=True,
             ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "security", "format": "json"},
+            tags={"substrate": "saas", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
