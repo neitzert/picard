@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_container_instances_note import AzureContainerInstancesNoteAdapter
+from picard.adapters.azure_container_instances_note_adapter import AzureContainerInstancesNoteAdapter
 
 def test_azure_container_instances_note_round_trip(tmp_path):
     async def _run():

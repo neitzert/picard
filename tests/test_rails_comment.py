@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rails_comment import RailsCommentAdapter
+from picard.adapters.rails_comment_adapter import RailsCommentAdapter
 
 
 def test_rails_comment_round_trip(tmp_path):

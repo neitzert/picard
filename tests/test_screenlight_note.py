@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.screenlight_note import ScreenlightNoteAdapter
+from picard.adapters.screenlight_note_adapter import ScreenlightNoteAdapter
 
 def test_screenlight_note_round_trip(tmp_path):
     async def _run():

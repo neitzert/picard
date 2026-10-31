@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qcelp_note import QcelpNoteAdapter
+from picard.adapters.qcelp_note_adapter import QcelpNoteAdapter
 
 
 def test_qcelp_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ez_lynx_note import EzLynxNoteAdapter
+from picard.adapters.ez_lynx_note_adapter import EzLynxNoteAdapter
 
 
 def test_ez_lynx_note_round_trip(tmp_path):

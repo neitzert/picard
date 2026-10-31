@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ikev2_note import Ikev2NoteAdapter
+from picard.adapters.ikev2_note_adapter import Ikev2NoteAdapter
 
 
 def test_ikev2_note_round_trip(tmp_path):

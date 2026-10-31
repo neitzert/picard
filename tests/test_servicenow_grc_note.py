@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.servicenow_grc_note import ServicenowGrcNoteAdapter
+from picard.adapters.servicenow_grc_note_adapter import ServicenowGrcNoteAdapter
 
 
 def test_servicenow_grc_note_round_trip(tmp_path):

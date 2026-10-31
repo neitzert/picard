@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rabbitmq_note import RabbitmqNoteAdapter
+from picard.adapters.rabbitmq_note_adapter import RabbitmqNoteAdapter
 
 
 def test_rabbitmq_note_round_trip(tmp_path):

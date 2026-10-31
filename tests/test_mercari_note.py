@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mercari_note import MercariNoteAdapter
+from picard.adapters.mercari_note_adapter import MercariNoteAdapter
 
 
 def test_mercari_note_round_trip(tmp_path):

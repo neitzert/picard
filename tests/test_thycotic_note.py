@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thycotic_note import ThycoticNoteAdapter
+from picard.adapters.thycotic_note_adapter import ThycoticNoteAdapter
 
 
 def test_thycotic_note_round_trip(tmp_path):

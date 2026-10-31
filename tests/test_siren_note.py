@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.siren_note import SirenNoteAdapter
+from picard.adapters.siren_note_adapter import SirenNoteAdapter
 
 
 def test_siren_note_round_trip(tmp_path):

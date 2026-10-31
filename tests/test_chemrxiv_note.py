@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chemrxiv_note import ChemrxivNoteAdapter
+from picard.adapters.chemrxiv_note_adapter import ChemrxivNoteAdapter
 
 
 def test_chemrxiv_note_round_trip(tmp_path):

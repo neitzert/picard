@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sap_erp_note import SapErpNoteAdapter
+from picard.adapters.sap_erp_note_adapter import SapErpNoteAdapter
 
 
 def test_sap_erp_note_round_trip(tmp_path):

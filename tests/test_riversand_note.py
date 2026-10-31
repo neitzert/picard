@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.riversand_note import RiversandNoteAdapter
+from picard.adapters.riversand_note_adapter import RiversandNoteAdapter
 
 def test_riversand_note_round_trip(tmp_path):
     async def _run():

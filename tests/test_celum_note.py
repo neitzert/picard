@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.celum_note import CelumNoteAdapter
+from picard.adapters.celum_note_adapter import CelumNoteAdapter
 
 
 def test_celum_note_round_trip(tmp_path):

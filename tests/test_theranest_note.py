@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.theranest_note import TheranestNoteAdapter
+from picard.adapters.theranest_note_adapter import TheranestNoteAdapter
 
 
 def test_theranest_note_round_trip(tmp_path):

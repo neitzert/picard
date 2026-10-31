@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.onit_note import OnitNoteAdapter
+from picard.adapters.onit_note_adapter import OnitNoteAdapter
 
 
 def test_onit_note_round_trip(tmp_path):

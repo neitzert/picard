@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vp8_description import Vp8DescriptionAdapter
+from picard.adapters.vp8_description_adapter import Vp8DescriptionAdapter
 
 
 def test_vp8_description_round_trip(tmp_path):

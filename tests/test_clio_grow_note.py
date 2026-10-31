@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.clio_grow_note import ClioGrowNoteAdapter
+from picard.adapters.clio_grow_note_adapter import ClioGrowNoteAdapter
 
 
 def test_clio_grow_note_round_trip(tmp_path):

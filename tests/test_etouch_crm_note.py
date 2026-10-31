@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.etouch_crm_note import EtouchCrmNoteAdapter
+from picard.adapters.etouch_crm_note_adapter import EtouchCrmNoteAdapter
 
 
 def test_etouch_crm_note_round_trip(tmp_path):

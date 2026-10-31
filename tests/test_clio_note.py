@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clio_note import ClioNoteAdapter
+from picard.adapters.clio_note_adapter import ClioNoteAdapter
 
 def test_clio_note_round_trip(tmp_path):
     async def _run():

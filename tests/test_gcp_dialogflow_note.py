@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_dialogflow_note import GcpDialogflowNoteAdapter
+from picard.adapters.gcp_dialogflow_note_adapter import GcpDialogflowNoteAdapter
 
 def test_gcp_dialogflow_note_round_trip(tmp_path):
     async def _run():

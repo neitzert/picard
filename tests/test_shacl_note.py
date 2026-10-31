@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shacl_note import ShaclNoteAdapter
+from picard.adapters.shacl_note_adapter import ShaclNoteAdapter
 
 
 def test_shacl_note_round_trip(tmp_path):

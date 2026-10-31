@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.wild_apricot_note import WildApricotNoteAdapter
+from picard.adapters.wild_apricot_note_adapter import WildApricotNoteAdapter
 
 
 def test_wild_apricot_note_round_trip(tmp_path):

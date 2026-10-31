@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.rosterfy_note import RosterfyNoteAdapter
+from picard.adapters.rosterfy_note_adapter import RosterfyNoteAdapter
 
 
 def test_rosterfy_note_round_trip(tmp_path):

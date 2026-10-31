@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vetspire_note import VetspireNoteAdapter
+from picard.adapters.vetspire_note_adapter import VetspireNoteAdapter
 
 
 def test_vetspire_note_round_trip(tmp_path):

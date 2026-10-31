@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thrift_note import ThriftNoteAdapter
+from picard.adapters.thrift_note_adapter import ThriftNoteAdapter
 
 
 def test_thrift_note_round_trip(tmp_path):

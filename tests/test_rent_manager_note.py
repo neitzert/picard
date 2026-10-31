@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.rent_manager_note import RentManagerNoteAdapter
+from picard.adapters.rent_manager_note_adapter import RentManagerNoteAdapter
 
 
 def test_rent_manager_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.semios_note import SemiosNoteAdapter
+from picard.adapters.semios_note_adapter import SemiosNoteAdapter
 
 
 def test_semios_note_round_trip(tmp_path):

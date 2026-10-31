@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bushel_note import BushelNoteAdapter
+from picard.adapters.bushel_note_adapter import BushelNoteAdapter
 
 
 def test_bushel_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opus_celt_note import OpusCeltNoteAdapter
+from picard.adapters.opus_celt_note_adapter import OpusCeltNoteAdapter
 
 
 def test_opus_celt_note_round_trip(tmp_path):

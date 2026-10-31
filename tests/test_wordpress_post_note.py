@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wordpress_post_note import WordpressPostNoteAdapter
+from picard.adapters.wordpress_post_note_adapter import WordpressPostNoteAdapter
 
 def test_wordpress_post_note_round_trip(tmp_path):
     async def _run():

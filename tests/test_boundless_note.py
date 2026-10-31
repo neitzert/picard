@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.boundless_note import BoundlessNoteAdapter
+from picard.adapters.boundless_note_adapter import BoundlessNoteAdapter
 
 
 def test_boundless_note_round_trip(tmp_path):

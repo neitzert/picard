@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smartflow_note import SmartflowNoteAdapter
+from picard.adapters.smartflow_note_adapter import SmartflowNoteAdapter
 
 
 def test_smartflow_note_round_trip(tmp_path):

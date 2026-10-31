@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mosq_note import MosqNoteAdapter
+from picard.adapters.mosq_note_adapter import MosqNoteAdapter
 
 
 def test_mosq_note_round_trip(tmp_path):

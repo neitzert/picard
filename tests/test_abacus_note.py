@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.abacus_note import AbacusNoteAdapter
+from picard.adapters.abacus_note_adapter import AbacusNoteAdapter
 
 
 def test_abacus_note_round_trip(tmp_path):

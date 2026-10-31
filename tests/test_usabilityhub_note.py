@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.usabilityhub_note import UsabilityhubNoteAdapter
+from picard.adapters.usabilityhub_note_adapter import UsabilityhubNoteAdapter
 
 def test_usabilityhub_note_round_trip(tmp_path):
     async def _run():

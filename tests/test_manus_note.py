@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.manus_note import ManusNoteAdapter
+from picard.adapters.manus_note_adapter import ManusNoteAdapter
 
 
 def test_manus_note_round_trip(tmp_path):

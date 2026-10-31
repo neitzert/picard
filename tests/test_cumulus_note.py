@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cumulus_note import CumulusNoteAdapter
+from picard.adapters.cumulus_note_adapter import CumulusNoteAdapter
 
 
 def test_cumulus_note_round_trip(tmp_path):

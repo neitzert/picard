@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.anedot_note import AnedotNoteAdapter
+from picard.adapters.anedot_note_adapter import AnedotNoteAdapter
 
 def test_anedot_note_round_trip(tmp_path):
     async def _run():

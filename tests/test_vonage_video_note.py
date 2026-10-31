@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vonage_video_note import VonageVideoNoteAdapter
+from picard.adapters.vonage_video_note_adapter import VonageVideoNoteAdapter
 
 def test_vonage_video_note_round_trip(tmp_path):
     async def _run():

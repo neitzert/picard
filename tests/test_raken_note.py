@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.raken_note import RakenNoteAdapter
+from picard.adapters.raken_note_adapter import RakenNoteAdapter
 
 def test_raken_note_round_trip(tmp_path):
     async def _run():

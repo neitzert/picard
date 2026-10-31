@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hdf5_note import Hdf5NoteAdapter
+from picard.adapters.hdf5_note_adapter import Hdf5NoteAdapter
 
 def test_hdf5_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.phocas_note import PhocasNoteAdapter
+from picard.adapters.phocas_note_adapter import PhocasNoteAdapter
 
 
 def test_phocas_note_round_trip(tmp_path):

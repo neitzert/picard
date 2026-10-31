@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aptoide_note import AptoideNoteAdapter
+from picard.adapters.aptoide_note_adapter import AptoideNoteAdapter
 
 def test_aptoide_note_round_trip(tmp_path):
     async def _run():

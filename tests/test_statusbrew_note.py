@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.statusbrew_note import StatusbrewNoteAdapter
+from picard.adapters.statusbrew_note_adapter import StatusbrewNoteAdapter
 
 
 def test_statusbrew_note_round_trip(tmp_path):

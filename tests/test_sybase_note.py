@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sybase_note import SybaseNoteAdapter
+from picard.adapters.sybase_note_adapter import SybaseNoteAdapter
 
 
 def test_sybase_note_round_trip(tmp_path):

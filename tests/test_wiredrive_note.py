@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wiredrive_note import WiredriveNoteAdapter
+from picard.adapters.wiredrive_note_adapter import WiredriveNoteAdapter
 
 def test_wiredrive_note_round_trip(tmp_path):
     async def _run():

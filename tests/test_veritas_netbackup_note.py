@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.veritas_netbackup_note import VeritasNetbackupNoteAdapter
+from picard.adapters.veritas_netbackup_note_adapter import VeritasNetbackupNoteAdapter
 
 
 def test_veritas_netbackup_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.common_lisp_comment import CommonLispCommentAdapter
+from picard.adapters.common_lisp_comment_adapter import CommonLispCommentAdapter
 
 
 def test_common_lisp_comment_round_trip(tmp_path):

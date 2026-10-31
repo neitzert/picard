@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shift4shop_note import Shift4shopNoteAdapter
+from picard.adapters.shift4shop_note_adapter import Shift4shopNoteAdapter
 
 
 def test_shift4shop_note_round_trip(tmp_path):

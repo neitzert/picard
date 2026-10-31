@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sendmail_note import SendmailNoteAdapter
+from picard.adapters.sendmail_note_adapter import SendmailNoteAdapter
 
 
 def test_sendmail_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.elixir_exdoc import ElixirExdocAdapter
+from picard.adapters.elixir_exdoc_adapter import ElixirExdocAdapter
 
 
 def test_elixir_exdoc_round_trip(tmp_path):

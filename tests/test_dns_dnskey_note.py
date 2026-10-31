@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_dnskey_note import DnsDnskeyNoteAdapter
+from picard.adapters.dns_dnskey_note_adapter import DnsDnskeyNoteAdapter
 
 
 def test_dns_dnskey_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kvm_note import KvmNoteAdapter
+from picard.adapters.kvm_note_adapter import KvmNoteAdapter
 
 def test_kvm_note_round_trip(tmp_path):
     async def _run():

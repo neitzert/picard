@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.reynolds_note import ReynoldsNoteAdapter
+from picard.adapters.reynolds_note_adapter import ReynoldsNoteAdapter
 
 
 def test_reynolds_note_round_trip(tmp_path):

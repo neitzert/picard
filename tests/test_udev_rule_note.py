@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.udev_rule_note import UdevRuleNoteAdapter
+from picard.adapters.udev_rule_note_adapter import UdevRuleNoteAdapter
 
 def test_udev_rule_note_round_trip(tmp_path):
     async def _run():

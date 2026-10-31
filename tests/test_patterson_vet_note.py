@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.patterson_vet_note import PattersonVetNoteAdapter
+from picard.adapters.patterson_vet_note_adapter import PattersonVetNoteAdapter
 
 def test_patterson_vet_note_round_trip(tmp_path):
     async def _run():

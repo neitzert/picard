@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_key_vault_note import AzureKeyVaultNoteAdapter
+from picard.adapters.azure_key_vault_note_adapter import AzureKeyVaultNoteAdapter
 
 def test_azure_key_vault_note_round_trip(tmp_path):
     async def _run():

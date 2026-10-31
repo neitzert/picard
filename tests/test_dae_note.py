@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dae_note import DaeNoteAdapter
+from picard.adapters.dae_note_adapter import DaeNoteAdapter
 
 
 def test_dae_note_round_trip(tmp_path):

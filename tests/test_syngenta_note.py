@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.syngenta_note import SyngentaNoteAdapter
+from picard.adapters.syngenta_note_adapter import SyngentaNoteAdapter
 
 def test_syngenta_note_round_trip(tmp_path):
     async def _run():

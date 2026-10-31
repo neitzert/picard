@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glossgenius_note import GlossgeniusNoteAdapter
+from picard.adapters.glossgenius_note_adapter import GlossgeniusNoteAdapter
 
 
 def test_glossgenius_note_round_trip(tmp_path):

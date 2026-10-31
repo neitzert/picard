@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.activitypub_note import ActivitypubNoteAdapter
+from picard.adapters.activitypub_note_adapter import ActivitypubNoteAdapter
 
 
 def test_activitypub_note_round_trip(tmp_path):

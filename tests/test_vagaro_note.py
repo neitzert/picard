@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vagaro_note import VagaroNoteAdapter
+from picard.adapters.vagaro_note_adapter import VagaroNoteAdapter
 
 
 def test_vagaro_note_round_trip(tmp_path):

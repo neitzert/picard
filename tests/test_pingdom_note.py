@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pingdom_note import PingdomNoteAdapter
+from picard.adapters.pingdom_note_adapter import PingdomNoteAdapter
 
 def test_pingdom_note_round_trip(tmp_path):
     async def _run():

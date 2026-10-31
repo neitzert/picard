@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fastly_io_note import FastlyIoNoteAdapter
+from picard.adapters.fastly_io_note_adapter import FastlyIoNoteAdapter
 
 
 def test_fastly_io_note_round_trip(tmp_path):

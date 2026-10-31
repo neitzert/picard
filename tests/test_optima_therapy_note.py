@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.optima_therapy_note import OptimaTherapyNoteAdapter
+from picard.adapters.optima_therapy_note_adapter import OptimaTherapyNoteAdapter
 
 
 def test_optima_therapy_note_round_trip(tmp_path):

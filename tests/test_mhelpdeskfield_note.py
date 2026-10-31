@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mhelpdeskfield_note import MhelpdeskfieldNoteAdapter
+from picard.adapters.mhelpdeskfield_note_adapter import MhelpdeskfieldNoteAdapter
 
 
 def test_mhelpdeskfield_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.linear_description import LinearDescriptionAdapter
+from picard.adapters.linear_description_adapter import LinearDescriptionAdapter
 
 
 def test_linear_description_round_trip(tmp_path):

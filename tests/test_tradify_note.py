@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tradify_note import TradifyNoteAdapter
+from picard.adapters.tradify_note_adapter import TradifyNoteAdapter
 
 
 def test_tradify_note_round_trip(tmp_path):

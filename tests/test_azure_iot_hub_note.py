@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_iot_hub_note import AzureIotHubNoteAdapter
+from picard.adapters.azure_iot_hub_note_adapter import AzureIotHubNoteAdapter
 
 
 def test_azure_iot_hub_note_round_trip(tmp_path):

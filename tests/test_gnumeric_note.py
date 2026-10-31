@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gnumeric_note import GnumericNoteAdapter
+from picard.adapters.gnumeric_note_adapter import GnumericNoteAdapter
 
 
 def test_gnumeric_note_round_trip(tmp_path):

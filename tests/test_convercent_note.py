@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.convercent_note import ConvercentNoteAdapter
+from picard.adapters.convercent_note_adapter import ConvercentNoteAdapter
 
 
 def test_convercent_note_round_trip(tmp_path):

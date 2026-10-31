@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vinted_note import VintedNoteAdapter
+from picard.adapters.vinted_note_adapter import VintedNoteAdapter
 
 def test_vinted_note_round_trip(tmp_path):
     async def _run():

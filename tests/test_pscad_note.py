@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pscad_note import PscadNoteAdapter
+from picard.adapters.pscad_note_adapter import PscadNoteAdapter
 
 
 def test_pscad_note_round_trip(tmp_path):

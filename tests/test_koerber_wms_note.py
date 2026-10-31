@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.koerber_wms_note import KoerberWmsNoteAdapter
+from picard.adapters.koerber_wms_note_adapter import KoerberWmsNoteAdapter
 
 
 def test_koerber_wms_note_round_trip(tmp_path):

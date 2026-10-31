@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.victoria_metrics_note import VictoriaMetricsNoteAdapter
+from picard.adapters.victoria_metrics_note_adapter import VictoriaMetricsNoteAdapter
 
 
 def test_victoria_metrics_note_round_trip(tmp_path):

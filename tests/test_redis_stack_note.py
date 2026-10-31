@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.redis_stack_note import RedisStackNoteAdapter
+from picard.adapters.redis_stack_note_adapter import RedisStackNoteAdapter
 
 
 def test_redis_stack_note_round_trip(tmp_path):

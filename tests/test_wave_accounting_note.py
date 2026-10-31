@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wave_accounting_note import WaveAccountingNoteAdapter
+from picard.adapters.wave_accounting_note_adapter import WaveAccountingNoteAdapter
 
 
 def test_wave_accounting_note_round_trip(tmp_path):

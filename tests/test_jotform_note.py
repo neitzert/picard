@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jotform_note import JotformNoteAdapter
+from picard.adapters.jotform_note_adapter import JotformNoteAdapter
 
 
 def test_jotform_note_round_trip(tmp_path):

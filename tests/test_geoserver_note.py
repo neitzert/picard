@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geoserver_note import GeoserverNoteAdapter
+from picard.adapters.geoserver_note_adapter import GeoserverNoteAdapter
 
 
 def test_geoserver_note_round_trip(tmp_path):

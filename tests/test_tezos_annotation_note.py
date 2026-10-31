@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tezos_annotation_note import TezosAnnotationNoteAdapter
+from picard.adapters.tezos_annotation_note_adapter import TezosAnnotationNoteAdapter
 
 
 def test_tezos_annotation_note_round_trip(tmp_path):

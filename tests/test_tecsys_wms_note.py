@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tecsys_wms_note import TecsysWmsNoteAdapter
+from picard.adapters.tecsys_wms_note_adapter import TecsysWmsNoteAdapter
 
 
 def test_tecsys_wms_note_round_trip(tmp_path):

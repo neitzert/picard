@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_afsdb_note import DnsAfsdbNoteAdapter
+from picard.adapters.dns_afsdb_note_adapter import DnsAfsdbNoteAdapter
 
 
 def test_dns_afsdb_note_round_trip(tmp_path):

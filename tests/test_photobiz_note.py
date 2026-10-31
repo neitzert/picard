@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.photobiz_note import PhotobizNoteAdapter
+from picard.adapters.photobiz_note_adapter import PhotobizNoteAdapter
 
 
 def test_photobiz_note_round_trip(tmp_path):

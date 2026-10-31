@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.notion_db_note import NotionDbNoteAdapter
+from picard.adapters.notion_db_note_adapter import NotionDbNoteAdapter
 
 
 def test_notion_db_note_round_trip(tmp_path):

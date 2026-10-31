@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flowjo_note import FlowjoNoteAdapter
+from picard.adapters.flowjo_note_adapter import FlowjoNoteAdapter
 
 
 def test_flowjo_note_round_trip(tmp_path):

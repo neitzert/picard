@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_scm_note import OracleScmNoteAdapter
+from picard.adapters.oracle_scm_note_adapter import OracleScmNoteAdapter
 
 
 def test_oracle_scm_note_round_trip(tmp_path):

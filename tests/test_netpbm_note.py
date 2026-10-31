@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netpbm_note import NetpbmNoteAdapter
+from picard.adapters.netpbm_note_adapter import NetpbmNoteAdapter
 
 
 def test_netpbm_note_round_trip(tmp_path):

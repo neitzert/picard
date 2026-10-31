@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vuelio_note import VuelioNoteAdapter
+from picard.adapters.vuelio_note_adapter import VuelioNoteAdapter
 
 def test_vuelio_note_round_trip(tmp_path):
     async def _run():

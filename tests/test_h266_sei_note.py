@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.h266_sei_note import H266SeiNoteAdapter
+from picard.adapters.h266_sei_note_adapter import H266SeiNoteAdapter
 
 
 def test_h266_sei_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.allvue_note import AllvueNoteAdapter
+from picard.adapters.allvue_note_adapter import AllvueNoteAdapter
 
 def test_allvue_note_round_trip(tmp_path):
     async def _run():

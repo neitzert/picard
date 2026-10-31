@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.x509_policy_note import X509PolicyNoteAdapter
+from picard.adapters.x509_policy_note_adapter import X509PolicyNoteAdapter
 
 
 def test_x509_policy_note_round_trip(tmp_path):

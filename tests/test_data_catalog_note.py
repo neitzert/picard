@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.data_catalog_note import DataCatalogNoteAdapter
+from picard.adapters.data_catalog_note_adapter import DataCatalogNoteAdapter
 
 def test_data_catalog_note_round_trip(tmp_path):
     async def _run():

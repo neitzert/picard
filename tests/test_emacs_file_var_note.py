@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.emacs_file_var_note import EmacsFileVarNoteAdapter
+from picard.adapters.emacs_file_var_note_adapter import EmacsFileVarNoteAdapter
 
 def test_emacs_file_var_note_round_trip(tmp_path):
     async def _run():

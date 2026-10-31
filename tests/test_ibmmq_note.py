@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ibmmq_note import IbmmqNoteAdapter
+from picard.adapters.ibmmq_note_adapter import IbmmqNoteAdapter
 
 def test_ibmmq_note_round_trip(tmp_path):
     async def _run():

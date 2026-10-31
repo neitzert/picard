@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.google_forms_note import GoogleFormsNoteAdapter
+from picard.adapters.google_forms_note_adapter import GoogleFormsNoteAdapter
 
 
 def test_google_forms_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salsa_note import SalsaNoteAdapter
+from picard.adapters.salsa_note_adapter import SalsaNoteAdapter
 
 def test_salsa_note_round_trip(tmp_path):
     async def _run():

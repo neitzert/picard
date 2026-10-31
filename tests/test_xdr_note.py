@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xdr_note import XdrNoteAdapter
+from picard.adapters.xdr_note_adapter import XdrNoteAdapter
 
 
 def test_xdr_note_round_trip(tmp_path):

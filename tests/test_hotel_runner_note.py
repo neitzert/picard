@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hotel_runner_note import HotelRunnerNoteAdapter
+from picard.adapters.hotel_runner_note_adapter import HotelRunnerNoteAdapter
 
 def test_hotel_runner_note_round_trip(tmp_path):
     async def _run():

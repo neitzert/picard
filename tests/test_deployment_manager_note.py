@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deployment_manager_note import DeploymentManagerNoteAdapter
+from picard.adapters.deployment_manager_note_adapter import DeploymentManagerNoteAdapter
 
 
 def test_deployment_manager_note_round_trip(tmp_path):

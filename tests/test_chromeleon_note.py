@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chromeleon_note import ChromeleonNoteAdapter
+from picard.adapters.chromeleon_note_adapter import ChromeleonNoteAdapter
 
 
 def test_chromeleon_note_round_trip(tmp_path):

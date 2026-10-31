@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.enel_x_note import EnelXNoteAdapter
+from picard.adapters.enel_x_note_adapter import EnelXNoteAdapter
 
 
 def test_enel_x_note_round_trip(tmp_path):

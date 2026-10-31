@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.elead_note import EleadNoteAdapter
+from picard.adapters.elead_note_adapter import EleadNoteAdapter
 
 
 def test_elead_note_round_trip(tmp_path):

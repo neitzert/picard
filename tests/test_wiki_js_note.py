@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wiki_js_note import WikiJsNoteAdapter
+from picard.adapters.wiki_js_note_adapter import WikiJsNoteAdapter
 
 def test_wiki_js_note_round_trip(tmp_path):
     async def _run():

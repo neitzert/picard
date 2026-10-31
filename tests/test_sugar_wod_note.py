@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sugar_wod_note import SugarWodNoteAdapter
+from picard.adapters.sugar_wod_note_adapter import SugarWodNoteAdapter
 
 
 def test_sugar_wod_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ethereum_log_note import EthereumLogNoteAdapter
+from picard.adapters.ethereum_log_note_adapter import EthereumLogNoteAdapter
 
 
 def test_ethereum_log_note_round_trip(tmp_path):

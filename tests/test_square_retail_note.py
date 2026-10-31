@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.square_retail_note import SquareRetailNoteAdapter
+from picard.adapters.square_retail_note_adapter import SquareRetailNoteAdapter
 
 
 def test_square_retail_note_round_trip(tmp_path):

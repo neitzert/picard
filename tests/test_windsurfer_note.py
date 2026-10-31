@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.windsurfer_note import WindsurferNoteAdapter
+from picard.adapters.windsurfer_note_adapter import WindsurferNoteAdapter
 
 
 def test_windsurfer_note_round_trip(tmp_path):

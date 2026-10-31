@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vimeo_webinar_note import VimeoWebinarNoteAdapter
+from picard.adapters.vimeo_webinar_note_adapter import VimeoWebinarNoteAdapter
 
 def test_vimeo_webinar_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.evrc_note import EvrcNoteAdapter
+from picard.adapters.evrc_note_adapter import EvrcNoteAdapter
 
 
 def test_evrc_note_round_trip(tmp_path):

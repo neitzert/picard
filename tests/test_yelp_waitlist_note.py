@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.yelp_waitlist_note import YelpWaitlistNoteAdapter
+from picard.adapters.yelp_waitlist_note_adapter import YelpWaitlistNoteAdapter
 
 def test_yelp_waitlist_note_round_trip(tmp_path):
     async def _run():

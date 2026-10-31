@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mapbox_note import MapboxNoteAdapter
+from picard.adapters.mapbox_note_adapter import MapboxNoteAdapter
 
 
 def test_mapbox_note_round_trip(tmp_path):

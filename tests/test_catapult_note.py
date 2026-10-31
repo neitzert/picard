@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.catapult_note import CatapultNoteAdapter
+from picard.adapters.catapult_note_adapter import CatapultNoteAdapter
 
 def test_catapult_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deputies_note import DeputiesNoteAdapter
+from picard.adapters.deputies_note_adapter import DeputiesNoteAdapter
 
 def test_deputies_note_round_trip(tmp_path):
     async def _run():

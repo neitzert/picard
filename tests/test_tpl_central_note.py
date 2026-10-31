@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tpl_central_note import TplCentralNoteAdapter
+from picard.adapters.tpl_central_note_adapter import TplCentralNoteAdapter
 
 
 def test_tpl_central_note_round_trip(tmp_path):

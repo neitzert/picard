@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.socialtables_note import SocialtablesNoteAdapter
+from picard.adapters.socialtables_note_adapter import SocialtablesNoteAdapter
 
 def test_socialtables_note_round_trip(tmp_path):
     async def _run():

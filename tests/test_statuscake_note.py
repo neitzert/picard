@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.statuscake_note import StatuscakeNoteAdapter
+from picard.adapters.statuscake_note_adapter import StatuscakeNoteAdapter
 
 def test_statuscake_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.udp_checksum_note import UdpChecksumNoteAdapter
+from picard.adapters.udp_checksum_note_adapter import UdpChecksumNoteAdapter
 
 
 def test_udp_checksum_note_round_trip(tmp_path):

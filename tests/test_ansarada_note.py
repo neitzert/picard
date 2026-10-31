@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ansarada_note import AnsaradaNoteAdapter
+from picard.adapters.ansarada_note_adapter import AnsaradaNoteAdapter
 
 def test_ansarada_note_round_trip(tmp_path):
     async def _run():

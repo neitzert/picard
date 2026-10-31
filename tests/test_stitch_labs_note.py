@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stitch_labs_note import StitchLabsNoteAdapter
+from picard.adapters.stitch_labs_note_adapter import StitchLabsNoteAdapter
 
 
 def test_stitch_labs_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.meet_note import MeetNoteAdapter
+from picard.adapters.meet_note_adapter import MeetNoteAdapter
 
 def test_meet_note_round_trip(tmp_path):
     async def _run():

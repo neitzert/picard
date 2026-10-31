@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.samanage_note import SamanageNoteAdapter
+from picard.adapters.samanage_note_adapter import SamanageNoteAdapter
 
 
 def test_samanage_note_round_trip(tmp_path):

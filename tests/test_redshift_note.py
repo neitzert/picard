@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.redshift_note import RedshiftNoteAdapter
+from picard.adapters.redshift_note_adapter import RedshiftNoteAdapter
 
 
 def test_redshift_note_round_trip(tmp_path):

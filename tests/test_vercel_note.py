@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vercel_note import VercelNoteAdapter
+from picard.adapters.vercel_note_adapter import VercelNoteAdapter
 
 
 def test_vercel_note_round_trip(tmp_path):

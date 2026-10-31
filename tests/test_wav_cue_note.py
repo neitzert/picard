@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wav_cue_note import WavCueNoteAdapter
+from picard.adapters.wav_cue_note_adapter import WavCueNoteAdapter
 
 
 def test_wav_cue_note_round_trip(tmp_path):

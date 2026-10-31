@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.quickbooks_note import QuickbooksNoteAdapter
+from picard.adapters.quickbooks_note_adapter import QuickbooksNoteAdapter
 
 def test_quickbooks_note_round_trip(tmp_path):
     async def _run():

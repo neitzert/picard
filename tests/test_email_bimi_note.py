@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_bimi_note import EmailBimiNoteAdapter
+from picard.adapters.email_bimi_note_adapter import EmailBimiNoteAdapter
 
 
 def test_email_bimi_note_round_trip(tmp_path):

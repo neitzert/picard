@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.camtasia_note import CamtasiaNoteAdapter
+from picard.adapters.camtasia_note_adapter import CamtasiaNoteAdapter
 
 
 def test_camtasia_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flowhub_note import FlowhubNoteAdapter
+from picard.adapters.flowhub_note_adapter import FlowhubNoteAdapter
 
 
 def test_flowhub_note_round_trip(tmp_path):

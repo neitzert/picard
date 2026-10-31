@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.google_play_note import GooglePlayNoteAdapter
+from picard.adapters.google_play_note_adapter import GooglePlayNoteAdapter
 
 def test_google_play_note_round_trip(tmp_path):
     async def _run():

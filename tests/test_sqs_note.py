@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sqs_note import SqsNoteAdapter
+from picard.adapters.sqs_note_adapter import SqsNoteAdapter
 
 
 def test_sqs_note_round_trip(tmp_path):

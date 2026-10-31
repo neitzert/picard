@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glsl_comment_note import GlslCommentNoteAdapter
+from picard.adapters.glsl_comment_note_adapter import GlslCommentNoteAdapter
 
 def test_glsl_comment_note_round_trip(tmp_path):
     async def _run():

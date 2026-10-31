@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pkg_note import PkgNoteAdapter
+from picard.adapters.pkg_note_adapter import PkgNoteAdapter
 
 
 def test_pkg_note_round_trip(tmp_path):

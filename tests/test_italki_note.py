@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.italki_note import ItalkiNoteAdapter
+from picard.adapters.italki_note_adapter import ItalkiNoteAdapter
 
 def test_italki_note_round_trip(tmp_path):
     async def _run():

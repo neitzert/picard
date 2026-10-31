@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.doorloop_note import DoorloopNoteAdapter
+from picard.adapters.doorloop_note_adapter import DoorloopNoteAdapter
 
 
 def test_doorloop_note_round_trip(tmp_path):

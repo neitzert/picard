@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flv_onmeta import FlvOnmetaAdapter
+from picard.adapters.flv_onmeta_adapter import FlvOnmetaAdapter
 
 
 def test_flv_onmeta_round_trip(tmp_path):

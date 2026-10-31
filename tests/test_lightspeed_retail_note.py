@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lightspeed_retail_note import LightspeedRetailNoteAdapter
+from picard.adapters.lightspeed_retail_note_adapter import LightspeedRetailNoteAdapter
 
 
 def test_lightspeed_retail_note_round_trip(tmp_path):

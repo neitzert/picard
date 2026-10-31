@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.phorest_note import PhorestNoteAdapter
+from picard.adapters.phorest_note_adapter import PhorestNoteAdapter
 
 
 def test_phorest_note_round_trip(tmp_path):

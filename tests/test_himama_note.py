@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.himama_note import HimamaNoteAdapter
+from picard.adapters.himama_note_adapter import HimamaNoteAdapter
 
 
 def test_himama_note_round_trip(tmp_path):

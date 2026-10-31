@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qad_erp_note import QadErpNoteAdapter
+from picard.adapters.qad_erp_note_adapter import QadErpNoteAdapter
 
 
 def test_qad_erp_note_round_trip(tmp_path):

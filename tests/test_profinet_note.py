@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.profinet_note import ProfinetNoteAdapter
+from picard.adapters.profinet_note_adapter import ProfinetNoteAdapter
 
 
 def test_profinet_note_round_trip(tmp_path):

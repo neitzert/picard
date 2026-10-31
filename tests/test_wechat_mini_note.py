@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wechat_mini_note import WechatMiniNoteAdapter
+from picard.adapters.wechat_mini_note_adapter import WechatMiniNoteAdapter
 
 
 def test_wechat_mini_note_round_trip(tmp_path):

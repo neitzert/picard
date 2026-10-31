@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kotlin_kdoc import KotlinKdocAdapter
+from picard.adapters.kotlin_kdoc_adapter import KotlinKdocAdapter
 
 
 def test_kotlin_kdoc_round_trip(tmp_path):

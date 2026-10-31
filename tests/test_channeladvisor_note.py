@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.channeladvisor_note import ChanneladvisorNoteAdapter
+from picard.adapters.channeladvisor_note_adapter import ChanneladvisorNoteAdapter
 
 
 def test_channeladvisor_note_round_trip(tmp_path):

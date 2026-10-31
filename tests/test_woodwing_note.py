@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.woodwing_note import WoodwingNoteAdapter
+from picard.adapters.woodwing_note_adapter import WoodwingNoteAdapter
 
 
 def test_woodwing_note_round_trip(tmp_path):

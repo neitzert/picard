@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.reveal_note import RevealNoteAdapter
+from picard.adapters.reveal_note_adapter import RevealNoteAdapter
 
 
 def test_reveal_note_round_trip(tmp_path):

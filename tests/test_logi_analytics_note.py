@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.logi_analytics_note import LogiAnalyticsNoteAdapter
+from picard.adapters.logi_analytics_note_adapter import LogiAnalyticsNoteAdapter
 
 
 def test_logi_analytics_note_round_trip(tmp_path):

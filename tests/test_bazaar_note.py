@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bazaar_note import BazaarNoteAdapter
+from picard.adapters.bazaar_note_adapter import BazaarNoteAdapter
 
 
 def test_bazaar_note_round_trip(tmp_path):

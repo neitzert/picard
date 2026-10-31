@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clojure_lein_note import ClojureLeinNoteAdapter
+from picard.adapters.clojure_lein_note_adapter import ClojureLeinNoteAdapter
 
 def test_clojure_lein_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rebag_note import RebagNoteAdapter
+from picard.adapters.rebag_note_adapter import RebagNoteAdapter
 
 def test_rebag_note_round_trip(tmp_path):
     async def _run():

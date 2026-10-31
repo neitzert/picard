@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agilent_chemstation_note import AgilentChemstationNoteAdapter
+from picard.adapters.agilent_chemstation_note_adapter import AgilentChemstationNoteAdapter
 
 
 def test_agilent_chemstation_note_round_trip(tmp_path):

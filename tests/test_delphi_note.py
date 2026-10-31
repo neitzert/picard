@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.delphi_note import DelphiNoteAdapter
+from picard.adapters.delphi_note_adapter import DelphiNoteAdapter
 
 
 def test_delphi_note_round_trip(tmp_path):

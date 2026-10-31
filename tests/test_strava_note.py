@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.strava_note import StravaNoteAdapter
+from picard.adapters.strava_note_adapter import StravaNoteAdapter
 
 def test_strava_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.encoding_com_note import EncodingComNoteAdapter
+from picard.adapters.encoding_com_note_adapter import EncodingComNoteAdapter
 
 
 def test_encoding_com_note_round_trip(tmp_path):

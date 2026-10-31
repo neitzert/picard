@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tanzu_note import TanzuNoteAdapter
+from picard.adapters.tanzu_note_adapter import TanzuNoteAdapter
 
 
 def test_tanzu_note_round_trip(tmp_path):

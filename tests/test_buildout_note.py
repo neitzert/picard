@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.buildout_note import BuildoutNoteAdapter
+from picard.adapters.buildout_note_adapter import BuildoutNoteAdapter
 
 
 def test_buildout_note_round_trip(tmp_path):

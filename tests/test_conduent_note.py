@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.conduent_note import ConduentNoteAdapter
+from picard.adapters.conduent_note_adapter import ConduentNoteAdapter
 
 
 def test_conduent_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fraxion_note import FraxionNoteAdapter
+from picard.adapters.fraxion_note_adapter import FraxionNoteAdapter
 
 
 def test_fraxion_note_round_trip(tmp_path):

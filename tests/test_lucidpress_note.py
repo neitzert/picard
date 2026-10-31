@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lucidpress_note import LucidpressNoteAdapter
+from picard.adapters.lucidpress_note_adapter import LucidpressNoteAdapter
 
 
 def test_lucidpress_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vidchops_note import VidchopsNoteAdapter
+from picard.adapters.vidchops_note_adapter import VidchopsNoteAdapter
 
 def test_vidchops_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.transplace_note import TransplaceNoteAdapter
+from picard.adapters.transplace_note_adapter import TransplaceNoteAdapter
 
 
 def test_transplace_note_round_trip(tmp_path):

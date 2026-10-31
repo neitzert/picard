@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.correos_note import CorreosNoteAdapter
+from picard.adapters.correos_note_adapter import CorreosNoteAdapter
 
 def test_correos_note_round_trip(tmp_path):
     async def _run():

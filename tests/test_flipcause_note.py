@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flipcause_note import FlipcauseNoteAdapter
+from picard.adapters.flipcause_note_adapter import FlipcauseNoteAdapter
 
 
 def test_flipcause_note_round_trip(tmp_path):

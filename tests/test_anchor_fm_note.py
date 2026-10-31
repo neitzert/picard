@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.anchor_fm_note import AnchorFmNoteAdapter
+from picard.adapters.anchor_fm_note_adapter import AnchorFmNoteAdapter
 
 
 def test_anchor_fm_note_round_trip(tmp_path):

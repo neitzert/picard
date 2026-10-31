@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_systems_manager_note import AwsSystemsManagerNoteAdapter
+from picard.adapters.aws_systems_manager_note_adapter import AwsSystemsManagerNoteAdapter
 
 def test_aws_systems_manager_note_round_trip(tmp_path):
     async def _run():

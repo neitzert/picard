@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dingding_note import DingdingNoteAdapter
+from picard.adapters.dingding_note_adapter import DingdingNoteAdapter
 
 
 def test_dingding_note_round_trip(tmp_path):

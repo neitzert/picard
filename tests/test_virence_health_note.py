@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.virence_health_note import VirenceHealthNoteAdapter
+from picard.adapters.virence_health_note_adapter import VirenceHealthNoteAdapter
 
 def test_virence_health_note_round_trip(tmp_path):
     async def _run():

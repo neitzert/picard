@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kotlin_gradle_note import KotlinGradleNoteAdapter
+from picard.adapters.kotlin_gradle_note_adapter import KotlinGradleNoteAdapter
 
 def test_kotlin_gradle_note_round_trip(tmp_path):
     async def _run():

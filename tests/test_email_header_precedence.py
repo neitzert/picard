@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_header_precedence import EmailHeaderPrecedenceAdapter
+from picard.adapters.email_header_precedence_adapter import EmailHeaderPrecedenceAdapter
 
 
 def test_email_header_precedence_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.firmex_note import FirmexNoteAdapter
+from picard.adapters.firmex_note_adapter import FirmexNoteAdapter
 
 def test_firmex_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_healthcare_api_note import GcpHealthcareApiNoteAdapter
+from picard.adapters.gcp_healthcare_api_note_adapter import GcpHealthcareApiNoteAdapter
 
 def test_gcp_healthcare_api_note_round_trip(tmp_path):
     async def _run():

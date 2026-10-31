@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zoetis_note import ZoetisNoteAdapter
+from picard.adapters.zoetis_note_adapter import ZoetisNoteAdapter
 
 def test_zoetis_note_round_trip(tmp_path):
     async def _run():

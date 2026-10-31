@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.lexisnexis_pclaw_note import LexisnexisPclawNoteAdapter
+from picard.adapters.lexisnexis_pclaw_note_adapter import LexisnexisPclawNoteAdapter
 
 
 def test_lexisnexis_pclaw_note_round_trip(tmp_path):

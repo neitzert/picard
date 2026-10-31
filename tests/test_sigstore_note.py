@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sigstore_note import SigstoreNoteAdapter
+from picard.adapters.sigstore_note_adapter import SigstoreNoteAdapter
 
 
 def test_sigstore_note_round_trip(tmp_path):

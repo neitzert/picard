@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smileback_note import SmilebackNoteAdapter
+from picard.adapters.smileback_note_adapter import SmilebackNoteAdapter
 
 
 def test_smileback_note_round_trip(tmp_path):

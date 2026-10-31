@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geneve_note import GeneveNoteAdapter
+from picard.adapters.geneve_note_adapter import GeneveNoteAdapter
 
 
 def test_geneve_note_round_trip(tmp_path):

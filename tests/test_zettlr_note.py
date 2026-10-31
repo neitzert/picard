@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zettlr_note import ZettlrNoteAdapter
+from picard.adapters.zettlr_note_adapter import ZettlrNoteAdapter
 
 def test_zettlr_note_round_trip(tmp_path):
     async def _run():

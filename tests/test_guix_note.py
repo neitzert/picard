@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.guix_note import GuixNoteAdapter
+from picard.adapters.guix_note_adapter import GuixNoteAdapter
 
 
 def test_guix_note_round_trip(tmp_path):

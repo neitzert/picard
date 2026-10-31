@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xpo_logistics_note import XpoLogisticsNoteAdapter
+from picard.adapters.xpo_logistics_note_adapter import XpoLogisticsNoteAdapter
 
 
 def test_xpo_logistics_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.homebrew_description import HomebrewDescriptionAdapter
+from picard.adapters.homebrew_description_adapter import HomebrewDescriptionAdapter
 
 
 def test_homebrew_description_round_trip(tmp_path):

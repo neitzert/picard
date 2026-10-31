@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.greenplum_note import GreenplumNoteAdapter
+from picard.adapters.greenplum_note_adapter import GreenplumNoteAdapter
 
 
 def test_greenplum_note_round_trip(tmp_path):

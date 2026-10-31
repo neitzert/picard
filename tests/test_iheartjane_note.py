@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iheartjane_note import IheartjaneNoteAdapter
+from picard.adapters.iheartjane_note_adapter import IheartjaneNoteAdapter
 
 
 def test_iheartjane_note_round_trip(tmp_path):

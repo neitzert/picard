@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.doppler_note import DopplerNoteAdapter
+from picard.adapters.doppler_note_adapter import DopplerNoteAdapter
 
 
 def test_doppler_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.virtuemart_note import VirtuemartNoteAdapter
+from picard.adapters.virtuemart_note_adapter import VirtuemartNoteAdapter
 
 def test_virtuemart_note_round_trip(tmp_path):
     async def _run():

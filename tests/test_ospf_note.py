@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ospf_note import OspfNoteAdapter
+from picard.adapters.ospf_note_adapter import OspfNoteAdapter
 
 
 def test_ospf_note_round_trip(tmp_path):

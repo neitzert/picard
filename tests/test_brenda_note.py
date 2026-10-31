@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brenda_note import BrendaNoteAdapter
+from picard.adapters.brenda_note_adapter import BrendaNoteAdapter
 
 
 def test_brenda_note_round_trip(tmp_path):

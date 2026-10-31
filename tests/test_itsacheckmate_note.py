@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.itsacheckmate_note import ItsacheckmateNoteAdapter
+from picard.adapters.itsacheckmate_note_adapter import ItsacheckmateNoteAdapter
 
 
 def test_itsacheckmate_note_round_trip(tmp_path):

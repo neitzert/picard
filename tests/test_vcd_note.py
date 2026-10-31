@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vcd_note import VcdNoteAdapter
+from picard.adapters.vcd_note_adapter import VcdNoteAdapter
 
 def test_vcd_note_round_trip(tmp_path):
     async def _run():

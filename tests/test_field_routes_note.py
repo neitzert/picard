@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.field_routes_note import FieldRoutesNoteAdapter
+from picard.adapters.field_routes_note_adapter import FieldRoutesNoteAdapter
 
 def test_field_routes_note_round_trip(tmp_path):
     async def _run():

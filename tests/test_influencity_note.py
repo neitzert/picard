@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.influencity_note import InfluencityNoteAdapter
+from picard.adapters.influencity_note_adapter import InfluencityNoteAdapter
 
 def test_influencity_note_round_trip(tmp_path):
     async def _run():

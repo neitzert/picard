@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sigfox_note import SigfoxNoteAdapter
+from picard.adapters.sigfox_note_adapter import SigfoxNoteAdapter
 
 
 def test_sigfox_note_round_trip(tmp_path):

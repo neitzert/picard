@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.puppet_comment import PuppetCommentAdapter
+from picard.adapters.puppet_comment_adapter import PuppetCommentAdapter
 
 
 def test_puppet_comment_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fogbugz_note import FogbugzNoteAdapter
+from picard.adapters.fogbugz_note_adapter import FogbugzNoteAdapter
 
 def test_fogbugz_note_round_trip(tmp_path):
     async def _run():

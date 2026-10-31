@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sprout_studio_note import SproutStudioNoteAdapter
+from picard.adapters.sprout_studio_note_adapter import SproutStudioNoteAdapter
 
 
 def test_sprout_studio_note_round_trip(tmp_path):

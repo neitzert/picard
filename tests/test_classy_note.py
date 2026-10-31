@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.classy_note import ClassyNoteAdapter
+from picard.adapters.classy_note_adapter import ClassyNoteAdapter
 
 
 def test_classy_note_round_trip(tmp_path):

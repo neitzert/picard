@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.filemaker_note import FilemakerNoteAdapter
+from picard.adapters.filemaker_note_adapter import FilemakerNoteAdapter
 
 
 def test_filemaker_note_round_trip(tmp_path):

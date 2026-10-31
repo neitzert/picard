@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.metal_note import MetalNoteAdapter
+from picard.adapters.metal_note_adapter import MetalNoteAdapter
 
 def test_metal_note_round_trip(tmp_path):
     async def _run():

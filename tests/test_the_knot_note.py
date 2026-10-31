@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.the_knot_note import TheKnotNoteAdapter
+from picard.adapters.the_knot_note_adapter import TheKnotNoteAdapter
 
 
 def test_the_knot_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_cdn_note import AzureCdnNoteAdapter
+from picard.adapters.azure_cdn_note_adapter import AzureCdnNoteAdapter
 
 
 def test_azure_cdn_note_round_trip(tmp_path):

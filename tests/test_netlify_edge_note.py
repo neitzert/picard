@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netlify_edge_note import NetlifyEdgeNoteAdapter
+from picard.adapters.netlify_edge_note_adapter import NetlifyEdgeNoteAdapter
 
 
 def test_netlify_edge_note_round_trip(tmp_path):

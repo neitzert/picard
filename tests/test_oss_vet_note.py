@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oss_vet_note import OssVetNoteAdapter
+from picard.adapters.oss_vet_note_adapter import OssVetNoteAdapter
 
 
 def test_oss_vet_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.latitude_wms_note import LatitudeWmsNoteAdapter
+from picard.adapters.latitude_wms_note_adapter import LatitudeWmsNoteAdapter
 
 
 def test_latitude_wms_note_round_trip(tmp_path):

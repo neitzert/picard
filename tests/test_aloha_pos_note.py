@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aloha_pos_note import AlohaPosNoteAdapter
+from picard.adapters.aloha_pos_note_adapter import AlohaPosNoteAdapter
 
 
 def test_aloha_pos_note_round_trip(tmp_path):

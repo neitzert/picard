@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wufoo_note import WufooNoteAdapter
+from picard.adapters.wufoo_note_adapter import WufooNoteAdapter
 
 
 def test_wufoo_note_round_trip(tmp_path):

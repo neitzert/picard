@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hypeauditor_note import HypeauditorNoteAdapter
+from picard.adapters.hypeauditor_note_adapter import HypeauditorNoteAdapter
 
 def test_hypeauditor_note_round_trip(tmp_path):
     async def _run():

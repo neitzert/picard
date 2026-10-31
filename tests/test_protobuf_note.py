@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.protobuf_note import ProtobufNoteAdapter
+from picard.adapters.protobuf_note_adapter import ProtobufNoteAdapter
 
 
 def test_protobuf_note_round_trip(tmp_path):

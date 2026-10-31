@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.youcanbook_me_note import YoucanbookMeNoteAdapter
+from picard.adapters.youcanbook_me_note_adapter import YoucanbookMeNoteAdapter
 
 
 def test_youcanbook_me_note_round_trip(tmp_path):

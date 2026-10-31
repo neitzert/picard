@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pg_dump_note import PgDumpNoteAdapter
+from picard.adapters.pg_dump_note_adapter import PgDumpNoteAdapter
 
 
 def test_pg_dump_note_round_trip(tmp_path):

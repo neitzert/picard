@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.innkeeper_note import InnkeeperNoteAdapter
+from picard.adapters.innkeeper_note_adapter import InnkeeperNoteAdapter
 
 
 def test_innkeeper_note_round_trip(tmp_path):

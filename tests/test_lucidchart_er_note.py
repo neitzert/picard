@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lucidchart_er_note import LucidchartErNoteAdapter
+from picard.adapters.lucidchart_er_note_adapter import LucidchartErNoteAdapter
 
 def test_lucidchart_er_note_round_trip(tmp_path):
     async def _run():

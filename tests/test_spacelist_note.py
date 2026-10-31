@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.spacelist_note import SpacelistNoteAdapter
+from picard.adapters.spacelist_note_adapter import SpacelistNoteAdapter
 
 
 def test_spacelist_note_round_trip(tmp_path):

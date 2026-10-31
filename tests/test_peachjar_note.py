@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.peachjar_note import PeachjarNoteAdapter
+from picard.adapters.peachjar_note_adapter import PeachjarNoteAdapter
 
 
 def test_peachjar_note_round_trip(tmp_path):

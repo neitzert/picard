@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.booking_channel_note import BookingChannelNoteAdapter
+from picard.adapters.booking_channel_note_adapter import BookingChannelNoteAdapter
 
 
 def test_booking_channel_note_round_trip(tmp_path):

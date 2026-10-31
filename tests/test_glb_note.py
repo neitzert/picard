@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glb_note import GlbNoteAdapter
+from picard.adapters.glb_note_adapter import GlbNoteAdapter
 
 
 def test_glb_note_round_trip(tmp_path):

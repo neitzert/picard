@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.neon_crm_note import NeonCrmNoteAdapter
+from picard.adapters.neon_crm_note_adapter import NeonCrmNoteAdapter
 
 
 def test_neon_crm_note_round_trip(tmp_path):

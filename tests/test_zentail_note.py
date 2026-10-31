@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zentail_note import ZentailNoteAdapter
+from picard.adapters.zentail_note_adapter import ZentailNoteAdapter
 
 
 def test_zentail_note_round_trip(tmp_path):

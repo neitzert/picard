@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.p2_energy_note import P2EnergyNoteAdapter
+from picard.adapters.p2_energy_note_adapter import P2EnergyNoteAdapter
 
 
 def test_p2_energy_note_round_trip(tmp_path):

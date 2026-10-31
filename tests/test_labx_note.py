@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.labx_note import LabxNoteAdapter
+from picard.adapters.labx_note_adapter import LabxNoteAdapter
 
 def test_labx_note_round_trip(tmp_path):
     async def _run():

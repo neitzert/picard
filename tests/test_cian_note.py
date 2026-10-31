@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cian_note import CianNoteAdapter
+from picard.adapters.cian_note_adapter import CianNoteAdapter
 
 
 def test_cian_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zywave_note import ZywaveNoteAdapter
+from picard.adapters.zywave_note_adapter import ZywaveNoteAdapter
 
 
 def test_zywave_note_round_trip(tmp_path):

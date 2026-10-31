@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weights_biases_note import WeightsBiasesNoteAdapter
+from picard.adapters.weights_biases_note_adapter import WeightsBiasesNoteAdapter
 
 def test_weights_biases_note_round_trip(tmp_path):
     async def _run():

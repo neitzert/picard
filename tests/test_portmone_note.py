@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.portmone_note import PortmoneNoteAdapter
+from picard.adapters.portmone_note_adapter import PortmoneNoteAdapter
 
 def test_portmone_note_round_trip(tmp_path):
     async def _run():

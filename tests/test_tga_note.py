@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tga_note import TgaNoteAdapter
+from picard.adapters.tga_note_adapter import TgaNoteAdapter
 
 
 def test_tga_note_round_trip(tmp_path):

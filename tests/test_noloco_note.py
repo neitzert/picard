@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.noloco_note import NolocoNoteAdapter
+from picard.adapters.noloco_note_adapter import NolocoNoteAdapter
 
 
 def test_noloco_note_round_trip(tmp_path):

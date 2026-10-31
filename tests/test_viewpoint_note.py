@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.viewpoint_note import ViewpointNoteAdapter
+from picard.adapters.viewpoint_note_adapter import ViewpointNoteAdapter
 
 
 def test_viewpoint_note_round_trip(tmp_path):

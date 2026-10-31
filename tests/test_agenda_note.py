@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agenda_note import AgendaNoteAdapter
+from picard.adapters.agenda_note_adapter import AgendaNoteAdapter
 
 
 def test_agenda_note_round_trip(tmp_path):

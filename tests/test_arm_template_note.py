@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arm_template_note import ArmTemplateNoteAdapter
+from picard.adapters.arm_template_note_adapter import ArmTemplateNoteAdapter
 
 
 def test_arm_template_note_round_trip(tmp_path):

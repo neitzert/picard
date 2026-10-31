@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.jackrabbit_note import JackrabbitNoteAdapter
+from picard.adapters.jackrabbit_note_adapter import JackrabbitNoteAdapter
 
 
 def test_jackrabbit_note_round_trip(tmp_path):

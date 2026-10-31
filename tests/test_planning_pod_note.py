@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.planning_pod_note import PlanningPodNoteAdapter
+from picard.adapters.planning_pod_note_adapter import PlanningPodNoteAdapter
 
 def test_planning_pod_note_round_trip(tmp_path):
     async def _run():

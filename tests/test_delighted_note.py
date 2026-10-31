@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.delighted_note import DelightedNoteAdapter
+from picard.adapters.delighted_note_adapter import DelightedNoteAdapter
 
 
 def test_delighted_note_round_trip(tmp_path):

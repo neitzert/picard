@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.macola_erp_note import MacolaErpNoteAdapter
+from picard.adapters.macola_erp_note_adapter import MacolaErpNoteAdapter
 
 
 def test_macola_erp_note_round_trip(tmp_path):

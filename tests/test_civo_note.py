@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.civo_note import CivoNoteAdapter
+from picard.adapters.civo_note_adapter import CivoNoteAdapter
 
 
 def test_civo_note_round_trip(tmp_path):

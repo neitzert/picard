@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.idbs_note import IdbsNoteAdapter
+from picard.adapters.idbs_note_adapter import IdbsNoteAdapter
 
 
 def test_idbs_note_round_trip(tmp_path):

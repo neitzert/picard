@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rallyup_note import RallyupNoteAdapter
+from picard.adapters.rallyup_note_adapter import RallyupNoteAdapter
 
 
 def test_rallyup_note_round_trip(tmp_path):

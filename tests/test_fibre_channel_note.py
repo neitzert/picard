@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fibre_channel_note import FibreChannelNoteAdapter
+from picard.adapters.fibre_channel_note_adapter import FibreChannelNoteAdapter
 
 def test_fibre_channel_note_round_trip(tmp_path):
     async def _run():

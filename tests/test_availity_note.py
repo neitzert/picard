@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.availity_note import AvailityNoteAdapter
+from picard.adapters.availity_note_adapter import AvailityNoteAdapter
 
 
 def test_availity_note_round_trip(tmp_path):

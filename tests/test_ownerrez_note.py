@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ownerrez_note import OwnerrezNoteAdapter
+from picard.adapters.ownerrez_note_adapter import OwnerrezNoteAdapter
 
 def test_ownerrez_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unreal_umap import UnrealUmapAdapter
+from picard.adapters.unreal_umap_adapter import UnrealUmapAdapter
 
 
 def test_unreal_umap_round_trip(tmp_path):

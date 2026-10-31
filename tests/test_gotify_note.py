@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gotify_note import GotifyNoteAdapter
+from picard.adapters.gotify_note_adapter import GotifyNoteAdapter
 
 
 def test_gotify_note_round_trip(tmp_path):

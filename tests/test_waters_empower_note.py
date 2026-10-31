@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.waters_empower_note import WatersEmpowerNoteAdapter
+from picard.adapters.waters_empower_note_adapter import WatersEmpowerNoteAdapter
 
 
 def test_waters_empower_note_round_trip(tmp_path):

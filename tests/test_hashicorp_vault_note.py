@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hashicorp_vault_note import HashicorpVaultNoteAdapter
+from picard.adapters.hashicorp_vault_note_adapter import HashicorpVaultNoteAdapter
 
 
 def test_hashicorp_vault_note_round_trip(tmp_path):

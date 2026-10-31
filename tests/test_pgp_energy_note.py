@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pgp_energy_note import PgpEnergyNoteAdapter
+from picard.adapters.pgp_energy_note_adapter import PgpEnergyNoteAdapter
 
 
 def test_pgp_energy_note_round_trip(tmp_path):

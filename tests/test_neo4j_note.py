@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neo4j_note import Neo4jNoteAdapter
+from picard.adapters.neo4j_note_adapter import Neo4jNoteAdapter
 
 
 def test_neo4j_note_round_trip(tmp_path):

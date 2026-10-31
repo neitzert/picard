@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.feather_note import FeatherNoteAdapter
+from picard.adapters.feather_note_adapter import FeatherNoteAdapter
 
 
 def test_feather_note_round_trip(tmp_path):

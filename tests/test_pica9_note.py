@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pica9_note import Pica9NoteAdapter
+from picard.adapters.pica9_note_adapter import Pica9NoteAdapter
 
 
 def test_pica9_note_round_trip(tmp_path):

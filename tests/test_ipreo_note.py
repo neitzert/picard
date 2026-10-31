@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ipreo_note import IpreoNoteAdapter
+from picard.adapters.ipreo_note_adapter import IpreoNoteAdapter
 
 def test_ipreo_note_round_trip(tmp_path):
     async def _run():

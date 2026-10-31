@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.copper_crm_note import CopperCrmNoteAdapter
+from picard.adapters.copper_crm_note_adapter import CopperCrmNoteAdapter
 
 def test_copper_crm_note_round_trip(tmp_path):
     async def _run():

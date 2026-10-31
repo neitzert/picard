@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vreasy_note import VreasyNoteAdapter
+from picard.adapters.vreasy_note_adapter import VreasyNoteAdapter
 
 def test_vreasy_note_round_trip(tmp_path):
     async def _run():

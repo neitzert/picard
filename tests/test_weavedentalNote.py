@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weavedentalNote import WeavedentalnoteAdapter
+from picard.adapters.weavedentalNote_adapter import WeavedentalnoteAdapter
 
 
 def test_weavedentalNote_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.litify_note import LitifyNoteAdapter
+from picard.adapters.litify_note_adapter import LitifyNoteAdapter
 
 
 def test_litify_note_round_trip(tmp_path):

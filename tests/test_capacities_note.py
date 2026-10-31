@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.capacities_note import CapacitiesNoteAdapter
+from picard.adapters.capacities_note_adapter import CapacitiesNoteAdapter
 
 
 def test_capacities_note_round_trip(tmp_path):

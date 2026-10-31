@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datarobot_note import DatarobotNoteAdapter
+from picard.adapters.datarobot_note_adapter import DatarobotNoteAdapter
 
 
 def test_datarobot_note_round_trip(tmp_path):

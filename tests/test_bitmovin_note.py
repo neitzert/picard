@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bitmovin_note import BitmovinNoteAdapter
+from picard.adapters.bitmovin_note_adapter import BitmovinNoteAdapter
 
 
 def test_bitmovin_note_round_trip(tmp_path):

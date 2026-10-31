@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.newforma_note import NewformaNoteAdapter
+from picard.adapters.newforma_note_adapter import NewformaNoteAdapter
 
 def test_newforma_note_round_trip(tmp_path):
     async def _run():

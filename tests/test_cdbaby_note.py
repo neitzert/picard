@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cdbaby_note import CdbabyNoteAdapter
+from picard.adapters.cdbaby_note_adapter import CdbabyNoteAdapter
 
 
 def test_cdbaby_note_round_trip(tmp_path):

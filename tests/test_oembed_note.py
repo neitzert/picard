@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oembed_note import OembedNoteAdapter
+from picard.adapters.oembed_note_adapter import OembedNoteAdapter
 
 
 def test_oembed_note_round_trip(tmp_path):

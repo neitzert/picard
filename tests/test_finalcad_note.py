@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.finalcad_note import FinalcadNoteAdapter
+from picard.adapters.finalcad_note_adapter import FinalcadNoteAdapter
 
 def test_finalcad_note_round_trip(tmp_path):
     async def _run():

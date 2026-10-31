@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.disco_note import DiscoNoteAdapter
+from picard.adapters.disco_note_adapter import DiscoNoteAdapter
 
 def test_disco_note_round_trip(tmp_path):
     async def _run():

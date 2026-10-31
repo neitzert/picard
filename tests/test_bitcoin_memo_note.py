@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bitcoin_memo_note import BitcoinMemoNoteAdapter
+from picard.adapters.bitcoin_memo_note_adapter import BitcoinMemoNoteAdapter
 
 
 def test_bitcoin_memo_note_round_trip(tmp_path):

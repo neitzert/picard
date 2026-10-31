@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sui_comment_note import SuiCommentNoteAdapter
+from picard.adapters.sui_comment_note_adapter import SuiCommentNoteAdapter
 
 def test_sui_comment_note_round_trip(tmp_path):
     async def _run():

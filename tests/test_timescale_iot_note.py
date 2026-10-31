@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.timescale_iot_note import TimescaleIotNoteAdapter
+from picard.adapters.timescale_iot_note_adapter import TimescaleIotNoteAdapter
 
 
 def test_timescale_iot_note_round_trip(tmp_path):

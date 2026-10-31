@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.matrixcare_note import MatrixcareNoteAdapter
+from picard.adapters.matrixcare_note_adapter import MatrixcareNoteAdapter
 
 
 def test_matrixcare_note_round_trip(tmp_path):

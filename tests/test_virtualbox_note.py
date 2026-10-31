@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.virtualbox_note import VirtualboxNoteAdapter
+from picard.adapters.virtualbox_note_adapter import VirtualboxNoteAdapter
 
 def test_virtualbox_note_round_trip(tmp_path):
     async def _run():

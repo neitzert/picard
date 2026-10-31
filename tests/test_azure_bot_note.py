@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_bot_note import AzureBotNoteAdapter
+from picard.adapters.azure_bot_note_adapter import AzureBotNoteAdapter
 
 def test_azure_bot_note_round_trip(tmp_path):
     async def _run():

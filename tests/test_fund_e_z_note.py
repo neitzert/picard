@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.fund_e_z_note import FundEZNoteAdapter
+from picard.adapters.fund_e_z_note_adapter import FundEZNoteAdapter
 
 
 def test_fund_e_z_note_round_trip(tmp_path):

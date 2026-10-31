@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.metricstream_note import MetricstreamNoteAdapter
+from picard.adapters.metricstream_note_adapter import MetricstreamNoteAdapter
 
 
 def test_metricstream_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.golf_genius_note import GolfGeniusNoteAdapter
+from picard.adapters.golf_genius_note_adapter import GolfGeniusNoteAdapter
 
 
 def test_golf_genius_note_round_trip(tmp_path):

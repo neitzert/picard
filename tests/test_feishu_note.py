@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.feishu_note import FeishuNoteAdapter
+from picard.adapters.feishu_note_adapter import FeishuNoteAdapter
 
 
 def test_feishu_note_round_trip(tmp_path):

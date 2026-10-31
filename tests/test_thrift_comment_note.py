@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thrift_comment_note import ThriftCommentNoteAdapter
+from picard.adapters.thrift_comment_note_adapter import ThriftCommentNoteAdapter
 
 def test_thrift_comment_note_round_trip(tmp_path):
     async def _run():

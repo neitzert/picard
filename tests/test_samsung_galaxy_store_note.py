@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.samsung_galaxy_store_note import SamsungGalaxyStoreNoteAdapter
+from picard.adapters.samsung_galaxy_store_note_adapter import SamsungGalaxyStoreNoteAdapter
 
 def test_samsung_galaxy_store_note_round_trip(tmp_path):
     async def _run():

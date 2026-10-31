@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deskera_erp_note import DeskeraErpNoteAdapter
+from picard.adapters.deskera_erp_note_adapter import DeskeraErpNoteAdapter
 
 
 def test_deskera_erp_note_round_trip(tmp_path):

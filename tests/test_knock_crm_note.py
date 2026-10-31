@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.knock_crm_note import KnockCrmNoteAdapter
+from picard.adapters.knock_crm_note_adapter import KnockCrmNoteAdapter
 
 
 def test_knock_crm_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.canvas_note import CanvasNoteAdapter
+from picard.adapters.canvas_note_adapter import CanvasNoteAdapter
 
 
 def test_canvas_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kakao_talk_note import KakaoTalkNoteAdapter
+from picard.adapters.kakao_talk_note_adapter import KakaoTalkNoteAdapter
 
 def test_kakao_talk_note_round_trip(tmp_path):
     async def _run():

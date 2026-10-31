@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tana_note import TanaNoteAdapter
+from picard.adapters.tana_note_adapter import TanaNoteAdapter
 
 
 def test_tana_note_round_trip(tmp_path):

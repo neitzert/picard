@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fbx_note import FbxNoteAdapter
+from picard.adapters.fbx_note_adapter import FbxNoteAdapter
 
 
 def test_fbx_note_round_trip(tmp_path):

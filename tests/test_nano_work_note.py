@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nano_work_note import NanoWorkNoteAdapter
+from picard.adapters.nano_work_note_adapter import NanoWorkNoteAdapter
 
 
 def test_nano_work_note_round_trip(tmp_path):

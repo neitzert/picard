@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sessioncam_note import SessioncamNoteAdapter
+from picard.adapters.sessioncam_note_adapter import SessioncamNoteAdapter
 
 def test_sessioncam_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.panda_security_note import PandaSecurityNoteAdapter
+from picard.adapters.panda_security_note_adapter import PandaSecurityNoteAdapter
 
 
 def test_panda_security_note_round_trip(tmp_path):

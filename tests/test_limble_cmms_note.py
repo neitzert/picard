@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.limble_cmms_note import LimbleCmmsNoteAdapter
+from picard.adapters.limble_cmms_note_adapter import LimbleCmmsNoteAdapter
 
 def test_limble_cmms_note_round_trip(tmp_path):
     async def _run():

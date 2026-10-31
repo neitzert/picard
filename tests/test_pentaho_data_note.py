@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pentaho_data_note import PentahoDataNoteAdapter
+from picard.adapters.pentaho_data_note_adapter import PentahoDataNoteAdapter
 
 
 def test_pentaho_data_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hippo_cmms_note import HippoCmmsNoteAdapter
+from picard.adapters.hippo_cmms_note_adapter import HippoCmmsNoteAdapter
 
 def test_hippo_cmms_note_round_trip(tmp_path):
     async def _run():

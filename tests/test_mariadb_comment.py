@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mariadb_comment import MariadbCommentAdapter
+from picard.adapters.mariadb_comment_adapter import MariadbCommentAdapter
 
 
 def test_mariadb_comment_round_trip(tmp_path):

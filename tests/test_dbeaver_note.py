@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dbeaver_note import DbeaverNoteAdapter
+from picard.adapters.dbeaver_note_adapter import DbeaverNoteAdapter
 
 def test_dbeaver_note_round_trip(tmp_path):
     async def _run():

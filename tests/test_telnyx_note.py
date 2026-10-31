@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.telnyx_note import TelnyxNoteAdapter
+from picard.adapters.telnyx_note_adapter import TelnyxNoteAdapter
 
 
 def test_telnyx_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.canfd_note import CanfdNoteAdapter
+from picard.adapters.canfd_note_adapter import CanfdNoteAdapter
 
 
 def test_canfd_note_round_trip(tmp_path):

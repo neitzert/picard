@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sprout_social_note import SproutSocialNoteAdapter
+from picard.adapters.sprout_social_note_adapter import SproutSocialNoteAdapter
 
 
 def test_sprout_social_note_round_trip(tmp_path):

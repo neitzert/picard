@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ethicspoint_note import EthicspointNoteAdapter
+from picard.adapters.ethicspoint_note_adapter import EthicspointNoteAdapter
 
 
 def test_ethicspoint_note_round_trip(tmp_path):

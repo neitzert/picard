@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.give_lively_note import GiveLivelyNoteAdapter
+from picard.adapters.give_lively_note_adapter import GiveLivelyNoteAdapter
 
 
 def test_give_lively_note_round_trip(tmp_path):

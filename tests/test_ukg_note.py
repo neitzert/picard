@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ukg_note import UkgNoteAdapter
+from picard.adapters.ukg_note_adapter import UkgNoteAdapter
 
 
 def test_ukg_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.autogrid_note import AutogridNoteAdapter
+from picard.adapters.autogrid_note_adapter import AutogridNoteAdapter
 
 
 def test_autogrid_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.msp_manager_note import MspManagerNoteAdapter
+from picard.adapters.msp_manager_note_adapter import MspManagerNoteAdapter
 
 def test_msp_manager_note_round_trip(tmp_path):
     async def _run():

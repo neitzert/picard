@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.bigpanda_note import BigpandaNoteAdapter
+from picard.adapters.bigpanda_note_adapter import BigpandaNoteAdapter
 
 
 def test_bigpanda_note_round_trip(tmp_path):

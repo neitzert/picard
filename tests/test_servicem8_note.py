@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.servicem8_note import Servicem8NoteAdapter
+from picard.adapters.servicem8_note_adapter import Servicem8NoteAdapter
 
 
 def test_servicem8_note_round_trip(tmp_path):

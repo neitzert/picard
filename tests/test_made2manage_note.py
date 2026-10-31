@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.made2manage_note import Made2manageNoteAdapter
+from picard.adapters.made2manage_note_adapter import Made2manageNoteAdapter
 
 
 def test_made2manage_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.meadow_note import MeadowNoteAdapter
+from picard.adapters.meadow_note_adapter import MeadowNoteAdapter
 
 
 def test_meadow_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_sagemaker_note import AwsSagemakerNoteAdapter
+from picard.adapters.aws_sagemaker_note_adapter import AwsSagemakerNoteAdapter
 
 def test_aws_sagemaker_note_round_trip(tmp_path):
     async def _run():

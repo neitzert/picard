@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.godot_tres import GodotTresAdapter
+from picard.adapters.godot_tres_adapter import GodotTresAdapter
 
 
 def test_godot_tres_round_trip(tmp_path):

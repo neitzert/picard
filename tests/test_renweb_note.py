@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.renweb_note import RenwebNoteAdapter
+from picard.adapters.renweb_note_adapter import RenwebNoteAdapter
 
 
 def test_renweb_note_round_trip(tmp_path):

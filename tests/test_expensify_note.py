@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.expensify_note import ExpensifyNoteAdapter
+from picard.adapters.expensify_note_adapter import ExpensifyNoteAdapter
 
 
 def test_expensify_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.lotlinx_note import LotlinxNoteAdapter
+from picard.adapters.lotlinx_note_adapter import LotlinxNoteAdapter
 
 
 def test_lotlinx_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.powercurve_note import PowercurveNoteAdapter
+from picard.adapters.powercurve_note_adapter import PowercurveNoteAdapter
 
 
 def test_powercurve_note_round_trip(tmp_path):

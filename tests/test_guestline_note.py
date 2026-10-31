@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.guestline_note import GuestlineNoteAdapter
+from picard.adapters.guestline_note_adapter import GuestlineNoteAdapter
 
 
 def test_guestline_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wv_note import WvNoteAdapter
+from picard.adapters.wv_note_adapter import WvNoteAdapter
 
 
 def test_wv_note_round_trip(tmp_path):

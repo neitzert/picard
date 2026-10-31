@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ms_project_note import MsProjectNoteAdapter
+from picard.adapters.ms_project_note_adapter import MsProjectNoteAdapter
 
 
 def test_ms_project_note_round_trip(tmp_path):

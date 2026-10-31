@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.biotrack_note import BiotrackNoteAdapter
+from picard.adapters.biotrack_note_adapter import BiotrackNoteAdapter
 
 
 def test_biotrack_note_round_trip(tmp_path):

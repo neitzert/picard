@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.discord_note import DiscordNoteAdapter
+from picard.adapters.discord_note_adapter import DiscordNoteAdapter
 
 
 def test_discord_note_round_trip(tmp_path):

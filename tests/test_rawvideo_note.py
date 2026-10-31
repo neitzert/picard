@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rawvideo_note import RawvideoNoteAdapter
+from picard.adapters.rawvideo_note_adapter import RawvideoNoteAdapter
 
 
 def test_rawvideo_note_round_trip(tmp_path):

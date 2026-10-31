@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ansys_note import AnsysNoteAdapter
+from picard.adapters.ansys_note_adapter import AnsysNoteAdapter
 
 def test_ansys_note_round_trip(tmp_path):
     async def _run():

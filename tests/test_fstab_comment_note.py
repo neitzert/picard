@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fstab_comment_note import FstabCommentNoteAdapter
+from picard.adapters.fstab_comment_note_adapter import FstabCommentNoteAdapter
 
 def test_fstab_comment_note_round_trip(tmp_path):
     async def _run():

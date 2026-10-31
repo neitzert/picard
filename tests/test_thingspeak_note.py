@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thingspeak_note import ThingspeakNoteAdapter
+from picard.adapters.thingspeak_note_adapter import ThingspeakNoteAdapter
 
 
 def test_thingspeak_note_round_trip(tmp_path):

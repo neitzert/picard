@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_list_unsubscribe import EmailListUnsubscribeAdapter
+from picard.adapters.email_list_unsubscribe_adapter import EmailListUnsubscribeAdapter
 
 
 def test_email_list_unsubscribe_round_trip(tmp_path):

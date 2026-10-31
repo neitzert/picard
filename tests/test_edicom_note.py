@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.edicom_note import EdicomNoteAdapter
+from picard.adapters.edicom_note_adapter import EdicomNoteAdapter
 
 def test_edicom_note_round_trip(tmp_path):
     async def _run():

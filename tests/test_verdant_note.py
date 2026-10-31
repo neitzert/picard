@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.verdant_note import VerdantNoteAdapter
+from picard.adapters.verdant_note_adapter import VerdantNoteAdapter
 
 
 def test_verdant_note_round_trip(tmp_path):

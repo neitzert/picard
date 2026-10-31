@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shepherd_vet_note import ShepherdVetNoteAdapter
+from picard.adapters.shepherd_vet_note_adapter import ShepherdVetNoteAdapter
 
 
 def test_shepherd_vet_note_round_trip(tmp_path):

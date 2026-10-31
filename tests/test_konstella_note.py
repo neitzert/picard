@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.konstella_note import KonstellaNoteAdapter
+from picard.adapters.konstella_note_adapter import KonstellaNoteAdapter
 
 
 def test_konstella_note_round_trip(tmp_path):

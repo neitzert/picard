@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.activemq_property_note import ActivemqPropertyNoteAdapter
+from picard.adapters.activemq_property_note_adapter import ActivemqPropertyNoteAdapter
 
 def test_activemq_property_note_round_trip(tmp_path):
     async def _run():

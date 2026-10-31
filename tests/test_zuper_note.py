@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zuper_note import ZuperNoteAdapter
+from picard.adapters.zuper_note_adapter import ZuperNoteAdapter
 
 
 def test_zuper_note_round_trip(tmp_path):

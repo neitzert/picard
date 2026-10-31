@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.protobuf_comment_note import ProtobufCommentNoteAdapter
+from picard.adapters.protobuf_comment_note_adapter import ProtobufCommentNoteAdapter
 
 def test_protobuf_comment_note_round_trip(tmp_path):
     async def _run():

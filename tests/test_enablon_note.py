@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.enablon_note import EnablonNoteAdapter
+from picard.adapters.enablon_note_adapter import EnablonNoteAdapter
 
 
 def test_enablon_note_round_trip(tmp_path):

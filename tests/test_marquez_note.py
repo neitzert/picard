@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.marquez_note import MarquezNoteAdapter
+from picard.adapters.marquez_note_adapter import MarquezNoteAdapter
 
 def test_marquez_note_round_trip(tmp_path):
     async def _run():

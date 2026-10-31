@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.autoware_note import AutowareNoteAdapter
+from picard.adapters.autoware_note_adapter import AutowareNoteAdapter
 
 def test_autoware_note_round_trip(tmp_path):
     async def _run():

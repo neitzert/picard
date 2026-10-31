@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.imovie_note import ImovieNoteAdapter
+from picard.adapters.imovie_note_adapter import ImovieNoteAdapter
 
 
 def test_imovie_note_round_trip(tmp_path):

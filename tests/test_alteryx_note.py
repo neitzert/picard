@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.alteryx_note import AlteryxNoteAdapter
+from picard.adapters.alteryx_note_adapter import AlteryxNoteAdapter
 
 
 def test_alteryx_note_round_trip(tmp_path):

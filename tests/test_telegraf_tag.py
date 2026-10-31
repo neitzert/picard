@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.telegraf_tag import TelegrafTagAdapter
+from picard.adapters.telegraf_tag_adapter import TelegrafTagAdapter
 
 
 def test_telegraf_tag_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arweave_data_note import ArweaveDataNoteAdapter
+from picard.adapters.arweave_data_note_adapter import ArweaveDataNoteAdapter
 
 
 def test_arweave_data_note_round_trip(tmp_path):

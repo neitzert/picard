@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.hubspot_note_field import HubspotNoteFieldAdapter
+from picard.adapters.hubspot_note_field_adapter import HubspotNoteFieldAdapter
 
 
 def test_hubspot_note_field_round_trip(tmp_path):

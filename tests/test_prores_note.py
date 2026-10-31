@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prores_note import ProresNoteAdapter
+from picard.adapters.prores_note_adapter import ProresNoteAdapter
 
 
 def test_prores_note_round_trip(tmp_path):

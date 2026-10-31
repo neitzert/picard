@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sgml_comment import SgmlCommentAdapter
+from picard.adapters.sgml_comment_adapter import SgmlCommentAdapter
 
 
 def test_sgml_comment_round_trip(tmp_path):

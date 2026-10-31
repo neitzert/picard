@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.galley_note import GalleyNoteAdapter
+from picard.adapters.galley_note_adapter import GalleyNoteAdapter
 
 
 def test_galley_note_round_trip(tmp_path):

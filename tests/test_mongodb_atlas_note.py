@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mongodb_atlas_note import MongodbAtlasNoteAdapter
+from picard.adapters.mongodb_atlas_note_adapter import MongodbAtlasNoteAdapter
 
 
 def test_mongodb_atlas_note_round_trip(tmp_path):

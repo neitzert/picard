@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_secrets_manager_note import AwsSecretsManagerNoteAdapter
+from picard.adapters.aws_secrets_manager_note_adapter import AwsSecretsManagerNoteAdapter
 
 def test_aws_secrets_manager_note_round_trip(tmp_path):
     async def _run():

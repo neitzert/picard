@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.navex_note import NavexNoteAdapter
+from picard.adapters.navex_note_adapter import NavexNoteAdapter
 
 
 def test_navex_note_round_trip(tmp_path):

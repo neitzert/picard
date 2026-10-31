@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ericsson_bss_note import EricssonBssNoteAdapter
+from picard.adapters.ericsson_bss_note_adapter import EricssonBssNoteAdapter
 
 
 def test_ericsson_bss_note_round_trip(tmp_path):

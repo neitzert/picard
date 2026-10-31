@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.parcelhub_note import ParcelhubNoteAdapter
+from picard.adapters.parcelhub_note_adapter import ParcelhubNoteAdapter
 
 def test_parcelhub_note_round_trip(tmp_path):
     async def _run():

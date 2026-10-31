@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dvc_note import DvcNoteAdapter
+from picard.adapters.dvc_note_adapter import DvcNoteAdapter
 
 
 def test_dvc_note_round_trip(tmp_path):

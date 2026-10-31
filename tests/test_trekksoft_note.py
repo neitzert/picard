@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trekksoft_note import TrekksoftNoteAdapter
+from picard.adapters.trekksoft_note_adapter import TrekksoftNoteAdapter
 
 
 def test_trekksoft_note_round_trip(tmp_path):

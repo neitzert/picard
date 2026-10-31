@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openstreetmap_note_tag import OpenstreetmapNoteTagAdapter
+from picard.adapters.openstreetmap_note_tag_adapter import OpenstreetmapNoteTagAdapter
 
 
 def test_openstreetmap_note_tag_round_trip(tmp_path):

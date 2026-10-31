@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.caldera_forms_note import CalderaFormsNoteAdapter
+from picard.adapters.caldera_forms_note_adapter import CalderaFormsNoteAdapter
 
 
 def test_caldera_forms_note_round_trip(tmp_path):

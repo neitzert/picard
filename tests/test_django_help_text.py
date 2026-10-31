@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.django_help_text import DjangoHelpTextAdapter
+from picard.adapters.django_help_text_adapter import DjangoHelpTextAdapter
 
 
 def test_django_help_text_round_trip(tmp_path):

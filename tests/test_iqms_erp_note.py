@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iqms_erp_note import IqmsErpNoteAdapter
+from picard.adapters.iqms_erp_note_adapter import IqmsErpNoteAdapter
 
 
 def test_iqms_erp_note_round_trip(tmp_path):

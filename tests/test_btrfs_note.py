@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.btrfs_note import BtrfsNoteAdapter
+from picard.adapters.btrfs_note_adapter import BtrfsNoteAdapter
 
 def test_btrfs_note_round_trip(tmp_path):
     async def _run():

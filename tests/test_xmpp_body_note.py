@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xmpp_body_note import XmppBodyNoteAdapter
+from picard.adapters.xmpp_body_note_adapter import XmppBodyNoteAdapter
 
 
 def test_xmpp_body_note_round_trip(tmp_path):

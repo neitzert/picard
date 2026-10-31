@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kickserv_note import KickservNoteAdapter
+from picard.adapters.kickserv_note_adapter import KickservNoteAdapter
 
 
 def test_kickserv_note_round_trip(tmp_path):

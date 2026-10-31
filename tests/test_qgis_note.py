@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qgis_note import QgisNoteAdapter
+from picard.adapters.qgis_note_adapter import QgisNoteAdapter
 
 
 def test_qgis_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.saia_note import SaiaNoteAdapter
+from picard.adapters.saia_note_adapter import SaiaNoteAdapter
 
 
 def test_saia_note_round_trip(tmp_path):

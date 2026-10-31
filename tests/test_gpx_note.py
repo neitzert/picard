@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gpx_note import GpxNoteAdapter
+from picard.adapters.gpx_note_adapter import GpxNoteAdapter
 
 
 def test_gpx_note_round_trip(tmp_path):

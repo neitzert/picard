@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.curve_dental_note import CurveDentalNoteAdapter
+from picard.adapters.curve_dental_note_adapter import CurveDentalNoteAdapter
 
 
 def test_curve_dental_note_round_trip(tmp_path):

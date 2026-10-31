@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wellsite_note import WellsiteNoteAdapter
+from picard.adapters.wellsite_note_adapter import WellsiteNoteAdapter
 
 
 def test_wellsite_note_round_trip(tmp_path):

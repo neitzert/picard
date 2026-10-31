@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.conference_compass_note import ConferenceCompassNoteAdapter
+from picard.adapters.conference_compass_note_adapter import ConferenceCompassNoteAdapter
 
 def test_conference_compass_note_round_trip(tmp_path):
     async def _run():

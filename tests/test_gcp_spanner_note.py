@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_spanner_note import GcpSpannerNoteAdapter
+from picard.adapters.gcp_spanner_note_adapter import GcpSpannerNoteAdapter
 
 def test_gcp_spanner_note_round_trip(tmp_path):
     async def _run():

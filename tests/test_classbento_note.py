@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.classbento_note import ClassbentoNoteAdapter
+from picard.adapters.classbento_note_adapter import ClassbentoNoteAdapter
 
 
 def test_classbento_note_round_trip(tmp_path):

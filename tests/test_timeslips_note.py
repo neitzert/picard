@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.timeslips_note import TimeslipsNoteAdapter
+from picard.adapters.timeslips_note_adapter import TimeslipsNoteAdapter
 
 
 def test_timeslips_note_round_trip(tmp_path):

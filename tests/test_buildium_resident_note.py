@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.buildium_resident_note import BuildiumResidentNoteAdapter
+from picard.adapters.buildium_resident_note_adapter import BuildiumResidentNoteAdapter
 
 
 def test_buildium_resident_note_round_trip(tmp_path):

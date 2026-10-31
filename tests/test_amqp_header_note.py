@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.amqp_header_note import AmqpHeaderNoteAdapter
+from picard.adapters.amqp_header_note_adapter import AmqpHeaderNoteAdapter
 
 def test_amqp_header_note_round_trip(tmp_path):
     async def _run():

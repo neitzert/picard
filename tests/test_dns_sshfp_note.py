@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_sshfp_note import DnsSshfpNoteAdapter
+from picard.adapters.dns_sshfp_note_adapter import DnsSshfpNoteAdapter
 
 
 def test_dns_sshfp_note_round_trip(tmp_path):

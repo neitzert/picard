@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.funraise_note import FunraiseNoteAdapter
+from picard.adapters.funraise_note_adapter import FunraiseNoteAdapter
 
 
 def test_funraise_note_round_trip(tmp_path):

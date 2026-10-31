@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.volusion_note import VolusionNoteAdapter
+from picard.adapters.volusion_note_adapter import VolusionNoteAdapter
 
 
 def test_volusion_note_round_trip(tmp_path):

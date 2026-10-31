@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.vetsuccess_note import VetsuccessNoteAdapter
+from picard.adapters.vetsuccess_note_adapter import VetsuccessNoteAdapter
 
 
 def test_vetsuccess_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bacula_note import BaculaNoteAdapter
+from picard.adapters.bacula_note_adapter import BaculaNoteAdapter
 
 
 def test_bacula_note_round_trip(tmp_path):

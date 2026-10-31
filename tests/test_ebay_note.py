@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ebay_note import EbayNoteAdapter
+from picard.adapters.ebay_note_adapter import EbayNoteAdapter
 
 def test_ebay_note_round_trip(tmp_path):
     async def _run():

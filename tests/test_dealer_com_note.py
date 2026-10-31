@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.dealer_com_note import DealerComNoteAdapter
+from picard.adapters.dealer_com_note_adapter import DealerComNoteAdapter
 
 
 def test_dealer_com_note_round_trip(tmp_path):

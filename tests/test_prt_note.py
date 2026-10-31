@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prt_note import PrtNoteAdapter
+from picard.adapters.prt_note_adapter import PrtNoteAdapter
 
 
 def test_prt_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cmic_note import CmicNoteAdapter
+from picard.adapters.cmic_note_adapter import CmicNoteAdapter
 
 
 def test_cmic_note_round_trip(tmp_path):

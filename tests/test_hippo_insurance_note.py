@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hippo_insurance_note import HippoInsuranceNoteAdapter
+from picard.adapters.hippo_insurance_note_adapter import HippoInsuranceNoteAdapter
 
 def test_hippo_insurance_note_round_trip(tmp_path):
     async def _run():

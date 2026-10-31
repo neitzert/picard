@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vyos_note import VyosNoteAdapter
+from picard.adapters.vyos_note_adapter import VyosNoteAdapter
 
 
 def test_vyos_note_round_trip(tmp_path):

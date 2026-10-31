@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.artnet_note import ArtnetNoteAdapter
+from picard.adapters.artnet_note_adapter import ArtnetNoteAdapter
 
 
 def test_artnet_note_round_trip(tmp_path):

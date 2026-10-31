@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.needles_neos_note import NeedlesNeosNoteAdapter
+from picard.adapters.needles_neos_note_adapter import NeedlesNeosNoteAdapter
 
 
 def test_needles_neos_note_round_trip(tmp_path):

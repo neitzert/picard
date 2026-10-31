@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.change_healthcare_note import ChangeHealthcareNoteAdapter
+from picard.adapters.change_healthcare_note_adapter import ChangeHealthcareNoteAdapter
 
 
 def test_change_healthcare_note_round_trip(tmp_path):

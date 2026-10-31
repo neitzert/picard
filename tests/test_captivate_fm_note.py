@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.captivate_fm_note import CaptivateFmNoteAdapter
+from picard.adapters.captivate_fm_note_adapter import CaptivateFmNoteAdapter
 
 
 def test_captivate_fm_note_round_trip(tmp_path):

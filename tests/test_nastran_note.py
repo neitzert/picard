@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nastran_note import NastranNoteAdapter
+from picard.adapters.nastran_note_adapter import NastranNoteAdapter
 
 def test_nastran_note_round_trip(tmp_path):
     async def _run():

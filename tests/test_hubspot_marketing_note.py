@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hubspot_marketing_note import HubspotMarketingNoteAdapter
+from picard.adapters.hubspot_marketing_note_adapter import HubspotMarketingNoteAdapter
 
 def test_hubspot_marketing_note_round_trip(tmp_path):
     async def _run():

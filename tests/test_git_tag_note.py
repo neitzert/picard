@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.git_tag_note import GitTagNoteAdapter
+from picard.adapters.git_tag_note_adapter import GitTagNoteAdapter
 
 
 def test_git_tag_note_round_trip(tmp_path):

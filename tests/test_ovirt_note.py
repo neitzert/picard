@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ovirt_note import OvirtNoteAdapter
+from picard.adapters.ovirt_note_adapter import OvirtNoteAdapter
 
 def test_ovirt_note_round_trip(tmp_path):
     async def _run():

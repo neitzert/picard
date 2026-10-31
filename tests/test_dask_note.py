@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dask_note import DaskNoteAdapter
+from picard.adapters.dask_note_adapter import DaskNoteAdapter
 
 def test_dask_note_round_trip(tmp_path):
     async def _run():

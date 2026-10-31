@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.perforce_note import PerforceNoteAdapter
+from picard.adapters.perforce_note_adapter import PerforceNoteAdapter
 
 
 def test_perforce_note_round_trip(tmp_path):

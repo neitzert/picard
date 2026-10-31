@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.userback_note import UserbackNoteAdapter
+from picard.adapters.userback_note_adapter import UserbackNoteAdapter
 
 def test_userback_note_round_trip(tmp_path):
     async def _run():

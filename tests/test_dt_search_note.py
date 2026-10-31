@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dt_search_note import DtSearchNoteAdapter
+from picard.adapters.dt_search_note_adapter import DtSearchNoteAdapter
 
 
 def test_dt_search_note_round_trip(tmp_path):

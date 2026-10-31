@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pie_insurance_note import PieInsuranceNoteAdapter
+from picard.adapters.pie_insurance_note_adapter import PieInsuranceNoteAdapter
 
 def test_pie_insurance_note_round_trip(tmp_path):
     async def _run():

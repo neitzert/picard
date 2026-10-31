@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pfsense_note import PfsenseNoteAdapter
+from picard.adapters.pfsense_note_adapter import PfsenseNoteAdapter
 
 
 def test_pfsense_note_round_trip(tmp_path):

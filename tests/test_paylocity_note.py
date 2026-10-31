@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.paylocity_note import PaylocityNoteAdapter
+from picard.adapters.paylocity_note_adapter import PaylocityNoteAdapter
 
 
 def test_paylocity_note_round_trip(tmp_path):

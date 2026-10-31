@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.appharvest_note import AppharvestNoteAdapter
+from picard.adapters.appharvest_note_adapter import AppharvestNoteAdapter
 
 
 def test_appharvest_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.linkerd_note import LinkerdNoteAdapter
+from picard.adapters.linkerd_note_adapter import LinkerdNoteAdapter
 
 
 def test_linkerd_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cbor_web_token_note import CborWebTokenNoteAdapter
+from picard.adapters.cbor_web_token_note_adapter import CborWebTokenNoteAdapter
 
 
 def test_cbor_web_token_note_round_trip(tmp_path):

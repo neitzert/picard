@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tigergraph_note import TigergraphNoteAdapter
+from picard.adapters.tigergraph_note_adapter import TigergraphNoteAdapter
 
 
 def test_tigergraph_note_round_trip(tmp_path):

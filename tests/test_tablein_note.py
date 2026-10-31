@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tablein_note import TableinNoteAdapter
+from picard.adapters.tablein_note_adapter import TableinNoteAdapter
 
 def test_tablein_note_round_trip(tmp_path):
     async def _run():

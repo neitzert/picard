@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coyote_logistics_note import CoyoteLogisticsNoteAdapter
+from picard.adapters.coyote_logistics_note_adapter import CoyoteLogisticsNoteAdapter
 
 
 def test_coyote_logistics_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nexsure_note import NexsureNoteAdapter
+from picard.adapters.nexsure_note_adapter import NexsureNoteAdapter
 
 
 def test_nexsure_note_round_trip(tmp_path):

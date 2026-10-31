@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.frame_io_note import FrameIoNoteAdapter
+from picard.adapters.frame_io_note_adapter import FrameIoNoteAdapter
 
 def test_frame_io_note_round_trip(tmp_path):
     async def _run():

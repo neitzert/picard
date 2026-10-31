@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cdk_stack_note import CdkStackNoteAdapter
+from picard.adapters.cdk_stack_note_adapter import CdkStackNoteAdapter
 
 
 def test_cdk_stack_note_round_trip(tmp_path):

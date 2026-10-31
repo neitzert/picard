@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.rocket_matter_note import RocketMatterNoteAdapter
+from picard.adapters.rocket_matter_note_adapter import RocketMatterNoteAdapter
 
 
 def test_rocket_matter_note_round_trip(tmp_path):

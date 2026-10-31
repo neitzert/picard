@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cps_note import CpsNoteAdapter
+from picard.adapters.cps_note_adapter import CpsNoteAdapter
 
 
 def test_cps_note_round_trip(tmp_path):

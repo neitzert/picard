@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cron_comment_note import CronCommentNoteAdapter
+from picard.adapters.cron_comment_note_adapter import CronCommentNoteAdapter
 
 def test_cron_comment_note_round_trip(tmp_path):
     async def _run():

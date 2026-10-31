@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.busuu_note import BusuuNoteAdapter
+from picard.adapters.busuu_note_adapter import BusuuNoteAdapter
 
 def test_busuu_note_round_trip(tmp_path):
     async def _run():

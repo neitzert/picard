@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.medidata_rave_note import MedidataRaveNoteAdapter
+from picard.adapters.medidata_rave_note_adapter import MedidataRaveNoteAdapter
 
 
 def test_medidata_rave_note_round_trip(tmp_path):

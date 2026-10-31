@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.tibco_spotfire_note import TibcoSpotfireNoteAdapter
+from picard.adapters.tibco_spotfire_note_adapter import TibcoSpotfireNoteAdapter
 
 
 def test_tibco_spotfire_note_round_trip(tmp_path):

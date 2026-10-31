@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pem_comment import PemCommentAdapter
+from picard.adapters.pem_comment_adapter import PemCommentAdapter
 
 
 def test_pem_comment_round_trip(tmp_path):

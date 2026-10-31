@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bluetooth_gatt_note import BluetoothGattNoteAdapter
+from picard.adapters.bluetooth_gatt_note_adapter import BluetoothGattNoteAdapter
 
 
 def test_bluetooth_gatt_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.avi_note import AviNoteAdapter
+from picard.adapters.avi_note_adapter import AviNoteAdapter
 
 
 def test_avi_note_round_trip(tmp_path):

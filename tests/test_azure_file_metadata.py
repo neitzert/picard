@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_file_metadata import AzureFileMetadataAdapter
+from picard.adapters.azure_file_metadata_adapter import AzureFileMetadataAdapter
 
 
 def test_azure_file_metadata_round_trip(tmp_path):

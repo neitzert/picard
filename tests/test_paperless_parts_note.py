@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paperless_parts_note import PaperlessPartsNoteAdapter
+from picard.adapters.paperless_parts_note_adapter import PaperlessPartsNoteAdapter
 
 
 def test_paperless_parts_note_round_trip(tmp_path):

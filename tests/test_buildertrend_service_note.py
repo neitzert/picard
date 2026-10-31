@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.buildertrend_service_note import BuildertrendServiceNoteAdapter
+from picard.adapters.buildertrend_service_note_adapter import BuildertrendServiceNoteAdapter
 
 
 def test_buildertrend_service_note_round_trip(tmp_path):

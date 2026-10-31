@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.nphies_note import NphiesNoteAdapter
+from picard.adapters.nphies_note_adapter import NphiesNoteAdapter
 
 
 def test_nphies_note_round_trip(tmp_path):

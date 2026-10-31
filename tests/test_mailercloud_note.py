@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mailercloud_note import MailercloudNoteAdapter
+from picard.adapters.mailercloud_note_adapter import MailercloudNoteAdapter
 
 
 def test_mailercloud_note_round_trip(tmp_path):

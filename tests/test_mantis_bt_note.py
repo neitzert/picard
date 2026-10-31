@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mantis_bt_note import MantisBtNoteAdapter
+from picard.adapters.mantis_bt_note_adapter import MantisBtNoteAdapter
 
 def test_mantis_bt_note_round_trip(tmp_path):
     async def _run():

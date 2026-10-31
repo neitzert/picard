@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.ceridian_note import CeridianNoteAdapter
+from picard.adapters.ceridian_note_adapter import CeridianNoteAdapter
 
 
 def test_ceridian_note_round_trip(tmp_path):

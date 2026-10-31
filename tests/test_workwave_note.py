@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.workwave_note import WorkwaveNoteAdapter
+from picard.adapters.workwave_note_adapter import WorkwaveNoteAdapter
 
 
 def test_workwave_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mergermarket_note import MergermarketNoteAdapter
+from picard.adapters.mergermarket_note_adapter import MergermarketNoteAdapter
 
 def test_mergermarket_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dogecoin_memo_note import DogecoinMemoNoteAdapter
+from picard.adapters.dogecoin_memo_note_adapter import DogecoinMemoNoteAdapter
 
 
 def test_dogecoin_memo_note_round_trip(tmp_path):

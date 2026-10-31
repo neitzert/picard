@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.procore_field_note import ProcoreFieldNoteAdapter
+from picard.adapters.procore_field_note_adapter import ProcoreFieldNoteAdapter
 
 
 def test_procore_field_note_round_trip(tmp_path):

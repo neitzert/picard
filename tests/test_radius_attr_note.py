@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.radius_attr_note import RadiusAttrNoteAdapter
+from picard.adapters.radius_attr_note_adapter import RadiusAttrNoteAdapter
 
 def test_radius_attr_note_round_trip(tmp_path):
     async def _run():

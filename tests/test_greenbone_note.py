@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.greenbone_note import GreenboneNoteAdapter
+from picard.adapters.greenbone_note_adapter import GreenboneNoteAdapter
 
 def test_greenbone_note_round_trip(tmp_path):
     async def _run():

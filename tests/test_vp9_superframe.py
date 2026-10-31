@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vp9_superframe import Vp9SuperframeAdapter
+from picard.adapters.vp9_superframe_adapter import Vp9SuperframeAdapter
 
 
 def test_vp9_superframe_round_trip(tmp_path):

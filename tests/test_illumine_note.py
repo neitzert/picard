@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.illumine_note import IllumineNoteAdapter
+from picard.adapters.illumine_note_adapter import IllumineNoteAdapter
 
 
 def test_illumine_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.snap_note import SnapNoteAdapter
+from picard.adapters.snap_note_adapter import SnapNoteAdapter
 
 
 def test_snap_note_round_trip(tmp_path):

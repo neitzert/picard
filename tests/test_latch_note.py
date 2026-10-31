@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.latch_note import LatchNoteAdapter
+from picard.adapters.latch_note_adapter import LatchNoteAdapter
 
 
 def test_latch_note_round_trip(tmp_path):

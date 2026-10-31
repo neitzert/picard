@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.supabase_note import SupabaseNoteAdapter
+from picard.adapters.supabase_note_adapter import SupabaseNoteAdapter
 
 
 def test_supabase_note_round_trip(tmp_path):

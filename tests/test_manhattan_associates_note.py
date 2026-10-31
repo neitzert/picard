@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.manhattan_associates_note import ManhattanAssociatesNoteAdapter
+from picard.adapters.manhattan_associates_note_adapter import ManhattanAssociatesNoteAdapter
 
 
 def test_manhattan_associates_note_round_trip(tmp_path):

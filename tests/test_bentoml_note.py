@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bentoml_note import BentomlNoteAdapter
+from picard.adapters.bentoml_note_adapter import BentomlNoteAdapter
 
 
 def test_bentoml_note_round_trip(tmp_path):

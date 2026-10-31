@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_acr_note import AzureAcrNoteAdapter
+from picard.adapters.azure_acr_note_adapter import AzureAcrNoteAdapter
 
 def test_azure_acr_note_round_trip(tmp_path):
     async def _run():

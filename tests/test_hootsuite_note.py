@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hootsuite_note import HootsuiteNoteAdapter
+from picard.adapters.hootsuite_note_adapter import HootsuiteNoteAdapter
 
 
 def test_hootsuite_note_round_trip(tmp_path):

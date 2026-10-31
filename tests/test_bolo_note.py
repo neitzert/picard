@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bolo_note import BoloNoteAdapter
+from picard.adapters.bolo_note_adapter import BoloNoteAdapter
 
 
 def test_bolo_note_round_trip(tmp_path):

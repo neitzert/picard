@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eartharxiv_note import EartharxivNoteAdapter
+from picard.adapters.eartharxiv_note_adapter import EartharxivNoteAdapter
 
 
 def test_eartharxiv_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.maintenance_connection_note import MaintenanceConnectionNoteAdapter
+from picard.adapters.maintenance_connection_note_adapter import MaintenanceConnectionNoteAdapter
 
 def test_maintenance_connection_note_round_trip(tmp_path):
     async def _run():

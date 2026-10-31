@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ccsds_note import CcsdsNoteAdapter
+from picard.adapters.ccsds_note_adapter import CcsdsNoteAdapter
 
 def test_ccsds_note_round_trip(tmp_path):
     async def _run():

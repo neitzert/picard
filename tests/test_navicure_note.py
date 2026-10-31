@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.navicure_note import NavicureNoteAdapter
+from picard.adapters.navicure_note_adapter import NavicureNoteAdapter
 
 
 def test_navicure_note_round_trip(tmp_path):

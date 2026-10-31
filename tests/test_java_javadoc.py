@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.java_javadoc import JavaJavadocAdapter
+from picard.adapters.java_javadoc_adapter import JavaJavadocAdapter
 
 
 def test_java_javadoc_round_trip(tmp_path):

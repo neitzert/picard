@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lexbe_note import LexbeNoteAdapter
+from picard.adapters.lexbe_note_adapter import LexbeNoteAdapter
 
 
 def test_lexbe_note_round_trip(tmp_path):

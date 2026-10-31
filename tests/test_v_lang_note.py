@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.v_lang_note import VLangNoteAdapter
+from picard.adapters.v_lang_note_adapter import VLangNoteAdapter
 
 def test_v_lang_note_round_trip(tmp_path):
     async def _run():

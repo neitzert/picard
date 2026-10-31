@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dbt_description import DbtDescriptionAdapter
+from picard.adapters.dbt_description_adapter import DbtDescriptionAdapter
 
 
 def test_dbt_description_round_trip(tmp_path):

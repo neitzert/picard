@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.figma_frame_note import FigmaFrameNoteAdapter
+from picard.adapters.figma_frame_note_adapter import FigmaFrameNoteAdapter
 
 def test_figma_frame_note_round_trip(tmp_path):
     async def _run():

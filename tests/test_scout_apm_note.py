@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scout_apm_note import ScoutApmNoteAdapter
+from picard.adapters.scout_apm_note_adapter import ScoutApmNoteAdapter
 
 def test_scout_apm_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spring_hr_note import SpringHrNoteAdapter
+from picard.adapters.spring_hr_note_adapter import SpringHrNoteAdapter
 
 def test_spring_hr_note_round_trip(tmp_path):
     async def _run():

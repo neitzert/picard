@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.veradigm_note import VeradigmNoteAdapter
+from picard.adapters.veradigm_note_adapter import VeradigmNoteAdapter
 
 
 def test_veradigm_note_round_trip(tmp_path):

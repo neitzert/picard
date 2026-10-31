@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.autofunds_note import AutofundsNoteAdapter
+from picard.adapters.autofunds_note_adapter import AutofundsNoteAdapter
 
 
 def test_autofunds_note_round_trip(tmp_path):

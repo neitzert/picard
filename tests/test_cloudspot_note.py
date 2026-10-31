@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudspot_note import CloudspotNoteAdapter
+from picard.adapters.cloudspot_note_adapter import CloudspotNoteAdapter
 
 
 def test_cloudspot_note_round_trip(tmp_path):

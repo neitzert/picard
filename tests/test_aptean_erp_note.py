@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aptean_erp_note import ApteanErpNoteAdapter
+from picard.adapters.aptean_erp_note_adapter import ApteanErpNoteAdapter
 
 
 def test_aptean_erp_note_round_trip(tmp_path):

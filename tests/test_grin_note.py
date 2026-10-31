@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.grin_note import GrinNoteAdapter
+from picard.adapters.grin_note_adapter import GrinNoteAdapter
 
 def test_grin_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dovetail_note import DovetailNoteAdapter
+from picard.adapters.dovetail_note_adapter import DovetailNoteAdapter
 
 def test_dovetail_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.typescript_tsdoc import TypescriptTsdocAdapter
+from picard.adapters.typescript_tsdoc_adapter import TypescriptTsdocAdapter
 
 
 def test_typescript_tsdoc_round_trip(tmp_path):

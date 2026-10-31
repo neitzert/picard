@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.edius_note import EdiusNoteAdapter
+from picard.adapters.edius_note_adapter import EdiusNoteAdapter
 
 
 def test_edius_note_round_trip(tmp_path):

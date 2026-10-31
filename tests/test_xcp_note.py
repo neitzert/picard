@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xcp_note import XcpNoteAdapter
+from picard.adapters.xcp_note_adapter import XcpNoteAdapter
 
 
 def test_xcp_note_round_trip(tmp_path):

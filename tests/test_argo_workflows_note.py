@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.argo_workflows_note import ArgoWorkflowsNoteAdapter
+from picard.adapters.argo_workflows_note_adapter import ArgoWorkflowsNoteAdapter
 
 
 def test_argo_workflows_note_round_trip(tmp_path):

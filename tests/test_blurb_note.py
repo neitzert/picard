@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blurb_note import BlurbNoteAdapter
+from picard.adapters.blurb_note_adapter import BlurbNoteAdapter
 
 def test_blurb_note_round_trip(tmp_path):
     async def _run():

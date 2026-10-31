@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vob_note import VobNoteAdapter
+from picard.adapters.vob_note_adapter import VobNoteAdapter
 
 
 def test_vob_note_round_trip(tmp_path):

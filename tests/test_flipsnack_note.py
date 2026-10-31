@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flipsnack_note import FlipsnackNoteAdapter
+from picard.adapters.flipsnack_note_adapter import FlipsnackNoteAdapter
 
 def test_flipsnack_note_round_trip(tmp_path):
     async def _run():

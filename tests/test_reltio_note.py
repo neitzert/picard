@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.reltio_note import ReltioNoteAdapter
+from picard.adapters.reltio_note_adapter import ReltioNoteAdapter
 
 def test_reltio_note_round_trip(tmp_path):
     async def _run():

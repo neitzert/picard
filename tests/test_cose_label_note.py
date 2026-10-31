@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cose_label_note import CoseLabelNoteAdapter
+from picard.adapters.cose_label_note_adapter import CoseLabelNoteAdapter
 
 
 def test_cose_label_note_round_trip(tmp_path):

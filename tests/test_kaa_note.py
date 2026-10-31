@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kaa_note import KaaNoteAdapter
+from picard.adapters.kaa_note_adapter import KaaNoteAdapter
 
 
 def test_kaa_note_round_trip(tmp_path):

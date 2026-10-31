@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dataiku_note import DataikuNoteAdapter
+from picard.adapters.dataiku_note_adapter import DataikuNoteAdapter
 
 
 def test_dataiku_note_round_trip(tmp_path):

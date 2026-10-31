@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.drafting_counsel_note import DraftingCounselNoteAdapter
+from picard.adapters.drafting_counsel_note_adapter import DraftingCounselNoteAdapter
 
 
 def test_drafting_counsel_note_round_trip(tmp_path):

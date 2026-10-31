@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netscaler_note import NetscalerNoteAdapter
+from picard.adapters.netscaler_note_adapter import NetscalerNoteAdapter
 
 
 def test_netscaler_note_round_trip(tmp_path):

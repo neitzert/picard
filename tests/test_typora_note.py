@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.typora_note import TyporaNoteAdapter
+from picard.adapters.typora_note_adapter import TyporaNoteAdapter
 
 def test_typora_note_round_trip(tmp_path):
     async def _run():

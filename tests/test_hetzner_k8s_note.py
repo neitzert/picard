@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hetzner_k8s_note import HetznerK8sNoteAdapter
+from picard.adapters.hetzner_k8s_note_adapter import HetznerK8sNoteAdapter
 
 
 def test_hetzner_k8s_note_round_trip(tmp_path):

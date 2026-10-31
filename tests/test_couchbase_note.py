@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.couchbase_note import CouchbaseNoteAdapter
+from picard.adapters.couchbase_note_adapter import CouchbaseNoteAdapter
 
 
 def test_couchbase_note_round_trip(tmp_path):

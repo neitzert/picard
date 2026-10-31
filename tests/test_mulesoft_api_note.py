@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mulesoft_api_note import MulesoftApiNoteAdapter
+from picard.adapters.mulesoft_api_note_adapter import MulesoftApiNoteAdapter
 
 
 def test_mulesoft_api_note_round_trip(tmp_path):

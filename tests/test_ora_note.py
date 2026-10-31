@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ora_note import OraNoteAdapter
+from picard.adapters.ora_note_adapter import OraNoteAdapter
 
 
 def test_ora_note_round_trip(tmp_path):

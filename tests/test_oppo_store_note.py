@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oppo_store_note import OppoStoreNoteAdapter
+from picard.adapters.oppo_store_note_adapter import OppoStoreNoteAdapter
 
 def test_oppo_store_note_round_trip(tmp_path):
     async def _run():

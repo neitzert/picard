@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clearwell_note import ClearwellNoteAdapter
+from picard.adapters.clearwell_note_adapter import ClearwellNoteAdapter
 
 
 def test_clearwell_note_round_trip(tmp_path):

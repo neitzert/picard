@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.old_dominion_note import OldDominionNoteAdapter
+from picard.adapters.old_dominion_note_adapter import OldDominionNoteAdapter
 
 
 def test_old_dominion_note_round_trip(tmp_path):

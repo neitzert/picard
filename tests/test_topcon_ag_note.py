@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.topcon_ag_note import TopconAgNoteAdapter
+from picard.adapters.topcon_ag_note_adapter import TopconAgNoteAdapter
 
 def test_topcon_ag_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.microsoft_defender_note import MicrosoftDefenderNoteAdapter
+from picard.adapters.microsoft_defender_note_adapter import MicrosoftDefenderNoteAdapter
 
 
 def test_microsoft_defender_note_round_trip(tmp_path):

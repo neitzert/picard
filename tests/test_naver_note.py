@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.naver_note import NaverNoteAdapter
+from picard.adapters.naver_note_adapter import NaverNoteAdapter
 
 
 def test_naver_note_round_trip(tmp_path):

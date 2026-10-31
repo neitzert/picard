@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.targit_note import TargitNoteAdapter
+from picard.adapters.targit_note_adapter import TargitNoteAdapter
 
 
 def test_targit_note_round_trip(tmp_path):

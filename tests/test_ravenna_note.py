@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ravenna_note import RavennaNoteAdapter
+from picard.adapters.ravenna_note_adapter import RavennaNoteAdapter
 
 
 def test_ravenna_note_round_trip(tmp_path):

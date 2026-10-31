@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agent_wise_note import AgentWiseNoteAdapter
+from picard.adapters.agent_wise_note_adapter import AgentWiseNoteAdapter
 
 def test_agent_wise_note_round_trip(tmp_path):
     async def _run():

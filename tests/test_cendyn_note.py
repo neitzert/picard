@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cendyn_note import CendynNoteAdapter
+from picard.adapters.cendyn_note_adapter import CendynNoteAdapter
 
 
 def test_cendyn_note_round_trip(tmp_path):

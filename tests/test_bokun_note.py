@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bokun_note import BokunNoteAdapter
+from picard.adapters.bokun_note_adapter import BokunNoteAdapter
 
 
 def test_bokun_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kisi_note import KisiNoteAdapter
+from picard.adapters.kisi_note_adapter import KisiNoteAdapter
 
 
 def test_kisi_note_round_trip(tmp_path):

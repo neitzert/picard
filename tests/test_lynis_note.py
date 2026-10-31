@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lynis_note import LynisNoteAdapter
+from picard.adapters.lynis_note_adapter import LynisNoteAdapter
 
 def test_lynis_note_round_trip(tmp_path):
     async def _run():

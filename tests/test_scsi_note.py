@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scsi_note import ScsiNoteAdapter
+from picard.adapters.scsi_note_adapter import ScsiNoteAdapter
 
 def test_scsi_note_round_trip(tmp_path):
     async def _run():

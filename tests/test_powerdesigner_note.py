@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.powerdesigner_note import PowerdesignerNoteAdapter
+from picard.adapters.powerdesigner_note_adapter import PowerdesignerNoteAdapter
 
 def test_powerdesigner_note_round_trip(tmp_path):
     async def _run():

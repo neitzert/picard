@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.biorender_note import BiorenderNoteAdapter
+from picard.adapters.biorender_note_adapter import BiorenderNoteAdapter
 
 
 def test_biorender_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.validately_note import ValidatelyNoteAdapter
+from picard.adapters.validately_note_adapter import ValidatelyNoteAdapter
 
 def test_validately_note_round_trip(tmp_path):
     async def _run():

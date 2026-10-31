@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.sisense_note import SisenseNoteAdapter
+from picard.adapters.sisense_note_adapter import SisenseNoteAdapter
 
 
 def test_sisense_note_round_trip(tmp_path):

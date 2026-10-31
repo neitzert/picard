@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ubidots_note import UbidotsNoteAdapter
+from picard.adapters.ubidots_note_adapter import UbidotsNoteAdapter
 
 
 def test_ubidots_note_round_trip(tmp_path):

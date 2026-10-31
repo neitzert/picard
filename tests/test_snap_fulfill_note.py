@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.snap_fulfill_note import SnapFulfillNoteAdapter
+from picard.adapters.snap_fulfill_note_adapter import SnapFulfillNoteAdapter
 
 
 def test_snap_fulfill_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.skuiq_note import SkuiqNoteAdapter
+from picard.adapters.skuiq_note_adapter import SkuiqNoteAdapter
 
 
 def test_skuiq_note_round_trip(tmp_path):

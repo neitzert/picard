@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.psyarxiv_note import PsyarxivNoteAdapter
+from picard.adapters.psyarxiv_note_adapter import PsyarxivNoteAdapter
 
 
 def test_psyarxiv_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.whois_registrant_note import WhoisRegistrantNoteAdapter
+from picard.adapters.whois_registrant_note_adapter import WhoisRegistrantNoteAdapter
 
 
 def test_whois_registrant_note_round_trip(tmp_path):

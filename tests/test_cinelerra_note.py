@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cinelerra_note import CinelerraNoteAdapter
+from picard.adapters.cinelerra_note_adapter import CinelerraNoteAdapter
 
 
 def test_cinelerra_note_round_trip(tmp_path):

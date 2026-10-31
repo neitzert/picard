@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trendmicro_note import TrendmicroNoteAdapter
+from picard.adapters.trendmicro_note_adapter import TrendmicroNoteAdapter
 
 
 def test_trendmicro_note_round_trip(tmp_path):

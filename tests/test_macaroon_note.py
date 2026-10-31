@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.macaroon_note import MacaroonNoteAdapter
+from picard.adapters.macaroon_note_adapter import MacaroonNoteAdapter
 
 
 def test_macaroon_note_round_trip(tmp_path):

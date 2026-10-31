@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.genlock_note import GenlockNoteAdapter
+from picard.adapters.genlock_note_adapter import GenlockNoteAdapter
 
 
 def test_genlock_note_round_trip(tmp_path):

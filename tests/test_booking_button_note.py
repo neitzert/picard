@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.booking_button_note import BookingButtonNoteAdapter
+from picard.adapters.booking_button_note_adapter import BookingButtonNoteAdapter
 
 def test_booking_button_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ninja_rmm_note import NinjaRmmNoteAdapter
+from picard.adapters.ninja_rmm_note_adapter import NinjaRmmNoteAdapter
 
 def test_ninja_rmm_note_round_trip(tmp_path):
     async def _run():

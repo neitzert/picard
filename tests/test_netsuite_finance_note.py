@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netsuite_finance_note import NetsuiteFinanceNoteAdapter
+from picard.adapters.netsuite_finance_note_adapter import NetsuiteFinanceNoteAdapter
 
 
 def test_netsuite_finance_note_round_trip(tmp_path):

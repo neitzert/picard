@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.showcase_idx_note import ShowcaseIdxNoteAdapter
+from picard.adapters.showcase_idx_note_adapter import ShowcaseIdxNoteAdapter
 
 def test_showcase_idx_note_round_trip(tmp_path):
     async def _run():

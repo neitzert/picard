@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.statii_note import StatiiNoteAdapter
+from picard.adapters.statii_note_adapter import StatiiNoteAdapter
 
 
 def test_statii_note_round_trip(tmp_path):

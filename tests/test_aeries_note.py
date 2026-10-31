@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.aeries_note import AeriesNoteAdapter
+from picard.adapters.aeries_note_adapter import AeriesNoteAdapter
 
 
 def test_aeries_note_round_trip(tmp_path):

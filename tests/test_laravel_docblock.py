@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.laravel_docblock import LaravelDocblockAdapter
+from picard.adapters.laravel_docblock_adapter import LaravelDocblockAdapter
 
 
 def test_laravel_docblock_round_trip(tmp_path):

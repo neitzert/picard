@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fieldedge_note import FieldedgeNoteAdapter
+from picard.adapters.fieldedge_note_adapter import FieldedgeNoteAdapter
 
 
 def test_fieldedge_note_round_trip(tmp_path):

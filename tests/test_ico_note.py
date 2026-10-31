@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ico_note import IcoNoteAdapter
+from picard.adapters.ico_note_adapter import IcoNoteAdapter
 
 
 def test_ico_note_round_trip(tmp_path):

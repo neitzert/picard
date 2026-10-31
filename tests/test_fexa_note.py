@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fexa_note import FexaNoteAdapter
+from picard.adapters.fexa_note_adapter import FexaNoteAdapter
 
 def test_fexa_note_round_trip(tmp_path):
     async def _run():

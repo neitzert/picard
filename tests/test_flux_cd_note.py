@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flux_cd_note import FluxCdNoteAdapter
+from picard.adapters.flux_cd_note_adapter import FluxCdNoteAdapter
 
 def test_flux_cd_note_round_trip(tmp_path):
     async def _run():

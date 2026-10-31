@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.quorum_energy_note import QuorumEnergyNoteAdapter
+from picard.adapters.quorum_energy_note_adapter import QuorumEnergyNoteAdapter
 
 
 def test_quorum_energy_note_round_trip(tmp_path):

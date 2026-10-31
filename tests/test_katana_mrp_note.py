@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.katana_mrp_note import KatanaMrpNoteAdapter
+from picard.adapters.katana_mrp_note_adapter import KatanaMrpNoteAdapter
 
 
 def test_katana_mrp_note_round_trip(tmp_path):

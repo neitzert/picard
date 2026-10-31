@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vagrant_note import VagrantNoteAdapter
+from picard.adapters.vagrant_note_adapter import VagrantNoteAdapter
 
 
 def test_vagrant_note_round_trip(tmp_path):

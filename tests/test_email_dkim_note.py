@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_dkim_note import EmailDkimNoteAdapter
+from picard.adapters.email_dkim_note_adapter import EmailDkimNoteAdapter
 
 
 def test_email_dkim_note_round_trip(tmp_path):

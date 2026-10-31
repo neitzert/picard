@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.qlik_sense_note import QlikSenseNoteAdapter
+from picard.adapters.qlik_sense_note_adapter import QlikSenseNoteAdapter
 
 
 def test_qlik_sense_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.frr_note import FrrNoteAdapter
+from picard.adapters.frr_note_adapter import FrrNoteAdapter
 
 
 def test_frr_note_round_trip(tmp_path):

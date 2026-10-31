@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ppm_note import PpmNoteAdapter
+from picard.adapters.ppm_note_adapter import PpmNoteAdapter
 
 
 def test_ppm_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.revel_retail_note import RevelRetailNoteAdapter
+from picard.adapters.revel_retail_note_adapter import RevelRetailNoteAdapter
 
 def test_revel_retail_note_round_trip(tmp_path):
     async def _run():

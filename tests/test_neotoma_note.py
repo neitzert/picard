@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neotoma_note import NeotomaNoteAdapter
+from picard.adapters.neotoma_note_adapter import NeotomaNoteAdapter
 
 
 def test_neotoma_note_round_trip(tmp_path):

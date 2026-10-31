@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datatrak_note import DatatrakNoteAdapter
+from picard.adapters.datatrak_note_adapter import DatatrakNoteAdapter
 
 
 def test_datatrak_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.janusgraph_note import JanusgraphNoteAdapter
+from picard.adapters.janusgraph_note_adapter import JanusgraphNoteAdapter
 
 
 def test_janusgraph_note_round_trip(tmp_path):

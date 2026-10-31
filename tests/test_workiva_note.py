@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.workiva_note import WorkivaNoteAdapter
+from picard.adapters.workiva_note_adapter import WorkivaNoteAdapter
 
 
 def test_workiva_note_round_trip(tmp_path):

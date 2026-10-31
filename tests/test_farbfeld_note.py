@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.farbfeld_note import FarbfeldNoteAdapter
+from picard.adapters.farbfeld_note_adapter import FarbfeldNoteAdapter
 
 
 def test_farbfeld_note_round_trip(tmp_path):

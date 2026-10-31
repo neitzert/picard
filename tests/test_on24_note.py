@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.on24_note import On24NoteAdapter
+from picard.adapters.on24_note_adapter import On24NoteAdapter
 
 def test_on24_note_round_trip(tmp_path):
     async def _run():

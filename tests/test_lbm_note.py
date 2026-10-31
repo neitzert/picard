@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lbm_note import LbmNoteAdapter
+from picard.adapters.lbm_note_adapter import LbmNoteAdapter
 
 def test_lbm_note_round_trip(tmp_path):
     async def _run():

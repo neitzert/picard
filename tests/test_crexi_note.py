@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.crexi_note import CrexiNoteAdapter
+from picard.adapters.crexi_note_adapter import CrexiNoteAdapter
 
 
 def test_crexi_note_round_trip(tmp_path):

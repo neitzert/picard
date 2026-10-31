@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mpls_note import MplsNoteAdapter
+from picard.adapters.mpls_note_adapter import MplsNoteAdapter
 
 
 def test_mpls_note_round_trip(tmp_path):

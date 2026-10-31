@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.viber_note import ViberNoteAdapter
+from picard.adapters.viber_note_adapter import ViberNoteAdapter
 
 def test_viber_note_round_trip(tmp_path):
     async def _run():

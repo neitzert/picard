@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flodesk_note import FlodeskNoteAdapter
+from picard.adapters.flodesk_note_adapter import FlodeskNoteAdapter
 
 
 def test_flodesk_note_round_trip(tmp_path):

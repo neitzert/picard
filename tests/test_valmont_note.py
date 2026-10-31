@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.valmont_note import ValmontNoteAdapter
+from picard.adapters.valmont_note_adapter import ValmontNoteAdapter
 
 def test_valmont_note_round_trip(tmp_path):
     async def _run():

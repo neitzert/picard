@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ms_dynamics365_note import MsDynamics365NoteAdapter
+from picard.adapters.ms_dynamics365_note_adapter import MsDynamics365NoteAdapter
 
 
 def test_ms_dynamics365_note_round_trip(tmp_path):

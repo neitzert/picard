@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ansible_playbook_note import AnsiblePlaybookNoteAdapter
+from picard.adapters.ansible_playbook_note_adapter import AnsiblePlaybookNoteAdapter
 
 
 def test_ansible_playbook_note_round_trip(tmp_path):

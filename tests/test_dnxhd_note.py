@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dnxhd_note import DnxhdNoteAdapter
+from picard.adapters.dnxhd_note_adapter import DnxhdNoteAdapter
 
 
 def test_dnxhd_note_round_trip(tmp_path):

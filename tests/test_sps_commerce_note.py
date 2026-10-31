@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sps_commerce_note import SpsCommerceNoteAdapter
+from picard.adapters.sps_commerce_note_adapter import SpsCommerceNoteAdapter
 
 def test_sps_commerce_note_round_trip(tmp_path):
     async def _run():

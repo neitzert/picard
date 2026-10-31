@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.framer_note_2 import FramerNote2Adapter
+from picard.adapters.framer_note_2_adapter import FramerNote2Adapter
 
 
 def test_framer_note_2_round_trip(tmp_path):

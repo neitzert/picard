@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dagster_note import DagsterNoteAdapter
+from picard.adapters.dagster_note_adapter import DagsterNoteAdapter
 
 
 def test_dagster_note_round_trip(tmp_path):

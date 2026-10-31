@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sat_note import SatNoteAdapter
+from picard.adapters.sat_note_adapter import SatNoteAdapter
 
 
 def test_sat_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gitlab_release_note import GitlabReleaseNoteAdapter
+from picard.adapters.gitlab_release_note_adapter import GitlabReleaseNoteAdapter
 
 
 def test_gitlab_release_note_round_trip(tmp_path):

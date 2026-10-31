@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.power_diary_note import PowerDiaryNoteAdapter
+from picard.adapters.power_diary_note_adapter import PowerDiaryNoteAdapter
 
 
 def test_power_diary_note_round_trip(tmp_path):

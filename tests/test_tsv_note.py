@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tsv_note import TsvNoteAdapter
+from picard.adapters.tsv_note_adapter import TsvNoteAdapter
 
 
 def test_tsv_note_round_trip(tmp_path):

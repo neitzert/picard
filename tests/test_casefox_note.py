@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.casefox_note import CasefoxNoteAdapter
+from picard.adapters.casefox_note_adapter import CasefoxNoteAdapter
 
 
 def test_casefox_note_round_trip(tmp_path):

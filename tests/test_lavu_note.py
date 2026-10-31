@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lavu_note import LavuNoteAdapter
+from picard.adapters.lavu_note_adapter import LavuNoteAdapter
 
 
 def test_lavu_note_round_trip(tmp_path):

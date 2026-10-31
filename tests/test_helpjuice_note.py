@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.helpjuice_note import HelpjuiceNoteAdapter
+from picard.adapters.helpjuice_note_adapter import HelpjuiceNoteAdapter
 
 def test_helpjuice_note_round_trip(tmp_path):
     async def _run():

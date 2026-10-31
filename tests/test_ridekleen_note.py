@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ridekleen_note import RidekleenNoteAdapter
+from picard.adapters.ridekleen_note_adapter import RidekleenNoteAdapter
 
 def test_ridekleen_note_round_trip(tmp_path):
     async def _run():

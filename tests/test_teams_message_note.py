@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.teams_message_note import TeamsMessageNoteAdapter
+from picard.adapters.teams_message_note_adapter import TeamsMessageNoteAdapter
 
 
 def test_teams_message_note_round_trip(tmp_path):

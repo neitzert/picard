@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lighthouse_ediscovery_note import LighthouseEdiscoveryNoteAdapter
+from picard.adapters.lighthouse_ediscovery_note_adapter import LighthouseEdiscoveryNoteAdapter
 
 
 def test_lighthouse_ediscovery_note_round_trip(tmp_path):

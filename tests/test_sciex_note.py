@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sciex_note import SciexNoteAdapter
+from picard.adapters.sciex_note_adapter import SciexNoteAdapter
 
 
 def test_sciex_note_round_trip(tmp_path):

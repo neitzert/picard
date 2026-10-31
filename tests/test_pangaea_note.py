@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pangaea_note import PangaeaNoteAdapter
+from picard.adapters.pangaea_note_adapter import PangaeaNoteAdapter
 
 
 def test_pangaea_note_round_trip(tmp_path):

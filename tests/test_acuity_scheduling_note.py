@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.acuity_scheduling_note import AcuitySchedulingNoteAdapter
+from picard.adapters.acuity_scheduling_note_adapter import AcuitySchedulingNoteAdapter
 
 
 def test_acuity_scheduling_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.epicor_erp_note import EpicorErpNoteAdapter
+from picard.adapters.epicor_erp_note_adapter import EpicorErpNoteAdapter
 
 
 def test_epicor_erp_note_round_trip(tmp_path):

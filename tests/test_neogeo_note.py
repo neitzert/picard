@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neogeo_note import NeogeoNoteAdapter
+from picard.adapters.neogeo_note_adapter import NeogeoNoteAdapter
 
 
 def test_neogeo_note_round_trip(tmp_path):

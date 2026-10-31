@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.loomly_note import LoomlyNoteAdapter
+from picard.adapters.loomly_note_adapter import LoomlyNoteAdapter
 
 def test_loomly_note_round_trip(tmp_path):
     async def _run():

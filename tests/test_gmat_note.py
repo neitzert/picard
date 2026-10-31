@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gmat_note import GmatNoteAdapter
+from picard.adapters.gmat_note_adapter import GmatNoteAdapter
 
 def test_gmat_note_round_trip(tmp_path):
     async def _run():

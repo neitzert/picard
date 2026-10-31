@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.psd_note import PsdNoteAdapter
+from picard.adapters.psd_note_adapter import PsdNoteAdapter
 
 
 def test_psd_note_round_trip(tmp_path):

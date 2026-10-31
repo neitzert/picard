@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stripe_note import StripeNoteAdapter
+from picard.adapters.stripe_note_adapter import StripeNoteAdapter
 
 
 def test_stripe_note_round_trip(tmp_path):

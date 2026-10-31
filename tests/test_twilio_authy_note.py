@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.twilio_authy_note import TwilioAuthyNoteAdapter
+from picard.adapters.twilio_authy_note_adapter import TwilioAuthyNoteAdapter
 
 def test_twilio_authy_note_round_trip(tmp_path):
     async def _run():

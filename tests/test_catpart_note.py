@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.catpart_note import CatpartNoteAdapter
+from picard.adapters.catpart_note_adapter import CatpartNoteAdapter
 
 
 def test_catpart_note_round_trip(tmp_path):

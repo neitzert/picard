@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.n64_note import N64NoteAdapter
+from picard.adapters.n64_note_adapter import N64NoteAdapter
 
 
 def test_n64_note_round_trip(tmp_path):

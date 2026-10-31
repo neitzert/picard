@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.turo_note import TuroNoteAdapter
+from picard.adapters.turo_note_adapter import TuroNoteAdapter
 
 
 def test_turo_note_round_trip(tmp_path):

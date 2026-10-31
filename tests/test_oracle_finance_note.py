@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_finance_note import OracleFinanceNoteAdapter
+from picard.adapters.oracle_finance_note_adapter import OracleFinanceNoteAdapter
 
 
 def test_oracle_finance_note_round_trip(tmp_path):

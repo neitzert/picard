@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_cognitive_note import AzureCognitiveNoteAdapter
+from picard.adapters.azure_cognitive_note_adapter import AzureCognitiveNoteAdapter
 
 def test_azure_cognitive_note_round_trip(tmp_path):
     async def _run():

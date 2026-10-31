@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mockplus_note import MockplusNoteAdapter
+from picard.adapters.mockplus_note_adapter import MockplusNoteAdapter
 
 def test_mockplus_note_round_trip(tmp_path):
     async def _run():

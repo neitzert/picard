@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wordclock_note import WordclockNoteAdapter
+from picard.adapters.wordclock_note_adapter import WordclockNoteAdapter
 
 
 def test_wordclock_note_round_trip(tmp_path):

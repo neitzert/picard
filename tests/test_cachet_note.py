@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cachet_note import CachetNoteAdapter
+from picard.adapters.cachet_note_adapter import CachetNoteAdapter
 
 def test_cachet_note_round_trip(tmp_path):
     async def _run():

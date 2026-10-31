@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.solarwinds_energy_note import SolarwindsEnergyNoteAdapter
+from picard.adapters.solarwinds_energy_note_adapter import SolarwindsEnergyNoteAdapter
 
 
 def test_solarwinds_energy_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.logikcull_note import LogikcullNoteAdapter
+from picard.adapters.logikcull_note_adapter import LogikcullNoteAdapter
 
 
 def test_logikcull_note_round_trip(tmp_path):

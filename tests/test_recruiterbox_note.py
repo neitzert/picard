@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.recruiterbox_note import RecruiterboxNoteAdapter
+from picard.adapters.recruiterbox_note_adapter import RecruiterboxNoteAdapter
 
 
 def test_recruiterbox_note_round_trip(tmp_path):

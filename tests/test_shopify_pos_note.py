@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shopify_pos_note import ShopifyPosNoteAdapter
+from picard.adapters.shopify_pos_note_adapter import ShopifyPosNoteAdapter
 
 
 def test_shopify_pos_note_round_trip(tmp_path):

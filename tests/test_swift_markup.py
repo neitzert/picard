@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.swift_markup import SwiftMarkupAdapter
+from picard.adapters.swift_markup_adapter import SwiftMarkupAdapter
 
 
 def test_swift_markup_round_trip(tmp_path):

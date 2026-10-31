@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.socarxiv_note import SocarxivNoteAdapter
+from picard.adapters.socarxiv_note_adapter import SocarxivNoteAdapter
 
 
 def test_socarxiv_note_round_trip(tmp_path):

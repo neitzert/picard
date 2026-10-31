@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudflare_pages_note import CloudflarePagesNoteAdapter
+from picard.adapters.cloudflare_pages_note_adapter import CloudflarePagesNoteAdapter
 
 
 def test_cloudflare_pages_note_round_trip(tmp_path):

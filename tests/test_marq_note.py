@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.marq_note import MarqNoteAdapter
+from picard.adapters.marq_note_adapter import MarqNoteAdapter
 
 
 def test_marq_note_round_trip(tmp_path):

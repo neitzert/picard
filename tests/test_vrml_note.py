@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vrml_note import VrmlNoteAdapter
+from picard.adapters.vrml_note_adapter import VrmlNoteAdapter
 
 
 def test_vrml_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.optimal_workshop_note import OptimalWorkshopNoteAdapter
+from picard.adapters.optimal_workshop_note_adapter import OptimalWorkshopNoteAdapter
 
 def test_optimal_workshop_note_round_trip(tmp_path):
     async def _run():

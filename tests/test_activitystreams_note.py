@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.activitystreams_note import ActivitystreamsNoteAdapter
+from picard.adapters.activitystreams_note_adapter import ActivitystreamsNoteAdapter
 
 
 def test_activitystreams_note_round_trip(tmp_path):

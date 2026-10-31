@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_arc_note import EmailArcNoteAdapter
+from picard.adapters.email_arc_note_adapter import EmailArcNoteAdapter
 
 
 def test_email_arc_note_round_trip(tmp_path):

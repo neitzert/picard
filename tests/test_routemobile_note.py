@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.routemobile_note import RoutemobileNoteAdapter
+from picard.adapters.routemobile_note_adapter import RoutemobileNoteAdapter
 
 def test_routemobile_note_round_trip(tmp_path):
     async def _run():

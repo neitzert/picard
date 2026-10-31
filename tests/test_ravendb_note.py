@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ravendb_note import RavendbNoteAdapter
+from picard.adapters.ravendb_note_adapter import RavendbNoteAdapter
 
 
 def test_ravendb_note_round_trip(tmp_path):

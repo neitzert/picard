@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unitrends_note import UnitrendsNoteAdapter
+from picard.adapters.unitrends_note_adapter import UnitrendsNoteAdapter
 
 
 def test_unitrends_note_round_trip(tmp_path):

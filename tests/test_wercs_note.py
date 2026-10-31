@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wercs_note import WercsNoteAdapter
+from picard.adapters.wercs_note_adapter import WercsNoteAdapter
 
 def test_wercs_note_round_trip(tmp_path):
     async def _run():

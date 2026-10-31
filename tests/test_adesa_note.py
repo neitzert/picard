@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.adesa_note import AdesaNoteAdapter
+from picard.adapters.adesa_note_adapter import AdesaNoteAdapter
 
 def test_adesa_note_round_trip(tmp_path):
     async def _run():

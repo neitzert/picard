@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_firestore_note import GcpFirestoreNoteAdapter
+from picard.adapters.gcp_firestore_note_adapter import GcpFirestoreNoteAdapter
 
 def test_gcp_firestore_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wealthcounsel_note import WealthcounselNoteAdapter
+from picard.adapters.wealthcounsel_note_adapter import WealthcounselNoteAdapter
 
 
 def test_wealthcounsel_note_round_trip(tmp_path):

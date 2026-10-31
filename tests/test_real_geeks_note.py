@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.real_geeks_note import RealGeeksNoteAdapter
+from picard.adapters.real_geeks_note_adapter import RealGeeksNoteAdapter
 
 def test_real_geeks_note_round_trip(tmp_path):
     async def _run():

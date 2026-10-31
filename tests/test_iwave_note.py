@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iwave_note import IwaveNoteAdapter
+from picard.adapters.iwave_note_adapter import IwaveNoteAdapter
 
 def test_iwave_note_round_trip(tmp_path):
     async def _run():

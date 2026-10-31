@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carbon_note import CarbonNoteAdapter
+from picard.adapters.carbon_note_adapter import CarbonNoteAdapter
 
 
 def test_carbon_note_round_trip(tmp_path):

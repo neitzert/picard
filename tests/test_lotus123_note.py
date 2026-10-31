@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lotus123_note import Lotus123NoteAdapter
+from picard.adapters.lotus123_note_adapter import Lotus123NoteAdapter
 
 
 def test_lotus123_note_round_trip(tmp_path):

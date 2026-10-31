@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.amazon_appstore_note import AmazonAppstoreNoteAdapter
+from picard.adapters.amazon_appstore_note_adapter import AmazonAppstoreNoteAdapter
 
 def test_amazon_appstore_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.figshare_note import FigshareNoteAdapter
+from picard.adapters.figshare_note_adapter import FigshareNoteAdapter
 
 
 def test_figshare_note_round_trip(tmp_path):

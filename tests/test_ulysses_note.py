@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ulysses_note import UlyssesNoteAdapter
+from picard.adapters.ulysses_note_adapter import UlyssesNoteAdapter
 
 
 def test_ulysses_note_round_trip(tmp_path):

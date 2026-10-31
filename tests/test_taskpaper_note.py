@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.taskpaper_note import TaskpaperNoteAdapter
+from picard.adapters.taskpaper_note_adapter import TaskpaperNoteAdapter
 
 
 def test_taskpaper_note_round_trip(tmp_path):

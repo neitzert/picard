@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.go_build_tag_note import GoBuildTagNoteAdapter
+from picard.adapters.go_build_tag_note_adapter import GoBuildTagNoteAdapter
 
 def test_go_build_tag_note_round_trip(tmp_path):
     async def _run():

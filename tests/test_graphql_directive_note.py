@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.graphql_directive_note import GraphqlDirectiveNoteAdapter
+from picard.adapters.graphql_directive_note_adapter import GraphqlDirectiveNoteAdapter
 
 
 def test_graphql_directive_note_round_trip(tmp_path):

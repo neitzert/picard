@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.navicat_note import NavicatNoteAdapter
+from picard.adapters.navicat_note_adapter import NavicatNoteAdapter
 
 def test_navicat_note_round_trip(tmp_path):
     async def _run():

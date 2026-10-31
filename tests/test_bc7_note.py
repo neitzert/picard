@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bc7_note import Bc7NoteAdapter
+from picard.adapters.bc7_note_adapter import Bc7NoteAdapter
 
 
 def test_bc7_note_round_trip(tmp_path):

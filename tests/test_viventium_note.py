@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.viventium_note import ViventiumNoteAdapter
+from picard.adapters.viventium_note_adapter import ViventiumNoteAdapter
 
 def test_viventium_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trunk_note import TrunkNoteAdapter
+from picard.adapters.trunk_note_adapter import TrunkNoteAdapter
 
 
 def test_trunk_note_round_trip(tmp_path):

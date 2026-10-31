@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.h265_sei_note import H265SeiNoteAdapter
+from picard.adapters.h265_sei_note_adapter import H265SeiNoteAdapter
 
 
 def test_h265_sei_note_round_trip(tmp_path):

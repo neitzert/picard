@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.melpe_note import MelpeNoteAdapter
+from picard.adapters.melpe_note_adapter import MelpeNoteAdapter
 
 
 def test_melpe_note_round_trip(tmp_path):

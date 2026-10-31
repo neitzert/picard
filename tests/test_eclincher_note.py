@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eclincher_note import EclincherNoteAdapter
+from picard.adapters.eclincher_note_adapter import EclincherNoteAdapter
 
 def test_eclincher_note_round_trip(tmp_path):
     async def _run():

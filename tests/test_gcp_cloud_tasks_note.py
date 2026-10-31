@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_cloud_tasks_note import GcpCloudTasksNoteAdapter
+from picard.adapters.gcp_cloud_tasks_note_adapter import GcpCloudTasksNoteAdapter
 
 
 def test_gcp_cloud_tasks_note_round_trip(tmp_path):

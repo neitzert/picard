@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.litecoin_memo_note import LitecoinMemoNoteAdapter
+from picard.adapters.litecoin_memo_note_adapter import LitecoinMemoNoteAdapter
 
 
 def test_litecoin_memo_note_round_trip(tmp_path):

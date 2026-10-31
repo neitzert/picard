@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zoom_note import ZoomNoteAdapter
+from picard.adapters.zoom_note_adapter import ZoomNoteAdapter
 
 def test_zoom_note_round_trip(tmp_path):
     async def _run():

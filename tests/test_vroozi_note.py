@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vroozi_note import VrooziNoteAdapter
+from picard.adapters.vroozi_note_adapter import VrooziNoteAdapter
 
 
 def test_vroozi_note_round_trip(tmp_path):

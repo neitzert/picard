@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.simplybook_note import SimplybookNoteAdapter
+from picard.adapters.simplybook_note_adapter import SimplybookNoteAdapter
 
 
 def test_simplybook_note_round_trip(tmp_path):

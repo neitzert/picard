@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.drivepoint_note import DrivepointNoteAdapter
+from picard.adapters.drivepoint_note_adapter import DrivepointNoteAdapter
 
 
 def test_drivepoint_note_round_trip(tmp_path):

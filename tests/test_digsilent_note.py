@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.digsilent_note import DigsilentNoteAdapter
+from picard.adapters.digsilent_note_adapter import DigsilentNoteAdapter
 
 
 def test_digsilent_note_round_trip(tmp_path):

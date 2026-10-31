@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.epiq_note import EpiqNoteAdapter
+from picard.adapters.epiq_note_adapter import EpiqNoteAdapter
 
 
 def test_epiq_note_round_trip(tmp_path):

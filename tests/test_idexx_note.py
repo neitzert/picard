@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.idexx_note import IdexxNoteAdapter
+from picard.adapters.idexx_note_adapter import IdexxNoteAdapter
 
 
 def test_idexx_note_round_trip(tmp_path):

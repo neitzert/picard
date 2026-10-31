@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.replicate_note import ReplicateNoteAdapter
+from picard.adapters.replicate_note_adapter import ReplicateNoteAdapter
 
 def test_replicate_note_round_trip(tmp_path):
     async def _run():

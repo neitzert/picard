@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.topojson_note import TopojsonNoteAdapter
+from picard.adapters.topojson_note_adapter import TopojsonNoteAdapter
 
 
 def test_topojson_note_round_trip(tmp_path):

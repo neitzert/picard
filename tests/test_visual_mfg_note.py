@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.visual_mfg_note import VisualMfgNoteAdapter
+from picard.adapters.visual_mfg_note_adapter import VisualMfgNoteAdapter
 
 
 def test_visual_mfg_note_round_trip(tmp_path):

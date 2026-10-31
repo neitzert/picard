@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ubiquiti_note import UbiquitiNoteAdapter
+from picard.adapters.ubiquiti_note_adapter import UbiquitiNoteAdapter
 
 
 def test_ubiquiti_note_round_trip(tmp_path):

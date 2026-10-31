@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.myfrontdesk_note import MyfrontdeskNoteAdapter
+from picard.adapters.myfrontdesk_note_adapter import MyfrontdeskNoteAdapter
 
 def test_myfrontdesk_note_round_trip(tmp_path):
     async def _run():

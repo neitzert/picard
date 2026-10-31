@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.json_ld_note import JsonLdNoteAdapter
+from picard.adapters.json_ld_note_adapter import JsonLdNoteAdapter
 
 
 def test_json_ld_note_round_trip(tmp_path):

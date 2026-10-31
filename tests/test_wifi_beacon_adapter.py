@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from picard.adapters.wifi_beacon import WifiBeaconAdapter
+from picard.adapters.wifi_beacon_adapter import WifiBeaconAdapter
 
 
 @pytest.fixture

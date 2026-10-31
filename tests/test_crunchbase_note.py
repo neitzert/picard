@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.crunchbase_note import CrunchbaseNoteAdapter
+from picard.adapters.crunchbase_note_adapter import CrunchbaseNoteAdapter
 
 def test_crunchbase_note_round_trip(tmp_path):
     async def _run():

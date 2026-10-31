@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.buymeacoffee_note import BuymeacoffeeNoteAdapter
+from picard.adapters.buymeacoffee_note_adapter import BuymeacoffeeNoteAdapter
 
 def test_buymeacoffee_note_round_trip(tmp_path):
     async def _run():

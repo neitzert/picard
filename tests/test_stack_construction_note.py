@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stack_construction_note import StackConstructionNoteAdapter
+from picard.adapters.stack_construction_note_adapter import StackConstructionNoteAdapter
 
 
 def test_stack_construction_note_round_trip(tmp_path):

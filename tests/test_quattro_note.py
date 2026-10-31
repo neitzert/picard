@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.quattro_note import QuattroNoteAdapter
+from picard.adapters.quattro_note_adapter import QuattroNoteAdapter
 
 
 def test_quattro_note_round_trip(tmp_path):

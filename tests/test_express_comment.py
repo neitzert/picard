@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.express_comment import ExpressCommentAdapter
+from picard.adapters.express_comment_adapter import ExpressCommentAdapter
 
 
 def test_express_comment_round_trip(tmp_path):

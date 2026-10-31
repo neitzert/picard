@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.godatafeed_note import GodatafeedNoteAdapter
+from picard.adapters.godatafeed_note_adapter import GodatafeedNoteAdapter
 
 
 def test_godatafeed_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.f5_note import F5NoteAdapter
+from picard.adapters.f5_note_adapter import F5NoteAdapter
 
 
 def test_f5_note_round_trip(tmp_path):

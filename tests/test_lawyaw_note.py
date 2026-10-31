@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.lawyaw_note import LawyawNoteAdapter
+from picard.adapters.lawyaw_note_adapter import LawyawNoteAdapter
 
 
 def test_lawyaw_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chowly_note import ChowlyNoteAdapter
+from picard.adapters.chowly_note_adapter import ChowlyNoteAdapter
 
 
 def test_chowly_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agencyzooom_note import AgencyzooomNoteAdapter
+from picard.adapters.agencyzooom_note_adapter import AgencyzooomNoteAdapter
 
 
 def test_agencyzooom_note_round_trip(tmp_path):

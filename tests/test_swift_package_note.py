@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.swift_package_note import SwiftPackageNoteAdapter
+from picard.adapters.swift_package_note_adapter import SwiftPackageNoteAdapter
 
 def test_swift_package_note_round_trip(tmp_path):
     async def _run():

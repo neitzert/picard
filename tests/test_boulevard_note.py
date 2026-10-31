@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.boulevard_note import BoulevardNoteAdapter
+from picard.adapters.boulevard_note_adapter import BoulevardNoteAdapter
 
 
 def test_boulevard_note_round_trip(tmp_path):

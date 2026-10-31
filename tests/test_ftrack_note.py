@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ftrack_note import FtrackNoteAdapter
+from picard.adapters.ftrack_note_adapter import FtrackNoteAdapter
 
 def test_ftrack_note_round_trip(tmp_path):
     async def _run():

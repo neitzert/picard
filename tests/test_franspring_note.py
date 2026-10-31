@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.franspring_note import FranspringNoteAdapter
+from picard.adapters.franspring_note_adapter import FranspringNoteAdapter
 
 def test_franspring_note_round_trip(tmp_path):
     async def _run():

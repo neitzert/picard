@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.github_gist_note import GithubGistNoteAdapter
+from picard.adapters.github_gist_note_adapter import GithubGistNoteAdapter
 
 
 def test_github_gist_note_round_trip(tmp_path):

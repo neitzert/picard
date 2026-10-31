@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.together_ai_note import TogetherAiNoteAdapter
+from picard.adapters.together_ai_note_adapter import TogetherAiNoteAdapter
 
 def test_together_ai_note_round_trip(tmp_path):
     async def _run():

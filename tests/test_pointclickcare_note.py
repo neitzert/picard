@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.pointclickcare_note import PointclickcareNoteAdapter
+from picard.adapters.pointclickcare_note_adapter import PointclickcareNoteAdapter
 
 
 def test_pointclickcare_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.savannah_note import SavannahNoteAdapter
+from picard.adapters.savannah_note_adapter import SavannahNoteAdapter
 
 
 def test_savannah_note_round_trip(tmp_path):

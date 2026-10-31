@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tipalti_note import TipaltiNoteAdapter
+from picard.adapters.tipalti_note_adapter import TipaltiNoteAdapter
 
 
 def test_tipalti_note_round_trip(tmp_path):

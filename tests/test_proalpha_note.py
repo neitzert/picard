@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.proalpha_note import ProalphaNoteAdapter
+from picard.adapters.proalpha_note_adapter import ProalphaNoteAdapter
 
 
 def test_proalpha_note_round_trip(tmp_path):

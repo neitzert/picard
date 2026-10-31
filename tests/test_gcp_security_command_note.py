@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_security_command_note import GcpSecurityCommandNoteAdapter
+from picard.adapters.gcp_security_command_note_adapter import GcpSecurityCommandNoteAdapter
 
 def test_gcp_security_command_note_round_trip(tmp_path):
     async def _run():

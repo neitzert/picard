@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.skedulo_note import SkeduloNoteAdapter
+from picard.adapters.skedulo_note_adapter import SkeduloNoteAdapter
 
 
 def test_skedulo_note_round_trip(tmp_path):

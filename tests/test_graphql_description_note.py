@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.graphql_description_note import GraphqlDescriptionNoteAdapter
+from picard.adapters.graphql_description_note_adapter import GraphqlDescriptionNoteAdapter
 
 def test_graphql_description_note_round_trip(tmp_path):
     async def _run():

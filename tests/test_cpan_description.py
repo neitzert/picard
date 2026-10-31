@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cpan_description import CpanDescriptionAdapter
+from picard.adapters.cpan_description_adapter import CpanDescriptionAdapter
 
 
 def test_cpan_description_round_trip(tmp_path):

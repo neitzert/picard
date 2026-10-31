@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smtp_mime_note import SmtpMimeNoteAdapter
+from picard.adapters.smtp_mime_note_adapter import SmtpMimeNoteAdapter
 
 
 def test_smtp_mime_note_round_trip(tmp_path):

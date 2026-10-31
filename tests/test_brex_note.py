@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brex_note import BrexNoteAdapter
+from picard.adapters.brex_note_adapter import BrexNoteAdapter
 
 
 def test_brex_note_round_trip(tmp_path):

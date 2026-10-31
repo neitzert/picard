@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.contract_room_note import ContractRoomNoteAdapter
+from picard.adapters.contract_room_note_adapter import ContractRoomNoteAdapter
 
 
 def test_contract_room_note_round_trip(tmp_path):

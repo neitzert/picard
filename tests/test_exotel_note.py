@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.exotel_note import ExotelNoteAdapter
+from picard.adapters.exotel_note_adapter import ExotelNoteAdapter
 
 def test_exotel_note_round_trip(tmp_path):
     async def _run():

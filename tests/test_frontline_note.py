@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.frontline_note import FrontlineNoteAdapter
+from picard.adapters.frontline_note_adapter import FrontlineNoteAdapter
 
 
 def test_frontline_note_round_trip(tmp_path):

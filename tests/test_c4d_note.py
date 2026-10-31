@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.c4d_note import C4dNoteAdapter
+from picard.adapters.c4d_note_adapter import C4dNoteAdapter
 
 
 def test_c4d_note_round_trip(tmp_path):

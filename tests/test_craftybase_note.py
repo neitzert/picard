@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.craftybase_note import CraftybaseNoteAdapter
+from picard.adapters.craftybase_note_adapter import CraftybaseNoteAdapter
 
 
 def test_craftybase_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.jaspersoft_note import JaspersoftNoteAdapter
+from picard.adapters.jaspersoft_note_adapter import JaspersoftNoteAdapter
 
 
 def test_jaspersoft_note_round_trip(tmp_path):

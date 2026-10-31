@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tak_note import TakNoteAdapter
+from picard.adapters.tak_note_adapter import TakNoteAdapter
 
 
 def test_tak_note_round_trip(tmp_path):

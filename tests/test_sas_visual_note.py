@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.sas_visual_note import SasVisualNoteAdapter
+from picard.adapters.sas_visual_note_adapter import SasVisualNoteAdapter
 
 
 def test_sas_visual_note_round_trip(tmp_path):

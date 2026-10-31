@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prefect_note import PrefectNoteAdapter
+from picard.adapters.prefect_note_adapter import PrefectNoteAdapter
 
 
 def test_prefect_note_round_trip(tmp_path):

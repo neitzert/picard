@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bson_comment_note import BsonCommentNoteAdapter
+from picard.adapters.bson_comment_note_adapter import BsonCommentNoteAdapter
 
 def test_bson_comment_note_round_trip(tmp_path):
     async def _run():

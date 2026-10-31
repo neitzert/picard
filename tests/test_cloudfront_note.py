@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudfront_note import CloudfrontNoteAdapter
+from picard.adapters.cloudfront_note_adapter import CloudfrontNoteAdapter
 
 
 def test_cloudfront_note_round_trip(tmp_path):

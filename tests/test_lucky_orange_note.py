@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lucky_orange_note import LuckyOrangeNoteAdapter
+from picard.adapters.lucky_orange_note_adapter import LuckyOrangeNoteAdapter
 
 def test_lucky_orange_note_round_trip(tmp_path):
     async def _run():

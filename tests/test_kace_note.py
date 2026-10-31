@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kace_note import KaceNoteAdapter
+from picard.adapters.kace_note_adapter import KaceNoteAdapter
 
 def test_kace_note_round_trip(tmp_path):
     async def _run():

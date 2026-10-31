@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.syndigo_note import SyndigoNoteAdapter
+from picard.adapters.syndigo_note_adapter import SyndigoNoteAdapter
 
 def test_syndigo_note_round_trip(tmp_path):
     async def _run():

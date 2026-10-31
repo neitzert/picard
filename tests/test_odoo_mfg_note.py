@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.odoo_mfg_note import OdooMfgNoteAdapter
+from picard.adapters.odoo_mfg_note_adapter import OdooMfgNoteAdapter
 
 
 def test_odoo_mfg_note_round_trip(tmp_path):

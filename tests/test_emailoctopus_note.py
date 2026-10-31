@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.emailoctopus_note import EmailoctopusNoteAdapter
+from picard.adapters.emailoctopus_note_adapter import EmailoctopusNoteAdapter
 
 
 def test_emailoctopus_note_round_trip(tmp_path):

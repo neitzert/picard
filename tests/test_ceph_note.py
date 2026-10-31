@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ceph_note import CephNoteAdapter
+from picard.adapters.ceph_note_adapter import CephNoteAdapter
 
 def test_ceph_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.magcloud_note import MagcloudNoteAdapter
+from picard.adapters.magcloud_note_adapter import MagcloudNoteAdapter
 
 def test_magcloud_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.etc2_note import Etc2NoteAdapter
+from picard.adapters.etc2_note_adapter import Etc2NoteAdapter
 
 
 def test_etc2_note_round_trip(tmp_path):

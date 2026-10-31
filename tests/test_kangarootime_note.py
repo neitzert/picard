@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kangarootime_note import KangarootimeNoteAdapter
+from picard.adapters.kangarootime_note_adapter import KangarootimeNoteAdapter
 
 
 def test_kangarootime_note_round_trip(tmp_path):

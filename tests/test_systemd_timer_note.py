@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.systemd_timer_note import SystemdTimerNoteAdapter
+from picard.adapters.systemd_timer_note_adapter import SystemdTimerNoteAdapter
 
 def test_systemd_timer_note_round_trip(tmp_path):
     async def _run():

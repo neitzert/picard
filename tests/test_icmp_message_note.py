@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.icmp_message_note import IcmpMessageNoteAdapter
+from picard.adapters.icmp_message_note_adapter import IcmpMessageNoteAdapter
 
 
 def test_icmp_message_note_round_trip(tmp_path):

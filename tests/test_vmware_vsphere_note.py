@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vmware_vsphere_note import VmwareVsphereNoteAdapter
+from picard.adapters.vmware_vsphere_note_adapter import VmwareVsphereNoteAdapter
 
 def test_vmware_vsphere_note_round_trip(tmp_path):
     async def _run():

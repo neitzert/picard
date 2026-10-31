@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scispot_note import ScispotNoteAdapter
+from picard.adapters.scispot_note_adapter import ScispotNoteAdapter
 
 
 def test_scispot_note_round_trip(tmp_path):

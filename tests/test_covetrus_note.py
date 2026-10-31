@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.covetrus_note import CovetrusNoteAdapter
+from picard.adapters.covetrus_note_adapter import CovetrusNoteAdapter
 
 
 def test_covetrus_note_round_trip(tmp_path):

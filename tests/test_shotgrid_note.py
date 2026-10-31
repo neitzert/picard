@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shotgrid_note import ShotgridNoteAdapter
+from picard.adapters.shotgrid_note_adapter import ShotgridNoteAdapter
 
 def test_shotgrid_note_round_trip(tmp_path):
     async def _run():

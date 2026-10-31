@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.logility_note import LogilityNoteAdapter
+from picard.adapters.logility_note_adapter import LogilityNoteAdapter
 
 
 def test_logility_note_round_trip(tmp_path):

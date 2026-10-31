@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keycloak_note import KeycloakNoteAdapter
+from picard.adapters.keycloak_note_adapter import KeycloakNoteAdapter
 
 def test_keycloak_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fastapi_description import FastapiDescriptionAdapter
+from picard.adapters.fastapi_description_adapter import FastapiDescriptionAdapter
 
 
 def test_fastapi_description_round_trip(tmp_path):

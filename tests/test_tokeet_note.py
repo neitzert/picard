@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tokeet_note import TokeetNoteAdapter
+from picard.adapters.tokeet_note_adapter import TokeetNoteAdapter
 
 def test_tokeet_note_round_trip(tmp_path):
     async def _run():

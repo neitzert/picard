@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.juniper_note import JuniperNoteAdapter
+from picard.adapters.juniper_note_adapter import JuniperNoteAdapter
 
 
 def test_juniper_note_round_trip(tmp_path):

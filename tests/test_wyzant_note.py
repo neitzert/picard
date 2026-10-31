@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wyzant_note import WyzantNoteAdapter
+from picard.adapters.wyzant_note_adapter import WyzantNoteAdapter
 
 def test_wyzant_note_round_trip(tmp_path):
     async def _run():

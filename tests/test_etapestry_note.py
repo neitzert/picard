@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.etapestry_note import EtapestryNoteAdapter
+from picard.adapters.etapestry_note_adapter import EtapestryNoteAdapter
 
 def test_etapestry_note_round_trip(tmp_path):
     async def _run():

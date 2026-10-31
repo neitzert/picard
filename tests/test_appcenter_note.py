@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.appcenter_note import AppcenterNoteAdapter
+from picard.adapters.appcenter_note_adapter import AppcenterNoteAdapter
 
 def test_appcenter_note_round_trip(tmp_path):
     async def _run():

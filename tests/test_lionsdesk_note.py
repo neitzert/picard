@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lionsdesk_note import LionsdeskNoteAdapter
+from picard.adapters.lionsdesk_note_adapter import LionsdeskNoteAdapter
 
 def test_lionsdesk_note_round_trip(tmp_path):
     async def _run():

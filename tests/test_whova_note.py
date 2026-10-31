@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.whova_note import WhovaNoteAdapter
+from picard.adapters.whova_note_adapter import WhovaNoteAdapter
 
 def test_whova_note_round_trip(tmp_path):
     async def _run():

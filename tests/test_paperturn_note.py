@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paperturn_note import PaperturnNoteAdapter
+from picard.adapters.paperturn_note_adapter import PaperturnNoteAdapter
 
 def test_paperturn_note_round_trip(tmp_path):
     async def _run():

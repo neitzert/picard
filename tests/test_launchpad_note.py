@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.launchpad_note import LaunchpadNoteAdapter
+from picard.adapters.launchpad_note_adapter import LaunchpadNoteAdapter
 
 
 def test_launchpad_note_round_trip(tmp_path):

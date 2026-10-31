@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.famly_note import FamlyNoteAdapter
+from picard.adapters.famly_note_adapter import FamlyNoteAdapter
 
 
 def test_famly_note_round_trip(tmp_path):

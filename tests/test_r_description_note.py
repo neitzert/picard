@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.r_description_note import RDescriptionNoteAdapter
+from picard.adapters.r_description_note_adapter import RDescriptionNoteAdapter
 
 def test_r_description_note_round_trip(tmp_path):
     async def _run():

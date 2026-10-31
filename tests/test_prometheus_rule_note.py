@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prometheus_rule_note import PrometheusRuleNoteAdapter
+from picard.adapters.prometheus_rule_note_adapter import PrometheusRuleNoteAdapter
 
 def test_prometheus_rule_note_round_trip(tmp_path):
     async def _run():

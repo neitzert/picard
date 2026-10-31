@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rhapsody_vet_note import RhapsodyVetNoteAdapter
+from picard.adapters.rhapsody_vet_note_adapter import RhapsodyVetNoteAdapter
 
 
 def test_rhapsody_vet_note_round_trip(tmp_path):

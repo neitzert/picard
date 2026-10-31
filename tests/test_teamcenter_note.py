@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.teamcenter_note import TeamcenterNoteAdapter
+from picard.adapters.teamcenter_note_adapter import TeamcenterNoteAdapter
 
 def test_teamcenter_note_round_trip(tmp_path):
     async def _run():

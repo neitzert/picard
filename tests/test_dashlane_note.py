@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dashlane_note import DashlaneNoteAdapter
+from picard.adapters.dashlane_note_adapter import DashlaneNoteAdapter
 
 
 def test_dashlane_note_round_trip(tmp_path):

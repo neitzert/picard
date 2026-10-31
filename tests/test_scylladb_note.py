@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scylladb_note import ScylladbNoteAdapter
+from picard.adapters.scylladb_note_adapter import ScylladbNoteAdapter
 
 
 def test_scylladb_note_round_trip(tmp_path):

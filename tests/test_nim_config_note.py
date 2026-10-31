@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nim_config_note import NimConfigNoteAdapter
+from picard.adapters.nim_config_note_adapter import NimConfigNoteAdapter
 
 def test_nim_config_note_round_trip(tmp_path):
     async def _run():

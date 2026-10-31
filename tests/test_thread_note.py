@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thread_note import ThreadNoteAdapter
+from picard.adapters.thread_note_adapter import ThreadNoteAdapter
 
 
 def test_thread_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vulkan_note import VulkanNoteAdapter
+from picard.adapters.vulkan_note_adapter import VulkanNoteAdapter
 
 def test_vulkan_note_round_trip(tmp_path):
     async def _run():

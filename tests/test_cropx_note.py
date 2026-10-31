@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cropx_note import CropxNoteAdapter
+from picard.adapters.cropx_note_adapter import CropxNoteAdapter
 
 def test_cropx_note_round_trip(tmp_path):
     async def _run():

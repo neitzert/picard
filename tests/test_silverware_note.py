@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.silverware_note import SilverwareNoteAdapter
+from picard.adapters.silverware_note_adapter import SilverwareNoteAdapter
 
 
 def test_silverware_note_round_trip(tmp_path):

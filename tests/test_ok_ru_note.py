@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ok_ru_note import OkRuNoteAdapter
+from picard.adapters.ok_ru_note_adapter import OkRuNoteAdapter
 
 
 def test_ok_ru_note_round_trip(tmp_path):

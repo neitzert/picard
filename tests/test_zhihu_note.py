@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zhihu_note import ZhihuNoteAdapter
+from picard.adapters.zhihu_note_adapter import ZhihuNoteAdapter
 
 
 def test_zhihu_note_round_trip(tmp_path):

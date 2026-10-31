@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shipmonk_note import ShipmonkNoteAdapter
+from picard.adapters.shipmonk_note_adapter import ShipmonkNoteAdapter
 
 
 def test_shipmonk_note_round_trip(tmp_path):

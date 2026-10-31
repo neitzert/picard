@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oncehub_note import OncehubNoteAdapter
+from picard.adapters.oncehub_note_adapter import OncehubNoteAdapter
 
 
 def test_oncehub_note_round_trip(tmp_path):

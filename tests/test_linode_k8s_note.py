@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.linode_k8s_note import LinodeK8sNoteAdapter
+from picard.adapters.linode_k8s_note_adapter import LinodeK8sNoteAdapter
 
 
 def test_linode_k8s_note_round_trip(tmp_path):

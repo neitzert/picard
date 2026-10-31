@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.convex_note import ConvexNoteAdapter
+from picard.adapters.convex_note_adapter import ConvexNoteAdapter
 
 
 def test_convex_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.less_annoying_note import LessAnnoyingNoteAdapter
+from picard.adapters.less_annoying_note_adapter import LessAnnoyingNoteAdapter
 
 
 def test_less_annoying_note_round_trip(tmp_path):

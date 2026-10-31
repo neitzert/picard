@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.codeberg_note import CodebergNoteAdapter
+from picard.adapters.codeberg_note_adapter import CodebergNoteAdapter
 
 
 def test_codeberg_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zoho_social_note import ZohoSocialNoteAdapter
+from picard.adapters.zoho_social_note_adapter import ZohoSocialNoteAdapter
 
 
 def test_zoho_social_note_round_trip(tmp_path):

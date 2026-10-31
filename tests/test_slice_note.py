@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.slice_note import SliceNoteAdapter
+from picard.adapters.slice_note_adapter import SliceNoteAdapter
 
 def test_slice_note_round_trip(tmp_path):
     async def _run():

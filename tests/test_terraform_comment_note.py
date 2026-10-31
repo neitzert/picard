@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.terraform_comment_note import TerraformCommentNoteAdapter
+from picard.adapters.terraform_comment_note_adapter import TerraformCommentNoteAdapter
 
 def test_terraform_comment_note_round_trip(tmp_path):
     async def _run():

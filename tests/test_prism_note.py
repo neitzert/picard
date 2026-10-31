@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prism_note import PrismNoteAdapter
+from picard.adapters.prism_note_adapter import PrismNoteAdapter
 
 
 def test_prism_note_round_trip(tmp_path):

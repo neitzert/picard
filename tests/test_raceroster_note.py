@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.raceroster_note import RacerosterNoteAdapter
+from picard.adapters.raceroster_note_adapter import RacerosterNoteAdapter
 
 def test_raceroster_note_round_trip(tmp_path):
     async def _run():

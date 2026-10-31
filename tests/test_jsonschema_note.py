@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jsonschema_note import JsonschemaNoteAdapter
+from picard.adapters.jsonschema_note_adapter import JsonschemaNoteAdapter
 
 def test_jsonschema_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spdif_note import SpdifNoteAdapter
+from picard.adapters.spdif_note_adapter import SpdifNoteAdapter
 
 
 def test_spdif_note_round_trip(tmp_path):

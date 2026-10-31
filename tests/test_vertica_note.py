@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vertica_note import VerticaNoteAdapter
+from picard.adapters.vertica_note_adapter import VerticaNoteAdapter
 
 
 def test_vertica_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.service_fusion_note import ServiceFusionNoteAdapter
+from picard.adapters.service_fusion_note_adapter import ServiceFusionNoteAdapter
 
 
 def test_service_fusion_note_round_trip(tmp_path):

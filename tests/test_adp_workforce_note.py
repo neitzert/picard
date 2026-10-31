@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.adp_workforce_note import AdpWorkforceNoteAdapter
+from picard.adapters.adp_workforce_note_adapter import AdpWorkforceNoteAdapter
 
 
 def test_adp_workforce_note_round_trip(tmp_path):

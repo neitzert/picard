@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_dmarc_note import EmailDmarcNoteAdapter
+from picard.adapters.email_dmarc_note_adapter import EmailDmarcNoteAdapter
 
 
 def test_email_dmarc_note_round_trip(tmp_path):

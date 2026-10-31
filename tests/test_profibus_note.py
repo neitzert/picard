@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.profibus_note import ProfibusNoteAdapter
+from picard.adapters.profibus_note_adapter import ProfibusNoteAdapter
 
 
 def test_profibus_note_round_trip(tmp_path):

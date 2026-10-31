@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.croptracker_note import CroptrackerNoteAdapter
+from picard.adapters.croptracker_note_adapter import CroptrackerNoteAdapter
 
 
 def test_croptracker_note_round_trip(tmp_path):

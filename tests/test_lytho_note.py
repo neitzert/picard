@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lytho_note import LythoNoteAdapter
+from picard.adapters.lytho_note_adapter import LythoNoteAdapter
 
 
 def test_lytho_note_round_trip(tmp_path):

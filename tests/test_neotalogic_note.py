@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neotalogic_note import NeotalogicNoteAdapter
+from picard.adapters.neotalogic_note_adapter import NeotalogicNoteAdapter
 
 def test_neotalogic_note_round_trip(tmp_path):
     async def _run():

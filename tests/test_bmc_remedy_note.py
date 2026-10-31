@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.bmc_remedy_note import BmcRemedyNoteAdapter
+from picard.adapters.bmc_remedy_note_adapter import BmcRemedyNoteAdapter
 
 
 def test_bmc_remedy_note_round_trip(tmp_path):

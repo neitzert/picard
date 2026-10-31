@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sendible_note import SendibleNoteAdapter
+from picard.adapters.sendible_note_adapter import SendibleNoteAdapter
 
 
 def test_sendible_note_round_trip(tmp_path):

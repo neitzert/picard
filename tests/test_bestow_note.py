@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bestow_note import BestowNoteAdapter
+from picard.adapters.bestow_note_adapter import BestowNoteAdapter
 
 def test_bestow_note_round_trip(tmp_path):
     async def _run():

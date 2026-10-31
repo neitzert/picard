@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.intacct_note import IntacctNoteAdapter
+from picard.adapters.intacct_note_adapter import IntacctNoteAdapter
 
 
 def test_intacct_note_round_trip(tmp_path):

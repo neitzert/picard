@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.practiceq_note import PracticeqNoteAdapter
+from picard.adapters.practiceq_note_adapter import PracticeqNoteAdapter
 
 def test_practiceq_note_round_trip(tmp_path):
     async def _run():

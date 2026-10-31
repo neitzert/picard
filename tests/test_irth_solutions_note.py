@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.irth_solutions_note import IrthSolutionsNoteAdapter
+from picard.adapters.irth_solutions_note_adapter import IrthSolutionsNoteAdapter
 
 
 def test_irth_solutions_note_round_trip(tmp_path):

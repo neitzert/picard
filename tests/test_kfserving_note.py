@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kfserving_note import KfservingNoteAdapter
+from picard.adapters.kfserving_note_adapter import KfservingNoteAdapter
 
 
 def test_kfserving_note_round_trip(tmp_path):

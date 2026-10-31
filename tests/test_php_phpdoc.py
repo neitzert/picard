@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.php_phpdoc import PhpPhpdocAdapter
+from picard.adapters.php_phpdoc_adapter import PhpPhpdocAdapter
 
 
 def test_php_phpdoc_round_trip(tmp_path):

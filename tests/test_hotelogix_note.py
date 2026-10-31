@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.hotelogix_note import HotelogixNoteAdapter
+from picard.adapters.hotelogix_note_adapter import HotelogixNoteAdapter
 
 
 def test_hotelogix_note_round_trip(tmp_path):

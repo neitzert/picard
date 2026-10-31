@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tracsystems_note import TracsystemsNoteAdapter
+from picard.adapters.tracsystems_note_adapter import TracsystemsNoteAdapter
 
 
 def test_tracsystems_note_round_trip(tmp_path):

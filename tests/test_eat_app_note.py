@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eat_app_note import EatAppNoteAdapter
+from picard.adapters.eat_app_note_adapter import EatAppNoteAdapter
 
 def test_eat_app_note_round_trip(tmp_path):
     async def _run():

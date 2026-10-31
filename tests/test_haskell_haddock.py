@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.haskell_haddock import HaskellHaddockAdapter
+from picard.adapters.haskell_haddock_adapter import HaskellHaddockAdapter
 
 
 def test_haskell_haddock_round_trip(tmp_path):

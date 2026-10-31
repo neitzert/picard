@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cellprofiler_note import CellprofilerNoteAdapter
+from picard.adapters.cellprofiler_note_adapter import CellprofilerNoteAdapter
 
 
 def test_cellprofiler_note_round_trip(tmp_path):

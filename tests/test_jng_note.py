@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jng_note import JngNoteAdapter
+from picard.adapters.jng_note_adapter import JngNoteAdapter
 
 
 def test_jng_note_round_trip(tmp_path):

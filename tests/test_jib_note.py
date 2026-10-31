@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jib_note import JibNoteAdapter
+from picard.adapters.jib_note_adapter import JibNoteAdapter
 
 
 def test_jib_note_round_trip(tmp_path):

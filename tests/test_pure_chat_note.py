@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pure_chat_note import PureChatNoteAdapter
+from picard.adapters.pure_chat_note_adapter import PureChatNoteAdapter
 
 
 def test_pure_chat_note_round_trip(tmp_path):

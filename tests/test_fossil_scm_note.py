@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fossil_scm_note import FossilScmNoteAdapter
+from picard.adapters.fossil_scm_note_adapter import FossilScmNoteAdapter
 
 
 def test_fossil_scm_note_round_trip(tmp_path):

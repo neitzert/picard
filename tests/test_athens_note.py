@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.athens_note import AthensNoteAdapter
+from picard.adapters.athens_note_adapter import AthensNoteAdapter
 
 
 def test_athens_note_round_trip(tmp_path):

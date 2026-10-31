@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rave_edc_note import RaveEdcNoteAdapter
+from picard.adapters.rave_edc_note_adapter import RaveEdcNoteAdapter
 
 
 def test_rave_edc_note_round_trip(tmp_path):

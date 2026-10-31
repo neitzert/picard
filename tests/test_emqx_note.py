@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.emqx_note import EmqxNoteAdapter
+from picard.adapters.emqx_note_adapter import EmqxNoteAdapter
 
 
 def test_emqx_note_round_trip(tmp_path):

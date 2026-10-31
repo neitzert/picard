@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.intercom_support_note import IntercomSupportNoteAdapter
+from picard.adapters.intercom_support_note_adapter import IntercomSupportNoteAdapter
 
 def test_intercom_support_note_round_trip(tmp_path):
     async def _run():

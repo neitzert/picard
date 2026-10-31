@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.infisical_note import InfisicalNoteAdapter
+from picard.adapters.infisical_note_adapter import InfisicalNoteAdapter
 
 
 def test_infisical_note_round_trip(tmp_path):

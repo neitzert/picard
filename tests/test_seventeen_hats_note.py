@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.seventeen_hats_note import SeventeenHatsNoteAdapter
+from picard.adapters.seventeen_hats_note_adapter import SeventeenHatsNoteAdapter
 
 
 def test_seventeen_hats_note_round_trip(tmp_path):

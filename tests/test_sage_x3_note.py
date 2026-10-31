@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sage_x3_note import SageX3NoteAdapter
+from picard.adapters.sage_x3_note_adapter import SageX3NoteAdapter
 
 
 def test_sage_x3_note_round_trip(tmp_path):

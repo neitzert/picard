@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.estes_freight_note import EstesFreightNoteAdapter
+from picard.adapters.estes_freight_note_adapter import EstesFreightNoteAdapter
 
 
 def test_estes_freight_note_round_trip(tmp_path):

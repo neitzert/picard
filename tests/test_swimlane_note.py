@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.swimlane_note import SwimlaneNoteAdapter
+from picard.adapters.swimlane_note_adapter import SwimlaneNoteAdapter
 
 def test_swimlane_note_round_trip(tmp_path):
     async def _run():

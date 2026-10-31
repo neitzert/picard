@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.micros_pos_note import MicrosPosNoteAdapter
+from picard.adapters.micros_pos_note_adapter import MicrosPosNoteAdapter
 
 
 def test_micros_pos_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trymata_note import TrymataNoteAdapter
+from picard.adapters.trymata_note_adapter import TrymataNoteAdapter
 
 def test_trymata_note_round_trip(tmp_path):
     async def _run():

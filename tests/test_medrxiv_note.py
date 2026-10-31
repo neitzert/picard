@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.medrxiv_note import MedrxivNoteAdapter
+from picard.adapters.medrxiv_note_adapter import MedrxivNoteAdapter
 
 
 def test_medrxiv_note_round_trip(tmp_path):

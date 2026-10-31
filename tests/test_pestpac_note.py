@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pestpac_note import PestpacNoteAdapter
+from picard.adapters.pestpac_note_adapter import PestpacNoteAdapter
 
 
 def test_pestpac_note_round_trip(tmp_path):

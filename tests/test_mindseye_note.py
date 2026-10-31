@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mindseye_note import MindseyeNoteAdapter
+from picard.adapters.mindseye_note_adapter import MindseyeNoteAdapter
 
 
 def test_mindseye_note_round_trip(tmp_path):

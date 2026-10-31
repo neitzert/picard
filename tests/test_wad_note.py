@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wad_note import WadNoteAdapter
+from picard.adapters.wad_note_adapter import WadNoteAdapter
 
 
 def test_wad_note_round_trip(tmp_path):

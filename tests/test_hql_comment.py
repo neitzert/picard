@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hql_comment import HqlCommentAdapter
+from picard.adapters.hql_comment_adapter import HqlCommentAdapter
 
 def test_hql_comment_round_trip(tmp_path):
     async def _run():

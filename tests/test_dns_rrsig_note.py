@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_rrsig_note import DnsRrsigNoteAdapter
+from picard.adapters.dns_rrsig_note_adapter import DnsRrsigNoteAdapter
 
 
 def test_dns_rrsig_note_round_trip(tmp_path):

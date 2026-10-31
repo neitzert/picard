@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kubeflow_note import KubeflowNoteAdapter
+from picard.adapters.kubeflow_note_adapter import KubeflowNoteAdapter
 
 def test_kubeflow_note_round_trip(tmp_path):
     async def _run():

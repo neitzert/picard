@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.i_audit_note import IAuditNoteAdapter
+from picard.adapters.i_audit_note_adapter import IAuditNoteAdapter
 
 
 def test_i_audit_note_round_trip(tmp_path):

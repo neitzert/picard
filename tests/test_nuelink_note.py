@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nuelink_note import NuelinkNoteAdapter
+from picard.adapters.nuelink_note_adapter import NuelinkNoteAdapter
 
 
 def test_nuelink_note_round_trip(tmp_path):

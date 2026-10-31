@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.procare_note import ProcareNoteAdapter
+from picard.adapters.procare_note_adapter import ProcareNoteAdapter
 
 
 def test_procare_note_round_trip(tmp_path):

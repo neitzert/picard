@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nookal_note import NookalNoteAdapter
+from picard.adapters.nookal_note_adapter import NookalNoteAdapter
 
 
 def test_nookal_note_round_trip(tmp_path):

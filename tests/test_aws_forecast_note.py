@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_forecast_note import AwsForecastNoteAdapter
+from picard.adapters.aws_forecast_note_adapter import AwsForecastNoteAdapter
 
 def test_aws_forecast_note_round_trip(tmp_path):
     async def _run():

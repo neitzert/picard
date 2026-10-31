@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.speedline_note import SpeedlineNoteAdapter
+from picard.adapters.speedline_note_adapter import SpeedlineNoteAdapter
 
 
 def test_speedline_note_round_trip(tmp_path):

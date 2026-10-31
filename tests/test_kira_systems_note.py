@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.kira_systems_note import KiraSystemsNoteAdapter
+from picard.adapters.kira_systems_note_adapter import KiraSystemsNoteAdapter
 
 
 def test_kira_systems_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pig_latin_comment import PigLatinCommentAdapter
+from picard.adapters.pig_latin_comment_adapter import PigLatinCommentAdapter
 
 def test_pig_latin_comment_round_trip(tmp_path):
     async def _run():

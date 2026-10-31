@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.teamsnap_note import TeamsnapNoteAdapter
+from picard.adapters.teamsnap_note_adapter import TeamsnapNoteAdapter
 
 
 def test_teamsnap_note_round_trip(tmp_path):

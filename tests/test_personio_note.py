@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.personio_note import PersonioNoteAdapter
+from picard.adapters.personio_note_adapter import PersonioNoteAdapter
 
 def test_personio_note_round_trip(tmp_path):
     async def _run():

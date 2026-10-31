@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.metricool_note import MetricoolNoteAdapter
+from picard.adapters.metricool_note_adapter import MetricoolNoteAdapter
 
 
 def test_metricool_note_round_trip(tmp_path):

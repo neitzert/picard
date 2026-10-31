@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.transaction_desk_note import TransactionDeskNoteAdapter
+from picard.adapters.transaction_desk_note_adapter import TransactionDeskNoteAdapter
 
 
 def test_transaction_desk_note_round_trip(tmp_path):

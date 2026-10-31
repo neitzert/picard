@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.farmobile_note import FarmobileNoteAdapter
+from picard.adapters.farmobile_note_adapter import FarmobileNoteAdapter
 
 
 def test_farmobile_note_round_trip(tmp_path):

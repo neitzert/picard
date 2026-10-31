@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.barracuda_backup_note import BarracudaBackupNoteAdapter
+from picard.adapters.barracuda_backup_note_adapter import BarracudaBackupNoteAdapter
 
 
 def test_barracuda_backup_note_round_trip(tmp_path):

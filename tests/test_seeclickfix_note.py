@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.seeclickfix_note import SeeclickfixNoteAdapter
+from picard.adapters.seeclickfix_note_adapter import SeeclickfixNoteAdapter
 
 def test_seeclickfix_note_round_trip(tmp_path):
     async def _run():

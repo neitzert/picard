@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.macos_plist_note import MacosPlistNoteAdapter
+from picard.adapters.macos_plist_note_adapter import MacosPlistNoteAdapter
 
 def test_macos_plist_note_round_trip(tmp_path):
     async def _run():

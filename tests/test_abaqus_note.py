@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.abaqus_note import AbaqusNoteAdapter
+from picard.adapters.abaqus_note_adapter import AbaqusNoteAdapter
 
 def test_abaqus_note_round_trip(tmp_path):
     async def _run():

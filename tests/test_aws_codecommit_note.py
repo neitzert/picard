@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_codecommit_note import AwsCodecommitNoteAdapter
+from picard.adapters.aws_codecommit_note_adapter import AwsCodecommitNoteAdapter
 
 def test_aws_codecommit_note_round_trip(tmp_path):
     async def _run():

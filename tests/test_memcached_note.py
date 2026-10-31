@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.memcached_note import MemcachedNoteAdapter
+from picard.adapters.memcached_note_adapter import MemcachedNoteAdapter
 
 
 def test_memcached_note_round_trip(tmp_path):

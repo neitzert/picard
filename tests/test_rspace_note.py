@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rspace_note import RspaceNoteAdapter
+from picard.adapters.rspace_note_adapter import RspaceNoteAdapter
 
 def test_rspace_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jobboss_note import JobbossNoteAdapter
+from picard.adapters.jobboss_note_adapter import JobbossNoteAdapter
 
 
 def test_jobboss_note_round_trip(tmp_path):

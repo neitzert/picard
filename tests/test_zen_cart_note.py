@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zen_cart_note import ZenCartNoteAdapter
+from picard.adapters.zen_cart_note_adapter import ZenCartNoteAdapter
 
 
 def test_zen_cart_note_round_trip(tmp_path):

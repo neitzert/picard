@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bluejeans_note import BluejeansNoteAdapter
+from picard.adapters.bluejeans_note_adapter import BluejeansNoteAdapter
 
 def test_bluejeans_note_round_trip(tmp_path):
     async def _run():

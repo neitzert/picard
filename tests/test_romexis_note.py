@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.romexis_note import RomexisNoteAdapter
+from picard.adapters.romexis_note_adapter import RomexisNoteAdapter
 
 
 def test_romexis_note_round_trip(tmp_path):

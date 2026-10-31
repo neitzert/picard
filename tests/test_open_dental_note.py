@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.open_dental_note import OpenDentalNoteAdapter
+from picard.adapters.open_dental_note_adapter import OpenDentalNoteAdapter
 
 
 def test_open_dental_note_round_trip(tmp_path):

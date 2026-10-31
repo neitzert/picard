@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coda_note_col import CodaNoteColAdapter
+from picard.adapters.coda_note_col_adapter import CodaNoteColAdapter
 
 
 def test_coda_note_col_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.asyncapi_description import AsyncapiDescriptionAdapter
+from picard.adapters.asyncapi_description_adapter import AsyncapiDescriptionAdapter
 
 
 def test_asyncapi_description_round_trip(tmp_path):

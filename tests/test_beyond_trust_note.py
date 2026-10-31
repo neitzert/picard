@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.beyond_trust_note import BeyondTrustNoteAdapter
+from picard.adapters.beyond_trust_note_adapter import BeyondTrustNoteAdapter
 
 
 def test_beyond_trust_note_round_trip(tmp_path):

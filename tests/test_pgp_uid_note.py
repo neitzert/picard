@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pgp_uid_note import PgpUidNoteAdapter
+from picard.adapters.pgp_uid_note_adapter import PgpUidNoteAdapter
 
 
 def test_pgp_uid_note_round_trip(tmp_path):

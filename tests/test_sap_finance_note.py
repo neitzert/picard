@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sap_finance_note import SapFinanceNoteAdapter
+from picard.adapters.sap_finance_note_adapter import SapFinanceNoteAdapter
 
 
 def test_sap_finance_note_round_trip(tmp_path):

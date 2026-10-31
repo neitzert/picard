@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.docassemble_note import DocassembleNoteAdapter
+from picard.adapters.docassemble_note_adapter import DocassembleNoteAdapter
 
 def test_docassemble_note_round_trip(tmp_path):
     async def _run():

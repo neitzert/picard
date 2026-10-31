@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rocket_chat_note import RocketChatNoteAdapter
+from picard.adapters.rocket_chat_note_adapter import RocketChatNoteAdapter
 
 
 def test_rocket_chat_note_round_trip(tmp_path):

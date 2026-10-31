@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shopkeep_note import ShopkeepNoteAdapter
+from picard.adapters.shopkeep_note_adapter import ShopkeepNoteAdapter
 
 
 def test_shopkeep_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cosign_note import CosignNoteAdapter
+from picard.adapters.cosign_note_adapter import CosignNoteAdapter
 
 
 def test_cosign_note_round_trip(tmp_path):

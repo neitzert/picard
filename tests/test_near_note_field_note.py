@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.near_note_field_note import NearNoteFieldNoteAdapter
+from picard.adapters.near_note_field_note_adapter import NearNoteFieldNoteAdapter
 
 def test_near_note_field_note_round_trip(tmp_path):
     async def _run():

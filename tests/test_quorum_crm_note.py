@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.quorum_crm_note import QuorumCrmNoteAdapter
+from picard.adapters.quorum_crm_note_adapter import QuorumCrmNoteAdapter
 
 
 def test_quorum_crm_note_round_trip(tmp_path):

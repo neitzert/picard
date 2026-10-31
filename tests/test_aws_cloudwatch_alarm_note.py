@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_cloudwatch_alarm_note import AwsCloudwatchAlarmNoteAdapter
+from picard.adapters.aws_cloudwatch_alarm_note_adapter import AwsCloudwatchAlarmNoteAdapter
 
 def test_aws_cloudwatch_alarm_note_round_trip(tmp_path):
     async def _run():

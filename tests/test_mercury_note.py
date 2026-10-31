@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mercury_note import MercuryNoteAdapter
+from picard.adapters.mercury_note_adapter import MercuryNoteAdapter
 
 
 def test_mercury_note_round_trip(tmp_path):

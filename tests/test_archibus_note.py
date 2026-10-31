@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.archibus_note import ArchibusNoteAdapter
+from picard.adapters.archibus_note_adapter import ArchibusNoteAdapter
 
 def test_archibus_note_round_trip(tmp_path):
     async def _run():

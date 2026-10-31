@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.gooddata_note import GooddataNoteAdapter
+from picard.adapters.gooddata_note_adapter import GooddataNoteAdapter
 
 
 def test_gooddata_note_round_trip(tmp_path):

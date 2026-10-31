@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nchannel_note import NchannelNoteAdapter
+from picard.adapters.nchannel_note_adapter import NchannelNoteAdapter
 
 
 def test_nchannel_note_round_trip(tmp_path):

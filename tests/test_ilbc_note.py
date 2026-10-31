@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ilbc_note import IlbcNoteAdapter
+from picard.adapters.ilbc_note_adapter import IlbcNoteAdapter
 
 
 def test_ilbc_note_round_trip(tmp_path):

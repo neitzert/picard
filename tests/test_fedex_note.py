@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fedex_note import FedexNoteAdapter
+from picard.adapters.fedex_note_adapter import FedexNoteAdapter
 
 def test_fedex_note_round_trip(tmp_path):
     async def _run():

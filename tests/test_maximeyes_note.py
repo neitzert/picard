@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.maximeyes_note import MaximeyesNoteAdapter
+from picard.adapters.maximeyes_note_adapter import MaximeyesNoteAdapter
 
 
 def test_maximeyes_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weibo_note import WeiboNoteAdapter
+from picard.adapters.weibo_note_adapter import WeiboNoteAdapter
 
 
 def test_weibo_note_round_trip(tmp_path):

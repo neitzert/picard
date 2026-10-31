@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.schema_org_note import SchemaOrgNoteAdapter
+from picard.adapters.schema_org_note_adapter import SchemaOrgNoteAdapter
 
 
 def test_schema_org_note_round_trip(tmp_path):

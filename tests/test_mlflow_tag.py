@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mlflow_tag import MlflowTagAdapter
+from picard.adapters.mlflow_tag_adapter import MlflowTagAdapter
 
 
 def test_mlflow_tag_round_trip(tmp_path):

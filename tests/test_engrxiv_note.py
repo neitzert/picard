@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.engrxiv_note import EngrxivNoteAdapter
+from picard.adapters.engrxiv_note_adapter import EngrxivNoteAdapter
 
 
 def test_engrxiv_note_round_trip(tmp_path):

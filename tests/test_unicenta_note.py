@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unicenta_note import UnicentaNoteAdapter
+from picard.adapters.unicenta_note_adapter import UnicentaNoteAdapter
 
 
 def test_unicenta_note_round_trip(tmp_path):

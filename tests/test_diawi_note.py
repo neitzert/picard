@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.diawi_note import DiawiNoteAdapter
+from picard.adapters.diawi_note_adapter import DiawiNoteAdapter
 
 def test_diawi_note_round_trip(tmp_path):
     async def _run():

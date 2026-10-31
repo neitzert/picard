@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.haproxy_note import HaproxyNoteAdapter
+from picard.adapters.haproxy_note_adapter import HaproxyNoteAdapter
 
 
 def test_haproxy_note_round_trip(tmp_path):

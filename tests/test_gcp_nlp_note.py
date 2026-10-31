@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_nlp_note import GcpNlpNoteAdapter
+from picard.adapters.gcp_nlp_note_adapter import GcpNlpNoteAdapter
 
 def test_gcp_nlp_note_round_trip(tmp_path):
     async def _run():

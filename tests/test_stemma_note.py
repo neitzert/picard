@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stemma_note import StemmaNoteAdapter
+from picard.adapters.stemma_note_adapter import StemmaNoteAdapter
 
 def test_stemma_note_round_trip(tmp_path):
     async def _run():

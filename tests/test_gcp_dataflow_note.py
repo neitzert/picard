@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_dataflow_note import GcpDataflowNoteAdapter
+from picard.adapters.gcp_dataflow_note_adapter import GcpDataflowNoteAdapter
 
 def test_gcp_dataflow_note_round_trip(tmp_path):
     async def _run():

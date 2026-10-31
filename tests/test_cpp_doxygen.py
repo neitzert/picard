@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cpp_doxygen import CppDoxygenAdapter
+from picard.adapters.cpp_doxygen_adapter import CppDoxygenAdapter
 
 
 def test_cpp_doxygen_round_trip(tmp_path):

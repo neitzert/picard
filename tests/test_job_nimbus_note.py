@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.job_nimbus_note import JobNimbusNoteAdapter
+from picard.adapters.job_nimbus_note_adapter import JobNimbusNoteAdapter
 
 def test_job_nimbus_note_round_trip(tmp_path):
     async def _run():

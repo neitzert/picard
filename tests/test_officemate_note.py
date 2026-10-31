@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.officemate_note import OfficemateNoteAdapter
+from picard.adapters.officemate_note_adapter import OfficemateNoteAdapter
 
 
 def test_officemate_note_round_trip(tmp_path):

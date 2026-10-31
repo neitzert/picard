@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_speech_note import GcpSpeechNoteAdapter
+from picard.adapters.gcp_speech_note_adapter import GcpSpeechNoteAdapter
 
 def test_gcp_speech_note_round_trip(tmp_path):
     async def _run():

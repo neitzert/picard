@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.d_ddoc import DDdocAdapter
+from picard.adapters.d_ddoc_adapter import DDdocAdapter
 
 
 def test_d_ddoc_round_trip(tmp_path):

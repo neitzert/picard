@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zfs_property_note import ZfsPropertyNoteAdapter
+from picard.adapters.zfs_property_note_adapter import ZfsPropertyNoteAdapter
 
 def test_zfs_property_note_round_trip(tmp_path):
     async def _run():

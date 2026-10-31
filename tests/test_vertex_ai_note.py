@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vertex_ai_note import VertexAiNoteAdapter
+from picard.adapters.vertex_ai_note_adapter import VertexAiNoteAdapter
 
 
 def test_vertex_ai_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.polco_note import PolcoNoteAdapter
+from picard.adapters.polco_note_adapter import PolcoNoteAdapter
 
 def test_polco_note_round_trip(tmp_path):
     async def _run():

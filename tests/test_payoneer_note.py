@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.payoneer_note import PayoneerNoteAdapter
+from picard.adapters.payoneer_note_adapter import PayoneerNoteAdapter
 
 
 def test_payoneer_note_round_trip(tmp_path):

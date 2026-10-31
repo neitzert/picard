@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.apparmor_note import ApparmorNoteAdapter
+from picard.adapters.apparmor_note_adapter import ApparmorNoteAdapter
 
 def test_apparmor_note_round_trip(tmp_path):
     async def _run():

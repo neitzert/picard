@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.crashlytics_note import CrashlyticsNoteAdapter
+from picard.adapters.crashlytics_note_adapter import CrashlyticsNoteAdapter
 
 def test_crashlytics_note_round_trip(tmp_path):
     async def _run():

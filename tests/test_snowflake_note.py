@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.snowflake_note import SnowflakeNoteAdapter
+from picard.adapters.snowflake_note_adapter import SnowflakeNoteAdapter
 
 
 def test_snowflake_note_round_trip(tmp_path):

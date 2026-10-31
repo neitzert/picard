@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wireshark_note import WiresharkNoteAdapter
+from picard.adapters.wireshark_note_adapter import WiresharkNoteAdapter
 
 def test_wireshark_note_round_trip(tmp_path):
     async def _run():

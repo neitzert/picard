@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rakuten_note import RakutenNoteAdapter
+from picard.adapters.rakuten_note_adapter import RakutenNoteAdapter
 
 
 def test_rakuten_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.therabill_note import TherabillNoteAdapter
+from picard.adapters.therabill_note_adapter import TherabillNoteAdapter
 
 
 def test_therabill_note_round_trip(tmp_path):

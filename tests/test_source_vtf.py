@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.source_vtf import SourceVtfAdapter
+from picard.adapters.source_vtf_adapter import SourceVtfAdapter
 
 
 def test_source_vtf_round_trip(tmp_path):

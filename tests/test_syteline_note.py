@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.syteline_note import SytelineNoteAdapter
+from picard.adapters.syteline_note_adapter import SytelineNoteAdapter
 
 
 def test_syteline_note_round_trip(tmp_path):

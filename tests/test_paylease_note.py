@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paylease_note import PayleaseNoteAdapter
+from picard.adapters.paylease_note_adapter import PayleaseNoteAdapter
 
 
 def test_paylease_note_round_trip(tmp_path):

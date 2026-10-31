@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fortinet_note import FortinetNoteAdapter
+from picard.adapters.fortinet_note_adapter import FortinetNoteAdapter
 
 
 def test_fortinet_note_round_trip(tmp_path):

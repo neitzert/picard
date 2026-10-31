@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nb_iot_note import NbIotNoteAdapter
+from picard.adapters.nb_iot_note_adapter import NbIotNoteAdapter
 
 
 def test_nb_iot_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nuclino_note import NuclinoNoteAdapter
+from picard.adapters.nuclino_note_adapter import NuclinoNoteAdapter
 
 
 def test_nuclino_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.porch_note import PorchNoteAdapter
+from picard.adapters.porch_note_adapter import PorchNoteAdapter
 
 
 def test_porch_note_round_trip(tmp_path):

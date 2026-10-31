@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.razorsync_note import RazorsyncNoteAdapter
+from picard.adapters.razorsync_note_adapter import RazorsyncNoteAdapter
 
 
 def test_razorsync_note_round_trip(tmp_path):

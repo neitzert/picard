@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.totalchrom_note import TotalchromNoteAdapter
+from picard.adapters.totalchrom_note_adapter import TotalchromNoteAdapter
 
 
 def test_totalchrom_note_round_trip(tmp_path):

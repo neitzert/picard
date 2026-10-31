@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.servicetrade_note import ServicetradeNoteAdapter
+from picard.adapters.servicetrade_note_adapter import ServicetradeNoteAdapter
 
 
 def test_servicetrade_note_round_trip(tmp_path):

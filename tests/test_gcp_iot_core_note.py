@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_iot_core_note import GcpIotCoreNoteAdapter
+from picard.adapters.gcp_iot_core_note_adapter import GcpIotCoreNoteAdapter
 
 
 def test_gcp_iot_core_note_round_trip(tmp_path):

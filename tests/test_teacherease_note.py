@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.teacherease_note import TeachereaseNoteAdapter
+from picard.adapters.teacherease_note_adapter import TeachereaseNoteAdapter
 
 
 def test_teacherease_note_round_trip(tmp_path):

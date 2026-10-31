@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.helm_note import HelmNoteAdapter
+from picard.adapters.helm_note_adapter import HelmNoteAdapter
 
 
 def test_helm_note_round_trip(tmp_path):

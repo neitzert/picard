@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.real_green_note import RealGreenNoteAdapter
+from picard.adapters.real_green_note_adapter import RealGreenNoteAdapter
 
 
 def test_real_green_note_round_trip(tmp_path):

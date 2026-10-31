@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.naranga_note import NarangaNoteAdapter
+from picard.adapters.naranga_note_adapter import NarangaNoteAdapter
 
 def test_naranga_note_round_trip(tmp_path):
     async def _run():

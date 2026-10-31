@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thanos_note import ThanosNoteAdapter
+from picard.adapters.thanos_note_adapter import ThanosNoteAdapter
 
 
 def test_thanos_note_round_trip(tmp_path):

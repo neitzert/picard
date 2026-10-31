@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.remix_note import RemixNoteAdapter
+from picard.adapters.remix_note_adapter import RemixNoteAdapter
 
 
 def test_remix_note_round_trip(tmp_path):

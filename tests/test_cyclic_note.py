@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cyclic_note import CyclicNoteAdapter
+from picard.adapters.cyclic_note_adapter import CyclicNoteAdapter
 
 
 def test_cyclic_note_round_trip(tmp_path):

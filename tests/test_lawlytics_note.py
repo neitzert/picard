@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lawlytics_note import LawlyticsNoteAdapter
+from picard.adapters.lawlytics_note_adapter import LawlyticsNoteAdapter
 
 
 def test_lawlytics_note_round_trip(tmp_path):

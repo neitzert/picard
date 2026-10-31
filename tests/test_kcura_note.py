@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kcura_note import KcuraNoteAdapter
+from picard.adapters.kcura_note_adapter import KcuraNoteAdapter
 
 
 def test_kcura_note_round_trip(tmp_path):

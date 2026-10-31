@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vxfs_note import VxfsNoteAdapter
+from picard.adapters.vxfs_note_adapter import VxfsNoteAdapter
 
 def test_vxfs_note_round_trip(tmp_path):
     async def _run():

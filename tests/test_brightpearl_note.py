@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brightpearl_note import BrightpearlNoteAdapter
+from picard.adapters.brightpearl_note_adapter import BrightpearlNoteAdapter
 
 
 def test_brightpearl_note_round_trip(tmp_path):

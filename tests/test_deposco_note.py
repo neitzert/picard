@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deposco_note import DeposcoNoteAdapter
+from picard.adapters.deposco_note_adapter import DeposcoNoteAdapter
 
 
 def test_deposco_note_round_trip(tmp_path):

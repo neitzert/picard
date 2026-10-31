@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.amanda_note import AmandaNoteAdapter
+from picard.adapters.amanda_note_adapter import AmandaNoteAdapter
 
 
 def test_amanda_note_round_trip(tmp_path):

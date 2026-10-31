@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.runsignup_note import RunsignupNoteAdapter
+from picard.adapters.runsignup_note_adapter import RunsignupNoteAdapter
 
 def test_runsignup_note_round_trip(tmp_path):
     async def _run():

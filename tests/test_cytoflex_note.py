@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cytoflex_note import CytoflexNoteAdapter
+from picard.adapters.cytoflex_note_adapter import CytoflexNoteAdapter
 
 
 def test_cytoflex_note_round_trip(tmp_path):

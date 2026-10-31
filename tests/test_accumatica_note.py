@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.accumatica_note import AccumaticaNoteAdapter
+from picard.adapters.accumatica_note_adapter import AccumaticaNoteAdapter
 
 
 def test_accumatica_note_round_trip(tmp_path):

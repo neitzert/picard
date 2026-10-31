@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.format_portfolio_note import FormatPortfolioNoteAdapter
+from picard.adapters.format_portfolio_note_adapter import FormatPortfolioNoteAdapter
 
 
 def test_format_portfolio_note_round_trip(tmp_path):

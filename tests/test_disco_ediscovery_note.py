@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.disco_ediscovery_note import DiscoEdiscoveryNoteAdapter
+from picard.adapters.disco_ediscovery_note_adapter import DiscoEdiscoveryNoteAdapter
 
 
 def test_disco_ediscovery_note_round_trip(tmp_path):

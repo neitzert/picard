@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geojson_note import GeojsonNoteAdapter
+from picard.adapters.geojson_note_adapter import GeojsonNoteAdapter
 
 
 def test_geojson_note_round_trip(tmp_path):

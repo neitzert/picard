@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.userbit_note import UserbitNoteAdapter
+from picard.adapters.userbit_note_adapter import UserbitNoteAdapter
 
 def test_userbit_note_round_trip(tmp_path):
     async def _run():

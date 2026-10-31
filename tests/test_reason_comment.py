@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.reason_comment import ReasonCommentAdapter
+from picard.adapters.reason_comment_adapter import ReasonCommentAdapter
 
 
 def test_reason_comment_round_trip(tmp_path):

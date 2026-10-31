@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rcs_note import RcsNoteAdapter
+from picard.adapters.rcs_note_adapter import RcsNoteAdapter
 
 
 def test_rcs_note_round_trip(tmp_path):

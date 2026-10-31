@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brainspace_note import BrainspaceNoteAdapter
+from picard.adapters.brainspace_note_adapter import BrainspaceNoteAdapter
 
 
 def test_brainspace_note_round_trip(tmp_path):

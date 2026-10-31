@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.whiplash_note import WhiplashNoteAdapter
+from picard.adapters.whiplash_note_adapter import WhiplashNoteAdapter
 
 
 def test_whiplash_note_round_trip(tmp_path):

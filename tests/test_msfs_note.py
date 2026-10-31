@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.msfs_note import MsfsNoteAdapter
+from picard.adapters.msfs_note_adapter import MsfsNoteAdapter
 
 def test_msfs_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.statuspage_note import StatuspageNoteAdapter
+from picard.adapters.statuspage_note_adapter import StatuspageNoteAdapter
 
 def test_statuspage_note_round_trip(tmp_path):
     async def _run():

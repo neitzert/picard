@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.precoro_note import PrecoroNoteAdapter
+from picard.adapters.precoro_note_adapter import PrecoroNoteAdapter
 
 
 def test_precoro_note_round_trip(tmp_path):

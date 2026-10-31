@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pk3_description import Pk3DescriptionAdapter
+from picard.adapters.pk3_description_adapter import Pk3DescriptionAdapter
 
 
 def test_pk3_description_round_trip(tmp_path):

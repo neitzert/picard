@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sap_fi_note import SapFiNoteAdapter
+from picard.adapters.sap_fi_note_adapter import SapFiNoteAdapter
 
 def test_sap_fi_note_round_trip(tmp_path):
     async def _run():

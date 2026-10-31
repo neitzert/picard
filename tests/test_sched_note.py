@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sched_note import SchedNoteAdapter
+from picard.adapters.sched_note_adapter import SchedNoteAdapter
 
 def test_sched_note_round_trip(tmp_path):
     async def _run():

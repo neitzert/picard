@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.sap_crm_note import SapCrmNoteAdapter
+from picard.adapters.sap_crm_note_adapter import SapCrmNoteAdapter
 
 
 def test_sap_crm_note_round_trip(tmp_path):

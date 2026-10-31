@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webex_message_note import WebexMessageNoteAdapter
+from picard.adapters.webex_message_note_adapter import WebexMessageNoteAdapter
 
 
 def test_webex_message_note_round_trip(tmp_path):

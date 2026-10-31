@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ezyvet_note import EzyvetNoteAdapter
+from picard.adapters.ezyvet_note_adapter import EzyvetNoteAdapter
 
 
 def test_ezyvet_note_round_trip(tmp_path):

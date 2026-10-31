@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sword_health_note import SwordHealthNoteAdapter
+from picard.adapters.sword_health_note_adapter import SwordHealthNoteAdapter
 
 
 def test_sword_health_note_round_trip(tmp_path):

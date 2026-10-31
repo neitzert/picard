@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fieldpulse_note import FieldpulseNoteAdapter
+from picard.adapters.fieldpulse_note_adapter import FieldpulseNoteAdapter
 
 
 def test_fieldpulse_note_round_trip(tmp_path):

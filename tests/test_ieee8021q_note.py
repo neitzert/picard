@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ieee8021q_note import Ieee8021qNoteAdapter
+from picard.adapters.ieee8021q_note_adapter import Ieee8021qNoteAdapter
 
 
 def test_ieee8021q_note_round_trip(tmp_path):

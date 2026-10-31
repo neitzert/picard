@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.upfluence_note import UpfluenceNoteAdapter
+from picard.adapters.upfluence_note_adapter import UpfluenceNoteAdapter
 
 def test_upfluence_note_round_trip(tmp_path):
     async def _run():

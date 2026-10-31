@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.babbel_note import BabbelNoteAdapter
+from picard.adapters.babbel_note_adapter import BabbelNoteAdapter
 
 def test_babbel_note_round_trip(tmp_path):
     async def _run():

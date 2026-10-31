@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.macos_launchd_note import MacosLaunchdNoteAdapter
+from picard.adapters.macos_launchd_note_adapter import MacosLaunchdNoteAdapter
 
 def test_macos_launchd_note_round_trip(tmp_path):
     async def _run():

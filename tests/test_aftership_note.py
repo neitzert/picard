@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aftership_note import AftershipNoteAdapter
+from picard.adapters.aftership_note_adapter import AftershipNoteAdapter
 
 def test_aftership_note_round_trip(tmp_path):
     async def _run():

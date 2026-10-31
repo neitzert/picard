@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webgility_note import WebgilityNoteAdapter
+from picard.adapters.webgility_note_adapter import WebgilityNoteAdapter
 
 
 def test_webgility_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.postnl_note import PostnlNoteAdapter
+from picard.adapters.postnl_note_adapter import PostnlNoteAdapter
 
 def test_postnl_note_round_trip(tmp_path):
     async def _run():

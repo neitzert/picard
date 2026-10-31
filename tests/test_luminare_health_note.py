@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.luminare_health_note import LuminareHealthNoteAdapter
+from picard.adapters.luminare_health_note_adapter import LuminareHealthNoteAdapter
 
 
 def test_luminare_health_note_round_trip(tmp_path):

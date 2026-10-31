@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.windows_event_log_note import WindowsEventLogNoteAdapter
+from picard.adapters.windows_event_log_note_adapter import WindowsEventLogNoteAdapter
 
 def test_windows_event_log_note_round_trip(tmp_path):
     async def _run():

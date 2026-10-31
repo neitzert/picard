@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blender_vsq_note import BlenderVsqNoteAdapter
+from picard.adapters.blender_vsq_note_adapter import BlenderVsqNoteAdapter
 
 
 def test_blender_vsq_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dude_solutions_note import DudeSolutionsNoteAdapter
+from picard.adapters.dude_solutions_note_adapter import DudeSolutionsNoteAdapter
 
 def test_dude_solutions_note_round_trip(tmp_path):
     async def _run():

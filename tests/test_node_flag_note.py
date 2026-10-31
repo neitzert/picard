@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.node_flag_note import NodeFlagNoteAdapter
+from picard.adapters.node_flag_note_adapter import NodeFlagNoteAdapter
 
 def test_node_flag_note_round_trip(tmp_path):
     async def _run():

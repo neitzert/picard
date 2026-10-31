@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webpt_note import WebptNoteAdapter
+from picard.adapters.webpt_note_adapter import WebptNoteAdapter
 
 
 def test_webpt_note_round_trip(tmp_path):

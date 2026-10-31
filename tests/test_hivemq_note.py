@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hivemq_note import HivemqNoteAdapter
+from picard.adapters.hivemq_note_adapter import HivemqNoteAdapter
 
 
 def test_hivemq_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ton_comment_note import TonCommentNoteAdapter
+from picard.adapters.ton_comment_note_adapter import TonCommentNoteAdapter
 
 def test_ton_comment_note_round_trip(tmp_path):
     async def _run():

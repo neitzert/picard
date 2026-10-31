@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gre_note import GreNoteAdapter
+from picard.adapters.gre_note_adapter import GreNoteAdapter
 
 
 def test_gre_note_round_trip(tmp_path):

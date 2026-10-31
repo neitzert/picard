@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cgr_note import CgrNoteAdapter
+from picard.adapters.cgr_note_adapter import CgrNoteAdapter
 
 
 def test_cgr_note_round_trip(tmp_path):

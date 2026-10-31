@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.google_workspace_note import GoogleWorkspaceNoteAdapter
+from picard.adapters.google_workspace_note_adapter import GoogleWorkspaceNoteAdapter
 
 def test_google_workspace_note_round_trip(tmp_path):
     async def _run():

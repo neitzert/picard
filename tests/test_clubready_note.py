@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.clubready_note import ClubreadyNoteAdapter
+from picard.adapters.clubready_note_adapter import ClubreadyNoteAdapter
 
 
 def test_clubready_note_round_trip(tmp_path):

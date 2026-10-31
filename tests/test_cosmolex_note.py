@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.cosmolex_note import CosmolexNoteAdapter
+from picard.adapters.cosmolex_note_adapter import CosmolexNoteAdapter
 
 
 def test_cosmolex_note_round_trip(tmp_path):

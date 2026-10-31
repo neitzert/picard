@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vertafore_note import VertaforeNoteAdapter
+from picard.adapters.vertafore_note_adapter import VertaforeNoteAdapter
 
 
 def test_vertafore_note_round_trip(tmp_path):

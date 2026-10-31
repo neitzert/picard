@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.perl_pod import PerlPodAdapter
+from picard.adapters.perl_pod_adapter import PerlPodAdapter
 
 
 def test_perl_pod_round_trip(tmp_path):

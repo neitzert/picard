@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pushbullet_note import PushbulletNoteAdapter
+from picard.adapters.pushbullet_note_adapter import PushbulletNoteAdapter
 
 
 def test_pushbullet_note_round_trip(tmp_path):

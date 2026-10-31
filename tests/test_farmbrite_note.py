@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.farmbrite_note import FarmbriteNoteAdapter
+from picard.adapters.farmbrite_note_adapter import FarmbriteNoteAdapter
 
 
 def test_farmbrite_note_round_trip(tmp_path):

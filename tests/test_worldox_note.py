@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.worldox_note import WorldoxNoteAdapter
+from picard.adapters.worldox_note_adapter import WorldoxNoteAdapter
 
 
 def test_worldox_note_round_trip(tmp_path):

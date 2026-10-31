@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dokuwiki_note import DokuwikiNoteAdapter
+from picard.adapters.dokuwiki_note_adapter import DokuwikiNoteAdapter
 
 def test_dokuwiki_note_round_trip(tmp_path):
     async def _run():

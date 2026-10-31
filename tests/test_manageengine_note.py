@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.manageengine_note import ManageengineNoteAdapter
+from picard.adapters.manageengine_note_adapter import ManageengineNoteAdapter
 
 
 def test_manageengine_note_round_trip(tmp_path):

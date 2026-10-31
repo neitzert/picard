@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gitea_note_field import GiteaNoteFieldAdapter
+from picard.adapters.gitea_note_field_adapter import GiteaNoteFieldAdapter
 
 
 def test_gitea_note_field_round_trip(tmp_path):

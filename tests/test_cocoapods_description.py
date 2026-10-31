@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cocoapods_description import CocoapodsDescriptionAdapter
+from picard.adapters.cocoapods_description_adapter import CocoapodsDescriptionAdapter
 
 
 def test_cocoapods_description_round_trip(tmp_path):

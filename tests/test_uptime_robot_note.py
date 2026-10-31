@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.uptime_robot_note import UptimeRobotNoteAdapter
+from picard.adapters.uptime_robot_note_adapter import UptimeRobotNoteAdapter
 
 def test_uptime_robot_note_round_trip(tmp_path):
     async def _run():

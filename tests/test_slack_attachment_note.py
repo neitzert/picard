@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.slack_attachment_note import SlackAttachmentNoteAdapter
+from picard.adapters.slack_attachment_note_adapter import SlackAttachmentNoteAdapter
 
 
 def test_slack_attachment_note_round_trip(tmp_path):

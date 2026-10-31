@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jwe_header_note import JweHeaderNoteAdapter
+from picard.adapters.jwe_header_note_adapter import JweHeaderNoteAdapter
 
 
 def test_jwe_header_note_round_trip(tmp_path):

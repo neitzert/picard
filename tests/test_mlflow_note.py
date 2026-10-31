@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mlflow_note import MlflowNoteAdapter
+from picard.adapters.mlflow_note_adapter import MlflowNoteAdapter
 
 def test_mlflow_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scala_sbt_note import ScalaSbtNoteAdapter
+from picard.adapters.scala_sbt_note_adapter import ScalaSbtNoteAdapter
 
 def test_scala_sbt_note_round_trip(tmp_path):
     async def _run():

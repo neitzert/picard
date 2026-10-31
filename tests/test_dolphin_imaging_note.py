@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dolphin_imaging_note import DolphinImagingNoteAdapter
+from picard.adapters.dolphin_imaging_note_adapter import DolphinImagingNoteAdapter
 
 
 def test_dolphin_imaging_note_round_trip(tmp_path):

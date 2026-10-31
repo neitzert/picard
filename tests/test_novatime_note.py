@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.novatime_note import NovatimeNoteAdapter
+from picard.adapters.novatime_note_adapter import NovatimeNoteAdapter
 
 
 def test_novatime_note_round_trip(tmp_path):

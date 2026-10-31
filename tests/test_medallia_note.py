@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.medallia_note import MedalliaNoteAdapter
+from picard.adapters.medallia_note_adapter import MedalliaNoteAdapter
 
 
 def test_medallia_note_round_trip(tmp_path):

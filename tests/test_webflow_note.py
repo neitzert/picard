@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webflow_note import WebflowNoteAdapter
+from picard.adapters.webflow_note_adapter import WebflowNoteAdapter
 
 
 def test_webflow_note_round_trip(tmp_path):

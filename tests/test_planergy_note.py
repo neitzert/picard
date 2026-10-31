@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.planergy_note import PlanergyNoteAdapter
+from picard.adapters.planergy_note_adapter import PlanergyNoteAdapter
 
 
 def test_planergy_note_round_trip(tmp_path):

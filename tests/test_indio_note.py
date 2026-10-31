@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.indio_note import IndioNoteAdapter
+from picard.adapters.indio_note_adapter import IndioNoteAdapter
 
 
 def test_indio_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.manheim_note import ManheimNoteAdapter
+from picard.adapters.manheim_note_adapter import ManheimNoteAdapter
 
 def test_manheim_note_round_trip(tmp_path):
     async def _run():

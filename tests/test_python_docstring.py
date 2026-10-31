@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.python_docstring import PythonDocstringAdapter
+from picard.adapters.python_docstring_adapter import PythonDocstringAdapter
 
 
 def test_python_docstring_round_trip(tmp_path):

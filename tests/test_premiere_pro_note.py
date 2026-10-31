@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.premiere_pro_note import PremiereProNoteAdapter
+from picard.adapters.premiere_pro_note_adapter import PremiereProNoteAdapter
 
 
 def test_premiere_pro_note_round_trip(tmp_path):

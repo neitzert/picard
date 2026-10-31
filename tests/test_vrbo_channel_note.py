@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vrbo_channel_note import VrboChannelNoteAdapter
+from picard.adapters.vrbo_channel_note_adapter import VrboChannelNoteAdapter
 
 
 def test_vrbo_channel_note_round_trip(tmp_path):

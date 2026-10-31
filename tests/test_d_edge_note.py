@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.d_edge_note import DEdgeNoteAdapter
+from picard.adapters.d_edge_note_adapter import DEdgeNoteAdapter
 
 
 def test_d_edge_note_round_trip(tmp_path):

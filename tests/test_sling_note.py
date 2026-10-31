@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sling_note import SlingNoteAdapter
+from picard.adapters.sling_note_adapter import SlingNoteAdapter
 
 def test_sling_note_round_trip(tmp_path):
     async def _run():

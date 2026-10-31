@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openresto_note import OpenrestoNoteAdapter
+from picard.adapters.openresto_note_adapter import OpenrestoNoteAdapter
 
 def test_openresto_note_round_trip(tmp_path):
     async def _run():

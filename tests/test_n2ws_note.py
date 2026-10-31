@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.n2ws_note import N2wsNoteAdapter
+from picard.adapters.n2ws_note_adapter import N2wsNoteAdapter
 
 
 def test_n2ws_note_round_trip(tmp_path):

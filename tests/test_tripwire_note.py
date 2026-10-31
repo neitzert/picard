@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tripwire_note import TripwireNoteAdapter
+from picard.adapters.tripwire_note_adapter import TripwireNoteAdapter
 
 def test_tripwire_note_round_trip(tmp_path):
     async def _run():

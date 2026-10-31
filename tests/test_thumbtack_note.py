@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thumbtack_note import ThumbtackNoteAdapter
+from picard.adapters.thumbtack_note_adapter import ThumbtackNoteAdapter
 
 
 def test_thumbtack_note_round_trip(tmp_path):

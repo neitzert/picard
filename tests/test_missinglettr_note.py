@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.missinglettr_note import MissinglettrNoteAdapter
+from picard.adapters.missinglettr_note_adapter import MissinglettrNoteAdapter
 
 
 def test_missinglettr_note_round_trip(tmp_path):

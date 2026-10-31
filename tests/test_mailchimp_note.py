@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mailchimp_note import MailchimpNoteAdapter
+from picard.adapters.mailchimp_note_adapter import MailchimpNoteAdapter
 
 
 def test_mailchimp_note_round_trip(tmp_path):

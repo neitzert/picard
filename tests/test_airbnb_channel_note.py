@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.airbnb_channel_note import AirbnbChannelNoteAdapter
+from picard.adapters.airbnb_channel_note_adapter import AirbnbChannelNoteAdapter
 
 
 def test_airbnb_channel_note_round_trip(tmp_path):

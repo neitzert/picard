@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.preqin_note import PreqinNoteAdapter
+from picard.adapters.preqin_note_adapter import PreqinNoteAdapter
 
 def test_preqin_note_round_trip(tmp_path):
     async def _run():

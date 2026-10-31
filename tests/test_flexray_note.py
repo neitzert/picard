@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flexray_note import FlexrayNoteAdapter
+from picard.adapters.flexray_note_adapter import FlexrayNoteAdapter
 
 
 def test_flexray_note_round_trip(tmp_path):

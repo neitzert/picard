@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nix_flake_note import NixFlakeNoteAdapter
+from picard.adapters.nix_flake_note_adapter import NixFlakeNoteAdapter
 
 
 def test_nix_flake_note_round_trip(tmp_path):

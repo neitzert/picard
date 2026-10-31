@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lawpay_note import LawpayNoteAdapter
+from picard.adapters.lawpay_note_adapter import LawpayNoteAdapter
 
 def test_lawpay_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opnsense_note import OpnsenseNoteAdapter
+from picard.adapters.opnsense_note_adapter import OpnsenseNoteAdapter
 
 
 def test_opnsense_note_round_trip(tmp_path):

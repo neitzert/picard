@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.purchasing_insight_note import PurchasingInsightNoteAdapter
+from picard.adapters.purchasing_insight_note_adapter import PurchasingInsightNoteAdapter
 
 
 def test_purchasing_insight_note_round_trip(tmp_path):

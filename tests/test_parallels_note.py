@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.parallels_note import ParallelsNoteAdapter
+from picard.adapters.parallels_note_adapter import ParallelsNoteAdapter
 
 def test_parallels_note_round_trip(tmp_path):
     async def _run():

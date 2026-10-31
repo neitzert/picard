@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.parentreach_note import ParentreachNoteAdapter
+from picard.adapters.parentreach_note_adapter import ParentreachNoteAdapter
 
 
 def test_parentreach_note_round_trip(tmp_path):

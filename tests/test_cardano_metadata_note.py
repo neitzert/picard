@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cardano_metadata_note import CardanoMetadataNoteAdapter
+from picard.adapters.cardano_metadata_note_adapter import CardanoMetadataNoteAdapter
 
 
 def test_cardano_metadata_note_round_trip(tmp_path):

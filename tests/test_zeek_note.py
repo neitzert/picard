@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zeek_note import ZeekNoteAdapter
+from picard.adapters.zeek_note_adapter import ZeekNoteAdapter
 
 def test_zeek_note_round_trip(tmp_path):
     async def _run():

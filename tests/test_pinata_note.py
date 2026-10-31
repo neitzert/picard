@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pinata_note import PinataNoteAdapter
+from picard.adapters.pinata_note_adapter import PinataNoteAdapter
 
 
 def test_pinata_note_round_trip(tmp_path):

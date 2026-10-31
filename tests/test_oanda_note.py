@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oanda_note import OandaNoteAdapter
+from picard.adapters.oanda_note_adapter import OandaNoteAdapter
 
 def test_oanda_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.worldspan_note import WorldspanNoteAdapter
+from picard.adapters.worldspan_note_adapter import WorldspanNoteAdapter
 
 
 def test_worldspan_note_round_trip(tmp_path):

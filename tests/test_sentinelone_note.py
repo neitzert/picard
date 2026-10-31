@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sentinelone_note import SentineloneNoteAdapter
+from picard.adapters.sentinelone_note_adapter import SentineloneNoteAdapter
 
 
 def test_sentinelone_note_round_trip(tmp_path):

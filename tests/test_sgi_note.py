@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sgi_note import SgiNoteAdapter
+from picard.adapters.sgi_note_adapter import SgiNoteAdapter
 
 
 def test_sgi_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_uri_note import DnsUriNoteAdapter
+from picard.adapters.dns_uri_note_adapter import DnsUriNoteAdapter
 
 
 def test_dns_uri_note_round_trip(tmp_path):

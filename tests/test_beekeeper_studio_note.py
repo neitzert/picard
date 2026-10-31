@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.beekeeper_studio_note import BeekeeperStudioNoteAdapter
+from picard.adapters.beekeeper_studio_note_adapter import BeekeeperStudioNoteAdapter
 
 def test_beekeeper_studio_note_round_trip(tmp_path):
     async def _run():

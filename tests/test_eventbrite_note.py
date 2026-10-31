@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eventbrite_note import EventbriteNoteAdapter
+from picard.adapters.eventbrite_note_adapter import EventbriteNoteAdapter
 
 def test_eventbrite_note_round_trip(tmp_path):
     async def _run():

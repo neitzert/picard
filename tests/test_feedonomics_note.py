@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.feedonomics_note import FeedonomicsNoteAdapter
+from picard.adapters.feedonomics_note_adapter import FeedonomicsNoteAdapter
 
 
 def test_feedonomics_note_round_trip(tmp_path):

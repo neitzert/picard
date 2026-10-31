@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ethercat_note import EthercatNoteAdapter
+from picard.adapters.ethercat_note_adapter import EthercatNoteAdapter
 
 
 def test_ethercat_note_round_trip(tmp_path):

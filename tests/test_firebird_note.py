@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.firebird_note import FirebirdNoteAdapter
+from picard.adapters.firebird_note_adapter import FirebirdNoteAdapter
 
 
 def test_firebird_note_round_trip(tmp_path):

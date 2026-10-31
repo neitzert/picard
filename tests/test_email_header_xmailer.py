@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_header_xmailer import EmailHeaderXmailerAdapter
+from picard.adapters.email_header_xmailer_adapter import EmailHeaderXmailerAdapter
 
 
 def test_email_header_xmailer_round_trip(tmp_path):

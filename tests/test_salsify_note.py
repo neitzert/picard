@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salsify_note import SalsifyNoteAdapter
+from picard.adapters.salsify_note_adapter import SalsifyNoteAdapter
 
 def test_salsify_note_round_trip(tmp_path):
     async def _run():

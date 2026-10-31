@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.memberclicks_note import MemberclicksNoteAdapter
+from picard.adapters.memberclicks_note_adapter import MemberclicksNoteAdapter
 
 
 def test_memberclicks_note_round_trip(tmp_path):

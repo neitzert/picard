@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.rentec_direct_note import RentecDirectNoteAdapter
+from picard.adapters.rentec_direct_note_adapter import RentecDirectNoteAdapter
 
 
 def test_rentec_direct_note_round_trip(tmp_path):

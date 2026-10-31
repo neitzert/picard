@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xen_note import XenNoteAdapter
+from picard.adapters.xen_note_adapter import XenNoteAdapter
 
 def test_xen_note_round_trip(tmp_path):
     async def _run():

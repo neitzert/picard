@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.refinery_cms_note import RefineryCmsNoteAdapter
+from picard.adapters.refinery_cms_note_adapter import RefineryCmsNoteAdapter
 
 def test_refinery_cms_note_round_trip(tmp_path):
     async def _run():

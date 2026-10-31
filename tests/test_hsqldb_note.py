@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hsqldb_note import HsqldbNoteAdapter
+from picard.adapters.hsqldb_note_adapter import HsqldbNoteAdapter
 
 
 def test_hsqldb_note_round_trip(tmp_path):

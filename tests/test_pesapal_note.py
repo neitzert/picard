@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pesapal_note import PesapalNoteAdapter
+from picard.adapters.pesapal_note_adapter import PesapalNoteAdapter
 
 def test_pesapal_note_round_trip(tmp_path):
     async def _run():

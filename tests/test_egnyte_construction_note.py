@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.egnyte_construction_note import EgnyteConstructionNoteAdapter
+from picard.adapters.egnyte_construction_note_adapter import EgnyteConstructionNoteAdapter
 
 def test_egnyte_construction_note_round_trip(tmp_path):
     async def _run():

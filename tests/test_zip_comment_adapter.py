@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from picard.adapters.zip_comment import ZipCommentAdapter
+from picard.adapters.zip_comment_adapter import ZipCommentAdapter
 from picard.adapters.base import StoredChunkRef
 
 

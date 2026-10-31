@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dcs_world_note import DcsWorldNoteAdapter
+from picard.adapters.dcs_world_note_adapter import DcsWorldNoteAdapter
 
 def test_dcs_world_note_round_trip(tmp_path):
     async def _run():

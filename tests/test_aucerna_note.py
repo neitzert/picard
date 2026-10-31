@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aucerna_note import AucernaNoteAdapter
+from picard.adapters.aucerna_note_adapter import AucernaNoteAdapter
 
 
 def test_aucerna_note_round_trip(tmp_path):

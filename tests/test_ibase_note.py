@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ibase_note import IbaseNoteAdapter
+from picard.adapters.ibase_note_adapter import IbaseNoteAdapter
 
 
 def test_ibase_note_round_trip(tmp_path):

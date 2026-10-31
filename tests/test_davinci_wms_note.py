@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.davinci_wms_note import DavinciWmsNoteAdapter
+from picard.adapters.davinci_wms_note_adapter import DavinciWmsNoteAdapter
 
 
 def test_davinci_wms_note_round_trip(tmp_path):

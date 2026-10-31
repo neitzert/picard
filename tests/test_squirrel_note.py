@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.squirrel_note import SquirrelNoteAdapter
+from picard.adapters.squirrel_note_adapter import SquirrelNoteAdapter
 
 
 def test_squirrel_note_round_trip(tmp_path):

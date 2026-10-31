@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.minikube_note import MinikubeNoteAdapter
+from picard.adapters.minikube_note_adapter import MinikubeNoteAdapter
 
 
 def test_minikube_note_round_trip(tmp_path):

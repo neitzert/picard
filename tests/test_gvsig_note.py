@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gvsig_note import GvsigNoteAdapter
+from picard.adapters.gvsig_note_adapter import GvsigNoteAdapter
 
 
 def test_gvsig_note_round_trip(tmp_path):

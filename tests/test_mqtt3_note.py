@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mqtt3_note import Mqtt3NoteAdapter
+from picard.adapters.mqtt3_note_adapter import Mqtt3NoteAdapter
 
 def test_mqtt3_note_round_trip(tmp_path):
     async def _run():

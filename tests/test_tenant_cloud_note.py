@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.tenant_cloud_note import TenantCloudNoteAdapter
+from picard.adapters.tenant_cloud_note_adapter import TenantCloudNoteAdapter
 
 
 def test_tenant_cloud_note_round_trip(tmp_path):

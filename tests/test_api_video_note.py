@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.api_video_note import ApiVideoNoteAdapter
+from picard.adapters.api_video_note_adapter import ApiVideoNoteAdapter
 
 
 def test_api_video_note_round_trip(tmp_path):

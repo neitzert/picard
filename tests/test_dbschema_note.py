@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dbschema_note import DbschemaNoteAdapter
+from picard.adapters.dbschema_note_adapter import DbschemaNoteAdapter
 
 def test_dbschema_note_round_trip(tmp_path):
     async def _run():

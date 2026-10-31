@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.zen_planner_note import ZenPlannerNoteAdapter
+from picard.adapters.zen_planner_note_adapter import ZenPlannerNoteAdapter
 
 
 def test_zen_planner_note_round_trip(tmp_path):

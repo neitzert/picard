@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fillout_note import FilloutNoteAdapter
+from picard.adapters.fillout_note_adapter import FilloutNoteAdapter
 
 
 def test_fillout_note_round_trip(tmp_path):

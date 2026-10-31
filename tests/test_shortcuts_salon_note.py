@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shortcuts_salon_note import ShortcutsSalonNoteAdapter
+from picard.adapters.shortcuts_salon_note_adapter import ShortcutsSalonNoteAdapter
 
 
 def test_shortcuts_salon_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cognito_forms_note import CognitoFormsNoteAdapter
+from picard.adapters.cognito_forms_note_adapter import CognitoFormsNoteAdapter
 
 
 def test_cognito_forms_note_round_trip(tmp_path):

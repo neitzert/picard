@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ptx_note import PtxNoteAdapter
+from picard.adapters.ptx_note_adapter import PtxNoteAdapter
 
 
 def test_ptx_note_round_trip(tmp_path):

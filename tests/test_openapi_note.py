@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openapi_note import OpenapiNoteAdapter
+from picard.adapters.openapi_note_adapter import OpenapiNoteAdapter
 
 def test_openapi_note_round_trip(tmp_path):
     async def _run():

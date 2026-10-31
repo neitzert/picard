@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arrow_meta_note import ArrowMetaNoteAdapter
+from picard.adapters.arrow_meta_note_adapter import ArrowMetaNoteAdapter
 
 def test_arrow_meta_note_round_trip(tmp_path):
     async def _run():

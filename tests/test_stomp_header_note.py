@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stomp_header_note import StompHeaderNoteAdapter
+from picard.adapters.stomp_header_note_adapter import StompHeaderNoteAdapter
 
 def test_stomp_header_note_round_trip(tmp_path):
     async def _run():

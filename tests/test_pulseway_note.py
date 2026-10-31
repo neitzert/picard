@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pulseway_note import PulsewayNoteAdapter
+from picard.adapters.pulseway_note_adapter import PulsewayNoteAdapter
 
 def test_pulseway_note_round_trip(tmp_path):
     async def _run():

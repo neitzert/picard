@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paradox_note import ParadoxNoteAdapter
+from picard.adapters.paradox_note_adapter import ParadoxNoteAdapter
 
 
 def test_paradox_note_round_trip(tmp_path):

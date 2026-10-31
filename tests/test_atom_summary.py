@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.atom_summary import AtomSummaryAdapter
+from picard.adapters.atom_summary_adapter import AtomSummaryAdapter
 
 
 def test_atom_summary_round_trip(tmp_path):

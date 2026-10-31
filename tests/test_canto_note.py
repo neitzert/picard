@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.canto_note import CantoNoteAdapter
+from picard.adapters.canto_note_adapter import CantoNoteAdapter
 
 
 def test_canto_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vernemq_note import VernemqNoteAdapter
+from picard.adapters.vernemq_note_adapter import VernemqNoteAdapter
 
 
 def test_vernemq_note_round_trip(tmp_path):

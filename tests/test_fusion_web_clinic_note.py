@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fusion_web_clinic_note import FusionWebClinicNoteAdapter
+from picard.adapters.fusion_web_clinic_note_adapter import FusionWebClinicNoteAdapter
 
 
 def test_fusion_web_clinic_note_round_trip(tmp_path):

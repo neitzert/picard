@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hightower_note import HightowerNoteAdapter
+from picard.adapters.hightower_note_adapter import HightowerNoteAdapter
 
 
 def test_hightower_note_round_trip(tmp_path):

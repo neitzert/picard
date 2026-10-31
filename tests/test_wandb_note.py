@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wandb_note import WandbNoteAdapter
+from picard.adapters.wandb_note_adapter import WandbNoteAdapter
 
 
 def test_wandb_note_round_trip(tmp_path):

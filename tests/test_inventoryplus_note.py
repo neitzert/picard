@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.inventoryplus_note import InventoryplusNoteAdapter
+from picard.adapters.inventoryplus_note_adapter import InventoryplusNoteAdapter
 
 def test_inventoryplus_note_round_trip(tmp_path):
     async def _run():

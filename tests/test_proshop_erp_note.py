@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.proshop_erp_note import ProshopErpNoteAdapter
+from picard.adapters.proshop_erp_note_adapter import ProshopErpNoteAdapter
 
 
 def test_proshop_erp_note_round_trip(tmp_path):

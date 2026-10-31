@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.alloy_note import AlloyNoteAdapter
+from picard.adapters.alloy_note_adapter import AlloyNoteAdapter
 
 
 def test_alloy_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sortly_note import SortlyNoteAdapter
+from picard.adapters.sortly_note_adapter import SortlyNoteAdapter
 
 
 def test_sortly_note_round_trip(tmp_path):

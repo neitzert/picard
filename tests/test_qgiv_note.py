@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qgiv_note import QgivNoteAdapter
+from picard.adapters.qgiv_note_adapter import QgivNoteAdapter
 
 
 def test_qgiv_note_round_trip(tmp_path):

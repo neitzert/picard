@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_media_note import AzureMediaNoteAdapter
+from picard.adapters.azure_media_note_adapter import AzureMediaNoteAdapter
 
 
 def test_azure_media_note_round_trip(tmp_path):

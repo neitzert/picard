@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.serviceminder_note import ServiceminderNoteAdapter
+from picard.adapters.serviceminder_note_adapter import ServiceminderNoteAdapter
 
 
 def test_serviceminder_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kindful_note import KindfulNoteAdapter
+from picard.adapters.kindful_note_adapter import KindfulNoteAdapter
 
 
 def test_kindful_note_round_trip(tmp_path):

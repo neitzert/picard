@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gltf_note import GltfNoteAdapter
+from picard.adapters.gltf_note_adapter import GltfNoteAdapter
 
 
 def test_gltf_note_round_trip(tmp_path):

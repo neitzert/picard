@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bitwarden_note import BitwardenNoteAdapter
+from picard.adapters.bitwarden_note_adapter import BitwardenNoteAdapter
 
 
 def test_bitwarden_note_round_trip(tmp_path):

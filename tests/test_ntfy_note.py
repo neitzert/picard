@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ntfy_note import NtfyNoteAdapter
+from picard.adapters.ntfy_note_adapter import NtfyNoteAdapter
 
 
 def test_ntfy_note_round_trip(tmp_path):

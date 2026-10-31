@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.go_doc_comment import GoDocCommentAdapter
+from picard.adapters.go_doc_comment_adapter import GoDocCommentAdapter
 
 
 def test_go_doc_comment_round_trip(tmp_path):

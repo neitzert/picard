@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shake_note import ShakeNoteAdapter
+from picard.adapters.shake_note_adapter import ShakeNoteAdapter
 
 def test_shake_note_round_trip(tmp_path):
     async def _run():

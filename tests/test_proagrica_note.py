@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.proagrica_note import ProagricaNoteAdapter
+from picard.adapters.proagrica_note_adapter import ProagricaNoteAdapter
 
 
 def test_proagrica_note_round_trip(tmp_path):

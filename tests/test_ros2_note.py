@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ros2_note import Ros2NoteAdapter
+from picard.adapters.ros2_note_adapter import Ros2NoteAdapter
 
 def test_ros2_note_round_trip(tmp_path):
     async def _run():

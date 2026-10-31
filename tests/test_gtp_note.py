@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gtp_note import GtpNoteAdapter
+from picard.adapters.gtp_note_adapter import GtpNoteAdapter
 
 
 def test_gtp_note_round_trip(tmp_path):

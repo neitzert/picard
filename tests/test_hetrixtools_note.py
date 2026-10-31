@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hetrixtools_note import HetrixtoolsNoteAdapter
+from picard.adapters.hetrixtools_note_adapter import HetrixtoolsNoteAdapter
 
 def test_hetrixtools_note_round_trip(tmp_path):
     async def _run():

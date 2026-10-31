@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.erlang_app_note import ErlangAppNoteAdapter
+from picard.adapters.erlang_app_note_adapter import ErlangAppNoteAdapter
 
 def test_erlang_app_note_round_trip(tmp_path):
     async def _run():

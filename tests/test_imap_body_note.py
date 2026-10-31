@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.imap_body_note import ImapBodyNoteAdapter
+from picard.adapters.imap_body_note_adapter import ImapBodyNoteAdapter
 
 
 def test_imap_body_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.checkfront_note import CheckfrontNoteAdapter
+from picard.adapters.checkfront_note_adapter import CheckfrontNoteAdapter
 
 
 def test_checkfront_note_round_trip(tmp_path):

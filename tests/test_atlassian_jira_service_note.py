@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.atlassian_jira_service_note import AtlassianJiraServiceNoteAdapter
+from picard.adapters.atlassian_jira_service_note_adapter import AtlassianJiraServiceNoteAdapter
 
 
 def test_atlassian_jira_service_note_round_trip(tmp_path):

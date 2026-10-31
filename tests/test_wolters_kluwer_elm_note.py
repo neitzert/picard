@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.wolters_kluwer_elm_note import WoltersKluwerElmNoteAdapter
+from picard.adapters.wolters_kluwer_elm_note_adapter import WoltersKluwerElmNoteAdapter
 
 
 def test_wolters_kluwer_elm_note_round_trip(tmp_path):

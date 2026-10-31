@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.elixir_mix_note import ElixirMixNoteAdapter
+from picard.adapters.elixir_mix_note_adapter import ElixirMixNoteAdapter
 
 def test_elixir_mix_note_round_trip(tmp_path):
     async def _run():

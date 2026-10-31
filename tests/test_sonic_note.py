@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sonic_note import SonicNoteAdapter
+from picard.adapters.sonic_note_adapter import SonicNoteAdapter
 
 
 def test_sonic_note_round_trip(tmp_path):

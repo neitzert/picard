@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mangomint_note import MangomintNoteAdapter
+from picard.adapters.mangomint_note_adapter import MangomintNoteAdapter
 
 
 def test_mangomint_note_round_trip(tmp_path):

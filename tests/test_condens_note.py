@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.condens_note import CondensNoteAdapter
+from picard.adapters.condens_note_adapter import CondensNoteAdapter
 
 def test_condens_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.packer_note import PackerNoteAdapter
+from picard.adapters.packer_note_adapter import PackerNoteAdapter
 
 
 def test_packer_note_round_trip(tmp_path):

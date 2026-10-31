@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.klear_note import KlearNoteAdapter
+from picard.adapters.klear_note_adapter import KlearNoteAdapter
 
 def test_klear_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.moveit_note import MoveitNoteAdapter
+from picard.adapters.moveit_note_adapter import MoveitNoteAdapter
 
 def test_moveit_note_round_trip(tmp_path):
     async def _run():

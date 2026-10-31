@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.blackbaud_note import BlackbaudNoteAdapter
+from picard.adapters.blackbaud_note_adapter import BlackbaudNoteAdapter
 
 
 def test_blackbaud_note_round_trip(tmp_path):

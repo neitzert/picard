@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bigquery_note import BigqueryNoteAdapter
+from picard.adapters.bigquery_note_adapter import BigqueryNoteAdapter
 
 
 def test_bigquery_note_round_trip(tmp_path):

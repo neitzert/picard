@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tenable_note import TenableNoteAdapter
+from picard.adapters.tenable_note_adapter import TenableNoteAdapter
 
 
 def test_tenable_note_round_trip(tmp_path):

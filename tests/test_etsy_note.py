@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.etsy_note import EtsyNoteAdapter
+from picard.adapters.etsy_note_adapter import EtsyNoteAdapter
 
 def test_etsy_note_round_trip(tmp_path):
     async def _run():

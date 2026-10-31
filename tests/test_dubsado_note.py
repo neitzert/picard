@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dubsado_note import DubsadoNoteAdapter
+from picard.adapters.dubsado_note_adapter import DubsadoNoteAdapter
 
 
 def test_dubsado_note_round_trip(tmp_path):

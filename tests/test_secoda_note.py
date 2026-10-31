@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.secoda_note import SecodaNoteAdapter
+from picard.adapters.secoda_note_adapter import SecodaNoteAdapter
 
 def test_secoda_note_round_trip(tmp_path):
     async def _run():

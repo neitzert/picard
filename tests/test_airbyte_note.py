@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.airbyte_note import AirbyteNoteAdapter
+from picard.adapters.airbyte_note_adapter import AirbyteNoteAdapter
 
 
 def test_airbyte_note_round_trip(tmp_path):

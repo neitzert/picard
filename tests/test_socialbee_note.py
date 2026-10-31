@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.socialbee_note import SocialbeeNoteAdapter
+from picard.adapters.socialbee_note_adapter import SocialbeeNoteAdapter
 
 
 def test_socialbee_note_round_trip(tmp_path):

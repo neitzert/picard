@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.forgejo_note import ForgejoNoteAdapter
+from picard.adapters.forgejo_note_adapter import ForgejoNoteAdapter
 
 
 def test_forgejo_note_round_trip(tmp_path):

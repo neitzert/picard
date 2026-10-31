@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcs_bucket_label import GcsBucketLabelAdapter
+from picard.adapters.gcs_bucket_label_adapter import GcsBucketLabelAdapter
 
 
 def test_gcs_bucket_label_round_trip(tmp_path):

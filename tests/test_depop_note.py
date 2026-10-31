@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.depop_note import DepopNoteAdapter
+from picard.adapters.depop_note_adapter import DepopNoteAdapter
 
 def test_depop_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.palo_alto_note import PaloAltoNoteAdapter
+from picard.adapters.palo_alto_note_adapter import PaloAltoNoteAdapter
 
 
 def test_palo_alto_note_round_trip(tmp_path):

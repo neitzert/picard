@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.appimage_note import AppimageNoteAdapter
+from picard.adapters.appimage_note_adapter import AppimageNoteAdapter
 
 
 def test_appimage_note_round_trip(tmp_path):

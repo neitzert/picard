@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.akita_note import AkitaNoteAdapter
+from picard.adapters.akita_note_adapter import AkitaNoteAdapter
 
 def test_akita_note_round_trip(tmp_path):
     async def _run():

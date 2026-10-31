@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netsuite_pos_note import NetsuitePosNoteAdapter
+from picard.adapters.netsuite_pos_note_adapter import NetsuitePosNoteAdapter
 
 
 def test_netsuite_pos_note_round_trip(tmp_path):

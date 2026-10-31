@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.apollo_robotics_note import ApolloRoboticsNoteAdapter
+from picard.adapters.apollo_robotics_note_adapter import ApolloRoboticsNoteAdapter
 
 def test_apollo_robotics_note_round_trip(tmp_path):
     async def _run():

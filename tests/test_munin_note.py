@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.munin_note import MuninNoteAdapter
+from picard.adapters.munin_note_adapter import MuninNoteAdapter
 
 
 def test_munin_note_round_trip(tmp_path):

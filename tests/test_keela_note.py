@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keela_note import KeelaNoteAdapter
+from picard.adapters.keela_note_adapter import KeelaNoteAdapter
 
 
 def test_keela_note_round_trip(tmp_path):

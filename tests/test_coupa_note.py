@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coupa_note import CoupaNoteAdapter
+from picard.adapters.coupa_note_adapter import CoupaNoteAdapter
 
 
 def test_coupa_note_round_trip(tmp_path):

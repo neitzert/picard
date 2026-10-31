@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.splash_note import SplashNoteAdapter
+from picard.adapters.splash_note_adapter import SplashNoteAdapter
 
 def test_splash_note_round_trip(tmp_path):
     async def _run():

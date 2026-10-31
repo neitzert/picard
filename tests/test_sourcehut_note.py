@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sourcehut_note import SourcehutNoteAdapter
+from picard.adapters.sourcehut_note_adapter import SourcehutNoteAdapter
 
 
 def test_sourcehut_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datadog_note import DatadogNoteAdapter
+from picard.adapters.datadog_note_adapter import DatadogNoteAdapter
 
 def test_datadog_note_round_trip(tmp_path):
     async def _run():

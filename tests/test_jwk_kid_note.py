@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jwk_kid_note import JwkKidNoteAdapter
+from picard.adapters.jwk_kid_note_adapter import JwkKidNoteAdapter
 
 
 def test_jwk_kid_note_round_trip(tmp_path):

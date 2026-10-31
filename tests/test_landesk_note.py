@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.landesk_note import LandeskNoteAdapter
+from picard.adapters.landesk_note_adapter import LandeskNoteAdapter
 
 def test_landesk_note_round_trip(tmp_path):
     async def _run():

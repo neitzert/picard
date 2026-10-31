@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ia_writer_note import IaWriterNoteAdapter
+from picard.adapters.ia_writer_note_adapter import IaWriterNoteAdapter
 
 
 def test_ia_writer_note_round_trip(tmp_path):

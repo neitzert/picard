@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.julia_docstring import JuliaDocstringAdapter
+from picard.adapters.julia_docstring_adapter import JuliaDocstringAdapter
 
 
 def test_julia_docstring_round_trip(tmp_path):

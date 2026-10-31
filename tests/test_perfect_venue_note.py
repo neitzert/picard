@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.perfect_venue_note import PerfectVenueNoteAdapter
+from picard.adapters.perfect_venue_note_adapter import PerfectVenueNoteAdapter
 
 
 def test_perfect_venue_note_round_trip(tmp_path):

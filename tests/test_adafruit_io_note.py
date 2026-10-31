@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.adafruit_io_note import AdafruitIoNoteAdapter
+from picard.adapters.adafruit_io_note_adapter import AdafruitIoNoteAdapter
 
 
 def test_adafruit_io_note_round_trip(tmp_path):

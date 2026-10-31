@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dynamics_nav_note import DynamicsNavNoteAdapter
+from picard.adapters.dynamics_nav_note_adapter import DynamicsNavNoteAdapter
 
 def test_dynamics_nav_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.level_music_note import LevelMusicNoteAdapter
+from picard.adapters.level_music_note_adapter import LevelMusicNoteAdapter
 
 
 def test_level_music_note_round_trip(tmp_path):

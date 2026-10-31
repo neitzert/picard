@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.new_relic_note import NewRelicNoteAdapter
+from picard.adapters.new_relic_note_adapter import NewRelicNoteAdapter
 
 
 def test_new_relic_note_round_trip(tmp_path):

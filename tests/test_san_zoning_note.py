@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.san_zoning_note import SanZoningNoteAdapter
+from picard.adapters.san_zoning_note_adapter import SanZoningNoteAdapter
 
 def test_san_zoning_note_round_trip(tmp_path):
     async def _run():

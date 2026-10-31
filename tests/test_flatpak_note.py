@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flatpak_note import FlatpakNoteAdapter
+from picard.adapters.flatpak_note_adapter import FlatpakNoteAdapter
 
 
 def test_flatpak_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.travelport_note import TravelportNoteAdapter
+from picard.adapters.travelport_note_adapter import TravelportNoteAdapter
 
 
 def test_travelport_note_round_trip(tmp_path):

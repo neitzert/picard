@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opengraph_note import OpengraphNoteAdapter
+from picard.adapters.opengraph_note_adapter import OpengraphNoteAdapter
 
 
 def test_opengraph_note_round_trip(tmp_path):

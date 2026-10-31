@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.avid_media_composer_note import AvidMediaComposerNoteAdapter
+from picard.adapters.avid_media_composer_note_adapter import AvidMediaComposerNoteAdapter
 
 
 def test_avid_media_composer_note_round_trip(tmp_path):

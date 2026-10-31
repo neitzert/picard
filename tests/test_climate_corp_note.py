@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.climate_corp_note import ClimateCorpNoteAdapter
+from picard.adapters.climate_corp_note_adapter import ClimateCorpNoteAdapter
 
 
 def test_climate_corp_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xsan_note import XsanNoteAdapter
+from picard.adapters.xsan_note_adapter import XsanNoteAdapter
 
 def test_xsan_note_round_trip(tmp_path):
     async def _run():

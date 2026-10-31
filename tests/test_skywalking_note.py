@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.skywalking_note import SkywalkingNoteAdapter
+from picard.adapters.skywalking_note_adapter import SkywalkingNoteAdapter
 
 
 def test_skywalking_note_round_trip(tmp_path):

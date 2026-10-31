@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.care_com_note import CareComNoteAdapter
+from picard.adapters.care_com_note_adapter import CareComNoteAdapter
 
 
 def test_care_com_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scala_scaladoc import ScalaScaladocAdapter
+from picard.adapters.scala_scaladoc_adapter import ScalaScaladocAdapter
 
 
 def test_scala_scaladoc_round_trip(tmp_path):

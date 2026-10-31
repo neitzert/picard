@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jira_description import JiraDescriptionAdapter
+from picard.adapters.jira_description_adapter import JiraDescriptionAdapter
 
 
 def test_jira_description_round_trip(tmp_path):

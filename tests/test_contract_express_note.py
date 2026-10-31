@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.contract_express_note import ContractExpressNoteAdapter
+from picard.adapters.contract_express_note_adapter import ContractExpressNoteAdapter
 
 
 def test_contract_express_note_round_trip(tmp_path):

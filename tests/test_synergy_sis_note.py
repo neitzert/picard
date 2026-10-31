@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.synergy_sis_note import SynergySisNoteAdapter
+from picard.adapters.synergy_sis_note_adapter import SynergySisNoteAdapter
 
 
 def test_synergy_sis_note_round_trip(tmp_path):

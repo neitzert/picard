@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.field_fx_note import FieldFxNoteAdapter
+from picard.adapters.field_fx_note_adapter import FieldFxNoteAdapter
 
 
 def test_field_fx_note_round_trip(tmp_path):

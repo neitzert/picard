@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.foxpass_note import FoxpassNoteAdapter
+from picard.adapters.foxpass_note_adapter import FoxpassNoteAdapter
 
 def test_foxpass_note_round_trip(tmp_path):
     async def _run():

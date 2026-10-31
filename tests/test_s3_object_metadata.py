@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.s3_object_metadata import S3ObjectMetadataAdapter
+from picard.adapters.s3_object_metadata_adapter import S3ObjectMetadataAdapter
 
 
 def test_s3_object_metadata_round_trip(tmp_path):

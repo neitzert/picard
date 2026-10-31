@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.active_campaign_note import ActiveCampaignNoteAdapter
+from picard.adapters.active_campaign_note_adapter import ActiveCampaignNoteAdapter
 
 
 def test_active_campaign_note_round_trip(tmp_path):

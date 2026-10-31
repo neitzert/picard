@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.limber_health_note import LimberHealthNoteAdapter
+from picard.adapters.limber_health_note_adapter import LimberHealthNoteAdapter
 
 
 def test_limber_health_note_round_trip(tmp_path):

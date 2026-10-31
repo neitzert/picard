@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kronos_note import KronosNoteAdapter
+from picard.adapters.kronos_note_adapter import KronosNoteAdapter
 
 
 def test_kronos_note_round_trip(tmp_path):

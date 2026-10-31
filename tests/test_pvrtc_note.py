@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pvrtc_note import PvrtcNoteAdapter
+from picard.adapters.pvrtc_note_adapter import PvrtcNoteAdapter
 
 
 def test_pvrtc_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_bigtable_note import GcpBigtableNoteAdapter
+from picard.adapters.gcp_bigtable_note_adapter import GcpBigtableNoteAdapter
 
 def test_gcp_bigtable_note_round_trip(tmp_path):
     async def _run():

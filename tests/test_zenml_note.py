@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zenml_note import ZenmlNoteAdapter
+from picard.adapters.zenml_note_adapter import ZenmlNoteAdapter
 
 def test_zenml_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.treatwell_note import TreatwellNoteAdapter
+from picard.adapters.treatwell_note_adapter import TreatwellNoteAdapter
 
 
 def test_treatwell_note_round_trip(tmp_path):

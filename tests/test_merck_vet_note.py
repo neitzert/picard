@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.merck_vet_note import MerckVetNoteAdapter
+from picard.adapters.merck_vet_note_adapter import MerckVetNoteAdapter
 
 def test_merck_vet_note_round_trip(tmp_path):
     async def _run():

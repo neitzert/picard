@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.swoogo_note import SwoogoNoteAdapter
+from picard.adapters.swoogo_note_adapter import SwoogoNoteAdapter
 
 def test_swoogo_note_round_trip(tmp_path):
     async def _run():

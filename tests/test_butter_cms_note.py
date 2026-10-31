@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.butter_cms_note import ButterCmsNoteAdapter
+from picard.adapters.butter_cms_note_adapter import ButterCmsNoteAdapter
 
 def test_butter_cms_note_round_trip(tmp_path):
     async def _run():

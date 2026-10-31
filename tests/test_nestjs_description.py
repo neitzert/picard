@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nestjs_description import NestjsDescriptionAdapter
+from picard.adapters.nestjs_description_adapter import NestjsDescriptionAdapter
 
 
 def test_nestjs_description_round_trip(tmp_path):

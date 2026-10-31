@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.yugabytedb_note import YugabytedbNoteAdapter
+from picard.adapters.yugabytedb_note_adapter import YugabytedbNoteAdapter
 
 
 def test_yugabytedb_note_round_trip(tmp_path):

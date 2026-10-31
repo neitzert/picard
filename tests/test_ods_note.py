@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ods_note import OdsNoteAdapter
+from picard.adapters.ods_note_adapter import OdsNoteAdapter
 
 
 def test_ods_note_round_trip(tmp_path):

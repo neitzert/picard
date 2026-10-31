@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pass_note import PassNoteAdapter
+from picard.adapters.pass_note_adapter import PassNoteAdapter
 
 
 def test_pass_note_round_trip(tmp_path):

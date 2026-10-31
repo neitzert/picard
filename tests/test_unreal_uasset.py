@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unreal_uasset import UnrealUassetAdapter
+from picard.adapters.unreal_uasset_adapter import UnrealUassetAdapter
 
 
 def test_unreal_uasset_round_trip(tmp_path):

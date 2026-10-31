@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ngpvan_note import NgpvanNoteAdapter
+from picard.adapters.ngpvan_note_adapter import NgpvanNoteAdapter
 
 def test_ngpvan_note_round_trip(tmp_path):
     async def _run():

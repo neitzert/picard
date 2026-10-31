@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salesforce_mc_note import SalesforceMcNoteAdapter
+from picard.adapters.salesforce_mc_note_adapter import SalesforceMcNoteAdapter
 
 def test_salesforce_mc_note_round_trip(tmp_path):
     async def _run():

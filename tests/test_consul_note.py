@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.consul_note import ConsulNoteAdapter
+from picard.adapters.consul_note_adapter import ConsulNoteAdapter
 
 
 def test_consul_note_round_trip(tmp_path):

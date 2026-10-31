@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spice_note import SpiceNoteAdapter
+from picard.adapters.spice_note_adapter import SpiceNoteAdapter
 
 def test_spice_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pcapng_note import PcapngNoteAdapter
+from picard.adapters.pcapng_note_adapter import PcapngNoteAdapter
 
 def test_pcapng_note_round_trip(tmp_path):
     async def _run():

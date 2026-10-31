@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.screenflow_note import ScreenflowNoteAdapter
+from picard.adapters.screenflow_note_adapter import ScreenflowNoteAdapter
 
 
 def test_screenflow_note_round_trip(tmp_path):

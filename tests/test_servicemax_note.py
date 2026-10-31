@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.servicemax_note import ServicemaxNoteAdapter
+from picard.adapters.servicemax_note_adapter import ServicemaxNoteAdapter
 
 
 def test_servicemax_note_round_trip(tmp_path):

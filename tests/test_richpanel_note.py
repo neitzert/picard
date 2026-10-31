@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.richpanel_note import RichpanelNoteAdapter
+from picard.adapters.richpanel_note_adapter import RichpanelNoteAdapter
 
 
 def test_richpanel_note_round_trip(tmp_path):

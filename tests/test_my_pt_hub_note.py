@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.my_pt_hub_note import MyPtHubNoteAdapter
+from picard.adapters.my_pt_hub_note_adapter import MyPtHubNoteAdapter
 
 
 def test_my_pt_hub_note_round_trip(tmp_path):

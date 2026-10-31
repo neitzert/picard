@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trello_note import TrelloNoteAdapter
+from picard.adapters.trello_note_adapter import TrelloNoteAdapter
 
 
 def test_trello_note_round_trip(tmp_path):

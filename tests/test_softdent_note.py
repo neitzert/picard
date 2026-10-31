@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.softdent_note import SoftdentNoteAdapter
+from picard.adapters.softdent_note_adapter import SoftdentNoteAdapter
 
 
 def test_softdent_note_round_trip(tmp_path):

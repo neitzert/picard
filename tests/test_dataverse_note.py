@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dataverse_note import DataverseNoteAdapter
+from picard.adapters.dataverse_note_adapter import DataverseNoteAdapter
 
 
 def test_dataverse_note_round_trip(tmp_path):

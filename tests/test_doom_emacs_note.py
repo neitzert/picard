@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.doom_emacs_note import DoomEmacsNoteAdapter
+from picard.adapters.doom_emacs_note_adapter import DoomEmacsNoteAdapter
 
 def test_doom_emacs_note_round_trip(tmp_path):
     async def _run():

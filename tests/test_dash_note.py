@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dash_note import DashNoteAdapter
+from picard.adapters.dash_note_adapter import DashNoteAdapter
 
 
 def test_dash_note_round_trip(tmp_path):

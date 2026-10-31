@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.elnote_lab_note import ElnoteLabNoteAdapter
+from picard.adapters.elnote_lab_note_adapter import ElnoteLabNoteAdapter
 
 
 def test_elnote_lab_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brokermint_note import BrokermintNoteAdapter
+from picard.adapters.brokermint_note_adapter import BrokermintNoteAdapter
 
 
 def test_brokermint_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keyhole_note import KeyholeNoteAdapter
+from picard.adapters.keyhole_note_adapter import KeyholeNoteAdapter
 
 def test_keyhole_note_round_trip(tmp_path):
     async def _run():

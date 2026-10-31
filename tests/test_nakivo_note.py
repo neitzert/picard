@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nakivo_note import NakivoNoteAdapter
+from picard.adapters.nakivo_note_adapter import NakivoNoteAdapter
 
 
 def test_nakivo_note_round_trip(tmp_path):

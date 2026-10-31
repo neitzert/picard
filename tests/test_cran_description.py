@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cran_description import CranDescriptionAdapter
+from picard.adapters.cran_description_adapter import CranDescriptionAdapter
 
 
 def test_cran_description_round_trip(tmp_path):

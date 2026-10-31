@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ltc_note import LtcNoteAdapter
+from picard.adapters.ltc_note_adapter import LtcNoteAdapter
 
 
 def test_ltc_note_round_trip(tmp_path):

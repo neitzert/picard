@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.metaphor_note import MetaphorNoteAdapter
+from picard.adapters.metaphor_note_adapter import MetaphorNoteAdapter
 
 def test_metaphor_note_round_trip(tmp_path):
     async def _run():

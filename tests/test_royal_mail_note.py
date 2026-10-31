@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.royal_mail_note import RoyalMailNoteAdapter
+from picard.adapters.royal_mail_note_adapter import RoyalMailNoteAdapter
 
 def test_royal_mail_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.microsoft_store_note import MicrosoftStoreNoteAdapter
+from picard.adapters.microsoft_store_note_adapter import MicrosoftStoreNoteAdapter
 
 def test_microsoft_store_note_round_trip(tmp_path):
     async def _run():

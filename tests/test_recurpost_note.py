@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.recurpost_note import RecurpostNoteAdapter
+from picard.adapters.recurpost_note_adapter import RecurpostNoteAdapter
 
 
 def test_recurpost_note_round_trip(tmp_path):

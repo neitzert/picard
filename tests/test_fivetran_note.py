@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fivetran_note import FivetranNoteAdapter
+from picard.adapters.fivetran_note_adapter import FivetranNoteAdapter
 
 
 def test_fivetran_note_round_trip(tmp_path):

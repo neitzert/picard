@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webex_note import WebexNoteAdapter
+from picard.adapters.webex_note_adapter import WebexNoteAdapter
 
 def test_webex_note_round_trip(tmp_path):
     async def _run():

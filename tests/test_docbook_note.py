@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.docbook_note import DocbookNoteAdapter
+from picard.adapters.docbook_note_adapter import DocbookNoteAdapter
 
 def test_docbook_note_round_trip(tmp_path):
     async def _run():

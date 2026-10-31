@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.derby_note import DerbyNoteAdapter
+from picard.adapters.derby_note_adapter import DerbyNoteAdapter
 
 
 def test_derby_note_round_trip(tmp_path):

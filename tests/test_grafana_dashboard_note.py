@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.grafana_dashboard_note import GrafanaDashboardNoteAdapter
+from picard.adapters.grafana_dashboard_note_adapter import GrafanaDashboardNoteAdapter
 
 def test_grafana_dashboard_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nc_variable_note import NcVariableNoteAdapter
+from picard.adapters.nc_variable_note_adapter import NcVariableNoteAdapter
 
 
 def test_nc_variable_note_round_trip(tmp_path):

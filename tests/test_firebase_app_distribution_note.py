@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.firebase_app_distribution_note import FirebaseAppDistributionNoteAdapter
+from picard.adapters.firebase_app_distribution_note_adapter import FirebaseAppDistributionNoteAdapter
 
 def test_firebase_app_distribution_note_round_trip(tmp_path):
     async def _run():

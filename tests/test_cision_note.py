@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cision_note import CisionNoteAdapter
+from picard.adapters.cision_note_adapter import CisionNoteAdapter
 
 def test_cision_note_round_trip(tmp_path):
     async def _run():

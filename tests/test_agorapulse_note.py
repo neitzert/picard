@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agorapulse_note import AgorapulseNoteAdapter
+from picard.adapters.agorapulse_note_adapter import AgorapulseNoteAdapter
 
 
 def test_agorapulse_note_round_trip(tmp_path):

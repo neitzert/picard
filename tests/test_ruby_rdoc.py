@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ruby_rdoc import RubyRdocAdapter
+from picard.adapters.ruby_rdoc_adapter import RubyRdocAdapter
 
 
 def test_ruby_rdoc_round_trip(tmp_path):

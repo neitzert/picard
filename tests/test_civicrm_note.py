@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.civicrm_note import CivicrmNoteAdapter
+from picard.adapters.civicrm_note_adapter import CivicrmNoteAdapter
 
 
 def test_civicrm_note_round_trip(tmp_path):

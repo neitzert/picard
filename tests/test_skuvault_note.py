@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.skuvault_note import SkuvaultNoteAdapter
+from picard.adapters.skuvault_note_adapter import SkuvaultNoteAdapter
 
 
 def test_skuvault_note_round_trip(tmp_path):

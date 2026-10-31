@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.hirebridge_note import HirebridgeNoteAdapter
+from picard.adapters.hirebridge_note_adapter import HirebridgeNoteAdapter
 
 
 def test_hirebridge_note_round_trip(tmp_path):

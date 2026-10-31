@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hdf4_note import Hdf4NoteAdapter
+from picard.adapters.hdf4_note_adapter import Hdf4NoteAdapter
 
 
 def test_hdf4_note_round_trip(tmp_path):

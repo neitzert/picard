@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cornerstone_vet_note import CornerstoneVetNoteAdapter
+from picard.adapters.cornerstone_vet_note_adapter import CornerstoneVetNoteAdapter
 
 
 def test_cornerstone_vet_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vetter_software_note import VetterSoftwareNoteAdapter
+from picard.adapters.vetter_software_note_adapter import VetterSoftwareNoteAdapter
 
 def test_vetter_software_note_round_trip(tmp_path):
     async def _run():

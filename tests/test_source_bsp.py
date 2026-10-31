@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.source_bsp import SourceBspAdapter
+from picard.adapters.source_bsp_adapter import SourceBspAdapter
 
 
 def test_source_bsp_round_trip(tmp_path):

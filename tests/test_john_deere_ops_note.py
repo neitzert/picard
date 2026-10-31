@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.john_deere_ops_note import JohnDeereOpsNoteAdapter
+from picard.adapters.john_deere_ops_note_adapter import JohnDeereOpsNoteAdapter
 
 
 def test_john_deere_ops_note_round_trip(tmp_path):

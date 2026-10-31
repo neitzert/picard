@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keet_health_note import KeetHealthNoteAdapter
+from picard.adapters.keet_health_note_adapter import KeetHealthNoteAdapter
 
 
 def test_keet_health_note_round_trip(tmp_path):

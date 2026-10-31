@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.avalara_note import AvalaraNoteAdapter
+from picard.adapters.avalara_note_adapter import AvalaraNoteAdapter
 
 
 def test_avalara_note_round_trip(tmp_path):

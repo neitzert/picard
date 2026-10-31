@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cuda_comment_note import CudaCommentNoteAdapter
+from picard.adapters.cuda_comment_note_adapter import CudaCommentNoteAdapter
 
 def test_cuda_comment_note_round_trip(tmp_path):
     async def _run():

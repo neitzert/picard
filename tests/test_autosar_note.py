@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.autosar_note import AutosarNoteAdapter
+from picard.adapters.autosar_note_adapter import AutosarNoteAdapter
 
 
 def test_autosar_note_round_trip(tmp_path):

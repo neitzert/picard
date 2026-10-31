@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gba_note import GbaNoteAdapter
+from picard.adapters.gba_note_adapter import GbaNoteAdapter
 
 
 def test_gba_note_round_trip(tmp_path):

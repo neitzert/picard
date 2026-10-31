@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dovecot_note import DovecotNoteAdapter
+from picard.adapters.dovecot_note_adapter import DovecotNoteAdapter
 
 
 def test_dovecot_note_round_trip(tmp_path):

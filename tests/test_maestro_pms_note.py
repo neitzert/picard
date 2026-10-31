@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.maestro_pms_note import MaestroPmsNoteAdapter
+from picard.adapters.maestro_pms_note_adapter import MaestroPmsNoteAdapter
 
 
 def test_maestro_pms_note_round_trip(tmp_path):

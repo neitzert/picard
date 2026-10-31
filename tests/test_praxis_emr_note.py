@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.praxis_emr_note import PraxisEmrNoteAdapter
+from picard.adapters.praxis_emr_note_adapter import PraxisEmrNoteAdapter
 
 
 def test_praxis_emr_note_round_trip(tmp_path):

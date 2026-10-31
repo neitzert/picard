@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sellbrite_note import SellbriteNoteAdapter
+from picard.adapters.sellbrite_note_adapter import SellbriteNoteAdapter
 
 
 def test_sellbrite_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.prescan_note import PrescanNoteAdapter
+from picard.adapters.prescan_note_adapter import PrescanNoteAdapter
 
 def test_prescan_note_round_trip(tmp_path):
     async def _run():

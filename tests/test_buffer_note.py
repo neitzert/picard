@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.buffer_note import BufferNoteAdapter
+from picard.adapters.buffer_note_adapter import BufferNoteAdapter
 
 
 def test_buffer_note_round_trip(tmp_path):

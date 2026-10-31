@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vcalendar_note import VcalendarNoteAdapter
+from picard.adapters.vcalendar_note_adapter import VcalendarNoteAdapter
 
 
 def test_vcalendar_note_round_trip(tmp_path):

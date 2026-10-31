@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.planoly_note import PlanolyNoteAdapter
+from picard.adapters.planoly_note_adapter import PlanolyNoteAdapter
 
 
 def test_planoly_note_round_trip(tmp_path):

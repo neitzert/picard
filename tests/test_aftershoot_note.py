@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aftershoot_note import AftershootNoteAdapter
+from picard.adapters.aftershoot_note_adapter import AftershootNoteAdapter
 
 
 def test_aftershoot_note_round_trip(tmp_path):

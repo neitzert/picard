@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ripple_memo_note import RippleMemoNoteAdapter
+from picard.adapters.ripple_memo_note_adapter import RippleMemoNoteAdapter
 
 
 def test_ripple_memo_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.profisee_note import ProfiseeNoteAdapter
+from picard.adapters.profisee_note_adapter import ProfiseeNoteAdapter
 
 def test_profisee_note_round_trip(tmp_path):
     async def _run():

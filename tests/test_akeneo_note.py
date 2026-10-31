@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.akeneo_note import AkeneoNoteAdapter
+from picard.adapters.akeneo_note_adapter import AkeneoNoteAdapter
 
 def test_akeneo_note_round_trip(tmp_path):
     async def _run():

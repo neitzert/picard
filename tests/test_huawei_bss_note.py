@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.huawei_bss_note import HuaweiBssNoteAdapter
+from picard.adapters.huawei_bss_note_adapter import HuaweiBssNoteAdapter
 
 
 def test_huawei_bss_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.roomkey_note import RoomkeyNoteAdapter
+from picard.adapters.roomkey_note_adapter import RoomkeyNoteAdapter
 
 
 def test_roomkey_note_round_trip(tmp_path):

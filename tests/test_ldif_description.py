@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ldif_description import LdifDescriptionAdapter
+from picard.adapters.ldif_description_adapter import LdifDescriptionAdapter
 
 
 def test_ldif_description_round_trip(tmp_path):

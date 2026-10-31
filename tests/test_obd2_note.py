@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.obd2_note import Obd2NoteAdapter
+from picard.adapters.obd2_note_adapter import Obd2NoteAdapter
 
 
 def test_obd2_note_round_trip(tmp_path):

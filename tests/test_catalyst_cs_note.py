@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.catalyst_cs_note import CatalystCsNoteAdapter
+from picard.adapters.catalyst_cs_note_adapter import CatalystCsNoteAdapter
 
 def test_catalyst_cs_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.litera_note import LiteraNoteAdapter
+from picard.adapters.litera_note_adapter import LiteraNoteAdapter
 
 
 def test_litera_note_round_trip(tmp_path):

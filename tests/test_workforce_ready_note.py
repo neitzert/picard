@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.workforce_ready_note import WorkforceReadyNoteAdapter
+from picard.adapters.workforce_ready_note_adapter import WorkforceReadyNoteAdapter
 
 def test_workforce_ready_note_round_trip(tmp_path):
     async def _run():

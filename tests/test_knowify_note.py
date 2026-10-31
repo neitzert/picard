@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.knowify_note import KnowifyNoteAdapter
+from picard.adapters.knowify_note_adapter import KnowifyNoteAdapter
 
 
 def test_knowify_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lemonade_note import LemonadeNoteAdapter
+from picard.adapters.lemonade_note_adapter import LemonadeNoteAdapter
 
 def test_lemonade_note_round_trip(tmp_path):
     async def _run():

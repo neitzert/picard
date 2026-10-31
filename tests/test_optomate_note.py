@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.optomate_note import OptomateNoteAdapter
+from picard.adapters.optomate_note_adapter import OptomateNoteAdapter
 
 
 def test_optomate_note_round_trip(tmp_path):

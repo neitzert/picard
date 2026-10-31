@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.revintel_note import RevintelNoteAdapter
+from picard.adapters.revintel_note_adapter import RevintelNoteAdapter
 
 
 def test_revintel_note_round_trip(tmp_path):

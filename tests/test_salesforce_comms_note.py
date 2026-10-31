@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salesforce_comms_note import SalesforceCommsNoteAdapter
+from picard.adapters.salesforce_comms_note_adapter import SalesforceCommsNoteAdapter
 
 
 def test_salesforce_comms_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.velocityehs_note import VelocityehsNoteAdapter
+from picard.adapters.velocityehs_note_adapter import VelocityehsNoteAdapter
 
 
 def test_velocityehs_note_round_trip(tmp_path):

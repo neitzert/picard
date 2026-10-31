@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gitlab_snippet_note import GitlabSnippetNoteAdapter
+from picard.adapters.gitlab_snippet_note_adapter import GitlabSnippetNoteAdapter
 
 
 def test_gitlab_snippet_note_round_trip(tmp_path):

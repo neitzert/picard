@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xwiki_note import XwikiNoteAdapter
+from picard.adapters.xwiki_note_adapter import XwikiNoteAdapter
 
 def test_xwiki_note_round_trip(tmp_path):
     async def _run():

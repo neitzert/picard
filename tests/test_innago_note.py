@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.innago_note import InnagoNoteAdapter
+from picard.adapters.innago_note_adapter import InnagoNoteAdapter
 
 
 def test_innago_note_round_trip(tmp_path):

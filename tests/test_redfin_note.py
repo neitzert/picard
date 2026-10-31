@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.redfin_note import RedfinNoteAdapter
+from picard.adapters.redfin_note_adapter import RedfinNoteAdapter
 
 
 def test_redfin_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.diameter_avp_note import DiameterAvpNoteAdapter
+from picard.adapters.diameter_avp_note_adapter import DiameterAvpNoteAdapter
 
 def test_diameter_avp_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pkcs7_note import Pkcs7NoteAdapter
+from picard.adapters.pkcs7_note_adapter import Pkcs7NoteAdapter
 
 
 def test_pkcs7_note_round_trip(tmp_path):

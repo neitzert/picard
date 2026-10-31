@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mls_note import MlsNoteAdapter
+from picard.adapters.mls_note_adapter import MlsNoteAdapter
 
 
 def test_mls_note_round_trip(tmp_path):

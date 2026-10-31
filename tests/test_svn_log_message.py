@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.svn_log_message import SvnLogMessageAdapter
+from picard.adapters.svn_log_message_adapter import SvnLogMessageAdapter
 
 
 def test_svn_log_message_round_trip(tmp_path):

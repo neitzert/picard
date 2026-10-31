@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.telarix_note import TelarixNoteAdapter
+from picard.adapters.telarix_note_adapter import TelarixNoteAdapter
 
 
 def test_telarix_note_round_trip(tmp_path):

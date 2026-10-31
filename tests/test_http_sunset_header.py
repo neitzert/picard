@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.http_sunset_header import HttpSunsetHeaderAdapter
+from picard.adapters.http_sunset_header_adapter import HttpSunsetHeaderAdapter
 
 
 def test_http_sunset_header_round_trip(tmp_path):

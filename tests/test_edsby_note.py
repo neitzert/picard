@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.edsby_note import EdsbyNoteAdapter
+from picard.adapters.edsby_note_adapter import EdsbyNoteAdapter
 
 
 def test_edsby_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agilent_masshunter_note import AgilentMasshunterNoteAdapter
+from picard.adapters.agilent_masshunter_note_adapter import AgilentMasshunterNoteAdapter
 
 
 def test_agilent_masshunter_note_round_trip(tmp_path):

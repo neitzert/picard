@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.mindbody_note import MindbodyNoteAdapter
+from picard.adapters.mindbody_note_adapter import MindbodyNoteAdapter
 
 
 def test_mindbody_note_round_trip(tmp_path):

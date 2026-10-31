@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.imessage_note import ImessageNoteAdapter
+from picard.adapters.imessage_note_adapter import ImessageNoteAdapter
 
 
 def test_imessage_note_round_trip(tmp_path):

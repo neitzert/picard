@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.meez_note import MeezNoteAdapter
+from picard.adapters.meez_note_adapter import MeezNoteAdapter
 
 
 def test_meez_note_round_trip(tmp_path):

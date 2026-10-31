@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.delinea_note import DelineaNoteAdapter
+from picard.adapters.delinea_note_adapter import DelineaNoteAdapter
 
 def test_delinea_note_round_trip(tmp_path):
     async def _run():

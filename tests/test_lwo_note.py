@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lwo_note import LwoNoteAdapter
+from picard.adapters.lwo_note_adapter import LwoNoteAdapter
 
 
 def test_lwo_note_round_trip(tmp_path):

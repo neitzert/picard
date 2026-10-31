@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.duo_note import DuoNoteAdapter
+from picard.adapters.duo_note_adapter import DuoNoteAdapter
 
 def test_duo_note_round_trip(tmp_path):
     async def _run():

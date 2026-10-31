@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pijul_note import PijulNoteAdapter
+from picard.adapters.pijul_note_adapter import PijulNoteAdapter
 
 
 def test_pijul_note_round_trip(tmp_path):

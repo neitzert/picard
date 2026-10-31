@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gather_it_note import GatherItNoteAdapter
+from picard.adapters.gather_it_note_adapter import GatherItNoteAdapter
 
 def test_gather_it_note_round_trip(tmp_path):
     async def _run():

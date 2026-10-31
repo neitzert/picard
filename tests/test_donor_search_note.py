@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.donor_search_note import DonorSearchNoteAdapter
+from picard.adapters.donor_search_note_adapter import DonorSearchNoteAdapter
 
 def test_donor_search_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.knative_note import KnativeNoteAdapter
+from picard.adapters.knative_note_adapter import KnativeNoteAdapter
 
 def test_knative_note_round_trip(tmp_path):
     async def _run():

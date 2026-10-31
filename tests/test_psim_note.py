@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.psim_note import PsimNoteAdapter
+from picard.adapters.psim_note_adapter import PsimNoteAdapter
 
 
 def test_psim_note_round_trip(tmp_path):

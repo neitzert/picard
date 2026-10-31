@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.argo_cd_note import ArgoCdNoteAdapter
+from picard.adapters.argo_cd_note_adapter import ArgoCdNoteAdapter
 
 def test_argo_cd_note_round_trip(tmp_path):
     async def _run():

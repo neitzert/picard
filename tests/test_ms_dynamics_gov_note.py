@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ms_dynamics_gov_note import MsDynamicsGovNoteAdapter
+from picard.adapters.ms_dynamics_gov_note_adapter import MsDynamicsGovNoteAdapter
 
 
 def test_ms_dynamics_gov_note_round_trip(tmp_path):

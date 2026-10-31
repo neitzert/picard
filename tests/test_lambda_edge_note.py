@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lambda_edge_note import LambdaEdgeNoteAdapter
+from picard.adapters.lambda_edge_note_adapter import LambdaEdgeNoteAdapter
 
 
 def test_lambda_edge_note_round_trip(tmp_path):

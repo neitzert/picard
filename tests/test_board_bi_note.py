@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.board_bi_note import BoardBiNoteAdapter
+from picard.adapters.board_bi_note_adapter import BoardBiNoteAdapter
 
 
 def test_board_bi_note_round_trip(tmp_path):

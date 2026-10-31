@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.m2v_note import M2vNoteAdapter
+from picard.adapters.m2v_note_adapter import M2vNoteAdapter
 
 
 def test_m2v_note_round_trip(tmp_path):

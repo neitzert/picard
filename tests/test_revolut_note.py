@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.revolut_note import RevolutNoteAdapter
+from picard.adapters.revolut_note_adapter import RevolutNoteAdapter
 
 
 def test_revolut_note_round_trip(tmp_path):

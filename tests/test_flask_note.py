@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flask_note import FlaskNoteAdapter
+from picard.adapters.flask_note_adapter import FlaskNoteAdapter
 
 
 def test_flask_note_round_trip(tmp_path):

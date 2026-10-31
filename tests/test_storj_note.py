@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.storj_note import StorjNoteAdapter
+from picard.adapters.storj_note_adapter import StorjNoteAdapter
 
 
 def test_storj_note_round_trip(tmp_path):

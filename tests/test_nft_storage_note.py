@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nft_storage_note import NftStorageNoteAdapter
+from picard.adapters.nft_storage_note_adapter import NftStorageNoteAdapter
 
 
 def test_nft_storage_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.freshservice_note import FreshserviceNoteAdapter
+from picard.adapters.freshservice_note_adapter import FreshserviceNoteAdapter
 
 
 def test_freshservice_note_round_trip(tmp_path):

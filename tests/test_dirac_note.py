@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dirac_note import DiracNoteAdapter
+from picard.adapters.dirac_note_adapter import DiracNoteAdapter
 
 
 def test_dirac_note_round_trip(tmp_path):

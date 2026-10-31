@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.reonomy_note import ReonomyNoteAdapter
+from picard.adapters.reonomy_note_adapter import ReonomyNoteAdapter
 
 
 def test_reonomy_note_round_trip(tmp_path):

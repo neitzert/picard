@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tracelink_note import TracelinkNoteAdapter
+from picard.adapters.tracelink_note_adapter import TracelinkNoteAdapter
 
 def test_tracelink_note_round_trip(tmp_path):
     async def _run():

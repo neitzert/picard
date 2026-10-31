@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webdam_note import WebdamNoteAdapter
+from picard.adapters.webdam_note_adapter import WebdamNoteAdapter
 
 
 def test_webdam_note_round_trip(tmp_path):

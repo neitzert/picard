@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.creator_iq_note import CreatorIqNoteAdapter
+from picard.adapters.creator_iq_note_adapter import CreatorIqNoteAdapter
 
 def test_creator_iq_note_round_trip(tmp_path):
     async def _run():

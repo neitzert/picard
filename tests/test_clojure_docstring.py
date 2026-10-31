@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clojure_docstring import ClojureDocstringAdapter
+from picard.adapters.clojure_docstring_adapter import ClojureDocstringAdapter
 
 
 def test_clojure_docstring_round_trip(tmp_path):

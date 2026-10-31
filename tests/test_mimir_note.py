@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mimir_note import MimirNoteAdapter
+from picard.adapters.mimir_note_adapter import MimirNoteAdapter
 
 
 def test_mimir_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.verisk_note import VeriskNoteAdapter
+from picard.adapters.verisk_note_adapter import VeriskNoteAdapter
 
 def test_verisk_note_round_trip(tmp_path):
     async def _run():

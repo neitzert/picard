@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.particle_note import ParticleNoteAdapter
+from picard.adapters.particle_note_adapter import ParticleNoteAdapter
 
 
 def test_particle_note_round_trip(tmp_path):

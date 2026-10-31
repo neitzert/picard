@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.altaro_note import AltaroNoteAdapter
+from picard.adapters.altaro_note_adapter import AltaroNoteAdapter
 
 
 def test_altaro_note_round_trip(tmp_path):

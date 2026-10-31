@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.icalendar_comment import IcalendarCommentAdapter
+from picard.adapters.icalendar_comment_adapter import IcalendarCommentAdapter
 
 
 def test_icalendar_comment_round_trip(tmp_path):

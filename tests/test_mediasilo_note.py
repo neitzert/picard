@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mediasilo_note import MediasiloNoteAdapter
+from picard.adapters.mediasilo_note_adapter import MediasiloNoteAdapter
 
 def test_mediasilo_note_round_trip(tmp_path):
     async def _run():

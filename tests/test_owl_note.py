@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.owl_note import OwlNoteAdapter
+from picard.adapters.owl_note_adapter import OwlNoteAdapter
 
 
 def test_owl_note_round_trip(tmp_path):

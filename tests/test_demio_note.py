@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.demio_note import DemioNoteAdapter
+from picard.adapters.demio_note_adapter import DemioNoteAdapter
 
 def test_demio_note_round_trip(tmp_path):
     async def _run():

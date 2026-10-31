@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_scheduler_note import GcpSchedulerNoteAdapter
+from picard.adapters.gcp_scheduler_note_adapter import GcpSchedulerNoteAdapter
 
 def test_gcp_scheduler_note_round_trip(tmp_path):
     async def _run():

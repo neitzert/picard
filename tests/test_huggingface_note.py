@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.huggingface_note import HuggingfaceNoteAdapter
+from picard.adapters.huggingface_note_adapter import HuggingfaceNoteAdapter
 
 def test_huggingface_note_round_trip(tmp_path):
     async def _run():

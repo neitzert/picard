@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.formidable_note import FormidableNoteAdapter
+from picard.adapters.formidable_note_adapter import FormidableNoteAdapter
 
 
 def test_formidable_note_round_trip(tmp_path):

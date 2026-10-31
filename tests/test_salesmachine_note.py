@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salesmachine_note import SalesmachineNoteAdapter
+from picard.adapters.salesmachine_note_adapter import SalesmachineNoteAdapter
 
 def test_salesmachine_note_round_trip(tmp_path):
     async def _run():

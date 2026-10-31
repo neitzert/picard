@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.loop11_note import Loop11NoteAdapter
+from picard.adapters.loop11_note_adapter import Loop11NoteAdapter
 
 def test_loop11_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.birst_note import BirstNoteAdapter
+from picard.adapters.birst_note_adapter import BirstNoteAdapter
 
 
 def test_birst_note_round_trip(tmp_path):

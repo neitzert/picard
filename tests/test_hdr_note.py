@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hdr_note import HdrNoteAdapter
+from picard.adapters.hdr_note_adapter import HdrNoteAdapter
 
 
 def test_hdr_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chatra_note import ChatraNoteAdapter
+from picard.adapters.chatra_note_adapter import ChatraNoteAdapter
 
 
 def test_chatra_note_round_trip(tmp_path):

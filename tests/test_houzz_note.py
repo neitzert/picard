@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.houzz_note import HouzzNoteAdapter
+from picard.adapters.houzz_note_adapter import HouzzNoteAdapter
 
 
 def test_houzz_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.incident_io_note import IncidentIoNoteAdapter
+from picard.adapters.incident_io_note_adapter import IncidentIoNoteAdapter
 
 def test_incident_io_note_round_trip(tmp_path):
     async def _run():

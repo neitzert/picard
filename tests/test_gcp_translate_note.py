@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_translate_note import GcpTranslateNoteAdapter
+from picard.adapters.gcp_translate_note_adapter import GcpTranslateNoteAdapter
 
 def test_gcp_translate_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.prolaw_note import ProlawNoteAdapter
+from picard.adapters.prolaw_note_adapter import ProlawNoteAdapter
 
 
 def test_prolaw_note_round_trip(tmp_path):

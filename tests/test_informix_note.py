@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.informix_note import InformixNoteAdapter
+from picard.adapters.informix_note_adapter import InformixNoteAdapter
 
 
 def test_informix_note_round_trip(tmp_path):

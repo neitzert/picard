@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.afterpay_note import AfterpayNoteAdapter
+from picard.adapters.afterpay_note_adapter import AfterpayNoteAdapter
 
 def test_afterpay_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.breadcrumb_note import BreadcrumbNoteAdapter
+from picard.adapters.breadcrumb_note_adapter import BreadcrumbNoteAdapter
 
 
 def test_breadcrumb_note_round_trip(tmp_path):

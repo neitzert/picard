@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gml_note import GmlNoteAdapter
+from picard.adapters.gml_note_adapter import GmlNoteAdapter
 
 
 def test_gml_note_round_trip(tmp_path):

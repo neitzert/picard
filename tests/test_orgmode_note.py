@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.orgmode_note import OrgmodeNoteAdapter
+from picard.adapters.orgmode_note_adapter import OrgmodeNoteAdapter
 
 
 def test_orgmode_note_round_trip(tmp_path):

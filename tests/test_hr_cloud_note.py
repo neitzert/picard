@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.hr_cloud_note import HrCloudNoteAdapter
+from picard.adapters.hr_cloud_note_adapter import HrCloudNoteAdapter
 
 
 def test_hr_cloud_note_round_trip(tmp_path):

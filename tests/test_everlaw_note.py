@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.everlaw_note import EverlawNoteAdapter
+from picard.adapters.everlaw_note_adapter import EverlawNoteAdapter
 
 
 def test_everlaw_note_round_trip(tmp_path):

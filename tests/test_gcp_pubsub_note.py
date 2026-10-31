@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_pubsub_note import GcpPubsubNoteAdapter
+from picard.adapters.gcp_pubsub_note_adapter import GcpPubsubNoteAdapter
 
 
 def test_gcp_pubsub_note_round_trip(tmp_path):

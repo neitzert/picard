@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.apteryx_note import ApteryxNoteAdapter
+from picard.adapters.apteryx_note_adapter import ApteryxNoteAdapter
 
 
 def test_apteryx_note_round_trip(tmp_path):

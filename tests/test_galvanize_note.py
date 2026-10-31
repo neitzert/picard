@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.galvanize_note import GalvanizeNoteAdapter
+from picard.adapters.galvanize_note_adapter import GalvanizeNoteAdapter
 
 
 def test_galvanize_note_round_trip(tmp_path):

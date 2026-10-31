@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cineform_note import CineformNoteAdapter
+from picard.adapters.cineform_note_adapter import CineformNoteAdapter
 
 
 def test_cineform_note_round_trip(tmp_path):

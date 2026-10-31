@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xola_note import XolaNoteAdapter
+from picard.adapters.xola_note_adapter import XolaNoteAdapter
 
 
 def test_xola_note_round_trip(tmp_path):

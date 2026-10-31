@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rezovation_note import RezovationNoteAdapter
+from picard.adapters.rezovation_note_adapter import RezovationNoteAdapter
 
 
 def test_rezovation_note_round_trip(tmp_path):

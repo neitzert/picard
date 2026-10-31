@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.divvy_note import DivvyNoteAdapter
+from picard.adapters.divvy_note_adapter import DivvyNoteAdapter
 
 
 def test_divvy_note_round_trip(tmp_path):

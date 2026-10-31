@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wise_note import WiseNoteAdapter
+from picard.adapters.wise_note_adapter import WiseNoteAdapter
 
 
 def test_wise_note_round_trip(tmp_path):

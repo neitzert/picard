@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xiso_note import XisoNoteAdapter
+from picard.adapters.xiso_note_adapter import XisoNoteAdapter
 
 
 def test_xiso_note_round_trip(tmp_path):

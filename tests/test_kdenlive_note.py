@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kdenlive_note import KdenliveNoteAdapter
+from picard.adapters.kdenlive_note_adapter import KdenliveNoteAdapter
 
 
 def test_kdenlive_note_round_trip(tmp_path):

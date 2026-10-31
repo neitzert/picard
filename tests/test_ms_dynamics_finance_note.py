@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ms_dynamics_finance_note import MsDynamicsFinanceNoteAdapter
+from picard.adapters.ms_dynamics_finance_note_adapter import MsDynamicsFinanceNoteAdapter
 
 
 def test_ms_dynamics_finance_note_round_trip(tmp_path):

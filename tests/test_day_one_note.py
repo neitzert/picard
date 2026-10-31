@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.day_one_note import DayOneNoteAdapter
+from picard.adapters.day_one_note_adapter import DayOneNoteAdapter
 
 
 def test_day_one_note_round_trip(tmp_path):

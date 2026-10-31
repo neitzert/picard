@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.usd_note import UsdNoteAdapter
+from picard.adapters.usd_note_adapter import UsdNoteAdapter
 
 
 def test_usd_note_round_trip(tmp_path):

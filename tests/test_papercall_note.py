@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.papercall_note import PapercallNoteAdapter
+from picard.adapters.papercall_note_adapter import PapercallNoteAdapter
 
 def test_papercall_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.osf_preprints_note import OsfPreprintsNoteAdapter
+from picard.adapters.osf_preprints_note_adapter import OsfPreprintsNoteAdapter
 
 
 def test_osf_preprints_note_round_trip(tmp_path):

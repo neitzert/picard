@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mssql_bcp_note import MssqlBcpNoteAdapter
+from picard.adapters.mssql_bcp_note_adapter import MssqlBcpNoteAdapter
 
 
 def test_mssql_bcp_note_round_trip(tmp_path):

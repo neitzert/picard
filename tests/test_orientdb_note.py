@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.orientdb_note import OrientdbNoteAdapter
+from picard.adapters.orientdb_note_adapter import OrientdbNoteAdapter
 
 
 def test_orientdb_note_round_trip(tmp_path):

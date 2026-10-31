@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.wodify_note import WodifyNoteAdapter
+from picard.adapters.wodify_note_adapter import WodifyNoteAdapter
 
 
 def test_wodify_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ivalua_note import IvaluaNoteAdapter
+from picard.adapters.ivalua_note_adapter import IvaluaNoteAdapter
 
 
 def test_ivalua_note_round_trip(tmp_path):

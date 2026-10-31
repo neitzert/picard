@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.yubico_note import YubicoNoteAdapter
+from picard.adapters.yubico_note_adapter import YubicoNoteAdapter
 
 def test_yubico_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trulia_note import TruliaNoteAdapter
+from picard.adapters.trulia_note_adapter import TruliaNoteAdapter
 
 
 def test_trulia_note_round_trip(tmp_path):

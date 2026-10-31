@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netflow_note import NetflowNoteAdapter
+from picard.adapters.netflow_note_adapter import NetflowNoteAdapter
 
 
 def test_netflow_note_round_trip(tmp_path):

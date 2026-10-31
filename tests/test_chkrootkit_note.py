@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chkrootkit_note import ChkrootkitNoteAdapter
+from picard.adapters.chkrootkit_note_adapter import ChkrootkitNoteAdapter
 
 def test_chkrootkit_note_round_trip(tmp_path):
     async def _run():

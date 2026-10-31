@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.okta_note import OktaNoteAdapter
+from picard.adapters.okta_note_adapter import OktaNoteAdapter
 
 
 def test_okta_note_round_trip(tmp_path):

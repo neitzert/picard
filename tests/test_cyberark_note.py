@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cyberark_note import CyberarkNoteAdapter
+from picard.adapters.cyberark_note_adapter import CyberarkNoteAdapter
 
 
 def test_cyberark_note_round_trip(tmp_path):

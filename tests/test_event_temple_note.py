@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.event_temple_note import EventTempleNoteAdapter
+from picard.adapters.event_temple_note_adapter import EventTempleNoteAdapter
 
 
 def test_event_temple_note_round_trip(tmp_path):

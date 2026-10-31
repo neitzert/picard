@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paychex_hr_note import PaychexHrNoteAdapter
+from picard.adapters.paychex_hr_note_adapter import PaychexHrNoteAdapter
 
 def test_paychex_hr_note_round_trip(tmp_path):
     async def _run():

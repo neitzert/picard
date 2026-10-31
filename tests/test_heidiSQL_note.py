@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.heidiSQL_note import HeidisqlNoteAdapter
+from picard.adapters.heidiSQL_note_adapter import HeidisqlNoteAdapter
 
 def test_heidiSQL_note_round_trip(tmp_path):
     async def _run():

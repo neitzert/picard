@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gravity_forms_note import GravityFormsNoteAdapter
+from picard.adapters.gravity_forms_note_adapter import GravityFormsNoteAdapter
 
 
 def test_gravity_forms_note_round_trip(tmp_path):

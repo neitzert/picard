@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.grafana_cloud_note import GrafanaCloudNoteAdapter
+from picard.adapters.grafana_cloud_note_adapter import GrafanaCloudNoteAdapter
 
 
 def test_grafana_cloud_note_round_trip(tmp_path):

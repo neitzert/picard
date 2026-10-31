@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nifty_note import NiftyNoteAdapter
+from picard.adapters.nifty_note_adapter import NiftyNoteAdapter
 
 def test_nifty_note_round_trip(tmp_path):
     async def _run():

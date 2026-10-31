@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cybozu_note import CybozuNoteAdapter
+from picard.adapters.cybozu_note_adapter import CybozuNoteAdapter
 
 
 def test_cybozu_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.heartland_retail_note import HeartlandRetailNoteAdapter
+from picard.adapters.heartland_retail_note_adapter import HeartlandRetailNoteAdapter
 
 
 def test_heartland_retail_note_round_trip(tmp_path):

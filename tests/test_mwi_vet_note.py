@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mwi_vet_note import MwiVetNoteAdapter
+from picard.adapters.mwi_vet_note_adapter import MwiVetNoteAdapter
 
 def test_mwi_vet_note_round_trip(tmp_path):
     async def _run():

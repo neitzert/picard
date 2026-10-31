@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.conservis_note import ConservisNoteAdapter
+from picard.adapters.conservis_note_adapter import ConservisNoteAdapter
 
 
 def test_conservis_note_round_trip(tmp_path):

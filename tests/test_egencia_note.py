@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.egencia_note import EgenciaNoteAdapter
+from picard.adapters.egencia_note_adapter import EgenciaNoteAdapter
 
 def test_egencia_note_round_trip(tmp_path):
     async def _run():

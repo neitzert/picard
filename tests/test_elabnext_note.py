@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.elabnext_note import ElabnextNoteAdapter
+from picard.adapters.elabnext_note_adapter import ElabnextNoteAdapter
 
 def test_elabnext_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.uxpin_note import UxpinNoteAdapter
+from picard.adapters.uxpin_note_adapter import UxpinNoteAdapter
 
 def test_uxpin_note_round_trip(tmp_path):
     async def _run():

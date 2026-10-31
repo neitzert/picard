@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kepler_gl_note import KeplerGlNoteAdapter
+from picard.adapters.kepler_gl_note_adapter import KeplerGlNoteAdapter
 
 
 def test_kepler_gl_note_round_trip(tmp_path):

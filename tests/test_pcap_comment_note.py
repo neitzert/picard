@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pcap_comment_note import PcapCommentNoteAdapter
+from picard.adapters.pcap_comment_note_adapter import PcapCommentNoteAdapter
 
 def test_pcap_comment_note_round_trip(tmp_path):
     async def _run():

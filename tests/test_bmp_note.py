@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bmp_note import BmpNoteAdapter
+from picard.adapters.bmp_note_adapter import BmpNoteAdapter
 
 
 def test_bmp_note_round_trip(tmp_path):

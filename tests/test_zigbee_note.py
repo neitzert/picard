@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zigbee_note import ZigbeeNoteAdapter
+from picard.adapters.zigbee_note_adapter import ZigbeeNoteAdapter
 
 
 def test_zigbee_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.synxis_note import SynxisNoteAdapter
+from picard.adapters.synxis_note_adapter import SynxisNoteAdapter
 
 
 def test_synxis_note_round_trip(tmp_path):

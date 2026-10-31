@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.natero_note import NateroNoteAdapter
+from picard.adapters.natero_note_adapter import NateroNoteAdapter
 
 def test_natero_note_round_trip(tmp_path):
     async def _run():

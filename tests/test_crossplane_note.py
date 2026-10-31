@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.crossplane_note import CrossplaneNoteAdapter
+from picard.adapters.crossplane_note_adapter import CrossplaneNoteAdapter
 
 
 def test_crossplane_note_round_trip(tmp_path):

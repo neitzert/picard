@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wav_bext_note import WavBextNoteAdapter
+from picard.adapters.wav_bext_note_adapter import WavBextNoteAdapter
 
 
 def test_wav_bext_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.symfony_note import SymfonyNoteAdapter
+from picard.adapters.symfony_note_adapter import SymfonyNoteAdapter
 
 
 def test_symfony_note_round_trip(tmp_path):

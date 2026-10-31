@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gg_note import GgNoteAdapter
+from picard.adapters.gg_note_adapter import GgNoteAdapter
 
 
 def test_gg_note_round_trip(tmp_path):

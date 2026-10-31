@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zip_pay_note import ZipPayNoteAdapter
+from picard.adapters.zip_pay_note_adapter import ZipPayNoteAdapter
 
 def test_zip_pay_note_round_trip(tmp_path):
     async def _run():

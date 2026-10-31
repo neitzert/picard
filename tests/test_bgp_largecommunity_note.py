@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bgp_largecommunity_note import BgpLargecommunityNoteAdapter
+from picard.adapters.bgp_largecommunity_note_adapter import BgpLargecommunityNoteAdapter
 
 
 def test_bgp_largecommunity_note_round_trip(tmp_path):

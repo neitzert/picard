@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.restructuredtext_note import RestructuredtextNoteAdapter
+from picard.adapters.restructuredtext_note_adapter import RestructuredtextNoteAdapter
 
 def test_restructuredtext_note_round_trip(tmp_path):
     async def _run():

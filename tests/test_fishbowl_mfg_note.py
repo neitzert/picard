@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fishbowl_mfg_note import FishbowlMfgNoteAdapter
+from picard.adapters.fishbowl_mfg_note_adapter import FishbowlMfgNoteAdapter
 
 
 def test_fishbowl_mfg_note_round_trip(tmp_path):

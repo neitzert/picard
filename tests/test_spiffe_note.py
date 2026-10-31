@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spiffe_note import SpiffeNoteAdapter
+from picard.adapters.spiffe_note_adapter import SpiffeNoteAdapter
 
 
 def test_spiffe_note_round_trip(tmp_path):

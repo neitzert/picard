@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.guestware_note import GuestwareNoteAdapter
+from picard.adapters.guestware_note_adapter import GuestwareNoteAdapter
 
 
 def test_guestware_note_round_trip(tmp_path):

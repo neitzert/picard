@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sellercloud_note import SellercloudNoteAdapter
+from picard.adapters.sellercloud_note_adapter import SellercloudNoteAdapter
 
 
 def test_sellercloud_note_round_trip(tmp_path):

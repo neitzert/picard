@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webroot_note import WebrootNoteAdapter
+from picard.adapters.webroot_note_adapter import WebrootNoteAdapter
 
 
 def test_webroot_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mri_note import MriNoteAdapter
+from picard.adapters.mri_note_adapter import MriNoteAdapter
 
 
 def test_mri_note_round_trip(tmp_path):

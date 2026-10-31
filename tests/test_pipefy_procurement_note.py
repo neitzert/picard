@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pipefy_procurement_note import PipefyProcurementNoteAdapter
+from picard.adapters.pipefy_procurement_note_adapter import PipefyProcurementNoteAdapter
 
 
 def test_pipefy_procurement_note_round_trip(tmp_path):

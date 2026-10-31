@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.drone_note import DroneNoteAdapter
+from picard.adapters.drone_note_adapter import DroneNoteAdapter
 
 
 def test_drone_note_round_trip(tmp_path):

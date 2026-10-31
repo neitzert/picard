@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.casamba_note import CasambaNoteAdapter
+from picard.adapters.casamba_note_adapter import CasambaNoteAdapter
 
 
 def test_casamba_note_round_trip(tmp_path):

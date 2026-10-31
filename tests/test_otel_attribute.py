@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.otel_attribute import OtelAttributeAdapter
+from picard.adapters.otel_attribute_adapter import OtelAttributeAdapter
 
 
 def test_otel_attribute_round_trip(tmp_path):

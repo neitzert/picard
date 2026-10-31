@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.castor_note import CastorNoteAdapter
+from picard.adapters.castor_note_adapter import CastorNoteAdapter
 
 def test_castor_note_round_trip(tmp_path):
     async def _run():

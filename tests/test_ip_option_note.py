@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ip_option_note import IpOptionNoteAdapter
+from picard.adapters.ip_option_note_adapter import IpOptionNoteAdapter
 
 
 def test_ip_option_note_round_trip(tmp_path):

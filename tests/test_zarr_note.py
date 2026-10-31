@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zarr_note import ZarrNoteAdapter
+from picard.adapters.zarr_note_adapter import ZarrNoteAdapter
 
 
 def test_zarr_note_round_trip(tmp_path):

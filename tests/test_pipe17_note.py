@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pipe17_note import Pipe17NoteAdapter
+from picard.adapters.pipe17_note_adapter import Pipe17NoteAdapter
 
 
 def test_pipe17_note_round_trip(tmp_path):

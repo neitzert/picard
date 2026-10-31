@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.heroku_note import HerokuNoteAdapter
+from picard.adapters.heroku_note_adapter import HerokuNoteAdapter
 
 def test_heroku_note_round_trip(tmp_path):
     async def _run():

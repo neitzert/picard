@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bynder_note import BynderNoteAdapter
+from picard.adapters.bynder_note_adapter import BynderNoteAdapter
 
 
 def test_bynder_note_round_trip(tmp_path):

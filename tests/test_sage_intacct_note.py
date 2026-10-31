@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sage_intacct_note import SageIntacctNoteAdapter
+from picard.adapters.sage_intacct_note_adapter import SageIntacctNoteAdapter
 
 
 def test_sage_intacct_note_round_trip(tmp_path):

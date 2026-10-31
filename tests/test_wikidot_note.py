@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wikidot_note import WikidotNoteAdapter
+from picard.adapters.wikidot_note_adapter import WikidotNoteAdapter
 
 def test_wikidot_note_round_trip(tmp_path):
     async def _run():

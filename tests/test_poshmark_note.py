@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.poshmark_note import PoshmarkNoteAdapter
+from picard.adapters.poshmark_note_adapter import PoshmarkNoteAdapter
 
 def test_poshmark_note_round_trip(tmp_path):
     async def _run():

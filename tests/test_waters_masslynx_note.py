@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.waters_masslynx_note import WatersMasslynxNoteAdapter
+from picard.adapters.waters_masslynx_note_adapter import WatersMasslynxNoteAdapter
 
 
 def test_waters_masslynx_note_round_trip(tmp_path):

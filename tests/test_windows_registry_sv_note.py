@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.windows_registry_sv_note import WindowsRegistrySvNoteAdapter
+from picard.adapters.windows_registry_sv_note_adapter import WindowsRegistrySvNoteAdapter
 
 def test_windows_registry_sv_note_round_trip(tmp_path):
     async def _run():

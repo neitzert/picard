@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.r_roxygen import RRoxygenAdapter
+from picard.adapters.r_roxygen_adapter import RRoxygenAdapter
 
 
 def test_r_roxygen_round_trip(tmp_path):

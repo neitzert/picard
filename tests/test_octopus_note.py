@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.octopus_note import OctopusNoteAdapter
+from picard.adapters.octopus_note_adapter import OctopusNoteAdapter
 
 
 def test_octopus_note_round_trip(tmp_path):

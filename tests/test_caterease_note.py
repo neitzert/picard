@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.caterease_note import CatereaseNoteAdapter
+from picard.adapters.caterease_note_adapter import CatereaseNoteAdapter
 
 
 def test_caterease_note_round_trip(tmp_path):

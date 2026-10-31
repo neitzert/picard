@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.moogsoft_note import MoogsoftNoteAdapter
+from picard.adapters.moogsoft_note_adapter import MoogsoftNoteAdapter
 
 
 def test_moogsoft_note_round_trip(tmp_path):

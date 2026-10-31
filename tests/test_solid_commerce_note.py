@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.solid_commerce_note import SolidCommerceNoteAdapter
+from picard.adapters.solid_commerce_note_adapter import SolidCommerceNoteAdapter
 
 def test_solid_commerce_note_round_trip(tmp_path):
     async def _run():

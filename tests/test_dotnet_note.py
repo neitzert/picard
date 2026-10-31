@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dotnet_note import DotnetNoteAdapter
+from picard.adapters.dotnet_note_adapter import DotnetNoteAdapter
 
 def test_dotnet_note_round_trip(tmp_path):
     async def _run():

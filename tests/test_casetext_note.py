@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.casetext_note import CasetextNoteAdapter
+from picard.adapters.casetext_note_adapter import CasetextNoteAdapter
 
 
 def test_casetext_note_round_trip(tmp_path):

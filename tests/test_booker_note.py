@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.booker_note import BookerNoteAdapter
+from picard.adapters.booker_note_adapter import BookerNoteAdapter
 
 
 def test_booker_note_round_trip(tmp_path):

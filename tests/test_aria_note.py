@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aria_note import AriaNoteAdapter
+from picard.adapters.aria_note_adapter import AriaNoteAdapter
 
 def test_aria_note_round_trip(tmp_path):
     async def _run():

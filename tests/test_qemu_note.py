@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qemu_note import QemuNoteAdapter
+from picard.adapters.qemu_note_adapter import QemuNoteAdapter
 
 def test_qemu_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coverhound_note import CoverhoundNoteAdapter
+from picard.adapters.coverhound_note_adapter import CoverhoundNoteAdapter
 
 
 def test_coverhound_note_round_trip(tmp_path):

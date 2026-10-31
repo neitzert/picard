@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lookml_note import LookmlNoteAdapter
+from picard.adapters.lookml_note_adapter import LookmlNoteAdapter
 
 def test_lookml_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nominatim_note import NominatimNoteAdapter
+from picard.adapters.nominatim_note_adapter import NominatimNoteAdapter
 
 
 def test_nominatim_note_round_trip(tmp_path):

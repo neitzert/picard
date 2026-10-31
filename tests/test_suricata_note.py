@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.suricata_note import SuricataNoteAdapter
+from picard.adapters.suricata_note_adapter import SuricataNoteAdapter
 
 def test_suricata_note_round_trip(tmp_path):
     async def _run():

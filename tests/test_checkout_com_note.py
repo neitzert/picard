@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.checkout_com_note import CheckoutComNoteAdapter
+from picard.adapters.checkout_com_note_adapter import CheckoutComNoteAdapter
 
 
 def test_checkout_com_note_round_trip(tmp_path):

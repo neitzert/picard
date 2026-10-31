@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smugmug_note import SmugmugNoteAdapter
+from picard.adapters.smugmug_note_adapter import SmugmugNoteAdapter
 
 
 def test_smugmug_note_round_trip(tmp_path):

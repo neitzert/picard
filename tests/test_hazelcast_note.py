@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hazelcast_note import HazelcastNoteAdapter
+from picard.adapters.hazelcast_note_adapter import HazelcastNoteAdapter
 
 
 def test_hazelcast_note_round_trip(tmp_path):

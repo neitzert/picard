@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fotoware_note import FotowareNoteAdapter
+from picard.adapters.fotoware_note_adapter import FotowareNoteAdapter
 
 
 def test_fotoware_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.dealix_note import DealixNoteAdapter
+from picard.adapters.dealix_note_adapter import DealixNoteAdapter
 
 
 def test_dealix_note_round_trip(tmp_path):

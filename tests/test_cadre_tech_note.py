@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cadre_tech_note import CadreTechNoteAdapter
+from picard.adapters.cadre_tech_note_adapter import CadreTechNoteAdapter
 
 
 def test_cadre_tech_note_round_trip(tmp_path):

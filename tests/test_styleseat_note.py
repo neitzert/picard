@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.styleseat_note import StyleseatNoteAdapter
+from picard.adapters.styleseat_note_adapter import StyleseatNoteAdapter
 
 
 def test_styleseat_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.comodo_tour_note import ComodoTourNoteAdapter
+from picard.adapters.comodo_tour_note_adapter import ComodoTourNoteAdapter
 
 
 def test_comodo_tour_note_round_trip(tmp_path):

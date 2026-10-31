@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.squadcast_note import SquadcastNoteAdapter
+from picard.adapters.squadcast_note_adapter import SquadcastNoteAdapter
 
 
 def test_squadcast_note_round_trip(tmp_path):

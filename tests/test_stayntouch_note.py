@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.stayntouch_note import StayntouchNoteAdapter
+from picard.adapters.stayntouch_note_adapter import StayntouchNoteAdapter
 
 
 def test_stayntouch_note_round_trip(tmp_path):

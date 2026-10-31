@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_iot_greengrass_note import AwsIotGreengrassNoteAdapter
+from picard.adapters.aws_iot_greengrass_note_adapter import AwsIotGreengrassNoteAdapter
 
 def test_aws_iot_greengrass_note_round_trip(tmp_path):
     async def _run():

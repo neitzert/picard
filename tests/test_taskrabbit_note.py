@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.taskrabbit_note import TaskrabbitNoteAdapter
+from picard.adapters.taskrabbit_note_adapter import TaskrabbitNoteAdapter
 
 
 def test_taskrabbit_note_round_trip(tmp_path):

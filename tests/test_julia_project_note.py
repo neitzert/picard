@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.julia_project_note import JuliaProjectNoteAdapter
+from picard.adapters.julia_project_note_adapter import JuliaProjectNoteAdapter
 
 def test_julia_project_note_round_trip(tmp_path):
     async def _run():

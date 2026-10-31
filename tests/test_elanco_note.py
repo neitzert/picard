@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.elanco_note import ElancoNoteAdapter
+from picard.adapters.elanco_note_adapter import ElancoNoteAdapter
 
 def test_elanco_note_round_trip(tmp_path):
     async def _run():

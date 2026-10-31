@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ehopper_note import EhopperNoteAdapter
+from picard.adapters.ehopper_note_adapter import EhopperNoteAdapter
 
 
 def test_ehopper_note_round_trip(tmp_path):

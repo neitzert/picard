@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cobalt_strike_note import CobaltStrikeNoteAdapter
+from picard.adapters.cobalt_strike_note_adapter import CobaltStrikeNoteAdapter
 
 def test_cobalt_strike_note_round_trip(tmp_path):
     async def _run():

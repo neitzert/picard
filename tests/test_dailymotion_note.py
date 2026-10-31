@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dailymotion_note import DailymotionNoteAdapter
+from picard.adapters.dailymotion_note_adapter import DailymotionNoteAdapter
 
 
 def test_dailymotion_note_round_trip(tmp_path):

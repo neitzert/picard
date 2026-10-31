@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.courier_imap_note import CourierImapNoteAdapter
+from picard.adapters.courier_imap_note_adapter import CourierImapNoteAdapter
 
 
 def test_courier_imap_note_round_trip(tmp_path):

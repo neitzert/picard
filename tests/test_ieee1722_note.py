@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ieee1722_note import Ieee1722NoteAdapter
+from picard.adapters.ieee1722_note_adapter import Ieee1722NoteAdapter
 
 
 def test_ieee1722_note_round_trip(tmp_path):

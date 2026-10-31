@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.capnproto_note import CapnprotoNoteAdapter
+from picard.adapters.capnproto_note_adapter import CapnprotoNoteAdapter
 
 
 def test_capnproto_note_round_trip(tmp_path):

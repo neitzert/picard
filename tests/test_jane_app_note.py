@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jane_app_note import JaneAppNoteAdapter
+from picard.adapters.jane_app_note_adapter import JaneAppNoteAdapter
 
 
 def test_jane_app_note_round_trip(tmp_path):

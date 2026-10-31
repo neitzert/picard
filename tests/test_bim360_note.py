@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bim360_note import Bim360NoteAdapter
+from picard.adapters.bim360_note_adapter import Bim360NoteAdapter
 
 def test_bim360_note_round_trip(tmp_path):
     async def _run():

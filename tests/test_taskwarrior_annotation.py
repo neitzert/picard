@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.taskwarrior_annotation import TaskwarriorAnnotationAdapter
+from picard.adapters.taskwarrior_annotation_adapter import TaskwarriorAnnotationAdapter
 
 
 def test_taskwarrior_annotation_round_trip(tmp_path):

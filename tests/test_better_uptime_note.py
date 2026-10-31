@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.better_uptime_note import BetterUptimeNoteAdapter
+from picard.adapters.better_uptime_note_adapter import BetterUptimeNoteAdapter
 
 def test_better_uptime_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fleek_note import FleekNoteAdapter
+from picard.adapters.fleek_note_adapter import FleekNoteAdapter
 
 
 def test_fleek_note_round_trip(tmp_path):

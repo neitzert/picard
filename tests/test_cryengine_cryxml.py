@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cryengine_cryxml import CryengineCryxmlAdapter
+from picard.adapters.cryengine_cryxml_adapter import CryengineCryxmlAdapter
 
 
 def test_cryengine_cryxml_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shotcut_note import ShotcutNoteAdapter
+from picard.adapters.shotcut_note_adapter import ShotcutNoteAdapter
 
 
 def test_shotcut_note_round_trip(tmp_path):

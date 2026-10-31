@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.databricks_note import DatabricksNoteAdapter
+from picard.adapters.databricks_note_adapter import DatabricksNoteAdapter
 
 
 def test_databricks_note_round_trip(tmp_path):

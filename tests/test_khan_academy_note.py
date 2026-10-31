@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.khan_academy_note import KhanAcademyNoteAdapter
+from picard.adapters.khan_academy_note_adapter import KhanAcademyNoteAdapter
 
 def test_khan_academy_note_round_trip(tmp_path):
     async def _run():

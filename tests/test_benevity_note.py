@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.benevity_note import BenevityNoteAdapter
+from picard.adapters.benevity_note_adapter import BenevityNoteAdapter
 
 def test_benevity_note_round_trip(tmp_path):
     async def _run():

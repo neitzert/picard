@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.esri_note import EsriNoteAdapter
+from picard.adapters.esri_note_adapter import EsriNoteAdapter
 
 
 def test_esri_note_round_trip(tmp_path):

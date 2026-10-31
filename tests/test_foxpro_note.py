@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.foxpro_note import FoxproNoteAdapter
+from picard.adapters.foxpro_note_adapter import FoxproNoteAdapter
 
 
 def test_foxpro_note_round_trip(tmp_path):

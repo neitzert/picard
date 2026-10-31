@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lodgify_note import LodgifyNoteAdapter
+from picard.adapters.lodgify_note_adapter import LodgifyNoteAdapter
 
 def test_lodgify_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cegid_note import CegidNoteAdapter
+from picard.adapters.cegid_note_adapter import CegidNoteAdapter
 
 
 def test_cegid_note_round_trip(tmp_path):

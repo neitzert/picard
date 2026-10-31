@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kitomba_note import KitombaNoteAdapter
+from picard.adapters.kitomba_note_adapter import KitombaNoteAdapter
 
 
 def test_kitomba_note_round_trip(tmp_path):

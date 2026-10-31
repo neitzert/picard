@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.yourcause_note import YourcauseNoteAdapter
+from picard.adapters.yourcause_note_adapter import YourcauseNoteAdapter
 
 
 def test_yourcause_note_round_trip(tmp_path):

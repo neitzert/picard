@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cronitor_note import CronitorNoteAdapter
+from picard.adapters.cronitor_note_adapter import CronitorNoteAdapter
 
 def test_cronitor_note_round_trip(tmp_path):
     async def _run():

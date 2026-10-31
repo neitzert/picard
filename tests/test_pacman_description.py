@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pacman_description import PacmanDescriptionAdapter
+from picard.adapters.pacman_description_adapter import PacmanDescriptionAdapter
 
 
 def test_pacman_description_round_trip(tmp_path):

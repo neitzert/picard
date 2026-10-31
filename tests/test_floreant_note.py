@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.floreant_note import FloreantNoteAdapter
+from picard.adapters.floreant_note_adapter import FloreantNoteAdapter
 
 
 def test_floreant_note_round_trip(tmp_path):

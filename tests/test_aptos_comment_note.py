@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aptos_comment_note import AptosCommentNoteAdapter
+from picard.adapters.aptos_comment_note_adapter import AptosCommentNoteAdapter
 
 def test_aptos_comment_note_round_trip(tmp_path):
     async def _run():

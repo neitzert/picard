@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kafka_header_note import KafkaHeaderNoteAdapter
+from picard.adapters.kafka_header_note_adapter import KafkaHeaderNoteAdapter
 
 def test_kafka_header_note_round_trip(tmp_path):
     async def _run():

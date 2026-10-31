@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dryad_note import DryadNoteAdapter
+from picard.adapters.dryad_note_adapter import DryadNoteAdapter
 
 
 def test_dryad_note_round_trip(tmp_path):

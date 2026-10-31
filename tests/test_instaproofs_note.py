@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.instaproofs_note import InstaproofsNoteAdapter
+from picard.adapters.instaproofs_note_adapter import InstaproofsNoteAdapter
 
 
 def test_instaproofs_note_round_trip(tmp_path):

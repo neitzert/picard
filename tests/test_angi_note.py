@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.angi_note import AngiNoteAdapter
+from picard.adapters.angi_note_adapter import AngiNoteAdapter
 
 
 def test_angi_note_round_trip(tmp_path):

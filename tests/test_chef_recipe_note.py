@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chef_recipe_note import ChefRecipeNoteAdapter
+from picard.adapters.chef_recipe_note_adapter import ChefRecipeNoteAdapter
 
 
 def test_chef_recipe_note_round_trip(tmp_path):

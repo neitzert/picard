@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kml_note import KmlNoteAdapter
+from picard.adapters.kml_note_adapter import KmlNoteAdapter
 
 
 def test_kml_note_round_trip(tmp_path):

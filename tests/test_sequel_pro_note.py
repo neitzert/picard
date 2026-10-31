@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sequel_pro_note import SequelProNoteAdapter
+from picard.adapters.sequel_pro_note_adapter import SequelProNoteAdapter
 
 def test_sequel_pro_note_round_trip(tmp_path):
     async def _run():

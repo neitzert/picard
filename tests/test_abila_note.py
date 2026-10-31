@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.abila_note import AbilaNoteAdapter
+from picard.adapters.abila_note_adapter import AbilaNoteAdapter
 
 
 def test_abila_note_round_trip(tmp_path):

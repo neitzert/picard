@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blynk_note import BlynkNoteAdapter
+from picard.adapters.blynk_note_adapter import BlynkNoteAdapter
 
 
 def test_blynk_note_round_trip(tmp_path):

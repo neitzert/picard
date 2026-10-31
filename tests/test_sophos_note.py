@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sophos_note import SophosNoteAdapter
+from picard.adapters.sophos_note_adapter import SophosNoteAdapter
 
 
 def test_sophos_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.todoist_note import TodoistNoteAdapter
+from picard.adapters.todoist_note_adapter import TodoistNoteAdapter
 
 
 def test_todoist_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.corecon_note import CoreconNoteAdapter
+from picard.adapters.corecon_note_adapter import CoreconNoteAdapter
 
 def test_corecon_note_round_trip(tmp_path):
     async def _run():

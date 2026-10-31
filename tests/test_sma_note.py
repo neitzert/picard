@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sma_note import SmaNoteAdapter
+from picard.adapters.sma_note_adapter import SmaNoteAdapter
 
 
 def test_sma_note_round_trip(tmp_path):

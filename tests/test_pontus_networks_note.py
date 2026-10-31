@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pontus_networks_note import PontusNetworksNoteAdapter
+from picard.adapters.pontus_networks_note_adapter import PontusNetworksNoteAdapter
 
 
 def test_pontus_networks_note_round_trip(tmp_path):

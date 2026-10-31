@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.productsup_note import ProductsupNoteAdapter
+from picard.adapters.productsup_note_adapter import ProductsupNoteAdapter
 
 
 def test_productsup_note_round_trip(tmp_path):

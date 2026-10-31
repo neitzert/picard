@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.easyvista_note import EasyvistaNoteAdapter
+from picard.adapters.easyvista_note_adapter import EasyvistaNoteAdapter
 
 
 def test_easyvista_note_round_trip(tmp_path):

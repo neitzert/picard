@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_erp_cloud_note import OracleErpCloudNoteAdapter
+from picard.adapters.oracle_erp_cloud_note_adapter import OracleErpCloudNoteAdapter
 
 
 def test_oracle_erp_cloud_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salesforce_gov_note import SalesforceGovNoteAdapter
+from picard.adapters.salesforce_gov_note_adapter import SalesforceGovNoteAdapter
 
 
 def test_salesforce_gov_note_round_trip(tmp_path):

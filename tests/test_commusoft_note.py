@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.commusoft_note import CommusoftNoteAdapter
+from picard.adapters.commusoft_note_adapter import CommusoftNoteAdapter
 
 
 def test_commusoft_note_round_trip(tmp_path):

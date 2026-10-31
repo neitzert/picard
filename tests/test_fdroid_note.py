@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fdroid_note import FdroidNoteAdapter
+from picard.adapters.fdroid_note_adapter import FdroidNoteAdapter
 
 def test_fdroid_note_round_trip(tmp_path):
     async def _run():

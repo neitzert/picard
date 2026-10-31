@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sidexis_note import SidexisNoteAdapter
+from picard.adapters.sidexis_note_adapter import SidexisNoteAdapter
 
 
 def test_sidexis_note_round_trip(tmp_path):

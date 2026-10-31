@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.garmin_connect_note import GarminConnectNoteAdapter
+from picard.adapters.garmin_connect_note_adapter import GarminConnectNoteAdapter
 
 def test_garmin_connect_note_round_trip(tmp_path):
     async def _run():

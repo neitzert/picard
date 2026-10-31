@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.timematters_note import TimemattersNoteAdapter
+from picard.adapters.timematters_note_adapter import TimemattersNoteAdapter
 
 
 def test_timematters_note_round_trip(tmp_path):

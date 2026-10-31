@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fieldd_note import FielddNoteAdapter
+from picard.adapters.fieldd_note_adapter import FielddNoteAdapter
 
 
 def test_fieldd_note_round_trip(tmp_path):

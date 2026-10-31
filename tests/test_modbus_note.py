@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.modbus_note import ModbusNoteAdapter
+from picard.adapters.modbus_note_adapter import ModbusNoteAdapter
 
 
 def test_modbus_note_round_trip(tmp_path):

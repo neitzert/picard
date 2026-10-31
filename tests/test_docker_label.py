@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.docker_label import DockerLabelAdapter
+from picard.adapters.docker_label_adapter import DockerLabelAdapter
 
 
 def test_docker_label_round_trip(tmp_path):

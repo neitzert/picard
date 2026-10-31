@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.businessglossary_note import BusinessglossaryNoteAdapter
+from picard.adapters.businessglossary_note_adapter import BusinessglossaryNoteAdapter
 
 def test_businessglossary_note_round_trip(tmp_path):
     async def _run():

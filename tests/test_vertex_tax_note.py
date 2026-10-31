@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vertex_tax_note import VertexTaxNoteAdapter
+from picard.adapters.vertex_tax_note_adapter import VertexTaxNoteAdapter
 
 
 def test_vertex_tax_note_round_trip(tmp_path):

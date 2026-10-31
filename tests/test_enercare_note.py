@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.enercare_note import EnercareNoteAdapter
+from picard.adapters.enercare_note_adapter import EnercareNoteAdapter
 
 
 def test_enercare_note_round_trip(tmp_path):

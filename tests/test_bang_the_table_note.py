@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bang_the_table_note import BangTheTableNoteAdapter
+from picard.adapters.bang_the_table_note_adapter import BangTheTableNoteAdapter
 
 def test_bang_the_table_note_round_trip(tmp_path):
     async def _run():

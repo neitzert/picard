@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.passkey_note import PasskeyNoteAdapter
+from picard.adapters.passkey_note_adapter import PasskeyNoteAdapter
 
 
 def test_passkey_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.patreon_note import PatreonNoteAdapter
+from picard.adapters.patreon_note_adapter import PatreonNoteAdapter
 
 def test_patreon_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blend_note import BlendNoteAdapter
+from picard.adapters.blend_note_adapter import BlendNoteAdapter
 
 
 def test_blend_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.dms_imanage_note import DmsImanageNoteAdapter
+from picard.adapters.dms_imanage_note_adapter import DmsImanageNoteAdapter
 
 
 def test_dms_imanage_note_round_trip(tmp_path):

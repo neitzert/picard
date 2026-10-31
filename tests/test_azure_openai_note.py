@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_openai_note import AzureOpenaiNoteAdapter
+from picard.adapters.azure_openai_note_adapter import AzureOpenaiNoteAdapter
 
 def test_azure_openai_note_round_trip(tmp_path):
     async def _run():

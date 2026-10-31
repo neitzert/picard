@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bootloader_note import BootloaderNoteAdapter
+from picard.adapters.bootloader_note_adapter import BootloaderNoteAdapter
 
 def test_bootloader_note_round_trip(tmp_path):
     async def _run():

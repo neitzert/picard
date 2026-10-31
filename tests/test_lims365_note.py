@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lims365_note import Lims365NoteAdapter
+from picard.adapters.lims365_note_adapter import Lims365NoteAdapter
 
 def test_lims365_note_round_trip(tmp_path):
     async def _run():

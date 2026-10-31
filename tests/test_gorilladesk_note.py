@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gorilladesk_note import GorilladeskNoteAdapter
+from picard.adapters.gorilladesk_note_adapter import GorilladeskNoteAdapter
 
 
 def test_gorilladesk_note_round_trip(tmp_path):

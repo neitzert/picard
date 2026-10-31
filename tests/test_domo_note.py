@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.domo_note import DomoNoteAdapter
+from picard.adapters.domo_note_adapter import DomoNoteAdapter
 
 
 def test_domo_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clickup_note import ClickupNoteAdapter
+from picard.adapters.clickup_note_adapter import ClickupNoteAdapter
 
 
 def test_clickup_note_round_trip(tmp_path):

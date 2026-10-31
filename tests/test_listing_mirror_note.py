@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.listing_mirror_note import ListingMirrorNoteAdapter
+from picard.adapters.listing_mirror_note_adapter import ListingMirrorNoteAdapter
 
 
 def test_listing_mirror_note_round_trip(tmp_path):

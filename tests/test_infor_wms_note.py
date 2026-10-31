@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.infor_wms_note import InforWmsNoteAdapter
+from picard.adapters.infor_wms_note_adapter import InforWmsNoteAdapter
 
 
 def test_infor_wms_note_round_trip(tmp_path):

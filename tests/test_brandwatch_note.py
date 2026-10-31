@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brandwatch_note import BrandwatchNoteAdapter
+from picard.adapters.brandwatch_note_adapter import BrandwatchNoteAdapter
 
 def test_brandwatch_note_round_trip(tmp_path):
     async def _run():

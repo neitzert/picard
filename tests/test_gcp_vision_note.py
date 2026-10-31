@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_vision_note import GcpVisionNoteAdapter
+from picard.adapters.gcp_vision_note_adapter import GcpVisionNoteAdapter
 
 def test_gcp_vision_note_round_trip(tmp_path):
     async def _run():

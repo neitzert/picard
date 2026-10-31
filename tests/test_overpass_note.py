@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.overpass_note import OverpassNoteAdapter
+from picard.adapters.overpass_note_adapter import OverpassNoteAdapter
 
 
 def test_overpass_note_round_trip(tmp_path):

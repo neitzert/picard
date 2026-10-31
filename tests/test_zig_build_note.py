@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zig_build_note import ZigBuildNoteAdapter
+from picard.adapters.zig_build_note_adapter import ZigBuildNoteAdapter
 
 def test_zig_build_note_round_trip(tmp_path):
     async def _run():

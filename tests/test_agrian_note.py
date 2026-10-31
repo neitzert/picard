@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agrian_note import AgrianNoteAdapter
+from picard.adapters.agrian_note_adapter import AgrianNoteAdapter
 
 
 def test_agrian_note_round_trip(tmp_path):

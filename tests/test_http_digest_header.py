@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.http_digest_header import HttpDigestHeaderAdapter
+from picard.adapters.http_digest_header_adapter import HttpDigestHeaderAdapter
 
 
 def test_http_digest_header_round_trip(tmp_path):

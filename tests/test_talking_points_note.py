@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.talking_points_note import TalkingPointsNoteAdapter
+from picard.adapters.talking_points_note_adapter import TalkingPointsNoteAdapter
 
 
 def test_talking_points_note_round_trip(tmp_path):

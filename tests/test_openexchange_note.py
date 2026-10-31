@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openexchange_note import OpenexchangeNoteAdapter
+from picard.adapters.openexchange_note_adapter import OpenexchangeNoteAdapter
 
 def test_openexchange_note_round_trip(tmp_path):
     async def _run():

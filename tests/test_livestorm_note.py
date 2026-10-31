@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.livestorm_note import LivestormNoteAdapter
+from picard.adapters.livestorm_note_adapter import LivestormNoteAdapter
 
 def test_livestorm_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.select_star_note import SelectStarNoteAdapter
+from picard.adapters.select_star_note_adapter import SelectStarNoteAdapter
 
 def test_select_star_note_round_trip(tmp_path):
     async def _run():

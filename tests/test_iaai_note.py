@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iaai_note import IaaiNoteAdapter
+from picard.adapters.iaai_note_adapter import IaaiNoteAdapter
 
 def test_iaai_note_round_trip(tmp_path):
     async def _run():

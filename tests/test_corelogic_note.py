@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.corelogic_note import CorelogicNoteAdapter
+from picard.adapters.corelogic_note_adapter import CorelogicNoteAdapter
 
 
 def test_corelogic_note_round_trip(tmp_path):

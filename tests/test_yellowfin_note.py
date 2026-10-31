@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.yellowfin_note import YellowfinNoteAdapter
+from picard.adapters.yellowfin_note_adapter import YellowfinNoteAdapter
 
 
 def test_yellowfin_note_round_trip(tmp_path):

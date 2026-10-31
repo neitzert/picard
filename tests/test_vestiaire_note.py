@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vestiaire_note import VestiaireNoteAdapter
+from picard.adapters.vestiaire_note_adapter import VestiaireNoteAdapter
 
 def test_vestiaire_note_round_trip(tmp_path):
     async def _run():

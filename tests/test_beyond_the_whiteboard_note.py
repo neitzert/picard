@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.beyond_the_whiteboard_note import BeyondTheWhiteboardNoteAdapter
+from picard.adapters.beyond_the_whiteboard_note_adapter import BeyondTheWhiteboardNoteAdapter
 
 
 def test_beyond_the_whiteboard_note_round_trip(tmp_path):

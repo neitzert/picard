@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.at_job_note import AtJobNoteAdapter
+from picard.adapters.at_job_note_adapter import AtJobNoteAdapter
 
 def test_at_job_note_round_trip(tmp_path):
     async def _run():

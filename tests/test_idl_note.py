@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.idl_note import IdlNoteAdapter
+from picard.adapters.idl_note_adapter import IdlNoteAdapter
 
 
 def test_idl_note_round_trip(tmp_path):

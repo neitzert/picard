@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shootproof_note import ShootproofNoteAdapter
+from picard.adapters.shootproof_note_adapter import ShootproofNoteAdapter
 
 
 def test_shootproof_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fluentbit_note import FluentbitNoteAdapter
+from picard.adapters.fluentbit_note_adapter import FluentbitNoteAdapter
 
 def test_fluentbit_note_round_trip(tmp_path):
     async def _run():

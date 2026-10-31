@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.priority_note import PriorityNoteAdapter
+from picard.adapters.priority_note_adapter import PriorityNoteAdapter
 
 
 def test_priority_note_round_trip(tmp_path):

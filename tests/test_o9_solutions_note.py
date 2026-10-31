@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.o9_solutions_note import O9SolutionsNoteAdapter
+from picard.adapters.o9_solutions_note_adapter import O9SolutionsNoteAdapter
 
 
 def test_o9_solutions_note_round_trip(tmp_path):

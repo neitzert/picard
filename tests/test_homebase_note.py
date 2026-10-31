@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.homebase_note import HomebaseNoteAdapter
+from picard.adapters.homebase_note_adapter import HomebaseNoteAdapter
 
 def test_homebase_note_round_trip(tmp_path):
     async def _run():

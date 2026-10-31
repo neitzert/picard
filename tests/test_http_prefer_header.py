@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.http_prefer_header import HttpPreferHeaderAdapter
+from picard.adapters.http_prefer_header_adapter import HttpPreferHeaderAdapter
 
 
 def test_http_prefer_header_round_trip(tmp_path):

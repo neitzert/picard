@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blue_yonder_note import BlueYonderNoteAdapter
+from picard.adapters.blue_yonder_note_adapter import BlueYonderNoteAdapter
 
 
 def test_blue_yonder_note_round_trip(tmp_path):

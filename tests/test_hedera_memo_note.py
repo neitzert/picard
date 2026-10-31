@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hedera_memo_note import HederaMemoNoteAdapter
+from picard.adapters.hedera_memo_note_adapter import HederaMemoNoteAdapter
 
 def test_hedera_memo_note_round_trip(tmp_path):
     async def _run():

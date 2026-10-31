@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datafeedwatch_note import DatafeedwatchNoteAdapter
+from picard.adapters.datafeedwatch_note_adapter import DatafeedwatchNoteAdapter
 
 
 def test_datafeedwatch_note_round_trip(tmp_path):

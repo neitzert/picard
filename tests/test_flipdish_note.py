@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flipdish_note import FlipdishNoteAdapter
+from picard.adapters.flipdish_note_adapter import FlipdishNoteAdapter
 
 
 def test_flipdish_note_round_trip(tmp_path):

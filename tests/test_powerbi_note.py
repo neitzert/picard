@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.powerbi_note import PowerbiNoteAdapter
+from picard.adapters.powerbi_note_adapter import PowerbiNoteAdapter
 
 def test_powerbi_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hydra_note import HydraNoteAdapter
+from picard.adapters.hydra_note_adapter import HydraNoteAdapter
 
 
 def test_hydra_note_round_trip(tmp_path):

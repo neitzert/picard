@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.simpro_note import SimproNoteAdapter
+from picard.adapters.simpro_note_adapter import SimproNoteAdapter
 
 
 def test_simpro_note_round_trip(tmp_path):

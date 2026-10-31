@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rpx_note import RpxNoteAdapter
+from picard.adapters.rpx_note_adapter import RpxNoteAdapter
 
 
 def test_rpx_note_round_trip(tmp_path):

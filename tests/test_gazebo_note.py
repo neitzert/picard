@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gazebo_note import GazeboNoteAdapter
+from picard.adapters.gazebo_note_adapter import GazeboNoteAdapter
 
 def test_gazebo_note_round_trip(tmp_path):
     async def _run():

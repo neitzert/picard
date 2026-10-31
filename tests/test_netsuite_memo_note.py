@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netsuite_memo_note import NetsuiteMemoNoteAdapter
+from picard.adapters.netsuite_memo_note_adapter import NetsuiteMemoNoteAdapter
 
 def test_netsuite_memo_note_round_trip(tmp_path):
     async def _run():

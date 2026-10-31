@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.au_annotation import AuAnnotationAdapter
+from picard.adapters.au_annotation_adapter import AuAnnotationAdapter
 
 
 def test_au_annotation_round_trip(tmp_path):

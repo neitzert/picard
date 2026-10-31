@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cacti_note import CactiNoteAdapter
+from picard.adapters.cacti_note_adapter import CactiNoteAdapter
 
 
 def test_cacti_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.midi2_note import Midi2NoteAdapter
+from picard.adapters.midi2_note_adapter import Midi2NoteAdapter
 
 
 def test_midi2_note_round_trip(tmp_path):

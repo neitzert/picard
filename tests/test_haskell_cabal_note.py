@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.haskell_cabal_note import HaskellCabalNoteAdapter
+from picard.adapters.haskell_cabal_note_adapter import HaskellCabalNoteAdapter
 
 def test_haskell_cabal_note_round_trip(tmp_path):
     async def _run():

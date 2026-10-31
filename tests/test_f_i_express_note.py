@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.f_i_express_note import FIExpressNoteAdapter
+from picard.adapters.f_i_express_note_adapter import FIExpressNoteAdapter
 
 def test_f_i_express_note_round_trip(tmp_path):
     async def _run():

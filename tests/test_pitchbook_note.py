@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pitchbook_note import PitchbookNoteAdapter
+from picard.adapters.pitchbook_note_adapter import PitchbookNoteAdapter
 
 def test_pitchbook_note_round_trip(tmp_path):
     async def _run():

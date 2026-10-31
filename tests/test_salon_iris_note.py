@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salon_iris_note import SalonIrisNoteAdapter
+from picard.adapters.salon_iris_note_adapter import SalonIrisNoteAdapter
 
 
 def test_salon_iris_note_round_trip(tmp_path):

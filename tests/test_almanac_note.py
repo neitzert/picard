@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.almanac_note import AlmanacNoteAdapter
+from picard.adapters.almanac_note_adapter import AlmanacNoteAdapter
 
 
 def test_almanac_note_round_trip(tmp_path):

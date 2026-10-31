@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sysctl_note import SysctlNoteAdapter
+from picard.adapters.sysctl_note_adapter import SysctlNoteAdapter
 
 def test_sysctl_note_round_trip(tmp_path):
     async def _run():

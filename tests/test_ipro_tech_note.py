@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ipro_tech_note import IproTechNoteAdapter
+from picard.adapters.ipro_tech_note_adapter import IproTechNoteAdapter
 
 
 def test_ipro_tech_note_round_trip(tmp_path):

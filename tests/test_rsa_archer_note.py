@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rsa_archer_note import RsaArcherNoteAdapter
+from picard.adapters.rsa_archer_note_adapter import RsaArcherNoteAdapter
 
 
 def test_rsa_archer_note_round_trip(tmp_path):

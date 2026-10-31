@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.filecamp_note import FilecampNoteAdapter
+from picard.adapters.filecamp_note_adapter import FilecampNoteAdapter
 
 
 def test_filecamp_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.agilysys_note import AgilysysNoteAdapter
+from picard.adapters.agilysys_note_adapter import AgilysysNoteAdapter
 
 
 def test_agilysys_note_round_trip(tmp_path):

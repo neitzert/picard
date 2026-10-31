@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smarthome_note import SmarthomeNoteAdapter
+from picard.adapters.smarthome_note_adapter import SmarthomeNoteAdapter
 
 
 def test_smarthome_note_round_trip(tmp_path):

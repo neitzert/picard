@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xero_note import XeroNoteAdapter
+from picard.adapters.xero_note_adapter import XeroNoteAdapter
 
 def test_xero_note_round_trip(tmp_path):
     async def _run():

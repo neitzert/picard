@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.isis_note import IsisNoteAdapter
+from picard.adapters.isis_note_adapter import IsisNoteAdapter
 
 
 def test_isis_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.housecall_pro_note import HousecallProNoteAdapter
+from picard.adapters.housecall_pro_note_adapter import HousecallProNoteAdapter
 
 
 def test_housecall_pro_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.hemlane_note import HemlaneNoteAdapter
+from picard.adapters.hemlane_note_adapter import HemlaneNoteAdapter
 
 
 def test_hemlane_note_round_trip(tmp_path):

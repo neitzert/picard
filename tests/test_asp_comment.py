@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.asp_comment import AspCommentAdapter
+from picard.adapters.asp_comment_adapter import AspCommentAdapter
 
 def test_asp_comment_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.asf_note import AsfNoteAdapter
+from picard.adapters.asf_note_adapter import AsfNoteAdapter
 
 
 def test_asf_note_round_trip(tmp_path):

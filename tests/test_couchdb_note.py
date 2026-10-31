@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.couchdb_note import CouchdbNoteAdapter
+from picard.adapters.couchdb_note_adapter import CouchdbNoteAdapter
 
 
 def test_couchdb_note_round_trip(tmp_path):

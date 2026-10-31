@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.publer_note import PublerNoteAdapter
+from picard.adapters.publer_note_adapter import PublerNoteAdapter
 
 
 def test_publer_note_round_trip(tmp_path):

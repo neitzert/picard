@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gbt_note import GbtNoteAdapter
+from picard.adapters.gbt_note_adapter import GbtNoteAdapter
 
 def test_gbt_note_round_trip(tmp_path):
     async def _run():

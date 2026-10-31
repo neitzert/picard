@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.avb_note import AvbNoteAdapter
+from picard.adapters.avb_note_adapter import AvbNoteAdapter
 
 
 def test_avb_note_round_trip(tmp_path):

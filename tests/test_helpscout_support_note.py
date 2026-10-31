@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.helpscout_support_note import HelpscoutSupportNoteAdapter
+from picard.adapters.helpscout_support_note_adapter import HelpscoutSupportNoteAdapter
 
 def test_helpscout_support_note_round_trip(tmp_path):
     async def _run():

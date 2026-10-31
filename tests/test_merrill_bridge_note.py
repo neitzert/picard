@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.merrill_bridge_note import MerrillBridgeNoteAdapter
+from picard.adapters.merrill_bridge_note_adapter import MerrillBridgeNoteAdapter
 
 def test_merrill_bridge_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.whois_tech_note import WhoisTechNoteAdapter
+from picard.adapters.whois_tech_note_adapter import WhoisTechNoteAdapter
 
 
 def test_whois_tech_note_round_trip(tmp_path):

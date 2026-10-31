@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.web3_storage_note import Web3StorageNoteAdapter
+from picard.adapters.web3_storage_note_adapter import Web3StorageNoteAdapter
 
 
 def test_web3_storage_note_round_trip(tmp_path):

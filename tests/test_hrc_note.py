@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hrc_note import HrcNoteAdapter
+from picard.adapters.hrc_note_adapter import HrcNoteAdapter
 
 
 def test_hrc_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hornetq_note import HornetqNoteAdapter
+from picard.adapters.hornetq_note_adapter import HornetqNoteAdapter
 
 
 def test_hornetq_note_round_trip(tmp_path):

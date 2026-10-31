@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.x3d_note import X3dNoteAdapter
+from picard.adapters.x3d_note_adapter import X3dNoteAdapter
 
 
 def test_x3d_note_round_trip(tmp_path):

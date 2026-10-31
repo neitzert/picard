@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.webots_note import WebotsNoteAdapter
+from picard.adapters.webots_note_adapter import WebotsNoteAdapter
 
 def test_webots_note_round_trip(tmp_path):
     async def _run():

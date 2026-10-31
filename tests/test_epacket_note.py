@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.epacket_note import EpacketNoteAdapter
+from picard.adapters.epacket_note_adapter import EpacketNoteAdapter
 
 def test_epacket_note_round_trip(tmp_path):
     async def _run():

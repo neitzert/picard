@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bamboo_hr_note import BambooHrNoteAdapter
+from picard.adapters.bamboo_hr_note_adapter import BambooHrNoteAdapter
 
 
 def test_bamboo_hr_note_round_trip(tmp_path):

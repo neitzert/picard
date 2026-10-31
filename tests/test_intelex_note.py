@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.intelex_note import IntelexNoteAdapter
+from picard.adapters.intelex_note_adapter import IntelexNoteAdapter
 
 
 def test_intelex_note_round_trip(tmp_path):

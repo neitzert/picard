@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.insight_direct_note import InsightDirectNoteAdapter
+from picard.adapters.insight_direct_note_adapter import InsightDirectNoteAdapter
 
 def test_insight_direct_note_round_trip(tmp_path):
     async def _run():

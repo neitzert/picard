@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.grass_note import GrassNoteAdapter
+from picard.adapters.grass_note_adapter import GrassNoteAdapter
 
 
 def test_grass_note_round_trip(tmp_path):

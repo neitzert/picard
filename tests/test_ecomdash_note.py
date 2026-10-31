@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ecomdash_note import EcomdashNoteAdapter
+from picard.adapters.ecomdash_note_adapter import EcomdashNoteAdapter
 
 
 def test_ecomdash_note_round_trip(tmp_path):

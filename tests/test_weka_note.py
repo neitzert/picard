@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weka_note import WekaNoteAdapter
+from picard.adapters.weka_note_adapter import WekaNoteAdapter
 
 def test_weka_note_round_trip(tmp_path):
     async def _run():

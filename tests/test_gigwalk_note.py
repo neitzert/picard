@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gigwalk_note import GigwalkNoteAdapter
+from picard.adapters.gigwalk_note_adapter import GigwalkNoteAdapter
 
 
 def test_gigwalk_note_round_trip(tmp_path):

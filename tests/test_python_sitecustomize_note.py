@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.python_sitecustomize_note import PythonSitecustomizeNoteAdapter
+from picard.adapters.python_sitecustomize_note_adapter import PythonSitecustomizeNoteAdapter
 
 def test_python_sitecustomize_note_round_trip(tmp_path):
     async def _run():

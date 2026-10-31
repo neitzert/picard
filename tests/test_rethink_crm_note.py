@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.rethink_crm_note import RethinkCrmNoteAdapter
+from picard.adapters.rethink_crm_note_adapter import RethinkCrmNoteAdapter
 
 
 def test_rethink_crm_note_round_trip(tmp_path):

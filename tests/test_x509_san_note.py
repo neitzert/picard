@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.x509_san_note import X509SanNoteAdapter
+from picard.adapters.x509_san_note_adapter import X509SanNoteAdapter
 
 
 def test_x509_san_note_round_trip(tmp_path):

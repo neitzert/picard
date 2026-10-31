@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vscode_snippet_note import VscodeSnippetNoteAdapter
+from picard.adapters.vscode_snippet_note_adapter import VscodeSnippetNoteAdapter
 
 def test_vscode_snippet_note_round_trip(tmp_path):
     async def _run():

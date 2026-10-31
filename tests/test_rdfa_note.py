@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rdfa_note import RdfaNoteAdapter
+from picard.adapters.rdfa_note_adapter import RdfaNoteAdapter
 
 
 def test_rdfa_note_round_trip(tmp_path):

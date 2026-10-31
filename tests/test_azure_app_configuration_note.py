@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_app_configuration_note import AzureAppConfigurationNoteAdapter
+from picard.adapters.azure_app_configuration_note_adapter import AzureAppConfigurationNoteAdapter
 
 def test_azure_app_configuration_note_round_trip(tmp_path):
     async def _run():

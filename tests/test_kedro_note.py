@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kedro_note import KedroNoteAdapter
+from picard.adapters.kedro_note_adapter import KedroNoteAdapter
 
 
 def test_kedro_note_round_trip(tmp_path):

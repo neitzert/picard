@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.revolution_ehr_note import RevolutionEhrNoteAdapter
+from picard.adapters.revolution_ehr_note_adapter import RevolutionEhrNoteAdapter
 
 
 def test_revolution_ehr_note_round_trip(tmp_path):

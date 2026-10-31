@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bonk_note import BonkNoteAdapter
+from picard.adapters.bonk_note_adapter import BonkNoteAdapter
 
 
 def test_bonk_note_round_trip(tmp_path):

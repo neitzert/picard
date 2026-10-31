@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sveltekit_note import SveltekitNoteAdapter
+from picard.adapters.sveltekit_note_adapter import SveltekitNoteAdapter
 
 
 def test_sveltekit_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wedding_wire_note import WeddingWireNoteAdapter
+from picard.adapters.wedding_wire_note_adapter import WeddingWireNoteAdapter
 
 
 def test_wedding_wire_note_round_trip(tmp_path):

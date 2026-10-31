@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weedmaps_note import WeedmapsNoteAdapter
+from picard.adapters.weedmaps_note_adapter import WeedmapsNoteAdapter
 
 
 def test_weedmaps_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dhl_note import DhlNoteAdapter
+from picard.adapters.dhl_note_adapter import DhlNoteAdapter
 
 def test_dhl_note_round_trip(tmp_path):
     async def _run():

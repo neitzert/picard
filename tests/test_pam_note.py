@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pam_note import PamNoteAdapter
+from picard.adapters.pam_note_adapter import PamNoteAdapter
 
 
 def test_pam_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.oracle_hospitality_note import OracleHospitalityNoteAdapter
+from picard.adapters.oracle_hospitality_note_adapter import OracleHospitalityNoteAdapter
 
 
 def test_oracle_hospitality_note_round_trip(tmp_path):

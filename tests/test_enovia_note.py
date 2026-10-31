@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.enovia_note import EnoviaNoteAdapter
+from picard.adapters.enovia_note_adapter import EnoviaNoteAdapter
 
 def test_enovia_note_round_trip(tmp_path):
     async def _run():

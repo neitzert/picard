@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hornbill_note import HornbillNoteAdapter
+from picard.adapters.hornbill_note_adapter import HornbillNoteAdapter
 
 def test_hornbill_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shimadzu_labsolutions_note import ShimadzuLabsolutionsNoteAdapter
+from picard.adapters.shimadzu_labsolutions_note_adapter import ShimadzuLabsolutionsNoteAdapter
 
 
 def test_shimadzu_labsolutions_note_round_trip(tmp_path):

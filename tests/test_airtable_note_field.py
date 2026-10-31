@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.airtable_note_field import AirtableNoteFieldAdapter
+from picard.adapters.airtable_note_field_adapter import AirtableNoteFieldAdapter
 
 
 def test_airtable_note_field_round_trip(tmp_path):

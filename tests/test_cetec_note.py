@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cetec_note import CetecNoteAdapter
+from picard.adapters.cetec_note_adapter import CetecNoteAdapter
 
 
 def test_cetec_note_round_trip(tmp_path):

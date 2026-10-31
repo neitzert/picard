@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.form_note import FormNoteAdapter
+from picard.adapters.form_note_adapter import FormNoteAdapter
 
 
 def test_form_note_round_trip(tmp_path):

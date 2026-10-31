@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kinderlime_note import KinderlimeNoteAdapter
+from picard.adapters.kinderlime_note_adapter import KinderlimeNoteAdapter
 
 
 def test_kinderlime_note_round_trip(tmp_path):

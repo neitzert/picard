@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.exr_note import ExrNoteAdapter
+from picard.adapters.exr_note_adapter import ExrNoteAdapter
 
 
 def test_exr_note_round_trip(tmp_path):

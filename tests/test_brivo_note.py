@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brivo_note import BrivoNoteAdapter
+from picard.adapters.brivo_note_adapter import BrivoNoteAdapter
 
 
 def test_brivo_note_round_trip(tmp_path):

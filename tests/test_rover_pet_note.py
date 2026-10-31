@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rover_pet_note import RoverPetNoteAdapter
+from picard.adapters.rover_pet_note_adapter import RoverPetNoteAdapter
 
 
 def test_rover_pet_note_round_trip(tmp_path):

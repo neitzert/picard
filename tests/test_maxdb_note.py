@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.maxdb_note import MaxdbNoteAdapter
+from picard.adapters.maxdb_note_adapter import MaxdbNoteAdapter
 
 
 def test_maxdb_note_round_trip(tmp_path):

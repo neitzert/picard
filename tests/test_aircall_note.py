@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aircall_note import AircallNoteAdapter
+from picard.adapters.aircall_note_adapter import AircallNoteAdapter
 
 def test_aircall_note_round_trip(tmp_path):
     async def _run():

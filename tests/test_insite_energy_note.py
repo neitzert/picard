@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.insite_energy_note import InsiteEnergyNoteAdapter
+from picard.adapters.insite_energy_note_adapter import InsiteEnergyNoteAdapter
 
 
 def test_insite_energy_note_round_trip(tmp_path):

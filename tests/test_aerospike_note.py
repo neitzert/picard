@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aerospike_note import AerospikeNoteAdapter
+from picard.adapters.aerospike_note_adapter import AerospikeNoteAdapter
 
 
 def test_aerospike_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tyler_munis_note import TylerMunisNoteAdapter
+from picard.adapters.tyler_munis_note_adapter import TylerMunisNoteAdapter
 
 def test_tyler_munis_note_round_trip(tmp_path):
     async def _run():

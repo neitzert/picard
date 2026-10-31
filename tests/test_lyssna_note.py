@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lyssna_note import LyssnaNoteAdapter
+from picard.adapters.lyssna_note_adapter import LyssnaNoteAdapter
 
 def test_lyssna_note_round_trip(tmp_path):
     async def _run():

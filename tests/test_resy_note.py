@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.resy_note import ResyNoteAdapter
+from picard.adapters.resy_note_adapter import ResyNoteAdapter
 
 def test_resy_note_round_trip(tmp_path):
     async def _run():

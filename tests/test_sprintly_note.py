@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sprintly_note import SprintlyNoteAdapter
+from picard.adapters.sprintly_note_adapter import SprintlyNoteAdapter
 
 def test_sprintly_note_round_trip(tmp_path):
     async def _run():

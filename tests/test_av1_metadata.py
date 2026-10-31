@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.av1_metadata import Av1MetadataAdapter
+from picard.adapters.av1_metadata_adapter import Av1MetadataAdapter
 
 
 def test_av1_metadata_round_trip(tmp_path):

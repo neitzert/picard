@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stova_note import StovaNoteAdapter
+from picard.adapters.stova_note_adapter import StovaNoteAdapter
 
 def test_stova_note_round_trip(tmp_path):
     async def _run():

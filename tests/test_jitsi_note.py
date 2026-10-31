@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jitsi_note import JitsiNoteAdapter
+from picard.adapters.jitsi_note_adapter import JitsiNoteAdapter
 
 def test_jitsi_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ezee_absolute_note import EzeeAbsoluteNoteAdapter
+from picard.adapters.ezee_absolute_note_adapter import EzeeAbsoluteNoteAdapter
 
 def test_ezee_absolute_note_round_trip(tmp_path):
     async def _run():

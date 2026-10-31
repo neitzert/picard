@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vonage_api_note import VonageApiNoteAdapter
+from picard.adapters.vonage_api_note_adapter import VonageApiNoteAdapter
 
 
 def test_vonage_api_note_round_trip(tmp_path):

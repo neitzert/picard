@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ipv6_extension_note import Ipv6ExtensionNoteAdapter
+from picard.adapters.ipv6_extension_note_adapter import Ipv6ExtensionNoteAdapter
 
 
 def test_ipv6_extension_note_round_trip(tmp_path):

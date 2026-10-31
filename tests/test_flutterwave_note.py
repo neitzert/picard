@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flutterwave_note import FlutterwaveNoteAdapter
+from picard.adapters.flutterwave_note_adapter import FlutterwaveNoteAdapter
 
 def test_flutterwave_note_round_trip(tmp_path):
     async def _run():

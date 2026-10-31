@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sport80_note import Sport80NoteAdapter
+from picard.adapters.sport80_note_adapter import Sport80NoteAdapter
 
 def test_sport80_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dhcp_option_note import DhcpOptionNoteAdapter
+from picard.adapters.dhcp_option_note_adapter import DhcpOptionNoteAdapter
 
 def test_dhcp_option_note_round_trip(tmp_path):
     async def _run():

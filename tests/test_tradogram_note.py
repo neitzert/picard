@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tradogram_note import TradogramNoteAdapter
+from picard.adapters.tradogram_note_adapter import TradogramNoteAdapter
 
 
 def test_tradogram_note_round_trip(tmp_path):

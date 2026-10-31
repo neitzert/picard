@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.scaleway_k8s_note import ScalewayK8sNoteAdapter
+from picard.adapters.scaleway_k8s_note_adapter import ScalewayK8sNoteAdapter
 
 
 def test_scaleway_k8s_note_round_trip(tmp_path):

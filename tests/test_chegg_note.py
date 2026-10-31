@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chegg_note import CheggNoteAdapter
+from picard.adapters.chegg_note_adapter import CheggNoteAdapter
 
 def test_chegg_note_round_trip(tmp_path):
     async def _run():

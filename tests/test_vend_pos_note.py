@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vend_pos_note import VendPosNoteAdapter
+from picard.adapters.vend_pos_note_adapter import VendPosNoteAdapter
 
 
 def test_vend_pos_note_round_trip(tmp_path):

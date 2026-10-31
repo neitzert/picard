@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.solana_account_note import SolanaAccountNoteAdapter
+from picard.adapters.solana_account_note_adapter import SolanaAccountNoteAdapter
 
 
 def test_solana_account_note_round_trip(tmp_path):

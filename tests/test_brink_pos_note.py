@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.brink_pos_note import BrinkPosNoteAdapter
+from picard.adapters.brink_pos_note_adapter import BrinkPosNoteAdapter
 
 
 def test_brink_pos_note_round_trip(tmp_path):

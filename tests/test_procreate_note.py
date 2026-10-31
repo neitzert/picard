@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.procreate_note import ProcreateNoteAdapter
+from picard.adapters.procreate_note_adapter import ProcreateNoteAdapter
 
 
 def test_procreate_note_round_trip(tmp_path):

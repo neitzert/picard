@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.er_studio_note import ErStudioNoteAdapter
+from picard.adapters.er_studio_note_adapter import ErStudioNoteAdapter
 
 def test_er_studio_note_round_trip(tmp_path):
     async def _run():

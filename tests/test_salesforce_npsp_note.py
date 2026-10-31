@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.salesforce_npsp_note import SalesforceNpspNoteAdapter
+from picard.adapters.salesforce_npsp_note_adapter import SalesforceNpspNoteAdapter
 
 
 def test_salesforce_npsp_note_round_trip(tmp_path):

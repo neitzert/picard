@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.microk8s_note import Microk8sNoteAdapter
+from picard.adapters.microk8s_note_adapter import Microk8sNoteAdapter
 
 
 def test_microk8s_note_round_trip(tmp_path):

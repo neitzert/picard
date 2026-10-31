@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.glofox_note import GlofoxNoteAdapter
+from picard.adapters.glofox_note_adapter import GlofoxNoteAdapter
 
 
 def test_glofox_note_round_trip(tmp_path):

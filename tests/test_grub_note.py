@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.grub_note import GrubNoteAdapter
+from picard.adapters.grub_note_adapter import GrubNoteAdapter
 
 def test_grub_note_round_trip(tmp_path):
     async def _run():

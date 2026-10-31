@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.apple_itunes_note import AppleItunesNoteAdapter
+from picard.adapters.apple_itunes_note_adapter import AppleItunesNoteAdapter
 
 def test_apple_itunes_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carvana_note import CarvanaNoteAdapter
+from picard.adapters.carvana_note_adapter import CarvanaNoteAdapter
 
 def test_carvana_note_round_trip(tmp_path):
     async def _run():

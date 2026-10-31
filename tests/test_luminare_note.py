@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.luminare_note import LuminareNoteAdapter
+from picard.adapters.luminare_note_adapter import LuminareNoteAdapter
 
 def test_luminare_note_round_trip(tmp_path):
     async def _run():

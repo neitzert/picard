@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.sportsengine_note import SportsengineNoteAdapter
+from picard.adapters.sportsengine_note_adapter import SportsengineNoteAdapter
 
 
 def test_sportsengine_note_round_trip(tmp_path):

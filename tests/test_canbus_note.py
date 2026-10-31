@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.canbus_note import CanbusNoteAdapter
+from picard.adapters.canbus_note_adapter import CanbusNoteAdapter
 
 
 def test_canbus_note_round_trip(tmp_path):

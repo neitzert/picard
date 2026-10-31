@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cayenne_note import CayenneNoteAdapter
+from picard.adapters.cayenne_note_adapter import CayenneNoteAdapter
 
 
 def test_cayenne_note_round_trip(tmp_path):

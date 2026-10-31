@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.liquid_comment import LiquidCommentAdapter
+from picard.adapters.liquid_comment_adapter import LiquidCommentAdapter
 
 def test_liquid_comment_round_trip(tmp_path):
     async def _run():

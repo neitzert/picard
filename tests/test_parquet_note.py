@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.parquet_note import ParquetNoteAdapter
+from picard.adapters.parquet_note_adapter import ParquetNoteAdapter
 
 
 def test_parquet_note_round_trip(tmp_path):

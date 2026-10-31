@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_textract_note import AwsTextractNoteAdapter
+from picard.adapters.aws_textract_note_adapter import AwsTextractNoteAdapter
 
 def test_aws_textract_note_round_trip(tmp_path):
     async def _run():

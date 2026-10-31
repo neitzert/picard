@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aruba_note import ArubaNoteAdapter
+from picard.adapters.aruba_note_adapter import ArubaNoteAdapter
 
 
 def test_aruba_note_round_trip(tmp_path):

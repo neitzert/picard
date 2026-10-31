@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ringcentral_video_note import RingcentralVideoNoteAdapter
+from picard.adapters.ringcentral_video_note_adapter import RingcentralVideoNoteAdapter
 
 def test_ringcentral_video_note_round_trip(tmp_path):
     async def _run():

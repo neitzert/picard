@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sead_note import SeadNoteAdapter
+from picard.adapters.sead_note_adapter import SeadNoteAdapter
 
 
 def test_sead_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.monero_extra_note import MoneroExtraNoteAdapter
+from picard.adapters.monero_extra_note_adapter import MoneroExtraNoteAdapter
 
 
 def test_monero_extra_note_round_trip(tmp_path):

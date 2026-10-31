@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bloomberg_note import BloombergNoteAdapter
+from picard.adapters.bloomberg_note_adapter import BloombergNoteAdapter
 
 def test_bloomberg_note_round_trip(tmp_path):
     async def _run():

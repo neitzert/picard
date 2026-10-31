@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hatch_app_note import HatchAppNoteAdapter
+from picard.adapters.hatch_app_note_adapter import HatchAppNoteAdapter
 
 def test_hatch_app_note_round_trip(tmp_path):
     async def _run():

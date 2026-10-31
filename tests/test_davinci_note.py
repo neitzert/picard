@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.davinci_note import DavinciNoteAdapter
+from picard.adapters.davinci_note_adapter import DavinciNoteAdapter
 
 def test_davinci_note_round_trip(tmp_path):
     async def _run():

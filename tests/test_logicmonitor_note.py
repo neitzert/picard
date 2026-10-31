@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.logicmonitor_note import LogicmonitorNoteAdapter
+from picard.adapters.logicmonitor_note_adapter import LogicmonitorNoteAdapter
 
 
 def test_logicmonitor_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jvm_flag_note import JvmFlagNoteAdapter
+from picard.adapters.jvm_flag_note_adapter import JvmFlagNoteAdapter
 
 def test_jvm_flag_note_round_trip(tmp_path):
     async def _run():

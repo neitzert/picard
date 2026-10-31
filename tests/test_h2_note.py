@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.h2_note import H2NoteAdapter
+from picard.adapters.h2_note_adapter import H2NoteAdapter
 
 
 def test_h2_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aiff_mark_note import AiffMarkNoteAdapter
+from picard.adapters.aiff_mark_note_adapter import AiffMarkNoteAdapter
 
 
 def test_aiff_mark_note_round_trip(tmp_path):

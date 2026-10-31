@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.domino_note import DominoNoteAdapter
+from picard.adapters.domino_note_adapter import DominoNoteAdapter
 
 
 def test_domino_note_round_trip(tmp_path):

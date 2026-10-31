@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dutchie_note import DutchieNoteAdapter
+from picard.adapters.dutchie_note_adapter import DutchieNoteAdapter
 
 
 def test_dutchie_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.epic_insurance_note import EpicInsuranceNoteAdapter
+from picard.adapters.epic_insurance_note_adapter import EpicInsuranceNoteAdapter
 
 
 def test_epic_insurance_note_round_trip(tmp_path):

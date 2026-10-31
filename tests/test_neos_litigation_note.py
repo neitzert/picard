@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.neos_litigation_note import NeosLitigationNoteAdapter
+from picard.adapters.neos_litigation_note_adapter import NeosLitigationNoteAdapter
 
 
 def test_neos_litigation_note_round_trip(tmp_path):

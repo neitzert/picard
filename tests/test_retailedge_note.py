@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.retailedge_note import RetailedgeNoteAdapter
+from picard.adapters.retailedge_note_adapter import RetailedgeNoteAdapter
 
 
 def test_retailedge_note_round_trip(tmp_path):

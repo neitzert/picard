@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.youtube_studio_note import YoutubeStudioNoteAdapter
+from picard.adapters.youtube_studio_note_adapter import YoutubeStudioNoteAdapter
 
 def test_youtube_studio_note_round_trip(tmp_path):
     async def _run():

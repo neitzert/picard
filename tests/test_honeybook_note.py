@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.honeybook_note import HoneybookNoteAdapter
+from picard.adapters.honeybook_note_adapter import HoneybookNoteAdapter
 
 
 def test_honeybook_note_round_trip(tmp_path):

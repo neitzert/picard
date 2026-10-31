@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rootstock_note import RootstockNoteAdapter
+from picard.adapters.rootstock_note_adapter import RootstockNoteAdapter
 
 
 def test_rootstock_note_round_trip(tmp_path):

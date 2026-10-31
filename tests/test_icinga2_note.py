@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.icinga2_note import Icinga2NoteAdapter
+from picard.adapters.icinga2_note_adapter import Icinga2NoteAdapter
 
 
 def test_icinga2_note_round_trip(tmp_path):

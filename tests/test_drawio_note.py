@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.drawio_note import DrawioNoteAdapter
+from picard.adapters.drawio_note_adapter import DrawioNoteAdapter
 
 def test_drawio_note_round_trip(tmp_path):
     async def _run():

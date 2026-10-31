@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_guardduty_note import AwsGuarddutyNoteAdapter
+from picard.adapters.aws_guardduty_note_adapter import AwsGuarddutyNoteAdapter
 
 def test_aws_guardduty_note_round_trip(tmp_path):
     async def _run():

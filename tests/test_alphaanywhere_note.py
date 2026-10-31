@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.alphaanywhere_note import AlphaanywhereNoteAdapter
+from picard.adapters.alphaanywhere_note_adapter import AlphaanywhereNoteAdapter
 
 
 def test_alphaanywhere_note_round_trip(tmp_path):

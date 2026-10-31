@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.isaac_sim_note import IsaacSimNoteAdapter
+from picard.adapters.isaac_sim_note_adapter import IsaacSimNoteAdapter
 
 def test_isaac_sim_note_round_trip(tmp_path):
     async def _run():

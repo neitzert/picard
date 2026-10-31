@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sap_sd_note import SapSdNoteAdapter
+from picard.adapters.sap_sd_note_adapter import SapSdNoteAdapter
 
 def test_sap_sd_note_round_trip(tmp_path):
     async def _run():

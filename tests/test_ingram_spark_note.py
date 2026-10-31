@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ingram_spark_note import IngramSparkNoteAdapter
+from picard.adapters.ingram_spark_note_adapter import IngramSparkNoteAdapter
 
 def test_ingram_spark_note_round_trip(tmp_path):
     async def _run():

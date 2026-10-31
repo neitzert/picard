@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ansible_task_note import AnsibleTaskNoteAdapter
+from picard.adapters.ansible_task_note_adapter import AnsibleTaskNoteAdapter
 
 
 def test_ansible_task_note_round_trip(tmp_path):

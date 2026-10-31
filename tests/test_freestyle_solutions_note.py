@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.freestyle_solutions_note import FreestyleSolutionsNoteAdapter
+from picard.adapters.freestyle_solutions_note_adapter import FreestyleSolutionsNoteAdapter
 
 
 def test_freestyle_solutions_note_round_trip(tmp_path):

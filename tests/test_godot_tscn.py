@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.godot_tscn import GodotTscnAdapter
+from picard.adapters.godot_tscn_adapter import GodotTscnAdapter
 
 
 def test_godot_tscn_round_trip(tmp_path):

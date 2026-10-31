@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.baidu_tieba_note import BaiduTiebaNoteAdapter
+from picard.adapters.baidu_tieba_note_adapter import BaiduTiebaNoteAdapter
 
 
 def test_baidu_tieba_note_round_trip(tmp_path):

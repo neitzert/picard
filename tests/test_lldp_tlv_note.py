@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lldp_tlv_note import LldpTlvNoteAdapter
+from picard.adapters.lldp_tlv_note_adapter import LldpTlvNoteAdapter
 
 def test_lldp_tlv_note_round_trip(tmp_path):
     async def _run():

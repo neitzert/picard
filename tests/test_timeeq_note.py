@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.timeeq_note import TimeeqNoteAdapter
+from picard.adapters.timeeq_note_adapter import TimeeqNoteAdapter
 
 def test_timeeq_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.salesforce_chatter_note import SalesforceChatterNoteAdapter
+from picard.adapters.salesforce_chatter_note_adapter import SalesforceChatterNoteAdapter
 
 
 def test_salesforce_chatter_note_round_trip(tmp_path):

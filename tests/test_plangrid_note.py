@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.plangrid_note import PlangridNoteAdapter
+from picard.adapters.plangrid_note_adapter import PlangridNoteAdapter
 
 
 def test_plangrid_note_round_trip(tmp_path):

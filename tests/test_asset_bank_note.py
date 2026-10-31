@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.asset_bank_note import AssetBankNoteAdapter
+from picard.adapters.asset_bank_note_adapter import AssetBankNoteAdapter
 
 
 def test_asset_bank_note_round_trip(tmp_path):

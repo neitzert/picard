@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kakoune_note import KakouneNoteAdapter
+from picard.adapters.kakoune_note_adapter import KakouneNoteAdapter
 
 def test_kakoune_note_round_trip(tmp_path):
     async def _run():

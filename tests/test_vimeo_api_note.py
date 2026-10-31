@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vimeo_api_note import VimeoApiNoteAdapter
+from picard.adapters.vimeo_api_note_adapter import VimeoApiNoteAdapter
 
 
 def test_vimeo_api_note_round_trip(tmp_path):

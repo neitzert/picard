@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_translate_note import AwsTranslateNoteAdapter
+from picard.adapters.aws_translate_note_adapter import AwsTranslateNoteAdapter
 
 def test_aws_translate_note_round_trip(tmp_path):
     async def _run():

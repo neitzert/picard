@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.triptease_note import TripteaseNoteAdapter
+from picard.adapters.triptease_note_adapter import TripteaseNoteAdapter
 
 
 def test_triptease_note_round_trip(tmp_path):

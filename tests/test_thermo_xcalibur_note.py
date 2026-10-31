@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.thermo_xcalibur_note import ThermoXcaliburNoteAdapter
+from picard.adapters.thermo_xcalibur_note_adapter import ThermoXcaliburNoteAdapter
 
 
 def test_thermo_xcalibur_note_round_trip(tmp_path):

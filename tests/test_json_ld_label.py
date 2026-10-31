@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.json_ld_label import JsonLdLabelAdapter
+from picard.adapters.json_ld_label_adapter import JsonLdLabelAdapter
 
 
 def test_json_ld_label_round_trip(tmp_path):

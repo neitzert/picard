@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kind_note import KindNoteAdapter
+from picard.adapters.kind_note_adapter import KindNoteAdapter
 
 
 def test_kind_note_round_trip(tmp_path):

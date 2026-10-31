@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cylance_note import CylanceNoteAdapter
+from picard.adapters.cylance_note_adapter import CylanceNoteAdapter
 
 
 def test_cylance_note_round_trip(tmp_path):

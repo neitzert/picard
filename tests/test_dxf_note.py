@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dxf_note import DxfNoteAdapter
+from picard.adapters.dxf_note_adapter import DxfNoteAdapter
 
 
 def test_dxf_note_round_trip(tmp_path):

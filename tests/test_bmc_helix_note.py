@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bmc_helix_note import BmcHelixNoteAdapter
+from picard.adapters.bmc_helix_note_adapter import BmcHelixNoteAdapter
 
 
 def test_bmc_helix_note_round_trip(tmp_path):

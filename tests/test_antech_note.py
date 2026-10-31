@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.antech_note import AntechNoteAdapter
+from picard.adapters.antech_note_adapter import AntechNoteAdapter
 
 def test_antech_note_round_trip(tmp_path):
     async def _run():

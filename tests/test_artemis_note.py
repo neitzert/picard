@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.artemis_note import ArtemisNoteAdapter
+from picard.adapters.artemis_note_adapter import ArtemisNoteAdapter
 
 
 def test_artemis_note_round_trip(tmp_path):

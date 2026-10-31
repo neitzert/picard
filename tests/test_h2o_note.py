@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.h2o_note import H2oNoteAdapter
+from picard.adapters.h2o_note_adapter import H2oNoteAdapter
 
 
 def test_h2o_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coppeliasim_note import CoppeliasimNoteAdapter
+from picard.adapters.coppeliasim_note_adapter import CoppeliasimNoteAdapter
 
 def test_coppeliasim_note_round_trip(tmp_path):
     async def _run():

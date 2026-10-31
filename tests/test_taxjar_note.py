@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.taxjar_note import TaxjarNoteAdapter
+from picard.adapters.taxjar_note_adapter import TaxjarNoteAdapter
 
 
 def test_taxjar_note_round_trip(tmp_path):

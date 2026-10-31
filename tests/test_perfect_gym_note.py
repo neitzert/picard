@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.perfect_gym_note import PerfectGymNoteAdapter
+from picard.adapters.perfect_gym_note_adapter import PerfectGymNoteAdapter
 
 
 def test_perfect_gym_note_round_trip(tmp_path):

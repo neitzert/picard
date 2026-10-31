@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.macropoint_note import MacropointNoteAdapter
+from picard.adapters.macropoint_note_adapter import MacropointNoteAdapter
 
 
 def test_macropoint_note_round_trip(tmp_path):

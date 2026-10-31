@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.coverwallet_note import CoverwalletNoteAdapter
+from picard.adapters.coverwallet_note_adapter import CoverwalletNoteAdapter
 
 def test_coverwallet_note_round_trip(tmp_path):
     async def _run():

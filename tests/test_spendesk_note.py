@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spendesk_note import SpendeskNoteAdapter
+from picard.adapters.spendesk_note_adapter import SpendeskNoteAdapter
 
 def test_spendesk_note_round_trip(tmp_path):
     async def _run():

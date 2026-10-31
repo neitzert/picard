@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.gradelink_note import GradelinkNoteAdapter
+from picard.adapters.gradelink_note_adapter import GradelinkNoteAdapter
 
 
 def test_gradelink_note_round_trip(tmp_path):

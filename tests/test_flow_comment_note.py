@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flow_comment_note import FlowCommentNoteAdapter
+from picard.adapters.flow_comment_note_adapter import FlowCommentNoteAdapter
 
 def test_flow_comment_note_round_trip(tmp_path):
     async def _run():

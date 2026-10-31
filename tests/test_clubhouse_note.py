@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clubhouse_note import ClubhouseNoteAdapter
+from picard.adapters.clubhouse_note_adapter import ClubhouseNoteAdapter
 
 
 def test_clubhouse_note_round_trip(tmp_path):

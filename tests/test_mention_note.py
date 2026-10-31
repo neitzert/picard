@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mention_note import MentionNoteAdapter
+from picard.adapters.mention_note_adapter import MentionNoteAdapter
 
 def test_mention_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.storagecraft_note import StoragecraftNoteAdapter
+from picard.adapters.storagecraft_note_adapter import StoragecraftNoteAdapter
 
 
 def test_storagecraft_note_round_trip(tmp_path):

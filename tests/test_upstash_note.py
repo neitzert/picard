@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.upstash_note import UpstashNoteAdapter
+from picard.adapters.upstash_note_adapter import UpstashNoteAdapter
 
 
 def test_upstash_note_round_trip(tmp_path):

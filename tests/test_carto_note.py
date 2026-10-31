@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carto_note import CartoNoteAdapter
+from picard.adapters.carto_note_adapter import CartoNoteAdapter
 
 
 def test_carto_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nanomsg_note import NanomsgNoteAdapter
+from picard.adapters.nanomsg_note_adapter import NanomsgNoteAdapter
 
 
 def test_nanomsg_note_round_trip(tmp_path):

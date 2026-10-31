@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.x_cart_note import XCartNoteAdapter
+from picard.adapters.x_cart_note_adapter import XCartNoteAdapter
 
 
 def test_x_cart_note_round_trip(tmp_path):

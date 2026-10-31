@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iota_tag_note import IotaTagNoteAdapter
+from picard.adapters.iota_tag_note_adapter import IotaTagNoteAdapter
 
 
 def test_iota_tag_note_round_trip(tmp_path):

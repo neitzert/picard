@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.akamai_note import AkamaiNoteAdapter
+from picard.adapters.akamai_note_adapter import AkamaiNoteAdapter
 
 
 def test_akamai_note_round_trip(tmp_path):

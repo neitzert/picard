@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pager_tree_note import PagerTreeNoteAdapter
+from picard.adapters.pager_tree_note_adapter import PagerTreeNoteAdapter
 
 def test_pager_tree_note_round_trip(tmp_path):
     async def _run():

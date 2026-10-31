@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.orc_note import OrcNoteAdapter
+from picard.adapters.orc_note_adapter import OrcNoteAdapter
 
 
 def test_orc_note_round_trip(tmp_path):

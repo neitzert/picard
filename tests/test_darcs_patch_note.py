@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.darcs_patch_note import DarcsPatchNoteAdapter
+from picard.adapters.darcs_patch_note_adapter import DarcsPatchNoteAdapter
 
 
 def test_darcs_patch_note_round_trip(tmp_path):

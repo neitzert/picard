@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mainflux_note import MainfluxNoteAdapter
+from picard.adapters.mainflux_note_adapter import MainfluxNoteAdapter
 
 
 def test_mainflux_note_round_trip(tmp_path):

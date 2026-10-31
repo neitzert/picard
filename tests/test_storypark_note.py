@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.storypark_note import StoryparkNoteAdapter
+from picard.adapters.storypark_note_adapter import StoryparkNoteAdapter
 
 
 def test_storypark_note_round_trip(tmp_path):

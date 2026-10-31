@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.exabeam_note import ExabeamNoteAdapter
+from picard.adapters.exabeam_note_adapter import ExabeamNoteAdapter
 
 
 def test_exabeam_note_round_trip(tmp_path):

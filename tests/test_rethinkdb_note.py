@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rethinkdb_note import RethinkdbNoteAdapter
+from picard.adapters.rethinkdb_note_adapter import RethinkdbNoteAdapter
 
 
 def test_rethinkdb_note_round_trip(tmp_path):

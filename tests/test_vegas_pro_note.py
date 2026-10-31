@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vegas_pro_note import VegasProNoteAdapter
+from picard.adapters.vegas_pro_note_adapter import VegasProNoteAdapter
 
 
 def test_vegas_pro_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zipkin_note import ZipkinNoteAdapter
+from picard.adapters.zipkin_note_adapter import ZipkinNoteAdapter
 
 
 def test_zipkin_note_round_trip(tmp_path):

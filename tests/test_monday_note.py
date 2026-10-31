@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.monday_note import MondayNoteAdapter
+from picard.adapters.monday_note_adapter import MondayNoteAdapter
 
 
 def test_monday_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.directx_note import DirectxNoteAdapter
+from picard.adapters.directx_note_adapter import DirectxNoteAdapter
 
 def test_directx_note_round_trip(tmp_path):
     async def _run():

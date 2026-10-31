@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vetcove_note import VetcoveNoteAdapter
+from picard.adapters.vetcove_note_adapter import VetcoveNoteAdapter
 
 
 def test_vetcove_note_round_trip(tmp_path):

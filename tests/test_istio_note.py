@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.istio_note import IstioNoteAdapter
+from picard.adapters.istio_note_adapter import IstioNoteAdapter
 
 
 def test_istio_note_round_trip(tmp_path):

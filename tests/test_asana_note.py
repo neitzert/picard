@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.asana_note import AsanaNoteAdapter
+from picard.adapters.asana_note_adapter import AsanaNoteAdapter
 
 
 def test_asana_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.netcdf_note import NetcdfNoteAdapter
+from picard.adapters.netcdf_note_adapter import NetcdfNoteAdapter
 
 def test_netcdf_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_comprehend_note import AwsComprehendNoteAdapter
+from picard.adapters.aws_comprehend_note_adapter import AwsComprehendNoteAdapter
 
 def test_aws_comprehend_note_round_trip(tmp_path):
     async def _run():

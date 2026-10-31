@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bruker_opus_note import BrukerOpusNoteAdapter
+from picard.adapters.bruker_opus_note_adapter import BrukerOpusNoteAdapter
 
 
 def test_bruker_opus_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salesforce_crm_note import SalesforceCrmNoteAdapter
+from picard.adapters.salesforce_crm_note_adapter import SalesforceCrmNoteAdapter
 
 def test_salesforce_crm_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.karma_note import KarmaNoteAdapter
+from picard.adapters.karma_note_adapter import KarmaNoteAdapter
 
 
 def test_karma_note_round_trip(tmp_path):

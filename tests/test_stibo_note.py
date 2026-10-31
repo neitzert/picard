@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stibo_note import StiboNoteAdapter
+from picard.adapters.stibo_note_adapter import StiboNoteAdapter
 
 def test_stibo_note_round_trip(tmp_path):
     async def _run():

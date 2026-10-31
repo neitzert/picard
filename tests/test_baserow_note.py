@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.baserow_note import BaserowNoteAdapter
+from picard.adapters.baserow_note_adapter import BaserowNoteAdapter
 
 
 def test_baserow_note_round_trip(tmp_path):

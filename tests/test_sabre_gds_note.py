@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sabre_gds_note import SabreGdsNoteAdapter
+from picard.adapters.sabre_gds_note_adapter import SabreGdsNoteAdapter
 
 
 def test_sabre_gds_note_round_trip(tmp_path):

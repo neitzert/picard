@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zycus_note import ZycusNoteAdapter
+from picard.adapters.zycus_note_adapter import ZycusNoteAdapter
 
 
 def test_zycus_note_round_trip(tmp_path):

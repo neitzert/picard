@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sam_template_note import SamTemplateNoteAdapter
+from picard.adapters.sam_template_note_adapter import SamTemplateNoteAdapter
 
 
 def test_sam_template_note_round_trip(tmp_path):

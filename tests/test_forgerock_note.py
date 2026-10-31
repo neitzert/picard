@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.forgerock_note import ForgerockNoteAdapter
+from picard.adapters.forgerock_note_adapter import ForgerockNoteAdapter
 
 
 def test_forgerock_note_round_trip(tmp_path):

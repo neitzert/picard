@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spinnaker_stage_note import SpinnakerStageNoteAdapter
+from picard.adapters.spinnaker_stage_note_adapter import SpinnakerStageNoteAdapter
 
 
 def test_spinnaker_stage_note_round_trip(tmp_path):

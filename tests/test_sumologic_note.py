@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sumologic_note import SumologicNoteAdapter
+from picard.adapters.sumologic_note_adapter import SumologicNoteAdapter
 
 
 def test_sumologic_note_round_trip(tmp_path):

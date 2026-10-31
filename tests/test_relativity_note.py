@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.relativity_note import RelativityNoteAdapter
+from picard.adapters.relativity_note_adapter import RelativityNoteAdapter
 
 
 def test_relativity_note_round_trip(tmp_path):

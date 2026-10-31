@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openapi_example_note import OpenapiExampleNoteAdapter
+from picard.adapters.openapi_example_note_adapter import OpenapiExampleNoteAdapter
 
 
 def test_openapi_example_note_round_trip(tmp_path):

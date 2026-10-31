@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_sentinel_note import AzureSentinelNoteAdapter
+from picard.adapters.azure_sentinel_note_adapter import AzureSentinelNoteAdapter
 
 def test_azure_sentinel_note_round_trip(tmp_path):
     async def _run():

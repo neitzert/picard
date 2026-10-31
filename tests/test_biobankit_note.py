@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.biobankit_note import BiobankitNoteAdapter
+from picard.adapters.biobankit_note_adapter import BiobankitNoteAdapter
 
 def test_biobankit_note_round_trip(tmp_path):
     async def _run():

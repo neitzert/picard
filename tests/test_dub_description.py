@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dub_description import DubDescriptionAdapter
+from picard.adapters.dub_description_adapter import DubDescriptionAdapter
 
 
 def test_dub_description_round_trip(tmp_path):

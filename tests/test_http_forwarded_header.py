@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.http_forwarded_header import HttpForwardedHeaderAdapter
+from picard.adapters.http_forwarded_header_adapter import HttpForwardedHeaderAdapter
 
 
 def test_http_forwarded_header_round_trip(tmp_path):

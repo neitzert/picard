@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.freight_quote_note import FreightQuoteNoteAdapter
+from picard.adapters.freight_quote_note_adapter import FreightQuoteNoteAdapter
 
 
 def test_freight_quote_note_round_trip(tmp_path):

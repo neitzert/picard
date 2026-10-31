@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pelican_note import PelicanNoteAdapter
+from picard.adapters.pelican_note_adapter import PelicanNoteAdapter
 
 
 def test_pelican_note_round_trip(tmp_path):

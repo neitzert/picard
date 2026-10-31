@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kissflow_procurement_note import KissflowProcurementNoteAdapter
+from picard.adapters.kissflow_procurement_note_adapter import KissflowProcurementNoteAdapter
 
 
 def test_kissflow_procurement_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.tripleseat_note import TripleseatNoteAdapter
+from picard.adapters.tripleseat_note_adapter import TripleseatNoteAdapter
 
 
 def test_tripleseat_note_round_trip(tmp_path):

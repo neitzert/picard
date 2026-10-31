@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rentals_united_note import RentalsUnitedNoteAdapter
+from picard.adapters.rentals_united_note_adapter import RentalsUnitedNoteAdapter
 
 def test_rentals_united_note_round_trip(tmp_path):
     async def _run():

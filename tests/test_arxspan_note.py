@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arxspan_note import ArxspanNoteAdapter
+from picard.adapters.arxspan_note_adapter import ArxspanNoteAdapter
 
 
 def test_arxspan_note_round_trip(tmp_path):

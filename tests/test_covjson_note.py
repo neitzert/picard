@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.covjson_note import CovjsonNoteAdapter
+from picard.adapters.covjson_note_adapter import CovjsonNoteAdapter
 
 
 def test_covjson_note_round_trip(tmp_path):

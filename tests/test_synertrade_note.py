@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.synertrade_note import SynertradeNoteAdapter
+from picard.adapters.synertrade_note_adapter import SynertradeNoteAdapter
 
 
 def test_synertrade_note_round_trip(tmp_path):

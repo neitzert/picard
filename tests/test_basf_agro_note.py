@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.basf_agro_note import BasfAgroNoteAdapter
+from picard.adapters.basf_agro_note_adapter import BasfAgroNoteAdapter
 
 def test_basf_agro_note_round_trip(tmp_path):
     async def _run():

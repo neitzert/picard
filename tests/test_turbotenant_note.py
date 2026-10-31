@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.turbotenant_note import TurbotenantNoteAdapter
+from picard.adapters.turbotenant_note_adapter import TurbotenantNoteAdapter
 
 
 def test_turbotenant_note_round_trip(tmp_path):

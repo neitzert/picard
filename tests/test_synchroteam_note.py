@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.synchroteam_note import SynchroteamNoteAdapter
+from picard.adapters.synchroteam_note_adapter import SynchroteamNoteAdapter
 
 
 def test_synchroteam_note_round_trip(tmp_path):

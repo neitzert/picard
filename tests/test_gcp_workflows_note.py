@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_workflows_note import GcpWorkflowsNoteAdapter
+from picard.adapters.gcp_workflows_note_adapter import GcpWorkflowsNoteAdapter
 
 def test_gcp_workflows_note_round_trip(tmp_path):
     async def _run():

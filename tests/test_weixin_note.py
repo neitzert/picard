@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.weixin_note import WeixinNoteAdapter
+from picard.adapters.weixin_note_adapter import WeixinNoteAdapter
 
 def test_weixin_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.workiz_note import WorkizNoteAdapter
+from picard.adapters.workiz_note_adapter import WorkizNoteAdapter
 
 
 def test_workiz_note_round_trip(tmp_path):

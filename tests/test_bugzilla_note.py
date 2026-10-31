@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bugzilla_note import BugzillaNoteAdapter
+from picard.adapters.bugzilla_note_adapter import BugzillaNoteAdapter
 
 def test_bugzilla_note_round_trip(tmp_path):
     async def _run():

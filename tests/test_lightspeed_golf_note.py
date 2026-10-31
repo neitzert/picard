@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.lightspeed_golf_note import LightspeedGolfNoteAdapter
+from picard.adapters.lightspeed_golf_note_adapter import LightspeedGolfNoteAdapter
 
 
 def test_lightspeed_golf_note_round_trip(tmp_path):

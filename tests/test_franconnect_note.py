@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.franconnect_note import FranconnectNoteAdapter
+from picard.adapters.franconnect_note_adapter import FranconnectNoteAdapter
 
 
 def test_franconnect_note_round_trip(tmp_path):

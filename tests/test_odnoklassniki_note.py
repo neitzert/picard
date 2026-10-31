@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.odnoklassniki_note import OdnoklassnikiNoteAdapter
+from picard.adapters.odnoklassniki_note_adapter import OdnoklassnikiNoteAdapter
 
 
 def test_odnoklassniki_note_round_trip(tmp_path):

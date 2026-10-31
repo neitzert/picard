@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openmp_note import OpenmpNoteAdapter
+from picard.adapters.openmp_note_adapter import OpenmpNoteAdapter
 
 def test_openmp_note_round_trip(tmp_path):
     async def _run():

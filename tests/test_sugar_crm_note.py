@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.sugar_crm_note import SugarCrmNoteAdapter
+from picard.adapters.sugar_crm_note_adapter import SugarCrmNoteAdapter
 
 
 def test_sugar_crm_note_round_trip(tmp_path):

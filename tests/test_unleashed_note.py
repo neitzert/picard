@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unleashed_note import UnleashedNoteAdapter
+from picard.adapters.unleashed_note_adapter import UnleashedNoteAdapter
 
 
 def test_unleashed_note_round_trip(tmp_path):

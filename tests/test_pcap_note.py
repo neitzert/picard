@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pcap_note import PcapNoteAdapter
+from picard.adapters.pcap_note_adapter import PcapNoteAdapter
 
 
 def test_pcap_note_round_trip(tmp_path):

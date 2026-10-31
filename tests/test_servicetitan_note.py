@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.servicetitan_note import ServicetitanNoteAdapter
+from picard.adapters.servicetitan_note_adapter import ServicetitanNoteAdapter
 
 
 def test_servicetitan_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.checkpoint_note import CheckpointNoteAdapter
+from picard.adapters.checkpoint_note_adapter import CheckpointNoteAdapter
 
 
 def test_checkpoint_note_round_trip(tmp_path):

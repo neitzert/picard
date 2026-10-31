@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.erlang_edoc import ErlangEdocAdapter
+from picard.adapters.erlang_edoc_adapter import ErlangEdocAdapter
 
 
 def test_erlang_edoc_round_trip(tmp_path):

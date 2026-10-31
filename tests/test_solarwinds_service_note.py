@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.solarwinds_service_note import SolarwindsServiceNoteAdapter
+from picard.adapters.solarwinds_service_note_adapter import SolarwindsServiceNoteAdapter
 
 
 def test_solarwinds_service_note_round_trip(tmp_path):

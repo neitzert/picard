@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.whatsapp_note import WhatsappNoteAdapter
+from picard.adapters.whatsapp_note_adapter import WhatsappNoteAdapter
 
 
 def test_whatsapp_note_round_trip(tmp_path):

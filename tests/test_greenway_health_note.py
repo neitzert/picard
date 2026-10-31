@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.greenway_health_note import GreenwayHealthNoteAdapter
+from picard.adapters.greenway_health_note_adapter import GreenwayHealthNoteAdapter
 
 
 def test_greenway_health_note_round_trip(tmp_path):

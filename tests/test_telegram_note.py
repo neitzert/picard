@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.telegram_note import TelegramNoteAdapter
+from picard.adapters.telegram_note_adapter import TelegramNoteAdapter
 
 def test_telegram_note_round_trip(tmp_path):
     async def _run():

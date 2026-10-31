@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jsonapi_meta_note import JsonapiMetaNoteAdapter
+from picard.adapters.jsonapi_meta_note_adapter import JsonapiMetaNoteAdapter
 
 
 def test_jsonapi_meta_note_round_trip(tmp_path):

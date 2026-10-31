@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.reflect_note import ReflectNoteAdapter
+from picard.adapters.reflect_note_adapter import ReflectNoteAdapter
 
 
 def test_reflect_note_round_trip(tmp_path):

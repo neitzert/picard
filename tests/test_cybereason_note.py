@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cybereason_note import CybereasonNoteAdapter
+from picard.adapters.cybereason_note_adapter import CybereasonNoteAdapter
 
 
 def test_cybereason_note_round_trip(tmp_path):

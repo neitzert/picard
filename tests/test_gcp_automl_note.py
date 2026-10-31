@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_automl_note import GcpAutomlNoteAdapter
+from picard.adapters.gcp_automl_note_adapter import GcpAutomlNoteAdapter
 
 def test_gcp_automl_note_round_trip(tmp_path):
     async def _run():

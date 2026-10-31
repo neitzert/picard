@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.apachemq_note import ApachemqNoteAdapter
+from picard.adapters.apachemq_note_adapter import ApachemqNoteAdapter
 
 def test_apachemq_note_round_trip(tmp_path):
     async def _run():

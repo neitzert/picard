@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.easyship_note import EasyshipNoteAdapter
+from picard.adapters.easyship_note_adapter import EasyshipNoteAdapter
 
 def test_easyship_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bicep_note import BicepNoteAdapter
+from picard.adapters.bicep_note_adapter import BicepNoteAdapter
 
 
 def test_bicep_note_round_trip(tmp_path):

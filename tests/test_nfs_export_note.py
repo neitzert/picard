@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nfs_export_note import NfsExportNoteAdapter
+from picard.adapters.nfs_export_note_adapter import NfsExportNoteAdapter
 
 def test_nfs_export_note_round_trip(tmp_path):
     async def _run():

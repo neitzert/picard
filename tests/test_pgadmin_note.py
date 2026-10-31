@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pgadmin_note import PgadminNoteAdapter
+from picard.adapters.pgadmin_note_adapter import PgadminNoteAdapter
 
 def test_pgadmin_note_round_trip(tmp_path):
     async def _run():

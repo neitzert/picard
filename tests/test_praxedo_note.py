@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.praxedo_note import PraxedoNoteAdapter
+from picard.adapters.praxedo_note_adapter import PraxedoNoteAdapter
 
 
 def test_praxedo_note_round_trip(tmp_path):

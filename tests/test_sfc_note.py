@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sfc_note import SfcNoteAdapter
+from picard.adapters.sfc_note_adapter import SfcNoteAdapter
 
 
 def test_sfc_note_round_trip(tmp_path):

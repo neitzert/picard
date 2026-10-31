@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.madi_note import MadiNoteAdapter
+from picard.adapters.madi_note_adapter import MadiNoteAdapter
 
 
 def test_madi_note_round_trip(tmp_path):

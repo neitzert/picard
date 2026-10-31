@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.eaglesoft_note import EaglesoftNoteAdapter
+from picard.adapters.eaglesoft_note_adapter import EaglesoftNoteAdapter
 
 
 def test_eaglesoft_note_round_trip(tmp_path):

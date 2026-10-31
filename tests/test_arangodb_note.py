@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arangodb_note import ArangodbNoteAdapter
+from picard.adapters.arangodb_note_adapter import ArangodbNoteAdapter
 
 
 def test_arangodb_note_round_trip(tmp_path):

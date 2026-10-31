@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.expedia_channel_note import ExpediaChannelNoteAdapter
+from picard.adapters.expedia_channel_note_adapter import ExpediaChannelNoteAdapter
 
 
 def test_expedia_channel_note_round_trip(tmp_path):

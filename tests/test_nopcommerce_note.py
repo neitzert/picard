@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nopcommerce_note import NopcommerceNoteAdapter
+from picard.adapters.nopcommerce_note_adapter import NopcommerceNoteAdapter
 
 
 def test_nopcommerce_note_round_trip(tmp_path):

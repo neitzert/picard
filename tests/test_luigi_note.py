@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.luigi_note import LuigiNoteAdapter
+from picard.adapters.luigi_note_adapter import LuigiNoteAdapter
 
 
 def test_luigi_note_round_trip(tmp_path):

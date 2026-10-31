@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kestrel_note import KestrelNoteAdapter
+from picard.adapters.kestrel_note_adapter import KestrelNoteAdapter
 
 def test_kestrel_note_round_trip(tmp_path):
     async def _run():

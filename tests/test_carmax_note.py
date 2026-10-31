@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carmax_note import CarmaxNoteAdapter
+from picard.adapters.carmax_note_adapter import CarmaxNoteAdapter
 
 def test_carmax_note_round_trip(tmp_path):
     async def _run():

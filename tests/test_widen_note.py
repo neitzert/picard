@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.widen_note import WidenNoteAdapter
+from picard.adapters.widen_note_adapter import WidenNoteAdapter
 
 
 def test_widen_note_round_trip(tmp_path):

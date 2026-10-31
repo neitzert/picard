@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.http_deprecation_header import HttpDeprecationHeaderAdapter
+from picard.adapters.http_deprecation_header_adapter import HttpDeprecationHeaderAdapter
 
 
 def test_http_deprecation_header_round_trip(tmp_path):

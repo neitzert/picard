@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bayer_crop_note import BayerCropNoteAdapter
+from picard.adapters.bayer_crop_note_adapter import BayerCropNoteAdapter
 
 def test_bayer_crop_note_round_trip(tmp_path):
     async def _run():

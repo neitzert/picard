@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.crowdstrike_note import CrowdstrikeNoteAdapter
+from picard.adapters.crowdstrike_note_adapter import CrowdstrikeNoteAdapter
 
 
 def test_crowdstrike_note_round_trip(tmp_path):

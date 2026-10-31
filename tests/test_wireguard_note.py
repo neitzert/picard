@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wireguard_note import WireguardNoteAdapter
+from picard.adapters.wireguard_note_adapter import WireguardNoteAdapter
 
 
 def test_wireguard_note_round_trip(tmp_path):

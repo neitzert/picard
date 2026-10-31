@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zero_mq_note import ZeroMqNoteAdapter
+from picard.adapters.zero_mq_note_adapter import ZeroMqNoteAdapter
 
 
 def test_zero_mq_note_round_trip(tmp_path):

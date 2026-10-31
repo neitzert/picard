@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudstack_note import CloudstackNoteAdapter
+from picard.adapters.cloudstack_note_adapter import CloudstackNoteAdapter
 
 def test_cloudstack_note_round_trip(tmp_path):
     async def _run():

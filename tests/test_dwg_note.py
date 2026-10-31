@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dwg_note import DwgNoteAdapter
+from picard.adapters.dwg_note_adapter import DwgNoteAdapter
 
 
 def test_dwg_note_round_trip(tmp_path):

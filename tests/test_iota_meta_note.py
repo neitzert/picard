@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iota_meta_note import IotaMetaNoteAdapter
+from picard.adapters.iota_meta_note_adapter import IotaMetaNoteAdapter
 
 def test_iota_meta_note_round_trip(tmp_path):
     async def _run():

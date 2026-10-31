@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_txt_record_note import DnsTxtRecordNoteAdapter
+from picard.adapters.dns_txt_record_note_adapter import DnsTxtRecordNoteAdapter
 
 def test_dns_txt_record_note_round_trip(tmp_path):
     async def _run():

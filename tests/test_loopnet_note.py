@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.loopnet_note import LoopnetNoteAdapter
+from picard.adapters.loopnet_note_adapter import LoopnetNoteAdapter
 
 
 def test_loopnet_note_round_trip(tmp_path):

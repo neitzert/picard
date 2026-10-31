@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.backup_exec_note import BackupExecNoteAdapter
+from picard.adapters.backup_exec_note_adapter import BackupExecNoteAdapter
 
 
 def test_backup_exec_note_round_trip(tmp_path):

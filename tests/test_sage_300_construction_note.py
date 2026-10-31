@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sage_300_construction_note import Sage300ConstructionNoteAdapter
+from picard.adapters.sage_300_construction_note_adapter import Sage300ConstructionNoteAdapter
 
 
 def test_sage_300_construction_note_round_trip(tmp_path):

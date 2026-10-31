@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ko_fi_note import KoFiNoteAdapter
+from picard.adapters.ko_fi_note_adapter import KoFiNoteAdapter
 
 def test_ko_fi_note_round_trip(tmp_path):
     async def _run():

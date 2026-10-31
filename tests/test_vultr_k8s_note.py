@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vultr_k8s_note import VultrK8sNoteAdapter
+from picard.adapters.vultr_k8s_note_adapter import VultrK8sNoteAdapter
 
 
 def test_vultr_k8s_note_round_trip(tmp_path):

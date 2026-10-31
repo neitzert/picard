@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vmware_srm_note import VmwareSrmNoteAdapter
+from picard.adapters.vmware_srm_note_adapter import VmwareSrmNoteAdapter
 
 
 def test_vmware_srm_note_round_trip(tmp_path):

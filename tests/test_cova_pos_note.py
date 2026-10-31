@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cova_pos_note import CovaPosNoteAdapter
+from picard.adapters.cova_pos_note_adapter import CovaPosNoteAdapter
 
 
 def test_cova_pos_note_round_trip(tmp_path):

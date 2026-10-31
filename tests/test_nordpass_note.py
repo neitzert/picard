@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nordpass_note import NordpassNoteAdapter
+from picard.adapters.nordpass_note_adapter import NordpassNoteAdapter
 
 
 def test_nordpass_note_round_trip(tmp_path):

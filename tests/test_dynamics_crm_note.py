@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.dynamics_crm_note import DynamicsCrmNoteAdapter
+from picard.adapters.dynamics_crm_note_adapter import DynamicsCrmNoteAdapter
 
 
 def test_dynamics_crm_note_round_trip(tmp_path):

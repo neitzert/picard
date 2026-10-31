@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.spotfire_note import SpotfireNoteAdapter
+from picard.adapters.spotfire_note_adapter import SpotfireNoteAdapter
 
 
 def test_spotfire_note_round_trip(tmp_path):

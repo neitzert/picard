@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mysql_dump_note import MysqlDumpNoteAdapter
+from picard.adapters.mysql_dump_note_adapter import MysqlDumpNoteAdapter
 
 
 def test_mysql_dump_note_round_trip(tmp_path):

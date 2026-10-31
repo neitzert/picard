@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.auth0_note import Auth0NoteAdapter
+from picard.adapters.auth0_note_adapter import Auth0NoteAdapter
 
 
 def test_auth0_note_round_trip(tmp_path):

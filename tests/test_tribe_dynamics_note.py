@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tribe_dynamics_note import TribeDynamicsNoteAdapter
+from picard.adapters.tribe_dynamics_note_adapter import TribeDynamicsNoteAdapter
 
 def test_tribe_dynamics_note_round_trip(tmp_path):
     async def _run():

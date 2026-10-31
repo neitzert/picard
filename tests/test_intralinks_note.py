@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.intralinks_note import IntralinksNoteAdapter
+from picard.adapters.intralinks_note_adapter import IntralinksNoteAdapter
 
 def test_intralinks_note_round_trip(tmp_path):
     async def _run():

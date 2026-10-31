@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.digitalocean_k8s_note import DigitaloceanK8sNoteAdapter
+from picard.adapters.digitalocean_k8s_note_adapter import DigitaloceanK8sNoteAdapter
 
 
 def test_digitalocean_k8s_note_round_trip(tmp_path):

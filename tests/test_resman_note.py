@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.resman_note import ResmanNoteAdapter
+from picard.adapters.resman_note_adapter import ResmanNoteAdapter
 
 
 def test_resman_note_round_trip(tmp_path):

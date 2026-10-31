@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ams360_note import Ams360NoteAdapter
+from picard.adapters.ams360_note_adapter import Ams360NoteAdapter
 
 
 def test_ams360_note_round_trip(tmp_path):

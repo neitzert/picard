@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.topdesk_note import TopdeskNoteAdapter
+from picard.adapters.topdesk_note_adapter import TopdeskNoteAdapter
 
 
 def test_topdesk_note_round_trip(tmp_path):

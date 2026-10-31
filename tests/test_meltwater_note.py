@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.meltwater_note import MeltwaterNoteAdapter
+from picard.adapters.meltwater_note_adapter import MeltwaterNoteAdapter
 
 def test_meltwater_note_round_trip(tmp_path):
     async def _run():

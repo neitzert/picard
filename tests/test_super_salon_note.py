@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.super_salon_note import SuperSalonNoteAdapter
+from picard.adapters.super_salon_note_adapter import SuperSalonNoteAdapter
 
 
 def test_super_salon_note_round_trip(tmp_path):

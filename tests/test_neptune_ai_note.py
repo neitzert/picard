@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neptune_ai_note import NeptuneAiNoteAdapter
+from picard.adapters.neptune_ai_note_adapter import NeptuneAiNoteAdapter
 
 
 def test_neptune_ai_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eos_memo_note import EosMemoNoteAdapter
+from picard.adapters.eos_memo_note_adapter import EosMemoNoteAdapter
 
 def test_eos_memo_note_round_trip(tmp_path):
     async def _run():

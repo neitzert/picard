@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rss_description import RssDescriptionAdapter
+from picard.adapters.rss_description_adapter import RssDescriptionAdapter
 
 
 def test_rss_description_round_trip(tmp_path):

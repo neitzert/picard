@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opengl_note import OpenglNoteAdapter
+from picard.adapters.opengl_note_adapter import OpenglNoteAdapter
 
 def test_opengl_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.square_for_restaurants_note import SquareForRestaurantsNoteAdapter
+from picard.adapters.square_for_restaurants_note_adapter import SquareForRestaurantsNoteAdapter
 
 def test_square_for_restaurants_note_round_trip(tmp_path):
     async def _run():

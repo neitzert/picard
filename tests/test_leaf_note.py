@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.leaf_note import LeafNoteAdapter
+from picard.adapters.leaf_note_adapter import LeafNoteAdapter
 
 
 def test_leaf_note_round_trip(tmp_path):

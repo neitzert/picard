@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.timescaledb_note import TimescaledbNoteAdapter
+from picard.adapters.timescaledb_note_adapter import TimescaledbNoteAdapter
 
 
 def test_timescaledb_note_round_trip(tmp_path):

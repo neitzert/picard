@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mame_note import MameNoteAdapter
+from picard.adapters.mame_note_adapter import MameNoteAdapter
 
 
 def test_mame_note_round_trip(tmp_path):

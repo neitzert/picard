@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xact_note import XactNoteAdapter
+from picard.adapters.xact_note_adapter import XactNoteAdapter
 
 
 def test_xact_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opentsdb_note import OpentsdbNoteAdapter
+from picard.adapters.opentsdb_note_adapter import OpentsdbNoteAdapter
 
 
 def test_opentsdb_note_round_trip(tmp_path):

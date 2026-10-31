@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.costar_note import CostarNoteAdapter
+from picard.adapters.costar_note_adapter import CostarNoteAdapter
 
 
 def test_costar_note_round_trip(tmp_path):

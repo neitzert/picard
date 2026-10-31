@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.philsci_archive_note import PhilsciArchiveNoteAdapter
+from picard.adapters.philsci_archive_note_adapter import PhilsciArchiveNoteAdapter
 
 
 def test_philsci_archive_note_round_trip(tmp_path):

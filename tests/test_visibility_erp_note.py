@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.visibility_erp_note import VisibilityErpNoteAdapter
+from picard.adapters.visibility_erp_note_adapter import VisibilityErpNoteAdapter
 
 
 def test_visibility_erp_note_round_trip(tmp_path):

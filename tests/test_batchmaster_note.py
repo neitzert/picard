@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.batchmaster_note import BatchmasterNoteAdapter
+from picard.adapters.batchmaster_note_adapter import BatchmasterNoteAdapter
 
 
 def test_batchmaster_note_round_trip(tmp_path):

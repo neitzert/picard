@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nextrequest_note import NextrequestNoteAdapter
+from picard.adapters.nextrequest_note_adapter import NextrequestNoteAdapter
 
 def test_nextrequest_note_round_trip(tmp_path):
     async def _run():

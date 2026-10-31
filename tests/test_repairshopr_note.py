@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.repairshopr_note import RepairshoprNoteAdapter
+from picard.adapters.repairshopr_note_adapter import RepairshoprNoteAdapter
 
 def test_repairshopr_note_round_trip(tmp_path):
     async def _run():

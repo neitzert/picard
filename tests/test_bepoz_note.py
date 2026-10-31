@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bepoz_note import BepozNoteAdapter
+from picard.adapters.bepoz_note_adapter import BepozNoteAdapter
 
 
 def test_bepoz_note_round_trip(tmp_path):

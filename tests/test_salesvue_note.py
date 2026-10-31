@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.salesvue_note import SalesvueNoteAdapter
+from picard.adapters.salesvue_note_adapter import SalesvueNoteAdapter
 
 
 def test_salesvue_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glowroot_note import GlowrootNoteAdapter
+from picard.adapters.glowroot_note_adapter import GlowrootNoteAdapter
 
 
 def test_glowroot_note_round_trip(tmp_path):

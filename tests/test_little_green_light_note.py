@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.little_green_light_note import LittleGreenLightNoteAdapter
+from picard.adapters.little_green_light_note_adapter import LittleGreenLightNoteAdapter
 
 
 def test_little_green_light_note_round_trip(tmp_path):

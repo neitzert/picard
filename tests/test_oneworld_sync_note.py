@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oneworld_sync_note import OneworldSyncNoteAdapter
+from picard.adapters.oneworld_sync_note_adapter import OneworldSyncNoteAdapter
 
 def test_oneworld_sync_note_round_trip(tmp_path):
     async def _run():

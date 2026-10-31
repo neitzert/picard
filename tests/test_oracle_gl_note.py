@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_gl_note import OracleGlNoteAdapter
+from picard.adapters.oracle_gl_note_adapter import OracleGlNoteAdapter
 
 def test_oracle_gl_note_round_trip(tmp_path):
     async def _run():

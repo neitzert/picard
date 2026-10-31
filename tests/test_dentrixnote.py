@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dentrixnote import DentrixnoteAdapter
+from picard.adapters.dentrixnote_adapter import DentrixnoteAdapter
 
 
 def test_dentrixnote_round_trip(tmp_path):

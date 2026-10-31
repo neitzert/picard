@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.algorand_note_field_note import AlgorandNoteFieldNoteAdapter
+from picard.adapters.algorand_note_field_note_adapter import AlgorandNoteFieldNoteAdapter
 
 def test_algorand_note_field_note_round_trip(tmp_path):
     async def _run():

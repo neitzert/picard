@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.boehringer_vet_note import BoehringerVetNoteAdapter
+from picard.adapters.boehringer_vet_note_adapter import BoehringerVetNoteAdapter
 
 def test_boehringer_vet_note_round_trip(tmp_path):
     async def _run():

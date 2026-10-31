@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.bloomerang_note import BloomerangNoteAdapter
+from picard.adapters.bloomerang_note_adapter import BloomerangNoteAdapter
 
 
 def test_bloomerang_note_round_trip(tmp_path):

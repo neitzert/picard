@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.real_page_note import RealPageNoteAdapter
+from picard.adapters.real_page_note_adapter import RealPageNoteAdapter
 
 
 def test_real_page_note_round_trip(tmp_path):

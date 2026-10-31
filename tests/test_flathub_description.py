@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.flathub_description import FlathubDescriptionAdapter
+from picard.adapters.flathub_description_adapter import FlathubDescriptionAdapter
 
 
 def test_flathub_description_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neoreach_note import NeoreachNoteAdapter
+from picard.adapters.neoreach_note_adapter import NeoreachNoteAdapter
 
 def test_neoreach_note_round_trip(tmp_path):
     async def _run():

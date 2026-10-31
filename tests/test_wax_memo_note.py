@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wax_memo_note import WaxMemoNoteAdapter
+from picard.adapters.wax_memo_note_adapter import WaxMemoNoteAdapter
 
 def test_wax_memo_note_round_trip(tmp_path):
     async def _run():

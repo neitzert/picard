@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.altvia_note import AltviaNoteAdapter
+from picard.adapters.altvia_note_adapter import AltviaNoteAdapter
 
 def test_altvia_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.resolv_conf_note import ResolvConfNoteAdapter
+from picard.adapters.resolv_conf_note_adapter import ResolvConfNoteAdapter
 
 def test_resolv_conf_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azure_event_grid_note import AzureEventGridNoteAdapter
+from picard.adapters.azure_event_grid_note_adapter import AzureEventGridNoteAdapter
 
 def test_azure_event_grid_note_round_trip(tmp_path):
     async def _run():

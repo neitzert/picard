@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dali_note import DaliNoteAdapter
+from picard.adapters.dali_note_adapter import DaliNoteAdapter
 
 
 def test_dali_note_round_trip(tmp_path):

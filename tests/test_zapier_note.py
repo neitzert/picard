@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zapier_note import ZapierNoteAdapter
+from picard.adapters.zapier_note_adapter import ZapierNoteAdapter
 
 
 def test_zapier_note_round_trip(tmp_path):

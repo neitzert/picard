@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clip_note import ClipNoteAdapter
+from picard.adapters.clip_note_adapter import ClipNoteAdapter
 
 
 def test_clip_note_round_trip(tmp_path):

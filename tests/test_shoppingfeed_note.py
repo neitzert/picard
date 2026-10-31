@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.shoppingfeed_note import ShoppingfeedNoteAdapter
+from picard.adapters.shoppingfeed_note_adapter import ShoppingfeedNoteAdapter
 
 
 def test_shoppingfeed_note_round_trip(tmp_path):

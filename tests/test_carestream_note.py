@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.carestream_note import CarestreamNoteAdapter
+from picard.adapters.carestream_note_adapter import CarestreamNoteAdapter
 
 
 def test_carestream_note_round_trip(tmp_path):

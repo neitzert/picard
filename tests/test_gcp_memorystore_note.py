@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gcp_memorystore_note import GcpMemorystoreNoteAdapter
+from picard.adapters.gcp_memorystore_note_adapter import GcpMemorystoreNoteAdapter
 
 def test_gcp_memorystore_note_round_trip(tmp_path):
     async def _run():

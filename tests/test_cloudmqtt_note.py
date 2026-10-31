@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudmqtt_note import CloudmqttNoteAdapter
+from picard.adapters.cloudmqtt_note_adapter import CloudmqttNoteAdapter
 
 
 def test_cloudmqtt_note_round_trip(tmp_path):

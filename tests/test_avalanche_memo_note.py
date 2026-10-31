@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.avalanche_memo_note import AvalancheMemoNoteAdapter
+from picard.adapters.avalanche_memo_note_adapter import AvalancheMemoNoteAdapter
 
 def test_avalanche_memo_note_round_trip(tmp_path):
     async def _run():

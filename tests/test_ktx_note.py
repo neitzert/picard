@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ktx_note import KtxNoteAdapter
+from picard.adapters.ktx_note_adapter import KtxNoteAdapter
 
 
 def test_ktx_note_round_trip(tmp_path):

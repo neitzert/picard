@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.garnet_note import GarnetNoteAdapter
+from picard.adapters.garnet_note_adapter import GarnetNoteAdapter
 
 
 def test_garnet_note_round_trip(tmp_path):

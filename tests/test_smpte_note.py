@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.smpte_note import SmpteNoteAdapter
+from picard.adapters.smpte_note_adapter import SmpteNoteAdapter
 
 
 def test_smpte_note_round_trip(tmp_path):

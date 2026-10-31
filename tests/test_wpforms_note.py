@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wpforms_note import WpformsNoteAdapter
+from picard.adapters.wpforms_note_adapter import WpformsNoteAdapter
 
 
 def test_wpforms_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rapid7_note import Rapid7NoteAdapter
+from picard.adapters.rapid7_note_adapter import Rapid7NoteAdapter
 
 
 def test_rapid7_note_round_trip(tmp_path):

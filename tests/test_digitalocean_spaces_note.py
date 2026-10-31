@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.digitalocean_spaces_note import DigitaloceanSpacesNoteAdapter
+from picard.adapters.digitalocean_spaces_note_adapter import DigitaloceanSpacesNoteAdapter
 
 
 def test_digitalocean_spaces_note_round_trip(tmp_path):

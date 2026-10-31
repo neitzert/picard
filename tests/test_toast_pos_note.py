@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.toast_pos_note import ToastPosNoteAdapter
+from picard.adapters.toast_pos_note_adapter import ToastPosNoteAdapter
 
 
 def test_toast_pos_note_round_trip(tmp_path):

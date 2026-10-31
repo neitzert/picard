@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.contrast_security_note import ContrastSecurityNoteAdapter
+from picard.adapters.contrast_security_note_adapter import ContrastSecurityNoteAdapter
 
 
 def test_contrast_security_note_round_trip(tmp_path):

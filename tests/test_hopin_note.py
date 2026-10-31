@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hopin_note import HopinNoteAdapter
+from picard.adapters.hopin_note_adapter import HopinNoteAdapter
 
 def test_hopin_note_round_trip(tmp_path):
     async def _run():

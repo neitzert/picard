@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rss_com_note import RssComNoteAdapter
+from picard.adapters.rss_com_note_adapter import RssComNoteAdapter
 
 
 def test_rss_com_note_round_trip(tmp_path):

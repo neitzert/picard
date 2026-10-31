@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bilibili_note import BilibiliNoteAdapter
+from picard.adapters.bilibili_note_adapter import BilibiliNoteAdapter
 
 
 def test_bilibili_note_round_trip(tmp_path):

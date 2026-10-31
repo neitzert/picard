@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.proc_environ_note import ProcEnvironNoteAdapter
+from picard.adapters.proc_environ_note_adapter import ProcEnvironNoteAdapter
 
 def test_proc_environ_note_round_trip(tmp_path):
     async def _run():

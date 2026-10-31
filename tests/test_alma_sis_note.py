@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.alma_sis_note import AlmaSisNoteAdapter
+from picard.adapters.alma_sis_note_adapter import AlmaSisNoteAdapter
 
 
 def test_alma_sis_note_round_trip(tmp_path):

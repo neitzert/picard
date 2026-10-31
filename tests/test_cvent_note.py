@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cvent_note import CventNoteAdapter
+from picard.adapters.cvent_note_adapter import CventNoteAdapter
 
 def test_cvent_note_round_trip(tmp_path):
     async def _run():

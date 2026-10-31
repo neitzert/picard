@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.terraform_variable_note import TerraformVariableNoteAdapter
+from picard.adapters.terraform_variable_note_adapter import TerraformVariableNoteAdapter
 
 
 def test_terraform_variable_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.millenium32_note import Millenium32NoteAdapter
+from picard.adapters.millenium32_note_adapter import Millenium32NoteAdapter
 
 
 def test_millenium32_note_round_trip(tmp_path):

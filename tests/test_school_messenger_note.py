@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.school_messenger_note import SchoolMessengerNoteAdapter
+from picard.adapters.school_messenger_note_adapter import SchoolMessengerNoteAdapter
 
 
 def test_school_messenger_note_round_trip(tmp_path):

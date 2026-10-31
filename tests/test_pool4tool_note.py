@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pool4tool_note import Pool4toolNoteAdapter
+from picard.adapters.pool4tool_note_adapter import Pool4toolNoteAdapter
 
 
 def test_pool4tool_note_round_trip(tmp_path):

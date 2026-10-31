@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.vin_solutions_note import VinSolutionsNoteAdapter
+from picard.adapters.vin_solutions_note_adapter import VinSolutionsNoteAdapter
 
 
 def test_vin_solutions_note_round_trip(tmp_path):

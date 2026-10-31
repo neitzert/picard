@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deno_deploy_note import DenoDeployNoteAdapter
+from picard.adapters.deno_deploy_note_adapter import DenoDeployNoteAdapter
 
 
 def test_deno_deploy_note_round_trip(tmp_path):

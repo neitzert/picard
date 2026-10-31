@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.skubana_note import SkubanaNoteAdapter
+from picard.adapters.skubana_note_adapter import SkubanaNoteAdapter
 
 
 def test_skubana_note_round_trip(tmp_path):

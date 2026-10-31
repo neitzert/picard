@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.razorsql_note import RazorsqlNoteAdapter
+from picard.adapters.razorsql_note_adapter import RazorsqlNoteAdapter
 
 def test_razorsql_note_round_trip(tmp_path):
     async def _run():

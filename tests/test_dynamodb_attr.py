@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dynamodb_attr import DynamodbAttrAdapter
+from picard.adapters.dynamodb_attr_adapter import DynamodbAttrAdapter
 
 
 def test_dynamodb_attr_round_trip(tmp_path):

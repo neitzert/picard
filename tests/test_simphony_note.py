@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.simphony_note import SimphonyNoteAdapter
+from picard.adapters.simphony_note_adapter import SimphonyNoteAdapter
 
 
 def test_simphony_note_round_trip(tmp_path):

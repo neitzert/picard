@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kaleyra_note import KaleyraNoteAdapter
+from picard.adapters.kaleyra_note_adapter import KaleyraNoteAdapter
 
 def test_kaleyra_note_round_trip(tmp_path):
     async def _run():

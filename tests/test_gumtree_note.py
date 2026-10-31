@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gumtree_note import GumtreeNoteAdapter
+from picard.adapters.gumtree_note_adapter import GumtreeNoteAdapter
 
 
 def test_gumtree_note_round_trip(tmp_path):

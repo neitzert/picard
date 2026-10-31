@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.solana_memo_note import SolanaMemoNoteAdapter
+from picard.adapters.solana_memo_note_adapter import SolanaMemoNoteAdapter
 
 
 def test_solana_memo_note_round_trip(tmp_path):

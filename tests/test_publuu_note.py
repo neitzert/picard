@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.publuu_note import PubluuNoteAdapter
+from picard.adapters.publuu_note_adapter import PubluuNoteAdapter
 
 def test_publuu_note_round_trip(tmp_path):
     async def _run():

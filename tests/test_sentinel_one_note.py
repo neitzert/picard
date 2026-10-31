@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sentinel_one_note import SentinelOneNoteAdapter
+from picard.adapters.sentinel_one_note_adapter import SentinelOneNoteAdapter
 
 
 def test_sentinel_one_note_round_trip(tmp_path):

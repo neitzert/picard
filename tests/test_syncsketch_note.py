@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.syncsketch_note import SyncsketchNoteAdapter
+from picard.adapters.syncsketch_note_adapter import SyncsketchNoteAdapter
 
 def test_syncsketch_note_round_trip(tmp_path):
     async def _run():

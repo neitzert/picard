@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.cozy_note import CozyNoteAdapter
+from picard.adapters.cozy_note_adapter import CozyNoteAdapter
 
 
 def test_cozy_note_round_trip(tmp_path):

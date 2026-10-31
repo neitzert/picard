@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.preply_note import PreplyNoteAdapter
+from picard.adapters.preply_note_adapter import PreplyNoteAdapter
 
 def test_preply_note_round_trip(tmp_path):
     async def _run():

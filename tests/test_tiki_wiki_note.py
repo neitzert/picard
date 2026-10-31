@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tiki_wiki_note import TikiWikiNoteAdapter
+from picard.adapters.tiki_wiki_note_adapter import TikiWikiNoteAdapter
 
 def test_tiki_wiki_note_round_trip(tmp_path):
     async def _run():

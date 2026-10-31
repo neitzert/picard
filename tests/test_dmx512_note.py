@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dmx512_note import Dmx512NoteAdapter
+from picard.adapters.dmx512_note_adapter import Dmx512NoteAdapter
 
 
 def test_dmx512_note_round_trip(tmp_path):

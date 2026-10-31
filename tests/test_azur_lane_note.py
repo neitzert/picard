@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azur_lane_note import AzurLaneNoteAdapter
+from picard.adapters.azur_lane_note_adapter import AzurLaneNoteAdapter
 
 
 def test_azur_lane_note_round_trip(tmp_path):

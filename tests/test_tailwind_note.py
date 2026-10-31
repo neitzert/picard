@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tailwind_note import TailwindNoteAdapter
+from picard.adapters.tailwind_note_adapter import TailwindNoteAdapter
 
 
 def test_tailwind_note_round_trip(tmp_path):

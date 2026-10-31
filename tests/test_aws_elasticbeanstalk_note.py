@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_elasticbeanstalk_note import AwsElasticbeanstalkNoteAdapter
+from picard.adapters.aws_elasticbeanstalk_note_adapter import AwsElasticbeanstalkNoteAdapter
 
 def test_aws_elasticbeanstalk_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.source_vmt import SourceVmtAdapter
+from picard.adapters.source_vmt_adapter import SourceVmtAdapter
 
 
 def test_source_vmt_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.athena_ehr_note import AthenaEhrNoteAdapter
+from picard.adapters.athena_ehr_note_adapter import AthenaEhrNoteAdapter
 
 
 def test_athena_ehr_note_round_trip(tmp_path):

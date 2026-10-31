@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.google_wallet_note import GoogleWalletNoteAdapter
+from picard.adapters.google_wallet_note_adapter import GoogleWalletNoteAdapter
 
 
 def test_google_wallet_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vechain_note_note import VechainNoteNoteAdapter
+from picard.adapters.vechain_note_note_adapter import VechainNoteNoteAdapter
 
 def test_vechain_note_note_round_trip(tmp_path):
     async def _run():

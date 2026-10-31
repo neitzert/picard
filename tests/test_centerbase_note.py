@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.centerbase_note import CenterbaseNoteAdapter
+from picard.adapters.centerbase_note_adapter import CenterbaseNoteAdapter
 
 
 def test_centerbase_note_round_trip(tmp_path):

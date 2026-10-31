@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_iot_note import AwsIotNoteAdapter
+from picard.adapters.aws_iot_note_adapter import AwsIotNoteAdapter
 
 
 def test_aws_iot_note_round_trip(tmp_path):

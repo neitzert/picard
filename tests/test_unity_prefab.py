@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unity_prefab import UnityPrefabAdapter
+from picard.adapters.unity_prefab_adapter import UnityPrefabAdapter
 
 
 def test_unity_prefab_round_trip(tmp_path):

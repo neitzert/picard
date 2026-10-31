@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.teamworks_note import TeamworksNoteAdapter
+from picard.adapters.teamworks_note_adapter import TeamworksNoteAdapter
 
 def test_teamworks_note_round_trip(tmp_path):
     async def _run():

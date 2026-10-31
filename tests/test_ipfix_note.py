@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ipfix_note import IpfixNoteAdapter
+from picard.adapters.ipfix_note_adapter import IpfixNoteAdapter
 
 
 def test_ipfix_note_round_trip(tmp_path):

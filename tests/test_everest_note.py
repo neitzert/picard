@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.everest_note import EverestNoteAdapter
+from picard.adapters.everest_note_adapter import EverestNoteAdapter
 
 
 def test_everest_note_round_trip(tmp_path):

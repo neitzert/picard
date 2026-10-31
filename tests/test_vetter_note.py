@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vetter_note import VetterNoteAdapter
+from picard.adapters.vetter_note_adapter import VetterNoteAdapter
 
 
 def test_vetter_note_round_trip(tmp_path):

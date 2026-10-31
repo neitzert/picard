@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pclaw_note import PclawNoteAdapter
+from picard.adapters.pclaw_note_adapter import PclawNoteAdapter
 
 
 def test_pclaw_note_round_trip(tmp_path):

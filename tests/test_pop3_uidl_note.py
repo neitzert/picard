@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pop3_uidl_note import Pop3UidlNoteAdapter
+from picard.adapters.pop3_uidl_note_adapter import Pop3UidlNoteAdapter
 
 
 def test_pop3_uidl_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fastly_vcl_note import FastlyVclNoteAdapter
+from picard.adapters.fastly_vcl_note_adapter import FastlyVclNoteAdapter
 
 
 def test_fastly_vcl_note_round_trip(tmp_path):

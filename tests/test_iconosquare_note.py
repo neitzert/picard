@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iconosquare_note import IconosquareNoteAdapter
+from picard.adapters.iconosquare_note_adapter import IconosquareNoteAdapter
 
 
 def test_iconosquare_note_round_trip(tmp_path):

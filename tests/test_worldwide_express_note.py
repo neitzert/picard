@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.worldwide_express_note import WorldwideExpressNoteAdapter
+from picard.adapters.worldwide_express_note_adapter import WorldwideExpressNoteAdapter
 
 
 def test_worldwide_express_note_round_trip(tmp_path):

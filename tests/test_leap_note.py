@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.leap_note import LeapNoteAdapter
+from picard.adapters.leap_note_adapter import LeapNoteAdapter
 
 
 def test_leap_note_round_trip(tmp_path):

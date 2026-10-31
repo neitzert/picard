@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ibm_qradar_note import IbmQradarNoteAdapter
+from picard.adapters.ibm_qradar_note_adapter import IbmQradarNoteAdapter
 
 
 def test_ibm_qradar_note_round_trip(tmp_path):

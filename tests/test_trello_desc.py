@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trello_desc import TrelloDescAdapter
+from picard.adapters.trello_desc_adapter import TrelloDescAdapter
 
 
 def test_trello_desc_round_trip(tmp_path):

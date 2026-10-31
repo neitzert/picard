@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_tls_rpt_note import EmailTlsRptNoteAdapter
+from picard.adapters.email_tls_rpt_note_adapter import EmailTlsRptNoteAdapter
 
 
 def test_email_tls_rpt_note_round_trip(tmp_path):

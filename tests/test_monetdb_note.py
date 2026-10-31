@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.monetdb_note import MonetdbNoteAdapter
+from picard.adapters.monetdb_note_adapter import MonetdbNoteAdapter
 
 
 def test_monetdb_note_round_trip(tmp_path):

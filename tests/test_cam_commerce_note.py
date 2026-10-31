@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cam_commerce_note import CamCommerceNoteAdapter
+from picard.adapters.cam_commerce_note_adapter import CamCommerceNoteAdapter
 
 
 def test_cam_commerce_note_round_trip(tmp_path):

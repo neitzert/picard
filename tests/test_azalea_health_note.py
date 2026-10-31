@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.azalea_health_note import AzaleaHealthNoteAdapter
+from picard.adapters.azalea_health_note_adapter import AzaleaHealthNoteAdapter
 
 def test_azalea_health_note_round_trip(tmp_path):
     async def _run():

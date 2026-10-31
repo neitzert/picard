@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pivotal_tracker_note import PivotalTrackerNoteAdapter
+from picard.adapters.pivotal_tracker_note_adapter import PivotalTrackerNoteAdapter
 
 def test_pivotal_tracker_note_round_trip(tmp_path):
     async def _run():

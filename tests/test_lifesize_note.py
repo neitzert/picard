@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lifesize_note import LifesizeNoteAdapter
+from picard.adapters.lifesize_note_adapter import LifesizeNoteAdapter
 
 def test_lifesize_note_round_trip(tmp_path):
     async def _run():

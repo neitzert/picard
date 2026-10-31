@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nats_header_note import NatsHeaderNoteAdapter
+from picard.adapters.nats_header_note_adapter import NatsHeaderNoteAdapter
 
 def test_nats_header_note_round_trip(tmp_path):
     async def _run():

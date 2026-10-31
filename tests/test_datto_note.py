@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datto_note import DattoNoteAdapter
+from picard.adapters.datto_note_adapter import DattoNoteAdapter
 
 
 def test_datto_note_round_trip(tmp_path):

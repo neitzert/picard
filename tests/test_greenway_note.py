@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.greenway_note import GreenwayNoteAdapter
+from picard.adapters.greenway_note_adapter import GreenwayNoteAdapter
 
 def test_greenway_note_round_trip(tmp_path):
     async def _run():

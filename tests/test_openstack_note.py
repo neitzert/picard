@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.openstack_note import OpenstackNoteAdapter
+from picard.adapters.openstack_note_adapter import OpenstackNoteAdapter
 
 def test_openstack_note_round_trip(tmp_path):
     async def _run():

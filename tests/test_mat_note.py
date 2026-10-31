@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mat_note import MatNoteAdapter
+from picard.adapters.mat_note_adapter import MatNoteAdapter
 
 
 def test_mat_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.knowlarity_note import KnowlarityNoteAdapter
+from picard.adapters.knowlarity_note_adapter import KnowlarityNoteAdapter
 
 def test_knowlarity_note_round_trip(tmp_path):
     async def _run():

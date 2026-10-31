@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bacnet_note import BacnetNoteAdapter
+from picard.adapters.bacnet_note_adapter import BacnetNoteAdapter
 
 
 def test_bacnet_note_round_trip(tmp_path):

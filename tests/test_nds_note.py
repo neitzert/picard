@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nds_note import NdsNoteAdapter
+from picard.adapters.nds_note_adapter import NdsNoteAdapter
 
 
 def test_nds_note_round_trip(tmp_path):

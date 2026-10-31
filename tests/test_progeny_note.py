@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.progeny_note import ProgenyNoteAdapter
+from picard.adapters.progeny_note_adapter import ProgenyNoteAdapter
 
 
 def test_progeny_note_round_trip(tmp_path):

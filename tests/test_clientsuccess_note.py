@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clientsuccess_note import ClientsuccessNoteAdapter
+from picard.adapters.clientsuccess_note_adapter import ClientsuccessNoteAdapter
 
 def test_clientsuccess_note_round_trip(tmp_path):
     async def _run():

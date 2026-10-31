@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nix_description import NixDescriptionAdapter
+from picard.adapters.nix_description_adapter import NixDescriptionAdapter
 
 
 def test_nix_description_round_trip(tmp_path):

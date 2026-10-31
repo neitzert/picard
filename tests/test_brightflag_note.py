@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.brightflag_note import BrightflagNoteAdapter
+from picard.adapters.brightflag_note_adapter import BrightflagNoteAdapter
 
 
 def test_brightflag_note_round_trip(tmp_path):

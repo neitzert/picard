@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.neon_db_note import NeonDbNoteAdapter
+from picard.adapters.neon_db_note_adapter import NeonDbNoteAdapter
 
 
 def test_neon_db_note_round_trip(tmp_path):

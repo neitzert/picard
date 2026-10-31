@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.getaround_note import GetaroundNoteAdapter
+from picard.adapters.getaround_note_adapter import GetaroundNoteAdapter
 
 
 def test_getaround_note_round_trip(tmp_path):

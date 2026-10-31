@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.alipay_note import AlipayNoteAdapter
+from picard.adapters.alipay_note_adapter import AlipayNoteAdapter
 
 
 def test_alipay_note_round_trip(tmp_path):

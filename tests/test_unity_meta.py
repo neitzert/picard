@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.unity_meta import UnityMetaAdapter
+from picard.adapters.unity_meta_adapter import UnityMetaAdapter
 
 
 def test_unity_meta_round_trip(tmp_path):

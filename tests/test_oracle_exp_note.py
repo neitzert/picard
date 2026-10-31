@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_exp_note import OracleExpNoteAdapter
+from picard.adapters.oracle_exp_note_adapter import OracleExpNoteAdapter
 
 
 def test_oracle_exp_note_round_trip(tmp_path):

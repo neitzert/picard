@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pushpress_note import PushpressNoteAdapter
+from picard.adapters.pushpress_note_adapter import PushpressNoteAdapter
 
 
 def test_pushpress_note_round_trip(tmp_path):

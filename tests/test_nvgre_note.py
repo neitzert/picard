@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nvgre_note import NvgreNoteAdapter
+from picard.adapters.nvgre_note_adapter import NvgreNoteAdapter
 
 
 def test_nvgre_note_round_trip(tmp_path):

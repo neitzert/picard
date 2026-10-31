@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.microix_note import MicroixNoteAdapter
+from picard.adapters.microix_note_adapter import MicroixNoteAdapter
 
 def test_microix_note_round_trip(tmp_path):
     async def _run():

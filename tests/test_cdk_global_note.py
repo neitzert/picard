@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.cdk_global_note import CdkGlobalNoteAdapter
+from picard.adapters.cdk_global_note_adapter import CdkGlobalNoteAdapter
 
 
 def test_cdk_global_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sqlite_user_note import SqliteUserNoteAdapter
+from picard.adapters.sqlite_user_note_adapter import SqliteUserNoteAdapter
 
 
 def test_sqlite_user_note_round_trip(tmp_path):

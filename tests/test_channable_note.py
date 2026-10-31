@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.channable_note import ChannableNoteAdapter
+from picard.adapters.channable_note_adapter import ChannableNoteAdapter
 
 
 def test_channable_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nation_builder_note import NationBuilderNoteAdapter
+from picard.adapters.nation_builder_note_adapter import NationBuilderNoteAdapter
 
 def test_nation_builder_note_round_trip(tmp_path):
     async def _run():

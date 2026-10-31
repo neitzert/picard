@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cubrid_note import CubridNoteAdapter
+from picard.adapters.cubrid_note_adapter import CubridNoteAdapter
 
 
 def test_cubrid_note_round_trip(tmp_path):

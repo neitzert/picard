@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rsam_note import RsamNoteAdapter
+from picard.adapters.rsam_note_adapter import RsamNoteAdapter
 
 
 def test_rsam_note_round_trip(tmp_path):

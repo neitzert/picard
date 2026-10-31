@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fergus_note import FergusNoteAdapter
+from picard.adapters.fergus_note_adapter import FergusNoteAdapter
 
 
 def test_fergus_note_round_trip(tmp_path):

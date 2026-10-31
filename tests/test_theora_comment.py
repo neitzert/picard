@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.theora_comment import TheoraCommentAdapter
+from picard.adapters.theora_comment_adapter import TheoraCommentAdapter
 
 
 def test_theora_comment_round_trip(tmp_path):

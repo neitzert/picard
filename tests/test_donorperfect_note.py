@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.donorperfect_note import DonorperfectNoteAdapter
+from picard.adapters.donorperfect_note_adapter import DonorperfectNoteAdapter
 
 
 def test_donorperfect_note_round_trip(tmp_path):

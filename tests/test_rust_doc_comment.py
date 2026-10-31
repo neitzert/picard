@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rust_doc_comment import RustDocCommentAdapter
+from picard.adapters.rust_doc_comment_adapter import RustDocCommentAdapter
 
 
 def test_rust_doc_comment_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.echo_global_note import EchoGlobalNoteAdapter
+from picard.adapters.echo_global_note_adapter import EchoGlobalNoteAdapter
 
 
 def test_echo_global_note_round_trip(tmp_path):

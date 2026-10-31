@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mollie_note import MollieNoteAdapter
+from picard.adapters.mollie_note_adapter import MollieNoteAdapter
 
 def test_mollie_note_round_trip(tmp_path):
     async def _run():

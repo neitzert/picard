@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_caa_note import DnsCaaNoteAdapter
+from picard.adapters.dns_caa_note_adapter import DnsCaaNoteAdapter
 
 
 def test_dns_caa_note_round_trip(tmp_path):

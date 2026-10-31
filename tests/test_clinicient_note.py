@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clinicient_note import ClinicientNoteAdapter
+from picard.adapters.clinicient_note_adapter import ClinicientNoteAdapter
 
 
 def test_clinicient_note_round_trip(tmp_path):

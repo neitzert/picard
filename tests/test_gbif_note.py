@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.gbif_note import GbifNoteAdapter
+from picard.adapters.gbif_note_adapter import GbifNoteAdapter
 
 
 def test_gbif_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ruby_gc_note import RubyGcNoteAdapter
+from picard.adapters.ruby_gc_note_adapter import RubyGcNoteAdapter
 
 def test_ruby_gc_note_round_trip(tmp_path):
     async def _run():

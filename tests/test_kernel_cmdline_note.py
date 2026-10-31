@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kernel_cmdline_note import KernelCmdlineNoteAdapter
+from picard.adapters.kernel_cmdline_note_adapter import KernelCmdlineNoteAdapter
 
 def test_kernel_cmdline_note_round_trip(tmp_path):
     async def _run():

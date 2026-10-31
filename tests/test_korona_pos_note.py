@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.korona_pos_note import KoronaPosNoteAdapter
+from picard.adapters.korona_pos_note_adapter import KoronaPosNoteAdapter
 
 
 def test_korona_pos_note_round_trip(tmp_path):

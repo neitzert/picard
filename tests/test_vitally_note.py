@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vitally_note import VitallyNoteAdapter
+from picard.adapters.vitally_note_adapter import VitallyNoteAdapter
 
 def test_vitally_note_round_trip(tmp_path):
     async def _run():

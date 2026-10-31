@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.roommaster_note import RoommasterNoteAdapter
+from picard.adapters.roommaster_note_adapter import RoommasterNoteAdapter
 
 
 def test_roommaster_note_round_trip(tmp_path):

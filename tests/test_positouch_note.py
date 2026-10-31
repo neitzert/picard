@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.positouch_note import PositouchNoteAdapter
+from picard.adapters.positouch_note_adapter import PositouchNoteAdapter
 
 
 def test_positouch_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.nginx_note import NginxNoteAdapter
+from picard.adapters.nginx_note_adapter import NginxNoteAdapter
 
 
 def test_nginx_note_round_trip(tmp_path):

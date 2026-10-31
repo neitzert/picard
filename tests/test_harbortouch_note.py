@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.harbortouch_note import HarbortouchNoteAdapter
+from picard.adapters.harbortouch_note_adapter import HarbortouchNoteAdapter
 
 def test_harbortouch_note_round_trip(tmp_path):
     async def _run():

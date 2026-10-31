@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.csharp_xmldoc import CsharpXmldocAdapter
+from picard.adapters.csharp_xmldoc_adapter import CsharpXmldocAdapter
 
 
 def test_csharp_xmldoc_round_trip(tmp_path):

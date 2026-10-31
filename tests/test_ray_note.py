@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ray_note import RayNoteAdapter
+from picard.adapters.ray_note_adapter import RayNoteAdapter
 
 def test_ray_note_round_trip(tmp_path):
     async def _run():

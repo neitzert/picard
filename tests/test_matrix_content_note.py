@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.matrix_content_note import MatrixContentNoteAdapter
+from picard.adapters.matrix_content_note_adapter import MatrixContentNoteAdapter
 
 
 def test_matrix_content_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dalet_note import DaletNoteAdapter
+from picard.adapters.dalet_note_adapter import DaletNoteAdapter
 
 def test_dalet_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.git_config_note import GitConfigNoteAdapter
+from picard.adapters.git_config_note_adapter import GitConfigNoteAdapter
 
 
 def test_git_config_note_round_trip(tmp_path):

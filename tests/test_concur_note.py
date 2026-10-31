@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.concur_note import ConcurNoteAdapter
+from picard.adapters.concur_note_adapter import ConcurNoteAdapter
 
 
 def test_concur_note_round_trip(tmp_path):

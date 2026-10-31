@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.teligy_note import TeligyNoteAdapter
+from picard.adapters.teligy_note_adapter import TeligyNoteAdapter
 
 
 def test_teligy_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.provet_cloud_note import ProvetCloudNoteAdapter
+from picard.adapters.provet_cloud_note_adapter import ProvetCloudNoteAdapter
 
 
 def test_provet_cloud_note_round_trip(tmp_path):

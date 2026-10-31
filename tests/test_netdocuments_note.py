@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.netdocuments_note import NetdocumentsNoteAdapter
+from picard.adapters.netdocuments_note_adapter import NetdocumentsNoteAdapter
 
 
 def test_netdocuments_note_round_trip(tmp_path):

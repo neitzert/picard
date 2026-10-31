@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.ungerboeck_note import UngerboeckNoteAdapter
+from picard.adapters.ungerboeck_note_adapter import UngerboeckNoteAdapter
 
 
 def test_ungerboeck_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geekseller_note import GeeksellerNoteAdapter
+from picard.adapters.geekseller_note_adapter import GeeksellerNoteAdapter
 
 
 def test_geekseller_note_round_trip(tmp_path):

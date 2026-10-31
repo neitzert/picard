@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deacom_erp_note import DeacomErpNoteAdapter
+from picard.adapters.deacom_erp_note_adapter import DeacomErpNoteAdapter
 
 
 def test_deacom_erp_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.caddy_note import CaddyNoteAdapter
+from picard.adapters.caddy_note_adapter import CaddyNoteAdapter
 
 
 def test_caddy_note_round_trip(tmp_path):

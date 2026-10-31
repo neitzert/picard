@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.erply_note import ErplyNoteAdapter
+from picard.adapters.erply_note_adapter import ErplyNoteAdapter
 
 
 def test_erply_note_round_trip(tmp_path):

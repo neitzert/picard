@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.open311_note import Open311NoteAdapter
+from picard.adapters.open311_note_adapter import Open311NoteAdapter
 
 def test_open311_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zola_wedding_note import ZolaWeddingNoteAdapter
+from picard.adapters.zola_wedding_note_adapter import ZolaWeddingNoteAdapter
 
 
 def test_zola_wedding_note_round_trip(tmp_path):

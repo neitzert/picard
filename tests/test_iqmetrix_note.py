@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iqmetrix_note import IqmetrixNoteAdapter
+from picard.adapters.iqmetrix_note_adapter import IqmetrixNoteAdapter
 
 
 def test_iqmetrix_note_round_trip(tmp_path):

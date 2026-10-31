@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zoom_chat_note import ZoomChatNoteAdapter
+from picard.adapters.zoom_chat_note_adapter import ZoomChatNoteAdapter
 
 
 def test_zoom_chat_note_round_trip(tmp_path):

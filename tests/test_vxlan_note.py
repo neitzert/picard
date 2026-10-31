@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vxlan_note import VxlanNoteAdapter
+from picard.adapters.vxlan_note_adapter import VxlanNoteAdapter
 
 
 def test_vxlan_note_round_trip(tmp_path):

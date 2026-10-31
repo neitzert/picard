@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jd_note import JdNoteAdapter
+from picard.adapters.jd_note_adapter import JdNoteAdapter
 
 
 def test_jd_note_round_trip(tmp_path):

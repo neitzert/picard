@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.onelogin_note import OneloginNoteAdapter
+from picard.adapters.onelogin_note_adapter import OneloginNoteAdapter
 
 
 def test_onelogin_note_round_trip(tmp_path):

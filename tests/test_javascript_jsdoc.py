@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.javascript_jsdoc import JavascriptJsdocAdapter
+from picard.adapters.javascript_jsdoc_adapter import JavascriptJsdocAdapter
 
 
 def test_javascript_jsdoc_round_trip(tmp_path):

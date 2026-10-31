@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vdb_note import VdbNoteAdapter
+from picard.adapters.vdb_note_adapter import VdbNoteAdapter
 
 
 def test_vdb_note_round_trip(tmp_path):

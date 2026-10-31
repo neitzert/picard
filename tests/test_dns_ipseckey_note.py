@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_ipseckey_note import DnsIpseckeyNoteAdapter
+from picard.adapters.dns_ipseckey_note_adapter import DnsIpseckeyNoteAdapter
 
 
 def test_dns_ipseckey_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zenodo_note import ZenodoNoteAdapter
+from picard.adapters.zenodo_note_adapter import ZenodoNoteAdapter
 
 
 def test_zenodo_note_round_trip(tmp_path):

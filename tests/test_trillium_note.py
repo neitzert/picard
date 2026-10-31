@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.trillium_note import TrilliumNoteAdapter
+from picard.adapters.trillium_note_adapter import TrilliumNoteAdapter
 
 def test_trillium_note_round_trip(tmp_path):
     async def _run():

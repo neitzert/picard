@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mdadm_note import MdadmNoteAdapter
+from picard.adapters.mdadm_note_adapter import MdadmNoteAdapter
 
 def test_mdadm_note_round_trip(tmp_path):
     async def _run():

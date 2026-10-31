@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.realtor_note import RealtorNoteAdapter
+from picard.adapters.realtor_note_adapter import RealtorNoteAdapter
 
 
 def test_realtor_note_round_trip(tmp_path):

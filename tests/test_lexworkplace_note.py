@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.lexworkplace_note import LexworkplaceNoteAdapter
+from picard.adapters.lexworkplace_note_adapter import LexworkplaceNoteAdapter
 
 
 def test_lexworkplace_note_round_trip(tmp_path):

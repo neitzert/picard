@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dbase_note import DbaseNoteAdapter
+from picard.adapters.dbase_note_adapter import DbaseNoteAdapter
 
 
 def test_dbase_note_round_trip(tmp_path):

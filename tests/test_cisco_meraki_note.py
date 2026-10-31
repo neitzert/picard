@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cisco_meraki_note import CiscoMerakiNoteAdapter
+from picard.adapters.cisco_meraki_note_adapter import CiscoMerakiNoteAdapter
 
 
 def test_cisco_meraki_note_round_trip(tmp_path):

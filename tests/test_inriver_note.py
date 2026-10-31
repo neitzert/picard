@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.inriver_note import InriverNoteAdapter
+from picard.adapters.inriver_note_adapter import InriverNoteAdapter
 
 def test_inriver_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.evicore_note import EvicoreNoteAdapter
+from picard.adapters.evicore_note_adapter import EvicoreNoteAdapter
 
 
 def test_evicore_note_round_trip(tmp_path):

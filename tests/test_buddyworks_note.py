@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.buddyworks_note import BuddyworksNoteAdapter
+from picard.adapters.buddyworks_note_adapter import BuddyworksNoteAdapter
 
 
 def test_buddyworks_note_round_trip(tmp_path):

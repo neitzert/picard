@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.samba_note import SambaNoteAdapter
+from picard.adapters.samba_note_adapter import SambaNoteAdapter
 
 def test_samba_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paloalto_xsiam_note import PaloaltoXsiamNoteAdapter
+from picard.adapters.paloalto_xsiam_note_adapter import PaloaltoXsiamNoteAdapter
 
 
 def test_paloalto_xsiam_note_round_trip(tmp_path):

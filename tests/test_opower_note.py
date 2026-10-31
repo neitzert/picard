@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.opower_note import OpowerNoteAdapter
+from picard.adapters.opower_note_adapter import OpowerNoteAdapter
 
 
 def test_opower_note_round_trip(tmp_path):

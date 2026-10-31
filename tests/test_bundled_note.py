@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bundled_note import BundledNoteAdapter
+from picard.adapters.bundled_note_adapter import BundledNoteAdapter
 
 def test_bundled_note_round_trip(tmp_path):
     async def _run():

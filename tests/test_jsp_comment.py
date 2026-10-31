@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jsp_comment import JspCommentAdapter
+from picard.adapters.jsp_comment_adapter import JspCommentAdapter
 
 def test_jsp_comment_round_trip(tmp_path):
     async def _run():

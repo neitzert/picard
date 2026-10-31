@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.open_sound_note import OpenSoundNoteAdapter
+from picard.adapters.open_sound_note_adapter import OpenSoundNoteAdapter
 
 
 def test_open_sound_note_round_trip(tmp_path):

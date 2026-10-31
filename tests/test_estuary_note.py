@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.estuary_note import EstuaryNoteAdapter
+from picard.adapters.estuary_note_adapter import EstuaryNoteAdapter
 
 
 def test_estuary_note_round_trip(tmp_path):

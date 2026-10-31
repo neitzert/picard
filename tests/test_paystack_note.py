@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paystack_note import PaystackNoteAdapter
+from picard.adapters.paystack_note_adapter import PaystackNoteAdapter
 
 def test_paystack_note_round_trip(tmp_path):
     async def _run():

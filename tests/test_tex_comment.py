@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tex_comment import TexCommentAdapter
+from picard.adapters.tex_comment_adapter import TexCommentAdapter
 
 
 def test_tex_comment_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.amadeus_gds_note import AmadeusGdsNoteAdapter
+from picard.adapters.amadeus_gds_note_adapter import AmadeusGdsNoteAdapter
 
 
 def test_amadeus_gds_note_round_trip(tmp_path):

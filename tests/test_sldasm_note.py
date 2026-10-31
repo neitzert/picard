@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sldasm_note import SldasmNoteAdapter
+from picard.adapters.sldasm_note_adapter import SldasmNoteAdapter
 
 
 def test_sldasm_note_round_trip(tmp_path):

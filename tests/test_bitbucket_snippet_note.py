@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bitbucket_snippet_note import BitbucketSnippetNoteAdapter
+from picard.adapters.bitbucket_snippet_note_adapter import BitbucketSnippetNoteAdapter
 
 
 def test_bitbucket_snippet_note_round_trip(tmp_path):

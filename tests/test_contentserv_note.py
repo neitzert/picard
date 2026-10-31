@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.contentserv_note import ContentservNoteAdapter
+from picard.adapters.contentserv_note_adapter import ContentservNoteAdapter
 
 def test_contentserv_note_round_trip(tmp_path):
     async def _run():

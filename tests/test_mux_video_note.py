@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.mux_video_note import MuxVideoNoteAdapter
+from picard.adapters.mux_video_note_adapter import MuxVideoNoteAdapter
 
 
 def test_mux_video_note_round_trip(tmp_path):

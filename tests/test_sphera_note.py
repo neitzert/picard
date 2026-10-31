@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sphera_note import SpheraNoteAdapter
+from picard.adapters.sphera_note_adapter import SpheraNoteAdapter
 
 
 def test_sphera_note_round_trip(tmp_path):

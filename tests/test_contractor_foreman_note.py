@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.contractor_foreman_note import ContractorForemanNoteAdapter
+from picard.adapters.contractor_foreman_note_adapter import ContractorForemanNoteAdapter
 
 
 def test_contractor_foreman_note_round_trip(tmp_path):

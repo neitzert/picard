@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.vroom_note import VroomNoteAdapter
+from picard.adapters.vroom_note_adapter import VroomNoteAdapter
 
 def test_vroom_note_round_trip(tmp_path):
     async def _run():

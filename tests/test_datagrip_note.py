@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.datagrip_note import DatagripNoteAdapter
+from picard.adapters.datagrip_note_adapter import DatagripNoteAdapter
 
 def test_datagrip_note_round_trip(tmp_path):
     async def _run():

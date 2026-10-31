@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.denticonote import DenticonoteAdapter
+from picard.adapters.denticonote_adapter import DenticonoteAdapter
 
 
 def test_denticonote_round_trip(tmp_path):

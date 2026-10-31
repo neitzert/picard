@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.eucalyptus_note import EucalyptusNoteAdapter
+from picard.adapters.eucalyptus_note_adapter import EucalyptusNoteAdapter
 
 def test_eucalyptus_note_round_trip(tmp_path):
     async def _run():

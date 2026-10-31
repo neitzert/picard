@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zaui_note import ZauiNoteAdapter
+from picard.adapters.zaui_note_adapter import ZauiNoteAdapter
 
 
 def test_zaui_note_round_trip(tmp_path):

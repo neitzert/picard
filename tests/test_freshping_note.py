@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.freshping_note import FreshpingNoteAdapter
+from picard.adapters.freshping_note_adapter import FreshpingNoteAdapter
 
 def test_freshping_note_round_trip(tmp_path):
     async def _run():

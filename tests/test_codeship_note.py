@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.codeship_note import CodeshipNoteAdapter
+from picard.adapters.codeship_note_adapter import CodeshipNoteAdapter
 
 
 def test_codeship_note_round_trip(tmp_path):

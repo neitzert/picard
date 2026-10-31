@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.finalcut_note import FinalcutNoteAdapter
+from picard.adapters.finalcut_note_adapter import FinalcutNoteAdapter
 
 def test_finalcut_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keydb_note import KeydbNoteAdapter
+from picard.adapters.keydb_note_adapter import KeydbNoteAdapter
 
 
 def test_keydb_note_round_trip(tmp_path):

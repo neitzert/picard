@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.s3_bucket_tag import S3BucketTagAdapter
+from picard.adapters.s3_bucket_tag_adapter import S3BucketTagAdapter
 
 
 def test_s3_bucket_tag_round_trip(tmp_path):

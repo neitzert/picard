@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.tableau_desktop_note import TableauDesktopNoteAdapter
+from picard.adapters.tableau_desktop_note_adapter import TableauDesktopNoteAdapter
 
 
 def test_tableau_desktop_note_round_trip(tmp_path):

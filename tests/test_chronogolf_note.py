@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.chronogolf_note import ChronogolfNoteAdapter
+from picard.adapters.chronogolf_note_adapter import ChronogolfNoteAdapter
 
 
 def test_chronogolf_note_round_trip(tmp_path):

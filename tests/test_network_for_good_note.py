@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.network_for_good_note import NetworkForGoodNoteAdapter
+from picard.adapters.network_for_good_note_adapter import NetworkForGoodNoteAdapter
 
 
 def test_network_for_good_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_codedeploy_note import AwsCodedeployNoteAdapter
+from picard.adapters.aws_codedeploy_note_adapter import AwsCodedeployNoteAdapter
 
 def test_aws_codedeploy_note_round_trip(tmp_path):
     async def _run():

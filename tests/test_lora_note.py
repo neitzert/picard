@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.lora_note import LoraNoteAdapter
+from picard.adapters.lora_note_adapter import LoraNoteAdapter
 
 
 def test_lora_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.clearml_note import ClearmlNoteAdapter
+from picard.adapters.clearml_note_adapter import ClearmlNoteAdapter
 
 
 def test_clearml_note_round_trip(tmp_path):

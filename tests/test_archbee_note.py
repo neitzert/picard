@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.archbee_note import ArchbeeNoteAdapter
+from picard.adapters.archbee_note_adapter import ArchbeeNoteAdapter
 
 
 def test_archbee_note_round_trip(tmp_path):

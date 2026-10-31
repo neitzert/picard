@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.erwin_data_note import ErwinDataNoteAdapter
+from picard.adapters.erwin_data_note_adapter import ErwinDataNoteAdapter
 
 def test_erwin_data_note_round_trip(tmp_path):
     async def _run():

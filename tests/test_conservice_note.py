@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.conservice_note import ConserviceNoteAdapter
+from picard.adapters.conservice_note_adapter import ConserviceNoteAdapter
 
 
 def test_conservice_note_round_trip(tmp_path):

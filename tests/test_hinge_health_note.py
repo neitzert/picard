@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hinge_health_note import HingeHealthNoteAdapter
+from picard.adapters.hinge_health_note_adapter import HingeHealthNoteAdapter
 
 
 def test_hinge_health_note_round_trip(tmp_path):

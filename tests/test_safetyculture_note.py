@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.safetyculture_note import SafetycultureNoteAdapter
+from picard.adapters.safetyculture_note_adapter import SafetycultureNoteAdapter
 
 
 def test_safetyculture_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.workers_ai_note import WorkersAiNoteAdapter
+from picard.adapters.workers_ai_note_adapter import WorkersAiNoteAdapter
 
 
 def test_workers_ai_note_round_trip(tmp_path):

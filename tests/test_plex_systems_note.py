@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.plex_systems_note import PlexSystemsNoteAdapter
+from picard.adapters.plex_systems_note_adapter import PlexSystemsNoteAdapter
 
 
 def test_plex_systems_note_round_trip(tmp_path):

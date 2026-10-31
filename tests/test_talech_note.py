@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.talech_note import TalechNoteAdapter
+from picard.adapters.talech_note_adapter import TalechNoteAdapter
 
 
 def test_talech_note_round_trip(tmp_path):

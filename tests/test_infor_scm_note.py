@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.infor_scm_note import InforScmNoteAdapter
+from picard.adapters.infor_scm_note_adapter import InforScmNoteAdapter
 
 
 def test_infor_scm_note_round_trip(tmp_path):

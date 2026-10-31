@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.comet_ml_note import CometMlNoteAdapter
+from picard.adapters.comet_ml_note_adapter import CometMlNoteAdapter
 
 
 def test_comet_ml_note_round_trip(tmp_path):

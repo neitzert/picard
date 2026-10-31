@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sql_comment_line import SqlCommentLineAdapter
+from picard.adapters.sql_comment_line_adapter import SqlCommentLineAdapter
 
 def test_sql_comment_line_round_trip(tmp_path):
     async def _run():

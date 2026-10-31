@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geotiff_note import GeotiffNoteAdapter
+from picard.adapters.geotiff_note_adapter import GeotiffNoteAdapter
 
 
 def test_geotiff_note_round_trip(tmp_path):

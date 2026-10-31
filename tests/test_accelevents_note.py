@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.accelevents_note import AcceleventsNoteAdapter
+from picard.adapters.accelevents_note_adapter import AcceleventsNoteAdapter
 
 def test_accelevents_note_round_trip(tmp_path):
     async def _run():

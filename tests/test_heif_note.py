@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.heif_note import HeifNoteAdapter
+from picard.adapters.heif_note_adapter import HeifNoteAdapter
 
 
 def test_heif_note_round_trip(tmp_path):

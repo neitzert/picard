@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.digitail_note import DigitailNoteAdapter
+from picard.adapters.digitail_note_adapter import DigitailNoteAdapter
 
 
 def test_digitail_note_round_trip(tmp_path):

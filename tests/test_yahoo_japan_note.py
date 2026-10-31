@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.yahoo_japan_note import YahooJapanNoteAdapter
+from picard.adapters.yahoo_japan_note_adapter import YahooJapanNoteAdapter
 
 
 def test_yahoo_japan_note_round_trip(tmp_path):

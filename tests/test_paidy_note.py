@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.paidy_note import PaidyNoteAdapter
+from picard.adapters.paidy_note_adapter import PaidyNoteAdapter
 
 def test_paidy_note_round_trip(tmp_path):
     async def _run():

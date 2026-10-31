@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.email_spf_note import EmailSpfNoteAdapter
+from picard.adapters.email_spf_note_adapter import EmailSpfNoteAdapter
 
 
 def test_email_spf_note_round_trip(tmp_path):

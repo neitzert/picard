@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.exchange_note import ExchangeNoteAdapter
+from picard.adapters.exchange_note_adapter import ExchangeNoteAdapter
 
 
 def test_exchange_note_round_trip(tmp_path):

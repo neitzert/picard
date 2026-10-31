@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.zego_note import ZegoNoteAdapter
+from picard.adapters.zego_note_adapter import ZegoNoteAdapter
 
 
 def test_zego_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.melio_note import MelioNoteAdapter
+from picard.adapters.melio_note_adapter import MelioNoteAdapter
 
 
 def test_melio_note_round_trip(tmp_path):

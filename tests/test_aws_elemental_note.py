@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_elemental_note import AwsElementalNoteAdapter
+from picard.adapters.aws_elemental_note_adapter import AwsElementalNoteAdapter
 
 
 def test_aws_elemental_note_round_trip(tmp_path):

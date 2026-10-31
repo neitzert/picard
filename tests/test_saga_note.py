@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.saga_note import SagaNoteAdapter
+from picard.adapters.saga_note_adapter import SagaNoteAdapter
 
 
 def test_saga_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.wellyx_note import WellyxNoteAdapter
+from picard.adapters.wellyx_note_adapter import WellyxNoteAdapter
 
 
 def test_wellyx_note_round_trip(tmp_path):

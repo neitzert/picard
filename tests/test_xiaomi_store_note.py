@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xiaomi_store_note import XiaomiStoreNoteAdapter
+from picard.adapters.xiaomi_store_note_adapter import XiaomiStoreNoteAdapter
 
 def test_xiaomi_store_note_round_trip(tmp_path):
     async def _run():

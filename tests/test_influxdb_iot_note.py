@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.influxdb_iot_note import InfluxdbIotNoteAdapter
+from picard.adapters.influxdb_iot_note_adapter import InfluxdbIotNoteAdapter
 
 
 def test_influxdb_iot_note_round_trip(tmp_path):

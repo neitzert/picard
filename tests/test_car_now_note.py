@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.car_now_note import CarNowNoteAdapter
+from picard.adapters.car_now_note_adapter import CarNowNoteAdapter
 
 
 def test_car_now_note_round_trip(tmp_path):

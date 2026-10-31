@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.checkly_note import ChecklyNoteAdapter
+from picard.adapters.checkly_note_adapter import ChecklyNoteAdapter
 
 def test_checkly_note_round_trip(tmp_path):
     async def _run():

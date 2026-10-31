@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sapio_note import SapioNoteAdapter
+from picard.adapters.sapio_note_adapter import SapioNoteAdapter
 
 def test_sapio_note_round_trip(tmp_path):
     async def _run():

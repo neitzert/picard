@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zcash_memo_note import ZcashMemoNoteAdapter
+from picard.adapters.zcash_memo_note_adapter import ZcashMemoNoteAdapter
 
 
 def test_zcash_memo_note_round_trip(tmp_path):

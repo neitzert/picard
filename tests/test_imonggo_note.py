@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.imonggo_note import ImonggoNoteAdapter
+from picard.adapters.imonggo_note_adapter import ImonggoNoteAdapter
 
 
 def test_imonggo_note_round_trip(tmp_path):

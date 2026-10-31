@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.salsa_crm_note import SalsaCrmNoteAdapter
+from picard.adapters.salsa_crm_note_adapter import SalsaCrmNoteAdapter
 
 
 def test_salsa_crm_note_round_trip(tmp_path):

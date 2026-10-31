@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.springboard_retail_note import SpringboardRetailNoteAdapter
+from picard.adapters.springboard_retail_note_adapter import SpringboardRetailNoteAdapter
 
 def test_springboard_retail_note_round_trip(tmp_path):
     async def _run():

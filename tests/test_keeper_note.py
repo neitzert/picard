@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.keeper_note import KeeperNoteAdapter
+from picard.adapters.keeper_note_adapter import KeeperNoteAdapter
 
 
 def test_keeper_note_round_trip(tmp_path):

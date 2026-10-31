@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carla_note import CarlaNoteAdapter
+from picard.adapters.carla_note_adapter import CarlaNoteAdapter
 
 def test_carla_note_round_trip(tmp_path):
     async def _run():

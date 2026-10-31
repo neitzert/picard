@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.iges_note import IgesNoteAdapter
+from picard.adapters.iges_note_adapter import IgesNoteAdapter
 
 
 def test_iges_note_round_trip(tmp_path):

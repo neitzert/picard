@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glide_apps_note import GlideAppsNoteAdapter
+from picard.adapters.glide_apps_note_adapter import GlideAppsNoteAdapter
 
 
 def test_glide_apps_note_round_trip(tmp_path):

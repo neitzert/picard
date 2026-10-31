@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.qoi_note import QoiNoteAdapter
+from picard.adapters.qoi_note_adapter import QoiNoteAdapter
 
 
 def test_qoi_note_round_trip(tmp_path):

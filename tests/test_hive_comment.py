@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.hive_comment import HiveCommentAdapter
+from picard.adapters.hive_comment_adapter import HiveCommentAdapter
 
 def test_hive_comment_round_trip(tmp_path):
     async def _run():

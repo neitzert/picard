@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.questdb_iot_note import QuestdbIotNoteAdapter
+from picard.adapters.questdb_iot_note_adapter import QuestdbIotNoteAdapter
 
 
 def test_questdb_iot_note_round_trip(tmp_path):

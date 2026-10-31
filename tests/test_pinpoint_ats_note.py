@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pinpoint_ats_note import PinpointAtsNoteAdapter
+from picard.adapters.pinpoint_ats_note_adapter import PinpointAtsNoteAdapter
 
 def test_pinpoint_ats_note_round_trip(tmp_path):
     async def _run():

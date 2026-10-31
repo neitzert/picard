@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.glassbox_note import GlassboxNoteAdapter
+from picard.adapters.glassbox_note_adapter import GlassboxNoteAdapter
 
 def test_glassbox_note_round_trip(tmp_path):
     async def _run():

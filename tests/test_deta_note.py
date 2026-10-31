@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.deta_note import DetaNoteAdapter
+from picard.adapters.deta_note_adapter import DetaNoteAdapter
 
 
 def test_deta_note_round_trip(tmp_path):

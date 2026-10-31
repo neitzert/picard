@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cloudflare_stream_note import CloudflareStreamNoteAdapter
+from picard.adapters.cloudflare_stream_note_adapter import CloudflareStreamNoteAdapter
 
 
 def test_cloudflare_stream_note_round_trip(tmp_path):

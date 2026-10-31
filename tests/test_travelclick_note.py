@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.travelclick_note import TravelclickNoteAdapter
+from picard.adapters.travelclick_note_adapter import TravelclickNoteAdapter
 
 
 def test_travelclick_note_round_trip(tmp_path):

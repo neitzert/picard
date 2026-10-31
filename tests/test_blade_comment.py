@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.blade_comment import BladeCommentAdapter
+from picard.adapters.blade_comment_adapter import BladeCommentAdapter
 
 def test_blade_comment_round_trip(tmp_path):
     async def _run():

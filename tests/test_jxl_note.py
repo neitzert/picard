@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.jxl_note import JxlNoteAdapter
+from picard.adapters.jxl_note_adapter import JxlNoteAdapter
 
 
 def test_jxl_note_round_trip(tmp_path):

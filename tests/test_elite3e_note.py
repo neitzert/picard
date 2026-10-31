@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.elite3e_note import Elite3eNoteAdapter
+from picard.adapters.elite3e_note_adapter import Elite3eNoteAdapter
 
 
 def test_elite3e_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.tadpoles_note import TadpolesNoteAdapter
+from picard.adapters.tadpoles_note_adapter import TadpolesNoteAdapter
 
 
 def test_tadpoles_note_round_trip(tmp_path):

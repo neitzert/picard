@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.filecoin_note import FilecoinNoteAdapter
+from picard.adapters.filecoin_note_adapter import FilecoinNoteAdapter
 
 
 def test_filecoin_note_round_trip(tmp_path):

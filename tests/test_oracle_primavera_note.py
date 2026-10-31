@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oracle_primavera_note import OraclePrimaveraNoteAdapter
+from picard.adapters.oracle_primavera_note_adapter import OraclePrimaveraNoteAdapter
 
 
 def test_oracle_primavera_note_round_trip(tmp_path):

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dns_soa_note import DnsSoaNoteAdapter
+from picard.adapters.dns_soa_note_adapter import DnsSoaNoteAdapter
 
 def test_dns_soa_note_round_trip(tmp_path):
     async def _run():

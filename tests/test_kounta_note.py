@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.kounta_note import KountaNoteAdapter
+from picard.adapters.kounta_note_adapter import KountaNoteAdapter
 
 def test_kounta_note_round_trip(tmp_path):
     async def _run():

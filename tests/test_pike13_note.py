@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.pike13_note import Pike13NoteAdapter
+from picard.adapters.pike13_note_adapter import Pike13NoteAdapter
 
 
 def test_pike13_note_round_trip(tmp_path):

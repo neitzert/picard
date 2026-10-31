@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ditto_music_note import DittoMusicNoteAdapter
+from picard.adapters.ditto_music_note_adapter import DittoMusicNoteAdapter
 
 
 def test_ditto_music_note_round_trip(tmp_path):

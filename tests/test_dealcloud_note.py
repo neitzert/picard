@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dealcloud_note import DealcloudNoteAdapter
+from picard.adapters.dealcloud_note_adapter import DealcloudNoteAdapter
 
 def test_dealcloud_note_round_trip(tmp_path):
     async def _run():

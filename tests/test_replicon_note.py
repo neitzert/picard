@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.replicon_note import RepliconNoteAdapter
+from picard.adapters.replicon_note_adapter import RepliconNoteAdapter
 
 
 def test_replicon_note_round_trip(tmp_path):

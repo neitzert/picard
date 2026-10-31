@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.confluence_note import ConfluenceNoteAdapter
+from picard.adapters.confluence_note_adapter import ConfluenceNoteAdapter
 
 
 def test_confluence_note_round_trip(tmp_path):

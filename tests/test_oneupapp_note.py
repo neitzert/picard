@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.oneupapp_note import OneupappNoteAdapter
+from picard.adapters.oneupapp_note_adapter import OneupappNoteAdapter
 
 
 def test_oneupapp_note_round_trip(tmp_path):

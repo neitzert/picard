@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.stackhawk_note import StackhawkNoteAdapter
+from picard.adapters.stackhawk_note_adapter import StackhawkNoteAdapter
 
 def test_stackhawk_note_round_trip(tmp_path):
     async def _run():

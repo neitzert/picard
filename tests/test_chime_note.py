@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chime_note import ChimeNoteAdapter
+from picard.adapters.chime_note_adapter import ChimeNoteAdapter
 
 def test_chime_note_round_trip(tmp_path):
     async def _run():

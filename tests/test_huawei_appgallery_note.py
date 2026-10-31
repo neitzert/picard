@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.huawei_appgallery_note import HuaweiAppgalleryNoteAdapter
+from picard.adapters.huawei_appgallery_note_adapter import HuaweiAppgalleryNoteAdapter
 
 def test_huawei_appgallery_note_round_trip(tmp_path):
     async def _run():

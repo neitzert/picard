@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.automate_note import AutomateNoteAdapter
+from picard.adapters.automate_note_adapter import AutomateNoteAdapter
 
 
 def test_automate_note_round_trip(tmp_path):

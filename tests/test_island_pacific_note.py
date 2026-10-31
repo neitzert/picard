@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.island_pacific_note import IslandPacificNoteAdapter
+from picard.adapters.island_pacific_note_adapter import IslandPacificNoteAdapter
 
 
 def test_island_pacific_note_round_trip(tmp_path):

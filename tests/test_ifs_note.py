@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ifs_note import IfsNoteAdapter
+from picard.adapters.ifs_note_adapter import IfsNoteAdapter
 
 
 def test_ifs_note_round_trip(tmp_path):

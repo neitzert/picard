@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.service_channel_note import ServiceChannelNoteAdapter
+from picard.adapters.service_channel_note_adapter import ServiceChannelNoteAdapter
 
 def test_service_channel_note_round_trip(tmp_path):
     async def _run():

@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.draftbit_note import DraftbitNoteAdapter
+from picard.adapters.draftbit_note_adapter import DraftbitNoteAdapter
 
 
 def test_draftbit_note_round_trip(tmp_path):

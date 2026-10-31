@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.builderpad_note import BuilderpadNoteAdapter
+from picard.adapters.builderpad_note_adapter import BuilderpadNoteAdapter
 
 def test_builderpad_note_round_trip(tmp_path):
     async def _run():

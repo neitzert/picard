@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.pro_tools_note import ProToolsNoteAdapter
+from picard.adapters.pro_tools_note_adapter import ProToolsNoteAdapter
 
 
 def test_pro_tools_note_round_trip(tmp_path):

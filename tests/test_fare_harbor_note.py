@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fare_harbor_note import FareHarborNoteAdapter
+from picard.adapters.fare_harbor_note_adapter import FareHarborNoteAdapter
 
 
 def test_fare_harbor_note_round_trip(tmp_path):

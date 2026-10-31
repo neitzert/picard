@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.zillow_note import ZillowNoteAdapter
+from picard.adapters.zillow_note_adapter import ZillowNoteAdapter
 
 
 def test_zillow_note_round_trip(tmp_path):

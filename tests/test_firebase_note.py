@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.firebase_note import FirebaseNoteAdapter
+from picard.adapters.firebase_note_adapter import FirebaseNoteAdapter
 
 
 def test_firebase_note_round_trip(tmp_path):

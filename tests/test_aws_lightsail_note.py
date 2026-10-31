@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.aws_lightsail_note import AwsLightsailNoteAdapter
+from picard.adapters.aws_lightsail_note_adapter import AwsLightsailNoteAdapter
 
 def test_aws_lightsail_note_round_trip(tmp_path):
     async def _run():

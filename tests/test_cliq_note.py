@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cliq_note import CliqNoteAdapter
+from picard.adapters.cliq_note_adapter import CliqNoteAdapter
 
 def test_cliq_note_round_trip(tmp_path):
     async def _run():

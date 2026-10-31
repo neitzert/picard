@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.chronicle_note import ChronicleNoteAdapter
+from picard.adapters.chronicle_note_adapter import ChronicleNoteAdapter
 
 
 def test_chronicle_note_round_trip(tmp_path):

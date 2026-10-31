@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.signals_notebook_note import SignalsNotebookNoteAdapter
+from picard.adapters.signals_notebook_note_adapter import SignalsNotebookNoteAdapter
 
 
 def test_signals_notebook_note_round_trip(tmp_path):

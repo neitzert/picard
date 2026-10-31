@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.genebank_note import GenebankNoteAdapter
+from picard.adapters.genebank_note_adapter import GenebankNoteAdapter
 
 
 def test_genebank_note_round_trip(tmp_path):

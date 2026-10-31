@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.arp_note import ArpNoteAdapter
+from picard.adapters.arp_note_adapter import ArpNoteAdapter
 
 
 def test_arp_note_round_trip(tmp_path):

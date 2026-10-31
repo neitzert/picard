@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.linode_object_note import LinodeObjectNoteAdapter
+from picard.adapters.linode_object_note_adapter import LinodeObjectNoteAdapter
 
 
 def test_linode_object_note_round_trip(tmp_path):

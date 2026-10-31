@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.podium_note import PodiumNoteAdapter
+from picard.adapters.podium_note_adapter import PodiumNoteAdapter
 
 
 def test_podium_note_round_trip(tmp_path):

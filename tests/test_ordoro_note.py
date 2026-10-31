@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.ordoro_note import OrdoroNoteAdapter
+from picard.adapters.ordoro_note_adapter import OrdoroNoteAdapter
 
 
 def test_ordoro_note_round_trip(tmp_path):

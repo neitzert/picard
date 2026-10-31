@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.dexis_note import DexisNoteAdapter
+from picard.adapters.dexis_note_adapter import DexisNoteAdapter
 
 
 def test_dexis_note_round_trip(tmp_path):

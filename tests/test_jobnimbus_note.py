@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.jobnimbus_note import JobnimbusNoteAdapter
+from picard.adapters.jobnimbus_note_adapter import JobnimbusNoteAdapter
 
 
 def test_jobnimbus_note_round_trip(tmp_path):

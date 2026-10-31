@@ -1,5 +1,5 @@
 import asyncio, pytest
-from picard.adapters.vauto_note import VautoNoteAdapter
+from picard.adapters.vauto_note_adapter import VautoNoteAdapter
 
 
 def test_vauto_note_round_trip(tmp_path):

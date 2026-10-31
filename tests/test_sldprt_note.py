@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sldprt_note import SldprtNoteAdapter
+from picard.adapters.sldprt_note_adapter import SldprtNoteAdapter
 
 
 def test_sldprt_note_round_trip(tmp_path):

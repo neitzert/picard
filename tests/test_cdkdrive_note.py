@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.cdkdrive_note import CdkdriveNoteAdapter
+from picard.adapters.cdkdrive_note_adapter import CdkdriveNoteAdapter
 
 def test_cdkdrive_note_round_trip(tmp_path):
     async def _run():

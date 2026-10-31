@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.crystal_pm_note import CrystalPmNoteAdapter
+from picard.adapters.crystal_pm_note_adapter import CrystalPmNoteAdapter
 
 
 def test_crystal_pm_note_round_trip(tmp_path):

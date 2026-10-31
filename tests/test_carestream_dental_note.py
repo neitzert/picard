@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.carestream_dental_note import CarestreamDentalNoteAdapter
+from picard.adapters.carestream_dental_note_adapter import CarestreamDentalNoteAdapter
 
 
 def test_carestream_dental_note_round_trip(tmp_path):

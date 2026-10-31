@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.sevenrooms_note import SevenroomsNoteAdapter
+from picard.adapters.sevenrooms_note_adapter import SevenroomsNoteAdapter
 
 def test_sevenrooms_note_round_trip(tmp_path):
     async def _run():

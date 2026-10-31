@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.geonode_note import GeonodeNoteAdapter
+from picard.adapters.geonode_note_adapter import GeonodeNoteAdapter
 
 
 def test_geonode_note_round_trip(tmp_path):

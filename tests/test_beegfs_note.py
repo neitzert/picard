@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.beegfs_note import BeegfsNoteAdapter
+from picard.adapters.beegfs_note_adapter import BeegfsNoteAdapter
 
 def test_beegfs_note_round_trip(tmp_path):
     async def _run():

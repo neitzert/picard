@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.g722_note import G722NoteAdapter
+from picard.adapters.g722_note_adapter import G722NoteAdapter
 
 
 def test_g722_note_round_trip(tmp_path):

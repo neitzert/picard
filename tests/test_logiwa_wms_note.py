@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.logiwa_wms_note import LogiwaWmsNoteAdapter
+from picard.adapters.logiwa_wms_note_adapter import LogiwaWmsNoteAdapter
 
 
 def test_logiwa_wms_note_round_trip(tmp_path):

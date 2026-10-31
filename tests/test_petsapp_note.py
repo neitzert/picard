@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.petsapp_note import PetsappNoteAdapter
+from picard.adapters.petsapp_note_adapter import PetsappNoteAdapter
 
 
 def test_petsapp_note_round_trip(tmp_path):

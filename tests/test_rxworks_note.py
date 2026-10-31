@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.rxworks_note import RxworksNoteAdapter
+from picard.adapters.rxworks_note_adapter import RxworksNoteAdapter
 
 def test_rxworks_note_round_trip(tmp_path):
     async def _run():

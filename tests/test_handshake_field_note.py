@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.handshake_field_note import HandshakeFieldNoteAdapter
+from picard.adapters.handshake_field_note_adapter import HandshakeFieldNoteAdapter
 
 def test_handshake_field_note_round_trip(tmp_path):
     async def _run():

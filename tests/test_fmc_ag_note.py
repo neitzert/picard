@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.fmc_ag_note import FmcAgNoteAdapter
+from picard.adapters.fmc_ag_note_adapter import FmcAgNoteAdapter
 
 def test_fmc_ag_note_round_trip(tmp_path):
     async def _run():

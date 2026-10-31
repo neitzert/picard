@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.greenline_pos_note import GreenlinePosNoteAdapter
+from picard.adapters.greenline_pos_note_adapter import GreenlinePosNoteAdapter
 
 
 def test_greenline_pos_note_round_trip(tmp_path):

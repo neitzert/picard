@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.xls_note import XlsNoteAdapter
+from picard.adapters.xls_note_adapter import XlsNoteAdapter
 
 
 def test_xls_note_round_trip(tmp_path):

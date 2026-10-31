@@ -1,5 +1,5 @@
 import asyncio
-from picard.adapters.bill4time_note import Bill4timeNoteAdapter
+from picard.adapters.bill4time_note_adapter import Bill4timeNoteAdapter
 
 def test_bill4time_note_round_trip(tmp_path):
     async def _run():
