@@ -685,7 +685,7 @@ class TestWasmCustomSection:
     async def test_wasm_magic(self, adapter, tmp_path):
         ref = await adapter.write_chunk(CHUNK_PCHK)
         from pathlib import Path
-        data = Path(ref.location.removeprefix("wasmcs://")).read_bytes()
+        data = Path(ref.location.removeprefix("wasm-custom-section://")).read_bytes()
         assert data[:4] == b"\x00asm"
 
     @pytest.mark.asyncio
