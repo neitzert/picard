@@ -1,0 +1,21 @@
+import asyncio
+from picard.adapters.e57_note import E57NoteAdapter
+
+
+def test_e57_note_round_trip(tmp_path):
+    async def _run():
+        a = E57NoteAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
+        assert ref.adapter_name == "e57-note"
+        out = await a.read_chunk(ref)
+        assert out == "PCHK:2:test123:0:0:1:dGVzdA=="
+        ok = await a.delete_chunk(ref)
+        assert ok
+    asyncio.run(_run())
+
+
+def test_e57_note_health(tmp_path):
+    async def _run():
+        a = E57NoteAdapter(storage_dir=tmp_path)
+        assert await a.health_check()
+    asyncio.run(_run())
