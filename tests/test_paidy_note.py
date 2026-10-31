@@ -1,0 +1,19 @@
+import asyncio
+from picard.adapters.paidy_note import PaidyNoteAdapter
+
+def test_paidy_note_round_trip(tmp_path):
+    async def _run():
+        a = PaidyNoteAdapter(storage_dir=tmp_path)
+        ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
+        assert ref.adapter_name == "paidy-note"
+        out = await a.read_chunk(ref)
+        assert out == "PCHK:2:test123:0:0:1:dGVzdA=="
+        ok = await a.delete_chunk(ref)
+        assert ok
+    asyncio.run(_run())
+
+def test_paidy_note_health(tmp_path):
+    async def _run():
+        a = PaidyNoteAdapter(storage_dir=tmp_path)
+        assert await a.health_check()
+    asyncio.run(_run())
