@@ -1,91 +1,103 @@
-"""WebM/Matroska tag adapter -- stores chunks in WebM TITLE tag elements.
-
-Uses mutagen for Matroska tag reading/writing.
+"""
+WebmTagAdapter adapter -- stores chunks via Webm Tag REST API.
 """
 from __future__ import annotations
-import asyncio, os, struct, uuid
-from pathlib import Path
+import aiohttp, json, os, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
 _NAME = "webm-tag"
+_BASE = "https://api.webmtag.com/v1"
+_TOKEN_ENV = "WEBM_TAG_TOKEN"
 
 
+@register_adapter
 class WebmTagAdapter(Adapter):
-    """Store chunks in WebM/Matroska title tag fields."""
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir: storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir); self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Stores PICARD chunks in Webm Tag."""
+
+    def __init__(self, api_token: str = "") -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
+
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False,
-            rate_limit_per_min=60, tags={"substrate": "webm-tag", "format": "webm"})
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "saas", "category": "saas"},
+        )
+
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w():
-            try: import mutagen
-            except ImportError: raise ImportError("mutagen required for webm-tag adapter")
-            from mutagen.webm import WebM
-            from mutagen._vorbis import VComment
-            try:
-                from picard.chunker import Chunk; c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception: tok = uuid.uuid4().hex
-            path = self._dir / f"{tok}.webm"
-            # Write a minimal valid WebM file then tag it
-            # Minimal WebM: EBML header + Segment + Info only, no tracks
-            # Use mutagen to apply tags after
-            _write_minimal_webm(path)
-            try:
-                f = WebM(str(path))
-                if f.tags is None: f.add_tags()
-                f["title"] = [f"picard:{tok}:{encoded_chunk}"]
-                f.save()
-            except Exception:
-                # mutagen WebM may not support all tags; fall back to raw storage
-                path.write_text(f"WEBM-TAG picard:{tok}:{encoded_chunk}", "utf-8")
-            return path
-        p = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+        if not self._token:
+            raise RuntimeError(f"{_TOKEN_ENV} not set")
+        chunk_id = uuid.uuid4().hex
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                json={"content": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
+
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        def _r():
-            p = Path(ref.location.removeprefix(f"{_NAME}://"))
-            text = p.read_text("utf-8", errors="replace")
-            for line in text.splitlines():
-                if "picard:" in line:
-                    idx = line.index("picard:")
-                    payload = line[idx + 7:]
-                    colon = payload.index(":")
-                    return payload[colon + 1:]
-            raise ValueError(f"no picard tag in {p}")
-        return await asyncio.to_thread(_r)
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("content") or data.get("data", {}).get("content", "")
+
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try: p.unlink(); return True
-        except FileNotFoundError: return False
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status < 400
+
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.webm") if manifest_id in f.stem]
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                params={"limit": 200},
+            ) as r:
+                if r.status >= 400:
+                    return []
+                data = await r.json()
+        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
+        refs = []
+        for item in items:
+            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
+            if manifest_id in content:
+                note_id = item.get("id", "")
+                if note_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
+        return refs
+
     async def health_check(self) -> bool:
-        try: import mutagen; return self._dir.is_dir() and os.access(self._dir, os.W_OK)
-        except ImportError: return False
+        if not self._token:
+            return False
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/notes",
+                    headers=self._headers(),
+                    params={"limit": 1},
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status < 500
+        except Exception:
+            return False
 
-
-def _write_minimal_webm(path: Path) -> None:
-    """Write a minimal valid WebM binary so mutagen can open it."""
-    # EBML header
-    ebml_id = b"\x1a\x45\xdf\xa3"
-    def vint(n):
-        if n < 0x7F: return bytes([n | 0x80])
-        if n < 0x3FFF: return bytes([(n >> 8) | 0x40, n & 0xFF])
-        return bytes([(n >> 16) | 0x20, (n >> 8) & 0xFF, n & 0xFF])
-    def ebml_el(eid: bytes, data: bytes) -> bytes:
-        return eid + vint(len(data)) + data
-    def utf8_el(eid: bytes, s: str) -> bytes:
-        return ebml_el(eid, s.encode("utf-8"))
-    # DocType = webm, DocTypeVersion = 4
-    doctype = utf8_el(b"\x42\x82", "webm")
-    doctype_ver = ebml_el(b"\x42\x87", b"\x04")
-    doctype_read = ebml_el(b"\x42\x85", b"\x02")
-    header_body = doctype + doctype_ver + doctype_read
-    header = ebml_id + vint(len(header_body)) + header_body
-    path.write_bytes(header)
+    async def close(self) -> None:
+        pass
