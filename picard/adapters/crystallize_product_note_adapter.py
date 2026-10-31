@@ -30,8 +30,6 @@ class CrystallizeProductNoteAdapter(Adapter):
         return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if not self._token:
-            raise RuntimeError(f"{_TOKEN_ENV} not set")
         chunk_id = uuid.uuid4().hex
         async with aiohttp.ClientSession() as s:
             async with s.post(

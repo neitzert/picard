@@ -22,8 +22,6 @@ class ClickhouseCommentAdapter(Adapter):
 
     def __init__(self, api_token: str = "", *, max_chunk_bytes: int = 65_536) -> None:
         self._token = api_token or os.environ.get(_TOKEN_ENV, "")
-        if not self._token:
-            raise RuntimeError(_TOKEN_ENV + " not set -- export it before using " + _NAME)
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
