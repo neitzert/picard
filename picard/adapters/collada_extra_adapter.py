@@ -54,8 +54,9 @@ class ColladaExtraAdapter(Adapter):
         p = Path(ref.location.removeprefix(f"{_NAME}://"))
         text = await asyncio.to_thread(p.read_text, "utf-8")
         root = ET.fromstring(text)
-        for chunk_el in root.iter("chunk"):
-            return chunk_el.text or ""
+        for el in root.iter():
+            if el.tag.endswith("}chunk") or el.tag == "chunk":
+                return el.text or ""
         raise ValueError(f"no chunk element in {p}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:

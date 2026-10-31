@@ -60,7 +60,7 @@ class PhpSerializedAdapter(Adapter):
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         p = Path(ref.location.removeprefix(f"{_NAME}://"))
         text = await asyncio.to_thread(p.read_text, "utf-8")
-        marker = 's:13:"picard_chunk";'
+        marker = 's:12:"picard_chunk";'
         if marker in text:
             after = text[text.index(marker) + len(marker):]
             if after.startswith("s:"):

@@ -46,7 +46,7 @@ class ThreemfMetadataAdapter(Adapter):
             meta_chunk.text = encoded_chunk
             meta_tok = ET.SubElement(root, f"{{{_NS_PICARD}}}token")
             meta_tok.text = tok
-            buf = io.BytesIO()
+            buf = io.StringIO()
             ET.ElementTree(root).write(buf, encoding="unicode", xml_declaration=True)
             model_xml = buf.getvalue()
             p = self._dir / f"{tok}.3mf"

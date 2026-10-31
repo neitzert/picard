@@ -74,9 +74,8 @@ class CpioPadAdapter(Adapter):
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         p = Path(ref.location.removeprefix(f"{_NAME}://"))
         data = await asyncio.to_thread(p.read_bytes)
-        pos = 6
-        namesize = int(data[pos + 94:pos + 102], 16)
-        fname_start = pos + 110
+        namesize = int(data[94:102], 16)
+        fname_start = 110
         fname = data[fname_start:fname_start + namesize - 1].decode("utf-8")
         if fname.startswith("picard:") and fname.count(":") >= 2:
             return fname.split(":", 2)[2]
