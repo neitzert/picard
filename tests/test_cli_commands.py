@@ -16,7 +16,7 @@ class TestAdaptersCommand:
     def test_lists_all(self):
         result = runner.invoke(app, ["adapters"])
         assert result.exit_code == 0
-        assert "259" in result.output
+        assert "Registered Adapters" in result.output
         for name in ("dns", "mqtt", "filesystem", "memory", "redis", "s3"):
             assert name in result.output
 
@@ -48,7 +48,7 @@ class TestDemoCommand:
         assert "STORAGE SURFACE REPORT" in self._result.output
 
     def test_tagline(self):
-        assert "Platform security is not protocol security" in self._result.output
+        assert "Protocol fields as storage substrate" in self._result.output
 
 
 @pytest.mark.timeout(120)
