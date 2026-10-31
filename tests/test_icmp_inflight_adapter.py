@@ -55,8 +55,10 @@ def mock_platform_and_scapy(monkeypatch):
 
 @pytest.fixture()
 def adapter(mock_platform_and_scapy):
-    from picard.adapters.icmp_inflight_adapter import IcmpInflightAdapter
-    a = IcmpInflightAdapter(interface="lo", icmp_id_base=1000)
+    import importlib
+    import picard.adapters.icmp_inflight_adapter as _mod
+    importlib.reload(_mod)
+    a = _mod.IcmpInflightAdapter(interface="lo", icmp_id_base=1000)
     yield a
     asyncio.run(a.close())
 
