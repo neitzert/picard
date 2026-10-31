@@ -12,7 +12,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "3dcart-note"
 
 
-class 3dcartNoteAdapter(Adapter):
+class N3dcartNoteAdapter(Adapter):
     """Store chunks as 3dcart note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
@@ -26,7 +26,7 @@ class 3dcartNoteAdapter(Adapter):
         return AdapterProfile(
             name=_NAME, max_chunk_bytes=self._max, persistent=True,
             ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "file-format", "format": "json"},
+            tags={"substrate": "saas", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
