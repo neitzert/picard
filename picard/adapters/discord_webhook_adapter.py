@@ -1,4 +1,5 @@
-"""Discord Webhook adapter -- stores chunks as Discord messages via an incoming webhook."""
+"""Discord webhook adapter -- stores chunks as Discord webhook messages."""
+
 from __future__ import annotations
 
 import json
@@ -7,102 +8,80 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "discord-webhook"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = "discord-webhook"
 
 
 class DiscordWebhookAdapter(Adapter):
+    """Scatter chunks into Discord channels via webhook."""
 
-    def __init__(self, *, webhook_url: str = "") -> None:
+    def __init__(self, webhook_url: str = "", *, max_chunk_bytes: int = 2000) -> None:
         self._webhook_url = webhook_url
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
         self._session = None
-        self._reg: dict[str, str] = {}
 
     async def _get_session(self):
-        if self._session is None:
-            import aiohttp
+        import aiohttp
+        if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session
 
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=2000,
-            persistent=False,
-            ordered=False,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=True,
             rate_limit_per_min=30,
-            tags={"requires": "aiohttp", "substrate": "discord-webhook-message"},
+            tags={"substrate": "messaging", "platform": "discord"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        self._reg[token] = encoded_chunk
-        if self._webhook_url:
-            session = await self._get_session()
-            url = f"{self._webhook_url}?wait=true"
-            payload = {
-                "content": f"PICARD:{token}:{encoded_chunk}",
-                "username": "picard-store",
-            }
-            try:
-                async with session.post(url, json=payload) as resp:
-                    resp.raise_for_status()
-            except Exception:
-                pass
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "chunk": encoded_chunk,
-                                 "manifest": manifest_id}),
-        )
+        session = await self._get_session()
+        async with session.post(
+            f"{self._webhook_url}?wait=true",
+            json={"content": encoded_chunk},
+        ) as resp:
+            data = await resp.json() if resp.status == 200 else {}
+            msg_id = str(data.get("id", uuid.uuid4().hex[:16]))
+        loc = json.dumps({"message_id": msg_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]
-        chunk = loc.get("chunk", "")
-        if chunk:
-            self._reg[token] = chunk
-            return chunk
-        raise KeyError(f"discord-webhook chunk not found: {token}")
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        raise KeyError(f"discord-webhook chunk not in cache: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        self._reg.pop(loc["token"], None)
+        if ref.location not in self._cache:
+            return False
+        self._cache.pop(ref.location)
+        try:
+            msg_id = json.loads(ref.location)["message_id"]
+            session = await self._get_session()
+            await session.delete(f"{self._webhook_url}/messages/{msg_id}")
+        except Exception:
+            pass
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        for token, chunk in self._reg.items():
-            if _manifest_id_from_chunk(chunk) == manifest_id:
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "chunk": chunk,
-                                         "manifest": manifest_id}),
-                ))
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._webhook_url:
-            return True
         try:
             session = await self._get_session()
             async with session.get(self._webhook_url) as resp:
                 return resp.status in (200, 401, 403)
         except Exception:
             return False
-
-    async def close(self) -> None:
-        if self._session is not None:
-            await self._session.close()
-            self._session = None

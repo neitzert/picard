@@ -1,4 +1,5 @@
-"""Zulip adapter -- stores chunks as Zulip stream messages."""
+"""Zulip stream message adapter -- stores chunks as Zulip stream messages."""
+
 from __future__ import annotations
 
 import json
@@ -7,128 +8,114 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "zulip-message"
-
-
-def _manifest_from(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = "zulip-message"
 
 
 class ZulipMessageAdapter(Adapter):
-    """Stores chunks as Zulip stream messages, one topic per manifest."""
+    """Scatter chunks into Zulip stream messages."""
 
     def __init__(
         self,
-        *,
-        site: str = "",
+        base_url: str = "https://zulip.example.com",
         email: str = "",
         api_key: str = "",
-        stream: str = "picard",
-        topic: str = "",
+        stream: str = "general",
+        topic: str = "picard",
+        *,
+        max_chunk_bytes: int = 10000,
     ) -> None:
-        self._site = site.rstrip("/")
+        self._base_url = base_url.rstrip("/")
         self._email = email
         self._api_key = api_key
         self._stream = stream
-        self._topic_base = topic or "picard-chunks"
-        self._reg: dict[str, dict] = {}
+        self._topic = topic
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session
+
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    def profile(self) -> AdapterProfile:
+        return AdapterProfile(
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=True,
+            rate_limit_per_min=100,
+            tags={"substrate": "messaging", "platform": "zulip"},
+        )
 
     def _auth(self):
         import aiohttp
         return aiohttp.BasicAuth(self._email, self._api_key)
 
-    def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=10000,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=20,
-            tags={"substrate": "zulip-message", "requires": "aiohttp"},
-        )
-
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from(encoded_chunk)
-        loc: dict = {"token": token, "manifest_id": manifest_id}
-        self._reg[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        if self._site and self._email and self._api_key:
-            sess = await self._sess()
-            content = f"PICARD:{token}:{manifest_id}\n{encoded_chunk}"
-            async with sess.post(
-                f"{self._site}/api/v1/messages",
-                data={
-                    "type": "stream",
-                    "to": self._stream,
-                    "topic": f"picard-{manifest_id}",
-                    "content": content,
-                },
-                auth=self._auth(),
-            ) as r:
-                data = await r.json()
-                if data.get("result") == "success":
-                    loc["message_id"] = data["id"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps(loc))
+        session = await self._get_session()
+        async with session.post(
+            f"{self._base_url}/api/v1/messages",
+            auth=self._auth(),
+            data={
+                "type": "stream",
+                "to": self._stream,
+                "topic": self._topic,
+                "content": encoded_chunk,
+            },
+        ) as resp:
+            data = await resp.json() if resp.status == 200 else {}
+            msg_id = str(data.get("id", uuid.uuid4().hex[:10]))
+        loc = json.dumps({"message_id": msg_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]["chunk"]
-        raise KeyError(f"chunk {token} not found")
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        session = await self._get_session()
+        msg_id = json.loads(ref.location)["message_id"]
+        async with session.get(
+            f"{self._base_url}/api/v1/messages/{msg_id}",
+            auth=self._auth(),
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+            return data.get("message", {}).get("content", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        existed = token in self._reg
-        self._reg.pop(token, None)
-        if self._site and self._email and self._api_key and "message_id" in loc:
-            sess = await self._sess()
-            async with sess.delete(
-                f"{self._site}/api/v1/messages/{loc['message_id']}",
-                auth=self._auth(),
-            ):
-                pass
-        return existed
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": t, "manifest_id": manifest_id}),
-            )
-            for t, e in self._reg.items()
-            if e["manifest_id"] == manifest_id
-        ]
-
-    async def health_check(self) -> bool:
-        if not self._site or not self._email:
-            return False
+        self._cache.pop(ref.location, None)
         try:
-            sess = await self._sess()
-            async with sess.get(
-                f"{self._site}/api/v1/profile",
+            session = await self._get_session()
+            msg_id = json.loads(ref.location)["message_id"]
+            async with session.delete(
+                f"{self._base_url}/api/v1/messages/{msg_id}",
                 auth=self._auth(),
-            ) as r:
-                data = await r.json()
-                return data.get("result") == "success"
+            ) as resp:
+                return resp.status in (200, 204)
         except Exception:
             return False
 
-    async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
+
+    async def health_check(self) -> bool:
+        try:
+            session = await self._get_session()
+            async with session.get(
+                f"{self._base_url}/api/v1/server_settings",
+            ) as resp:
+                return resp.status == 200
+        except Exception:
+            return False

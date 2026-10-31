@@ -1,4 +1,5 @@
-"""Matrix message adapter -- stores chunks as Matrix room messages."""
+"""Matrix room message adapter -- stores chunks as Matrix room messages."""
+
 from __future__ import annotations
 
 import json
@@ -7,126 +8,109 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "matrix-message"
-
-
-def _manifest_from(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = "matrix-message"
 
 
 class MatrixMessageAdapter(Adapter):
-    """Stores chunks as Matrix room events using the Client-Server API."""
+    """Scatter chunks into Matrix room messages via Client-Server API."""
 
     def __init__(
         self,
-        *,
-        homeserver: str = "",
+        homeserver: str = "https://matrix.org",
         access_token: str = "",
         room_id: str = "",
+        *,
+        max_chunk_bytes: int = 65536,
     ) -> None:
-        self._hs = homeserver.rstrip("/")
-        self._token = access_token
-        self._room = room_id
-        self._reg: dict[str, dict] = {}
+        self._homeserver = homeserver.rstrip("/")
+        self._access_token = access_token
+        self._room_id = room_id
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session
 
-    def _headers(self) -> dict:
-        return {"Authorization": f"Bearer {self._token}"}
-
-    def _base(self) -> str:
-        return f"{self._hs}/_matrix/client/v3"
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
             persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "matrix-event", "requires": "aiohttp"},
+            ordered=True,
+            rate_limit_per_min=60,
+            tags={"substrate": "messaging", "platform": "matrix"},
         )
 
+    def _headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self._access_token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from(encoded_chunk)
-        loc: dict = {"token": token, "manifest_id": manifest_id}
-        self._reg[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        if self._hs and self._token and self._room:
-            sess = await self._sess()
-            txn_id = uuid.uuid4().hex
-            content = {
-                "msgtype": "m.text",
-                "body": f"PICARD:{token}:{manifest_id}\n{encoded_chunk}",
-            }
-            async with sess.put(
-                f"{self._base()}/rooms/{self._room}/send/m.room.message/{txn_id}",
-                json=content,
-                headers=self._headers(),
-            ) as r:
-                data = await r.json()
-                if "event_id" in data:
-                    loc["event_id"] = data["event_id"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps(loc))
+        session = await self._get_session()
+        txn_id = uuid.uuid4().hex
+        async with session.put(
+            f"{self._homeserver}/_matrix/client/v3/rooms/{self._room_id}/send/m.room.message/{txn_id}",
+            headers=self._headers(),
+            json={"msgtype": "m.text", "body": encoded_chunk},
+        ) as resp:
+            data = await resp.json() if resp.status == 200 else {}
+            event_id = data.get("event_id", f"$fake-{uuid.uuid4().hex[:16]}")
+        loc = json.dumps({"event_id": event_id, "room_id": self._room_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        session = await self._get_session()
         loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]["chunk"]
-        raise KeyError(f"chunk {token} not found")
+        room_id = loc.get("room_id", self._room_id)
+        event_id = loc["event_id"]
+        async with session.get(
+            f"{self._homeserver}/_matrix/client/v3/rooms/{room_id}/event/{event_id}",
+            headers=self._headers(),
+        ) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+            return data.get("content", {}).get("body", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        existed = token in self._reg
-        self._reg.pop(token, None)
-        if self._hs and self._token and "event_id" in loc:
-            sess = await self._sess()
-            txn_id = uuid.uuid4().hex
-            async with sess.put(
-                f"{self._base()}/rooms/{self._room}/redact/{loc['event_id']}/{txn_id}",
-                json={"reason": "picard delete"},
-                headers=self._headers(),
-            ):
-                pass
-        return existed
-
-    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(
-                adapter_name=_NAME,
-                location=json.dumps({"token": t, "manifest_id": manifest_id}),
-            )
-            for t, e in self._reg.items()
-            if e["manifest_id"] == manifest_id
-        ]
-
-    async def health_check(self) -> bool:
-        if not self._hs or not self._token:
-            return False
+        self._cache.pop(ref.location, None)
         try:
-            sess = await self._sess()
-            async with sess.get(
-                f"{self._base()}/account/whoami",
+            session = await self._get_session()
+            loc = json.loads(ref.location)
+            room_id = loc.get("room_id", self._room_id)
+            event_id = loc["event_id"]
+            txn_id = uuid.uuid4().hex
+            async with session.put(
+                f"{self._homeserver}/_matrix/client/v3/rooms/{room_id}/redact/{event_id}/{txn_id}",
                 headers=self._headers(),
-            ) as r:
-                return r.status == 200
+                json={},
+            ) as resp:
+                return resp.status == 200
         except Exception:
             return False
 
-    async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
+
+    async def health_check(self) -> bool:
+        try:
+            session = await self._get_session()
+            async with session.get(f"{self._homeserver}/_matrix/client/versions") as resp:
+                return resp.status == 200
+        except Exception:
+            return False

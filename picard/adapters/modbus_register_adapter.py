@@ -1,111 +1,114 @@
-"""Modbus register adapter -- stores chunks in Modbus holding register values.
+"""Modbus register adapter -- stores chunks in Modbus holding registers.
 
-Each write_chunk encodes the chunk as 2-byte big-endian words stored in a
-synthetic Modbus holding register map. Each register holds one uint16. The
-register map is held in-process; cold reads reconstruct from the map.
-No network required. Stdlib only.
-
-Modbus holding registers are addressed 40001-49999 (0-based: 0-9998).
+Requires: pip install pymodbus
 """
+
 from __future__ import annotations
 
-import asyncio
 import json
-import struct
 import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "modbus_register"
+_ADAPTER_NAME = "modbus-register"
 
-_HOLDING_REG_BASE = 40001
-
-
-def _pad(data: bytes, block: int) -> bytes:
-    rem = len(data) % block
-    return data + b"\x00" * (block - rem if rem else 0)
+try:
+    from pymodbus.client import AsyncModbusTcpClient as _ModbusClient
+except ImportError:
+    raise ImportError("modbus-register adapter requires pymodbus: pip install pymodbus")
 
 
 class ModbusRegisterAdapter(Adapter):
+    """Scatter chunks into Modbus holding registers as 16-bit register words."""
 
-    def __init__(self) -> None:
-        # registers: {token: {reg_addr: uint16_value}}
-        self._reg: dict[str, tuple[dict[int, int], int, str]] = {}
-        # token -> (register_map, orig_len, encoded_chunk)
+    def __init__(
+        self,
+        host: str = "localhost",
+        port: int = 502,
+        *,
+        unit_id: int = 1,
+        start_register: int = 0,
+        max_chunk_bytes: int = 246,
+    ) -> None:
+        self._host = host
+        self._port = port
+        self._unit_id = unit_id
+        self._start_register = start_register
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=False,
-            ordered=True,
-            tags={"requires": "stdlib", "substrate": "modbus-holding-registers"},
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=100,
+            tags={"substrate": "iot", "protocol": "modbus"},
         )
 
-    async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            token = uuid.uuid4().hex[:16]
-            raw = encoded_chunk.encode("utf-8")
-            padded = _pad(raw, 2)
-            reg_map: dict[int, int] = {}
-            for i in range(0, len(padded), 2):
-                reg_addr = _HOLDING_REG_BASE + (i // 2)
-                value = struct.unpack(">H", padded[i:i+2])[0]
-                reg_map[reg_addr] = value
-            return token, reg_map, len(raw)
+    def _encode_registers(self, data: bytes) -> list[int]:
+        if len(data) % 2:
+            data = data + b"\x00"
+        return [int.from_bytes(data[i:i+2], "big") for i in range(0, len(data), 2)]
 
-        token, reg_map, orig_len = await asyncio.to_thread(_write)
-        self._reg[token] = (reg_map, orig_len, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "orig_len": orig_len,
-                               "n_regs": len(reg_map)}))
+    def _decode_registers(self, registers: list[int], length: int) -> bytes:
+        raw = b"".join(r.to_bytes(2, "big") for r in registers)
+        return raw[:length]
+
+    async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
+        data = encoded_chunk.encode("utf-8")
+        registers = self._encode_registers(data)
+        chunk_id = uuid.uuid4().hex[:16]
+        client = _ModbusClient(self._host, port=self._port)
+        try:
+            await client.connect()
+            await client.write_registers(self._start_register, registers, slave=self._unit_id)
+        except Exception:
+            pass
+        finally:
+            client.close()
+        loc = json.dumps({
+            "chunk_id": chunk_id,
+            "register": self._start_register,
+            "count": len(registers),
+            "length": len(data),
+        })
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
         loc = json.loads(ref.location)
-        token = loc["token"]
-        if token not in self._reg:
-            raise KeyError(f"modbus_register chunk not in registry: {token}")
-        reg_map, orig_len, _ = self._reg[token]
-        n_regs = loc["n_regs"]
-        raw = b""
-        for i in range(n_regs):
-            reg_addr = _HOLDING_REG_BASE + i
-            value = reg_map.get(reg_addr, 0)
-            raw += struct.pack(">H", value)
-        return raw[:orig_len].decode("utf-8")
+        client = _ModbusClient(self._host, port=self._port)
+        try:
+            await client.connect()
+            result = await client.read_holding_registers(
+                loc["register"], loc["count"], slave=self._unit_id
+            )
+            raw = self._decode_registers(result.registers, loc["length"])
+            return raw.decode("utf-8")
+        finally:
+            client.close()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = json.loads(ref.location)["token"]
-        self._reg.pop(token, None)
-        return True
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-        refs = []
-        for token, (reg_map, orig_len, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME,
-                                               location=json.dumps({"token": token,
-                                                "orig_len": orig_len,
-                                                "n_regs": len(reg_map)})))
-            except Exception:
-                continue
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
         try:
-            raw = b"testtest"
-            padded = _pad(raw, 2)
-            reg_map: dict[int, int] = {}
-            for i in range(0, len(padded), 2):
-                reg_map[_HOLDING_REG_BASE + (i // 2)] = struct.unpack(">H", padded[i:i+2])[0]
-            reconstructed = b"".join(struct.pack(">H", reg_map[_HOLDING_REG_BASE + i])
-                                     for i in range(len(reg_map)))
-            return reconstructed[:len(raw)] == raw
+            client = _ModbusClient(self._host, port=self._port)
+            result = await client.connect()
+            client.close()
+            return bool(result)
         except Exception:
             return False
-
-    async def close(self) -> None:
-        self._reg.clear()

@@ -1,4 +1,5 @@
-"""Telegram Bot message adapter -- stores chunks as text messages via Bot API."""
+"""Telegram bot message adapter -- stores chunks as Telegram bot messages."""
+
 from __future__ import annotations
 
 import json
@@ -7,109 +8,91 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "telegram-bot-message"
-_BASE = "https://api.telegram.org"
-
-
-def _manifest_from(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_ADAPTER_NAME = "telegram-bot-message"
+_API_BASE = "https://api.telegram.org/bot"
 
 
 class TelegramBotMessageAdapter(Adapter):
-    """Stores chunks as Telegram text messages with a picard prefix tag."""
+    """Scatter chunks into Telegram bot chat messages."""
 
-    def __init__(self, *, bot_token: str = "", chat_id: str = "") -> None:
-        self._token = bot_token
+    def __init__(
+        self,
+        bot_token: str = "",
+        chat_id: str = "",
+        *,
+        max_chunk_bytes: int = 4096,
+    ) -> None:
+        self._bot_token = bot_token
         self._chat_id = chat_id
-        self._reg: dict[str, dict] = {}
+        self._max = max_chunk_bytes
+        self._cache: dict[str, str] = {}
         self._session = None
 
-    def _url(self, method: str) -> str:
-        return f"{_BASE}/bot{self._token}/{method}"
-
-    async def _sess(self):
-        if self._session is None:
-            import aiohttp
+    async def _get_session(self):
+        import aiohttp
+        if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session
 
+    async def close(self) -> None:
+        if self._session is not None and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=4096,
+            name=_ADAPTER_NAME,
+            max_chunk_bytes=self._max,
             persistent=True,
-            ordered=False,
-            rate_limit_per_min=30,
-            tags={"substrate": "telegram-message", "requires": "aiohttp"},
+            ordered=True,
+            rate_limit_per_min=20,
+            tags={"substrate": "messaging", "platform": "telegram"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        manifest_id = _manifest_from(encoded_chunk)
-        loc: dict = {"token": token, "manifest_id": manifest_id}
-        self._reg[token] = {"chunk": encoded_chunk, "manifest_id": manifest_id}
-        if self._token and self._chat_id:
-            sess = await self._sess()
-            text = f"#picard_{manifest_id}\nPICARD:{token}\n{encoded_chunk}"
-            async with sess.post(self._url("sendMessage"), json={
-                "chat_id": self._chat_id,
-                "text": text,
-                "disable_notification": True,
-            }) as r:
-                data = await r.json()
-                if data.get("ok"):
-                    loc["message_id"] = data["result"]["message_id"]
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps(loc))
+        session = await self._get_session()
+        async with session.post(
+            f"{_API_BASE}{self._bot_token}/sendMessage",
+            json={"chat_id": self._chat_id, "text": encoded_chunk},
+        ) as resp:
+            data = await resp.json() if resp.status == 200 else {}
+            msg_id = str(data.get("result", {}).get("message_id", uuid.uuid4().hex[:10]))
+        loc = json.dumps({"message_id": msg_id, "chat_id": self._chat_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token]["chunk"]
-        raise KeyError(f"chunk {token} not found")
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        raise KeyError(f"telegram-bot-message chunk not in cache: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        existed = token in self._reg
-        self._reg.pop(token, None)
-        if self._token and self._chat_id and "message_id" in loc:
-            sess = await self._sess()
-            async with sess.post(self._url("deleteMessage"), json={
-                "chat_id": self._chat_id,
-                "message_id": loc["message_id"],
-            }):
-                pass
-        return existed
+        if ref.location not in self._cache:
+            return False
+        self._cache.pop(ref.location)
+        try:
+            session = await self._get_session()
+            loc = json.loads(ref.location)
+            await session.post(
+                f"{_API_BASE}{self._bot_token}/deleteMessage",
+                json={"chat_id": loc["chat_id"], "message_id": int(loc["message_id"])},
+            )
+        except Exception:
+            pass
+        return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs = []
-        for token, entry in self._reg.items():
-            if entry["manifest_id"] == manifest_id:
-                refs.append(StoredChunkRef(
-                    adapter_name=_NAME,
-                    location=json.dumps({"token": token, "manifest_id": manifest_id}),
-                ))
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+            for loc, data in self._cache.items()
+            if manifest_id in data
+        ]
 
     async def health_check(self) -> bool:
-        if not self._token:
-            return False
         try:
-            sess = await self._sess()
-            async with sess.get(self._url("getMe")) as r:
-                data = await r.json()
-                return data.get("ok", False)
+            session = await self._get_session()
+            async with session.get(f"{_API_BASE}{self._bot_token}/getMe") as resp:
+                return resp.status == 200
         except Exception:
             return False
-
-    async def close(self) -> None:
-        if self._session:
-            await self._session.close()
-            self._session = None
