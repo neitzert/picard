@@ -1,9 +1,9 @@
 import asyncio
-from picard.adapters.testflight_note_adapter import TestflightNoteAdapter
+from picard.adapters.testflight_note_adapter import TFNoteAdapter
 
 def test_testflight_note_round_trip(tmp_path):
     async def _run():
-        a = TestflightNoteAdapter(storage_dir=tmp_path)
+        a = TFNoteAdapter(storage_dir=tmp_path)
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
         assert ref.adapter_name == "testflight-note"
         out = await a.read_chunk(ref)
@@ -14,6 +14,6 @@ def test_testflight_note_round_trip(tmp_path):
 
 def test_testflight_note_health(tmp_path):
     async def _run():
-        a = TestflightNoteAdapter(storage_dir=tmp_path)
+        a = TFNoteAdapter(storage_dir=tmp_path)
         assert await a.health_check()
     asyncio.run(_run())

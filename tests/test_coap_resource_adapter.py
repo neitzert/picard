@@ -1,7 +1,13 @@
 """Tests for coap-resource adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.coap_resource_adapter import CoapResourceAdapter
+try:
+    from picard.adapters.coap_resource_adapter import CoapResourceAdapter
+    _HAS_DEPS = True
+except ImportError:
+    CoapResourceAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires aiocoap")
 
 
 def _enc(mid="m1"):

@@ -1,7 +1,13 @@
 """Tests for mqtt-message adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.mqtt_message_adapter import MqttMessageAdapter
+try:
+    from picard.adapters.mqtt_message_adapter import MqttMessageAdapter
+    _HAS_DEPS = True
+except ImportError:
+    MqttMessageAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires aiomqtt")
 
 
 def _enc(mid="m1"):

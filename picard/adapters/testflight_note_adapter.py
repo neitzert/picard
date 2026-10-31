@@ -10,7 +10,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "testflight-note"
 
-class TestflightNoteAdapter(Adapter):
+class TFNoteAdapter(Adapter):
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME

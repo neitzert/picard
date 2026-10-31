@@ -1,7 +1,13 @@
 """Tests for opcua-variable adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.opcua_variable_adapter import OpcUaVariableAdapter
+try:
+    from picard.adapters.opcua_variable_adapter import OpcUaVariableAdapter
+    _HAS_DEPS = True
+except ImportError:
+    OpcUaVariableAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires asyncua")
 
 
 def _enc(mid="m1"):

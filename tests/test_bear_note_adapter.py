@@ -1,7 +1,13 @@
 """Tests for bear-note adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.bear_note_adapter import BearNoteAdapter
+try:
+    from picard.adapters.bear_note_adapter import BearNoteAdapter
+    _HAS_DEPS = True
+except ImportError:
+    BearNoteAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires macOS")
 
 
 def _enc(mid="m1"):

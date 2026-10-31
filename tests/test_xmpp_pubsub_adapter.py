@@ -1,7 +1,13 @@
 """Tests for xmpp-pubsub adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.xmpp_pubsub_adapter import XmppPubSubAdapter
+try:
+    from picard.adapters.xmpp_pubsub_adapter import XmppPubSubAdapter
+    _HAS_DEPS = True
+except ImportError:
+    XmppPubSubAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires slixmpp")
 
 
 def _enc(mid="m1"):

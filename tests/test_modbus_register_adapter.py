@@ -1,7 +1,13 @@
 """Tests for modbus-register adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.modbus_register_adapter import ModbusRegisterAdapter
+try:
+    from picard.adapters.modbus_register_adapter import ModbusRegisterAdapter
+    _HAS_DEPS = True
+except ImportError:
+    ModbusRegisterAdapter = None  # type: ignore
+    _HAS_DEPS = False
+pytestmark = pytest.mark.skipif(not _HAS_DEPS, reason="requires pymodbus")
 
 
 def _enc(mid="m1"):
