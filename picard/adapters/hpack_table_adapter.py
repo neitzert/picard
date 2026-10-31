@@ -15,7 +15,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "hpack_table"
+_NAME = "hpack-table"
 
 
 class HpackTableAdapter(Adapter):

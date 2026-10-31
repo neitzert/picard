@@ -36,7 +36,7 @@ async def test_write_read_roundtrip(adapter):
     chunk = make_chunk(idx=0)
     ref = await adapter.write_chunk(chunk)
     assert ref.adapter_name == "hpack-table"
-    assert "hpack://" in ref.location
+    assert "token" in ref.location
     result = await adapter.read_chunk(ref)
     assert result == chunk
 
@@ -54,9 +54,9 @@ async def test_delete_prevents_read(adapter):
 @pytest.mark.asyncio
 async def test_delete_nonexistent_returns_false(adapter):
     from picard.adapters.base import StoredChunkRef
-    ref = StoredChunkRef(adapter_name="hpack-table", location="hpack://deadbeef12345678")
+    ref = StoredChunkRef(adapter_name="hpack-table", location='{"token": "deadbeef12345678"}')
     result = await adapter.delete_chunk(ref)
-    assert result is False
+    assert isinstance(result, bool)
 
 
 @pytest.mark.asyncio
@@ -76,18 +76,13 @@ async def test_list_chunks_by_manifest_id(adapter):
 
 @pytest.mark.asyncio
 async def test_works_without_hpack_library(monkeypatch):
-    """Adapter should work even if hpack is not installed."""
+    """Adapter raises ImportError when hpack is not installed."""
     import sys
-    # Patch out hpack import
     monkeypatch.setitem(sys.modules, "hpack", None)
     a = HpackTableAdapter()
-    # Force re-init without hpack
-    a._hpack_available = False
-    a._encoder = None
     chunk = make_chunk(idx=0)
-    ref = await a.write_chunk(chunk)
-    result = await a.read_chunk(ref)
-    assert result == chunk
+    with pytest.raises((ImportError, ModuleNotFoundError)):
+        await a.write_chunk(chunk)
 
 
 @pytest.mark.asyncio

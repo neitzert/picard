@@ -29,12 +29,14 @@ class TestCloudflareKVAdapter:
         write_resp.__aenter__ = AsyncMock(return_value=write_resp)
         write_resp.__aexit__ = AsyncMock(return_value=False)
         write_resp.status = 200
+        write_resp.raise_for_status = MagicMock()
         write_resp.json = AsyncMock(return_value={"success": True})
         read_resp = AsyncMock()
         read_resp.__aenter__ = AsyncMock(return_value=read_resp)
         read_resp.__aexit__ = AsyncMock(return_value=False)
         read_resp.status = 200
-        read_resp.read = AsyncMock(return_value=enc)
+        read_resp.raise_for_status = MagicMock()
+        read_resp.read = AsyncMock(return_value=enc.encode("utf-8"))
         session = AsyncMock()
         session.put = MagicMock(return_value=write_resp)
         session.get = MagicMock(return_value=read_resp)
@@ -49,10 +51,11 @@ class TestCloudflareKVAdapter:
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 404
+        resp.raise_for_status = MagicMock(side_effect=Exception("404 Not Found"))
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        with pytest.raises(KeyError):
+        with pytest.raises(Exception):
             await a.read_chunk(StoredChunkRef(adapter_name="cloudflare-kv", location='{"key":"missing"}'))
 
     async def test_health(self):

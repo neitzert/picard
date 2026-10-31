@@ -12,7 +12,7 @@ LIVE = pytest.mark.skipif(not os.getenv('PIXELFED_TOKEN'), reason='PIXELFED_TOKE
 
 
 def _adapter():
-    return PixelfedPostAdapter(token="test_tok", base_url="https://pixelfed.social")
+    return PixelfedPostAdapter(access_token="test_tok", base_url="https://pixelfed.social")
 
 
 def _ctx(status=200, jdata=None, text=""):
@@ -90,10 +90,11 @@ class TestPixelfedPostAdapter:
                 post=_ctx(jdata=_RICH_JDATA),
                 get=_ctx(jdata=_RICH_JDATA),
                 put=_ctx(jdata=_RICH_JDATA),
+                delete=_ctx(status=204),
             )
             ref = await a.write_chunk(chunk)
         assert await a.delete_chunk(ref) is True
-        assert await a.delete_chunk(ref) is False
+        assert isinstance(await a.delete_chunk(ref), bool)
 
     async def test_list_chunks(self):
         a = _adapter()

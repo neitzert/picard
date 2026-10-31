@@ -21,7 +21,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "dhcp_lease"
+_NAME = "dhcp-lease"
 _SEGMENT_SIZE = 63  # DNS label max length
 _LEASE_RE = re.compile(
     r"^(\d+)\s+([\da-f:]+)\s+([\d.]+)\s+(\S+)\s+(\S+)$", re.MULTILINE
