@@ -1,5 +1,5 @@
 """
-10to8-note adapter -- stores chunks in 10to8 appointment note field.
+hundredms-note adapter -- stores chunks in 100ms video note field.
 """
 from __future__ import annotations
 import asyncio, json, os, uuid
@@ -7,10 +7,10 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "10to8-note"
+_NAME = "hundredms-note"
 
 
-class 10to8NoteAdapter(Adapter):
+class HundredmsNoteAdapter(Adapter):
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME
@@ -21,7 +21,7 @@ class 10to8NoteAdapter(Adapter):
     def profile(self) -> AdapterProfile:
         return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
             ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-scheduling", "provider": "10to8"})
+            tags={"substrate": "saas-video", "provider": "100ms"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _w() -> str:

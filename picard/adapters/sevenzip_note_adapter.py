@@ -1,5 +1,5 @@
 """
-7z-note adapter -- stores chunks as 7z note.
+sevenzip-note adapter -- stores chunks as 7z note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
@@ -9,10 +9,10 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "7z-note"
+_NAME = "sevenzip-note"
 
 
-class N7zNoteAdapter(Adapter):
+class SevenzipNoteAdapter(Adapter):
     """Store chunks as 7z note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:

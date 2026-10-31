@@ -1,5 +1,6 @@
 """
-7shifts-note adapter -- stores chunks in 7shifts shift note.
+three-ds-note adapter -- stores chunks in 3ds Max 3DS object note.
+
 No external dependencies. Stores a JSON stub file locally.
 """
 from __future__ import annotations
@@ -8,9 +9,10 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "7shifts-note"
+_NAME = "three-ds-note"
 
-class 7shiftsNoteAdapter(Adapter):
+
+class ThreeDsNoteAdapter(Adapter):
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME
@@ -19,7 +21,11 @@ class 7shiftsNoteAdapter(Adapter):
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, rate_limit_per_min=60, tags={"substrate": "hr", "format": "json"})
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "3d", "format": "json"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _w() -> str:
@@ -49,7 +55,10 @@ class 7shiftsNoteAdapter(Adapter):
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}") for p in self._dir.glob(f"{manifest_id}_*.json")]
+        return [
+            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+            for p in self._dir.glob(f"{manifest_id}_*.json")
+        ]
 
     async def health_check(self) -> bool:
         return self._dir.exists()

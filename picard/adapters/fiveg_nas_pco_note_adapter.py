@@ -1,5 +1,5 @@
 """
-2checkout-note adapter -- stores chunks as 2checkout note.
+fiveg-nas-pco-note adapter -- stores chunks as 5g nas pco note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "2checkout-note"
+_NAME = "fiveg-nas-pco-note"
 
 
-class N2checkoutNoteAdapter(Adapter):
-    """Store chunks as 2checkout note."""
+class FivegNasPcoNoteAdapter(Adapter):
+    """Store chunks as 5g nas pco note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:

@@ -1,21 +1,16 @@
 """
-3ds-comment adapter -- stores chunks as 3ds comment.
-
-No external dependencies. Stores a JSON stub file locally.
+seventeen-hats-photography-description adapter -- stores chunks in 17hats project descriptions.
 """
 from __future__ import annotations
-import asyncio, json, uuid
+import asyncio, json, os, uuid
 from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "3ds-comment"
+_NAME = "seventeen-hats-photography-description"
 
-
-class N3dsCommentAdapter(Adapter):
-    """Store chunks as 3ds comment."""
-
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
+class SeventeenHatsPhotographyDescriptionAdapter(Adapter):
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME
         self._dir = Path(storage_dir)
@@ -23,11 +18,9 @@ class N3dsCommentAdapter(Adapter):
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "saas", "format": "json"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=30,
+            tags={"substrate": "saas-description", "provider": "17hats"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _w() -> str:
@@ -51,16 +44,16 @@ class N3dsCommentAdapter(Adapter):
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         p = Path(ref.location.removeprefix(f"{_NAME}://"))
         try:
-            p.unlink()
-            return True
+            p.unlink(); return True
         except FileNotFoundError:
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
-            for p in self._dir.glob(f"{manifest_id}_*.json")
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
+                for f in self._dir.glob("*.json") if manifest_id in f.stem]
 
     async def health_check(self) -> bool:
-        return self._dir.exists()
+        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+
+    async def close(self) -> None:
+        pass

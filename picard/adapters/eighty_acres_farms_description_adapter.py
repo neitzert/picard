@@ -1,5 +1,5 @@
 """
-500px adapter -- stores chunks in 500px photo notes.
+eighty-acres-farms-description adapter -- stores chunks in indoor farm descriptions.
 """
 from __future__ import annotations
 import asyncio, json, os, uuid
@@ -7,10 +7,10 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "500px-note"
+_NAME = "eighty-acres-farms-description"
 
-class FiveHundredPxNoteAdapter(Adapter):
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+class EightyAcresFarmsDescriptionAdapter(Adapter):
+    def __init__(self, storage_dir = "", *, max_chunk_bytes: int = 65536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME
         self._dir = Path(storage_dir)
@@ -20,7 +20,7 @@ class FiveHundredPxNoteAdapter(Adapter):
     def profile(self) -> AdapterProfile:
         return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
             ordered=False, rate_limit_per_min=30,
-            tags={"substrate": "saas-note", "provider": "500px"})
+            tags={"substrate": "saas-note", "provider": "80-acres-farms"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _w() -> str:

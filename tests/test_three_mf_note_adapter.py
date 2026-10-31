@@ -1,12 +1,12 @@
 import asyncio
-from picard.adapters.3mf_note import 3mfNoteAdapter
+from picard.adapters.three_mf_note_adapter import ThreeMfNoteAdapter
 
 
-def test_3mf_note_round_trip(tmp_path):
+def test_three_mf_note_round_trip(tmp_path):
     async def _run():
-        a = 3mfNoteAdapter(storage_dir=tmp_path)
+        a = ThreeMfNoteAdapter(storage_dir=tmp_path)
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
-        assert ref.adapter_name == "3mf-note"
+        assert ref.adapter_name == "three-mf-note"
         out = await a.read_chunk(ref)
         assert out == "PCHK:2:test123:0:0:1:dGVzdA=="
         ok = await a.delete_chunk(ref)
@@ -14,8 +14,8 @@ def test_3mf_note_round_trip(tmp_path):
     asyncio.run(_run())
 
 
-def test_3mf_note_health(tmp_path):
+def test_three_mf_note_health(tmp_path):
     async def _run():
-        a = 3mfNoteAdapter(storage_dir=tmp_path)
+        a = ThreeMfNoteAdapter(storage_dir=tmp_path)
         assert await a.health_check()
     asyncio.run(_run())

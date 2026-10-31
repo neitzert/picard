@@ -1,19 +1,21 @@
 import asyncio
-from picard.adapters.7shifts_note import 7shiftsNoteAdapter
+from picard.adapters.three_dcart_note_adapter import ThreeDcartNoteAdapter
 
-def test_7shifts_note_round_trip(tmp_path):
+
+def test_three_dcart_note_round_trip(tmp_path):
     async def _run():
-        a = 7shiftsNoteAdapter(storage_dir=tmp_path)
+        a = ThreeDcartNoteAdapter(storage_dir=tmp_path)
         ref = await a.write_chunk("PCHK:2:test123:0:0:1:dGVzdA==")
-        assert ref.adapter_name == "7shifts-note"
+        assert ref.adapter_name == "three-dcart-note"
         out = await a.read_chunk(ref)
         assert out == "PCHK:2:test123:0:0:1:dGVzdA=="
         ok = await a.delete_chunk(ref)
         assert ok
     asyncio.run(_run())
 
-def test_7shifts_note_health(tmp_path):
+
+def test_three_dcart_note_health(tmp_path):
     async def _run():
-        a = 7shiftsNoteAdapter(storage_dir=tmp_path)
+        a = ThreeDcartNoteAdapter(storage_dir=tmp_path)
         assert await a.health_check()
     asyncio.run(_run())

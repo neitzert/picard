@@ -4,11 +4,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "500px-description"
+_ADAPTER_NAME = "fivehundredpx-description"
 
 
 @register_adapter
-class FivehundredpxDescAdapter(Adapter):
+class FivehundredpxDescriptionAdapter(Adapter):
     """500px photo description field"""
 
     def __init__(self, **kwargs):
@@ -55,5 +55,5 @@ class FivehundredpxDescAdapter(Adapter):
             ordered=False,
             ttl_seconds=None,
             rate_limit_per_min=None,
-            tags=['media', '500px'],
+            tags=['media', 'fivehundredpx'],
         )

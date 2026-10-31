@@ -1,5 +1,5 @@
 """
-1password-note adapter -- stores chunks as 1password note.
+fifteen-five-note adapter -- stores chunks as 15five note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "1password-note"
+_NAME = "fifteen-five-note"
 
 
-class N1passwordNoteAdapter(Adapter):
-    """Store chunks as 1password note."""
+class FifteenFiveNoteAdapter(Adapter):
+    """Store chunks as 15five note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:

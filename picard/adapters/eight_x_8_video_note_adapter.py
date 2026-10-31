@@ -1,6 +1,5 @@
 """
-5g-nas-pco-note adapter -- stores chunks as 5g nas pco note.
-
+eight-x-8-video-note adapter -- stores chunks in 8x8 Video meeting note.
 No external dependencies. Stores a JSON stub file locally.
 """
 from __future__ import annotations
@@ -9,12 +8,9 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "5g-nas-pco-note"
+_NAME = "eight-x-8-video-note"
 
-
-class N5gNasPcoNoteAdapter(Adapter):
-    """Store chunks as 5g nas pco note."""
-
+class EightX8VideoNoteAdapter(Adapter):
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
             storage_dir = Path.home() / ".picard" / "stego" / _NAME
@@ -23,11 +19,7 @@ class N5gNasPcoNoteAdapter(Adapter):
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "saas", "format": "json"},
-        )
+        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True, ordered=False, rate_limit_per_min=60, tags={"substrate": "comms", "format": "json"})
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         def _w() -> str:
@@ -57,10 +49,7 @@ class N5gNasPcoNoteAdapter(Adapter):
             return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
-            for p in self._dir.glob(f"{manifest_id}_*.json")
-        ]
+        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}") for p in self._dir.glob(f"{manifest_id}_*.json")]
 
     async def health_check(self) -> bool:
         return self._dir.exists()

@@ -1,5 +1,5 @@
 """
-3dcart-note adapter -- stores chunks as 3dcart note.
+one-password-note adapter -- stores chunks as 1password note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "3dcart-note"
+_NAME = "one-password-note"
 
 
-class N3dcartNoteAdapter(Adapter):
-    """Store chunks as 3dcart note."""
+class OnePasswordNoteAdapter(Adapter):
+    """Store chunks as 1password note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
