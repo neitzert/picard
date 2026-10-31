@@ -64,15 +64,17 @@ class TestDemoWithFile:
 
 class TestVersionFlag:
     def test_version(self):
+        from picard import __version__
         result = runner.invoke(app, ["--version"])
         assert result.exit_code == 0
         assert "picard" in result.output
-        assert "0.1.0" in result.output
+        assert __version__ in result.output
 
     def test_short_flag(self):
+        from picard import __version__
         result = runner.invoke(app, ["-V"])
         assert result.exit_code == 0
-        assert "0.1.0" in result.output
+        assert __version__ in result.output
 
 
 class TestInitCommand:

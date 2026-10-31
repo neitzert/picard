@@ -60,7 +60,7 @@ def adapter(mock_platform_and_scapy):
     importlib.reload(_mod)
     a = _mod.IcmpInflightAdapter(interface="lo", icmp_id_base=1000)
     yield a
-    asyncio.run(a.close())
+    a._relay.stop()
 
 
 # ---------------------------------------------------------------------------
