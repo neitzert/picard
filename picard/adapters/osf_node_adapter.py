@@ -1,92 +1,155 @@
-"""Open Science Framework (OSF) node adapter -- stores chunks as OSF node wikis."""
-
+"""OSF (Open Science Framework) node adapter -- stores chunks in project description."""
 from __future__ import annotations
-import json, uuid
+
+import json
+import os
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "osf-node"
+_API_BASE = "https://api.osf.io/v2"
 
-def _manifest_from(chunk: str) -> str:
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
     try:
-        p = chunk.split(":")
-        if p[0] == "PCHK" and len(p) >= 3:
-            return p[2]
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
     except Exception:
         pass
     return ""
 
 
 class OsfNodeAdapter(Adapter):
-    def __init__(self, *, token: str = "", project_id: str = "") -> None:
-        self._token = token
-        self._project = project_id
-        self._base = "https://api.osf.io/v2"
-        self._reg: dict[str, tuple[str, str]] = {}
-        self._session = None
+    """Stores chunks in OSF project description field."""
 
-    async def _sess(self):
+    def __init__(self, *, token: str = "", base_url: str = _API_BASE) -> None:
+        self._token = token or os.getenv("OSF_TOKEN", "")
+        self._base_url = base_url.rstrip("/")
+        self._session = None
+        self._reg: dict[str, str] = {}
+
+    def _headers(self) -> dict[str, str]:
+        h = {"Content-Type": "application/vnd.api+json"}
+        if self._token:
+            h["Authorization"] = f"Bearer {self._token}"
+        return h
+
+    async def _get_session(self):
         if self._session is None:
             import aiohttp
-            self._session = aiohttp.ClientSession(
-                headers={"Authorization": f"Bearer {self._token}",
-                         "Content-Type": "application/json"})
+            self._session = aiohttp.ClientSession(headers=self._headers())
         return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=200_000,
-                              persistent=True, ordered=False,
-                              tags={"substrate": "osf-wiki", "category": "academic"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"requires": "aiohttp", "substrate": "osf"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         token = uuid.uuid4().hex[:16]
-        s = await self._sess()
-        # Create a new node (component) under the project
-        async with s.post(f"{self._base}/nodes/{self._project}/children/",
-                          json={"data": {"type": "nodes",
-                                        "attributes": {
-                                            "title": f"picard-{token}",
-                                            "category": "data",
-                                            "description": encoded_chunk}}}) as r:
-            r.raise_for_status()
-            data = await r.json()
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+        session = await self._get_session()
+        payload = {
+            "data": {
+                "type": "nodes",
+                "attributes": {
+                    "title": f"picard:{token}",
+                    "category": "data",
+                    "description": encoded_chunk,
+                }
+            }
+        }
+        async with session.post(f"{self._base_url}/nodes/",
+                                json=payload) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
         node_id = data["data"]["id"]
-        self._reg[token] = (node_id, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "node_id": node_id}))
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({"token": token, "node_id": node_id,
+                                 "manifest": manifest_id}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]][1]
-        s = await self._sess()
-        async with s.get(f"{self._base}/nodes/{loc['node_id']}/") as r:
-            r.raise_for_status()
-            data = await r.json()
-        return data["data"]["attributes"].get("description", "")
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token]
+        session = await self._get_session()
+        async with session.get(f"{self._base_url}/nodes/{loc['node_id']}/") as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        chunk = data["data"]["attributes"]["description"]
+        self._reg[token] = chunk
+        return chunk
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
         self._reg.pop(loc["token"], None)
-        s = await self._sess()
-        async with s.delete(f"{self._base}/nodes/{loc['node_id']}/") as r:
-            return r.status < 400
+        try:
+            session = await self._get_session()
+            async with session.delete(
+                    f"{self._base_url}/nodes/{loc['node_id']}/") as resp:
+                return resp.status in (204, 404)
+        except Exception:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME,
-                    location=json.dumps({"token": t, "node_id": nid}))
-                for t, (nid, c) in self._reg.items()
-                if _manifest_from(c) == manifest_id]
+        session = await self._get_session()
+        refs: list[StoredChunkRef] = []
+        url = f"{self._base_url}/users/me/nodes/"
+        while url:
+            async with session.get(url, params={"page[size]": 100}) as resp:
+                resp.raise_for_status()
+                body = await resp.json()
+            for item in body.get("data", []):
+                attrs = item.get("attributes", {})
+                title = attrs.get("title", "")
+                if not title.startswith("picard:"):
+                    continue
+                token = title[len("picard:"):]
+                node_id = item["id"]
+                chunk = self._reg.get(token, "")
+                if not chunk:
+                    try:
+                        async with session.get(
+                                f"{self._base_url}/nodes/{node_id}/") as r:
+                            r.raise_for_status()
+                            d = await r.json()
+                        chunk = d["data"]["attributes"]["description"] or ""
+                    except Exception:
+                        continue
+                if _manifest_id_from_chunk(chunk) == manifest_id:
+                    refs.append(StoredChunkRef(
+                        adapter_name=_NAME,
+                        location=json.dumps({"token": token,
+                                             "node_id": node_id,
+                                             "manifest": manifest_id}),
+                    ))
+            links = body.get("links", {})
+            url = links.get("next")
+        return refs
 
     async def health_check(self) -> bool:
+        if not self._token:
+            return False
         try:
-            s = await self._sess()
-            async with s.get(f"{self._base}/users/me/") as r:
-                return r.status < 400
+            session = await self._get_session()
+            async with session.get(f"{self._base_url}/users/me/") as resp:
+                return resp.status == 200
         except Exception:
             return False
 
     async def close(self) -> None:
-        if self._session:
+        if self._session is not None:
             await self._session.close()
             self._session = None
