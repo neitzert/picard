@@ -13,7 +13,7 @@ _TOKEN_ENV = "TESTFLIGHT_TOKEN"
 
 
 @register_adapter
-class TestflightNoteAdapter(Adapter):
+class TFNoteAdapter(Adapter):
     """Stores PICARD chunks in Testflight Note."""
 
     def __init__(self, api_token: str = "") -> None:
