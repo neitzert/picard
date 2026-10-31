@@ -221,7 +221,7 @@ class TestHealthCheck:
         with patch("picard.adapters.icmp_inflight_adapter._SCAPY_OK", False):
             from picard.adapters.icmp_inflight_adapter import IcmpInflightAdapter
             a = IcmpInflightAdapter.__new__(IcmpInflightAdapter)
-            result = asyncio.get_event_loop().run_until_complete(a.health_check())
+            result = asyncio.run(a.health_check())
         assert result is False
 
 

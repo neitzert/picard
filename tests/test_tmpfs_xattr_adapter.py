@@ -33,14 +33,14 @@ def test_write_read_delete():
     with patch("os.setxattr") as mock_set, \
          patch("os.getxattr", return_value=FAKE_CHUNK.encode()) as mock_get, \
          patch("os.removexattr") as mock_rm:
-        ref = asyncio.get_event_loop().run_until_complete(a.write_chunk(FAKE_CHUNK))
+        ref = asyncio.run(a.write_chunk(FAKE_CHUNK))
         assert ref.adapter_name == "tmpfs-xattr"
         assert ref.location.startswith("xattr://")
 
-        data = asyncio.get_event_loop().run_until_complete(a.read_chunk(ref))
+        data = asyncio.run(a.read_chunk(ref))
         assert data == FAKE_CHUNK
 
-        deleted = asyncio.get_event_loop().run_until_complete(a.delete_chunk(ref))
+        deleted = asyncio.run(a.delete_chunk(ref))
         assert deleted is True
 
 
@@ -49,12 +49,12 @@ def test_list_chunks():
     token = "picard_xattr_abc123"
     with patch("os.listxattr", return_value=[f"user.{token}"]), \
          patch("os.getxattr", return_value=FAKE_CHUNK.encode()):
-        refs = asyncio.get_event_loop().run_until_complete(a.list_chunks("testmid"))
+        refs = asyncio.run(a.list_chunks("testmid"))
     assert any(r.adapter_name == "tmpfs-xattr" for r in refs)
 
 
 def test_health_check():
     a = _adapter()
     with patch("os.getxattr", return_value=b"ok"):
-        result = asyncio.get_event_loop().run_until_complete(a.health_check())
+        result = asyncio.run(a.health_check())
     assert result is True

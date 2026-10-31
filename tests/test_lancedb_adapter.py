@@ -28,7 +28,7 @@ def adapter(tmp_path):
     a = LanceDBAdapter(path=str(tmp_path / "lancedb"))
     yield a
     import asyncio
-    asyncio.get_event_loop().run_until_complete(a.close())
+    asyncio.run(a.close())
 
 
 @pytest.mark.asyncio

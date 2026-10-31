@@ -14,7 +14,7 @@ FAKE_CHUNK = "PCHK:1:keymid:0:0:1:aGVsbG8="
 
 
 def _run(coro):
-    return asyncio.get_event_loop().run_until_complete(coro)
+    return asyncio.run(coro)
 
 
 def _mock_proc(stdout=b"", returncode=0):

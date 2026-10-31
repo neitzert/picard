@@ -104,6 +104,6 @@ def test_location_format_mock():
         a = mod.PosixMqueueAdapter()
         # Manually inject registry state to test location format
         a._registry["/picard.testtoken12345"] = (chunk, "test-manifest")
-        ref = asyncio.get_event_loop().run_until_complete(a.write_chunk(chunk))
+        ref = asyncio.run(a.write_chunk(chunk))
         assert ref.location.startswith("mqueue:///picard.")
         assert ref.adapter_name == "posix-mqueue"

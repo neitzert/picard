@@ -59,7 +59,7 @@ def test_heap_health_check_no_creds():
     from picard.adapters.heap_event_adapter import HeapEventAdapter
     adapter = HeapEventAdapter("fake_app_id")
     import asyncio
-    result = asyncio.get_event_loop().run_until_complete(adapter.health_check())
+    result = asyncio.run(adapter.health_check())
     assert result is True  # health check is just a truthy check on app_id
 
 

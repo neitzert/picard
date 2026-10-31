@@ -14,7 +14,7 @@ CHUNK_OTHER = "PCHK:2:othermanifest:0:0:1:b3RoZXI="
 
 
 def run(coro):
-    return asyncio.get_event_loop().run_until_complete(coro)
+    return asyncio.run(coro)
 
 
 @pytest.fixture

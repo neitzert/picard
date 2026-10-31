@@ -27,7 +27,7 @@ def adapter(tmp_path):
     a = DuckDBAdapter(path=str(tmp_path / "test.duckdb"))
     yield a
     import asyncio
-    asyncio.get_event_loop().run_until_complete(a.close())
+    asyncio.run(a.close())
 
 
 @pytest.mark.asyncio

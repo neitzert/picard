@@ -201,7 +201,7 @@ class TestRtpInflightAdapter:
     def adapter(self):
         a = RtpInflightAdapter(base_port=58000, max_chunk_bytes=65535)
         yield a
-        asyncio.get_event_loop().run_until_complete(a.close())
+        asyncio.run(a.close())
 
     def test_profile(self, adapter):
         p = adapter.profile()

@@ -32,7 +32,7 @@ def adapter(tmp_path):
     a = RocksDBAdapter(path=str(tmp_path / "picard_rocks"))
     yield a
     import asyncio
-    asyncio.get_event_loop().run_until_complete(a.close())
+    asyncio.run(a.close())
 
 
 @pytest.mark.asyncio
