@@ -117,9 +117,15 @@ class DhcpLeaseAdapter(Adapter):
             return self._reg[token]
 
         def _read():
-            with open(loc["lease_file"]) as f:
-                lines = f.readlines()
-            return _decode_chunk(lines, token)
+            try:
+                with open(loc["lease_file"]) as f:
+                    lines = f.readlines()
+            except FileNotFoundError:
+                raise KeyError(token)
+            result = _decode_chunk(lines, token)
+            if not result:
+                raise KeyError(token)
+            return result
 
         return await asyncio.to_thread(_read)
 

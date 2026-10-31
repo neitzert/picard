@@ -47,7 +47,7 @@ async def test_write_read_roundtrip(adapter):
     chunk = make_chunk(idx=0)
     ref = await adapter.write_chunk(chunk)
     assert ref.adapter_name == "dhcp-lease"
-    assert "dhcp-lease://" in ref.location
+    assert "token" in ref.location
     result = await adapter.read_chunk(ref)
     assert result == chunk
 
@@ -74,13 +74,14 @@ async def test_delete_prevents_read(adapter):
 
 @pytest.mark.asyncio
 async def test_delete_removes_from_file(adapter):
+    import json
     import pathlib
     chunk = make_chunk(idx=0)
     ref = await adapter.write_chunk(chunk)
-    token = ref.location.removeprefix("dhcp-lease://")
+    token = json.loads(ref.location)["token"]
     await adapter.delete_chunk(ref)
     content = pathlib.Path(adapter._lease_file).read_text()
-    assert f"picard-{token}-" not in content
+    assert f"picard-{token[:8]}-" not in content
 
 
 @pytest.mark.asyncio
@@ -103,21 +104,22 @@ async def test_read_from_file_after_registry_clear(adapter):
     chunk = make_chunk(idx=0)
     ref = await adapter.write_chunk(chunk)
     # Simulate registry loss (e.g. new adapter instance)
-    adapter._registry.clear()
+    adapter._reg.clear()
     result = await adapter.read_chunk(ref)
     assert result == chunk
 
 
 @pytest.mark.asyncio
 async def test_large_chunk_splits_across_entries(adapter):
+    import json
     import pathlib
     # Create a chunk that needs multiple lease entries (> 50 chars of base64)
     big_chunk = make_chunk(idx=0) + "X" * 200
     ref = await adapter.write_chunk(big_chunk)
     content = pathlib.Path(adapter._lease_file).read_text()
-    token = ref.location.removeprefix("dhcp-lease://")
+    token = json.loads(ref.location)["token"]
     # Should have multiple entries
-    count = content.count(f"picard-{token}-")
+    count = content.count(f"picard-{token[:8]}-")
     assert count > 1
     result = await adapter.read_chunk(ref)
     assert result == big_chunk
