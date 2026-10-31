@@ -1,91 +1,155 @@
-"""Figshare item adapter -- stores chunks as Figshare article descriptions."""
-
+"""figshare item adapter -- stores chunks in article description."""
 from __future__ import annotations
-import json, uuid
+
+import json
+import os
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "figshare-item"
+_API_BASE = "https://api.figshare.com/v2"
 
-def _manifest_from(chunk: str) -> str:
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
     try:
-        p = chunk.split(":")
-        if p[0] == "PCHK" and len(p) >= 3:
-            return p[2]
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
     except Exception:
         pass
     return ""
 
 
 class FigshareItemAdapter(Adapter):
-    def __init__(self, *, token: str = "") -> None:
-        self._token = token
-        self._base = "https://api.figshare.com/v2"
-        self._reg: dict[str, tuple[int, str]] = {}
-        self._session = None
+    """Stores chunks in figshare article description field."""
 
-    async def _sess(self):
+    def __init__(self, *, token: str = "", base_url: str = _API_BASE) -> None:
+        self._token = token or os.getenv("FIGSHARE_TOKEN", "")
+        self._base_url = base_url.rstrip("/")
+        self._session = None
+        self._reg: dict[str, str] = {}
+
+    def _headers(self) -> dict[str, str]:
+        h = {"Content-Type": "application/json"}
+        if self._token:
+            h["Authorization"] = f"token {self._token}"
+        return h
+
+    async def _get_session(self):
         if self._session is None:
             import aiohttp
-            self._session = aiohttp.ClientSession(
-                headers={"Authorization": f"token {self._token}",
-                         "Content-Type": "application/json"})
+            self._session = aiohttp.ClientSession(headers=self._headers())
         return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=500_000,
-                              persistent=True, ordered=False,
-                              tags={"substrate": "figshare-article", "category": "academic"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"requires": "aiohttp", "substrate": "figshare"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         token = uuid.uuid4().hex[:16]
-        manifest = _manifest_from(encoded_chunk)
-        s = await self._sess()
-        async with s.post(f"{self._base}/account/articles",
-                          json={"title": f"picard-{token}",
-                                "description": encoded_chunk,
-                                "tags": [f"picard-{manifest}"],
-                                "categories": [],
-                                "defined_type": "dataset"}) as r:
-            r.raise_for_status()
-            data = await r.json()
-        article_id = data["entity_id"]
-        self._reg[token] = (article_id, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "article_id": article_id}))
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+        session = await self._get_session()
+        payload = {
+            "title": f"picard:{token}",
+            "description": encoded_chunk,
+            "defined_type": "dataset",
+        }
+        async with session.post(f"{self._base_url}/account/articles",
+                                json=payload) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        article_id = str(data["entity_id"])
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({"token": token, "article_id": article_id,
+                                 "manifest": manifest_id}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]][1]
-        s = await self._sess()
-        async with s.get(f"{self._base}/account/articles/{loc['article_id']}") as r:
-            r.raise_for_status()
-            data = await r.json()
-        return data.get("description", "")
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token]
+        session = await self._get_session()
+        async with session.get(
+                f"{self._base_url}/account/articles/{loc['article_id']}") as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        chunk = data["description"]
+        self._reg[token] = chunk
+        return chunk
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
         self._reg.pop(loc["token"], None)
-        s = await self._sess()
-        async with s.delete(f"{self._base}/account/articles/{loc['article_id']}") as r:
-            return r.status < 400
+        try:
+            session = await self._get_session()
+            async with session.delete(
+                    f"{self._base_url}/account/articles/{loc['article_id']}") as resp:
+                return resp.status in (204, 404)
+        except Exception:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME,
-                    location=json.dumps({"token": t, "article_id": aid}))
-                for t, (aid, c) in self._reg.items()
-                if _manifest_from(c) == manifest_id]
+        session = await self._get_session()
+        refs: list[StoredChunkRef] = []
+        page = 1
+        while True:
+            async with session.get(
+                    f"{self._base_url}/account/articles",
+                    params={"page_size": 100, "page": page}) as resp:
+                resp.raise_for_status()
+                items = await resp.json()
+            if not items:
+                break
+            for item in items:
+                title = item.get("title", "")
+                if not title.startswith("picard:"):
+                    continue
+                token = title[len("picard:"):]
+                article_id = str(item["id"])
+                chunk = self._reg.get(token, "")
+                if not chunk:
+                    try:
+                        async with session.get(
+                                f"{self._base_url}/account/articles/{article_id}") as r:
+                            r.raise_for_status()
+                            d = await r.json()
+                        chunk = d.get("description", "")
+                    except Exception:
+                        continue
+                if _manifest_id_from_chunk(chunk) == manifest_id:
+                    refs.append(StoredChunkRef(
+                        adapter_name=_NAME,
+                        location=json.dumps({"token": token,
+                                             "article_id": article_id,
+                                             "manifest": manifest_id}),
+                    ))
+            if len(items) < 100:
+                break
+            page += 1
+        return refs
 
     async def health_check(self) -> bool:
+        if not self._token:
+            return False
         try:
-            s = await self._sess()
-            async with s.get(f"{self._base}/account") as r:
-                return r.status < 400
+            session = await self._get_session()
+            async with session.get(f"{self._base_url}/account") as resp:
+                return resp.status == 200
         except Exception:
             return False
 
     async def close(self) -> None:
-        if self._session:
+        if self._session is not None:
             await self._session.close()
             self._session = None

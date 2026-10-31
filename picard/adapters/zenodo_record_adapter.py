@@ -1,102 +1,159 @@
-"""Zenodo record adapter -- stores chunks as Zenodo deposit metadata."""
-
+"""Zenodo record adapter -- stores chunks in Zenodo deposition description."""
 from __future__ import annotations
-import json, uuid
+
+import json
+import os
+import uuid
 from typing import Sequence
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zenodo-record"
+_API_BASE = "https://zenodo.org/api"
 
-def _manifest_from(chunk: str) -> str:
+
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
     try:
-        p = chunk.split(":")
-        if p[0] == "PCHK" and len(p) >= 3:
-            return p[2]
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
     except Exception:
         pass
     return ""
 
 
 class ZenodoRecordAdapter(Adapter):
-    def __init__(self, *, access_token: str = "", sandbox: bool = True) -> None:
-        self._token = access_token
-        host = "sandbox.zenodo.org" if sandbox else "zenodo.org"
-        self._base = f"https://{host}/api"
-        self._reg: dict[str, tuple[str, str]] = {}
-        self._session = None
+    """Stores chunks in Zenodo deposition description metadata."""
 
-    async def _sess(self):
+    def __init__(self, *, token: str = "", base_url: str = _API_BASE) -> None:
+        self._token = token or os.getenv("ZENODO_TOKEN", "")
+        self._base_url = base_url.rstrip("/")
+        self._session = None
+        self._reg: dict[str, str] = {}
+
+    def _headers(self) -> dict[str, str]:
+        h = {"Content-Type": "application/json"}
+        if self._token:
+            h["Authorization"] = f"Bearer {self._token}"
+        return h
+
+    async def _get_session(self):
         if self._session is None:
             import aiohttp
-            self._session = aiohttp.ClientSession(
-                headers={"Content-Type": "application/json"})
+            self._session = aiohttp.ClientSession(headers=self._headers())
         return self._session
 
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=500_000,
-                              persistent=True, ordered=False,
-                              tags={"substrate": "zenodo-deposit", "category": "academic"})
+        return AdapterProfile(
+            name=_NAME,
+            max_chunk_bytes=65536,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={"requires": "aiohttp", "substrate": "zenodo"},
+        )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         token = uuid.uuid4().hex[:16]
-        manifest = _manifest_from(encoded_chunk)
-        s = await self._sess()
-        # Create empty deposit
-        async with s.post(f"{self._base}/deposit/depositions",
-                          params={"access_token": self._token},
-                          json={}) as r:
-            r.raise_for_status()
-            dep = await r.json()
-        dep_id = str(dep["id"])
-        # Set metadata using description field
-        metadata = {"metadata": {"title": f"picard-{token}",
-                                 "upload_type": "other",
-                                 "description": encoded_chunk,
-                                 "creators": [{"name": "picard"}],
-                                 "keywords": [f"picard-{manifest}"]}}
-        async with s.put(f"{self._base}/deposit/depositions/{dep_id}",
-                         params={"access_token": self._token},
-                         json=metadata) as r:
-            r.raise_for_status()
-        self._reg[token] = (dep_id, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "dep_id": dep_id}))
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+        session = await self._get_session()
+        payload = {
+            "metadata": {
+                "title": f"picard:{token}",
+                "upload_type": "other",
+                "description": encoded_chunk,
+            }
+        }
+        async with session.post(f"{self._base_url}/deposit/depositions",
+                                json=payload) as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        dep_id = str(data["id"])
+        self._reg[token] = encoded_chunk
+        return StoredChunkRef(
+            adapter_name=_NAME,
+            location=json.dumps({"token": token, "deposition_id": dep_id,
+                                 "manifest": manifest_id}),
+        )
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        if loc["token"] in self._reg:
-            return self._reg[loc["token"]][1]
-        s = await self._sess()
-        async with s.get(f"{self._base}/deposit/depositions/{loc['dep_id']}",
-                         params={"access_token": self._token}) as r:
-            r.raise_for_status()
-            data = await r.json()
-        return data["metadata"].get("description", "")
+        token = loc["token"]
+        if token in self._reg:
+            return self._reg[token]
+        session = await self._get_session()
+        async with session.get(
+                f"{self._base_url}/deposit/depositions/{loc['deposition_id']}") as resp:
+            resp.raise_for_status()
+            data = await resp.json()
+        chunk = data["metadata"]["description"]
+        self._reg[token] = chunk
+        return chunk
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
         self._reg.pop(loc["token"], None)
-        s = await self._sess()
-        async with s.delete(f"{self._base}/deposit/depositions/{loc['dep_id']}",
-                            params={"access_token": self._token}) as r:
-            return r.status < 400
+        try:
+            session = await self._get_session()
+            async with session.delete(
+                    f"{self._base_url}/deposit/depositions/{loc['deposition_id']}") as resp:
+                return resp.status in (204, 404)
+        except Exception:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME,
-                    location=json.dumps({"token": t, "dep_id": did}))
-                for t, (did, c) in self._reg.items()
-                if _manifest_from(c) == manifest_id]
+        session = await self._get_session()
+        refs: list[StoredChunkRef] = []
+        page = 1
+        while True:
+            async with session.get(
+                    f"{self._base_url}/deposit/depositions",
+                    params={"size": 100, "page": page}) as resp:
+                resp.raise_for_status()
+                items = await resp.json()
+            if not items:
+                break
+            for item in items:
+                title = item.get("title", "") or (
+                    item.get("metadata", {}).get("title", ""))
+                if not title.startswith("picard:"):
+                    continue
+                token = title[len("picard:"):]
+                dep_id = str(item["id"])
+                chunk = self._reg.get(token, "")
+                if not chunk:
+                    try:
+                        async with session.get(
+                                f"{self._base_url}/deposit/depositions/{dep_id}") as r:
+                            r.raise_for_status()
+                            d = await r.json()
+                        chunk = d["metadata"]["description"]
+                    except Exception:
+                        continue
+                if _manifest_id_from_chunk(chunk) == manifest_id:
+                    refs.append(StoredChunkRef(
+                        adapter_name=_NAME,
+                        location=json.dumps({"token": token,
+                                             "deposition_id": dep_id,
+                                             "manifest": manifest_id}),
+                    ))
+            if len(items) < 100:
+                break
+            page += 1
+        return refs
 
     async def health_check(self) -> bool:
+        if not self._token:
+            return False
         try:
-            s = await self._sess()
-            async with s.get(f"{self._base}/deposit/depositions",
-                             params={"access_token": self._token}) as r:
-                return r.status < 400
+            session = await self._get_session()
+            async with session.get(f"{self._base_url}/deposit/depositions",
+                                   params={"size": 1}) as resp:
+                return resp.status == 200
         except Exception:
             return False
 
     async def close(self) -> None:
-        if self._session:
+        if self._session is not None:
             await self._session.close()
             self._session = None
