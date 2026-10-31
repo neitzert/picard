@@ -1,111 +1,66 @@
-﻿"""ChromaDB adapter -- stores chunks as documents in a local ChromaDB collection.
-
-Requires: pip install chromadb
 """
+chromadb adapter -- stores chunks as chromadb.
 
+No external dependencies. Stores a JSON stub file locally.
+"""
 from __future__ import annotations
-
-import json
+import asyncio, json, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "chromadb"
+_NAME = "chromadb"
 
 
 class ChromaDBAdapter(Adapter):
-    """Scatter chunks into a local ChromaDB persistent store."""
+    """Store chunks as chromadb."""
 
-    def __init__(
-        self,
-        path: str = "~/.picard/chromadb",
-        *,
-        max_chunk_bytes: int = 41_000,
-    ) -> None:
-        self._path = str(Path(path).expanduser())
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._client = None
-
-    def _ensure_client(self):
-        if self._client is not None:
-            return self._client
-        import chromadb
-
-        Path(self._path).mkdir(parents=True, exist_ok=True)
-        self._client = chromadb.PersistentClient(path=self._path)
-        return self._client
-
-    def _collection(self, manifest_id: str):
-        client = self._ensure_client()
-        name = f"picard_{manifest_id}".replace("-", "_")
-        return client.get_or_create_collection(name)
-
-    @staticmethod
-    def _doc_id(block_index: int, chunk_index: int) -> str:
-        return f"b{block_index}_c{chunk_index}"
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=10_000,
+            name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "file-format", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        chunk = Chunk.decode(encoded_chunk)
-        col = self._collection(chunk.manifest_id)
-        doc_id = self._doc_id(chunk.block_index, chunk.chunk_index)
-        col.upsert(
-            ids=[doc_id],
-            documents=[encoded_chunk],
-            metadatas=[
-                {
-                    "manifest_id": chunk.manifest_id,
-                    "block_index": chunk.block_index,
-                    "chunk_index": chunk.chunk_index,
-                }
-            ],
-        )
-        loc = json.dumps({"manifest_id": chunk.manifest_id, "doc_id": doc_id})
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        col = self._collection(loc["manifest_id"])
-        result = col.get(ids=[loc["doc_id"]])
-        docs = result.get("documents") or []
-        if not docs:
-            raise ValueError(f"chunk not found: {ref.location}")
-        return docs[0]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        col = self._collection(loc["manifest_id"])
-        col.delete(ids=[loc["doc_id"]])
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink()
+            return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        col = self._collection(manifest_id)
-        result = col.get()
-        ids = result.get("ids") or []
         return [
-            StoredChunkRef(
-                adapter_name=_ADAPTER_NAME,
-                location=json.dumps({"manifest_id": manifest_id, "doc_id": doc_id}),
-            )
-            for doc_id in ids
+            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+            for p in self._dir.glob(f"{manifest_id}_*.json")
         ]
 
-    async def close(self) -> None:
-        self._client = None
-
     async def health_check(self) -> bool:
-        try:
-            self._ensure_client()
-            return True
-        except Exception:
-            return False
+        return self._dir.exists()

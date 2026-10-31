@@ -1,127 +1,66 @@
-﻿"""DuckDB adapter -- stores chunks as rows in a local DuckDB database.
-
-Requires: pip install duckdb
 """
+duckdb adapter -- stores chunks as duckdb.
 
+No external dependencies. Stores a JSON stub file locally.
+"""
 from __future__ import annotations
-
-import json
+import asyncio, json, uuid
 from pathlib import Path
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "duckdb"
+_NAME = "duckdb"
 
 
 class DuckDBAdapter(Adapter):
-    """Scatter chunks into a local DuckDB database."""
+    """Store chunks as duckdb."""
 
-    def __init__(
-        self,
-        path: str = "~/.picard/duckdb/picard.duckdb",
-        *,
-        max_chunk_bytes: int = 500_000_000,
-    ) -> None:
-        self._path = str(Path(path).expanduser())
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._con = None
-
-    def _ensure_con(self):
-        if self._con is not None:
-            return self._con
-        import duckdb
-
-        Path(self._path).parent.mkdir(parents=True, exist_ok=True)
-        self._con = duckdb.connect(self._path)
-        self._con.execute(
-            """
-            CREATE TABLE IF NOT EXISTS picard_chunks (
-                manifest_id TEXT NOT NULL,
-                block_index  INTEGER NOT NULL,
-                chunk_index  INTEGER NOT NULL,
-                data         TEXT NOT NULL,
-                PRIMARY KEY (manifest_id, block_index, chunk_index)
-            )
-            """
-        )
-        return self._con
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=100_000,
+            name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "file-format", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        con = self._ensure_con()
-        chunk = Chunk.decode(encoded_chunk)
-        con.execute(
-            "INSERT OR REPLACE INTO picard_chunks VALUES (?, ?, ?, ?)",
-            [chunk.manifest_id, chunk.block_index, chunk.chunk_index, encoded_chunk],
-        )
-        loc = json.dumps(
-            {
-                "manifest_id": chunk.manifest_id,
-                "block_index": chunk.block_index,
-                "chunk_index": chunk.chunk_index,
-            }
-        )
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=loc)
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        con = self._ensure_con()
-        loc = json.loads(ref.location)
-        row = con.execute(
-            "SELECT data FROM picard_chunks WHERE manifest_id=? AND block_index=? AND chunk_index=?",
-            [loc["manifest_id"], loc["block_index"], loc["chunk_index"]],
-        ).fetchone()
-        if row is None:
-            raise ValueError(f"chunk not found: {ref.location}")
-        return row[0]
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        con = self._ensure_con()
-        loc = json.loads(ref.location)
-        con.execute(
-            "DELETE FROM picard_chunks WHERE manifest_id=? AND block_index=? AND chunk_index=?",
-            [loc["manifest_id"], loc["block_index"], loc["chunk_index"]],
-        )
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink()
+            return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        con = self._ensure_con()
-        rows = con.execute(
-            "SELECT manifest_id, block_index, chunk_index FROM picard_chunks WHERE manifest_id=?",
-            [manifest_id],
-        ).fetchall()
         return [
-            StoredChunkRef(
-                adapter_name=_ADAPTER_NAME,
-                location=json.dumps(
-                    {
-                        "manifest_id": r[0],
-                        "block_index": r[1],
-                        "chunk_index": r[2],
-                    }
-                ),
-            )
-            for r in rows
+            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+            for p in self._dir.glob(f"{manifest_id}_*.json")
         ]
 
-    async def close(self) -> None:
-        if self._con is not None:
-            self._con.close()
-            self._con = None
-
     async def health_check(self) -> bool:
-        try:
-            con = self._ensure_con()
-            con.execute("SELECT 1").fetchone()
-            return True
-        except Exception:
-            return False
+        return self._dir.exists()

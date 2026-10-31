@@ -1,10 +1,10 @@
 """
-5g-nas-pco-note adapter -- stores chunks in 5G NAS PCO information element.
+5g-nas-pco-note adapter -- stores chunks as 5g nas pco note.
 
 No external dependencies. Stores a JSON stub file locally.
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
+import asyncio, json, uuid
 from pathlib import Path
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
@@ -13,7 +13,7 @@ _NAME = "5g-nas-pco-note"
 
 
 class 5gNasPcoNoteAdapter(Adapter):
-    """Store chunks as 5G NAS PCO information element."""
+    """Store chunks as 5g nas pco note."""
 
     def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
         if not storage_dir:
@@ -26,7 +26,7 @@ class 5gNasPcoNoteAdapter(Adapter):
         return AdapterProfile(
             name=_NAME, max_chunk_bytes=self._max, persistent=True,
             ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "telecom", "format": "json"},
+            tags={"substrate": "file-format", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
@@ -58,10 +58,9 @@ class 5gNasPcoNoteAdapter(Adapter):
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-            for f in self._dir.glob("*.json")
-            if manifest_id in f.stem
+            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+            for p in self._dir.glob(f"{manifest_id}_*.json")
         ]
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        return self._dir.exists()

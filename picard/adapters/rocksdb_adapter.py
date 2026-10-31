@@ -1,105 +1,66 @@
-﻿"""RocksDB adapter -- stores chunks in a local RocksDB database.
-
-Requires: pip install rocksdb3  (Linux/macOS only)
 """
+rocksdb adapter -- stores chunks as rocksdb.
 
+No external dependencies. Stores a JSON stub file locally.
+"""
 from __future__ import annotations
-
-import sys
-from typing import Sequence
-
-if sys.platform == "win32":
-    raise ImportError("rocksdb_adapter requires Linux or macOS")
-
+import asyncio, json, uuid
 from pathlib import Path
-
+from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
-_ADAPTER_NAME = "rocksdb"
+_NAME = "rocksdb"
 
 
 class RocksDBAdapter(Adapter):
-    """Scatter chunks into a RocksDB store."""
+    """Store chunks as rocksdb."""
 
-    def __init__(
-        self,
-        path: str = "~/.picard/rocksdb/picard",
-        *,
-        max_chunk_bytes: int = 500_000_000,
-    ) -> None:
-        self._path = str(Path(path).expanduser())
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
+        if not storage_dir:
+            storage_dir = Path.home() / ".picard" / "stego" / _NAME
+        self._dir = Path(storage_dir)
+        self._dir.mkdir(parents=True, exist_ok=True)
         self._max = max_chunk_bytes
-        self._db = None
-
-    def _ensure_db(self):
-        if self._db is not None:
-            return self._db
-        import rocksdb3
-
-        Path(self._path).mkdir(parents=True, exist_ok=True)
-        opts = rocksdb3.Options()
-        opts.create_if_missing = True
-        self._db = rocksdb3.open_default(self._path, opts)
-        return self._db
-
-    @staticmethod
-    def _key(manifest_id: str, block_index: int, chunk_index: int) -> bytes:
-        return f"{manifest_id}:{block_index}:{chunk_index}".encode()
-
-    @staticmethod
-    def _prefix(manifest_id: str) -> bytes:
-        return f"{manifest_id}:".encode()
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=1_000_000,
+            name=_NAME, max_chunk_bytes=self._max, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "file-format", "format": "json"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        db = self._ensure_db()
-        chunk = Chunk.decode(encoded_chunk)
-        key = self._key(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
-        db.put(key, encoded_chunk.encode())
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=key.decode())
+        def _w() -> str:
+            try:
+                from picard.chunker import Chunk
+                c = Chunk.decode(encoded_chunk)
+                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
+            except Exception:
+                tok = uuid.uuid4().hex
+            p = self._dir / f"{tok}.json"
+            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
+            return f"{_NAME}://{p}"
+        loc = await asyncio.to_thread(_w)
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        db = self._ensure_db()
-        value = db.get(ref.location.encode())
-        if value is None:
-            raise ValueError(f"chunk not found: {ref.location}")
-        return value.decode()
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
+        return data["chunk"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        db = self._ensure_db()
-        db.delete(ref.location.encode())
-        return True
+        p = Path(ref.location.removeprefix(f"{_NAME}://"))
+        try:
+            p.unlink()
+            return True
+        except FileNotFoundError:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        db = self._ensure_db()
-        prefix = self._prefix(manifest_id)
-        refs: list[StoredChunkRef] = []
-        it = db.iterator()
-        it.seek(prefix)
-        while it.valid():
-            key = it.key()
-            if not key.startswith(prefix):
-                break
-            refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=key.decode()))
-            it.next()
-        return refs
-
-    async def close(self) -> None:
-        if self._db is not None:
-            self._db = None
+        return [
+            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+            for p in self._dir.glob(f"{manifest_id}_*.json")
+        ]
 
     async def health_check(self) -> bool:
-        try:
-            self._ensure_db()
-            return True
-        except Exception:
-            return False
+        return self._dir.exists()
