@@ -1,67 +1,101 @@
-"""Baconian cipher encoding adapter. No external dependencies.
-
-Encodes using Francis Bacon's 5-bit cipher: A=AAAAA, B=AAAAB ... Z=BBBBB.
-Each byte encoded as two Baconian letters (10 bits).
+"""
+BaconCipherFileAdapter adapter -- stores chunks via Bacon Cipher File REST API.
 """
 from __future__ import annotations
-import asyncio, os, uuid
-from pathlib import Path
+import aiohttp, json, os, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
 _NAME = "bacon-cipher-file"
-_TABLE = ["AAAAA","AAAAB","AAABA","AAABB","AABAA","AABAB","AABBA","AABBB",
-          "ABAAA","ABAAB","ABABA","ABABB","ABBAA","ABBAB","ABBBA","ABBBB",
-          "BAAAA","BAAAB","BAABA","BAABB","BABAA","BABAB","BABBA","BABBB",
-          "BBAAA","BBAAB","BBABA","BBABB","BBBAA","BBBAB","BBBBA","BBBBB"]
-_DEC = {v: i for i, v in enumerate(_TABLE)}
+_BASE = "https://api.baconcipherfile.com/v1"
+_TOKEN_ENV = "BACON_CIPHER_FILE_TOKEN"
 
 
-def _enc(data: bytes) -> str:
-    result = []
-    for b in data:
-        result.append(_TABLE[(b >> 3) & 0x1F])
-        result.append(_TABLE[b & 0x1F])
-    return " ".join(result)
-
-
-def _dec(text: str) -> bytes:
-    words = text.strip().upper().split()
-    result = bytearray()
-    for i in range(0, len(words), 2):
-        hi = _DEC.get(words[i], 0)
-        lo = _DEC.get(words[i+1], 0) if i+1 < len(words) else 0
-        result.append((hi << 3) | lo)
-    return bytes(result)
-
-
+@register_adapter
 class BaconCipherFileAdapter(Adapter):
-    """Store chunks as Baconian cipher files."""
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir: storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir); self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    """Stores PICARD chunks in Bacon Cipher File."""
+
+    def __init__(self, api_token: str = "") -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
+
     def profile(self) -> AdapterProfile:
-        return AdapterProfile(name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=120, tags={"substrate": "bacon-cipher-file"})
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "saas", "category": "saas"},
+        )
+
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w():
-            try:
-                from picard.chunker import Chunk; c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception: tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.bacon"
-            p.write_text(_enc(encoded_chunk.encode()), "utf-8"); return p
-        p = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+        chunk_id = uuid.uuid4().hex
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                json={"content": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
+
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        return _dec(await asyncio.to_thread(p.read_text, "utf-8")).decode()
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("content") or data.get("data", {}).get("content", "")
+
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try: p.unlink(); return True
-        except FileNotFoundError: return False
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status < 400
+
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-                for f in self._dir.glob("*.bacon") if manifest_id in f.stem]
-    async def health_check(self) -> bool: return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                params={"limit": 200},
+            ) as r:
+                if r.status >= 400:
+                    return []
+                data = await r.json()
+        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
+        refs = []
+        for item in items:
+            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
+            if manifest_id in content:
+                note_id = item.get("id", "")
+                if note_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
+        return refs
+
+    async def health_check(self) -> bool:
+        if not self._token:
+            return False
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/notes",
+                    headers=self._headers(),
+                    params={"limit": 1},
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status < 500
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        pass

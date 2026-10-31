@@ -1,85 +1,101 @@
 """
-threemf-metadata adapter -- stores chunks in 3MF extension metadata.
-
-3MF is a ZIP-based XML format. Pure stdlib.
+ThreemfMetadataAdapter adapter -- stores chunks via Threemf Metadata REST API.
 """
 from __future__ import annotations
-import asyncio, io, os, uuid, xml.etree.ElementTree as ET, zipfile
-from pathlib import Path
+import aiohttp, json, os, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
 _NAME = "threemf-metadata"
-_NS = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
-_NS_PICARD = "http://picard.dev/3mf/2024"
+_BASE = "https://api.threemfmetadata.com/v1"
+_TOKEN_ENV = "THREEMF_METADATA_TOKEN"
 
 
+@register_adapter
 class ThreemfMetadataAdapter(Adapter):
-    """Store chunks in 3MF archive metadata."""
+    """Stores PICARD chunks in Threemf Metadata."""
 
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 1_048_576) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    def __init__(self, api_token: str = "") -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=120,
-            tags={"substrate": "file-metadata", "format": "3mf"},
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "saas", "category": "saas"},
         )
 
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> Path:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            ET.register_namespace("", _NS)
-            ET.register_namespace("p", _NS_PICARD)
-            root = ET.Element(f"{{{_NS}}}model", unit="millimeter")
-            meta_chunk = ET.SubElement(root, f"{{{_NS_PICARD}}}chunk")
-            meta_chunk.text = encoded_chunk
-            meta_tok = ET.SubElement(root, f"{{{_NS_PICARD}}}token")
-            meta_tok.text = tok
-            buf = io.StringIO()
-            ET.ElementTree(root).write(buf, encoding="unicode", xml_declaration=True)
-            model_xml = buf.getvalue()
-            p = self._dir / f"{tok}.3mf"
-            with zipfile.ZipFile(str(p), "w") as zf:
-                zf.writestr("3D/3dmodel.model", model_xml)
-            return p
-        p = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+        chunk_id = uuid.uuid4().hex
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                json={"content": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        with zipfile.ZipFile(str(p), "r") as zf:
-            model_xml = zf.read("3D/3dmodel.model").decode("utf-8")
-        root = ET.fromstring(model_xml)
-        for el in root:
-            if "chunk" in el.tag:
-                return el.text or ""
-        raise ValueError(f"no chunk element in {p}")
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("content") or data.get("data", {}).get("content", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink()
-            return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-            for f in self._dir.glob("*.3mf")
-            if manifest_id in f.stem
-        ]
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                params={"limit": 200},
+            ) as r:
+                if r.status >= 400:
+                    return []
+                data = await r.json()
+        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
+        refs = []
+        for item in items:
+            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
+            if manifest_id in content:
+                note_id = item.get("id", "")
+                if note_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        if not self._token:
+            return False
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/notes",
+                    headers=self._headers(),
+                    params={"limit": 1},
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status < 500
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        pass

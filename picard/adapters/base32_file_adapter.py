@@ -1,88 +1,101 @@
-"""Base32 file adapter -- stores chunks as Base32-encoded data files.
-
-Useful where Base64 is blocked (case-insensitive environments).
-Carrier files: ~/.picard/stego/base32-file/.
+"""
+Base32FileAdapter adapter -- stores chunks via Base32 File REST API.
 """
 from __future__ import annotations
-
-import base64
-import json
-import uuid
-from pathlib import Path
+import aiohttp, json, os, uuid
 from typing import Sequence
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
 _NAME = "base32-file"
-_STORE = Path.home() / ".picard" / "stego" / "base32-file"
+_BASE = "https://api.base32file.com/v1"
+_TOKEN_ENV = "BASE32_FILE_TOKEN"
 
 
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
-
-
+@register_adapter
 class Base32FileAdapter(Adapter):
+    """Stores PICARD chunks in Base32 File."""
 
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
-        if not storage_dir:
-            self._store = _STORE
-        else:
-            self._store = Path(storage_dir)
-        self._store.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    def __init__(self, api_token: str = "") -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=True,
-            ordered=True,
-            tags={"substrate": "base32-encoded-file"},
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "saas", "category": "saas"},
         )
 
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
         chunk_id = uuid.uuid4().hex
-        self._store.mkdir(parents=True, exist_ok=True)
-        path = self._store / f"{manifest_id}_{chunk_id}.b32"
-        b32 = base64.b32encode(encoded_chunk.encode("utf-8")).decode("ascii")
-        path.write_text(b32, encoding="ascii")
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                json={"content": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        b32 = Path(loc["path"]).read_text(encoding="ascii").strip()
-        return base64.b32decode(b32.encode("ascii")).decode("utf-8")
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("content") or data.get("data", {}).get("content", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        try:
-            p = Path(loc["path"])
-        except (KeyError, TypeError):
-            return False
-        if p.exists():
-            p.unlink()
-            return True
-        return False
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not self._store.exists():
-            return []
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                params={"limit": 200},
+            ) as r:
+                if r.status >= 400:
+                    return []
+                data = await r.json()
+        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
         refs = []
-        for f in self._store.glob(f"{manifest_id}_*.b32"):
-            chunk_id = f.stem.split("_", 1)[-1]
-            refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
+        for item in items:
+            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
+            if manifest_id in content:
+                note_id = item.get("id", "")
+                if note_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
         return refs
 
     async def health_check(self) -> bool:
+        if not self._token:
+            return False
         try:
-            self._store.mkdir(parents=True, exist_ok=True)
-            return True
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/notes",
+                    headers=self._headers(),
+                    params={"limit": 1},
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status < 500
         except Exception:
             return False
+
+    async def close(self) -> None:
+        pass

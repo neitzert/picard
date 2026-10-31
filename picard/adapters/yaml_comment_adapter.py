@@ -1,77 +1,105 @@
-"""YAML comment adapter -- stores chunks as YAML line comments.
-
-Carrier files live in ~/.picard/stego/yaml-comment/.
+"""
+yaml-comment adapter -- stores chunks in Yaml via REST API.
 """
 from __future__ import annotations
-
-import json
-import uuid
-from pathlib import Path
+import json, os
 from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "yaml-comment"
-_STORE = Path.home() / ".picard" / "stego" / "yaml-comment"
-
-
-def _manifest_id_from_chunk(encoded_chunk: str) -> str:
-    try:
-        parts = encoded_chunk.split(":")
-        if parts[0] == "PCHK" and len(parts) >= 3:
-            return parts[2]
-    except Exception:
-        pass
-    return ""
+_TOKEN_ENV = "YAML_COMMENT_API_TOKEN"
+_BASE_DEFAULT = "https://api.yaml.com/v1"
 
 
 class YamlCommentAdapter(Adapter):
+    """Store chunks in Yaml via REST API."""
+
+    def __init__(self, api_token: str = "", base_url: str = "", *, max_chunk_bytes: int = 65_536) -> None:
+        self._token = api_token or os.environ.get(_TOKEN_ENV, "")
+        base_env = _TOKEN_ENV.replace("_API_TOKEN", "_BASE_URL")
+        self._base = (base_url or os.environ.get(base_env, "") or _BASE_DEFAULT).rstrip("/")
+        self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
-            max_chunk_bytes=65536,
+            max_chunk_bytes=self._max,
             persistent=True,
-            ordered=True,
-            tags={"substrate": "yaml-comment"},
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={'substrate': 'yaml-comment'},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        manifest_id = _manifest_id_from_chunk(encoded_chunk)
-        chunk_id = uuid.uuid4().hex
-        _STORE.mkdir(parents=True, exist_ok=True)
-        path = _STORE / f"{manifest_id}_{chunk_id}.yaml"
-        path.write_text(f"# picard\n# {encoded_chunk}\ndata: ~\n", encoding="utf-8")
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
+        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                self._base + "/notes",
+                headers=headers,
+                json={"content": encoded_chunk},
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        item_id = data.get("id") or data.get("ID") or data.get("uid") or data.get("name")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        for line in Path(loc["path"]).read_text(encoding="utf-8").splitlines():
-            stripped = line.lstrip("# ")
-            if stripped.startswith("PCHK:"):
-                return stripped
-        raise KeyError("chunk not found in yaml comment")
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        return data.get("content") or data.get("body") or data.get("note") or ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        p = Path(loc["path"])
-        if p.exists():
-            p.unlink()
-            return True
-        return False
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.delete(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                return resp.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not _STORE.exists():
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    if resp.status >= 400:
+                        return []
+                    items = await resp.json()
+        except Exception:
+            return []
+        if isinstance(items, dict):
+            items = items.get("items") or items.get("data") or items.get("results") or []
+        if not isinstance(items, list):
             return []
         refs = []
-        for f in _STORE.glob(f"{manifest_id}_*.yaml"):
-            chunk_id = f.stem.split("_", 1)[-1]
-            refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
+        for item in items:
+            content = item.get("content") or item.get("body") or item.get("note") or ""
+            if manifest_id in str(content):
+                item_id = item.get("id") or item.get("ID")
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)})))
         return refs
 
     async def health_check(self) -> bool:
+        headers = {"Authorization": f"Bearer {self._token}"}
         try:
-            _STORE.mkdir(parents=True, exist_ok=True)
-            return True
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    return resp.status < 500
         except Exception:
             return False
+
+    async def close(self) -> None:
+        pass

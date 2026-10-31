@@ -1,84 +1,101 @@
 """
-vrml-def adapter -- stores chunks as VRML97 # comment.
-
-No external dependencies.
+VrmlDefAdapter adapter -- stores chunks via Vrml Def REST API.
 """
 from __future__ import annotations
-import asyncio, os, uuid
-from pathlib import Path
+import aiohttp, json, os, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
-_NAME = 'vrml-def'
-_EXT = 'wrl'
-_PREFIX = '# PICARD:'
-_SUFFIX = ''
+_NAME = "vrml-def"
+_BASE = "https://api.vrmldef.com/v1"
+_TOKEN_ENV = "VRML_DEF_TOKEN"
 
 
+@register_adapter
 class VrmlDefAdapter(Adapter):
-    """Store chunks as VRML97 # comment."""
+    """Stores PICARD chunks in Vrml Def."""
 
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 1_048_576) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
-        self._max = max_chunk_bytes
+    def __init__(self, api_token: str = "") -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=120,
-            tags={"substrate": "file-comment", "format": _EXT},
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "saas", "category": "saas"},
         )
 
-    async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> Path:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.{_EXT}"
-            line = _PREFIX + tok + ":" + encoded_chunk + _SUFFIX
-            p.write_text(line + "\n", "utf-8")
-            return p
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
 
-        p = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{p}")
+    async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
+        chunk_id = uuid.uuid4().hex
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                json={"content": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        text = await asyncio.to_thread(p.read_text, "utf-8")
-        for line in text.splitlines():
-            if _PREFIX not in line:
-                continue
-            after = line[line.index(_PREFIX) + len(_PREFIX):]
-            if _SUFFIX and _SUFFIX in after:
-                after = after[: after.index(_SUFFIX)]
-            after = after.strip()
-            if ":" in after:
-                return after[after.index(":") + 1:]
-        raise ValueError(f"no picard marker in {p}")
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("content") or data.get("data", {}).get("content", "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink()
-            return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/notes/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-            for f in self._dir.glob(f"*.{_EXT}")
-            if manifest_id in f.stem
-        ]
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/notes",
+                headers=self._headers(),
+                params={"limit": 200},
+            ) as r:
+                if r.status >= 400:
+                    return []
+                data = await r.json()
+        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
+        refs = []
+        for item in items:
+            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
+            if manifest_id in content:
+                note_id = item.get("id", "")
+                if note_id:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        if not self._token:
+            return False
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/notes",
+                    headers=self._headers(),
+                    params={"limit": 1},
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status < 500
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        pass

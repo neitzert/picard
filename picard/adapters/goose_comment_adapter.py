@@ -1,67 +1,105 @@
 """
-goose-comment adapter -- stores chunks in goose database migration comment.
-
-No external dependencies. Stores a JSON stub file locally.
+goose-comment adapter -- stores chunks in Goose via REST API.
 """
 from __future__ import annotations
-import asyncio, json, os, uuid
-from pathlib import Path
+import json, os
 from typing import Sequence
+
+import aiohttp
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "goose-comment"
+_TOKEN_ENV = "GOOSE_COMMENT_API_TOKEN"
+_BASE_DEFAULT = "https://api.goose.com/v1"
 
 
 class GooseCommentAdapter(Adapter):
-    """Store chunks as goose database migration comment."""
+    """Store chunks in Goose via REST API."""
 
-    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65_536) -> None:
-        if not storage_dir:
-            storage_dir = Path.home() / ".picard" / "stego" / _NAME
-        self._dir = Path(storage_dir)
-        self._dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, api_token: str = "", base_url: str = "", *, max_chunk_bytes: int = 65_536) -> None:
+        self._token = api_token or os.environ.get(_TOKEN_ENV, "")
+        base_env = _TOKEN_ENV.replace("_API_TOKEN", "_BASE_URL")
+        self._base = (base_url or os.environ.get(base_env, "") or _BASE_DEFAULT).rstrip("/")
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME, max_chunk_bytes=self._max, persistent=True,
-            ordered=False, rate_limit_per_min=60,
-            tags={"substrate": "migration", "format": "json"},
+            name=_NAME,
+            max_chunk_bytes=self._max,
+            persistent=True,
+            ordered=False,
+            rate_limit_per_min=30,
+            tags={'substrate': 'migration', 'format': 'json'},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _w() -> str:
-            try:
-                from picard.chunker import Chunk
-                c = Chunk.decode(encoded_chunk)
-                tok = f"{c.manifest_id}_{c.block_index}_{c.chunk_index}"
-            except Exception:
-                tok = uuid.uuid4().hex
-            p = self._dir / f"{tok}.json"
-            p.write_text(json.dumps({"chunk": encoded_chunk, "token": tok}), "utf-8")
-            return f"{_NAME}://{p}"
-        loc = await asyncio.to_thread(_w)
-        return StoredChunkRef(adapter_name=_NAME, location=loc)
+        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                self._base + "/notes",
+                headers=headers,
+                json={"content": encoded_chunk},
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        item_id = data.get("id") or data.get("ID") or data.get("uid") or data.get("name")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        data = json.loads(await asyncio.to_thread(p.read_text, "utf-8"))
-        return data["chunk"]
+        loc = json.loads(ref.location)
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.get(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                resp.raise_for_status()
+                data = await resp.json()
+        return data.get("content") or data.get("body") or data.get("note") or ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        p = Path(ref.location.removeprefix(f"{_NAME}://"))
-        try:
-            p.unlink()
-            return True
-        except FileNotFoundError:
-            return False
+        loc = json.loads(ref.location)
+        item_id = loc["id"]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        async with aiohttp.ClientSession() as session:
+            async with session.delete(
+                f"{self._base}/notes/{item_id}",
+                headers=headers,
+            ) as resp:
+                return resp.status < 400
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_NAME, location=f"{_NAME}://{f}")
-            for f in self._dir.glob("*.json")
-            if manifest_id in f.stem
-        ]
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    if resp.status >= 400:
+                        return []
+                    items = await resp.json()
+        except Exception:
+            return []
+        if isinstance(items, dict):
+            items = items.get("items") or items.get("data") or items.get("results") or []
+        if not isinstance(items, list):
+            return []
+        refs = []
+        for item in items:
+            content = item.get("content") or item.get("body") or item.get("note") or ""
+            if manifest_id in str(content):
+                item_id = item.get("id") or item.get("ID")
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)})))
+        return refs
 
     async def health_check(self) -> bool:
-        return self._dir.is_dir() and os.access(self._dir, os.W_OK)
+        headers = {"Authorization": f"Bearer {self._token}"}
+        try:
+            async with aiohttp.ClientSession() as session:
+                async with session.get(self._base + "/notes", headers=headers) as resp:
+                    return resp.status < 500
+        except Exception:
+            return False
+
+    async def close(self) -> None:
+        pass
