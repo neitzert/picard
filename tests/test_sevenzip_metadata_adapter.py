@@ -1,7 +1,7 @@
 """Tests for 7z-metadata adapter."""
 from __future__ import annotations
 import pytest
-from picard.adapters.7z_metadata_adapter import SevenZipMetadataAdapter
+from picard.adapters.sevenzip_metadata_adapter import SevenZipMetadataAdapter
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk
