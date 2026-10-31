@@ -50,7 +50,16 @@ class TestDiasporaPostAdapter:
         assert ref in refs
 
     async def test_health_check(self):
+        from unittest.mock import AsyncMock, MagicMock
         a = _adapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        mock_session = AsyncMock()
+        mock_session.closed = False
+        mock_session.get = MagicMock(return_value=resp)
+        a._session = mock_session
         assert await a.health_check() is True
 
     async def test_read_missing(self):

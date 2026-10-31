@@ -42,7 +42,17 @@ class TestEtsyListingDescAdapter:
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        assert await EtsyListingDescAdapter().health_check() is True
+        from unittest.mock import AsyncMock, MagicMock
+        a = EtsyListingDescAdapter()
+        resp = AsyncMock()
+        resp.__aenter__ = AsyncMock(return_value=resp)
+        resp.__aexit__ = AsyncMock(return_value=False)
+        resp.status = 200
+        mock_session = AsyncMock()
+        mock_session.closed = False
+        mock_session.get = MagicMock(return_value=resp)
+        a._session = mock_session
+        assert await a.health_check() is True
 
     @LIVE
     async def test_live_roundtrip(self):

@@ -42,7 +42,7 @@ class TestEbayListingDescAdapter:
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = EbayListingDescAdapter(app_id="app", user_token="tok")
+        a = EbayListingDescAdapter(oauth_token="tok")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)

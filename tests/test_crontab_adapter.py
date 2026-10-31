@@ -152,14 +152,16 @@ class TestCrontabAdapter:
         assert refs == []
 
     async def test_health_check_ok(self):
+        from unittest.mock import patch
         a = _make_adapter()
-        a._run_crontab = AsyncMock(return_value="# existing crontab")
-        assert await a.health_check() is True
+        with patch("shutil.which", return_value="/usr/bin/crontab"):
+            assert await a.health_check() is True
 
     async def test_health_check_fail(self):
+        from unittest.mock import patch
         a = _make_adapter()
-        a._run_crontab = AsyncMock(side_effect=RuntimeError("no crontab"))
-        assert await a.health_check() is False
+        with patch("shutil.which", return_value=None):
+            assert await a.health_check() is False
 
     async def test_capacity(self):
         a = _make_adapter()
