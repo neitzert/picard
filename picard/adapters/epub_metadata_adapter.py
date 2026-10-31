@@ -1,27 +1,36 @@
-"""EPUB metadata adapter -- stores chunks in <dc:description> of an EPUB OPF.
+"""EPUB OPF metadata adapter -- stores chunks in EPUB3 package metadata.
 
-Each write_chunk creates a minimal valid EPUB (zip with mimetype, container.xml,
-and content.opf) where the encoded chunk is stored in <dc:description>.
-
-No external dependencies -- stdlib only (zipfile, uuid, os, tempfile).
+Creates a minimal EPUB ZIP file with the chunk encoded in the dc:description
+field of the OPF package document.
+Carrier files: ~/.picard/stego/epub-metadata/.
 """
 from __future__ import annotations
 
-import asyncio
 import json
-import os
-import tempfile
 import uuid
 import zipfile
+from io import BytesIO
+from pathlib import Path
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "epub_metadata"
+_NAME = "epub-metadata"
+_STORE = Path.home() / ".picard" / "stego" / "epub-metadata"
 
-_MIMETYPE = "application/epub+zip"
-_CONTAINER_XML = """\
-<?xml version="1.0" encoding="UTF-8"?>
+_OPF_TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:title>picard</dc:title>
+    <dc:identifier id="uid">{chunk_id}</dc:identifier>
+    <dc:description>{chunk}</dc:description>
+  </metadata>
+  <manifest/>
+  <spine/>
+</package>
+"""
+
+_CONTAINER_XML = """<?xml version="1.0" encoding="utf-8"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
   <rootfiles>
     <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
@@ -30,111 +39,70 @@ _CONTAINER_XML = """\
 """
 
 
-def _make_opf(description: str) -> str:
-    safe = description.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    return f"""\
-<?xml version="1.0" encoding="UTF-8"?>
-<package version="3.0" xmlns="http://www.idpf.org/2007/opf"
-         unique-identifier="uid">
-  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:identifier id="uid">picard-{uuid.uuid4().hex[:8]}</dc:identifier>
-    <dc:title>PICARD chunk</dc:title>
-    <dc:description>{safe}</dc:description>
-    <meta property="dcterms:modified">2024-01-01T00:00:00Z</meta>
-  </metadata>
-  <manifest>
-    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
-  </manifest>
-  <spine toc="ncx"/>
-</package>
-"""
-
-
-def _parse_opf(raw: str) -> str:
-    import xml.etree.ElementTree as ET
-    root = ET.fromstring(raw)
-    ns = {"dc": "http://purl.org/dc/elements/1.1/"}
-    el = root.find(".//{http://purl.org/dc/elements/1.1/}description")
-    if el is None or not el.text:
-        raise KeyError("no dc:description in OPF")
-    return el.text
+def _manifest_id_from_chunk(encoded_chunk: str) -> str:
+    try:
+        parts = encoded_chunk.split(":")
+        if parts[0] == "PCHK" and len(parts) >= 3:
+            return parts[2]
+    except Exception:
+        pass
+    return ""
 
 
 class EpubMetadataAdapter(Adapter):
-    """Scatter chunks in EPUB dc:description metadata."""
-
-    def __init__(self, *, store_dir: str | None = None) -> None:
-        self._dir = store_dir or tempfile.mkdtemp(prefix="picard_epub_")
-        self._reg: dict[str, tuple[str, str]] = {}
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
-            max_chunk_bytes=32768,
+            max_chunk_bytes=65536,
             persistent=True,
-            ordered=False,
-            tags={"requires": "stdlib", "substrate": "epub-dc-description"},
+            ordered=True,
+            tags={"substrate": "epub-opf-dc-description"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            token = uuid.uuid4().hex
-            path = os.path.join(self._dir, f"{token}.epub")
-            with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as zf:
-                # mimetype MUST be first and uncompressed
-                zf.writestr("mimetype", _MIMETYPE)
-                zf.writestr("META-INF/container.xml", _CONTAINER_XML)
-                zf.writestr("OEBPS/content.opf", _make_opf(encoded_chunk))
-            return token, path
-
-        token, path = await asyncio.to_thread(_write)
-        self._reg[token] = (path, encoded_chunk)
-        return StoredChunkRef(
-            adapter_name=_NAME,
-            location=json.dumps({"token": token, "path": path}),
-        )
+        manifest_id = _manifest_id_from_chunk(encoded_chunk)
+        chunk_id = uuid.uuid4().hex
+        _STORE.mkdir(parents=True, exist_ok=True)
+        path = _STORE / f"{manifest_id}_{chunk_id}.epub"
+        buf = BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("mimetype", "application/epub+zip")
+            zf.writestr("META-INF/container.xml", _CONTAINER_XML)
+            zf.writestr("OEBPS/content.opf", _OPF_TEMPLATE.format(chunk=encoded_chunk, chunk_id=chunk_id))
+        path.write_bytes(buf.getvalue())
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
+        import re
         loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token][1]
-
-        def _read():
-            with zipfile.ZipFile(loc["path"], "r") as zf:
-                opf = zf.read("OEBPS/content.opf").decode("utf-8")
-            return _parse_opf(opf)
-
-        return await asyncio.to_thread(_read)
+        with zipfile.ZipFile(loc["path"], "r") as zf:
+            opf = zf.read("OEBPS/content.opf").decode("utf-8")
+        m = re.search(r"<dc:description>(.*?)</dc:description>", opf, re.DOTALL)
+        if m:
+            return m.group(1)
+        raise KeyError("chunk not found in epub metadata")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        token = loc["token"]
-        entry = self._reg.pop(token, None)
-        path = entry[0] if entry else loc.get("path")
-        if path and os.path.exists(path):
-            os.unlink(path)
-        return True
+        p = Path(loc["path"])
+        if p.exists():
+            p.unlink()
+            return True
+        return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
-
+        if not _STORE.exists():
+            return []
         refs = []
-        for token, (path, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(
-                        StoredChunkRef(
-                            adapter_name=_NAME,
-                            location=json.dumps({"token": token, "path": path}),
-                        )
-                    )
-            except Exception:
-                continue
+        for f in _STORE.glob(f"{manifest_id}_*.epub"):
+            chunk_id = f.stem.split("_", 1)[-1]
+            refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
         return refs
 
     async def health_check(self) -> bool:
-        return True
-
-    async def close(self) -> None:
-        pass
+        try:
+            _STORE.mkdir(parents=True, exist_ok=True)
+            return True
+        except Exception:
+            return False
