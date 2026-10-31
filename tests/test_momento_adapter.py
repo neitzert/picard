@@ -45,10 +45,6 @@ class TestMomentoAdapter:
         enc = _encoded("mtest", 0, 0)
 
         mock_client = MagicMock()
-        mock_set_resp = MagicMock(spec=["__class__"])
-        mock_get_miss = MagicMock()
-        mock_get_hit = MagicMock()
-        mock_get_hit.value_string = enc
 
         with (
             patch("momento.CacheClient", return_value=mock_client),
@@ -57,14 +53,8 @@ class TestMomentoAdapter:
         ):
             from momento.responses import CacheGet, CacheSet
 
-            type(mock_set_resp).__class__ = type(CacheSet.Success)
-            mock_client.set.return_value = CacheSet.Success("mtest:b0:c0")
-            mock_client.get.side_effect = [
-                CacheGet.Miss(),  # index lookup during write
-                CacheGet.Hit.__new__(CacheGet.Hit),  # read_chunk call
-            ]
-            index_hit = CacheGet.Hit.__new__(CacheGet.Hit)
-            index_hit.value_string = enc
+            mock_client.set.return_value = CacheSet.Success.__new__(CacheSet.Success)
+            index_hit = CacheGet.Hit(value_bytes=enc.encode())
             mock_client.get.side_effect = [CacheGet.Miss(), index_hit]
 
             a._client = mock_client
