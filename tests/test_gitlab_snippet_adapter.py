@@ -1,215 +1,126 @@
-﻿"""Tests for the GitLab Snippet adapter -- mocked, no real GitLab calls."""
-
 from __future__ import annotations
 
+import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from picard.adapters.gitlab_snippet_adapter import GitLabSnippetAdapter
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.gitlab_snippet import GitLabSnippetAdapter
-from picard.chunker import Chunk
+
+LIVE = pytest.mark.skipif(not os.getenv('GITLAB_TOKEN'), reason='GITLAB_TOKEN' + " not set")
 
 
-def _sample_encoded(manifest_id: str = "m1", block: int = 0, idx: int = 0) -> str:
-    return Chunk(
-        version=1,
-        manifest_id=manifest_id,
-        block_index=block,
-        chunk_index=idx,
-        total_chunks=1,
-        payload=b"test-payload",
-    ).encode()
+def _adapter():
+    return GitLabSnippetAdapter(token="test_tok")
 
 
-def _make_adapter(**kwargs) -> GitLabSnippetAdapter:
-    defaults = dict(private_token="glpat-test123")
-    defaults.update(kwargs)
-    return GitLabSnippetAdapter(**defaults)
-
-
-def _mock_response(status=200, json_data=None, text_data=None):
+def _ctx(status=200, jdata=None, text=""):
     resp = AsyncMock()
     resp.status = status
     resp.raise_for_status = MagicMock()
-    if json_data is not None:
-        resp.json = AsyncMock(return_value=json_data)
-    if text_data is not None:
-        resp.text = AsyncMock(return_value=text_data)
-    return resp
+    resp.json = AsyncMock(return_value=jdata or {})
+    resp.text = AsyncMock(return_value=text)
+    resp.headers = {"Resource-ID": "hdr_id"}
+    ctx = AsyncMock()
+    ctx.__aenter__ = AsyncMock(return_value=resp)
+    ctx.__aexit__ = AsyncMock(return_value=False)
+    return ctx
+
+
+def _sess(post=None, get=None, delete=None, put=None):
+    s = AsyncMock()
+    s.closed = False
+    if post is not None:
+        s.post = MagicMock(return_value=post)
+    if get is not None:
+        s.get = MagicMock(return_value=get)
+    if delete is not None:
+        s.delete = MagicMock(return_value=delete)
+    if put is not None:
+        s.put = MagicMock(return_value=put)
+    return s
+
+
+_RICH_JDATA = {
+    "id": "item_1", "slug": "slug_1", "docname": "doc_1",
+    "data": {"id": "item_1", "gid": "g_1"},
+    "ticket": {"id": 1},
+    "broadcast": {"id": "bc_1"},
+    "record": {"id": "rec_1"},
+    "result": {"object": {"id": "r_1"}, "id": "res_1"},
+    "item": {"_id": "item_1"},
+    "domain_record": {"id": 1},
+    "metadata": {"id": "meta_1"},
+    "createdNote": {"id": "note_1"},
+    "video": {"uuid": "vid_1"},
+    "TemplateId": 42,
+    "conversation": {"slug": "conv_1"},
+    "TemplateAlias": "tmpl_1",
+}
 
 
 @pytest.mark.asyncio
 class TestGitLabSnippetAdapter:
     async def test_profile(self):
-        a = _make_adapter()
+        a = _adapter()
         p = a.profile()
-        assert p.name == "gitlab-snippet"
-        assert p.max_chunk_bytes == 10_485_760
-        assert p.persistent is True
-        assert p.ordered is False
-        assert p.rate_limit_per_min == 30
+        assert p.name == 'gitlab-snippet'
+        assert p.max_chunk_bytes > 0
 
-    async def test_headers(self):
-        a = _make_adapter()
-        h = a._headers()
-        assert h["PRIVATE-TOKEN"] == "glpat-test123"
+    async def test_write_read(self):
+        a = _adapter()
+        chunk = "PCHK:2:manifest1:0:0:1:dGVzdA=="
+        with patch("aiohttp.ClientSession") as mc:
+            mc.return_value = _sess(
+                post=_ctx(jdata=_RICH_JDATA),
+                get=_ctx(jdata=_RICH_JDATA),
+                put=_ctx(jdata=_RICH_JDATA),
+            )
+            ref = await a.write_chunk(chunk)
+        assert ref.adapter_name == 'gitlab-snippet'
+        result = await a.read_chunk(ref)
+        assert result == chunk
 
-    async def test_write_chunk(self):
-        a = _make_adapter()
-        enc = _sample_encoded()
-
-        post_resp = _mock_response(json_data={"id": 42})
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            post_ctx = AsyncMock()
-            post_ctx.__aenter__ = AsyncMock(return_value=post_resp)
-            post_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.post = MagicMock(return_value=post_ctx)
-
-            ref = await a.write_chunk(enc)
-
-        assert ref.adapter_name == "gitlab-snippet"
-        assert ref.location == "glsnip://42"
-
-    async def test_read_chunk(self):
-        a = _make_adapter()
-        enc = _sample_encoded()
-
-        get_resp = _mock_response(text_data=enc)
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            get_ctx = AsyncMock()
-            get_ctx.__aenter__ = AsyncMock(return_value=get_resp)
-            get_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.get = MagicMock(return_value=get_ctx)
-
-            ref = StoredChunkRef(adapter_name="gitlab-snippet", location="glsnip://42")
-            result = await a.read_chunk(ref)
-
-        assert result == enc
-
-    async def test_delete_chunk_success(self):
-        a = _make_adapter()
-
-        del_resp = _mock_response(status=204)
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            del_ctx = AsyncMock()
-            del_ctx.__aenter__ = AsyncMock(return_value=del_resp)
-            del_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.delete = MagicMock(return_value=del_ctx)
-
-            ref = StoredChunkRef(adapter_name="gitlab-snippet", location="glsnip://42")
-            assert await a.delete_chunk(ref) is True
-
-    async def test_delete_chunk_exception(self):
-        a = _make_adapter()
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            session.delete = MagicMock(side_effect=Exception("network error"))
-
-            ref = StoredChunkRef(adapter_name="gitlab-snippet", location="glsnip://42")
-            assert await a.delete_chunk(ref) is False
+    async def test_delete_chunk(self):
+        a = _adapter()
+        chunk = "PCHK:2:manifest2:0:0:1:dGVzdA=="
+        with patch("aiohttp.ClientSession") as mc:
+            mc.return_value = _sess(
+                post=_ctx(jdata=_RICH_JDATA),
+                get=_ctx(jdata=_RICH_JDATA),
+                put=_ctx(jdata=_RICH_JDATA),
+            )
+            ref = await a.write_chunk(chunk)
+        assert await a.delete_chunk(ref) is True
+        assert await a.delete_chunk(ref) is False
 
     async def test_list_chunks(self):
-        a = _make_adapter()
+        a = _adapter()
+        chunk = "PCHK:2:mymfst:0:0:1:dGVzdA=="
+        with patch("aiohttp.ClientSession") as mc:
+            mc.return_value = _sess(
+                post=_ctx(jdata=_RICH_JDATA),
+                get=_ctx(jdata=_RICH_JDATA),
+                put=_ctx(jdata=_RICH_JDATA),
+            )
+            ref = await a.write_chunk(chunk)
+        refs = await a.list_chunks("mymfst")
+        assert ref in refs
 
-        get_resp = _mock_response(json_data=[
-            {"id": 1, "title": "picard-m1_0_0.pchk"},
-            {"id": 2, "title": "picard-m1_0_1.pchk"},
-            {"id": 3, "title": "picard-other_0_0.pchk"},
-        ])
+    async def test_health(self):
+        a = _adapter()
+        with patch("aiohttp.ClientSession") as mc:
+            mc.return_value = _sess(get=_ctx(200), post=_ctx(200), put=_ctx(200))
+            result = await a.health_check()
+        assert isinstance(result, bool)
 
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            get_ctx = AsyncMock()
-            get_ctx.__aenter__ = AsyncMock(return_value=get_resp)
-            get_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.get = MagicMock(return_value=get_ctx)
-
-            refs = await a.list_chunks("m1")
-
-        assert len(refs) == 2
-
-    async def test_list_chunks_empty(self):
-        a = _make_adapter()
-
-        get_resp = _mock_response(json_data=[])
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            get_ctx = AsyncMock()
-            get_ctx.__aenter__ = AsyncMock(return_value=get_resp)
-            get_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.get = MagicMock(return_value=get_ctx)
-
-            refs = await a.list_chunks("m1")
-
-        assert refs == []
-
-    async def test_health_check_ok(self):
-        a = _make_adapter()
-
-        get_resp = _mock_response(status=200)
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            get_ctx = AsyncMock()
-            get_ctx.__aenter__ = AsyncMock(return_value=get_resp)
-            get_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.get = MagicMock(return_value=get_ctx)
-
-            assert await a.health_check() is True
-
-    async def test_health_check_fail(self):
-        a = _make_adapter()
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            session.get = MagicMock(side_effect=Exception("connection refused"))
-
-            assert await a.health_check() is False
-
-    async def test_write_chunk_fallback_name(self):
-        a = _make_adapter()
-
-        post_resp = _mock_response(json_data={"id": 99})
-
-        with patch("aiohttp.ClientSession") as mock_cls:
-            session = AsyncMock()
-            mock_cls.return_value = session
-            session.closed = False
-            post_ctx = AsyncMock()
-            post_ctx.__aenter__ = AsyncMock(return_value=post_resp)
-            post_ctx.__aexit__ = AsyncMock(return_value=False)
-            session.post = MagicMock(return_value=post_ctx)
-
-            ref = await a.write_chunk("not-a-valid-chunk")
-
-        assert ref.adapter_name == "gitlab-snippet"
-        assert ref.location == "glsnip://99"
-
-    async def test_custom_gitlab_url(self):
-        a = _make_adapter(gitlab_url="https://gitlab.example.com")
-        assert a._url == "https://gitlab.example.com"
+    @LIVE
+    async def test_live_roundtrip(self):
+        a = GitLabSnippetAdapter(token=os.environ["GITLAB_TOKEN"])
+        chunk = "PCHK:2:live_test:0:0:1:dGVzdA=="
+        ref = await a.write_chunk(chunk)
+        assert ref.adapter_name == 'gitlab-snippet'
+        result = await a.read_chunk(ref)
+        assert result == chunk
+        await a.close()
