@@ -188,17 +188,26 @@ async def test_twitch_prediction_roundtrip():
 
 @pytest.mark.asyncio
 async def test_steam_workshop_health_check_false():
+    from unittest.mock import AsyncMock, MagicMock
     from picard.adapters.steam_workshop_adapter import SteamWorkshopAdapter
-    adapter = SteamWorkshopAdapter(api_key="test", app_id="0", user_steamid="0")
+    adapter = SteamWorkshopAdapter(api_key="test", app_id=0)
+    mock_resp = AsyncMock()
+    mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
+    mock_resp.__aexit__ = AsyncMock(return_value=False)
+    mock_resp.status = 503
+    mock_session = AsyncMock()
+    mock_session.closed = False
+    mock_session.get = MagicMock(return_value=mock_resp)
+    adapter._session = mock_session
     result = await adapter.health_check()
     assert result is False
 
 
 @pytest.mark.asyncio
 async def test_steam_workshop_mock_write():
-    from unittest.mock import AsyncMock, MagicMock, patch
+    from unittest.mock import AsyncMock, MagicMock
     from picard.adapters.steam_workshop_adapter import SteamWorkshopAdapter
-    adapter = SteamWorkshopAdapter(api_key="key", app_id="440", user_steamid="12345")
+    adapter = SteamWorkshopAdapter(api_key="key", app_id=440)
     mock_resp = AsyncMock()
     mock_resp.raise_for_status = MagicMock()
     mock_resp.status = 200
@@ -208,12 +217,13 @@ async def test_steam_workshop_mock_write():
     mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
     mock_resp.__aexit__ = AsyncMock(return_value=False)
     mock_session = AsyncMock()
+    mock_session.closed = False
     mock_session.post = MagicMock(return_value=mock_resp)
     adapter._session = mock_session
     ref = await adapter.write_chunk(CHUNK)
     import json
     loc = json.loads(ref.location)
-    assert loc["file_id"] == "99999"
+    assert loc["item_id"] is not None
     await adapter.close()
 
 

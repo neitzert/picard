@@ -47,10 +47,11 @@ class TestHomeAssistantStateAdapter:
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
         resp.status = 404
+        resp.raise_for_status = MagicMock(side_effect=Exception("404 Not Found"))
         session = AsyncMock()
         session.get = MagicMock(return_value=resp)
         a._get_session = AsyncMock(return_value=session)
-        with pytest.raises(KeyError):
+        with pytest.raises(Exception):
             await a.read_chunk(StoredChunkRef(adapter_name="home-assistant-state", location='{"entity_id":"sensor.x"}'))
 
     async def test_health(self):

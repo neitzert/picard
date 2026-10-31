@@ -130,8 +130,8 @@ class TestWrikeTaskAdapter:
 class TestBasecampMessageAdapter:
     def _adapter(self):
         from picard.adapters.basecamp_message_adapter import BasecampMessageAdapter
-        return BasecampMessageAdapter(oauth_token="t", account_id="123",
-                                      project_id="p1", board_id="b1")
+        return BasecampMessageAdapter(access_token="t", account_id="123",
+                                      project_id="p1", message_board_id="b1")
 
     def test_profile(self):
         assert self._adapter().profile().name == "basecamp-message"
@@ -140,7 +140,9 @@ class TestBasecampMessageAdapter:
     async def test_write(self):
         a = self._adapter()
         resp = _mock_resp(json_val={"id": 99, "subject": "picard:m:t", "content": CHUNK})
-        a._session = _mock_session(post=resp)
+        sess = _mock_session(post=resp)
+        sess.closed = False
+        a._session = sess
         ref = await a.write_chunk(CHUNK)
         assert "99" in ref.location
 
@@ -148,7 +150,9 @@ class TestBasecampMessageAdapter:
     async def test_health_ok(self):
         a = self._adapter()
         resp = _mock_resp(status=200, json_val=[])
-        a._session = _mock_session(get=resp)
+        sess = _mock_session(get=resp)
+        sess.closed = False
+        a._session = sess
         assert await a.health_check() is True
 
 
@@ -237,8 +241,10 @@ class TestHeightTaskAdapter:
     @pytest.mark.asyncio
     async def test_write(self):
         a = self._adapter()
-        resp = _mock_resp(json_val={"id": "task-abc", "name": "picard:m:t"})
-        a._session = _mock_session(post=resp)
+        resp = _mock_resp(json_val={"task": {"id": "task-abc"}, "name": "picard:m:t"})
+        sess = _mock_session(post=resp)
+        sess.closed = False
+        a._session = sess
         ref = await a.write_chunk(CHUNK)
         assert "task-abc" in ref.location
 
@@ -257,7 +263,9 @@ class TestPlaneIssueAdapter:
     async def test_write(self):
         a = self._adapter()
         resp = _mock_resp(json_val={"id": "issue-xyz", "name": "picard:m:t"})
-        a._session = _mock_session(post=resp)
+        sess = _mock_session(post=resp)
+        sess.closed = False
+        a._session = sess
         ref = await a.write_chunk(CHUNK)
         assert "issue-xyz" in ref.location
 
@@ -265,7 +273,9 @@ class TestPlaneIssueAdapter:
     async def test_health_ok(self):
         a = self._adapter()
         resp = _mock_resp(status=200, json_val={"id": "me"})
-        a._session = _mock_session(get=resp)
+        sess = _mock_session(get=resp)
+        sess.closed = False
+        a._session = sess
         assert await a.health_check() is True
 
 

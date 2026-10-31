@@ -335,10 +335,11 @@ async def test_list_chunks_finds_written():
 
 @pytest.mark.asyncio
 async def test_delete_returns_false_when_missing():
+    import json
     from picard.adapters.base32_file_adapter import Base32FileAdapter
     from picard.adapters.base import StoredChunkRef
     a = Base32FileAdapter(_tmp())
-    fake = StoredChunkRef(adapter_name="base32-file", location="base32-file:///nonexistent/path.b32")
+    fake = StoredChunkRef(adapter_name="base32-file", location=json.dumps({"path": "/nonexistent/path.b32", "chunk_id": "fake"}))
     assert await a.delete_chunk(fake) is False
 
 

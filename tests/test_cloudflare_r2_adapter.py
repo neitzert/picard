@@ -17,8 +17,8 @@ def test_import():
     pytest.importorskip("boto3")
     from picard.adapters.cloudflare_r2_adapter import CloudflareR2Adapter
     p = CloudflareR2Adapter(
-        access_key="k",
-        secret_key="s",
+        access_key_id="k",
+        secret_access_key="s",
         account_id="a",
         bucket="b",
     ).profile()

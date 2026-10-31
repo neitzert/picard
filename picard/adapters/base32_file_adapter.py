@@ -29,6 +29,14 @@ def _manifest_id_from_chunk(encoded_chunk: str) -> str:
 
 class Base32FileAdapter(Adapter):
 
+    def __init__(self, storage_dir: str | Path = "", *, max_chunk_bytes: int = 65536) -> None:
+        if not storage_dir:
+            self._store = _STORE
+        else:
+            self._store = Path(storage_dir)
+        self._store.mkdir(parents=True, exist_ok=True)
+        self._max = max_chunk_bytes
+
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
@@ -41,8 +49,8 @@ class Base32FileAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         manifest_id = _manifest_id_from_chunk(encoded_chunk)
         chunk_id = uuid.uuid4().hex
-        _STORE.mkdir(parents=True, exist_ok=True)
-        path = _STORE / f"{manifest_id}_{chunk_id}.b32"
+        self._store.mkdir(parents=True, exist_ok=True)
+        path = self._store / f"{manifest_id}_{chunk_id}.b32"
         b32 = base64.b32encode(encoded_chunk.encode("utf-8")).decode("ascii")
         path.write_text(b32, encoding="ascii")
         return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(path), "chunk_id": chunk_id}))
@@ -54,24 +62,27 @@ class Base32FileAdapter(Adapter):
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        p = Path(loc["path"])
+        try:
+            p = Path(loc["path"])
+        except (KeyError, TypeError):
+            return False
         if p.exists():
             p.unlink()
             return True
         return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        if not _STORE.exists():
+        if not self._store.exists():
             return []
         refs = []
-        for f in _STORE.glob(f"{manifest_id}_*.b32"):
+        for f in self._store.glob(f"{manifest_id}_*.b32"):
             chunk_id = f.stem.split("_", 1)[-1]
             refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"path": str(f), "chunk_id": chunk_id})))
         return refs
 
     async def health_check(self) -> bool:
         try:
-            _STORE.mkdir(parents=True, exist_ok=True)
+            self._store.mkdir(parents=True, exist_ok=True)
             return True
         except Exception:
             return False
