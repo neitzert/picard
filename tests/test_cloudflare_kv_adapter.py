@@ -6,7 +6,7 @@ import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.cloudflare_kv_adapter import CloudflareKvAdapter
+from picard.adapters.cloudflare_kv_adapter import CloudflareKVAdapter
 
 LIVE = pytest.mark.skipif(not os.getenv("CF_API_TOKEN"), reason="CF_API_TOKEN not set")
 
@@ -17,13 +17,13 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
-class TestCloudflareKvAdapter:
+class TestCloudflareKVAdapter:
     async def test_profile(self):
-        p = CloudflareKvAdapter(api_token="t", account_id="a", namespace_id="n").profile()
+        p = CloudflareKVAdapter(api_token="t", account_id="a", namespace_id="n").profile()
         assert p.name == "cloudflare-kv"
 
     async def test_write_read(self):
-        a = CloudflareKvAdapter(api_token="t", account_id="a", namespace_id="n")
+        a = CloudflareKVAdapter(api_token="t", account_id="a", namespace_id="n")
         enc = _enc()
         write_resp = AsyncMock()
         write_resp.__aenter__ = AsyncMock(return_value=write_resp)
@@ -44,7 +44,7 @@ class TestCloudflareKvAdapter:
         assert result == enc
 
     async def test_read_miss(self):
-        a = CloudflareKvAdapter(api_token="t", account_id="a", namespace_id="n")
+        a = CloudflareKVAdapter(api_token="t", account_id="a", namespace_id="n")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -56,7 +56,7 @@ class TestCloudflareKvAdapter:
             await a.read_chunk(StoredChunkRef(adapter_name="cloudflare-kv", location='{"key":"missing"}'))
 
     async def test_health(self):
-        a = CloudflareKvAdapter(api_token="t", account_id="a", namespace_id="n")
+        a = CloudflareKVAdapter(api_token="t", account_id="a", namespace_id="n")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -69,7 +69,7 @@ class TestCloudflareKvAdapter:
 
     @LIVE
     async def test_live_roundtrip(self):
-        a = CloudflareKvAdapter(
+        a = CloudflareKVAdapter(
             api_token=os.environ["CF_API_TOKEN"],
             account_id=os.environ.get("CF_ACCOUNT_ID", ""),
             namespace_id=os.environ.get("CF_KV_NAMESPACE_ID", ""),

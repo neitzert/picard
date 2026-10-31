@@ -6,7 +6,7 @@ import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.esphome_key_adapter import EspHomeKeyAdapter
+from picard.adapters.esphome_key_adapter import ESPHomeKeyAdapter
 
 LIVE = pytest.mark.skipif(not os.getenv("ESPHOME_HOST"), reason="ESPHOME_HOST not set")
 
@@ -17,12 +17,12 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
-class TestEspHomeKeyAdapter:
+class TestESPHomeKeyAdapter:
     async def test_profile(self):
-        assert EspHomeKeyAdapter().profile().name == "esphome-key"
+        assert ESPHomeKeyAdapter().profile().name == "esphome-key"
 
     async def test_write_read(self):
-        a = EspHomeKeyAdapter(host="esp.local")
+        a = ESPHomeKeyAdapter(host="esp.local")
         enc = _enc()
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
@@ -36,20 +36,20 @@ class TestEspHomeKeyAdapter:
 
     async def test_read_miss(self):
         with pytest.raises(KeyError):
-            await EspHomeKeyAdapter().read_chunk(StoredChunkRef(adapter_name="esphome-key", location='{"key":"x"}'))
+            await ESPHomeKeyAdapter().read_chunk(StoredChunkRef(adapter_name="esphome-key", location='{"key":"x"}'))
 
     async def test_delete(self):
-        a = EspHomeKeyAdapter()
+        a = ESPHomeKeyAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self):
-        a = EspHomeKeyAdapter()
+        a = ESPHomeKeyAdapter()
         await a.write_chunk(_enc("tgt"))
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = EspHomeKeyAdapter(host="esp.local")
+        a = ESPHomeKeyAdapter(host="esp.local")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -61,7 +61,7 @@ class TestEspHomeKeyAdapter:
 
     @LIVE
     async def test_live_roundtrip(self):
-        a = EspHomeKeyAdapter(host=os.environ["ESPHOME_HOST"])
+        a = ESPHomeKeyAdapter(host=os.environ["ESPHOME_HOST"])
         enc = _enc("live")
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc

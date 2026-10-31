@@ -6,7 +6,7 @@ import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.bunnycdn_storage_adapter import BunnyCdnStorageAdapter
+from picard.adapters.bunnycdn_storage_adapter import BunnyCDNStorageAdapter
 
 LIVE = pytest.mark.skipif(not os.getenv("BUNNY_API_KEY"), reason="BUNNY_API_KEY not set")
 
@@ -17,13 +17,13 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
-class TestBunnyCdnStorageAdapter:
+class TestBunnyCDNStorageAdapter:
     async def test_profile(self):
-        p = BunnyCdnStorageAdapter(api_key="k", storage_zone="myz").profile()
+        p = BunnyCDNStorageAdapter(api_key="k", storage_zone="myz").profile()
         assert p.name == "bunnycdn-storage"
 
     async def test_write_read(self):
-        a = BunnyCdnStorageAdapter(api_key="k", storage_zone="z")
+        a = BunnyCDNStorageAdapter(api_key="k", storage_zone="z")
         enc = _enc()
         upload_resp = AsyncMock()
         upload_resp.__aenter__ = AsyncMock(return_value=upload_resp)
@@ -42,7 +42,7 @@ class TestBunnyCdnStorageAdapter:
         assert await a.read_chunk(ref) == enc
 
     async def test_read_miss(self):
-        a = BunnyCdnStorageAdapter(api_key="k", storage_zone="z")
+        a = BunnyCDNStorageAdapter(api_key="k", storage_zone="z")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -54,7 +54,7 @@ class TestBunnyCdnStorageAdapter:
             await a.read_chunk(StoredChunkRef(adapter_name="bunnycdn-storage", location='{"path":"missing.bin"}'))
 
     async def test_health(self):
-        a = BunnyCdnStorageAdapter(api_key="k", storage_zone="z")
+        a = BunnyCDNStorageAdapter(api_key="k", storage_zone="z")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -66,7 +66,7 @@ class TestBunnyCdnStorageAdapter:
 
     @LIVE
     async def test_live_roundtrip(self):
-        a = BunnyCdnStorageAdapter(
+        a = BunnyCDNStorageAdapter(
             api_key=os.environ["BUNNY_API_KEY"],
             storage_zone=os.environ.get("BUNNY_STORAGE_ZONE", ""),
         )

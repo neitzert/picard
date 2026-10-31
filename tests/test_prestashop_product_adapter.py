@@ -6,7 +6,7 @@ import os
 from unittest.mock import AsyncMock, MagicMock
 import pytest
 from picard.adapters.base import StoredChunkRef
-from picard.adapters.prestashop_product_adapter import PrestashopProductAdapter
+from picard.adapters.prestashop_product_adapter import PrestaShopProductAdapter
 
 LIVE = pytest.mark.skipif(not os.getenv("PRESTASHOP_API_KEY"), reason="PRESTASHOP_API_KEY not set")
 
@@ -17,32 +17,32 @@ def _enc(mid="m1"):
 
 
 @pytest.mark.asyncio
-class TestPrestashopProductAdapter:
+class TestPrestaShopProductAdapter:
     async def test_profile(self):
-        assert PrestashopProductAdapter().profile().name == "prestashop-product"
+        assert PrestaShopProductAdapter().profile().name == "prestashop-product"
 
     async def test_write_read(self):
-        a = PrestashopProductAdapter()
+        a = PrestaShopProductAdapter()
         enc = _enc()
         ref = await a.write_chunk(enc)
         assert await a.read_chunk(ref) == enc
 
     async def test_read_miss(self):
         with pytest.raises(KeyError):
-            await PrestashopProductAdapter().read_chunk(StoredChunkRef(adapter_name="prestashop-product", location='{"product_id":"x"}'))
+            await PrestaShopProductAdapter().read_chunk(StoredChunkRef(adapter_name="prestashop-product", location='{"product_id":"x"}'))
 
     async def test_delete(self):
-        a = PrestashopProductAdapter()
+        a = PrestaShopProductAdapter()
         ref = await a.write_chunk(_enc())
         assert await a.delete_chunk(ref) is True
 
     async def test_list(self):
-        a = PrestashopProductAdapter()
+        a = PrestaShopProductAdapter()
         await a.write_chunk(_enc("tgt"))
         assert len(await a.list_chunks("tgt")) == 1
 
     async def test_health(self):
-        a = PrestashopProductAdapter(base_url="http://shop.local", api_key="k")
+        a = PrestaShopProductAdapter(base_url="http://shop.local", api_key="k")
         resp = AsyncMock()
         resp.__aenter__ = AsyncMock(return_value=resp)
         resp.__aexit__ = AsyncMock(return_value=False)
@@ -54,7 +54,7 @@ class TestPrestashopProductAdapter:
 
     @LIVE
     async def test_live_roundtrip(self):
-        a = PrestashopProductAdapter(
+        a = PrestaShopProductAdapter(
             base_url=os.environ.get("PRESTASHOP_BASE_URL", ""),
             api_key=os.environ["PRESTASHOP_API_KEY"],
         )
