@@ -1,16 +1,19 @@
-"""EDF+ annotation adapter -- stores chunks in EDF+ TAL annotation signal."""
 from __future__ import annotations
+
+"""EDF+ annotation adapter -- stores chunks in EDF+ annotation (TAL) signal. Pure stdlib."""
 
 import json
 import os
 import uuid
-import struct
 from pathlib import Path
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "edf-annotation"
+_TAL_START = b"+0" + bytes([0x14, 0x14])
+_TAL_SEP = bytes([0x14])
+_TAL_END = bytes([0x00])
 
 
 def _chunk_fid(encoded_chunk: str) -> str:
@@ -22,58 +25,57 @@ def _chunk_fid(encoded_chunk: str) -> str:
         return uuid.uuid4().hex
 
 
-import struct
 def _write(path: Path, encoded_chunk: str) -> None:
-    # Minimal EDF+ file with annotation signal
-    # EDF header: 256 bytes fixed + 256 bytes per signal
+    tal = _TAL_START + encoded_chunk.encode("utf-8") + _TAL_SEP + _TAL_END
+    num_samples = max(1, (len(tal) + 1) // 2 + 1)
+    tal_padded = tal + bytes(num_samples * 2 - len(tal))
+
     num_signals = 1
     num_data_records = 1
-    duration = 1
-    label = b"EDF Annotations".ljust(16)
-    transducer = b" " * 80
-    phys_dim = b" " * 8
-    phys_min = b"-32768  "
-    phys_max = b"32767   "
-    dig_min = b"-32768  "
-    dig_max = b"32767   "
-    prefilter = b" " * 80
-    # TAL: onset+duration+annotation+NUL
-    tal = f"+0\x14\x14{encoded_chunk}\x14\x00".encode("utf-8")
-    num_samples = max(1, (len(tal) + 1) // 2)
-    ns_str = str(num_samples).encode().ljust(8)
-    header_fixed = (
-        b"0       " +                    # version
-        b"PICARD          " +            # local patient
-        b"PICARD          " +            # local recording
-        b"01.01.01" +                    # startdate
-        b"00.00.00" +                    # starttime
-        str(256 + 256 * num_signals).encode().ljust(8) +  # header bytes
-        b"EDF+C" + b" " * 39 +          # reserved
-        str(num_data_records).encode().ljust(8) +
-        str(duration).encode().ljust(8) +
-        str(num_signals).encode().ljust(4)
+    header_bytes = 256 + 256 * num_signals
+
+    header = (
+        b"0       "
+        + b"PICARD                                                                          "[:80]
+        + b"PICARD                                                                          "[:80]
+        + b"01.01.01"
+        + b"00.00.00"
+        + str(header_bytes).encode().ljust(8)[:8]
+        + b"EDF+C" + b" " * 39
+        + str(num_data_records).encode().ljust(8)[:8]
+        + b"1       "
+        + str(num_signals).encode().ljust(4)[:4]
     )
-    signal_header = label + transducer + phys_dim + phys_min + phys_max + dig_min + dig_max + prefilter + ns_str + b" " * 32
-    data = tal + b"\x00" * (num_samples * 2 - len(tal))
-    path.write_bytes(header_fixed + signal_header + data[:num_samples * 2])
+    signal_header = (
+        b"EDF Annotations "
+        + b" " * 80
+        + b" " * 8
+        + b"-32768  "
+        + b"32767   "
+        + b"-32768  "
+        + b"32767   "
+        + b" " * 80
+        + str(num_samples).encode().ljust(8)[:8]
+        + b" " * 32
+    )
+    path.write_bytes(header + signal_header + tal_padded)
 
 
 def _read(path: Path) -> str:
     data = path.read_bytes()
-    # Find header bytes count
-    hdr_bytes = int(data[184:192].strip())
+    hdr_bytes_raw = data[184:192].strip()
+    try:
+        hdr_bytes = int(hdr_bytes_raw)
+    except (ValueError, TypeError):
+        hdr_bytes = 512
     signal_data = data[hdr_bytes:]
-    raw = signal_data.replace(b"\x14", b"\n").decode("utf-8", errors="replace")
-    # Find annotation after +0
-
-
-    parts = raw.split("\n")
-    for i, p in enumerate(parts):
-        if p.startswith("+0") and i + 1 < len(parts) and i + 2 < len(parts):
-            chunk = parts[i + 2].rstrip("\x00 ")
-            if chunk:
-                return chunk
-    return signal_data.decode("utf-8", errors="replace").split("\x14\x14", 1)[-1].split("\x14")[0]
+    idx = signal_data.find(_TAL_START)
+    if idx >= 0:
+        rest = signal_data[idx + len(_TAL_START):]
+        end = rest.find(_TAL_SEP)
+        if end >= 0:
+            return rest[:end].decode("utf-8", errors="replace")
+    return ""
 
 
 class EdfAnnotationAdapter(Adapter):
@@ -84,7 +86,7 @@ class EdfAnnotationAdapter(Adapter):
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME,
-            max_chunk_bytes=65536,
+            max_chunk_bytes=65_536,
             persistent=True,
             ordered=False,
             tags={"substrate": "edf-plus-tal-annotation", "format": "edf"},
