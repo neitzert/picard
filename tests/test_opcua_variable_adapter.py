@@ -12,12 +12,17 @@ def test_import_requires_asyncua(monkeypatch):
     import sys
     monkeypatch.setitem(sys.modules, "asyncua", None)
     if "picard.adapters.opcua_variable_adapter" in sys.modules:
-        del sys.modules["picard.adapters.opcua_variable_adapter"]
+        monkeypatch.delitem(sys.modules, "picard.adapters.opcua_variable_adapter")
     with pytest.raises((ImportError, SystemError)):
         import picard.adapters.opcua_variable_adapter
 
 
 def test_import_succeeds():
+    import sys
+    from unittest.mock import MagicMock
+    mod = sys.modules.get("asyncua")
+    if isinstance(mod, MagicMock):
+        pytest.skip("asyncua is mocked by another test module; not actually installed")
     pytest.importorskip("asyncua")
     from picard.adapters.opcua_variable_adapter import OpcuaVariableAdapter
     assert OpcuaVariableAdapter().profile().name == "opcua-variable"

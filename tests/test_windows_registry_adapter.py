@@ -15,10 +15,19 @@ fake_winreg.KEY_WRITE = 0x20006
 fake_winreg.KEY_READ = 0x20019
 fake_winreg.KEY_SET_VALUE = 0x0002
 fake_winreg.REG_SZ = 1
-sys.modules["winreg"] = fake_winreg
 
-from picard.adapters.windows_registry import WindowsRegistryAdapter
-from picard.adapters.base import StoredChunkRef
+# Patch winreg only for the adapter import, then restore so other libraries
+# (e.g. dateutil.tz.win) can still read the real Windows registry.
+_orig_winreg = sys.modules.get("winreg")
+sys.modules["winreg"] = fake_winreg
+try:
+    from picard.adapters.windows_registry import WindowsRegistryAdapter
+    from picard.adapters.base import StoredChunkRef
+finally:
+    if _orig_winreg is not None:
+        sys.modules["winreg"] = _orig_winreg
+    elif "winreg" in sys.modules:
+        del sys.modules["winreg"]
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +38,14 @@ def reset_mocks():
     fake_winreg.DeleteValue.side_effect = None
     fake_winreg.EnumValue.side_effect = None
     fake_winreg.QueryValueEx.side_effect = None
+    # Adapter uses lazy `import winreg` inside each method, so sys.modules must
+    # point to our mock during test execution.
+    sys.modules["winreg"] = fake_winreg
     yield
+    if _orig_winreg is not None:
+        sys.modules["winreg"] = _orig_winreg
+    elif "winreg" in sys.modules:
+        del sys.modules["winreg"]
 
 
 @pytest.fixture
