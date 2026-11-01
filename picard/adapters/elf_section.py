@@ -176,6 +176,11 @@ class ElfSectionAdapter(Adapter):
     async def capacity(self) -> dict[str, int | None]:
         import shutil
 
+_API_DOCS_URL  = "https://refspecs.linuxfoundation.org/elf/elf.pdf"
+_API_VERSION   = "v1.2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         if not self._dir.exists():
             return {"used_bytes": 0, "free_bytes": None, "total_bytes": None, "chunk_count": 0}
         usage = shutil.disk_usage(self._dir)

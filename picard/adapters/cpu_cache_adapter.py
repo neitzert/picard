@@ -476,6 +476,11 @@ class CpuCacheAdapter(Adapter):
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         import random
 
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/"
+_API_VERSION   = "kernel"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         payload = json.loads(ref.location)
         n_bytes = payload["n_bytes"]
         mmap_path = payload.get("mmap_path", self._mmap_path)

@@ -24,6 +24,11 @@ class BrowserAdapter(Adapter):
     async def _get_pool(self):
         if self._pool is None:
             from picard.browser_pool import BrowserPool
+
+_API_DOCS_URL  = "https://developer.mozilla.org/en-US/docs/Web/API"
+_API_VERSION   = "webplatform"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
             self._pool = await BrowserPool.get(headless=self._headless)
         return self._pool
 

@@ -16,6 +16,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://www.usb.org/documents"
+_API_VERSION   = "usb3.2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 _OP_WRITE = 0x01
 _OP_READ = 0x02
 _OP_DELETE = 0x03

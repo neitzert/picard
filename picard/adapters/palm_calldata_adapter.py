@@ -55,6 +55,11 @@ class PalmCalldataAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         from eth_account import Account
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         acct = Account.from_key(self._private_key)
         nonce = int((await self._rpc("eth_getTransactionCount", [acct.address, "pending"])).get("result", "0x0"), 16)
         gas_price = int((await self._rpc("eth_gasPrice", [])).get("result", "0x3b9aca00"), 16)

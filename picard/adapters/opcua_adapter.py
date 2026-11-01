@@ -59,6 +59,11 @@ class OpcuaAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         from asyncua import ua
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         try:
             chunk = Chunk.decode(encoded_chunk)
             key = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"

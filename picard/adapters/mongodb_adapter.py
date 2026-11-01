@@ -35,6 +35,11 @@ class MongoDBAdapter(Adapter):
     def _get_collection(self):
         import motor.motor_asyncio
 
+_API_DOCS_URL  = "https://www.mongodb.com/docs/manual/reference/command/"
+_API_VERSION   = "v7.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
         if self._client is None:
             self._client = motor.motor_asyncio.AsyncIOMotorClient(self._conn_str)
         return self._client[self._db_name][self._coll_name]

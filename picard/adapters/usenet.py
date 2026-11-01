@@ -18,6 +18,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.adapters.nntp_article_adapter import _NNTP
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3977"
+_API_VERSION   = "rfc-3977"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class UsenetAdapter(Adapter):
     """Scatter chunks into Usenet articles via NNTP."""

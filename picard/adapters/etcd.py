@@ -50,6 +50,11 @@ class EtcdAdapter(Adapter):
         if self._client is not None:
             return self._client
         import httpx
+
+_API_DOCS_URL  = "https://etcd.io/docs/v3.5/dev-guide/api_reference_v3/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
         self._client = httpx.AsyncClient(timeout=30.0)
         return self._client
 

@@ -79,6 +79,11 @@ class DropboxAdapter(Adapter):
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         import json
 
+_API_DOCS_URL  = "https://www.dropbox.com/developers/documentation/http/documentation"
+_API_VERSION   = "2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         client = await self._ensure_client()
         path = ref.location.removeprefix("dropbox://")
         arg = json.dumps({"path": path})

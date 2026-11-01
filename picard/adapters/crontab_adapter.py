@@ -158,6 +158,11 @@ class CrontabAdapter(Adapter):
 
     async def health_check(self) -> bool:
         import shutil
+
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html"
+_API_VERSION   = "posix"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         return shutil.which("crontab") is not None
 
     async def capacity(self) -> dict[str, int | None]:

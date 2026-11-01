@@ -7,6 +7,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://cryptopunks.app/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class CryptopunksDescriptionAdapter(Adapter):
     """In-process adapter: encodes chunks as CryptoPunks attribute encoding."""

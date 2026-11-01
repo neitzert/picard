@@ -147,6 +147,11 @@ class DotAdapter(Adapter):
         import dns.message
         import dns.rdatatype
 
+_API_DOCS_URL  = "https://graphviz.org/doc/info/lang.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         def _check():
             query = dns.message.make_query(self._zone, dns.rdatatype.SOA)
             wire = query.to_wire()

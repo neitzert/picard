@@ -41,6 +41,11 @@ class DoSpacesAdapter(Adapter):
             return self._client
         import boto3
 
+_API_DOCS_URL  = "https://docs.digitalocean.com/reference/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         self._client = boto3.client(
             "s3",
             region_name=self._region,

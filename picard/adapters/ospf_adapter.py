@@ -61,6 +61,11 @@ class OspfAdapter(Adapter):
 
     def _chunk_key(self, encoded_chunk: str) -> str:
         from picard.chunker import Chunk
+
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2328"
+_API_VERSION   = "rfc-2328"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         try:
             chunk = Chunk.decode(encoded_chunk)
             return f"{chunk.manifest_id}_{chunk.block_index}_{chunk.chunk_index}"

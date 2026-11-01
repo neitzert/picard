@@ -66,6 +66,11 @@ class CtLogAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         try:
             from picard.chunker import Chunk
+
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9162"
+_API_VERSION   = "rfc-9162"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
             chunk = Chunk.decode(encoded_chunk)
             chunk_id = f"{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
         except (ValueError, Exception):

@@ -7,6 +7,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://compound.finance/docs"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class CompoundProposalAdapter(Adapter):
     """In-process adapter: encodes chunks as Compound governance proposal description."""

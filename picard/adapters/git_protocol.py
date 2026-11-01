@@ -15,6 +15,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://git-scm.com/docs/"
+_API_VERSION   = "2.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class GitProtocolAdapter(Adapter):
     """Scatter chunks into git blob objects in a repository."""

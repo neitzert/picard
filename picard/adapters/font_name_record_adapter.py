@@ -165,6 +165,11 @@ class FontNameRecordAdapter(Adapter):
 
     async def capacity(self) -> dict[str, int | None]:
         import shutil
+
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         files = list(self._dir.glob("*.otf"))
         usage = shutil.disk_usage(self._dir)
         return {

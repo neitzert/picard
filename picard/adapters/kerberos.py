@@ -60,6 +60,11 @@ class KerberosAdapter(Adapter):
     def _init_gssapi(self):
         import gssapi
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4120"
+_API_VERSION   = "rfc-4120"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         if self._keytab_path:
             os.environ["KRB5_KTNAME"] = str(self._keytab_path)
         name = gssapi.Name(

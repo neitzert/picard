@@ -76,6 +76,11 @@ class K8sSecretAdapter(Adapter):
         api = await self._get_api()
         from kubernetes_asyncio import client
 
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         secret = client.V1Secret(
             metadata=client.V1ObjectMeta(name=name, labels=labels),
             data={"chunk": b64_data},

@@ -111,6 +111,11 @@ class CsvHeaderAdapter(Adapter):
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4180"
+_API_VERSION   = "rfc-4180"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         refs = []
         for token, (path, data) in self._reg.items():
             try:

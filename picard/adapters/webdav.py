@@ -41,6 +41,11 @@ class WebdavAdapter(Adapter):
             return self._client
         import httpx
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4918"
+_API_VERSION   = "rfc-4918"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
         auth = (self._username, self._password) if self._username else None
         self._client = httpx.AsyncClient(auth=auth, timeout=30.0)
         return self._client

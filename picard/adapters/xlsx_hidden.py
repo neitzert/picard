@@ -102,6 +102,11 @@ class XlsxHiddenAdapter(Adapter):
     async def capacity(self) -> dict[str, int | None]:
         import shutil
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         if not self._dir.exists():
             return {"used_bytes": 0, "free_bytes": None, "total_bytes": None, "chunk_count": 0}
         usage = shutil.disk_usage(self._dir)

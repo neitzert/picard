@@ -73,6 +73,11 @@ class CratesAdapter(Adapter):
             )
         import aiohttp
 
+_API_DOCS_URL  = "https://doc.rust-lang.org/cargo/reference/registries.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
+
         try:
             chunk = Chunk.decode(encoded_chunk)
             crate_name = self._crate_name(chunk.manifest_id, chunk.block_index, chunk.chunk_index)

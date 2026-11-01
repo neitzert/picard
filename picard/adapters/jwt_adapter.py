@@ -116,6 +116,11 @@ class JwtAdapter(Adapter):
     async def health_check(self) -> bool:
         try:
             import jwt as pyjwt  # noqa: F811
+
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7519"
+_API_VERSION   = "rfc-7519"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
             return True
         except ImportError:
             return False

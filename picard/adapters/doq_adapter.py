@@ -125,6 +125,11 @@ class DoqAdapter(Adapter):
         import dns.message
         import dns.rdatatype
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9250"
+_API_VERSION   = "rfc-9250"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         try:
             query = dns.message.make_query(self._zone, dns.rdatatype.SOA)
             await self._quic_exchange(query.to_wire())

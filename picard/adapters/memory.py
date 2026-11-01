@@ -8,6 +8,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/mm/"
+_API_VERSION   = "kernel"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class MemoryAdapter(Adapter):
     """Chunks live in ``self.store`` for the lifetime of the process."""

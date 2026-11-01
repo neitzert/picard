@@ -22,6 +22,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.jedec.org/standards-technology/docs/"
+_API_VERSION   = "jedec"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 if sys.platform != "linux":
     raise NotImplementedError("dram_refresh_adapter requires Linux")
 

@@ -256,6 +256,11 @@ class EbpfMapAdapter(Adapter):
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/bpf/"
+_API_VERSION   = "kernel"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         try:
             fd = self._open_fd()
         except Exception:

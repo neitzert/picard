@@ -94,6 +94,11 @@ async def main(sock_path: str = _SOCK_PATH) -> None:
 
 if __name__ == "__main__":
     import argparse
+
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
     p = argparse.ArgumentParser()
     p.add_argument("--socket", default=_SOCK_PATH)
     args = p.parse_args()

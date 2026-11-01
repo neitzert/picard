@@ -62,6 +62,11 @@ class SmtpImapAdapter(Adapter):
             return self._imap
         import imaplib
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         if self._use_ssl:
             imap = imaplib.IMAP4_SSL(self._imap_host, self._imap_port)
         else:

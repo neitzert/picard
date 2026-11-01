@@ -82,6 +82,11 @@ class FilesystemAdapter(Adapter):
     async def capacity(self) -> dict[str, int | None]:
         import shutil
 
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/functions/open.html"
+_API_VERSION   = "posix"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         usage = shutil.disk_usage(self._root)
         chunk_count = 0
         used = 0

@@ -56,6 +56,11 @@ class GcsAdapter(Adapter):
             import google.auth
             import google.auth.transport.requests
 
+_API_DOCS_URL  = "https://cloud.google.com/storage/docs/json_api/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
+
             creds, _ = google.auth.default()
             creds.refresh(google.auth.transport.requests.Request())
             return {"Authorization": f"Bearer {creds.token}"}

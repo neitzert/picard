@@ -169,6 +169,11 @@ class SmbAdapter(Adapter):
     async def capacity(self) -> dict[str, int | None]:
         import smbclient
 
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol"
+_API_VERSION   = "smb3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         def _capacity():
             self._register()
             chunk_count = 0

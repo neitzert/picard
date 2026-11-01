@@ -118,6 +118,11 @@ class UnixXattrAdapter(Adapter):
     async def capacity(self) -> dict[str, int | None]:
         import shutil
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         try:
             usage = shutil.disk_usage(self._dir)
             count = sum(1 for _ in self._dir.iterdir()) if self._dir.is_dir() else 0

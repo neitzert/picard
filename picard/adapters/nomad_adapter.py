@@ -42,6 +42,11 @@ class NomadAdapter(Adapter):
 
     async def _get_session(self):
         import aiohttp
+
+_API_DOCS_URL  = "https://developer.hashicorp.com/nomad/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
         if self._session is None or self._session.closed:
             self._session = aiohttp.ClientSession()
         return self._session

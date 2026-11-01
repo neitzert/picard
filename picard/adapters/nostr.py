@@ -138,6 +138,11 @@ class NostrAdapter(Adapter):
 
     def _connect(self):
         import websockets
+
+_API_DOCS_URL  = "https://github.com/nostr-protocol/nostr"
+_API_VERSION   = "nip-01"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         return websockets.connect(self._relay_url)
 
     def profile(self) -> AdapterProfile:

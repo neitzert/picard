@@ -109,6 +109,11 @@ class DockerRegistryAdapter(Adapter):
     async def health_check(self) -> bool:
         import aiohttp
 
+_API_DOCS_URL  = "https://docs.docker.com/engine/api/"
+_API_VERSION   = "v1.47"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         try:
             async with aiohttp.ClientSession(auth=self._auth()) as session:
                 async with session.get(f"{self._url}/v2/") as resp:

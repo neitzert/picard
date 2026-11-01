@@ -36,6 +36,11 @@ class ConsulAdapter(Adapter):
             return self._client
         import httpx
 
+_API_DOCS_URL  = "https://developer.hashicorp.com/consul/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         headers: dict[str, str] = {}
         if self._token:
             headers["X-Consul-Token"] = self._token

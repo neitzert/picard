@@ -136,6 +136,11 @@ class LoRaDirectAdapter(Adapter):
         def _check():
             import serial
 
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
             try:
                 ser = serial.Serial(self._port, self._baudrate, timeout=2.0)
                 ser.write(b"AT\r\n")

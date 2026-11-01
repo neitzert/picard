@@ -107,6 +107,11 @@ class DhcpAdapter(Adapter):
         try:
             import psutil
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2131"
+_API_VERSION   = "rfc-2131"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
             ifaces = psutil.net_if_addrs()
             return self._interface in ifaces
         except ImportError:

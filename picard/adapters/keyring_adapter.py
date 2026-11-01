@@ -66,6 +66,11 @@ class KeyringAdapter(Adapter):
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         import uuid
+
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         token = uuid.uuid4().hex[:16]
         description = f"picard.{token}"
         key_id = await self._keyctl(

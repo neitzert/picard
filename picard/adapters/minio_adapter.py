@@ -45,6 +45,11 @@ class MinioAdapter(Adapter):
             return self._client
         from minio import Minio
 
+_API_DOCS_URL  = "https://min.io/docs/minio/linux/developers/python/API.html"
+_API_VERSION   = "s3v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
+
         self._client = Minio(
             self._endpoint,
             access_key=self._access_key,

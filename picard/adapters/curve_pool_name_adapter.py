@@ -8,6 +8,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://resources.curve.fi/base-features/understanding-curve"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class CurvePoolNameAdapter(Adapter):
     """In-process adapter: encodes chunks as Curve pool name hex bytes."""

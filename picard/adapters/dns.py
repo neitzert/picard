@@ -138,6 +138,11 @@ class DnsAdapter(Adapter):
     async def health_check(self) -> bool:
         import dns.resolver
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2136"
+_API_VERSION   = "rfc-2136"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
         try:
             await asyncio.to_thread(
                 lambda: dns.resolver.resolve(self._zone, "SOA")

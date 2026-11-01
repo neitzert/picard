@@ -55,6 +55,11 @@ class K8sConfigMapAdapter(Adapter):
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         from kubernetes_asyncio import client
 
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         try:
             chunk = Chunk.decode(encoded_chunk)
             name = f"picard-{chunk.manifest_id[:16]}-b{chunk.block_index}-c{chunk.chunk_index}"

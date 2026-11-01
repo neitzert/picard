@@ -41,6 +41,11 @@ class DockerLabelsAdapter(Adapter):
     async def _get_client(self):
         import aiodocker
 
+_API_DOCS_URL  = "https://docs.docker.com/engine/api/"
+_API_VERSION   = "v1.47"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
         kwargs = {}
         if self._docker_host:
             kwargs["url"] = self._docker_host

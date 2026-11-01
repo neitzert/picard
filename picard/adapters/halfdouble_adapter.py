@@ -120,6 +120,11 @@ class HalfDoubleAdapter(RowhammerAdapter):
 
         try:
             from collections import defaultdict
+
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
             bank_rows: dict[int, list[tuple[int, int]]] = defaultdict(list)
 
             for i in range(n_rows):

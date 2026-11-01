@@ -169,6 +169,11 @@ class SnmpTrapAdapter(Adapter):
 
     async def health_check(self) -> bool:
         import socket
+
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3411"
+_API_VERSION   = "rfc-3411"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             sock.close()
