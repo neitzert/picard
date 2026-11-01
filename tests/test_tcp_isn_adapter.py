@@ -1,42 +1,47 @@
-"""Tests for tcp-isn adapter."""
-from __future__ import annotations
-import os
 import pytest
+
+pytest.importorskip("picard.adapters.tcp_isn_adapter", reason="requires Linux", exc_type=ImportError)
+
 from picard.adapters.tcp_isn_adapter import TcpIsnAdapter
-
-pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
-
-
-
-def _enc(mid="m1"):
-    from picard.chunker import Chunk
-    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestTcpIsnAdapter:
-    async def test_profile(self, tmp_path):
-        a = TcpIsnAdapter()
-        assert a.profile().name == "tcp-isn"
-        assert a.profile().max_chunk_bytes > 0
+async def test_write_read_delete():
+    a = TcpIsnAdapter()
+    ref = await a.write_chunk("hello-tcp-isn")
+    assert ref.adapter_name == "tcp-isn"
+    import json
+    loc = json.loads(ref.location)
+    assert "isn" in loc
+    assert loc["isn"] > 0
+    data = await a.read_chunk(ref)
+    assert data == "hello-tcp-isn"
+    ok = await a.delete_chunk(ref)
+    assert ok
+    assert await a.read_chunk(ref) == ""
 
-    async def test_write_read(self, tmp_path):
-        a = TcpIsnAdapter()
-        enc = _enc()
-        ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
 
-    async def test_delete(self, tmp_path):
-        a = TcpIsnAdapter()
-        ref = await a.write_chunk(_enc())
-        assert await a.delete_chunk(ref) is True
+@pytest.mark.asyncio
+async def test_deterministic_isn():
+    a = TcpIsnAdapter()
+    from picard.adapters.tcp_isn_adapter import _chunk_to_isn
+    isn1 = _chunk_to_isn("same-chunk")
+    isn2 = _chunk_to_isn("same-chunk")
+    assert isn1 == isn2
+    isn3 = _chunk_to_isn("different-chunk")
+    assert isn1 != isn3
 
-    async def test_list(self, tmp_path):
-        a = TcpIsnAdapter()
-        await a.write_chunk(_enc("tgt"))
-        chunks = await a.list_chunks("tgt")
-        assert len(chunks) >= 0
 
-    async def test_health(self, tmp_path):
-        a = TcpIsnAdapter()
-        assert await a.health_check() is True
+@pytest.mark.asyncio
+async def test_list_chunks():
+    a = TcpIsnAdapter()
+    ref = await a.write_chunk("tcp-manifest-1-data")
+    refs = await a.list_chunks("tcp-manifest-1")
+    assert any(r.location == ref.location for r in refs)
+    await a.delete_chunk(ref)
+
+
+@pytest.mark.asyncio
+async def test_health_check():
+    a = TcpIsnAdapter()
+    assert await a.health_check() is True

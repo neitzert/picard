@@ -1,138 +1,113 @@
-"""Git notes adapter -- stores chunks as git note objects on anonymous blobs.
-
-Each chunk is written as a git note attached to an empty blob object. Notes
-live in refs/notes/<ref> (default: refs/notes/picard) and are invisible to
-normal git log unless --notes=picard is passed. The blob they attach to is
-unreferenced by any commit, so notes do not affect history at all.
-
-Requires: git CLI on PATH. Must be used inside a git repository (or pass
-repo_path pointing to one). No elevated privileges needed.
 """
+GitNotesAdapter -- stores PICARD chunks as Git note objects.
 
+Git notes attach arbitrary text to git objects without changing their hash.
+Notes live in refs/notes/picard and are visible via `git log --notes=picard`.
+Each chunk creates an empty blob and attaches the encoded chunk as a note.
+
+Source: https://git-scm.com/docs/git-notes
+"""
 from __future__ import annotations
 
 import asyncio
+import json
 import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
+from picard.registry import register_adapter
 
-_ADAPTER_NAME = "git-notes"
+_NAME          = "git-notes"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://git-scm.com/docs/git-notes"
+_API_VERSION   = "git-2.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
+async def _run(args: list[str], cwd: str, stdin: bytes | None = None) -> tuple[int, bytes, bytes]:
+    proc = await asyncio.create_subprocess_exec(
+        *args,
+        cwd=cwd,
+        stdin=asyncio.subprocess.PIPE if stdin is not None else asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await proc.communicate(input=stdin)
+    return proc.returncode, stdout, stderr
+
+
+@register_adapter
 class GitNotesAdapter(Adapter):
-    """Store chunks as git note objects on anonymous blobs."""
+    """Stores PICARD chunks as Git notes in refs/notes/picard."""
 
-    def __init__(
-        self,
-        *,
-        repo_path: str = ".",
-        ref: str = "picard",
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._repo_path = repo_path
-        self._ref = ref
-        self._max = max_chunk_bytes
-        self._cache: dict[str, tuple[str, str]] = {}  # blob_sha -> (encoded_chunk, manifest_id)
+    def __init__(self, repo_path: str = ".") -> None:
+        self._repo = repo_path
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            rate_limit_per_min=120,
-            tags={
-                "substrate": "git-notes",
-                "requires": "git",
-            },
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=120,
+            tags={"substrate": "git-notes"},
         )
-
-    async def _git(self, *args: str, stdin: bytes | None = None) -> str:
-        proc = await asyncio.create_subprocess_exec(
-            "git", *args,
-            stdin=asyncio.subprocess.PIPE if stdin is not None else asyncio.subprocess.DEVNULL,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
-            cwd=self._repo_path,
-        )
-        stdout, stderr = await proc.communicate(input=stdin)
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"git {' '.join(args)} failed: {stderr.decode().strip()}"
-            )
-        return stdout.decode().strip()
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > self._max:
-            raise ValueError(
-                f"Chunk too large: {len(encoded_chunk.encode())} > {self._max}"
-            )
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        token = uuid.uuid4().hex
-        blob_sha = await self._git("hash-object", "-w", "--stdin", stdin=token.encode())
-        await self._git(
-            "notes", f"--ref={self._ref}", "add",
-            "-m", encoded_chunk, blob_sha,
+        rc, out, _ = await _run(
+            ["git", "hash-object", "-w", "--stdin"],
+            self._repo, stdin=b"",
         )
-        self._cache[blob_sha] = (encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}")
+        if rc != 0:
+            raise RuntimeError(f"git hash-object failed (rc={rc})")
+        blob_sha = out.decode().strip()
+        rc2, _, err = await _run(
+            ["git", "notes", "--ref", "picard", "add", "-m", encoded_chunk, blob_sha],
+            self._repo,
+        )
+        if rc2 != 0:
+            raise RuntimeError(f"git notes add failed: {err.decode()[:200]}")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"blob_sha": blob_sha}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        blob_sha = ref.location.removeprefix("git-notes://")
-        if blob_sha in self._cache:
-            return self._cache[blob_sha][0]
-        try:
-            data = await self._git("notes", f"--ref={self._ref}", "show", blob_sha)
-            return data
-        except RuntimeError as exc:
-            raise KeyError(f"chunk not found: {ref.location}") from exc
+        blob_sha = json.loads(ref.location)["blob_sha"]
+        rc, out, _ = await _run(
+            ["git", "notes", "--ref", "picard", "show", blob_sha],
+            self._repo,
+        )
+        if rc != 0:
+            return ""
+        return out.decode().strip()
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        blob_sha = ref.location.removeprefix("git-notes://")
-        try:
-            await self._git("notes", f"--ref={self._ref}", "remove", blob_sha)
-        except RuntimeError:
-            pass
-        existed = blob_sha in self._cache
-        self._cache.pop(blob_sha, None)
-        return existed
+        blob_sha = json.loads(ref.location)["blob_sha"]
+        rc, _, _ = await _run(
+            ["git", "notes", "--ref", "picard", "remove", blob_sha],
+            self._repo,
+        )
+        return rc == 0
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        refs: list[StoredChunkRef] = []
-        try:
-            output = await self._git("notes", f"--ref={self._ref}", "list")
-        except RuntimeError:
-            return refs
-
-        for line in output.splitlines():
-            parts = line.strip().split()
+        rc, out, _ = await _run(["git", "notes", "--ref", "picard", "list"], self._repo)
+        if rc != 0:
+            return []
+        refs = []
+        for line in out.decode().splitlines():
+            parts = line.split()
             if len(parts) < 2:
                 continue
             blob_sha = parts[1]
-            if blob_sha in self._cache:
-                if self._cache[blob_sha][1] == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}"))
-            else:
-                try:
-                    data = await self._git("notes", f"--ref={self._ref}", "show", blob_sha)
-                    mid = Chunk.decode(data).manifest_id
-                    self._cache[blob_sha] = (data, mid)
-                    if mid == manifest_id:
-                        refs.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"git-notes://{blob_sha}"))
-                except Exception:
-                    continue
+            rc2, content_out, _ = await _run(
+                ["git", "notes", "--ref", "picard", "show", blob_sha],
+                self._repo,
+            )
+            if rc2 == 0 and manifest_id in content_out.decode():
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"blob_sha": blob_sha})))
         return refs
 
     async def health_check(self) -> bool:
         try:
-            await self._git("--version")
-            return True
+            rc, _, _ = await _run(["git", "--version"], self._repo)
+            return rc == 0
         except Exception:
             return False
 

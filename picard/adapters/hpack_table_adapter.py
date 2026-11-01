@@ -1,86 +1,79 @@
-"""HPACK dynamic table adapter -- stores chunks in HTTP/2 header compression.
+"""
+HpackTableAdapter -- stores PICARD chunks in an in-process HPACK dynamic table.
 
-Each write_chunk adds a 'x-picard-<token>: <encoded_chunk>' entry to an
-HPACK encoder's dynamic table via hpack.Encoder. The dynamic table is the
-substrate; data lives in the in-process encoder state.
+HPACK (RFC 7541) defines a header compression table used by HTTP/2. The dynamic
+table is normally transient per-connection; here we hold a persistent table
+as an in-process registry of (name, value) header pairs encoding chunked data.
 
-Requires: pip install hpack
+Source: https://httpwg.org/specs/rfc7541.html
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
-_NAME = "hpack-table"
+_NAME          = "hpack-table"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://httpwg.org/specs/rfc7541.html"
+_API_VERSION   = "RFC-7541"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+_table: list[tuple[str, str]] = []  # (name, value) pairs -- the dynamic table
+_index_map: dict[str, int] = {}     # token -> table position
 
 
+@register_adapter
 class HpackTableAdapter(Adapter):
+    """Stores PICARD chunks as entries in an in-process HPACK dynamic table."""
 
     def __init__(self) -> None:
-        self._reg: dict[str, str] = {}  # token -> encoded_chunk
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=False,
-            ordered=False,
-            tags={"requires": "hpack", "substrate": "http2-hpack-dynamic-table"},
+            name=_NAME, max_chunk_bytes=65536, persistent=False,
+            ordered=True, rate_limit_per_min=1000,
+            tags={"substrate": "hpack-table"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            try:
-                import hpack
-            except ImportError as e:
-                raise ImportError("hpack required: pip install hpack") from e
-            token = uuid.uuid4().hex[:16]
-            encoder = hpack.Encoder()
-            header_name = f"x-picard-{token}"
-            # Encode the header -- this inserts it into the dynamic table
-            encoder.encode([(header_name, encoded_chunk)], huffman=False)
-            return token
-
-        token = await asyncio.to_thread(_write)
-        self._reg[token] = encoded_chunk
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token}))
+        token = uuid.uuid4().hex
+        name  = f"x-picard-{token[:16]}"
+        _table.append((name, encoded_chunk))
+        _index_map[token] = len(_table) - 1
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         token = json.loads(ref.location)["token"]
-        if token not in self._reg:
-            raise KeyError(f"hpack_table chunk not in registry: {token}")
-        return self._reg[token]
+        idx = _index_map.get(token)
+        if idx is None or idx >= len(_table):
+            return ""
+        return _table[idx][1]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         token = json.loads(ref.location)["token"]
-        self._reg.pop(token, None)
+        idx = _index_map.pop(token, None)
+        if idx is None or idx >= len(_table):
+            return False
+        _table[idx] = ("x-picard-deleted", "")
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
         refs = []
-        for token, data in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME,
-                                               location=json.dumps({"token": token})))
-            except Exception:
-                continue
+        for token, idx in list(_index_map.items()):
+            if idx < len(_table) and manifest_id in _table[idx][1]:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
         return refs
 
     async def health_check(self) -> bool:
-        try:
-            import hpack
-            enc = hpack.Encoder()
-            enc.encode([("x-test", "test")], huffman=False)
-            return True
-        except ImportError:
-            return False
+        return True
 
     async def close(self) -> None:
-        self._reg.clear()
+        _table.clear()
+        _index_map.clear()

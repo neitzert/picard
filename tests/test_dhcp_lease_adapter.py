@@ -1,45 +1,37 @@
-"""Tests for dhcp-lease adapter."""
-from __future__ import annotations
-import os
 import pytest
+import os
+
 from picard.adapters.dhcp_lease_adapter import DhcpLeaseAdapter
-
-pytestmark = pytest.mark.skipif(
-    not os.getenv("DHCP_INTERFACE"),
-    reason="DHCP_INTERFACE not set",
-)
-
-
-
-def _enc(mid="m1"):
-    from picard.chunker import Chunk
-    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
 
 
 @pytest.mark.asyncio
-class TestDhcpLeaseAdapter:
-    async def test_profile(self, tmp_path):
-        a = DhcpLeaseAdapter()
-        assert a.profile().name == "dhcp-lease"
-        assert a.profile().max_chunk_bytes > 0
+async def test_write_read_delete(tmp_path, monkeypatch):
+    lease_file = tmp_path / "dhcp.leases"
+    monkeypatch.setattr("picard.adapters.dhcp_lease_adapter._LEASE_FILE", lease_file)
+    a = DhcpLeaseAdapter()
+    ref = await a.write_chunk("hello-dhcp")
+    assert ref.adapter_name == "dhcp-lease"
+    data = await a.read_chunk(ref)
+    assert data == "hello-dhcp"
+    ok = await a.delete_chunk(ref)
+    assert ok
+    assert await a.read_chunk(ref) == ""
 
-    async def test_write_read(self, tmp_path):
-        a = DhcpLeaseAdapter()
-        enc = _enc()
-        ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
 
-    async def test_delete(self, tmp_path):
-        a = DhcpLeaseAdapter()
-        ref = await a.write_chunk(_enc())
-        assert await a.delete_chunk(ref) is True
+@pytest.mark.asyncio
+async def test_list_chunks(tmp_path, monkeypatch):
+    lease_file = tmp_path / "dhcp.leases"
+    monkeypatch.setattr("picard.adapters.dhcp_lease_adapter._LEASE_FILE", lease_file)
+    a = DhcpLeaseAdapter()
+    ref = await a.write_chunk("dhcp-manifest-xyz-data")
+    refs = await a.list_chunks("dhcp-manifest-xyz")
+    assert any(r.location == ref.location for r in refs)
+    await a.delete_chunk(ref)
 
-    async def test_list(self, tmp_path):
-        a = DhcpLeaseAdapter()
-        await a.write_chunk(_enc("tgt"))
-        chunks = await a.list_chunks("tgt")
-        assert len(chunks) >= 0
 
-    async def test_health(self, tmp_path):
-        a = DhcpLeaseAdapter()
-        assert await a.health_check() is True
+@pytest.mark.asyncio
+async def test_health_check(tmp_path, monkeypatch):
+    lease_file = tmp_path / "dhcp.leases"
+    monkeypatch.setattr("picard.adapters.dhcp_lease_adapter._LEASE_FILE", lease_file)
+    a = DhcpLeaseAdapter()
+    assert await a.health_check() is True

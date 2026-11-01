@@ -1,33 +1,54 @@
-"""POSIX message queue adapter -- stores chunks in kernel message queues.
+"""
+PosixMqueueAdapter -- stores PICARD chunks in POSIX message queues.
 
-Each write_chunk creates a named queue /picard.<token> using mq_open()
-with O_CREAT|O_RDWR. Queues appear as files in /dev/mqueue/ and persist
-until mq_unlink or reboot.
+Queues appear in /dev/mqueue/ as virtual files and persist until mq_unlink or
+reboot. Uses ctypes to call librt mq_open/mq_send/mq_receive/mq_unlink.
 
-Linux-only. No root required.
+Source: https://man7.org/linux/man-pages/man7/mq_overview.7.html
 """
 from __future__ import annotations
 
-import sys
-if sys.platform != "linux":
-    raise ImportError("posix_mqueue adapter requires Linux")
-
-import asyncio
 import ctypes
-import ctypes.util
 import json
 import os
+import sys
 import uuid
 from typing import Sequence
 
+if sys.platform != "linux":
+    raise ImportError("posix_mqueue_adapter requires Linux")
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
-_NAME = "posix_mqueue"
+_NAME          = "posix-mqueue"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/mq_overview.7.html"
+_API_VERSION   = "linux-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
-# mq_open flags
-_O_RDWR   = 0o2
 _O_CREAT  = 0o100
-_O_NONBLOCK = 0o4000
+_O_RDWR   = 2
+_MQ_OPEN_MAX_MSG  = 10
+_MQ_OPEN_MSG_SIZE = 65600
+
+try:
+    _librt = ctypes.CDLL("librt.so.1", use_errno=True)
+    _mq_open    = _librt.mq_open
+    _mq_send    = _librt.mq_send
+    _mq_receive = _librt.mq_receive
+    _mq_close   = _librt.mq_close
+    _mq_unlink  = _librt.mq_unlink
+    _mq_open.restype    = ctypes.c_int
+    _mq_send.restype    = ctypes.c_int
+    _mq_receive.restype = ctypes.c_ssize_t
+    _mq_close.restype   = ctypes.c_int
+    _mq_unlink.restype  = ctypes.c_int
+    _LIBRT_OK = True
+except Exception:
+    _LIBRT_OK = False
 
 class _MqAttr(ctypes.Structure):
     _fields_ = [
@@ -35,123 +56,90 @@ class _MqAttr(ctypes.Structure):
         ("mq_maxmsg",  ctypes.c_long),
         ("mq_msgsize", ctypes.c_long),
         ("mq_curmsgs", ctypes.c_long),
-        ("_pad",       ctypes.c_long * 4),
     ]
 
-def _libc():
-    lib = ctypes.CDLL("libc.so.6", use_errno=True)
-    return lib
+_index: dict[str, str] = {}
 
 
+@register_adapter
 class PosixMqueueAdapter(Adapter):
+    """Stores PICARD chunks in POSIX message queues via /dev/mqueue."""
 
-    def __init__(self, *, max_msg_size: int = 8192) -> None:
-        self._max = max_msg_size
-        self._reg: dict[str, tuple[int, str]] = {}  # token -> (mqd, encoded_chunk)
+    def __init__(self) -> None:
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=self._max,
-            persistent=True,
-            ordered=False,
-            tags={"requires": "Linux", "substrate": "posix-message-queue"},
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "posix-mqueue"},
         )
 
-    def _open(self, name: str, flags: int, mode: int = 0o600) -> int:
-        libc = _libc()
-        attr = _MqAttr(0, 1, self._max, 0)
-        mqd = libc.mq_open(name.encode(), flags, ctypes.c_uint(mode),
-                           ctypes.byref(attr))
-        if mqd < 0:
-            err = ctypes.get_errno()
-            raise OSError(err, os.strerror(err))
-        return mqd
+    def _qname(self, token: str) -> bytes:
+        return f"/picard.{token}".encode()
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        def _write():
-            libc = _libc()
-            token = uuid.uuid4().hex[:16]
-            name = f"/picard.{token}"
-            mqd = self._open(name, _O_RDWR | _O_CREAT)
-            data = encoded_chunk.encode("utf-8")
-            if libc.mq_send(mqd, data, len(data), 0) != 0:
-                err = ctypes.get_errno()
-                libc.mq_close(mqd)
-                libc.mq_unlink(name.encode())
-                raise OSError(err, f"mq_send: {os.strerror(err)}")
-            libc.mq_close(mqd)
-            return token, name
-
-        token, name = await asyncio.to_thread(_write)
-        self._reg[token] = (0, encoded_chunk)  # mqd not held; queue persists
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token, "name": name}))
+        if not _LIBRT_OK:
+            raise RuntimeError("librt not available on this system")
+        token = uuid.uuid4().hex
+        qname = self._qname(token)
+        attr = _MqAttr(0, _MQ_OPEN_MAX_MSG, _MQ_OPEN_MSG_SIZE, 0)
+        mqd = _mq_open(qname, _O_CREAT | _O_RDWR, 0o600, ctypes.byref(attr))
+        if mqd < 0:
+            raise OSError(ctypes.get_errno(), f"mq_open failed for {qname}")
+        data = encoded_chunk.encode()
+        ret = _mq_send(mqd, data, len(data), 0)
+        _mq_close(mqd)
+        if ret < 0:
+            _mq_unlink(qname)
+            raise OSError(ctypes.get_errno(), "mq_send failed")
+        _index[token] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        if token in self._reg:
-            return self._reg[token][1]
-
-        def _read():
-            libc = _libc()
-            name = loc["name"]
-            mqd = self._open(name, _O_RDWR)
-            buf = ctypes.create_string_buffer(self._max)
-            n = libc.mq_receive(mqd, buf, self._max, None)
-            if n < 0:
-                err = ctypes.get_errno()
-                libc.mq_close(mqd)
-                raise OSError(err, f"mq_receive: {os.strerror(err)}")
+        if not _LIBRT_OK:
+            return ""
+        token = json.loads(ref.location)["token"]
+        qname = self._qname(token)
+        mqd = _mq_open(qname, _O_RDWR, 0o600, None)
+        if mqd < 0:
+            return _index.get(token, "")
+        buf = ctypes.create_string_buffer(_MQ_OPEN_MSG_SIZE)
+        n = _mq_receive(mqd, buf, _MQ_OPEN_MSG_SIZE, None)
+        if n > 0:
             data = buf.raw[:n]
-            # Re-send so data remains in queue
-            libc.mq_send(mqd, data, n, 0)
-            libc.mq_close(mqd)
-            return data.decode("utf-8")
-
-        return await asyncio.to_thread(_read)
+            _mq_send(mqd, data, n, 0)
+            _mq_close(mqd)
+            return data.decode(errors="replace")
+        _mq_close(mqd)
+        return _index.get(token, "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        token = loc["token"]
-        self._reg.pop(token, None)
-        def _del():
-            libc = _libc()
-            libc.mq_unlink(loc["name"].encode())
-        await asyncio.to_thread(_del)
-        return True
+        if not _LIBRT_OK:
+            return False
+        token = json.loads(ref.location)["token"]
+        qname = self._qname(token)
+        _index.pop(token, None)
+        return _mq_unlink(qname) == 0
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
         refs = []
-        for token, (_, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME,
-                                               location=json.dumps({"token": token,
-                                                "name": f"/picard.{token}"})))
-            except Exception:
+        mq_dir = "/dev/mqueue"
+        try:
+            entries = os.listdir(mq_dir)
+        except OSError:
+            entries = []
+        for name in entries:
+            if not name.startswith("picard."):
                 continue
+            token = name[len("picard."):]
+            chunk = _index.get(token, "")
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
         return refs
 
     async def health_check(self) -> bool:
-        try:
-            if not os.path.ismount("/dev/mqueue"):
-                return False
-            libc = _libc()
-            token = uuid.uuid4().hex[:8]
-            name = f"/picard.hc.{token}"
-            attr = _MqAttr(0, 1, 64, 0)
-            mqd = libc.mq_open(name.encode(), _O_RDWR | _O_CREAT,
-                                ctypes.c_uint(0o600), ctypes.byref(attr))
-            if mqd < 0:
-                return False
-            libc.mq_close(mqd)
-            libc.mq_unlink(name.encode())
-            return True
-        except Exception:
-            return False
+        return os.path.ismount("/dev/mqueue") if os.path.exists("/dev/mqueue") else False
 
     async def close(self) -> None:
         pass

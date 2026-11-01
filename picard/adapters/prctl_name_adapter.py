@@ -1,102 +1,116 @@
-"""prctl thread name adapter -- stores chunk tokens in Linux thread names.
+"""
+PrctlNameAdapter -- stores PICARD chunks using Linux thread names as visible commitments.
 
-Each write_chunk spawns a daemon thread named 'picard.<token[:13]>' via
-prctl(PR_SET_NAME). Thread names are visible in /proc/<pid>/task/<tid>/comm
-and in 'ps -eLo pid,tid,comm'. The encoded chunk is held in-process;
-the thread name is the durable kernel commitment.
+Each chunk spawns one daemon thread. The thread's name (15 bytes, visible in
+/proc/<pid>/task/<tid>/comm and ps/top) is set to `picard.<token[:13]>` via
+prctl(PR_SET_NAME). The full chunk lives in-process; the thread name is the
+commitment showing data is being held.
 
-Linux-only. No root required.
+Source: https://man7.org/linux/man-pages/man2/prctl.2.html
 """
 from __future__ import annotations
 
-import sys
-if sys.platform != "linux":
-    raise ImportError("prctl_name adapter requires Linux")
-
-import asyncio
 import ctypes
 import json
+import sys
 import threading
 import uuid
 from typing import Sequence
 
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+if sys.platform != "linux":
+    raise ImportError("prctl_name_adapter requires Linux")
 
-_NAME = "prctl_name"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
+
+_NAME          = "prctl-name"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man2/prctl.2.html"
+_API_VERSION   = "linux-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 _PR_SET_NAME = 15
 
-def _libc():
-    return ctypes.CDLL("libc.so.6", use_errno=True)
+try:
+    _libc = ctypes.CDLL("libc.so.6", use_errno=True)
+    _prctl = _libc.prctl
+    _prctl.restype = ctypes.c_int
+    _PRCTL_OK = True
+except Exception:
+    _PRCTL_OK = False
+
+_store: dict[str, tuple[threading.Event, str]] = {}
+_lock = threading.Lock()
 
 
+def _thread_body(token: str, stop: threading.Event) -> None:
+    if _PRCTL_OK:
+        name = f"picard.{token[:13]}".encode()[:15]
+        _prctl(_PR_SET_NAME, name, 0, 0, 0)
+    stop.wait()
+
+
+@register_adapter
 class PrctlNameAdapter(Adapter):
+    """Stores PICARD chunks using Linux thread names as visible commitments."""
 
     def __init__(self) -> None:
-        self._reg: dict[str, tuple[threading.Event, str]] = {}  # token -> (stop_event, chunk)
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_NAME,
-            max_chunk_bytes=65536,
-            persistent=False,
-            ordered=False,
-            tags={"requires": "Linux", "substrate": "thread-name-prctl"},
+            name=_NAME, max_chunk_bytes=65536, persistent=False,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "prctl-thread-name"},
         )
 
-    def _spawn_thread(self, token: str) -> threading.Event:
-        stop = threading.Event()
-        name = f"picard.{token[:13]}"
-
-        def _run():
-            _libc().prctl(_PR_SET_NAME, name.encode()[:15], 0, 0, 0)
-            stop.wait()
-
-        t = threading.Thread(target=_run, daemon=True, name=name)
-        t.start()
-        return stop
-
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex[:16]
-        stop = await asyncio.to_thread(self._spawn_thread, token)
-        self._reg[token] = (stop, encoded_chunk)
-        return StoredChunkRef(adapter_name=_NAME,
-                              location=json.dumps({"token": token}))
+        token = uuid.uuid4().hex
+        stop = threading.Event()
+        t = threading.Thread(target=_thread_body, args=(token, stop), daemon=True)
+        t.start()
+        with _lock:
+            _store[token] = (stop, encoded_chunk)
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         token = json.loads(ref.location)["token"]
-        if token not in self._reg:
-            raise KeyError(f"prctl_name chunk not in registry: {token}")
-        return self._reg[token][1]
+        with _lock:
+            entry = _store.get(token)
+        return entry[1] if entry else ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         token = json.loads(ref.location)["token"]
-        entry = self._reg.pop(token, None)
-        if entry:
-            entry[0].set()  # signal thread to exit
+        with _lock:
+            entry = _store.pop(token, None)
+        if entry is None:
+            return False
+        entry[0].set()
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        from picard.chunker import Chunk
         refs = []
-        for token, (_, data) in self._reg.items():
-            try:
-                if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME,
-                                               location=json.dumps({"token": token})))
-            except Exception:
-                continue
+        with _lock:
+            items = list(_store.items())
+        for token, (_, chunk) in items:
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
         return refs
 
     async def health_check(self) -> bool:
         try:
-            libc = _libc()
-            result = libc.prctl(_PR_SET_NAME, b"picard.hc", 0, 0, 0)
-            return result == 0
+            if not _PRCTL_OK:
+                return False
+            ret = _prctl(_PR_SET_NAME, threading.current_thread().name.encode()[:15], 0, 0, 0)
+            return ret == 0
         except Exception:
             return False
 
     async def close(self) -> None:
-        for token in list(self._reg):
-            entry = self._reg.pop(token, None)
-            if entry:
-                entry[0].set()
+        with _lock:
+            items = list(_store.items())
+            _store.clear()
+        for _, (stop, _) in items:
+            stop.set()

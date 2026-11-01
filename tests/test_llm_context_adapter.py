@@ -1,39 +1,76 @@
-"""Tests for llm-context adapter."""
-from __future__ import annotations
-import os
 import pytest
+from unittest.mock import AsyncMock, MagicMock, patch
+
 from picard.adapters.llm_context_adapter import LlmContextAdapter
 
 
-def _enc(mid="m1"):
-    from picard.chunker import Chunk
-    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
+@pytest.mark.asyncio
+async def test_write_requires_key(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("PICARD_LLM_KEY", raising=False)
+    a = LlmContextAdapter()
+    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
+        await a.write_chunk("hello-llm")
+
+
+def _make_session_mock():
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
+    mock_resp.__aexit__ = AsyncMock(return_value=False)
+    mock_resp.status = 200
+
+    mock_session = MagicMock()
+    mock_session.post = MagicMock(return_value=mock_resp)
+    mock_session.__aenter__ = AsyncMock(return_value=mock_session)
+    mock_session.__aexit__ = AsyncMock(return_value=False)
+    mock_session.get = MagicMock(return_value=mock_resp)
+    return mock_session
 
 
 @pytest.mark.asyncio
-class TestLlmContextAdapter:
-    async def test_profile(self, tmp_path):
-        a = LlmContextAdapter()
-        assert a.profile().name == "llm-context"
-        assert a.profile().max_chunk_bytes > 0
+async def test_write_read_delete_mocked(monkeypatch):
+    monkeypatch.setenv("PICARD_LLM_KEY", "test-key")
+    monkeypatch.setenv("PICARD_LLM_MODEL", "gpt-4o-mini")
 
-    async def test_write_read(self, tmp_path):
-        a = LlmContextAdapter()
-        enc = _enc()
-        ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
+    mock_resp.__aexit__ = AsyncMock(return_value=False)
 
-    async def test_delete(self, tmp_path):
-        a = LlmContextAdapter()
-        ref = await a.write_chunk(_enc())
-        assert await a.delete_chunk(ref) is True
+    mock_session = MagicMock()
+    mock_session.__aenter__ = AsyncMock(return_value=mock_session)
+    mock_session.__aexit__ = AsyncMock(return_value=False)
+    mock_session.post = AsyncMock(return_value=mock_resp)
 
-    async def test_list(self, tmp_path):
+    with patch("aiohttp.ClientSession", return_value=mock_session):
         a = LlmContextAdapter()
-        await a.write_chunk(_enc("tgt"))
-        chunks = await a.list_chunks("tgt")
-        assert len(chunks) >= 0
+        ref = await a.write_chunk("hello-llm-context")
+        assert ref.adapter_name == "llm-context"
+        data = await a.read_chunk(ref)
+        assert data == "hello-llm-context"
+        ok = await a.delete_chunk(ref)
+        assert ok
+        assert await a.read_chunk(ref) == ""
 
-    async def test_health(self, tmp_path):
+
+@pytest.mark.asyncio
+async def test_list_chunks_mocked(monkeypatch):
+    monkeypatch.setenv("PICARD_LLM_KEY", "test-key")
+
+    mock_resp = MagicMock()
+    mock_resp.raise_for_status = MagicMock()
+    mock_resp.__aenter__ = AsyncMock(return_value=mock_resp)
+    mock_resp.__aexit__ = AsyncMock(return_value=False)
+
+    mock_session = MagicMock()
+    mock_session.__aenter__ = AsyncMock(return_value=mock_session)
+    mock_session.__aexit__ = AsyncMock(return_value=False)
+    mock_session.post = AsyncMock(return_value=mock_resp)
+
+    with patch("aiohttp.ClientSession", return_value=mock_session):
         a = LlmContextAdapter()
-        assert await a.health_check() is True
+        ref = await a.write_chunk("llm-manifest-z-data")
+        refs = await a.list_chunks("llm-manifest-z")
+        assert any(r.location == ref.location for r in refs)
+        await a.delete_chunk(ref)

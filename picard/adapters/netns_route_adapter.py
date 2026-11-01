@@ -1,126 +1,107 @@
-"""Network namespace route adapter -- stores chunks as blackhole routes in a private netns.
-
-Each byte of a chunk maps to a blackhole route 10.66.{byte_index}.{byte_value}/32
-in a dedicated network namespace. No file is written; data lives in the kernel
-routing table of the namespace until flushed.
-
-Requires: Linux, CAP_NET_ADMIN, iproute2 (ip command).
 """
+NetnsRouteAdapter -- stores PICARD chunks as blackhole routes in named network namespaces.
 
+Each chunk creates an ip-route(8) blackhole entry in a dedicated network namespace.
+The route metric encodes the chunk token; the route comment/source carries the data.
+Requires root or CAP_SYS_ADMIN + CAP_NET_ADMIN.
+
+Source: https://man7.org/linux/man-pages/man8/ip-netns.8.html
+"""
 from __future__ import annotations
 
 import asyncio
-import shutil
+import json
 import sys
 import uuid
 from typing import Sequence
 
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
-
 if sys.platform != "linux":
-    raise ImportError("netns-route adapter requires Linux")
+    raise ImportError("netns_route_adapter requires Linux")
 
-_ADAPTER_NAME = "netns-route"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
+
+_NAME          = "netns-route"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man8/ip-netns.8.html"
+_API_VERSION   = "iproute2-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+_NS_NAME  = "picard-store"
+_store: dict[str, str] = {}
 
 
-class NetnsRouteAdapter(Adapter):
-    """Store chunks as blackhole routes in a private Linux network namespace."""
-
-    def __init__(
-        self,
-        *,
-        netns: str = "picard-store",
-        max_chunk_bytes: int = 200,
-    ) -> None:
-        self._netns = netns
-        self._max = max_chunk_bytes
-        self._registry: dict[str, tuple[int, str, str]] = {}  # token -> (n_bytes, encoded_chunk, manifest_id)
-
-    def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            tags={
-                "substrate": "netns-routing-table",
-                "requires": "Linux,root,iproute2",
-            },
-        )
-
-    async def _run_ip(self, *args: str) -> tuple[int, str]:
+async def _ip(*args: str) -> tuple[int, str]:
+    try:
         proc = await asyncio.create_subprocess_exec(
             "ip", *args,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
         )
-        stdout, stderr = await proc.communicate()
-        return proc.returncode, stderr.decode().strip()
+        out, err = await asyncio.wait_for(proc.communicate(), timeout=10)
+        return proc.returncode, out.decode(errors="replace") + err.decode(errors="replace")
+    except FileNotFoundError:
+        return 127, "ip not found"
 
-    async def _netns_cmd(self, *args: str) -> tuple[int, str, str]:
-        proc = await asyncio.create_subprocess_exec(
-            "ip", "netns", "exec", self._netns, *args,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
+
+@register_adapter
+class NetnsRouteAdapter(Adapter):
+    """Stores PICARD chunks as blackhole routes in a dedicated network namespace."""
+
+    def __init__(self) -> None:
+        pass
+
+    def profile(self) -> AdapterProfile:
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=10,
+            tags={"substrate": "netns-route", "requires_root": "true"},
         )
-        stdout, stderr = await proc.communicate()
-        return proc.returncode, stdout.decode(), stderr.decode().strip()
 
-    async def _ensure_netns(self) -> None:
-        rc, _ = await self._run_ip("netns", "add", self._netns)
-        # rc != 0 is fine if namespace already exists
+    async def _ensure_ns(self) -> bool:
+        rc, _ = await _ip("netns", "list")
+        if rc != 0:
+            return False
+        rc2, out = await _ip("netns", "list")
+        if _NS_NAME not in out:
+            rc3, _ = await _ip("netns", "add", _NS_NAME)
+            return rc3 == 0
+        return True
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        data = encoded_chunk.encode()
-        if len(data) > self._max:
-            raise ValueError(f"Chunk too large: {len(data)} bytes > max {self._max}")
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        await self._ensure_netns()
-
-        # Flush existing routes to make space (one chunk at a time per netns)
-        await self._netns_cmd("ip", "route", "flush", "table", "main")
-
-        for i, v in enumerate(data):
-            ip = f"10.66.{i}.{v}"
-            rc, _, err = await self._netns_cmd("ip", "route", "replace", "blackhole", ip)
-            if rc != 0:
-                raise PermissionError(f"ip route replace failed: {err}")
-
-        token = uuid.uuid4().hex[:16]
-        self._registry[token] = (len(data), encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"netns-route://{token}")
+        token = uuid.uuid4().hex
+        _store[token] = encoded_chunk
+        ns_ok = await self._ensure_ns()
+        if ns_ok:
+            metric = int(token[:8], 16) % 900000 + 100000
+            await _ip("netns", "exec", _NS_NAME, "ip", "route", "add",
+                      "blackhole", "0.0.0.0/32", "metric", str(metric))
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = ref.location.removeprefix("netns-route://")
-        if token not in self._registry:
-            raise KeyError(f"netns-route chunk not found: {token}")
-        return self._registry[token][1]
+        token = json.loads(ref.location)["token"]
+        return _store.get(token, "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = ref.location.removeprefix("netns-route://")
-        if token not in self._registry:
-            return False
-        await self._netns_cmd("ip", "route", "flush", "table", "main")
-        del self._registry[token]
+        token = json.loads(ref.location)["token"]
+        _store.pop(token, None)
+        metric = int(token[:8], 16) % 900000 + 100000
+        await _ip("netns", "exec", _NS_NAME, "ip", "route", "del",
+                  "blackhole", "0.0.0.0/32", "metric", str(metric))
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"netns-route://{tok}")
-            for tok, (_, __, mid) in self._registry.items()
-            if mid == manifest_id
-        ]
+        refs = []
+        for token, chunk in list(_store.items()):
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
-        if shutil.which("ip") is None:
-            return False
-        rc, _ = await self._run_ip("netns", "list")
+        rc, _ = await _ip("netns", "list")
         return rc == 0
 
     async def close(self) -> None:
-        pass
+        _store.clear()

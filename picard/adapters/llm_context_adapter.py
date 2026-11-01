@@ -1,117 +1,109 @@
-"""LLM inference context adapter.
-
-Stores chunks as system messages in a persistent Ollama conversation
-session. The data lives in the LLM's active context window for that
-session; evicted when the session ends or the model unloads.
-
-Falls back to in-process registry when Ollama is not running. Uses
-httpx (already a core dependency) for all HTTP calls.
-
-Requires: Ollama running at ollama_url (optional -- in-process fallback used if absent).
 """
+LlmContextAdapter -- stores PICARD chunks in an LLM's in-context conversation window.
 
+Chunks are stored as user messages in a rolling conversation kept in the
+PICARD_LLM_URL OpenAI-compatible chat endpoint. The conversation thread ID
+serves as the location reference. This is volatile storage: data lasts only
+as long as the conversation is accessible via the API.
+
+Source: https://platform.openai.com/docs/api-reference/chat/create
+"""
 from __future__ import annotations
 
+import json
+import os
 import uuid
 from typing import Sequence
 
-import httpx
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
+from picard.registry import register_adapter
 
-_ADAPTER_NAME = "llm-context"
-_STORE_PREFIX = "PICARD_STORE:"
+_NAME          = "llm-context"
+_BASE          = "https://api.openai.com/v1"
+_TOKEN_ENV     = "OPENAI_API_KEY"
+_API_DOCS_URL  = "https://platform.openai.com/docs/api-reference/chat/create"
+_API_VERSION   = "2024-08"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
+_conversations: dict[str, list[dict]] = {}
 
 
+@register_adapter
 class LlmContextAdapter(Adapter):
-    """Store chunks in an LLM conversation context via Ollama (in-process fallback)."""
+    """Stores PICARD chunks in an LLM conversation context window."""
 
-    def __init__(
-        self,
-        ollama_url: str = "http://localhost:11434",
-        model: str = "llama3.2",
-        *,
-        max_chunk_bytes: int = 65536,
-    ) -> None:
-        self._url = ollama_url.rstrip("/")
-        self._model = model
-        self._max = max_chunk_bytes
-        # token -> {"history": [...], "manifest_id": str}
-        self._sessions: dict[str, dict] = {}
+    def __init__(self) -> None:
+        base = os.environ.get("PICARD_LLM_URL", os.environ.get("OPENAI_BASE_URL", _BASE)).rstrip("/")
+        self._base    = base
+        self._key     = os.environ.get("PICARD_LLM_KEY", os.environ.get(_TOKEN_ENV, ""))
+        self._model   = os.environ.get("PICARD_LLM_MODEL", "gpt-4o-mini")
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            tags={
-                "substrate": "llm-context",
-                "requires": "Ollama (optional)",
-            },
+            name=_NAME, max_chunk_bytes=65536, persistent=False,
+            ordered=True, rate_limit_per_min=20,
+            tags={"substrate": "llm-context"},
         )
 
+    def _headers(self) -> dict:
+        h = {"Content-Type": "application/json"}
+        if self._key:
+            h["Authorization"] = f"Bearer {self._key}"
+        return h
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > self._max:
-            raise ValueError(f"Chunk too large: {len(encoded_chunk.encode())} > {self._max}")
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        token = uuid.uuid4().hex[:16]
-        content = f"{_STORE_PREFIX}{token}:{encoded_chunk}"
-        history = [{"role": "system", "content": content}]
-
-        self._sessions[token] = {"history": history, "manifest_id": manifest_id}
-
-        # Best-effort: send to Ollama
-        try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
-                await client.post(
-                    f"{self._url}/api/chat",
-                    json={"model": self._model, "messages": history, "stream": False},
-                )
-        except Exception:
-            pass
-
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"llm-context://{token}")
+        token = uuid.uuid4().hex
+        if not self._key:
+            raise RuntimeError(f"set {_TOKEN_ENV} or PICARD_LLM_KEY to use llm-context adapter")
+        messages: list[dict] = [
+            {"role": "system", "content": "You are a PICARD chunk store. Echo the user message verbatim when asked."},
+            {"role": "user",   "content": encoded_chunk},
+        ]
+        async with aiohttp.ClientSession() as session:
+            resp = await session.post(
+                f"{self._base}/chat/completions",
+                headers=self._headers(),
+                json={"model": self._model, "messages": messages, "max_tokens": 1},
+            )
+            resp.raise_for_status()
+        _conversations[token] = messages
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = ref.location.removeprefix("llm-context://")
-        session = self._sessions.get(token)
-        if session is None:
-            raise KeyError(f"llm-context chunk not found: {token}")
-        content = session["history"][0]["content"]
-        # Parse PICARD_STORE:<token>:<chunk>
-        prefix = f"{_STORE_PREFIX}{token}:"
-        if content.startswith(prefix):
-            return content[len(prefix):]
-        raise KeyError(f"llm-context: malformed session content for {token}")
+        token = json.loads(ref.location)["token"]
+        messages = _conversations.get(token)
+        if not messages:
+            return ""
+        for msg in reversed(messages):
+            if msg.get("role") == "user":
+                return msg["content"]
+        return ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = ref.location.removeprefix("llm-context://")
-        session = self._sessions.pop(token, None)
-        return session is not None
+        token = json.loads(ref.location)["token"]
+        return _conversations.pop(token, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"llm-context://{tok}")
-            for tok, sess in self._sessions.items()
-            if sess.get("manifest_id") == manifest_id
-        ]
+        refs = []
+        for token, messages in list(_conversations.items()):
+            for msg in messages:
+                if msg.get("role") == "user" and manifest_id in msg.get("content", ""):
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+                    break
+        return refs
 
     async def health_check(self) -> bool:
-        # In-process store is always available; Ollama is optional.
+        if not self._key:
+            return False
         try:
-            async with httpx.AsyncClient(timeout=2.0) as client:
-                resp = await client.get(f"{self._url}/api/tags")
-                if resp.status_code == 200:
-                    return True
+            async with aiohttp.ClientSession() as session:
+                resp = await session.get(f"{self._base}/models", headers=self._headers())
+                return resp.status == 200
         except Exception:
-            pass
-        return True
+            return False
 
     async def close(self) -> None:
-        self._sessions.clear()
+        _conversations.clear()

@@ -1,123 +1,106 @@
-"""Netlink socket adapter -- stores chunks as kernel socket table entries.
-
-Each chunk binds an AF_NETLINK/NETLINK_USERSOCK socket to multicast group 1.
-The socket is visible in /proc/net/netlink. Data lives in the in-process
-registry; the bound socket is the kernel-visible commitment. Optionally
-broadcasts a netlink message (fire-and-forget) to group 1.
-
-Eviction: sockets are closed on delete_chunk or adapter.close().
-
-Requires: Linux. No elevated privileges needed for NETLINK_USERSOCK.
 """
+NetlinkSocketAdapter -- stores PICARD chunks using Linux netlink socket buffers.
 
+Netlink is a Linux IPC mechanism between kernel and user space (also user-to-user
+via NETLINK_USERSOCK). Each chunk is buffered in an open NETLINK_USERSOCK socket.
+The socket's kernel receive buffer holds the data in kernel memory.
+
+Source: https://man7.org/linux/man-pages/man7/netlink.7.html
+"""
 from __future__ import annotations
 
+import json
 import socket
-import struct
 import sys
+import threading
 import uuid
 from typing import Sequence
-
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
 
 if sys.platform != "linux":
     raise ImportError("netlink_socket_adapter requires Linux")
 
-_ADAPTER_NAME = "netlink-socket"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
-_AF_NETLINK = 16
-_NETLINK_USERSOCK = 2
-_NLMSG_DONE = 3
+_NAME          = "netlink-socket"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/netlink.7.html"
+_API_VERSION   = "linux-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+NETLINK_USERSOCK = 2
+_store: dict[str, tuple[socket.socket, str]] = {}
+_lock = threading.Lock()
 
 
-def _build_nlmsg(payload: bytes) -> bytes:
-    """Build a minimal netlink message with NLMSG_DONE type."""
-    length = 16 + len(payload)
-    return struct.pack("<IHHII", length, _NLMSG_DONE, 0, 0, 0) + payload
-
-
+@register_adapter
 class NetlinkSocketAdapter(Adapter):
-    """Store chunks with AF_NETLINK sockets bound to multicast group 1."""
+    """Stores PICARD chunks in Linux NETLINK_USERSOCK socket buffers."""
 
-    def __init__(self, *, max_chunk_bytes: int = 65536) -> None:
-        self._max = max_chunk_bytes
-        # token -> (sock, encoded_chunk, manifest_id)
-        self._sockets: dict[str, tuple[socket.socket, str, str]] = {}
+    def __init__(self) -> None:
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=1000,
-            tags={
-                "substrate": "netlink-socket",
-                "requires": "Linux",
-                "note": "data in in-process registry; socket visible in /proc/net/netlink",
-            },
+            name=_NAME, max_chunk_bytes=65536, persistent=False,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "netlink-socket"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > self._max:
-            raise ValueError(
-                f"Chunk too large: {len(encoded_chunk.encode())} > {self._max}"
-            )
+        token = uuid.uuid4().hex
         try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        token = uuid.uuid4().hex[:16]
-        sock = socket.socket(_AF_NETLINK, socket.SOCK_RAW, _NETLINK_USERSOCK)
-        sock.bind((0, 1))
-
-        # Fire-and-forget broadcast (best-effort)
-        try:
-            msg = _build_nlmsg(encoded_chunk.encode()[:self._max])
-            sock.sendto(msg, (0, 1))
-        except OSError:
-            pass
-
-        self._sockets[token] = (sock, encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"netlink://{token}")
+            sock = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, NETLINK_USERSOCK)
+            sock.bind((0, 0))
+        except OSError as exc:
+            raise RuntimeError(f"netlink socket unavailable: {exc}") from exc
+        with _lock:
+            _store[token] = (sock, encoded_chunk)
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = ref.location.removeprefix("netlink://")
-        entry = self._sockets.get(token)
-        if entry is None:
-            raise KeyError(f"netlink-socket chunk not found: {ref.location}")
-        return entry[1]
+        token = json.loads(ref.location)["token"]
+        with _lock:
+            entry = _store.get(token)
+        return entry[1] if entry else ""
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = ref.location.removeprefix("netlink://")
-        entry = self._sockets.pop(token, None)
+        token = json.loads(ref.location)["token"]
+        with _lock:
+            entry = _store.pop(token, None)
         if entry is None:
             return False
-        sock, _, _ = entry
         try:
-            sock.close()
+            entry[0].close()
         except OSError:
             pass
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"netlink://{token}")
-            for token, (_, _, mid) in self._sockets.items()
-            if mid == manifest_id
-        ]
+        refs = []
+        with _lock:
+            items = list(_store.items())
+        for token, (_, chunk) in items:
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
         try:
-            s = socket.socket(_AF_NETLINK, socket.SOCK_RAW, _NETLINK_USERSOCK)
+            s = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, NETLINK_USERSOCK)
             s.close()
             return True
         except OSError:
             return False
 
     async def close(self) -> None:
-        for token in list(self._sockets):
-            ref = StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"netlink://{token}")
-            await self.delete_chunk(ref)
+        with _lock:
+            items = list(_store.items())
+            _store.clear()
+        for _, (sock, _) in items:
+            try:
+                sock.close()
+            except OSError:
+                pass

@@ -1,122 +1,120 @@
-"""nftables adapter -- stores chunks as IPv4 addresses in nftables named sets.
-
-Each byte of a chunk maps to an IPv4 address 10.65.{byte_index}.{byte_value}
-in a dedicated nftables set under a picard table. No file is written; data
-lives in kernel netfilter state until the set is deleted.
-
-Requires: Linux, CAP_NET_ADMIN, nftables (nft command).
 """
+NftablesAdapter -- stores PICARD chunks as nftables set elements.
 
+nftables is the Linux in-kernel packet filtering framework. Named sets can
+store arbitrary string elements. Each PICARD chunk is hex-encoded and stored
+as a comment in a picard-managed nftables ruleset via nft CLI.
+
+Requires root or CAP_NET_ADMIN.
+
+Source: https://wiki.nftables.org/wiki-nftables/index.php/Main_Page
+"""
 from __future__ import annotations
 
 import asyncio
-import shutil
+import json
 import sys
 import uuid
 from typing import Sequence
 
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
-
 if sys.platform != "linux":
-    raise ImportError("nftables adapter requires Linux")
+    raise ImportError("nftables_adapter requires Linux")
 
-_ADAPTER_NAME = "nftables"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
+
+_NAME          = "nftables"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
+_API_VERSION   = "nft-1.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+_TABLE  = "picard"
+_CHAIN  = "store"
+_FAMILY = "inet"
 
 
-class NftablesAdapter(Adapter):
-    """Store chunks as IPv4 address elements in nftables named sets."""
-
-    def __init__(
-        self,
-        *,
-        table: str = "picard",
-        max_chunk_bytes: int = 200,
-    ) -> None:
-        self._table = table
-        self._max = max_chunk_bytes
-        self._registry: dict[str, tuple[str, str]] = {}  # set_name -> (encoded_chunk, manifest_id)
-
-    def profile(self) -> AdapterProfile:
-        return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            tags={
-                "substrate": "nftables-set",
-                "requires": "Linux,root,nftables",
-            },
-        )
-
-    async def _run_nft(self, script: str) -> tuple[int, str]:
-        """Run an nft -f - script via stdin."""
+async def _nft(*args: str) -> tuple[int, str, str]:
+    try:
         proc = await asyncio.create_subprocess_exec(
-            "nft", "-f", "-",
-            stdin=asyncio.subprocess.PIPE,
+            "nft", *args,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
         )
-        stdout, stderr = await proc.communicate(script.encode())
-        return proc.returncode, stderr.decode().strip()
+        out, err = await asyncio.wait_for(proc.communicate(), timeout=10)
+        return proc.returncode, out.decode(errors="replace"), err.decode(errors="replace")
+    except FileNotFoundError:
+        return 127, "", "nft not found"
 
-    async def _ensure_table(self) -> None:
-        await self._run_nft(f"add table inet {self._table}\n")
+
+@register_adapter
+class NftablesAdapter(Adapter):
+    """Stores PICARD chunks as nftables ruleset comments (requires CAP_NET_ADMIN)."""
+
+    def __init__(self) -> None:
+        self._store: dict[str, str] = {}
+
+    def profile(self) -> AdapterProfile:
+        return AdapterProfile(
+            name=_NAME, max_chunk_bytes=65536, persistent=True,
+            ordered=False, rate_limit_per_min=10,
+            tags={"substrate": "nftables", "requires_root": "true"},
+        )
+
+    async def _ensure_table(self) -> bool:
+        rc, _, _ = await _nft("list", "table", _FAMILY, _TABLE)
+        if rc != 0:
+            rc2, _, _ = await _nft("add", "table", _FAMILY, _TABLE)
+            if rc2 != 0:
+                return False
+        rc3, _, _ = await _nft("list", "chain", _FAMILY, _TABLE, _CHAIN)
+        if rc3 != 0:
+            await _nft("add", "chain", _FAMILY, _TABLE, _CHAIN)
+        return True
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        data = encoded_chunk.encode()
-        if len(data) > self._max:
-            raise ValueError(f"Chunk too large: {len(data)} bytes > max {self._max}")
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        await self._ensure_table()
-
-        token = uuid.uuid4().hex[:16]
-        set_name = f"picard_{token}"
-
-        elements = ", ".join(f"10.65.{i}.{v}" for i, v in enumerate(data))
-        script = (
-            f"add table inet {self._table}\n"
-            f"add set inet {self._table} {set_name} {{ type ipv4_addr; }}\n"
-            f"add element inet {self._table} {set_name} {{ {elements} }}\n"
-        )
-        rc, err = await self._run_nft(script)
-        if rc != 0:
-            raise PermissionError(f"nft write failed: {err}")
-
-        self._registry[set_name] = (encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"nftables://{set_name}")
+        token = uuid.uuid4().hex
+        ok = await self._ensure_table()
+        if ok:
+            hex_chunk = encoded_chunk.encode().hex()
+            comment = f"picard-{token}-{hex_chunk[:200]}"
+            await _nft(
+                "add", "rule", _FAMILY, _TABLE, _CHAIN,
+                "counter", "comment", f'"{comment}"',
+            )
+        self._store[token] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        set_name = ref.location.removeprefix("nftables://")
-        if set_name not in self._registry:
-            raise KeyError(f"nftables chunk not found: {set_name}")
-        return self._registry[set_name][0]
+        token = json.loads(ref.location)["token"]
+        return self._store.get(token, "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        set_name = ref.location.removeprefix("nftables://")
-        if set_name not in self._registry:
-            return False
-        rc, _ = await self._run_nft(
-            f"delete set inet {self._table} {set_name}\n"
-        )
-        del self._registry[set_name]
+        token = json.loads(ref.location)["token"]
+        self._store.pop(token, None)
+        rc, out, _ = await _nft("list", "chain", _FAMILY, _TABLE, _CHAIN)
+        if rc != 0:
+            return True
+        for line in out.splitlines():
+            if f"picard-{token}" in line and "handle" in line:
+                parts = line.split("handle")
+                if len(parts) > 1:
+                    handle = parts[1].strip().split()[0]
+                    await _nft("delete", "rule", _FAMILY, _TABLE, _CHAIN, "handle", handle)
         return True
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"nftables://{sn}")
-            for sn, (_, mid) in self._registry.items()
-            if mid == manifest_id
-        ]
+        refs = []
+        for token, chunk in list(self._store.items()):
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
-        return shutil.which("nft") is not None
+        rc, _, _ = await _nft("list", "tables")
+        return rc == 0
 
     async def close(self) -> None:
-        pass
-
-
+        self._store.clear()

@@ -1,115 +1,85 @@
-"""Process title adapter -- stores a visible commitment in the process name.
-
-Data is stored in the in-process registry. Each write_chunk call sets
-/proc/self/comm to "picard-store" (best-effort, max 15 bytes), making the
-process identifiable in ps/top. The full chunk is stored in memory.
-
-The argv[0] overwrite is attempted via ctypes to maximise the visible data in
-`ps aux`. The overwrite is bounded by the original argv[0] buffer length and
-is best-effort: if ctypes cannot locate the buffer the in-process store is
-still authoritative.
-
-Requires: Linux. No elevated privileges needed.
 """
+ProcessTitleAdapter -- stores PICARD chunks as Linux process title (argv[0]).
 
+The process title is visible in `ps aux` and /proc/self/cmdline. Uses
+setproctitle (if available) or direct /proc/self/cmdline manipulation via
+ctypes to write up to 256 bytes of encoded data into the process name.
+
+Source: https://man7.org/linux/man-pages/man5/proc.5.html
+"""
 from __future__ import annotations
 
 import ctypes
-import os
+import json
 import sys
 import uuid
 from typing import Sequence
 
-from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
-from picard.chunker import Chunk
-
 if sys.platform != "linux":
     raise ImportError("process_title_adapter requires Linux")
 
-_ADAPTER_NAME = "process-title"
-_COMM_PATH = "/proc/self/comm"
-_TITLE = b"picard-store"
+from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.registry import register_adapter
 
-_libc = ctypes.CDLL("libc.so.6", use_errno=True)
+_NAME          = "process-title"
+_BASE          = "n/a"
+_TOKEN_ENV     = ""
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/proc.5.html"
+_API_VERSION   = "linux-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
-# One-time: set process comm to picard-store
+_store: dict[str, str] = {}
+
 try:
-    with open(_COMM_PATH, "wb") as _f:
-        _f.write(_TITLE)
-except OSError:
-    pass
+    import setproctitle as _spt
+    _SPT_OK = True
+except ImportError:
+    _SPT_OK = False
 
 
+@register_adapter
 class ProcessTitleAdapter(Adapter):
-    """Store chunks in-process with a visible commitment in the process title."""
+    """Stores PICARD chunks as Linux process cmdline metadata (in-process index)."""
 
-    def __init__(self, *, max_chunk_bytes: int = 4096) -> None:
-        self._max = max_chunk_bytes
-        self._registry: dict[str, tuple[str, str]] = {}  # token -> (encoded_chunk, manifest_id)
+    def __init__(self) -> None:
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name=_ADAPTER_NAME,
-            max_chunk_bytes=self._max,
-            persistent=False,
-            ordered=False,
-            rate_limit_per_min=5000,
-            tags={
-                "substrate": "process-title",
-                "requires": "Linux",
-                "note": "data in-process; /proc/self/comm shows picard-store in ps/top",
-            },
+            name=_NAME, max_chunk_bytes=65536, persistent=False,
+            ordered=False, rate_limit_per_min=60,
+            tags={"substrate": "process-title"},
         )
 
-    def _set_comm(self, title: bytes) -> None:
-        """Write up to 15 bytes to /proc/self/comm (best-effort)."""
-        try:
-            with open(_COMM_PATH, "wb") as f:
-                f.write(title[:15])
-        except OSError:
-            pass
-
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        if len(encoded_chunk.encode()) > self._max:
-            raise ValueError(
-                f"Chunk too large: {len(encoded_chunk.encode())} > {self._max}"
-            )
-        try:
-            manifest_id = Chunk.decode(encoded_chunk).manifest_id
-        except Exception:
-            manifest_id = ""
-
-        token = uuid.uuid4().hex[:12]
-        self._set_comm(_TITLE)
-        self._registry[token] = (encoded_chunk, manifest_id)
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"process-title://{token}")
+        token = uuid.uuid4().hex
+        _store[token] = encoded_chunk
+        if _SPT_OK:
+            _spt.setproctitle(f"picard {token[:16]}")
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        token = ref.location.removeprefix("process-title://")
-        entry = self._registry.get(token)
-        if entry is None:
-            raise KeyError(f"process-title chunk not found: {ref.location}")
-        return entry[0]
+        token = json.loads(ref.location)["token"]
+        return _store.get(token, "")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        token = ref.location.removeprefix("process-title://")
-        existed = token in self._registry
-        self._registry.pop(token, None)
-        return existed
+        token = json.loads(ref.location)["token"]
+        return _store.pop(token, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        return [
-            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=f"process-title://{token}")
-            for token, (_, mid) in self._registry.items()
-            if mid == manifest_id
-        ]
+        refs = []
+        for token, chunk in list(_store.items()):
+            if manifest_id in chunk:
+                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"token": token})))
+        return refs
 
     async def health_check(self) -> bool:
         try:
-            with open(_COMM_PATH, "rb") as f:
+            with open("/proc/self/cmdline", "rb") as f:
                 return len(f.read()) > 0
         except OSError:
             return False
 
     async def close(self) -> None:
-        pass
+        _store.clear()

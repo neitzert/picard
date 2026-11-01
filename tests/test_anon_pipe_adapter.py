@@ -1,39 +1,39 @@
-"""Tests for anon-pipe adapter."""
-from __future__ import annotations
-import os
 import pytest
+
+pytest.importorskip("picard.adapters.anon_pipe_adapter", reason="requires Linux", exc_type=ImportError)
+
 from picard.adapters.anon_pipe_adapter import AnonPipeAdapter
 
 
-def _enc(mid="m1"):
-    from picard.chunker import Chunk
-    return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()
+@pytest.mark.asyncio
+async def test_write_read_delete():
+    a = AnonPipeAdapter()
+    ref = await a.write_chunk("hello-anon-pipe")
+    assert ref.adapter_name == "anon-pipe"
+    data = await a.read_chunk(ref)
+    assert data == "hello-anon-pipe"
+    ok = await a.delete_chunk(ref)
+    assert ok
+    assert await a.read_chunk(ref) == ""
 
 
 @pytest.mark.asyncio
-class TestAnonPipeAdapter:
-    async def test_profile(self, tmp_path):
-        a = AnonPipeAdapter()
-        assert a.profile().name == "anon-pipe"
-        assert a.profile().max_chunk_bytes > 0
+async def test_list_chunks():
+    a = AnonPipeAdapter()
+    ref = await a.write_chunk("pipe-manifest-q-data")
+    refs = await a.list_chunks("pipe-manifest-q")
+    assert any(r.location == ref.location for r in refs)
+    await a.delete_chunk(ref)
 
-    async def test_write_read(self, tmp_path):
-        a = AnonPipeAdapter()
-        enc = _enc()
-        ref = await a.write_chunk(enc)
-        assert await a.read_chunk(ref) == enc
 
-    async def test_delete(self, tmp_path):
-        a = AnonPipeAdapter()
-        ref = await a.write_chunk(_enc())
-        assert await a.delete_chunk(ref) is True
+@pytest.mark.asyncio
+async def test_health_check():
+    a = AnonPipeAdapter()
+    assert await a.health_check() is True
 
-    async def test_list(self, tmp_path):
-        a = AnonPipeAdapter()
-        await a.write_chunk(_enc("tgt"))
-        chunks = await a.list_chunks("tgt")
-        assert len(chunks) >= 0
 
-    async def test_health(self, tmp_path):
-        a = AnonPipeAdapter()
-        assert await a.health_check() is True
+@pytest.mark.asyncio
+async def test_close_releases_fds():
+    a = AnonPipeAdapter()
+    await a.write_chunk("fd-test")
+    await a.close()
