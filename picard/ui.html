@@ -2838,7 +2838,7 @@ async function torSaveConfig() {
   const binary = (document.getElementById('tor-binary-input').value || 'tor').trim();
   const port = parseInt(document.getElementById('tor-socks-port').value) || 9050;
   try {
-    await api('/tor/config', { method: 'POST', body: JSON.stringify({ binary, socks_port: port }) });
+    await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } });
     await torCheckStatus();
   } catch (e) {
     const log = document.getElementById('tor-log');
@@ -2850,7 +2850,7 @@ async function torSaveConfigFromSettings() {
   const binary = (document.getElementById('tor-settings-binary-input').value || 'tor').trim();
   const port = parseInt(document.getElementById('tor-settings-port-input').value) || 9050;
   try {
-    await api('/tor/config', { method: 'POST', body: JSON.stringify({ binary, socks_port: port }) });
+    await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } });
     await torCheckStatus();
   } catch (e) {
     const resolved = document.getElementById('tor-settings-resolved');
