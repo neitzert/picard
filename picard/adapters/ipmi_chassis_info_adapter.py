@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ipmi-chassis-info"
+_API_DOCS_URL  = "https://www.intel.com/content/www/us/en/servers/ipmi/ipmi-specifications.html"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _STORE: dict[str, str] = {}
 
 

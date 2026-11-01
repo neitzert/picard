@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mp4_atoms"
+_API_DOCS_URL  = "https://www.iso.org/standard/83102.html"
+_API_VERSION   = "ISO 14496-12"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Minimal valid M4A: ftyp(28) + free(8) + mdat(8) + moov/mvhd(116)
 # mvhd version 0: timescale=44100, duration=0, rate=1.0, volume=1.0

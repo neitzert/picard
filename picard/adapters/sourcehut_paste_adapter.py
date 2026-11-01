@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "sourcehut-paste"
-_API_BASE = "https://paste.sr.ht"
+_API_BASE      = "https://paste.sr.ht"
+_API_DOCS_URL  = "https://man.sr.ht/paste.sr.ht/api.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class SourcehutPasteAdapter(Adapter):

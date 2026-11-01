@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "shortcut-story-note"
+_ADAPTER_NAME  = "shortcut-story-note"
+_API_DOCS_URL  = "https://developer.shortcut.com/api/rest/v3"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

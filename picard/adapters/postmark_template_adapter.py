@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'postmark-template'
 _API_BASE = 'https://api.postmarkapp.com'
+_API_DOCS_URL  = "https://postmarkapp.com/developer/api/templates"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class PostmarkTemplateAdapter(Adapter):

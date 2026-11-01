@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dns-sshfp"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4255"
+_API_VERSION   = "rfc4255"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 _SLICE = 20  # bytes per SSHFP record fingerprint
 
 

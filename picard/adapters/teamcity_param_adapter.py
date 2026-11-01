@@ -18,6 +18,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "teamcity-param"
 
+_API_DOCS_URL  = "https://www.jetbrains.com/help/teamcity/rest-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 def _manifest_id(encoded: str) -> str:
     try:

@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nb-iot"
+_API_DOCS_URL  = "https://www.3gpp.org/release-13"
+_API_VERSION   = "Release 13"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

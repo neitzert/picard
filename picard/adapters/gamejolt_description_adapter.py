@@ -5,6 +5,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "gamejolt-description"
+_API_DOCS_URL  = "https://gamejolt.com/game-api/doc"
+_API_VERSION   = "v1_2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

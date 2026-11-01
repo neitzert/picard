@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "smile-format"
+_NAME          = "smile-format"
+_API_DOCS_URL  = "https://github.com/FasterXML/smile-format-specification"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Smile magic header: 3 bytes + features byte
 _SMILE_HEADER = b":)\n\x00"

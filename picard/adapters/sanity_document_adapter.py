@@ -11,7 +11,11 @@ from urllib.parse import quote
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "sanity-document"
+_NAME          = "sanity-document"
+_API_DOCS_URL  = "https://www.sanity.io/docs/http-api"
+_API_VERSION   = "v2024-01-01"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

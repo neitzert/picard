@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "azure-devops-wiki"
 _API_VER = "api-version=7.1"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/azure/devops/wiki"
+_API_VERSION   = "7.1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

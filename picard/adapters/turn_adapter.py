@@ -57,6 +57,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 # ---------------------------------------------------------------------------
 
 _ADAPTER_NAME = "turn"
+_API_DOCS_URL  = 'https://www.rfc-editor.org/rfc/rfc5766'
+_API_VERSION   = 'rfc5766'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'none'
 _MAGIC_COOKIE = 0x2112A442
 _MAX_CHANNEL_PAYLOAD = 65531   # RFC 5766 §11.5: max ChannelData payload
 

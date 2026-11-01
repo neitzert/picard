@@ -32,6 +32,12 @@ def _unpack_location(location: str) -> tuple[str, str]:
     return record_id, fqdn
 
 
+_API_DOCS_URL  = "https://developers.cloudflare.com/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
+
 class CloudflareDnsAdapter(Adapter):
     """Scatter chunks into Cloudflare-managed DNS TXT records."""
 

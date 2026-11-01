@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "epub-meta"
+_NAME          = "epub-meta"
+_API_DOCS_URL  = "https://idpf.org/epub/201"
+_API_VERSION   = "EPUB-2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _CONTAINER = """\
 <?xml version="1.0"?>

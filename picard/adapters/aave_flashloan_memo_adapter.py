@@ -8,6 +8,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://docs.aave.com/developers/guides/flash-loans"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class AaveFlashloanMemoAdapter(Adapter):
     """In-process adapter: encodes chunks as Aave flashloan params bytes."""
 

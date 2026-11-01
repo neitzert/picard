@@ -16,6 +16,11 @@ import tempfile
 import uuid
 from typing import Sequence
 
+_API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "plist_file"

@@ -18,6 +18,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "uptime-robot"
 _API = "https://api.uptimerobot.com/v2"
 _DUMMY_URL = "https://httpbin.org/status/200"
+_API_DOCS_URL  = 'https://uptimerobot.com/api/'
+_API_VERSION   = 'v2'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'api-key'
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

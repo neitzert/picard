@@ -20,6 +20,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "nfs-xattr"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7530"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _XATTR_PREFIX = "user.picard."
 
 

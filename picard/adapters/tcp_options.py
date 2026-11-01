@@ -29,6 +29,11 @@ _OP_LIST = 0x04
 
 _STATUS_OK = 0x00
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6994"
+_API_VERSION   = "RFC6994"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class TcpOptionsAdapter(Adapter):
     """Steganographic transport over TCP using a custom binary protocol."""

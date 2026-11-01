@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'asana-task-notes'
 _API_BASE = 'https://app.asana.com/api/1.0'
+_API_DOCS_URL  = "https://developers.asana.com/reference/rest-api-reference"
+_API_VERSION   = "1.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class AsanaTaskNotesAdapter(Adapter):

@@ -14,7 +14,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "consul-kv"
+_NAME          = "consul-kv"
+_API_DOCS_URL  = "https://developer.hashicorp.com/consul/api-docs/kv"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _PREFIX = "picard/"
 
 

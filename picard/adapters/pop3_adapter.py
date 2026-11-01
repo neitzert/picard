@@ -13,6 +13,11 @@ import email.mime.text
 import uuid
 from typing import Sequence
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1939"
+_API_VERSION   = "RFC1939"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 

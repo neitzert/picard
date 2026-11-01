@@ -16,6 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://9p.io/sys/man/5/INDEX.html"
+_API_VERSION   = "9P2000"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 # 9P2000 message types
 _TVERSION = 100
 _RVERSION = 101

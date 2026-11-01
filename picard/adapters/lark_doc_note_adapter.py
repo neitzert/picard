@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "lark-doc-note"
+_ADAPTER_NAME  = "lark-doc-note"
+_API_DOCS_URL  = "https://open.larksuite.com/document/server-docs/docs/docs/docx-v1/document-comment/create"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

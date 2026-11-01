@@ -5,6 +5,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "amundsen-description"
+_API_DOCS_URL  = "https://www.amundsen.io/amundsen/api/"
+_API_VERSION   = "v0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

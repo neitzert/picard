@@ -23,6 +23,11 @@ _STUN_MAGIC = 0x2112A442
 _STUN_BINDING_REQUEST = 0x0001
 _STUN_HEADER_LEN = 20
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8656"
+_API_VERSION   = "RFC8656"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class StunAdapter(Adapter):
     """Scatter chunks through STUN/TURN relay channels."""

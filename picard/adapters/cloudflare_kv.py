@@ -15,6 +15,12 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://developers.cloudflare.com/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
+
 class CloudflareKvAdapter(Adapter):
     """Scatter chunks into Cloudflare Workers KV."""
 

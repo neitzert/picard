@@ -16,6 +16,11 @@ import zlib
 from pathlib import Path
 from typing import Sequence
 
+_API_DOCS_URL  = "https://www.w3.org/TR/PNG/"
+_API_VERSION   = "1.2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "png-chunk"

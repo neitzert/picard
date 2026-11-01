@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "http_etag"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7232"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _ETAG_RE = re.compile(r'^ETag: "([^"]+)"', re.MULTILINE)
 _DATA_RE = re.compile(r"^X-Picard-Data: ([^\r\n]+)", re.MULTILINE)

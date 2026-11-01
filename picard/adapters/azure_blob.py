@@ -20,6 +20,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://docs.microsoft.com/en-us/rest/api/storageservices/blob-service-rest-api"
+_API_VERSION   = "2020-12-06"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
+
 class AzureBlobAdapter(Adapter):
     """Scatter chunks into Azure Blob Storage."""
 

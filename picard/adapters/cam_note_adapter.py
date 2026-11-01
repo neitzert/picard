@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cam-note"
 _BASE = "https://api.cam.com/v1"
-_TOKEN_ENV = "CAM_TOKEN"
+_TOKEN_ENV     = "CAM_TOKEN"
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

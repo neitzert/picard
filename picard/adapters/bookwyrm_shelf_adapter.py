@@ -12,6 +12,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bookwyrm-shelf"
+_API_DOCS_URL  = "https://docs.joinbookwyrm.com/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

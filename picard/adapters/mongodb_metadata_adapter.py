@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mongodb-metadata"
 _COLL = "objects"
+_API_DOCS_URL  = "https://www.mongodb.com/docs/drivers/python-drivers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id(chunk: str) -> str:

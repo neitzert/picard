@@ -22,6 +22,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "timerfd"
+
+_API_DOCS_URL  = "https://www.man7.org/linux/man-pages/man2/timerfd_create.2.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _CLOCK_MONOTONIC = 1
 _TFD_CLOEXEC     = 0o2000000
 

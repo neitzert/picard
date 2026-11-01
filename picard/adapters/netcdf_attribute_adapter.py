@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "netcdf-attribute"
+_API_DOCS_URL  = "https://docs.unidata.ucar.edu/netcdf-c/current/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _chunk_fid(encoded_chunk: str) -> str:

@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "cif-comment"
+_NAME          = "cif-comment"
+_API_DOCS_URL  = "https://www.iucr.org/resources/cif/spec/version1.1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _chunk_fid(encoded_chunk: str) -> str:

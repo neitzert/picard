@@ -35,6 +35,11 @@ except ImportError:
 _store: dict[str, str] = {}
 _lock = threading.Lock()
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9293"
+_API_VERSION   = "RFC9293"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 def _sniff_thread(port: int) -> None:
     if not _SCAPY_OK:

@@ -22,6 +22,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _HF_API = "https://huggingface.co/api"
+_API_DOCS_URL  = "https://huggingface.co/docs/hub/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class HuggingFaceAdapter(Adapter):

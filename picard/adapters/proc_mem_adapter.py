@@ -43,6 +43,11 @@ import socket
 import sys
 from typing import Sequence
 
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/proc.5.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 # ---------------------------------------------------------------------------

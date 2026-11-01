@@ -13,8 +13,12 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "mongodb-index-key"
-_COLL = "idx"
+_NAME          = "mongodb-index-key"
+_COLL          = "idx"
+_API_DOCS_URL  = "https://www.mongodb.com/docs/manual/indexes/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id(chunk: str) -> str:

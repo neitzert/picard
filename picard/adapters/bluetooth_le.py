@@ -22,6 +22,10 @@ _OP_READ = 0x02
 _OP_DELETE = 0x03
 _OP_LIST = 0x04
 _HEADER_SIZE = 7  # company_id(2) + op(1) + msg_id(4)
+_API_DOCS_URL  = "https://www.bluetooth.com/specifications/specs/core-specification/"
+_API_VERSION   = "5.4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class BluetoothLeAdapter(Adapter):

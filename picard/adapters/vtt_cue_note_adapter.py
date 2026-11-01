@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "vtt_cue_note"
+_API_DOCS_URL  = 'https://www.w3.org/TR/webvtt1/'
+_API_VERSION   = 'v1'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'none'
 
 
 def _make_vtt(token: str, encoded_chunk: str) -> str:

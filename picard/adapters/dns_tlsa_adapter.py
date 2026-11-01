@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dns-tlsa"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6698"
+_API_VERSION   = "rfc6698"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 class DNSTLSAAdapter(Adapter):

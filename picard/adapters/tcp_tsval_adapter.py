@@ -25,6 +25,11 @@ from picard.chunker import Chunk
 
 _ADAPTER_NAME = "tcp-tsval"
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7323"
+_API_VERSION   = "RFC7323"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 async def _companion_cmd(sock_path: str, command: str) -> str | None:
     """Send one line to the companion and return the response line, or None on error."""

@@ -16,7 +16,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "dali-scene"
+_NAME          = "dali-scene"
+_API_DOCS_URL  = "https://www.dali-alliance.org/dali/standards.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _MAX_BYTES = 16
 
 

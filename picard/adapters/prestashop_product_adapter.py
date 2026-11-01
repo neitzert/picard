@@ -9,6 +9,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "prestashop-product"
+_API_DOCS_URL  = "https://devdocs.prestashop-project.org/8/webservice/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class PrestaShopProductAdapter(Adapter):

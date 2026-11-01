@@ -22,6 +22,10 @@ if sys.platform != "linux":
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "j1939-pgn"
+_API_DOCS_URL  = "https://www.sae.org/standards/content/j1939_202304/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _PGN_PICARD = 0xFECA
 _MAX_BYTES = 1785
 

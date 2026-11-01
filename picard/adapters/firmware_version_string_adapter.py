@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "firmware-version-string"
 _BASE = "https://api.firmwareversionstring.com/v1"
-_TOKEN_ENV = "FIRMWARE_VERSION_STRING_TOKEN"
+_TOKEN_ENV     = "FIRMWARE_VERSION_STRING_TOKEN"
+_API_DOCS_URL  = "https://github.com/neitzert/picard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

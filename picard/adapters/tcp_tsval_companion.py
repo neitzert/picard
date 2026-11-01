@@ -19,6 +19,11 @@ _SOCK_PATH = "/tmp/picard_tcp_tsval.sock"
 _store: dict[str, bytes] = {}
 _manifest_index: dict[str, list[str]] = {}  # manifest_id -> [token, ...]
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7323"
+_API_VERSION   = "RFC7323"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 async def _handle(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
     try:

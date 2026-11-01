@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "recurly-account-note"
-_API_BASE = "https://v3.recurly.com"
+_API_BASE      = "https://v3.recurly.com"
+_API_DOCS_URL  = "https://developers.recurly.com/api/v2021-02-25"
+_API_VERSION   = "2021-02-25"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

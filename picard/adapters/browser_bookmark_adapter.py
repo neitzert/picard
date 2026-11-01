@@ -28,6 +28,12 @@ def _default_bookmarks_path() -> str:
     return os.path.join(home, ".config", "google-chrome", "Default", "Bookmarks")
 
 
+_API_DOCS_URL  = "https://github.com/nicowillis/chrome-bookmarks"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class BrowserBookmarkAdapter(Adapter):
     """Scatter chunks into browser bookmark URLs."""
 

@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dns_txid"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1035"
+_API_VERSION   = "rfc1035"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Minimal DNS query suffix (flags=standard query, 1 question)
 # Flags: QR=0, Opcode=0, AA=0, TC=0, RD=1, RA=0, Z=0, RCODE=0 = 0x0100

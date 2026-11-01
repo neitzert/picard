@@ -16,7 +16,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "clickhouse-row"
 _DB = "picard_ch"
-_TABLE = "chunks"
+_TABLE         = "chunks"
+_API_DOCS_URL  = "https://clickhouse.com/docs/en/interfaces/http"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 _DDL = (
     f"CREATE TABLE IF NOT EXISTS {_DB}.{_TABLE} "

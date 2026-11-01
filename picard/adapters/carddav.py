@@ -41,6 +41,12 @@ def _extract_uid(vcard_text: str) -> str | None:
     return m.group(1) if m else None
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6352"
+_API_VERSION   = "rfc-6352"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
+
 class CarddavAdapter(Adapter):
     """Scatter chunks into vCard contacts on a CardDAV server."""
 

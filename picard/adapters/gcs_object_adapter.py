@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "gcs-object"
 _UPLOAD_URL = "https://storage.googleapis.com/upload/storage/v1/b"
 _DOWNLOAD_URL = "https://storage.googleapis.com/storage/v1/b"
+_API_DOCS_URL  = "https://cloud.google.com/storage/docs/json_api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

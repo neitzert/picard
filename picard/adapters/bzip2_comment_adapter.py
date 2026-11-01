@@ -11,7 +11,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bzip2-comment"
-_DIR_ENV = "BZIP2_COMMENT_DIR"
+_DIR_ENV       = "BZIP2_COMMENT_DIR"
+_API_DOCS_URL  = "https://sourceware.org/bzip2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class Bzip2CommentAdapter(Adapter):

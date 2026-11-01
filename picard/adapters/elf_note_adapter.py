@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "elf-note"
+_NAME          = "elf-note"
+_API_DOCS_URL  = "https://refspecs.linuxfoundation.org/elf/elf.pdf"
+_API_VERSION   = "ELF64"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _NOTE_NAME = b"PICARD\x00\x00"
 _NOTE_TYPE = 0x7CAD
 

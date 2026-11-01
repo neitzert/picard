@@ -16,7 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API = "https://circleci.com/api/v2"
-_NAME = "circleci-env"
+_NAME          = "circleci-env"
+_API_DOCS_URL  = "https://circleci.com/docs/api/v2/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id(encoded: str) -> str:

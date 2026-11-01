@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nic-eeprom"
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/networking/ethtool-netlink.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _STORE: dict[str, str] = {}
 
 

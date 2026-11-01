@@ -12,7 +12,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "monday-item"
-_API_URL = "https://api.monday.com/v2"
+_API_URL       = "https://api.monday.com/v2"
+_API_DOCS_URL  = "https://developer.monday.com/apps/docs/mondayapi"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

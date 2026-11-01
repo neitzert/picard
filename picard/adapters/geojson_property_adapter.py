@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "geojson_property"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7946"
+_API_VERSION   = "RFC7946"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class GeoJsonPropertyAdapter(Adapter):

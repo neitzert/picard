@@ -12,6 +12,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hubzilla-channel"
+_API_DOCS_URL  = "https://framagit.org/hubzilla/core/-/wikis/home"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

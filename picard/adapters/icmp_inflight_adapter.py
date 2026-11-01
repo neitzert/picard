@@ -58,7 +58,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 # Constants
 # ---------------------------------------------------------------------------
 
-_ADAPTER_NAME = "icmp-inflight"
+_ADAPTER_NAME  = "icmp-inflight"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc792"
+_API_VERSION   = "RFC792"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _MAGIC = b"PICD"           # 4-byte magic prefix in every fragment payload
 _HEADER_SIZE = 8            # magic(4) + frag_count(2) + frag_idx(2)
 _MAX_PAYLOAD  = 1400        # MTU-safe ICMP payload size (Ethernet 1500 - IP/ICMP headers)

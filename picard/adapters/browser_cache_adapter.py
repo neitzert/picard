@@ -59,6 +59,12 @@ async () => {
 _HTML_STUB = "<html><head></head><body>PICARD</body></html>"
 
 
+_API_DOCS_URL  = "https://w3c.github.io/ServiceWorker/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class BrowserCacheAdapter(Adapter):
     """Scatter chunks into the browser Cache API via Playwright."""
 

@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "bigcommerce-product"
 _API_BASE = "https://api.bigcommerce.com/stores"
+_API_DOCS_URL  = "https://developer.bigcommerce.com/docs/rest-catalog/products"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class BigcommerceProductAdapter(Adapter):

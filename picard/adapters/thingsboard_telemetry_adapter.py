@@ -13,6 +13,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "thingsboard-telemetry"
 
+_API_DOCS_URL  = "https://thingsboard.io/docs/reference/rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
+
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:
     try:

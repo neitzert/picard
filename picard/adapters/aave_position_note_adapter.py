@@ -9,6 +9,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "aave-position-note"
+_API_DOCS_URL  = "https://docs.aave.com/developers/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class AavePositionNoteAdapter(Adapter):

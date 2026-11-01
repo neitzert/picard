@@ -4,7 +4,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "purview-description"
+_ADAPTER_NAME  = "purview-description"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/purview/purview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

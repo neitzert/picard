@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'quickbooks-memo'
+_ADAPTER_NAME  = 'quickbooks-memo'
+_API_DOCS_URL  = "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/journalentry"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class QuickBooksMemoAdapter(Adapter):

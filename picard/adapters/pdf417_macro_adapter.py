@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pdf417-macro"
+_API_DOCS_URL  = "https://www.iso.org/standard/43816.html"
+_API_VERSION   = "ISO15438"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

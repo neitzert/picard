@@ -13,7 +13,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_ADAPTER_NAME = "smb-comment"
+_ADAPTER_NAME  = "smb-comment"
+_API_DOCS_URL  = "https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class SmbCommentAdapter(Adapter):

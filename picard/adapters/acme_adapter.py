@@ -25,6 +25,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8555"
+_API_VERSION   = "rfc8555"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class AcmeAdapter(Adapter):
     """Scatter chunks into ACME order SANs."""
 

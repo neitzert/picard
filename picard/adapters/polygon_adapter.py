@@ -11,6 +11,11 @@ from __future__ import annotations
 
 from typing import Sequence
 
+_API_DOCS_URL  = "https://docs.polygon.technology/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 

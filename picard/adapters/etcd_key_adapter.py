@@ -14,7 +14,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "etcd-key"
+_NAME          = "etcd-key"
+_API_DOCS_URL  = "https://etcd.io/docs/v3.5/dev-guide/api_reference_v3/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _PREFIX = "/picard/"
 
 

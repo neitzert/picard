@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'sharpspring-note'
+_ADAPTER_NAME  = 'sharpspring-note'
+_API_DOCS_URL  = "https://help.sharpspring.com/hc/en-us/articles/115001065687-API-Overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class SharpSpringNoteAdapter(Adapter):

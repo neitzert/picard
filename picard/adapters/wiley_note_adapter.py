@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wiley-note"
 _BASE = "https://api.wiley.com/v1"
-_TOKEN_ENV = "WILEY_TOKEN"
+_TOKEN_ENV     = "WILEY_TOKEN"
+_API_DOCS_URL  = "https://onlinelibrary.wiley.com/library-info/resources/text-and-data-mining"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

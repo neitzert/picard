@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dropbox-file"
+_API_DOCS_URL  = "https://www.dropbox.com/developers/documentation/http/documentation"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _CONTENT_URL = "https://content.dropboxapi.com/2"
 _API_URL = "https://api.dropboxapi.com/2"
 

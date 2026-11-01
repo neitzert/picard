@@ -4,7 +4,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "mendeley-description"
+_ADAPTER_NAME  = "mendeley-description"
+_API_DOCS_URL  = "https://dev.mendeley.com/methods/#datasets"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

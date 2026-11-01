@@ -11,6 +11,11 @@ from picard.chunker import Chunk
 
 _NAME = "stun-username-attr"
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5389"
+_API_VERSION   = "RFC5389"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class StunUsernameAttrAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:
         self._max = max_chunk_bytes

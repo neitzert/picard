@@ -50,6 +50,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 # ---------------------------------------------------------------------------
 
 _ADAPTER_NAME  = "rtp-inflight"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3550"
+_API_VERSION   = "RFC 3550"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _RTP_VERSION   = 2
 _PAYLOAD_TYPE  = 96              # dynamic, per RFC 3550
 _RTP_HDR_SIZE  = 12              # fixed header bytes

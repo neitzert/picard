@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "neon"
+_API_DOCS_URL  = "https://neon.tech/docs/introduction"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class NeonAdapter(Adapter):

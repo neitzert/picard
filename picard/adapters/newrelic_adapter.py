@@ -12,7 +12,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_INSIGHTS_URL = "https://insights-collector.newrelic.com/v1/accounts"
+_INSIGHTS_URL  = "https://insights-collector.newrelic.com/v1/accounts"
+_API_DOCS_URL  = "https://docs.newrelic.com/docs/data-apis/ingest-apis/event-api/introduction-event-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class NewRelicAdapter(Adapter):

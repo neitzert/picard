@@ -8,6 +8,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "azure-service-bus"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/servicebus"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_from_chunk(chunk: str) -> str:

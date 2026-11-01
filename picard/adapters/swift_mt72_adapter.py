@@ -11,6 +11,11 @@ from picard.chunker import Chunk
 
 _NAME = "swift-mt72"
 
+_API_DOCS_URL  = "https://www.swift.com/standards/data-standards/fin-and-mx-message-standards"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class SwiftMt72Adapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:
         self._max = max_chunk_bytes

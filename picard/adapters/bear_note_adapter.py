@@ -13,6 +13,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "bear-note"
+_API_DOCS_URL  = "https://bear.app/faq/x-callback-url-scheme-documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 if sys.platform != "darwin":
     raise ImportError(

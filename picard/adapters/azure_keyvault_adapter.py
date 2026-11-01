@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "azure-keyvault"
 _API_VER = "7.4"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/keyvault/secrets/get-secret/operation"
+_API_VERSION   = "7.4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

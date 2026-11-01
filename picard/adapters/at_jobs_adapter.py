@@ -19,6 +19,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/at.html"
+_API_VERSION   = "POSIX.1-2017"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class AtJobsAdapter(Adapter):
     """Scatter chunks into at(1) scheduled jobs."""
 

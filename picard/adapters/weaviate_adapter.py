@@ -19,6 +19,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "weaviate"
+_API_DOCS_URL  = 'https://weaviate.io/developers/weaviate/api/rest'
+_API_VERSION   = 'v1'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'bearer'
 
 
 def _chunk_uuid(manifest_id: str, block_index: int, chunk_index: int) -> str:

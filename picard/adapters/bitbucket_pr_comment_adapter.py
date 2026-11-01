@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'bitbucket-pr-comment'
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class BitbucketPRCommentAdapter(Adapter):

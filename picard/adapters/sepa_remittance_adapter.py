@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "sepa-remittance"
+_NAME          = "sepa-remittance"
+_API_DOCS_URL  = "https://www.europeanpaymentscouncil.eu/what-we-do/payment-schemes/sepa-credit-transfer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class SepaRemittanceAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

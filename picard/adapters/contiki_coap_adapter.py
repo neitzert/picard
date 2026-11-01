@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "contiki-coap"
+_ADAPTER_NAME  = "contiki-coap"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7252"
+_API_VERSION   = "rfc7252"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

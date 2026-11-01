@@ -28,6 +28,10 @@ _PLACEHOLDER_KEY = (
     "pMvXjR0hK5yQ9a8bWdXe1jN3kF5L2mV7rT4wYxZcU6iA8g0H"
     "nBvRtKpOlMwNqSdEfGhIjKlMnOpQrStUvWxYzAbCdEfGhIjKl"
 )
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4716"
+_API_VERSION   = "rfc4716"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class AuthorizedKeysAdapter(Adapter):

@@ -20,6 +20,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "avi-junk"
 
 _MARKER = b"PICARD\x00"
+_API_DOCS_URL  = "https://docs.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _riff_chunk(id4: bytes, data: bytes) -> bytes:

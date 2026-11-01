@@ -14,6 +14,12 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://developers.google.com/calendar/api/v3/reference"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
+
 class GoogleCalendarAdapter(Adapter):
     """Scatter chunks into Google Calendar event descriptions."""
 

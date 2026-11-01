@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "jsonrpc-id-field"
+_API_DOCS_URL  = "https://www.jsonrpc.org/specification"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _find_free_port() -> int:

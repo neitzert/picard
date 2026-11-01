@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "k8s-annotation"
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _ANNO_PREFIX = "picard.io/"
 
 

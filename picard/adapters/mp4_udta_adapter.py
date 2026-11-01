@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mp4-udta"
+_API_DOCS_URL  = "https://www.iso.org/standard/83102.html"
+_API_VERSION   = "ISO 14496-12"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _box(name: bytes, data: bytes) -> bytes:

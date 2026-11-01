@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _GRAPH_URL = "https://graph.facebook.com/v17.0"
+_API_DOCS_URL  = 'https://developers.facebook.com/docs/whatsapp/cloud-api'
+_API_VERSION   = 'v17.0'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'bearer'
 
 
 class WhatsAppAdapter(Adapter):

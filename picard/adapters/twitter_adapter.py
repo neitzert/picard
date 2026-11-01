@@ -22,6 +22,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API = "https://api.twitter.com/2"
 _WEB = "https://x.com"
+_API_DOCS_URL  = 'https://developer.twitter.com/en/docs/twitter-api'
+_API_VERSION   = 'v2'
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = 'bearer'
 
 
 class TwitterAdapter(Adapter):

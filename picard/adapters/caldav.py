@@ -43,6 +43,12 @@ def _parse_description(ical_text: str) -> str:
     return value.replace("\r\n ", "").replace("\n ", "")
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4791"
+_API_VERSION   = "rfc-4791"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
+
 class CalDavAdapter(Adapter):
     """Scatter chunks into CalDAV calendar events."""
 

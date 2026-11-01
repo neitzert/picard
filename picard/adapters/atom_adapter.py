@@ -17,6 +17,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4287"
+_API_VERSION   = "rfc4287"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class AtomAdapter(Adapter):
     """Scatter chunks into Atom feed entries."""
 

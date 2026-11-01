@@ -8,6 +8,11 @@ from picard.registry import register_adapter
 
 _ADAPTER_NAME = "tiltfile-comment"
 
+_API_DOCS_URL  = "https://docs.tilt.dev/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 @register_adapter
 class TiltfileCommentAdapter(Adapter):

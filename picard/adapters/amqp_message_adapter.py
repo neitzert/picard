@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "amqp-message"
+_API_DOCS_URL  = "https://www.amqp.org/specification/0-9-1/amqp-org-download"
+_API_VERSION   = "0-9-1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 try:
     import aio_pika as _aio_pika

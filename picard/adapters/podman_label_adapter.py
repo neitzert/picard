@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "podman-label"
+_API_DOCS_URL  = "https://docs.podman.io/en/latest/_static/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _LABEL_KEY = "picard.chunk"
 _MANIFEST_KEY = "picard.manifest"
 _IMAGE = "busybox:latest"

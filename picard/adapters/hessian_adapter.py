@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hessian"
+_API_DOCS_URL  = "http://hessian.caucho.com/doc/hessian-serialization.html"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Hessian 2.0 type codes
 _H_MAP = 0x4D          # 'M' -- typed map

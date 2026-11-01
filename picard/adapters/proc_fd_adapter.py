@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "proc_fd"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/proc.5.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class ProcFdAdapter(Adapter):

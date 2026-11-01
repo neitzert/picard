@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "gamejolt-post"
 _API_BASE = "https://gamejolt.com/api/game/v1_2"
+_API_DOCS_URL  = "https://gamejolt.com/game-api/doc"
+_API_VERSION   = "v1_2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class GamejoltPostAdapter(Adapter):

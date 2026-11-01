@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "azure-table-storage"
 _TABLE = "picardchunks"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/storageservices/table-service-rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 def _manifest_from_chunk(chunk: str) -> str:
