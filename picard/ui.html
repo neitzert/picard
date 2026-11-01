@@ -909,13 +909,21 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               </div>
             </div>
             <div class="form-group" style="margin-bottom:12px">
-              <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)">Tor binary path</label>
-              <div style="display:flex;gap:8px">
-                <input type="text" id="tor-binary-input" placeholder="tor  (or full path)" style="flex:1;font-family:var(--mono);font-size:12px">
-                <input type="number" id="tor-socks-port" placeholder="9050" value="9050" min="1" max="65535" style="width:80px;font-size:12px" title="SOCKS5 port">
-                <button class="btn" onclick="torSaveConfig()">Save</button>
+              <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)">Tor binary</label>
+              <div style="display:flex;gap:8px;margin-bottom:6px">
+                <input type="text" id="tor-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
+                <button class="btn" id="tor-browse-btn" onclick="torBrowse('tor-binary-input')">Browse...</button>
               </div>
-              <div id="tor-binary-resolved" style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono)"></div>
+              <div style="display:flex;gap:8px">
+                <div style="flex:1">
+                  <label style="font-size:10px;color:var(--text3)">SOCKS5 port</label>
+                  <input type="number" id="tor-socks-port" value="9050" min="1" max="65535" style="width:100%;font-size:12px">
+                </div>
+                <div style="display:flex;align-items:flex-end">
+                  <button class="btn btn-primary" onclick="torSaveConfig()">Save</button>
+                </div>
+              </div>
+              <div id="tor-binary-resolved" style="font-size:11px;color:var(--text3);margin-top:6px;font-family:var(--mono)"></div>
             </div>
             <p style="color:var(--text2);font-size:12px;margin:0">
               Routes adapter traffic marked "Via Tor" through SOCKS5. SOCKS5 port default is 9050.
@@ -1188,7 +1196,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   <div style="display:flex;gap:8px;align-items:flex-end">
                     <div style="flex:1">
                       <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">Path or command</label>
-                      <input type="text" id="tor-settings-binary-input" placeholder="tor" style="width:100%;font-family:var(--mono);font-size:12px">
+                      <div style="display:flex;gap:6px">
+                        <input type="text" id="tor-settings-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
+                        <button class="btn" onclick="torBrowse('tor-settings-binary-input')">Browse...</button>
+                      </div>
                     </div>
                     <div>
                       <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">SOCKS port</label>
@@ -2832,6 +2843,31 @@ async function torCheckStatus() {
     const log = document.getElementById('tor-log');
     if (log) log.textContent = 'Status check failed: ' + e.message;
   }
+}
+
+async function torBrowse(targetId) {
+  const btn = event.target;
+  btn.disabled = true;
+  btn.textContent = 'Opening...';
+  try {
+    const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe&initialdir=C%3A%5C', {
+      headers: { 'Origin': location.origin }
+    });
+    const d = await r.json();
+    if (d.path) {
+      document.getElementById(targetId).value = d.path;
+      // keep both panels in sync
+      const other = targetId === 'tor-binary-input' ? 'tor-settings-binary-input' : 'tor-binary-input';
+      const el = document.getElementById(other);
+      if (el) el.value = d.path;
+    } else if (d.error) {
+      toast('Browse failed: ' + d.error, true);
+    }
+  } catch(e) {
+    toast('Browse failed: ' + e.message, true);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Browse...';
 }
 
 async function torSaveConfig() {

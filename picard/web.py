@@ -920,6 +920,26 @@ async def adapter_env_vars():
 _tor_manager = None
 
 
+@app.get("/api/browse-file")
+async def browse_file(title: str = "Select file", filter: str = "exe", initialdir: str = "C:\\"):
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+        filetypes = [("Executables", "*.exe *.bat *.cmd"), ("All files", "*.*")] if filter == "exe" else [("All files", "*.*")]
+        loop = asyncio.get_event_loop()
+        def _pick():
+            root = tk.Tk()
+            root.withdraw()
+            root.attributes("-topmost", True)
+            path = filedialog.askopenfilename(title=title, filetypes=filetypes, initialdir=initialdir)
+            root.destroy()
+            return path or ""
+        path = await loop.run_in_executor(None, _pick)
+        return JSONResponse({"path": path})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=500)
+
+
 @app.get("/api/tor/config")
 async def tor_config_get():
     import shutil, tomllib
