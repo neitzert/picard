@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mockplus-note"
 _BASE = "https://api.mockplus.com/v1"
-_TOKEN_ENV = "MOCKPLUS_TOKEN"
+_TOKEN_ENV     = "MOCKPLUS_TOKEN"
+_API_DOCS_URL  = "https://www.mockplus.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

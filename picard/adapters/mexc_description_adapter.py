@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mexc-description"
 _BASE = "https://api.mexc.com/v1"
-_TOKEN_ENV = "MEXC_TOKEN"
+_TOKEN_ENV     = "MEXC_TOKEN"
+_API_DOCS_URL  = "https://mexcdevelop.github.io/apidocs/spot_v3_en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

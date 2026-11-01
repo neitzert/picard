@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "arcadia-note"
 _BASE = "https://api.arcadia.com/v1"
-_TOKEN_ENV = "ARCADIA_TOKEN"
+_TOKEN_ENV     = "ARCADIA_TOKEN"
+_API_DOCS_URL  = "https://docs.arcadia.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

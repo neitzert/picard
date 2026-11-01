@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stream-elements-description"
 _BASE = "https://api.streamelements.com/v1"
 _TOKEN_ENV = "STREAM_ELEMENTS_TOKEN"
+_API_DOCS_URL  = "https://docs.streamelements.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

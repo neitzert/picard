@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "podbean-note"
 _BASE = "https://api.podbean.com/v1"
-_TOKEN_ENV = "PODBEAN_TOKEN"
+_TOKEN_ENV     = "PODBEAN_TOKEN"
+_API_DOCS_URL  = "https://developers.podbean.com/podbean-api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

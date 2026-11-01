@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "things3-note"
 _BASE = "https://api.things3.com/v1"
-_TOKEN_ENV = "THINGS3_TOKEN"
+_TOKEN_ENV     = "THINGS3_TOKEN"
+_API_DOCS_URL  = "https://culturedcode.com/things/support/articles/2803573/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

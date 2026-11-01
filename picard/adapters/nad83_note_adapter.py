@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nad83-note"
 _BASE = "https://api.nad83.com/v1"
-_TOKEN_ENV = "NAD83_TOKEN"
+_TOKEN_ENV     = "NAD83_TOKEN"
+_API_DOCS_URL  = "https://geodesy.noaa.gov/web_services/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

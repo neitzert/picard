@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nsf-game-title"
 _BASE = "https://api.nsfgametitle.com/v1"
-_TOKEN_ENV = "NSF_GAME_TITLE_TOKEN"
+_TOKEN_ENV     = "NSF_GAME_TITLE_TOKEN"
+_API_DOCS_URL  = "https://wiki.nesdev.org/w/index.php/NSF"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

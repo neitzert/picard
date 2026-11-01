@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "smokeball-note"
 _BASE = "https://api.smokeball.com/v1"
-_TOKEN_ENV = "SMOKEBALL_TOKEN"
+_TOKEN_ENV     = "SMOKEBALL_TOKEN"
+_API_DOCS_URL  = "https://smokeball.github.io/public-api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

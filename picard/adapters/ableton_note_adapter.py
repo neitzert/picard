@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ableton-note"
 _BASE = "https://api.ableton.com/v1"
-_TOKEN_ENV = "ABLETON_TOKEN"
+_TOKEN_ENV     = "ABLETON_TOKEN"
+_API_DOCS_URL  = "https://help.ableton.com/hc/en-us/sections/206866065"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

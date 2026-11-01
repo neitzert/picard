@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sellercloud-note"
 _BASE = "https://api.sellercloud.com/v1"
-_TOKEN_ENV = "SELLERCLOUD_TOKEN"
+_TOKEN_ENV     = "SELLERCLOUD_TOKEN"
+_API_DOCS_URL  = "https://developer.sellercloud.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

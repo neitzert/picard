@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "maildir-flags"
 _BASE = "https://api.maildirflags.com/v1"
-_TOKEN_ENV = "MAILDIR_FLAGS_TOKEN"
+_TOKEN_ENV     = "MAILDIR_FLAGS_TOKEN"
+_API_DOCS_URL  = "https://cr.yp.to/proto/maildir.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

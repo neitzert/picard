@@ -9,6 +9,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "wasabi-s3"
+_API_DOCS_URL  = "https://docs.wasabi.com/docs/wasabi-api-guide"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _ENDPOINTS = {
     "us-east-1": "https://s3.wasabisys.com",

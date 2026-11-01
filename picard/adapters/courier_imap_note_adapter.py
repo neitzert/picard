@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "courier-imap-note"
 _BASE = "https://api.courierimap.com/v1"
-_TOKEN_ENV = "COURIER_IMAP_TOKEN"
+_TOKEN_ENV     = "COURIER_IMAP_TOKEN"
+_API_DOCS_URL  = "https://www.courier-mta.org/imap/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

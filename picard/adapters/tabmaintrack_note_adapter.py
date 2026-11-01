@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tabmaintrack-note"
 _BASE = "https://api.tabmaintrack.com/v1"
-_TOKEN_ENV = "TABMAINTRACK_TOKEN"
+_TOKEN_ENV     = "TABMAINTRACK_TOKEN"
+_API_DOCS_URL  = "https://api.tabmaintrack.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

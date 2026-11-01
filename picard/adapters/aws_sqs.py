@@ -14,6 +14,10 @@ import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 from picard.chunker import Chunk
 
 

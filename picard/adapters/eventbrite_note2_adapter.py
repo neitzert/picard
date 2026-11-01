@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "eventbrite-note2"
 _BASE = "https://api.eventbrite2.com/v1"
-_TOKEN_ENV = "EVENTBRITE2_TOKEN"
+_TOKEN_ENV     = "EVENTBRITE2_TOKEN"
+_API_DOCS_URL  = "https://www.eventbrite.com/platform/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

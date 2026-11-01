@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "square-restaurants-note"
 _BASE = "https://api.squarerestaurants.com/v1"
 _TOKEN_ENV = "SQUARE_RESTAURANTS_TOKEN"
+_API_DOCS_URL  = "https://developer.squareup.com/reference/square"
+_API_VERSION   = "2024-11-20"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

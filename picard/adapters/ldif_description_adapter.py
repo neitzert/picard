@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ldif-description"
 _BASE = "https://api.ldif.com/v1"
-_TOKEN_ENV = "LDIF_TOKEN"
+_TOKEN_ENV     = "LDIF_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2849"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

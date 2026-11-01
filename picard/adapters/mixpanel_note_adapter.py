@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mixpanel-note"
 _BASE = "https://mixpanel.com/api/2.0"
 _TOKEN_ENV = "MIXPANEL_TOKEN"
+_API_DOCS_URL  = "https://developer.mixpanel.com/reference/overview"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

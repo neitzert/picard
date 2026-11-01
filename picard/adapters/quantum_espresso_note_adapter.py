@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "quantum-espresso-note"
 _BASE = "https://api.quantumespresso.com/v1"
 _TOKEN_ENV = "QUANTUM_ESPRESSO_TOKEN"
+_API_DOCS_URL  = "https://www.quantum-espresso.org/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

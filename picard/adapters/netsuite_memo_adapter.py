@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'netsuite-memo'
+_ADAPTER_NAME  = 'netsuite-memo'
+_API_DOCS_URL  = "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/"
+_API_VERSION   = "2024.1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class NetSuiteMemoAdapter(Adapter):

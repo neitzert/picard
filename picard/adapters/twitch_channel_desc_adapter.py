@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "twitch-channel-desc"
 _API_BASE = "https://api.twitch.tv/helix"
+_API_DOCS_URL  = "https://dev.twitch.tv/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class TwitchChannelDescAdapter(Adapter):

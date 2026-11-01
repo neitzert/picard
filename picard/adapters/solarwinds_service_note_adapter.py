@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "solarwinds-service-note"
 _BASE = "https://api.solarwindsservice.com/v1"
-_TOKEN_ENV = "SOLARWINDS_SERVICE_TOKEN"
+_TOKEN_ENV     = "SOLARWINDS_SERVICE_TOKEN"
+_API_DOCS_URL  = "https://documentation.solarwinds.com/en/success_center/orionplatform/content/core-api-v3.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

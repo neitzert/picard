@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "spring-javadoc"
 _BASE = "https://api.springjavadoc.com/v1"
 _TOKEN_ENV = "SPRING_JAVADOC_TOKEN"
+_API_DOCS_URL  = "https://docs.spring.io/spring-boot/docs/current/actuator-api/htmlsingle/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

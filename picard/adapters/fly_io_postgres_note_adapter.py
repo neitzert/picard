@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fly-io-postgres-note"
 _BASE = "https://api.flyiopostgres.com/v1"
-_TOKEN_ENV = "FLY_IO_POSTGRES_TOKEN"
+_TOKEN_ENV     = "FLY_IO_POSTGRES_TOKEN"
+_API_DOCS_URL  = "https://fly.io/docs/machines/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "teamwork-desk-note"
 _BASE = "https://api.teamworkdesk.com/v1"
 _TOKEN_ENV = "TEAMWORK_DESK_TOKEN"
+_API_DOCS_URL  = "https://apidocs.teamwork.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -17,6 +17,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "nuget-package"
 _NUGET_API = "https://www.nuget.org/api/v2/package"
 _NUGET_SEARCH = "https://api.nuget.org/v3/query"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/nuget/api/overview"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_from_chunk(encoded_chunk: str) -> str:

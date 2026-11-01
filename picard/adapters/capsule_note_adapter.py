@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "capsule-note"
 _BASE = "https://api.capsulecrm.com/api/v2"
-_TOKEN_ENV = "CAPSULE_TOKEN"
+_TOKEN_ENV     = "CAPSULE_TOKEN"
+_API_DOCS_URL  = "https://developer.capsulecrm.com/v2/overview/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

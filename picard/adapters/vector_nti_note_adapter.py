@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vector-nti-note"
 _BASE = "https://api.vectornti.com/v1"
 _TOKEN_ENV = "VECTOR_NTI_TOKEN"
+_API_DOCS_URL  = "https://www.thermofisher.com/us/en/home/life-science/cloning/vector-nti-software.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

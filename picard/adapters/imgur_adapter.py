@@ -20,6 +20,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 import aiohttp
 
 _API = "https://api.imgur.com/3"
+_API_DOCS_URL  = "https://apidocs.imgur.com/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 # 1x1 transparent PNG
 _PIXEL_PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4"

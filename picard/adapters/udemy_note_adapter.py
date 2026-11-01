@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "udemy-note"
 _BASE = "https://api.udemy.com/v1"
 _TOKEN_ENV = "UDEMY_TOKEN"
+_API_DOCS_URL  = "https://www.udemy.com/developers/affiliate/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

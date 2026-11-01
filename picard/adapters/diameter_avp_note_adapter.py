@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "diameter-avp-note"
 _BASE = "https://api.diameteravp.com/v1"
 _TOKEN_ENV = "DIAMETER_AVP_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6733"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

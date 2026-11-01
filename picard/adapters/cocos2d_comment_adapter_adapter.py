@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cocos2d-comment-adapter"
 _TOKEN_ENV = "COCOS2D_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://docs.cocos2d-x.org/api-ref/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.cocos2d.com/v1"
 
 

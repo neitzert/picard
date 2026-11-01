@@ -17,7 +17,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_API = "https://api.stackexchange.com/2.3"
+_API           = "https://api.stackexchange.com/2.3"
+_API_DOCS_URL  = "https://api.stackexchange.com/docs"
+_API_VERSION   = "2.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _MARKER = "<!-- PCHK -->"
 
 

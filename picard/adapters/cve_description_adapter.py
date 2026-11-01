@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cve-description"
 _BASE = "https://api.cve.com/v1"
-_TOKEN_ENV = "CVE_TOKEN"
+_TOKEN_ENV     = "CVE_TOKEN"
+_API_DOCS_URL  = "https://nvd.nist.gov/developers/vulnerabilities"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

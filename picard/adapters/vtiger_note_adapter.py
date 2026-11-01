@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vtiger-note"
 _BASE = "https://api.vtiger.com/v1"
 _TOKEN_ENV = "VTIGER_TOKEN"
+_API_DOCS_URL  = "https://www.vtiger.com/docs/crm-rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

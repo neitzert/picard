@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "firestore-document-note"
 _BASE = "https://api.firestoredocument.com/v1"
-_TOKEN_ENV = "FIRESTORE_DOCUMENT_TOKEN"
+_TOKEN_ENV     = "FIRESTORE_DOCUMENT_TOKEN"
+_API_DOCS_URL  = "https://firebase.google.com/docs/firestore/reference/rest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

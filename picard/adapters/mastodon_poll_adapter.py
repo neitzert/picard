@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mastodon-poll"
+_API_DOCS_URL  = "https://docs.joinmastodon.org/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _OPT_MAX = 50
 _MAX_OPTS = 4
 

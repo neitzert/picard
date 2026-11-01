@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "navisworks-description"
 _BASE = "https://api.navisworks.com/v1"
-_TOKEN_ENV = "NAVISWORKS_TOKEN"
+_TOKEN_ENV     = "NAVISWORKS_TOKEN"
+_API_DOCS_URL  = "https://aps.autodesk.com/en/docs/navisworks/v1/developers_guide/overview/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

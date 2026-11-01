@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gtp-extension-note"
 _BASE = "https://api.gtpextension.com/v1"
 _TOKEN_ENV = "GTP_EXTENSION_TOKEN"
+_API_DOCS_URL  = "https://www.3gpp.org/technologies/keywords-acronyms/99-other/97-gtp"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

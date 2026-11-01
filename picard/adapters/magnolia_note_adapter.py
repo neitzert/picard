@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "magnolia-note"
 _BASE = "https://api.magnolia.com/v1"
 _TOKEN_ENV = "MAGNOLIA_TOKEN"
+_API_DOCS_URL  = "https://docs.magnolia-cms.com/product-docs/6.2/developing/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

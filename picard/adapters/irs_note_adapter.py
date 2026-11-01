@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "irs-note"
 _BASE = "https://api.irs.com/v1"
-_TOKEN_ENV = "IRS_TOKEN"
+_TOKEN_ENV     = "IRS_TOKEN"
+_API_DOCS_URL  = "https://www.irs.gov/e-file-providers/overview-of-e-file-partner-services"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

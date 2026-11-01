@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "xbox-achievement-note"
 _BASE = "https://api.xboxachievement.com/v1"
-_TOKEN_ENV = "XBOX_ACHIEVEMENT_TOKEN"
+_TOKEN_ENV     = "XBOX_ACHIEVEMENT_TOKEN"
+_API_DOCS_URL  = "https://developer.microsoft.com/en-us/games/xbox/docs/xboxlive/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

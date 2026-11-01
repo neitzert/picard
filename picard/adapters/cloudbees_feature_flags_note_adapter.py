@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cloudbees-feature-flags-note"
 _BASE = "https://api.cloudbeesfeatureflags.com/v1"
 _TOKEN_ENV = "CLOUDBEES_FEATURE_FLAGS_TOKEN"
+_API_DOCS_URL  = "https://docs.cloudbees.com/docs/cloudbees-feature-flags/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

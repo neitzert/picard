@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "traefik-note"
 _BASE = "https://api.traefik.com/v1"
-_TOKEN_ENV = "TRAEFIK_TOKEN"
+_TOKEN_ENV     = "TRAEFIK_TOKEN"
+_API_DOCS_URL  = "https://doc.traefik.io/traefik/operations/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

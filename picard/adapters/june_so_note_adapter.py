@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "june-so-note"
 _BASE = "https://api.juneso.com/v1"
-_TOKEN_ENV = "JUNE_SO_TOKEN"
+_TOKEN_ENV     = "JUNE_SO_TOKEN"
+_API_DOCS_URL  = "https://www.june.so/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

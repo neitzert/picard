@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sdl-tridion-note"
 _BASE = "https://api.sdltridion.com/v1"
-_TOKEN_ENV = "SDL_TRIDION_TOKEN"
+_TOKEN_ENV     = "SDL_TRIDION_TOKEN"
+_API_DOCS_URL  = "https://docs.rws.com/tridion-sites/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

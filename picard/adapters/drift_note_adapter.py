@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "drift-note"
 _BASE = "https://driftapi.com/messages"
 _TOKEN_ENV = "DRIFT_TOKEN"
+_API_DOCS_URL  = "https://devdocs.drift.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

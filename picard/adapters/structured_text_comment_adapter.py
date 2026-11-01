@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "structured-text-comment"
 _TOKEN_ENV = "STRUCTURED_TEXT_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://developer.structured.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.structured.com/v1"
 
 

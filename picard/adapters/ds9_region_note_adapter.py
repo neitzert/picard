@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ds9-region-note"
 _BASE = "https://api.ds9region.com/v1"
-_TOKEN_ENV = "DS9_REGION_TOKEN"
+_TOKEN_ENV     = "DS9_REGION_TOKEN"
+_API_DOCS_URL  = "https://ds9.si.edu/doc/ref/region.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

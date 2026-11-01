@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mirth-note"
 _BASE = "https://api.mirth.com/v1"
-_TOKEN_ENV = "MIRTH_TOKEN"
+_TOKEN_ENV     = "MIRTH_TOKEN"
+_API_DOCS_URL  = "https://www.nextgen.com/products-and-services/nextgen-connect-integration-engine-formerly-mirth-connect"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

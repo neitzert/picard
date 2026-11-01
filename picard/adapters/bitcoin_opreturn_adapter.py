@@ -23,6 +23,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://developer.bitcoin.org/reference/rpc/"
+_API_VERSION   = "v26"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
 class BitcoinOpReturnAdapter(Adapter):
     """Scatter chunks into Bitcoin OP_RETURN outputs."""
 

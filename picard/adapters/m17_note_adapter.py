@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "m17-note"
 _BASE = "https://api.m17.com/v1"
-_TOKEN_ENV = "M17_TOKEN"
+_TOKEN_ENV     = "M17_TOKEN"
+_API_DOCS_URL  = "https://spec.m17project.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

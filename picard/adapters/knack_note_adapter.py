@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "knack-note"
 _BASE = "https://api.knack.com/v1"
-_TOKEN_ENV = "KNACK_TOKEN"
+_TOKEN_ENV     = "KNACK_TOKEN"
+_API_DOCS_URL  = "https://docs.knack.com/reference/api-overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

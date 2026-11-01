@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'sendinblue-campaign'
-_API_BASE = 'https://api.brevo.com/v3'
+_API_BASE      = 'https://api.brevo.com/v3'
+_API_DOCS_URL  = "https://developers.brevo.com/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class SendinblueCampaignAdapter(Adapter):

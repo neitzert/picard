@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gg-note"
 _BASE = "https://api.gg.com/v1"
-_TOKEN_ENV = "GG_TOKEN"
+_TOKEN_ENV     = "GG_TOKEN"
+_API_DOCS_URL  = "https://api.gg.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

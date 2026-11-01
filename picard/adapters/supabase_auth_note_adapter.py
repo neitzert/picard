@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "supabase-auth-note"
 _BASE = "https://api.supabaseauth.com/v1"
 _TOKEN_ENV = "SUPABASE_AUTH_TOKEN"
+_API_DOCS_URL  = "https://supabase.com/docs/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

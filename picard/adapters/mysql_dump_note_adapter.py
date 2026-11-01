@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mysql-dump-note"
 _BASE = "https://api.mysqldump.com/v1"
-_TOKEN_ENV = "MYSQL_DUMP_TOKEN"
+_TOKEN_ENV     = "MYSQL_DUMP_TOKEN"
+_API_DOCS_URL  = "https://dev.mysql.com/doc/refman/8.0/en/"
+_API_VERSION   = "8.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

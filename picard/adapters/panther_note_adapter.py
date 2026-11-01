@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "panther-note"
 _BASE = "https://api.panther.com/v1"
-_TOKEN_ENV = "PANTHER_TOKEN"
+_TOKEN_ENV     = "PANTHER_TOKEN"
+_API_DOCS_URL  = "https://docs.pantherprotocol.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

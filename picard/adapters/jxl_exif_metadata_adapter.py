@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "jxl-exif-metadata"
 _BASE = "https://api.jxlexifmetadata.com/v1"
 _TOKEN_ENV = "JXL_EXIF_METADATA_TOKEN"
+_API_DOCS_URL  = "https://jpeg.org/jpegxl/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

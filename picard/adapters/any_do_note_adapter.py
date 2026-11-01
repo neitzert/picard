@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "any-do-note"
 _BASE = "https://api.anydo.com/v1"
-_TOKEN_ENV = "ANY_DO_TOKEN"
+_TOKEN_ENV     = "ANY_DO_TOKEN"
+_API_DOCS_URL  = "https://www.any.do/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

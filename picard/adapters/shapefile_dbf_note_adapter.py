@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shapefile-dbf-note"
 _BASE = "https://api.shapefiledbf.com/v1"
-_TOKEN_ENV = "SHAPEFILE_DBF_TOKEN"
+_TOKEN_ENV     = "SHAPEFILE_DBF_TOKEN"
+_API_DOCS_URL  = "https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

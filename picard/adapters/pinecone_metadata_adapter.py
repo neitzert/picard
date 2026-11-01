@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pinecone-metadata"
 _BASE = "https://api.pineconemetadata.com/v1"
-_TOKEN_ENV = "PINECONE_METADATA_TOKEN"
+_TOKEN_ENV     = "PINECONE_METADATA_TOKEN"
+_API_DOCS_URL  = "https://docs.pinecone.io/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

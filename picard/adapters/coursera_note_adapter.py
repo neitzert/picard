@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "coursera-note"
 _BASE = "https://api.coursera.com/v1"
 _TOKEN_ENV = "COURSERA_TOKEN"
+_API_DOCS_URL  = "https://building.coursera.org/app-platform/catalog/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

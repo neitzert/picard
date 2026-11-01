@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vultr-note"
 _BASE = "https://api.vultr.com/v1"
-_TOKEN_ENV = "VULTR_TOKEN"
+_TOKEN_ENV     = "VULTR_TOKEN"
+_API_DOCS_URL  = "https://www.vultr.com/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

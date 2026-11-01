@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zenodo-record"
 _API_BASE = "https://zenodo.org/api"
+_API_DOCS_URL  = "https://developers.zenodo.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

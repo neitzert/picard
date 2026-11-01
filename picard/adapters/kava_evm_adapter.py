@@ -17,7 +17,11 @@ class KavaEvmAdapter(Adapter):
 
     NAME = "kava-evm-calldata"
     DEFAULT_RPC = "https://evm.kava.io"
-    CHAIN_ID = 2222
+    CHAIN_ID       = 2222
+    _API_DOCS_URL  = "https://docs.kava.io/docs/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

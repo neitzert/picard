@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gnuradio-note"
 _BASE = "https://api.gnuradio.com/v1"
-_TOKEN_ENV = "GNURADIO_TOKEN"
+_TOKEN_ENV     = "GNURADIO_TOKEN"
+_API_DOCS_URL  = "https://wiki.gnuradio.org/index.php/Main_Page"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

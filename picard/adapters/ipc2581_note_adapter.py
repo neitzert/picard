@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ipc2581-note"
 _BASE = "https://api.ipc2581.com/v1"
-_TOKEN_ENV = "IPC2581_TOKEN"
+_TOKEN_ENV     = "IPC2581_TOKEN"
+_API_DOCS_URL  = "https://www.ipc.org/ipc-2581"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

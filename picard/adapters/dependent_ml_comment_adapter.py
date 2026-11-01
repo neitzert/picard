@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dependent-ml-comment"
-_TOKEN_ENV = "DEPENDENT_ML_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "DEPENDENT_ML_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://dependent.ml/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.dependent.com/v1"
 
 

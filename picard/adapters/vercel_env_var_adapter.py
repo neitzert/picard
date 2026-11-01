@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "vercel-env-var"
 _BASE = "https://api.vercel.com"
+_API_DOCS_URL  = "https://vercel.com/docs/rest-api"
+_API_VERSION   = "v9"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rust-cfg-note"
 _BASE = "https://api.rustcfg.com/v1"
 _TOKEN_ENV = "RUST_CFG_TOKEN"
+_API_DOCS_URL  = "https://doc.rust-lang.org/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

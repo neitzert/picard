@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "arangodb-note"
 _BASE = "https://api.arangodb.com/v1"
-_TOKEN_ENV = "ARANGODB_TOKEN"
+_TOKEN_ENV     = "ARANGODB_TOKEN"
+_API_DOCS_URL  = "https://docs.arangodb.com/stable/develop/http-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

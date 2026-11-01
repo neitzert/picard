@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "opencl-note"
 _BASE = "https://api.opencl.com/v1"
-_TOKEN_ENV = "OPENCL_TOKEN"
+_TOKEN_ENV     = "OPENCL_TOKEN"
+_API_DOCS_URL  = "https://www.khronos.org/opencl/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

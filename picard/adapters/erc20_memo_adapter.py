@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "erc20-memo"
 _BASE = "https://api.erc20memo.com/v1"
-_TOKEN_ENV = "ERC20_MEMO_TOKEN"
+_TOKEN_ENV     = "ERC20_MEMO_TOKEN"
+_API_DOCS_URL  = "https://eips.ethereum.org/EIPS/eip-20"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

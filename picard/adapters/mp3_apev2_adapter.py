@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mp3-apev2"
-_TOKEN_ENV = "MP3_APEV2_API_TOKEN"
+_TOKEN_ENV     = "MP3_APEV2_API_TOKEN"
+_API_DOCS_URL  = "https://wiki.hydrogenaud.io/index.php?title=APEv2_specification"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mp3.com/v1"
 
 

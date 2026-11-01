@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "onelogin-note"
 _BASE = "https://api.us.onelogin.com/api/2"
-_TOKEN_ENV = "ONELOGIN_TOKEN"
+_TOKEN_ENV     = "ONELOGIN_TOKEN"
+_API_DOCS_URL  = "https://developers.onelogin.com/api-docs/2/getting-started/overview"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

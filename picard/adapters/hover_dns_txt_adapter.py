@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "hover-dns-txt"
+_ADAPTER_NAME  = "hover-dns-txt"
+_API_DOCS_URL  = "https://help.hover.com/hc/en-us/articles/217282477"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

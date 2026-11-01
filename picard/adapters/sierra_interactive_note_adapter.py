@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sierra-interactive-note"
 _BASE = "https://api.sierrainteractive.com/v1"
-_TOKEN_ENV = "SIERRA_INTERACTIVE_TOKEN"
+_TOKEN_ENV     = "SIERRA_INTERACTIVE_TOKEN"
+_API_DOCS_URL  = "https://sierrainteractivedev.readme.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "scratch-project"
 _BASE = "https://api.scratch.mit.edu"
+_API_DOCS_URL  = "https://api.scratch.mit.edu/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _PROXY = "https://scratch.mit.edu"
 
 

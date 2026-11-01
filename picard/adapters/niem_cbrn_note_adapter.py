@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "niem-cbrn-note"
 _BASE = "https://api.niemcbrn.com/v1"
 _TOKEN_ENV = "NIEM_CBRN_TOKEN"
+_API_DOCS_URL  = "https://niem.github.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

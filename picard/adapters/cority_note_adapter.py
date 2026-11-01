@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cority-note"
 _BASE = "https://api.cority.com/v1"
 _TOKEN_ENV = "CORITY_TOKEN"
+_API_DOCS_URL  = "https://developers.cority.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

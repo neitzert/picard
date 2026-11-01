@@ -52,7 +52,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 # Constants
 # ---------------------------------------------------------------------------
 
-_ADAPTER_NAME = "sip-presence"
+_ADAPTER_NAME  = "sip-presence"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3261"
+_API_VERSION   = "rfc-3261"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _SIP_VERSION = "SIP/2.0"
 _USER_AGENT = "PICARD-SIP/0.4"
 _MAX_CHUNK_BYTES = 65_000

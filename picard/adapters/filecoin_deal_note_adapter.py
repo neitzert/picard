@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "filecoin-deal-note"
 _BASE = "https://api.filecoindeal.com/v1"
 _TOKEN_ENV = "FILECOIN_DEAL_TOKEN"
+_API_DOCS_URL  = "https://docs.filecoin.io/reference/built-in-actors/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

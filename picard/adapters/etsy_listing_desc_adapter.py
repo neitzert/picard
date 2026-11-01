@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "etsy-listing-desc"
-_API_BASE = "https://openapi.etsy.com/v3"
+_API_BASE      = "https://openapi.etsy.com/v3"
+_API_DOCS_URL  = "https://developers.etsy.com/documentation/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class EtsyListingDescAdapter(Adapter):

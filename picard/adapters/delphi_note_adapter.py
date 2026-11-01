@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "delphi-note"
 _BASE = "https://api.delphi.com/v1"
-_TOKEN_ENV = "DELPHI_TOKEN"
+_TOKEN_ENV     = "DELPHI_TOKEN"
+_API_DOCS_URL  = "https://docs.delphi.ai/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

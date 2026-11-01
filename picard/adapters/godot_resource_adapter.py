@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "godot-resource"
+_API_DOCS_URL  = "https://docs.godotengine.org/en/stable/"
+_API_VERSION   = "4.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _TEMPLATE = """\
 [gd_resource type="Resource" format=2]

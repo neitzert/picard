@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "spotify-episode-note"
 _BASE = "https://api.spotifyepisode.com/v1"
-_TOKEN_ENV = "SPOTIFY_EPISODE_TOKEN"
+_TOKEN_ENV     = "SPOTIFY_EPISODE_TOKEN"
+_API_DOCS_URL  = "https://developer.spotify.com/documentation/web-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

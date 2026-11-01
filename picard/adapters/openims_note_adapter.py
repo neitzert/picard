@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "openims-note"
 _BASE = "https://api.openims.com/v1"
 _TOKEN_ENV = "OPENIMS_TOKEN"
+_API_DOCS_URL  = "http://www.open-ims.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

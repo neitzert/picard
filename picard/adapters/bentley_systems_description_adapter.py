@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bentley-systems-description"
 _BASE = "https://api.bentleysystems.com/v1"
-_TOKEN_ENV = "BENTLEY_SYSTEMS_TOKEN"
+_TOKEN_ENV     = "BENTLEY_SYSTEMS_TOKEN"
+_API_DOCS_URL  = "https://developer.bentley.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

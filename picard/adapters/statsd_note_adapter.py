@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "statsd-note"
 _BASE = "https://api.statsd.com/v1"
-_TOKEN_ENV = "STATSD_TOKEN"
+_TOKEN_ENV     = "STATSD_TOKEN"
+_API_DOCS_URL  = "https://github.com/statsd/statsd"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

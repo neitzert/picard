@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "upstash-redis-note"
 _BASE = "https://api.upstashredis.com/v1"
 _TOKEN_ENV = "UPSTASH_REDIS_TOKEN"
+_API_DOCS_URL  = "https://upstash.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

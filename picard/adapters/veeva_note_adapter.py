@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "veeva-note"
 _BASE = "https://{pod}.veevavault.com/api/v23.1"
 _TOKEN_ENV = "VEEVA_TOKEN"
+_API_DOCS_URL  = "https://developer.veeva.com/"
+_API_VERSION   = "v23.1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

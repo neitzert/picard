@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "webdav-desc"
 _BASE = "https://api.webdavdesc.com/v1"
-_TOKEN_ENV = "WEBDAV_DESC_TOKEN"
+_TOKEN_ENV     = "WEBDAV_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4918"
+_API_VERSION   = "rfc-4918"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

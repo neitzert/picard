@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "autodesk-3ds-max-description"
 _BASE = "https://api.autodesk3dsmax.com/v1"
 _TOKEN_ENV = "AUTODESK_3DS_MAX_TOKEN"
+_API_DOCS_URL  = "https://aps.autodesk.com/developer/overview/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

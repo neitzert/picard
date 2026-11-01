@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hedera-memo-note"
 _BASE = "https://api.hederamemo.com/v1"
 _TOKEN_ENV = "HEDERA_MEMO_TOKEN"
+_API_DOCS_URL  = "https://docs.hedera.com/hedera/sdks-and-apis/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

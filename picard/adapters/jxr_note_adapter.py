@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jxr-note"
 _BASE = "https://api.jxr.com/v1"
-_TOKEN_ENV = "JXR_TOKEN"
+_TOKEN_ENV     = "JXR_TOKEN"
+_API_DOCS_URL  = "https://www.itu.int/rec/T-REC-T.832/en"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

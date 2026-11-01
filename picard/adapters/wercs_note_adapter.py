@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wercs-note"
 _BASE = "https://api.wercs.com/v1"
-_TOKEN_ENV = "WERCS_TOKEN"
+_TOKEN_ENV     = "WERCS_TOKEN"
+_API_DOCS_URL  = "https://www.wercs.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

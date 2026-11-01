@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "influxdb-iot-note"
 _BASE = "https://api.influxdbiot.com/v1"
 _TOKEN_ENV = "INFLUXDB_IOT_TOKEN"
+_API_DOCS_URL  = "https://docs.influxdata.com/influxdb/v2/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bitwarden-note"
 _BASE = "https://api.bitwarden.com"
-_TOKEN_ENV = "BITWARDEN_TOKEN"
+_TOKEN_ENV     = "BITWARDEN_TOKEN"
+_API_DOCS_URL  = "https://bitwarden.com/help/public-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

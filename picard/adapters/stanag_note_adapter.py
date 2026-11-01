@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "stanag-note"
 _BASE = "https://api.stanag.com/v1"
-_TOKEN_ENV = "STANAG_TOKEN"
+_TOKEN_ENV     = "STANAG_TOKEN"
+_API_DOCS_URL  = "https://www.nato.int/cps/en/natohq/topics_69269.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

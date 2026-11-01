@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vmware-srm-note"
 _BASE = "https://api.vmwaresrm.com/v1"
 _TOKEN_ENV = "VMWARE_SRM_TOKEN"
+_API_DOCS_URL  = "https://developer.vmware.com/apis/vsphere-automation/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

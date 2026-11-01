@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "linux-user-xattr"
 _BASE = "https://api.linuxuserxattr.com/v1"
-_TOKEN_ENV = "LINUX_USER_XATTR_TOKEN"
+_TOKEN_ENV     = "LINUX_USER_XATTR_TOKEN"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/xattr.7.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

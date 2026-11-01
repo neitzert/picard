@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kindful-note"
 _BASE = "https://api.kindful.com/v1"
-_TOKEN_ENV = "KINDFUL_TOKEN"
+_TOKEN_ENV     = "KINDFUL_TOKEN"
+_API_DOCS_URL  = "https://developer.kindful.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

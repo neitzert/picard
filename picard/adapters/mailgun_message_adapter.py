@@ -5,7 +5,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "mailgun-message"
-_API_BASE = "https://api.mailgun.net/v3"
+_API_BASE      = "https://api.mailgun.net/v3"
+_API_DOCS_URL  = "https://documentation.mailgun.com/docs/mailgun/api-reference/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class MailgunMessageAdapter(Adapter):

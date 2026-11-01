@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "morse-code"
 _BASE = "https://api.morsecode.com/v1"
-_TOKEN_ENV = "MORSE_CODE_TOKEN"
+_TOKEN_ENV     = "MORSE_CODE_TOKEN"
+_API_DOCS_URL  = "https://www.itu.int/rec/R-REC-M.1677/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

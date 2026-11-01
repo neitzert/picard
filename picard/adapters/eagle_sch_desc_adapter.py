@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "eagle-sch-desc"
-_TOKEN_ENV = "EAGLE_SCH_DESC_API_TOKEN"
+_TOKEN_ENV     = "EAGLE_SCH_DESC_API_TOKEN"
+_API_DOCS_URL  = "https://www.autodesk.com/developer-network/platform-technologies/eagle"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.eagle.com/v1"
 
 

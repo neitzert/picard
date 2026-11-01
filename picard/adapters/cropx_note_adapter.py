@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cropx-note"
 _BASE = "https://api.cropx.com/v1"
-_TOKEN_ENV = "CROPX_TOKEN"
+_TOKEN_ENV     = "CROPX_TOKEN"
+_API_DOCS_URL  = "https://docs.cropx.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

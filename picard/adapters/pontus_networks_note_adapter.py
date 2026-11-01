@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pontus-networks-note"
 _BASE = "https://api.pontusnetworks.com/v1"
-_TOKEN_ENV = "PONTUS_NETWORKS_TOKEN"
+_TOKEN_ENV     = "PONTUS_NETWORKS_TOKEN"
+_API_DOCS_URL  = "https://docs.pontusnetworks.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

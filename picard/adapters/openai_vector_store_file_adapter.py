@@ -14,7 +14,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "openai-vector-store-file"
-_BASE = "https://api.openai.com/v1"
+_BASE          = "https://api.openai.com/v1"
+_API_DOCS_URL  = "https://platform.openai.com/docs/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

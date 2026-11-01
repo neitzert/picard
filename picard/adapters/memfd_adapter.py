@@ -22,7 +22,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "memfd"
+_NAME          = "memfd"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man2/memfd_create.2.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _MFD_CLOEXEC = 1
 
 

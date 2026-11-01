@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kra-note"
 _BASE = "https://api.kra.com/v1"
-_TOKEN_ENV = "KRA_TOKEN"
+_TOKEN_ENV     = "KRA_TOKEN"
+_API_DOCS_URL  = "https://krita.org/en/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

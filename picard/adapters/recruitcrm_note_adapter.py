@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "recruitcrm-note"
 _BASE = "https://api.recruitcrm.com/v1"
 _TOKEN_ENV = "RECRUITCRM_TOKEN"
+_API_DOCS_URL  = "https://docs.recruitcrm.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

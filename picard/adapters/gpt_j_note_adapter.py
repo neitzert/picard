@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gpt-j-note"
 _BASE = "https://api.gptj.com/v1"
-_TOKEN_ENV = "GPT_J_TOKEN"
+_TOKEN_ENV     = "GPT_J_TOKEN"
+_API_DOCS_URL  = "https://huggingface.co/EleutherAI/gpt-j-6b"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

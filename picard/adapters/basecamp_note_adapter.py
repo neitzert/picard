@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "basecamp-note"
 _BASE = "https://basecamp.com/{accountId}/api/v1"
 _TOKEN_ENV = "BASECAMP_TOKEN"
+_API_DOCS_URL  = "https://github.com/basecamp/bc3-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

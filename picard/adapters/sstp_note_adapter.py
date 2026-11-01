@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sstp-note"
 _BASE = "https://api.sstp.com/v1"
 _TOKEN_ENV = "SSTP_TOKEN"
+_API_DOCS_URL  = "https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-sstp"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -68,6 +68,10 @@ from picard.chunker import Chunk
 # ---------------------------------------------------------------------------
 
 _LINUX_X86 = sys.platform == "linux" and os.uname().machine in ("x86_64", "amd64")
+_API_DOCS_URL  = "https://dl.acm.org/doi/10.1145/2678373.2665726"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 # ---------------------------------------------------------------------------

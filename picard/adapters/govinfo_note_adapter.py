@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "govinfo-note"
 _BASE = "https://api.govinfo.com/v1"
-_TOKEN_ENV = "GOVINFO_TOKEN"
+_TOKEN_ENV     = "GOVINFO_TOKEN"
+_API_DOCS_URL  = "https://api.govinfo.gov/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

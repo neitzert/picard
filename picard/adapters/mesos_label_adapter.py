@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mesos-label"
 _BASE = "https://api.mesoslabel.com/v1"
-_TOKEN_ENV = "MESOS_LABEL_TOKEN"
+_TOKEN_ENV     = "MESOS_LABEL_TOKEN"
+_API_DOCS_URL  = "https://mesos.apache.org/documentation/latest/scheduler-http-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

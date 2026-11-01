@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "blujay-note"
 _BASE = "https://api.blujay.com/v1"
-_TOKEN_ENV = "BLUJAY_TOKEN"
+_TOKEN_ENV     = "BLUJAY_TOKEN"
+_API_DOCS_URL  = "https://developer.blujaysolutions.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

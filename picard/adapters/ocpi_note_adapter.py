@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ocpi-note"
 _BASE = "https://api.ocpi.com/v1"
-_TOKEN_ENV = "OCPI_TOKEN"
+_TOKEN_ENV     = "OCPI_TOKEN"
+_API_DOCS_URL  = "https://evroaming.org/ocpi-background/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

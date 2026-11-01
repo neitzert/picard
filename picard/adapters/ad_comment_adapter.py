@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ad-comment"
 _TOKEN_ENV = "AD_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/graph/api/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ad.com/v1"
 
 

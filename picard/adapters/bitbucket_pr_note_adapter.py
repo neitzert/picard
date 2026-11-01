@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bitbucket-pr-note"
 _BASE = "https://api.bitbucketpr.com/v1"
 _TOKEN_ENV = "BITBUCKET_PR_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/bitbucket/rest/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

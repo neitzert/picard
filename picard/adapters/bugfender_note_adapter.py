@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bugfender-note"
 _BASE = "https://api.bugfender.com/v1"
-_TOKEN_ENV = "BUGFENDER_TOKEN"
+_TOKEN_ENV     = "BUGFENDER_TOKEN"
+_API_DOCS_URL  = "https://bugfender.com/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

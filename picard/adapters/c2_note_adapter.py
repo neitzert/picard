@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "c2-note"
 _BASE = "https://api.c2.com/v1"
-_TOKEN_ENV = "C2_TOKEN"
+_TOKEN_ENV     = "C2_TOKEN"
+_API_DOCS_URL  = "https://c2.synology.com/en-us/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

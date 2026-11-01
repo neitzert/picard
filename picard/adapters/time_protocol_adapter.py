@@ -14,7 +14,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_ADAPTER_NAME = "time-protocol"
+_ADAPTER_NAME  = "time-protocol"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc868"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _EPOCH_OFFSET = 2208988800  # seconds between 1900-01-01 and 1970-01-01
 
 

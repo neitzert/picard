@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "seed7-comment"
 _TOKEN_ENV = "SEED7_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://seed7.sourceforge.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.seed7.com/v1"
 
 

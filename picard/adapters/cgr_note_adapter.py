@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cgr-note"
 _BASE = "https://api.cgr.com/v1"
-_TOKEN_ENV = "CGR_TOKEN"
+_TOKEN_ENV     = "CGR_TOKEN"
+_API_DOCS_URL  = "https://developer.cgr.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

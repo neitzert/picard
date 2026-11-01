@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "astc-note"
 _BASE = "https://api.astc.com/v1"
-_TOKEN_ENV = "ASTC_TOKEN"
+_TOKEN_ENV     = "ASTC_TOKEN"
+_API_DOCS_URL  = "https://developer.arm.com/documentation/102162/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

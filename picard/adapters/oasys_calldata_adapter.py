@@ -16,7 +16,11 @@ class OasysCalldataAdapter(Adapter):
     """Scatter chunks into Oasys transaction calldata."""
 
     NAME = "oasys-calldata"
-    DEFAULT_RPC = "https://rpc.mainnet.oasys.games"
+    DEFAULT_RPC    = "https://rpc.mainnet.oasys.games"
+    _API_DOCS_URL  = "https://docs.oasys.games/docs/architecture/1-2-overview"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
     CHAIN_ID = 248
 
     def __init__(

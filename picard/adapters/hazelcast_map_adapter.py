@@ -15,7 +15,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "hazelcast-map"
+_NAME          = "hazelcast-map"
+_API_DOCS_URL  = "https://docs.hazelcast.com/hazelcast/latest/rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _MAP_NAME = "picard-chunks"
 
 

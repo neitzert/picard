@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ble-adv-note"
 _BASE = "https://api.bleadv.com/v1"
-_TOKEN_ENV = "BLE_ADV_TOKEN"
+_TOKEN_ENV     = "BLE_ADV_TOKEN"
+_API_DOCS_URL  = "https://www.bluetooth.com/specifications/specs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

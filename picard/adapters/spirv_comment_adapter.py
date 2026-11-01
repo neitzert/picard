@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "spirv-comment"
 _TOKEN_ENV = "SPIRV_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://registry.khronos.org/SPIR-V/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.spirv.com/v1"
 
 

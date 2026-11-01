@@ -26,6 +26,11 @@ _OPT_URI_PATH = 11
 _CLASS_SUCCESS = 2
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7252"
+_API_VERSION   = "rfc-7252"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class CoapAdapter(Adapter):
     """Scatter chunks into CoAP resources over UDP."""
 

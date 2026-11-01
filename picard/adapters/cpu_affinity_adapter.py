@@ -24,6 +24,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cpu_affinity"
+_API_DOCS_URL  = "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class CpuAffinityAdapter(Adapter):

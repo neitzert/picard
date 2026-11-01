@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vp8-description"
 _BASE = "https://api.vp8.com/v1"
-_TOKEN_ENV = "VP8_TOKEN"
+_TOKEN_ENV     = "VP8_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6386"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

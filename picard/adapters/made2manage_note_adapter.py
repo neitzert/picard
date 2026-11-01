@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "made2manage-note"
 _BASE = "https://api.made2manage.com/v1"
-_TOKEN_ENV = "MADE2MANAGE_TOKEN"
+_TOKEN_ENV     = "MADE2MANAGE_TOKEN"
+_API_DOCS_URL  = "https://www.aptean.com/en-US/solutions/erp/made2manage-erp"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

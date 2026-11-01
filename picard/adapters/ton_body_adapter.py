@@ -18,6 +18,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "ton-body"
 _TESTNET_ENDPOINT = "https://testnet.toncenter.com/api/v2"
 _MAINNET_ENDPOINT = "https://toncenter.com/api/v2"
+_API_DOCS_URL     = "https://toncenter.com/api/v2/"
+_API_VERSION      = "v2"
+_LAST_VERIFIED    = "2026-11-01"
+_AUTH_TYPE        = "api-key"
 
 
 class TONBodyAdapter(Adapter):

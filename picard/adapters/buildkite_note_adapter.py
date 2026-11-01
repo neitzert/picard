@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "buildkite-note"
 _BASE = "https://api.buildkite.com/v2"
 _TOKEN_ENV = "BUILDKITE_TOKEN"
+_API_DOCS_URL  = "https://buildkite.com/docs/apis/rest-api"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

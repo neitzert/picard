@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "itch-io-game-description"
 _BASE = "https://api.itchiogame.com/v1"
 _TOKEN_ENV = "ITCH_IO_GAME_TOKEN"
+_API_DOCS_URL  = "https://itch.io/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

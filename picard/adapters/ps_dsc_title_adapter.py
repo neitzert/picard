@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ps-dsc-title"
 _BASE = "https://api.psdsctitle.com/v1"
-_TOKEN_ENV = "PS_DSC_TITLE_TOKEN"
+_TOKEN_ENV     = "PS_DSC_TITLE_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/powershell/dsc/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "freshstatus-note"
 _BASE = "https://api.freshstatus.com/v1"
-_TOKEN_ENV = "FRESHSTATUS_TOKEN"
+_TOKEN_ENV     = "FRESHSTATUS_TOKEN"
+_API_DOCS_URL  = "https://support.freshstatus.io/support/solutions/articles/50000003648"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

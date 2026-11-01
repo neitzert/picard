@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "automate-io-note"
 _BASE = "https://api.automateio.com/v1"
-_TOKEN_ENV = "AUTOMATE_IO_TOKEN"
+_TOKEN_ENV     = "AUTOMATE_IO_TOKEN"
+_API_DOCS_URL  = "https://automate.io/integration/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "chef-recipe-comment"
 _TOKEN_ENV = "CHEF_RECIPE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.chef.io/"
+_API_VERSION   = "17"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 _BASE_DEFAULT = "https://api.chef.com/v1"
 
 

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "v-comment"
 _TOKEN_ENV = "V_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.vlang.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.v.com/v1"
 
 

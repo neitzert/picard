@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mzml-cvparam"
 _BASE = "https://api.mzmlcvparam.com/v1"
 _TOKEN_ENV = "MZML_CVPARAM_TOKEN"
+_API_DOCS_URL  = "https://www.psidev.info/mzML"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

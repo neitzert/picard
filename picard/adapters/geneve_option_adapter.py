@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "geneve-option"
 _BASE = "https://api.geneveoption.com/v1"
 _TOKEN_ENV = "GENEVE_OPTION_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8926"
+_API_VERSION   = "rfc-8926"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

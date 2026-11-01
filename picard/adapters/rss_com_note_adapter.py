@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rss-com-note"
 _BASE = "https://api.rsscom.com/v1"
 _TOKEN_ENV = "RSS_COM_TOKEN"
+_API_DOCS_URL  = "https://www.rssboard.org/rss-specification"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

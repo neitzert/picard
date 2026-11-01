@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'gitlab-mr-note'
+_ADAPTER_NAME  = 'gitlab-mr-note'
+_API_DOCS_URL  = "https://docs.gitlab.com/ee/api/rest/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class GitLabMRNoteAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hex-dump-file"
 _BASE = "https://api.hexdumpfile.com/v1"
 _TOKEN_ENV = "HEX_DUMP_FILE_TOKEN"
+_API_DOCS_URL  = "https://hexdocs.pm/hex/api-reference.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

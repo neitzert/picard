@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "matroska-tags"
 _BASE = "https://api.matroskatags.com/v1"
-_TOKEN_ENV = "MATROSKA_TAGS_TOKEN"
+_TOKEN_ENV     = "MATROSKA_TAGS_TOKEN"
+_API_DOCS_URL  = "https://www.matroska.org/technical/specs/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

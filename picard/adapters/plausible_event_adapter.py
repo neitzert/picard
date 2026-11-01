@@ -12,7 +12,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "plausible-event"
+_NAME          = "plausible-event"
+_API_DOCS_URL  = "https://plausible.io/docs/stats-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PlausibleEventAdapter(Adapter):

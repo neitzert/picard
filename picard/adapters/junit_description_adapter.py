@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "junit-description"
 _BASE = "https://api.junit.com/v1"
 _TOKEN_ENV = "JUNIT_TOKEN"
+_API_DOCS_URL  = "https://junit.org/junit5/docs/current/user-guide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

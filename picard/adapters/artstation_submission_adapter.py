@@ -5,7 +5,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "artstation-submission"
-_API_BASE = "https://www.artstation.com/api/v2"
+_API_BASE      = "https://www.artstation.com/api/v2"
+_API_DOCS_URL  = "https://docs.artstation.com/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class ArtstationSubmissionAdapter(Adapter):

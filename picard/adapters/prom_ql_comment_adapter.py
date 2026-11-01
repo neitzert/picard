@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "prom-ql-comment"
-_TOKEN_ENV = "PROM_QL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "PROM_QL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://prometheus.io/docs/prometheus/latest/querying/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.prom.com/v1"
 
 

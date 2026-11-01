@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ehopper-note"
 _BASE = "https://api.ehopper.com/v1"
-_TOKEN_ENV = "EHOPPER_TOKEN"
+_TOKEN_ENV     = "EHOPPER_TOKEN"
+_API_DOCS_URL  = "https://developers.ehopper.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "birst-note"
 _BASE = "https://api.birst.com/v1"
-_TOKEN_ENV = "BIRST_TOKEN"
+_TOKEN_ENV     = "BIRST_TOKEN"
+_API_DOCS_URL  = "https://docs.infor.com/birst/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

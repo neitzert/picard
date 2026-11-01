@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ocsp-nonce"
 _BASE = "https://api.ocspnonce.com/v1"
 _TOKEN_ENV = "OCSP_NONCE_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6960"
+_API_VERSION   = "rfc-6960"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

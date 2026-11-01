@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cef-extension"
 _BASE = "https://api.cefextension.com/v1"
-_TOKEN_ENV = "CEF_EXTENSION_TOKEN"
+_TOKEN_ENV     = "CEF_EXTENSION_TOKEN"
+_API_DOCS_URL  = "https://www.microfocus.com/documentation/arcsight/arcsight-smartconnectors-8.4/cef-implementation-standard/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

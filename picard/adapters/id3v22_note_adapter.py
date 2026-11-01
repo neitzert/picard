@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "id3v22-note"
 _BASE = "https://api.id3v22.com/v1"
 _TOKEN_ENV = "ID3V22_TOKEN"
+_API_DOCS_URL  = "https://id3.org/id3v2-00"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

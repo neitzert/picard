@@ -15,6 +15,10 @@ from urllib.parse import quote
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "influxdb-1x"
+_API_DOCS_URL  = "https://docs.influxdata.com/influxdb/v2/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _MEASUREMENT = "picard_chunks_1x"
 
 

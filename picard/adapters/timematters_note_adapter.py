@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "timematters-note"
 _BASE = "https://api.timematters.com/v1"
-_TOKEN_ENV = "TIMEMATTERS_TOKEN"
+_TOKEN_ENV     = "TIMEMATTERS_TOKEN"
+_API_DOCS_URL  = "https://help.lexisnexis.com/timematters/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

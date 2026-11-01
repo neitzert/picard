@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "turn-data"
 _BASE = "https://api.turndata.com/v1"
-_TOKEN_ENV = "TURN_DATA_TOKEN"
+_TOKEN_ENV     = "TURN_DATA_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5766"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

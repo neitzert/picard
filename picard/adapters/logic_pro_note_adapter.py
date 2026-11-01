@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "logic-pro-note"
 _BASE = "https://api.logicpro.com/v1"
-_TOKEN_ENV = "LOGIC_PRO_TOKEN"
+_TOKEN_ENV     = "LOGIC_PRO_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

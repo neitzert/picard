@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "braintree-note"
 _BASE = "https://api.braintreegateway.com/merchants/{merchantId}"
 _TOKEN_ENV = "BRAINTREE_TOKEN"
+_API_DOCS_URL  = "https://developer.paypal.com/braintree/docs/reference/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

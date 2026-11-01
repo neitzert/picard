@@ -11,6 +11,11 @@ import httpx
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://spec.torproject.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class TorAdapter(Adapter):
     """Adapter that routes chunk operations through Tor to a .onion peer."""

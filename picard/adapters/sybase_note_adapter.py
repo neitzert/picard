@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sybase-note"
 _BASE = "https://api.sybase.com/v1"
-_TOKEN_ENV = "SYBASE_TOKEN"
+_TOKEN_ENV     = "SYBASE_TOKEN"
+_API_DOCS_URL  = "https://help.sap.com/docs/SAP_ASE"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

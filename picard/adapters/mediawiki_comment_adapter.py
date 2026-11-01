@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mediawiki-comment"
 _TOKEN_ENV = "MEDIAWIKI_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.mediawiki.org/wiki/API:Main_page"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mediawiki.com/v1"
 
 

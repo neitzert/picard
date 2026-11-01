@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "data-gov-note"
 _BASE = "https://api.datagov.com/v1"
 _TOKEN_ENV = "DATA_GOV_TOKEN"
+_API_DOCS_URL  = "https://api.data.gov/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

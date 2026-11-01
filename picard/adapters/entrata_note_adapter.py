@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "entrata-note"
 _BASE = "https://api.entrata.com/v1"
-_TOKEN_ENV = "ENTRATA_TOKEN"
+_TOKEN_ENV     = "ENTRATA_TOKEN"
+_API_DOCS_URL  = "https://docs.entrata.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dgn-note"
 _BASE = "https://api.dgn.com/v1"
-_TOKEN_ENV = "DGN_TOKEN"
+_TOKEN_ENV     = "DGN_TOKEN"
+_API_DOCS_URL  = "https://docs.bentley.com/LiveContent/web/Bentley%20DGN%20-%20PowerDraft%20Help-v1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

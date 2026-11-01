@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "nim-config-note"
 _BASE = "https://api.nimconfig.com/v1"
 _TOKEN_ENV = "NIM_CONFIG_TOKEN"
+_API_DOCS_URL  = "https://nim-lang.org/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

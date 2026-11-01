@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kajabi-description"
 _BASE = "https://api.kajabi.com/v1"
-_TOKEN_ENV = "KAJABI_TOKEN"
+_TOKEN_ENV     = "KAJABI_TOKEN"
+_API_DOCS_URL  = "https://developers.kajabi.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "npm-description"
 _BASE = "https://api.npm.com/v1"
-_TOKEN_ENV = "NPM_TOKEN"
+_TOKEN_ENV     = "NPM_TOKEN"
+_API_DOCS_URL  = "https://docs.npmjs.com/cli/"
+_API_VERSION   = "v10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

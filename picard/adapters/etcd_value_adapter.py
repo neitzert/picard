@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "etcd-value"
 _BASE = "https://api.etcdvalue.com/v1"
 _TOKEN_ENV = "ETCD_VALUE_TOKEN"
+_API_DOCS_URL  = "https://etcd.io/docs/v3.5/dev-guide/api_reference_v3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "fix-encoded-text"
+_API_DOCS_URL  = "https://www.fixtrading.org/standards/"
+_API_VERSION   = "5.0sp2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class FixEncodedTextAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "julia-project-note"
 _BASE = "https://api.juliaproject.com/v1"
-_TOKEN_ENV = "JULIA_PROJECT_TOKEN"
+_TOKEN_ENV     = "JULIA_PROJECT_TOKEN"
+_API_DOCS_URL  = "https://docs.julialang.org/en/v1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

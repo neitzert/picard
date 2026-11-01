@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vscode-note"
 _BASE = "https://api.vscode.com/v1"
-_TOKEN_ENV = "VSCODE_TOKEN"
+_TOKEN_ENV     = "VSCODE_TOKEN"
+_API_DOCS_URL  = "https://code.visualstudio.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

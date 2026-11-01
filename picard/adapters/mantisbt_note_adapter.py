@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "mantisbt-note"
+_ADAPTER_NAME  = "mantisbt-note"
+_API_DOCS_URL  = "https://www.mantisbt.org/docs/master/en-US/Developers_Guide/html/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

@@ -14,7 +14,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_ADAPTER_NAME = "ftp-nlst"
+_ADAPTER_NAME  = "ftp-nlst"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc959"
+_API_VERSION   = "rfc-959"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class FtpNlstAdapter(Adapter):

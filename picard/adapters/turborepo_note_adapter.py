@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "turborepo-note"
 _BASE = "https://api.turborepo.com/v1"
-_TOKEN_ENV = "TURBOREPO_TOKEN"
+_TOKEN_ENV     = "TURBOREPO_TOKEN"
+_API_DOCS_URL  = "https://turbo.build/repo/docs/reference/run"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

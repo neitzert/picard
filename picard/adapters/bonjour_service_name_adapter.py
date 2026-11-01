@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bonjour-service-name"
 _BASE = "https://api.bonjourservicename.com/v1"
-_TOKEN_ENV = "BONJOUR_SERVICE_NAME_TOKEN"
+_TOKEN_ENV     = "BONJOUR_SERVICE_NAME_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/bonjour/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

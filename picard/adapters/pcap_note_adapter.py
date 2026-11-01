@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pcap-note"
 _BASE = "https://api.pcap.com/v1"
-_TOKEN_ENV = "PCAP_TOKEN"
+_TOKEN_ENV     = "PCAP_TOKEN"
+_API_DOCS_URL  = "https://www.tcpdump.org/manpages/pcap-savefile.5.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

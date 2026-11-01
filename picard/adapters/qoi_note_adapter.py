@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "qoi-note"
 _BASE = "https://api.qoi.com/v1"
-_TOKEN_ENV = "QOI_TOKEN"
+_TOKEN_ENV     = "QOI_TOKEN"
+_API_DOCS_URL  = "https://qoiformat.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

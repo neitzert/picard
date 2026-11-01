@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "when-i-work-note"
 _BASE = "https://api.wheniwork.com/v1"
-_TOKEN_ENV = "WHEN_I_WORK_TOKEN"
+_TOKEN_ENV     = "WHEN_I_WORK_TOKEN"
+_API_DOCS_URL  = "https://apidocs.wheniwork.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

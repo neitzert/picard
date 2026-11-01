@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "make-integromat-note"
 _BASE = "https://api.makeintegromat.com/v1"
 _TOKEN_ENV = "MAKE_INTEGROMAT_TOKEN"
+_API_DOCS_URL  = "https://developers.make.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

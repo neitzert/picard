@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "quartzy-note"
 _BASE = "https://api.quartzy.com/v1"
-_TOKEN_ENV = "QUARTZY_TOKEN"
+_TOKEN_ENV     = "QUARTZY_TOKEN"
+_API_DOCS_URL  = "https://www.quartzy.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "onem2m-description"
 _BASE = "https://api.onem2m.com/v1"
-_TOKEN_ENV = "ONEM2M_TOKEN"
+_TOKEN_ENV     = "ONEM2M_TOKEN"
+_API_DOCS_URL  = "https://www.onem2m.org/technical/specifications"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

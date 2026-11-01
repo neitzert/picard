@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "atera-note"
 _BASE = "https://api.atera.com/v1"
-_TOKEN_ENV = "ATERA_TOKEN"
+_TOKEN_ENV     = "ATERA_TOKEN"
+_API_DOCS_URL  = "https://app.atera.com/apidocs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

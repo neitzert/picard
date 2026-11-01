@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "openai-metadata-note"
 _BASE = "https://api.openaimetadata.com/v1"
-_TOKEN_ENV = "OPENAI_METADATA_TOKEN"
+_TOKEN_ENV     = "OPENAI_METADATA_TOKEN"
+_API_DOCS_URL  = "https://platform.openai.com/docs/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

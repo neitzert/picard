@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ape-tag-note"
 _BASE = "https://api.apetag.com/v1"
 _TOKEN_ENV = "APE_TAG_TOKEN"
+_API_DOCS_URL  = "https://wiki.hydrogenaud.io/index.php?title=APEv2_specification"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

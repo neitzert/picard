@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mov-note"
 _TOKEN_ENV = "MOV_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/quicktime-file-format"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mov.com/v1"
 
 

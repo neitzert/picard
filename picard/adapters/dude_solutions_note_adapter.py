@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dude-solutions-note"
 _BASE = "https://api.dudesolutions.com/v1"
-_TOKEN_ENV = "DUDE_SOLUTIONS_TOKEN"
+_TOKEN_ENV     = "DUDE_SOLUTIONS_TOKEN"
+_API_DOCS_URL  = "https://developer.dudesolutions.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "airbase-note"
 _BASE = "https://api.airbase.com/v1"
-_TOKEN_ENV = "AIRBASE_TOKEN"
+_TOKEN_ENV     = "AIRBASE_TOKEN"
+_API_DOCS_URL  = "https://developer.airbase.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

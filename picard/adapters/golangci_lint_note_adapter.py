@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "golangci-lint-note"
 _BASE = "https://api.golangcilint.com/v1"
-_TOKEN_ENV = "GOLANGCI_LINT_TOKEN"
+_TOKEN_ENV     = "GOLANGCI_LINT_TOKEN"
+_API_DOCS_URL  = "https://golangci-lint.run/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

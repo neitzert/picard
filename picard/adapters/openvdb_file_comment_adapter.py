@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "openvdb-file-comment"
 _TOKEN_ENV = "OPENVDB_FILE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.openvdb.org/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.openvdb.com/v1"
 
 

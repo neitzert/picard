@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "replicate-note"
 _BASE = "https://api.replicate.com/v1"
-_TOKEN_ENV = "REPLICATE_TOKEN"
+_TOKEN_ENV     = "REPLICATE_TOKEN"
+_API_DOCS_URL  = "https://replicate.com/docs/reference/http"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

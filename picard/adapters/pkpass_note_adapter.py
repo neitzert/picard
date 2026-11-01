@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pkpass-note"
 _BASE = "https://api.pkpass.com/v1"
-_TOKEN_ENV = "PKPASS_TOKEN"
+_TOKEN_ENV     = "PKPASS_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/walletpasses"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

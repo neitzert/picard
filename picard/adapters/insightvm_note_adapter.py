@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "insightvm-note"
 _BASE = "https://api.insightvm.com/v1"
-_TOKEN_ENV = "INSIGHTVM_TOKEN"
+_TOKEN_ENV     = "INSIGHTVM_TOKEN"
+_API_DOCS_URL  = "https://help.rapid7.com/insightvm/en-us/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

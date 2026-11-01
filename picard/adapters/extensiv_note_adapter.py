@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "extensiv-note"
 _BASE = "https://api.extensiv.com/v1"
-_TOKEN_ENV = "EXTENSIV_TOKEN"
+_TOKEN_ENV     = "EXTENSIV_TOKEN"
+_API_DOCS_URL  = "https://developer.extensiv.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

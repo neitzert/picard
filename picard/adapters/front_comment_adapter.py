@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'front-comment'
-_API_BASE = 'https://api2.frontapp.com'
+_API_BASE      = 'https://api2.frontapp.com'
+_API_DOCS_URL  = "https://dev.frontapp.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class FrontCommentAdapter(Adapter):

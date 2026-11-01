@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iso20022-addtlinf"
 _BASE = "https://api.iso20022addtlinf.com/v1"
 _TOKEN_ENV = "ISO20022_ADDTLINF_TOKEN"
+_API_DOCS_URL  = "https://www.iso20022.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

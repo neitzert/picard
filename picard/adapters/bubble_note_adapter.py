@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bubble-note"
 _BASE = "https://{app}.bubbleapps.io/api/1.1/obj"
-_TOKEN_ENV = "BUBBLE_TOKEN"
+_TOKEN_ENV     = "BUBBLE_TOKEN"
+_API_DOCS_URL  = "https://manual.bubble.io/core-resources/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

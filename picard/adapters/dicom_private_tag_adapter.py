@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dicom-private-tag"
+_API_DOCS_URL  = "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/PS3.18.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _PRIVATE_CREATOR = "PICARD"
 _GROUP = 0x0009
 _ELEM_CREATOR = 0x0010

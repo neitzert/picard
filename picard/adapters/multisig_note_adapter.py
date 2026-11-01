@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "multisig-note"
 _BASE = "https://api.multisig.com/v1"
-_TOKEN_ENV = "MULTISIG_TOKEN"
+_TOKEN_ENV     = "MULTISIG_TOKEN"
+_API_DOCS_URL  = "https://docs.safe.global/reference-sdk-api-kit/readme"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

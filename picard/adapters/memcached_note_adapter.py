@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "memcached-note"
 _BASE = "https://api.memcached.com/v1"
 _TOKEN_ENV = "MEMCACHED_TOKEN"
+_API_DOCS_URL  = "https://github.com/memcached/memcached/wiki/BinaryProtocolRevamped"
+_API_VERSION   = "1.6"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

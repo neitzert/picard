@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "proc-environ-note"
 _BASE = "https://api.procenviron.com/v1"
-_TOKEN_ENV = "PROC_ENVIRON_TOKEN"
+_TOKEN_ENV     = "PROC_ENVIRON_TOKEN"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/proc.5.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

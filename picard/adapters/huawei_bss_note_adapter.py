@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "huawei-bss-note"
 _BASE = "https://api.huaweibss.com/v1"
 _TOKEN_ENV = "HUAWEI_BSS_TOKEN"
+_API_DOCS_URL  = "https://support.huaweicloud.com/intl/en-us/api-bss/en-us_topic_0000001190262662.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

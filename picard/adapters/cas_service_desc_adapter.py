@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cas-service-desc"
 _BASE = "https://api.casservicedesc.com/v1"
-_TOKEN_ENV = "CAS_SERVICE_DESC_TOKEN"
+_TOKEN_ENV     = "CAS_SERVICE_DESC_TOKEN"
+_API_DOCS_URL  = "https://apereo.github.io/cas/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

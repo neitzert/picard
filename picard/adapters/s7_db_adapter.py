@@ -19,6 +19,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "s7-db"
 _DB_NUMBER = 1
 _MAX_BYTES = 200
+_API_DOCS_URL  = "https://python-snap7.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class S7DbAdapter(Adapter):

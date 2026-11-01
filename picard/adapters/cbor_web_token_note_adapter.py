@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cbor-web-token-note"
 _BASE = "https://api.cborwebtoken.com/v1"
 _TOKEN_ENV = "CBOR_WEB_TOKEN_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8949"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

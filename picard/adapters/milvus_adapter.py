@@ -20,6 +20,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "milvus"
+_API_DOCS_URL  = "https://milvus.io/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _VECTOR_DIM = 4
 _COLLECTION = "picard_chunks"
 

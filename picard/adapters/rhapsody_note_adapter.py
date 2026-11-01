@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rhapsody-note"
 _BASE = "https://api.rhapsody.com/v1"
-_TOKEN_ENV = "RHAPSODY_TOKEN"
+_TOKEN_ENV     = "RHAPSODY_TOKEN"
+_API_DOCS_URL  = "https://developer.rhapsody.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -17,6 +17,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc826"
+_API_VERSION   = "rfc-826"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class ArpAdapter(Adapter):
     """Scatter tiny chunks via gratuitous ARP on the local LAN."""

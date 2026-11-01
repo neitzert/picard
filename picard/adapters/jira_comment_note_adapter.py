@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "jira-comment-note"
 _TOKEN_ENV = "JIRA_COMMENT_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jira.com/v1"
 
 

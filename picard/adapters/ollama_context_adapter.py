@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ollama-context"
 _BASE_MODEL = "llama3.2:3b"
+_API_DOCS_URL  = "https://github.com/ollama/ollama/blob/main/docs/api.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

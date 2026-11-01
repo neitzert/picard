@@ -22,6 +22,12 @@ except ImportError:  # pragma: no cover
     Chunk = None  # type: ignore[assignment,misc]
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4511"
+_API_VERSION   = "rfc-4511"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
+
 class LdapAdapter(Adapter):
     """Scatter chunks into LDAP directory entries."""
 

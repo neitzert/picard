@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "rollbar-item"
 _API_BASE = "https://api.rollbar.com/api/1"
+_API_DOCS_URL  = "https://docs.rollbar.com/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class RollbarItemAdapter(Adapter):

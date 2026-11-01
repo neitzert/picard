@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "memsql-comment"
-_TOKEN_ENV = "MEMSQL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "MEMSQL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.singlestore.com/cloud/reference/sql-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.memsql.com/v1"
 
 

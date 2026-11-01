@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cobalt-strike-note"
 _BASE = "https://api.cobaltstrike.com/v1"
-_TOKEN_ENV = "COBALT_STRIKE_TOKEN"
+_TOKEN_ENV     = "COBALT_STRIKE_TOKEN"
+_API_DOCS_URL  = "https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

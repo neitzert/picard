@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rainbow-six-match-description"
 _BASE = "https://api.rainbowsixmatch.com/v1"
 _TOKEN_ENV = "RAINBOW_SIX_MATCH_TOKEN"
+_API_DOCS_URL  = "https://developers.ubisoft.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

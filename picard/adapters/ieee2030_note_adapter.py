@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ieee2030-note"
 _BASE = "https://api.ieee2030.com/v1"
 _TOKEN_ENV = "IEEE2030_TOKEN"
+_API_DOCS_URL  = "https://standards.ieee.org/ieee/2030/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

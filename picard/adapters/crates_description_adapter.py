@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "crates-description"
 _BASE = "https://crates.io/api/v1"
+_API_DOCS_URL  = "https://doc.rust-lang.org/cargo/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_from_chunk(encoded_chunk: str) -> str:

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "arrow-schema-metadata"
 _BASE = "https://api.arrowschemametadata.com/v1"
 _TOKEN_ENV = "ARROW_SCHEMA_METADATA_TOKEN"
+_API_DOCS_URL  = "https://arrow.apache.org/docs/format/IPC.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

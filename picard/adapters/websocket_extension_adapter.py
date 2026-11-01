@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "websocket-extension"
 _BASE = "https://api.websocketextension.com/v1"
 _TOKEN_ENV = "WEBSOCKET_EXTENSION_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6455"
+_API_VERSION   = "rfc-6455"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

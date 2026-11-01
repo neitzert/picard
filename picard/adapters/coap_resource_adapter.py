@@ -12,6 +12,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "coap-resource"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7252"
+_API_VERSION   = "rfc-7252"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 try:
     import aiocoap as _aiocoap

@@ -5,7 +5,11 @@ import json, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "lobsters-comment"
+_NAME          = "lobsters-comment"
+_API_DOCS_URL  = "https://lobste.rs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 def _manifest_from(chunk: str) -> str:
     try:

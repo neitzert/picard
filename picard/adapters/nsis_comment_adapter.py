@@ -12,6 +12,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "nsis-comment"
 _TOKEN_ENV = "NSIS_COMMENT_API_TOKEN"
 _BASE_DEFAULT = "https://api.nsis.com/v1"
+_API_DOCS_URL  = "https://nsis.sourceforge.io/Docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class NsisCommentAdapter(Adapter):

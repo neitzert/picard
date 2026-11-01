@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ccda-note"
 _BASE = "https://api.ccda.com/v1"
 _TOKEN_ENV = "CCDA_TOKEN"
+_API_DOCS_URL  = "https://www.hl7.org/implement/standards/product_brief.cfm?product_id=492"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

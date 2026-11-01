@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pond5-description"
 _BASE = "https://api.pond5.com/v1"
-_TOKEN_ENV = "POND5_TOKEN"
+_TOKEN_ENV     = "POND5_TOKEN"
+_API_DOCS_URL  = "https://www.pond5.com/partner/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

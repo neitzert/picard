@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "give-wp-note"
 _BASE = "https://api.givewp.com/v1"
 _TOKEN_ENV = "GIVE_WP_TOKEN"
+_API_DOCS_URL  = "https://givewp.com/documentation/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

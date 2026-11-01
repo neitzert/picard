@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "saltstack-comment"
 _TOKEN_ENV = "SALTSTACK_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.saltproject.io/en/latest/ref/netapi/all/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.saltstack.com/v1"
 
 

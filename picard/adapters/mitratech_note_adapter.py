@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mitratech-note"
 _BASE = "https://api.mitratech.com/v1"
-_TOKEN_ENV = "MITRATECH_TOKEN"
+_TOKEN_ENV     = "MITRATECH_TOKEN"
+_API_DOCS_URL  = "https://developer.mitratech.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

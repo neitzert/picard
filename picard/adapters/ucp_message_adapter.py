@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ucp-message"
 _BASE = "https://api.ucpmessage.com/v1"
-_TOKEN_ENV = "UCP_MESSAGE_TOKEN"
+_TOKEN_ENV     = "UCP_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://www.telenor.com/wp-content/uploads/2012/01/UCP_5.0_specification.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

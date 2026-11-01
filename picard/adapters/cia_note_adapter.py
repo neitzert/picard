@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cia-note"
 _BASE = "https://api.cia.com/v1"
-_TOKEN_ENV = "CIA_TOKEN"
+_TOKEN_ENV     = "CIA_TOKEN"
+_API_DOCS_URL  = "https://www.cia.gov/the-world-factbook/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

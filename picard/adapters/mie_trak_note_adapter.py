@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mie-trak-note"
 _BASE = "https://api.mietrak.com/v1"
 _TOKEN_ENV = "MIE_TRAK_TOKEN"
+_API_DOCS_URL  = "https://www.mietrakpro.com/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

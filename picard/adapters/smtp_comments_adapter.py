@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "smtp-comments"
-_TOKEN_ENV = "SMTP_COMMENTS_API_TOKEN"
+_TOKEN_ENV     = "SMTP_COMMENTS_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5321"
+_API_VERSION   = "rfc-5321"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.smtp.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gba-note"
 _BASE = "https://api.gba.com/v1"
-_TOKEN_ENV = "GBA_TOKEN"
+_TOKEN_ENV     = "GBA_TOKEN"
+_API_DOCS_URL  = "https://mgba-emu.github.io/gbatek/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

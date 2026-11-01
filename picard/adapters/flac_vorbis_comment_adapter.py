@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "flac-vorbis"
-_TOKEN_ENV = "FLAC_VORBIS_API_TOKEN"
+_TOKEN_ENV     = "FLAC_VORBIS_API_TOKEN"
+_API_DOCS_URL  = "https://xiph.org/flac/format.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.flac.com/v1"
 
 

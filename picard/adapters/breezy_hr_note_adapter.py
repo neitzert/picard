@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "breezy-hr-note"
 _BASE = "https://api.breezyhr.com/v1"
 _TOKEN_ENV = "BREEZY_HR_TOKEN"
+_API_DOCS_URL  = "https://developer.breezy.hr/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

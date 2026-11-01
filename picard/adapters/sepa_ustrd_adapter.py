@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sepa-ustrd"
 _BASE = "https://api.sepaustrd.com/v1"
-_TOKEN_ENV = "SEPA_USTRD_TOKEN"
+_TOKEN_ENV     = "SEPA_USTRD_TOKEN"
+_API_DOCS_URL  = "https://www.europeanpaymentscouncil.eu/what-we-do/other-schemes/sepa-remittance-information-standard"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

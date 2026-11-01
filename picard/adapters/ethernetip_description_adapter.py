@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ethernetip-description"
 _BASE = "https://api.ethernetip.com/v1"
-_TOKEN_ENV = "ETHERNETIP_TOKEN"
+_TOKEN_ENV     = "ETHERNETIP_TOKEN"
+_API_DOCS_URL  = "https://www.odva.org/technology-standards/key-technologies/ethernet-ip/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

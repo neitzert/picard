@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wrike-note2"
 _BASE = "https://api.wrike2.com/v1"
-_TOKEN_ENV = "WRIKE2_TOKEN"
+_TOKEN_ENV     = "WRIKE2_TOKEN"
+_API_DOCS_URL  = "https://developers.wrike.com/api/v4/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

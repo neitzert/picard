@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ghdl-note"
 _BASE = "https://api.ghdl.com/v1"
-_TOKEN_ENV = "GHDL_TOKEN"
+_TOKEN_ENV     = "GHDL_TOKEN"
+_API_DOCS_URL  = "https://ghdl.readthedocs.io/en/stable/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "resnexus-note"
 _BASE = "https://api.resnexus.com/v1"
-_TOKEN_ENV = "RESNEXUS_TOKEN"
+_TOKEN_ENV     = "RESNEXUS_TOKEN"
+_API_DOCS_URL  = "https://api.resnexus.com/swagger/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

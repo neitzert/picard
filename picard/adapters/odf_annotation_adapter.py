@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "odf-annotation"
 _BASE = "https://api.odfannotation.com/v1"
-_TOKEN_ENV = "ODF_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "ODF_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

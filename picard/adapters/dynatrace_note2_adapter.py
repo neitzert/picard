@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dynatrace-note2"
 _BASE = "https://api.dynatrace2.com/v1"
-_TOKEN_ENV = "DYNATRACE2_TOKEN"
+_TOKEN_ENV     = "DYNATRACE2_TOKEN"
+_API_DOCS_URL  = "https://docs.dynatrace.com/docs/dynatrace-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

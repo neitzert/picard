@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "two-checkout-note"
 _BASE = "https://api.twocheckout.com/v1"
 _TOKEN_ENV = "TWO_CHECKOUT_TOKEN"
+_API_DOCS_URL  = "https://knowledgecenter.2checkout.com/API-Integration"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

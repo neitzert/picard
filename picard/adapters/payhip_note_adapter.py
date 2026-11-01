@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "payhip-note"
 _BASE = "https://api.payhip.com/v1"
-_TOKEN_ENV = "PAYHIP_TOKEN"
+_TOKEN_ENV     = "PAYHIP_TOKEN"
+_API_DOCS_URL  = "https://payhip.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

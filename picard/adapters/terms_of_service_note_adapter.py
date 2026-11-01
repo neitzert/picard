@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "terms-of-service-note"
 _BASE = "https://api.termsofservice.com/v1"
 _TOKEN_ENV = "TERMS_OF_SERVICE_TOKEN"
+_API_DOCS_URL  = "https://tosdr.org/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

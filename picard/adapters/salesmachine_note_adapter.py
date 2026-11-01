@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "salesmachine-note"
 _BASE = "https://api.salesmachine.com/v1"
 _TOKEN_ENV = "SALESMACHINE_TOKEN"
+_API_DOCS_URL  = "https://docs.salesmachine.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

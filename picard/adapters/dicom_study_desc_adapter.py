@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dicom-study-desc"
 _BASE = "https://api.dicomstudydesc.com/v1"
 _TOKEN_ENV = "DICOM_STUDY_DESC_TOKEN"
+_API_DOCS_URL  = "https://dicom.nema.org/medical/dicom/current/output/chtml/part18/PS3.18.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

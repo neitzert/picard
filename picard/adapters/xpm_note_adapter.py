@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "xpm-note"
 _BASE = "https://api.xpm.com/v1"
-_TOKEN_ENV = "XPM_TOKEN"
+_TOKEN_ENV     = "XPM_TOKEN"
+_API_DOCS_URL  = "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/xpm-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "behance-project"
 _API_BASE = "https://api.behance.net/v2"
+_API_DOCS_URL  = "https://www.behance.net/dev/api/endpoints/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class BehanceProjectAdapter(Adapter):

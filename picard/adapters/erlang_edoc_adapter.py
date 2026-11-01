@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "erlang-edoc"
 _BASE = "https://api.erlangedoc.com/v1"
 _TOKEN_ENV = "ERLANG_EDOC_TOKEN"
+_API_DOCS_URL  = "https://www.erlang.org/doc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

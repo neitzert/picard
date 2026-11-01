@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "openflow-action-note"
 _BASE = "https://api.openflowaction.com/v1"
-_TOKEN_ENV = "OPENFLOW_ACTION_TOKEN"
+_TOKEN_ENV     = "OPENFLOW_ACTION_TOKEN"
+_API_DOCS_URL  = "https://opennetworking.org/software-defined-standards/specifications/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

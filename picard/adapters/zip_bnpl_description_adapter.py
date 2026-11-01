@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zip-bnpl-description"
 _BASE = "https://api.zipbnpl.com/v1"
 _TOKEN_ENV = "ZIP_BNPL_TOKEN"
+_API_DOCS_URL  = "https://www.pkware.com/documents/casestudies/APPNOTE.TXT"
+_API_VERSION   = "6.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

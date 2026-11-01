@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cassandra-row"
+_API_DOCS_URL  = "https://cassandra.apache.org/doc/latest/"
+_API_VERSION   = "4.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 _KEYSPACE = "picard_kv"
 _TABLE = "chunks_v2"
 

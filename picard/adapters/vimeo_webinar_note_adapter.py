@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vimeo-webinar-note"
 _BASE = "https://api.vimeowebinar.com/v1"
 _TOKEN_ENV = "VIMEO_WEBINAR_TOKEN"
+_API_DOCS_URL  = "https://developer.vimeo.com/api/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

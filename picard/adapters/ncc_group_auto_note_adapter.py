@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ncc-group-auto-note"
 _BASE = "https://api.nccgroupauto.com/v1"
-_TOKEN_ENV = "NCC_GROUP_AUTO_TOKEN"
+_TOKEN_ENV     = "NCC_GROUP_AUTO_TOKEN"
+_API_DOCS_URL  = "https://api.nccgroupauto.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

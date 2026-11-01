@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mqlight-note"
 _BASE = "https://api.mqlight.com/v1"
-_TOKEN_ENV = "MQLIGHT_TOKEN"
+_TOKEN_ENV     = "MQLIGHT_TOKEN"
+_API_DOCS_URL  = "https://developer.ibm.com/messaging/mq-light/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "workday-note"
 _BASE = "https://{host}/ccx/service/{tenant}/Human_Resources/v40.0"
 _TOKEN_ENV = "WORKDAY_TOKEN"
+_API_DOCS_URL  = "https://developer.workday.com/"
+_API_VERSION   = "v40.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

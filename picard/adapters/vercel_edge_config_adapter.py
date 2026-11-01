@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "vercel-edge-config"
 _BASE = "https://api.vercel.com"
+_API_DOCS_URL  = "https://vercel.com/docs/rest-api"
+_API_VERSION   = "v9"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_from_chunk(chunk: str) -> str:

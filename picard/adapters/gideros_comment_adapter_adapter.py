@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gideros-comment-adapter"
-_TOKEN_ENV = "GIDEROS_COMMENT_ADAPTER_API_TOKEN"
+_TOKEN_ENV     = "GIDEROS_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://docs.giderosmobile.com"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.gideros.com/v1"
 
 

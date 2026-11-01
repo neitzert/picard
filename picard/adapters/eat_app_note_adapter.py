@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "eat-app-note"
 _BASE = "https://api.eatapp.com/v1"
-_TOKEN_ENV = "EAT_APP_TOKEN"
+_TOKEN_ENV     = "EAT_APP_TOKEN"
+_API_DOCS_URL  = "https://developers.eatapp.me/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

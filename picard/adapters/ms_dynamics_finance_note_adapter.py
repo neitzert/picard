@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ms-dynamics-finance-note"
 _BASE = "https://api.msdynamicsfinance.com/v1"
 _TOKEN_ENV = "MS_DYNAMICS_FINANCE_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/odata"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "cherwell-note"
+_ADAPTER_NAME  = "cherwell-note"
+_API_DOCS_URL  = "https://help.cherwell.com/bundle/csm_rest_api/page/content/system_administration/rest_api/csm_rest_api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

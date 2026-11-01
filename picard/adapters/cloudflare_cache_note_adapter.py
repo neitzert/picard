@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cloudflare-cache-note"
 _BASE = "https://api.cloudflarecache.com/v1"
-_TOKEN_ENV = "CLOUDFLARE_CACHE_TOKEN"
+_TOKEN_ENV     = "CLOUDFLARE_CACHE_TOKEN"
+_API_DOCS_URL  = "https://developers.cloudflare.com/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wise-agent-note"
 _BASE = "https://api.wiseagent.com/v1"
-_TOKEN_ENV = "WISE_AGENT_TOKEN"
+_TOKEN_ENV     = "WISE_AGENT_TOKEN"
+_API_DOCS_URL  = "https://wiseagent.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

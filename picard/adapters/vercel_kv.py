@@ -16,6 +16,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://vercel.com/docs/rest-api"
+_API_VERSION   = "v9"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 class VercelKvAdapter(Adapter):
     """Scatter chunks into Vercel KV (Upstash Redis)."""
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "beehaw-note"
 _BASE = "https://api.beehaw.com/v1"
-_TOKEN_ENV = "BEEHAW_TOKEN"
+_TOKEN_ENV     = "BEEHAW_TOKEN"
+_API_DOCS_URL  = "https://join-lemmy.org/api/classes/LemmyHttp.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

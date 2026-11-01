@@ -44,7 +44,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "thermal"
+_ADAPTER_NAME  = "thermal"
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/driver-api/thermal/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _require_linux() -> None:

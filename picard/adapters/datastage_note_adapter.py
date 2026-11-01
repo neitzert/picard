@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "datastage-note"
 _BASE = "https://api.datastage.com/v1"
 _TOKEN_ENV = "DATASTAGE_TOKEN"
+_API_DOCS_URL  = "https://www.ibm.com/docs/en/datastage"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

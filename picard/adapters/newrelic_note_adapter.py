@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "newrelic-note"
 _BASE = "https://api.newrelic.com/v2"
 _TOKEN_ENV = "NEWRELIC_KEY"
+_API_DOCS_URL  = "https://docs.newrelic.com/docs/apis/nerdgraph/get-started/introduction-new-relic-nerdgraph/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netskope-note"
 _BASE = "https://api.netskope.com/v1"
-_TOKEN_ENV = "NETSKOPE_TOKEN"
+_TOKEN_ENV     = "NETSKOPE_TOKEN"
+_API_DOCS_URL  = "https://docs.netskope.com/en/netskope-help/data-security/netskope-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

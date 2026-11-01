@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "directx-note"
 _BASE = "https://api.directx.com/v1"
-_TOKEN_ENV = "DIRECTX_TOKEN"
+_TOKEN_ENV     = "DIRECTX_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/directx"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

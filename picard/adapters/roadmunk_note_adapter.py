@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "roadmunk-note"
 _BASE = "https://api.roadmunk.com/v1"
-_TOKEN_ENV = "ROADMUNK_TOKEN"
+_TOKEN_ENV     = "ROADMUNK_TOKEN"
+_API_DOCS_URL  = "https://roadmunk.com/guides/rest-api-roadmunk/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

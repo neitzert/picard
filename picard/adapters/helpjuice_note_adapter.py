@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "helpjuice-note"
 _BASE = "https://api.helpjuice.com/v1"
-_TOKEN_ENV = "HELPJUICE_TOKEN"
+_TOKEN_ENV     = "HELPJUICE_TOKEN"
+_API_DOCS_URL  = "https://help.helpjuice.com/en_US/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

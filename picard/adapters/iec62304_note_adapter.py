@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "iec62304-note"
 _BASE = "https://api.iec62304.com/v1"
-_TOKEN_ENV = "IEC62304_TOKEN"
+_TOKEN_ENV     = "IEC62304_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/38421.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

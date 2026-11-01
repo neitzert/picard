@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bandcamp-note"
 _BASE = "https://bandcamp.com/api"
 _TOKEN_ENV = "BANDCAMP_TOKEN"
+_API_DOCS_URL  = "https://bandcamp.com/developer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

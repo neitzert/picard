@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lookml-note"
 _BASE = "https://api.lookml.com/v1"
-_TOKEN_ENV = "LOOKML_TOKEN"
+_TOKEN_ENV     = "LOOKML_TOKEN"
+_API_DOCS_URL  = "https://developers.looker.com/api/explorer/4.0/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

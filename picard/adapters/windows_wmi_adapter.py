@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "windows-wmi"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/api/"
+_API_VERSION   = "win32"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _NAMESPACE = r"root\picard"
 _CLASS = "PICARD_Chunk"
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "siteminder-note"
 _BASE = "https://api.siteminder.com/v1"
-_TOKEN_ENV = "SITEMINDER_TOKEN"
+_TOKEN_ENV     = "SITEMINDER_TOKEN"
+_API_DOCS_URL  = "https://developer.siteminder.com/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

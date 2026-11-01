@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "imessage-note"
 _BASE = "https://api.imessage.com/v1"
-_TOKEN_ENV = "IMESSAGE_TOKEN"
+_TOKEN_ENV     = "IMESSAGE_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/messages"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

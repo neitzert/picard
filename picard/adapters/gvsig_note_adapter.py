@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gvsig-note"
 _BASE = "https://api.gvsig.com/v1"
-_TOKEN_ENV = "GVSIG_TOKEN"
+_TOKEN_ENV     = "GVSIG_TOKEN"
+_API_DOCS_URL  = "https://www.gvsig.com/en/resources/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

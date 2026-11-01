@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "genebank-note"
 _BASE = "https://api.genebank.com/v1"
-_TOKEN_ENV = "GENEBANK_TOKEN"
+_TOKEN_ENV     = "GENEBANK_TOKEN"
+_API_DOCS_URL  = "https://www.ncbi.nlm.nih.gov/home/develop/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

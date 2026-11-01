@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "tawk-to-note"
 _BASE = "https://api.tawkto.com/v1"
 _TOKEN_ENV = "TAWK_TO_TOKEN"
+_API_DOCS_URL  = "https://developer.tawk.to/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

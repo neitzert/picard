@@ -8,7 +8,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "dspace-bitstream"
+_ADAPTER_NAME  = "dspace-bitstream"
+_API_DOCS_URL  = "https://wiki.lyrasis.org/display/DSDOC7x/REST+API"
+_API_VERSION   = "v7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class DSpaceBitstreamAdapter(Adapter):

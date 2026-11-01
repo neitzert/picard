@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pfsense-note"
 _BASE = "https://api.pfsense.com/v1"
-_TOKEN_ENV = "PFSENSE_TOKEN"
+_TOKEN_ENV     = "PFSENSE_TOKEN"
+_API_DOCS_URL  = "https://docs.netgate.com/pfsense/en/latest/development/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

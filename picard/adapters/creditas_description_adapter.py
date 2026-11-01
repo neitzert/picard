@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "creditas-description"
 _BASE = "https://api.creditas.com/v1"
-_TOKEN_ENV = "CREDITAS_TOKEN"
+_TOKEN_ENV     = "CREDITAS_TOKEN"
+_API_DOCS_URL  = "https://developers.creditas.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

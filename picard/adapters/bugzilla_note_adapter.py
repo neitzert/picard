@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bugzilla-note"
 _BASE = "https://api.bugzilla.com/v1"
-_TOKEN_ENV = "BUGZILLA_TOKEN"
+_TOKEN_ENV     = "BUGZILLA_TOKEN"
+_API_DOCS_URL  = "https://bugzilla.readthedocs.io/en/latest/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

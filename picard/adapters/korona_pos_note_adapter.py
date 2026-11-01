@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "korona-pos-note"
 _BASE = "https://api.koronapos.com/v1"
 _TOKEN_ENV = "KORONA_POS_TOKEN"
+_API_DOCS_URL  = "https://www.koronacloud.com/web/api.xhtml"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

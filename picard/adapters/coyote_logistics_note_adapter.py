@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "coyote-logistics-note"
 _BASE = "https://api.coyotelogistics.com/v1"
 _TOKEN_ENV = "COYOTE_LOGISTICS_TOKEN"
+_API_DOCS_URL  = "https://developers.coyotelogistics.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

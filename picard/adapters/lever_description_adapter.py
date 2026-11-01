@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lever-description"
 _BASE = "https://api.lever.com/v1"
-_TOKEN_ENV = "LEVER_TOKEN"
+_TOKEN_ENV     = "LEVER_TOKEN"
+_API_DOCS_URL  = "https://hire.lever.co/developer/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

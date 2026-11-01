@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nats-stream-note"
 _BASE = "https://api.natsstream.com/v1"
-_TOKEN_ENV = "NATS_STREAM_TOKEN"
+_TOKEN_ENV     = "NATS_STREAM_TOKEN"
+_API_DOCS_URL  = "https://docs.nats.io/"
+_API_VERSION   = "2.10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

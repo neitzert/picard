@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hornetq-note"
 _BASE = "https://api.hornetq.com/v1"
-_TOKEN_ENV = "HORNETQ_TOKEN"
+_TOKEN_ENV     = "HORNETQ_TOKEN"
+_API_DOCS_URL  = "https://activemq.apache.org/components/artemis/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "wwvb-note"
 _BASE = "https://api.wwvb.com/v1"
 _TOKEN_ENV = "WWVB_TOKEN"
+_API_DOCS_URL  = "https://www.nist.gov/pml/time-and-frequency-division/radio-stations/wwvb"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

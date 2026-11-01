@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "clover-note"
 _BASE = "https://api.clover.com/v3"
-_TOKEN_ENV = "CLOVER_TOKEN"
+_TOKEN_ENV     = "CLOVER_TOKEN"
+_API_DOCS_URL  = "https://docs.clover.com/reference/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

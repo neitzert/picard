@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "layer7-note"
 _BASE = "https://api.layer7.com/v1"
-_TOKEN_ENV = "LAYER7_TOKEN"
+_TOKEN_ENV     = "LAYER7_TOKEN"
+_API_DOCS_URL  = "https://techdocs.broadcom.com/us/en/ca-enterprise-software/layer7-api-management.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

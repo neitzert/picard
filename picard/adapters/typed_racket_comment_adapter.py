@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "typed-racket-comment"
 _TOKEN_ENV = "TYPED_RACKET_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://typed.do/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.typed.com/v1"
 
 

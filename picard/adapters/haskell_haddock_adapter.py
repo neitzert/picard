@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "haskell-haddock"
 _BASE = "https://api.haskellhaddock.com/v1"
 _TOKEN_ENV = "HASKELL_HADDOCK_TOKEN"
+_API_DOCS_URL  = "https://www.haskell.org/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

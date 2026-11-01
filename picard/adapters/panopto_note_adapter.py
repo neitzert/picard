@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "panopto-note"
 _BASE = "https://api.panopto.com/v1"
-_TOKEN_ENV = "PANOPTO_TOKEN"
+_TOKEN_ENV     = "PANOPTO_TOKEN"
+_API_DOCS_URL  = "https://support.panopto.com/s/article/Panopto-REST-API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

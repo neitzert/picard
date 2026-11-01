@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shopify-customer-note"
 _BASE = "https://api.shopifycustomer.com/v1"
-_TOKEN_ENV = "SHOPIFY_CUSTOMER_TOKEN"
+_TOKEN_ENV     = "SHOPIFY_CUSTOMER_TOKEN"
+_API_DOCS_URL  = "https://shopify.dev/docs/api/admin-rest"
+_API_VERSION   = "2024-10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

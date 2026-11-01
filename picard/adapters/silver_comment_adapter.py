@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "silver-comment"
-_TOKEN_ENV = "SILVER_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SILVER_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://silver.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.silver.com/v1"
 
 

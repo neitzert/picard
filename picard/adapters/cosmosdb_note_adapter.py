@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cosmosdb-note"
 _BASE = "https://api.cosmosdb.com/v1"
-_TOKEN_ENV = "COSMOSDB_TOKEN"
+_TOKEN_ENV     = "COSMOSDB_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/cosmos-db/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

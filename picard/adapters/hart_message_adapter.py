@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hart-message"
 _BASE = "https://api.hartmessage.com/v1"
-_TOKEN_ENV = "HART_MESSAGE_TOKEN"
+_TOKEN_ENV     = "HART_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://fieldcommgroup.org/technologies/hart"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

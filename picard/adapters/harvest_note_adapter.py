@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "harvest-note"
 _BASE = "https://api.harvestapp.com/v2"
-_TOKEN_ENV = "HARVEST_TOKEN"
+_TOKEN_ENV     = "HARVEST_TOKEN"
+_API_DOCS_URL  = "https://help.getharvest.com/api-v2/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

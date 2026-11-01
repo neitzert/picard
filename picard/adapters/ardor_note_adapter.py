@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ardor-note"
 _BASE = "https://api.ardor.com/v1"
-_TOKEN_ENV = "ARDOR_TOKEN"
+_TOKEN_ENV     = "ARDOR_TOKEN"
+_API_DOCS_URL  = "https://ardordocs.jelurida.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

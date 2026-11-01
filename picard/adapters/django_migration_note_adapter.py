@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "django-migration-note"
 _BASE = "https://api.djangomigration.com/v1"
-_TOKEN_ENV = "DJANGO_MIGRATION_TOKEN"
+_TOKEN_ENV     = "DJANGO_MIGRATION_TOKEN"
+_API_DOCS_URL  = "https://docs.djangoproject.com/en/stable/ref/migration-operations/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

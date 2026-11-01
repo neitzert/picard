@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rfxcel-note"
 _BASE = "https://api.rfxcel.com/v1"
 _TOKEN_ENV = "RFXCEL_TOKEN"
+_API_DOCS_URL  = "https://developers.rfxcel.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

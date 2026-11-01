@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "prismic-document"
 _MIGRATION_API = "https://migration.prismic.io"
+_API_DOCS_URL  = "https://prismic.io/docs/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "jsx-comment"
 _TOKEN_ENV = "JSX_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://facebook.github.io/jsx/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jsx.com/v1"
 
 

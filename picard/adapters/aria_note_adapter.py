@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aria-note"
 _BASE = "https://api.aria.com/v1"
-_TOKEN_ENV = "ARIA_TOKEN"
+_TOKEN_ENV     = "ARIA_TOKEN"
+_API_DOCS_URL  = "https://developer.ariasystems.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mat-note"
 _BASE = "https://api.mat.com/v1"
-_TOKEN_ENV = "MAT_TOKEN"
+_TOKEN_ENV     = "MAT_TOKEN"
+_API_DOCS_URL  = "https://developers.tune.com/measurement/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gitea-note-field"
 _BASE = "https://api.giteafield.com/v1"
 _TOKEN_ENV = "GITEA_FIELD_TOKEN"
+_API_DOCS_URL  = "https://gitea.io/api/swagger"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

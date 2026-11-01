@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "qcow2-image-name"
 _BASE = "https://api.qcow2imagename.com/v1"
-_TOKEN_ENV = "QCOW2_IMAGE_NAME_TOKEN"
+_TOKEN_ENV     = "QCOW2_IMAGE_NAME_TOKEN"
+_API_DOCS_URL  = "https://www.qemu.org/docs/master/interop/qcow2.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

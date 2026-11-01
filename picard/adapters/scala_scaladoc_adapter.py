@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "scala-scaladoc"
 _BASE = "https://api.scalascaladoc.com/v1"
 _TOKEN_ENV = "SCALA_SCALADOC_TOKEN"
+_API_DOCS_URL  = "https://docs.scala-lang.org/style/scaladoc.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

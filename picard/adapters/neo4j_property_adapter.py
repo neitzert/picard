@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "neo4j-property"
 _BASE = "https://api.neo4jproperty.com/v1"
 _TOKEN_ENV = "NEO4J_PROPERTY_TOKEN"
+_API_DOCS_URL  = "https://neo4j.com/docs/bolt/current/"
+_API_VERSION   = "v5"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

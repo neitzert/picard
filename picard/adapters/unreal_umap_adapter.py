@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "unreal-umap"
 _BASE = "https://api.unrealumap.com/v1"
 _TOKEN_ENV = "UNREAL_UMAP_TOKEN"
+_API_DOCS_URL  = "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

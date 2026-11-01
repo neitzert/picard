@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "widen-collective-note"
 _BASE = "https://api.widencollective.com/v1"
-_TOKEN_ENV = "WIDEN_COLLECTIVE_TOKEN"
+_TOKEN_ENV     = "WIDEN_COLLECTIVE_TOKEN"
+_API_DOCS_URL  = "https://widenv2.docs.apiary.io/#"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

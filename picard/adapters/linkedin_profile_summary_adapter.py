@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "linkedin-profile-summary"
 _BASE = "https://api.linkedinprofilesummary.com/v1"
 _TOKEN_ENV = "LINKEDIN_PROFILE_SUMMARY_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/linkedin/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

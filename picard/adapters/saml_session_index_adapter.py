@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "saml-session-index"
 _BASE = "https://api.samlsessionindex.com/v1"
-_TOKEN_ENV = "SAML_SESSION_INDEX_TOKEN"
+_TOKEN_ENV     = "SAML_SESSION_INDEX_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+_API_VERSION   = "v2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

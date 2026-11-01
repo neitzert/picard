@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cfitsio-note"
 _BASE = "https://api.cfitsio.com/v1"
-_TOKEN_ENV = "CFITSIO_TOKEN"
+_TOKEN_ENV     = "CFITSIO_TOKEN"
+_API_DOCS_URL  = "https://heasarc.gsfc.nasa.gov/fitsio/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

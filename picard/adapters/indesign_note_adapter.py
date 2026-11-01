@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "indesign-note"
 _BASE = "https://api.indesign.com/v1"
-_TOKEN_ENV = "INDESIGN_TOKEN"
+_TOKEN_ENV     = "INDESIGN_TOKEN"
+_API_DOCS_URL  = "https://developer.adobe.com/indesign/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "oauth-scope-desc"
 _BASE = "https://api.oauthscopedesc.com/v1"
 _TOKEN_ENV = "OAUTH_SCOPE_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6749"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

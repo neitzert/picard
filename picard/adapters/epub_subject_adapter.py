@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "epub-subject"
 _BASE = "https://api.epubsubject.com/v1"
-_TOKEN_ENV = "EPUB_SUBJECT_TOKEN"
+_TOKEN_ENV     = "EPUB_SUBJECT_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/epub-overview-33/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

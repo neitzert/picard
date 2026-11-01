@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aim-notam-freetext"
 _BASE = "https://api.aimnotamfreetext.com/v1"
 _TOKEN_ENV = "AIM_NOTAM_FREETEXT_TOKEN"
+_API_DOCS_URL  = "https://www.eurocontrol.int/service/notice-airmen-notam"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

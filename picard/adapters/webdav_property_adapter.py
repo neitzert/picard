@@ -20,7 +20,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "webdav-property"
 _PROP_NS = "urn:net:picard:chunk:1"
-_PROP_LOCAL = "chunk-data"
+_PROP_LOCAL    = "chunk-data"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4918"
+_API_VERSION   = "rfc-4918"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

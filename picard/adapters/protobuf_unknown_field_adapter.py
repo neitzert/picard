@@ -17,6 +17,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "protobuf-unknown-field"
 _FIELD_NUMBER = 9999
 _WIRE_TYPE = 2  # length-delimited
+_API_DOCS_URL  = "https://protobuf.dev/reference/protobuf/proto3-spec/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _encode_varint(value: int) -> bytes:

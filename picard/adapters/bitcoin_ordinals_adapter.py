@@ -20,6 +20,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bitcoin-ordinals"
+_API_DOCS_URL  = "https://developer.bitcoin.org/reference/rpc/"
+_API_VERSION   = "v26"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class BitcoinOrdinalsAdapter(Adapter):

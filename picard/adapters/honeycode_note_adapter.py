@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "honeycode-note"
 _BASE = "https://api.honeycode.com/v1"
-_TOKEN_ENV = "HONEYCODE_TOKEN"
+_TOKEN_ENV     = "HONEYCODE_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/honeycode/latest/UserGuide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

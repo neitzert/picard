@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "avro-schema-doc"
 _BASE = "https://api.avroschemadoc.com/v1"
 _TOKEN_ENV = "AVRO_SCHEMA_DOC_TOKEN"
+_API_DOCS_URL  = "https://avro.apache.org/docs/current/specification/"
+_API_VERSION   = "1.11"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

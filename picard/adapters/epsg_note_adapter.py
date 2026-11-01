@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "epsg-note"
 _BASE = "https://api.epsg.com/v1"
-_TOKEN_ENV = "EPSG_TOKEN"
+_TOKEN_ENV     = "EPSG_TOKEN"
+_API_DOCS_URL  = "https://apps.epsg.org/api/swagger/ui/index"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

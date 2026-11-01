@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "trello-comment-note"
 _TOKEN_ENV = "TRELLO_COMMENT_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/trello/rest/api-group-actions/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.trello.com/v1"
 
 

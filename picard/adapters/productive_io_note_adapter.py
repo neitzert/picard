@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "productive-io-note"
 _BASE = "https://api.productiveio.com/v1"
-_TOKEN_ENV = "PRODUCTIVE_IO_TOKEN"
+_TOKEN_ENV     = "PRODUCTIVE_IO_TOKEN"
+_API_DOCS_URL  = "https://developer.productive.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

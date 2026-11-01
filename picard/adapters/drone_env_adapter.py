@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'drone-env'
 _API_BASE = 'https://drone.example.com'
+_API_DOCS_URL  = "https://docs.drone.io/api/overview/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class DroneEnvAdapter(Adapter):

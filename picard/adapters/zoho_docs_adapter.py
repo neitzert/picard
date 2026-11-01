@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'zoho-docs'
 _API_BASE = 'https://apidocs.zoho.com'
+_API_DOCS_URL  = "https://www.zoho.com/crm/developer/docs/api/v7/"
+_API_VERSION   = "v7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class ZohoDocsAdapter(Adapter):

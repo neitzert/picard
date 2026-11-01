@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "saia-note"
 _BASE = "https://api.saia.com/v1"
-_TOKEN_ENV = "SAIA_TOKEN"
+_TOKEN_ENV     = "SAIA_TOKEN"
+_API_DOCS_URL  = "https://www.saia.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

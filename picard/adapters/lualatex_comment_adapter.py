@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "lualatex-comment"
 _TOKEN_ENV = "LUALATEX_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.luatex.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lualatex.com/v1"
 
 

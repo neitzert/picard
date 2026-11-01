@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ethereum-calldata-note"
 _BASE = "https://api.ethereumcalldata.com/v1"
 _TOKEN_ENV = "ETHEREUM_CALLDATA_TOKEN"
+_API_DOCS_URL  = "https://ethereum.org/en/developers/docs/apis/json-rpc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

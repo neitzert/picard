@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cloudmqtt-note"
 _BASE = "https://api.cloudmqtt.com/v1"
-_TOKEN_ENV = "CLOUDMQTT_TOKEN"
+_TOKEN_ENV     = "CLOUDMQTT_TOKEN"
+_API_DOCS_URL  = "https://www.cloudmqtt.com/docs.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

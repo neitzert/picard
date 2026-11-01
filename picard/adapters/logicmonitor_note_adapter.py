@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "logicmonitor-note"
 _BASE = "https://api.logicmonitor.com/v1"
-_TOKEN_ENV = "LOGICMONITOR_TOKEN"
+_TOKEN_ENV     = "LOGICMONITOR_TOKEN"
+_API_DOCS_URL  = "https://www.logicmonitor.com/support/rest-api-developer-guide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

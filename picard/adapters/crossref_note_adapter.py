@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "crossref-note"
-_API_BASE = "https://api.crossref.org"
+_API_BASE      = "https://api.crossref.org"
+_API_DOCS_URL  = "https://api.crossref.org/swagger-ui/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class CrossrefNoteAdapter(Adapter):

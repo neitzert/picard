@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "listen-notes-description"
 _BASE = "https://api.listens.com/v1"
 _TOKEN_ENV = "LISTENS_TOKEN"
+_API_DOCS_URL  = "https://www.listennotes.com/api/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "x73-note"
 _BASE = "https://api.x73.com/v1"
-_TOKEN_ENV = "X73_TOKEN"
+_TOKEN_ENV     = "X73_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/61932.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "vp9-superframe-note"
 _TOKEN_ENV = "VP9_SUPERFRAME_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://www.webmproject.org/vp9/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vp9.com/v1"
 
 

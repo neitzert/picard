@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mkdocs-note"
 _BASE = "https://api.mkdocs.com/v1"
-_TOKEN_ENV = "MKDOCS_TOKEN"
+_TOKEN_ENV     = "MKDOCS_TOKEN"
+_API_DOCS_URL  = "https://www.mkdocs.org/user-guide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

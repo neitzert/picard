@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "nakivo-note"
 _BASE = "https://api.nakivo.com/v1"
 _TOKEN_ENV = "NAKIVO_TOKEN"
+_API_DOCS_URL  = "https://helpcenter.nakivo.com/display/NH/REST+API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

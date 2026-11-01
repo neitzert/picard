@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "xmpp-status-message"
 _BASE = "https://api.xmppstatusmessage.com/v1"
 _TOKEN_ENV = "XMPP_STATUS_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://xmpp.org/rfcs/"
+_API_VERSION   = "rfc-6120"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

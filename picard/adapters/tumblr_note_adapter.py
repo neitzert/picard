@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tumblr-note"
 _BASE = "https://api.tumblr.com/v1"
-_TOKEN_ENV = "TUMBLR_TOKEN"
+_TOKEN_ENV     = "TUMBLR_TOKEN"
+_API_DOCS_URL  = "https://www.tumblr.com/docs/en/api/v2"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

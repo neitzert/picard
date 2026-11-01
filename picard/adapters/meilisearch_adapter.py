@@ -17,6 +17,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.meilisearch.com/docs/reference/api/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 class MeilisearchAdapter(Adapter):
     """Scatter chunks into Meilisearch documents."""

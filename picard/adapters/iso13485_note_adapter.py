@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iso13485-note"
 _BASE = "https://api.iso13485.com/v1"
 _TOKEN_ENV = "ISO13485_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/59752.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

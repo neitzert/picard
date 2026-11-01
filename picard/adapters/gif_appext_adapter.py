@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gif-appext"
+_API_DOCS_URL  = "https://www.w3.org/Graphics/GIF/spec-gif89a.txt"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _APP_ID = b"PICARDST"
 _APP_AUTH = b"1.0"
 

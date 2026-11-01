@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pbm-note"
 _BASE = "https://api.pbm.com/v1"
-_TOKEN_ENV = "PBM_TOKEN"
+_TOKEN_ENV     = "PBM_TOKEN"
+_API_DOCS_URL  = "https://netpbm.sourceforge.net/doc/pbm.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

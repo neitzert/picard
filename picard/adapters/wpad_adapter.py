@@ -19,6 +19,10 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://datatracker.ietf.org/doc/html/draft-ietf-wrec-wpad-01"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _CHUNK_MARKER = "/* PICARD:"
 _CHUNK_END = ":DRACP */"
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aftershoot-note"
 _BASE = "https://api.aftershoot.com/v1"
-_TOKEN_ENV = "AFTERSHOOT_TOKEN"
+_TOKEN_ENV     = "AFTERSHOOT_TOKEN"
+_API_DOCS_URL  = "https://aftershoot.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

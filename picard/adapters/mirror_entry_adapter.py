@@ -7,7 +7,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ARWEAVE_API = "https://arweave.net"
+_ARWEAVE_API   = "https://arweave.net"
+_API_DOCS_URL  = "https://docs.mirror.xyz/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class MirrorEntryAdapter(Adapter):

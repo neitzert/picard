@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gravity-forms-note"
 _BASE = "https://api.gravityforms.com/v1"
-_TOKEN_ENV = "GRAVITY_FORMS_TOKEN"
+_TOKEN_ENV     = "GRAVITY_FORMS_TOKEN"
+_API_DOCS_URL  = "https://docs.gravityforms.com/rest-api-v2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

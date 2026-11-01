@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "iec60870-asdu-note"
 _BASE = "https://api.iec60870asdu.com/v1"
-_TOKEN_ENV = "IEC60870_ASDU_TOKEN"
+_TOKEN_ENV     = "IEC60870_ASDU_TOKEN"
+_API_DOCS_URL  = "https://www.iec.ch/homepage"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

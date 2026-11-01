@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "skuiq-note"
 _BASE = "https://api.skuiq.com/v1"
-_TOKEN_ENV = "SKUIQ_TOKEN"
+_TOKEN_ENV     = "SKUIQ_TOKEN"
+_API_DOCS_URL  = "https://developer.skuiq.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

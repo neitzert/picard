@@ -9,6 +9,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "reviewboard-review"
+_API_DOCS_URL  = "https://www.reviewboard.org/docs/manual/dev/webapi/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class ReviewBoardReviewAdapter(Adapter):

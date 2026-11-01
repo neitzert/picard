@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aquasec-note"
 _BASE = "https://api.aquasec.com/v1"
-_TOKEN_ENV = "AQUASEC_TOKEN"
+_TOKEN_ENV     = "AQUASEC_TOKEN"
+_API_DOCS_URL  = "https://docs.aquasec.com/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

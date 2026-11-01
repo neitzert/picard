@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "tla-plus-comment"
-_TOKEN_ENV = "TLA_PLUS_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "TLA_PLUS_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://lamport.azurewebsites.net/tla/tla.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.tla.com/v1"
 
 

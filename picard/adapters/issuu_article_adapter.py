@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'issuu-article'
-_API_BASE = 'https://api.issuu.com/v2'
+_API_BASE      = 'https://api.issuu.com/v2'
+_API_DOCS_URL  = "https://api.issuu.com/v2/docs"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class IssuuArticleAdapter(Adapter):

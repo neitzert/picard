@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "blackboard-note"
 _BASE = "https://{host}/learn/api/public/v3"
 _TOKEN_ENV = "BLACKBOARD_TOKEN"
+_API_DOCS_URL  = "https://developer.anthology.com/portal/displayAPI/Learn"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

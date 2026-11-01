@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "gps-nmea-comment"
+_NAME          = "gps-nmea-comment"
+_API_DOCS_URL  = "https://www.nmea.org/nmea-0183.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

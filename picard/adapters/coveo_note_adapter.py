@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "coveo-note"
 _BASE = "https://api.coveo.com/v1"
-_TOKEN_ENV = "COVEO_TOKEN"
+_TOKEN_ENV     = "COVEO_TOKEN"
+_API_DOCS_URL  = "https://docs.coveo.com/en/rest-overview/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

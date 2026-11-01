@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'reamaze-note'
 _API_BASE = 'https://www.reamaze.com/api/v1'
+_API_DOCS_URL  = "https://www.reamaze.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class ReAmazeNoteAdapter(Adapter):

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "wisp-comment"
-_TOKEN_ENV = "WISP_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "WISP_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://wisp.blog/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.wisp.com/v1"
 
 

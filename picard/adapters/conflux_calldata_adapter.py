@@ -17,7 +17,11 @@ class ConfluxCalldataAdapter(Adapter):
 
     NAME = "conflux-calldata"
     DEFAULT_RPC = "https://evm.confluxrpc.com"
-    CHAIN_ID = 1030
+    CHAIN_ID       = 1030
+    _API_DOCS_URL  = "https://docs.confluxnetwork.org/docs/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

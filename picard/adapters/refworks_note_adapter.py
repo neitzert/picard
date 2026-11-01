@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "refworks-note"
 _BASE = "https://api.refworks.com/v1"
-_TOKEN_ENV = "REFWORKS_TOKEN"
+_TOKEN_ENV     = "REFWORKS_TOKEN"
+_API_DOCS_URL  = "https://refworks.proquest.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

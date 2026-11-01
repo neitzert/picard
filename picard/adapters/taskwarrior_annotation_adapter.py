@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "taskwarrior-annotation"
 _BASE = "https://api.taskwarriorannotation.com/v1"
 _TOKEN_ENV = "TASKWARRIOR_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://taskwarrior.org/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "museai-note"
 _BASE = "https://api.museai.com/v1"
-_TOKEN_ENV = "MUSEAI_TOKEN"
+_TOKEN_ENV     = "MUSEAI_TOKEN"
+_API_DOCS_URL  = "https://muse.ai/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "huawei-oss-note"
 _BASE = "https://api.huaweioss.com/v1"
 _TOKEN_ENV = "HUAWEI_OSS_TOKEN"
+_API_DOCS_URL  = "https://support.huaweicloud.com/intl/en-us/api-obs/obs_04_0001.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

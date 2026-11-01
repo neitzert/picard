@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "castos-description"
 _BASE = "https://api.castos.com/v1"
-_TOKEN_ENV = "CASTOS_TOKEN"
+_TOKEN_ENV     = "CASTOS_TOKEN"
+_API_DOCS_URL  = "https://castos.com/help/podcast-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

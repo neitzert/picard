@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "infor-scm-note"
 _BASE = "https://api.inforscm.com/v1"
 _TOKEN_ENV = "INFOR_SCM_TOKEN"
+_API_DOCS_URL  = "https://docs.infor.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

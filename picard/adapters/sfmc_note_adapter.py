@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sfmc-note"
 _BASE = "https://api.sfmc.com/v1"
-_TOKEN_ENV = "SFMC_TOKEN"
+_TOKEN_ENV     = "SFMC_TOKEN"
+_API_DOCS_URL  = "https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

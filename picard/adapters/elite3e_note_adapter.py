@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "elite3e-note"
 _BASE = "https://api.elite3e.com/v1"
-_TOKEN_ENV = "ELITE3E_TOKEN"
+_TOKEN_ENV     = "ELITE3E_TOKEN"
+_API_DOCS_URL  = "https://developers.thomsonreuters.com/legal/elite3e"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

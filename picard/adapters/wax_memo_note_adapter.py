@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wax-memo-note"
 _BASE = "https://api.waxmemo.com/v1"
-_TOKEN_ENV = "WAX_MEMO_TOKEN"
+_TOKEN_ENV     = "WAX_MEMO_TOKEN"
+_API_DOCS_URL  = "https://developer.wax.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "parcelhub-note"
 _BASE = "https://api.parcelhub.com/v1"
-_TOKEN_ENV = "PARCELHUB_TOKEN"
+_TOKEN_ENV     = "PARCELHUB_TOKEN"
+_API_DOCS_URL  = "https://developer.parcelhub.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lightworks-note"
 _BASE = "https://api.lightworks.com/v1"
-_TOKEN_ENV = "LIGHTWORKS_TOKEN"
+_TOKEN_ENV     = "LIGHTWORKS_TOKEN"
+_API_DOCS_URL  = "https://lwks.com/lightworks-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

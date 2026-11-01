@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aptos-table"
+_API_DOCS_URL  = "https://aptos.dev/en/build/apis"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _DEVNET_URL = "https://fullnode.devnet.aptoslabs.com/v1"
 _TESTNET_URL = "https://fullnode.testnet.aptoslabs.com/v1"
 

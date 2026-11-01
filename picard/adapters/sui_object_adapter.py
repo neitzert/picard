@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "sui-object"
+_API_DOCS_URL  = "https://docs.sui.io/sui-api-ref"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _TESTNET_RPC = "https://fullnode.testnet.sui.io:443"
 _DEVNET_RPC = "https://fullnode.devnet.sui.io:443"
 

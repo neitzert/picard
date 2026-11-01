@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "arnold-description"
 _BASE = "https://api.arnold.com/v1"
-_TOKEN_ENV = "ARNOLD_TOKEN"
+_TOKEN_ENV     = "ARNOLD_TOKEN"
+_API_DOCS_URL  = "https://docs.arnoldrenderer.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

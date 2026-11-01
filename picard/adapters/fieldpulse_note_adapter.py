@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fieldpulse-note"
 _BASE = "https://api.fieldpulse.com/v1"
 _TOKEN_ENV = "FIELDPULSE_TOKEN"
+_API_DOCS_URL  = "https://docs.fieldpulse.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

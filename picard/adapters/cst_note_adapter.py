@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cst-note"
 _BASE = "https://api.cst.com/v1"
-_TOKEN_ENV = "CST_TOKEN"
+_TOKEN_ENV     = "CST_TOKEN"
+_API_DOCS_URL  = "https://www.3ds.com/products/simulia/cst-studio-suite"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lightroom-cloud-note"
 _BASE = "https://api.lightroomcloud.com/v1"
-_TOKEN_ENV = "LIGHTROOM_CLOUD_TOKEN"
+_TOKEN_ENV     = "LIGHTROOM_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://developer.adobe.com/lightroom/lightroom-cloud-sdk/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

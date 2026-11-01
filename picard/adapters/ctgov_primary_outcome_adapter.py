@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ctgov-primary-outcome"
 _BASE = "https://api.ctgovprimaryoutcome.com/v1"
-_TOKEN_ENV = "CTGOV_PRIMARY_OUTCOME_TOKEN"
+_TOKEN_ENV     = "CTGOV_PRIMARY_OUTCOME_TOKEN"
+_API_DOCS_URL  = "https://clinicaltrials.gov/data-api/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "crazy-egg-note"
 _BASE = "https://api.crazyegg.com/v1"
-_TOKEN_ENV = "CRAZY_EGG_TOKEN"
+_TOKEN_ENV     = "CRAZY_EGG_TOKEN"
+_API_DOCS_URL  = "https://developer.crazyegg.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

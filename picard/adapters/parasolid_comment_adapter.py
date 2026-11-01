@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "parasolid-comment"
-_TOKEN_ENV = "PARASOLID_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "PARASOLID_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.plm.automation.siemens.com/global/en/products/plm-components/parasolid.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.parasolid.com/v1"
 
 

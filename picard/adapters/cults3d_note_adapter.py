@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cults3d-note"
 _BASE = "https://api.cults3d.com/v1"
-_TOKEN_ENV = "CULTS3D_TOKEN"
+_TOKEN_ENV     = "CULTS3D_TOKEN"
+_API_DOCS_URL  = "https://cults3d.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

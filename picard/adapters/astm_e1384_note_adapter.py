@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "astm-e1384-note"
 _BASE = "https://api.astme1384.com/v1"
-_TOKEN_ENV = "ASTM_E1384_TOKEN"
+_TOKEN_ENV     = "ASTM_E1384_TOKEN"
+_API_DOCS_URL  = "https://www.astm.org/e1384-02r07.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

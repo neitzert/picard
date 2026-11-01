@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sai-note"
 _BASE = "https://api.sai.com/v1"
-_TOKEN_ENV = "SAI_TOKEN"
+_TOKEN_ENV     = "SAI_TOKEN"
+_API_DOCS_URL  = "https://developer.saiglobal.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

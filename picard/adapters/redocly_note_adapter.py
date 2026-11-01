@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "redocly-note"
 _BASE = "https://api.redocly.com/v1"
-_TOKEN_ENV = "REDOCLY_TOKEN"
+_TOKEN_ENV     = "REDOCLY_TOKEN"
+_API_DOCS_URL  = "https://redocly.com/docs/api-registry/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "canada-post-note"
 _BASE = "https://api.canadapost.com/v1"
 _TOKEN_ENV = "CANADA_POST_TOKEN"
+_API_DOCS_URL  = "https://www.canadapost-postescanada.ca/cpc/en/business/shipping/developer-centre/documentation.page"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

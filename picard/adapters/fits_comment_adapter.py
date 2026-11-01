@@ -12,6 +12,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "fits-comment"
+_API_DOCS_URL  = "https://fits.gsfc.nasa.gov/fits_standard.html"
+_API_VERSION   = "4.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _CARD_LEN = 80
 _BLOCK_LEN = 2880
 

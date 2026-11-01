@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "seed-comment"
-_TOKEN_ENV = "SEED_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SEED_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.seed.run/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.seed.com/v1"
 
 

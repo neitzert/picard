@@ -16,7 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "replicate-prediction-meta"
-_BASE = "https://api.replicate.com/v1"
+_BASE          = "https://api.replicate.com/v1"
+_API_DOCS_URL  = "https://replicate.com/docs/reference/http"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

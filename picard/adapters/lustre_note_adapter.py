@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "lustre-note"
 _BASE = "https://api.lustre.com/v1"
 _TOKEN_ENV = "LUSTRE_TOKEN"
+_API_DOCS_URL  = "https://doc.lustre.org/lustre_manual.xhtml"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

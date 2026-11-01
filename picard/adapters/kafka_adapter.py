@@ -16,6 +16,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://kafka.apache.org/documentation/"
+_API_VERSION   = "3.7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class KafkaAdapter(Adapter):
     """Scatter chunks into Kafka topic partitions."""
 

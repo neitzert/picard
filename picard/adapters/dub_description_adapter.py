@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dub-description"
 _BASE = "https://api.dub.com/v1"
-_TOKEN_ENV = "DUB_TOKEN"
+_TOKEN_ENV     = "DUB_TOKEN"
+_API_DOCS_URL  = "https://dub.co/docs/api-reference/introduction"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "biorad-note"
 _BASE = "https://api.biorad.com/v1"
-_TOKEN_ENV = "BIORAD_TOKEN"
+_TOKEN_ENV     = "BIORAD_TOKEN"
+_API_DOCS_URL  = "https://www.bio-rad.com/en-us/life-science/digital-biology/developer-hub"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "elf-comment-section"
 _TOKEN_ENV = "ELF_COMMENT_SECTION_API_TOKEN"
+_API_DOCS_URL  = "https://refspecs.linuxfoundation.org/elf/elf.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.elf.com/v1"
 
 

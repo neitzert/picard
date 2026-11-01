@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "revolut-business-description"
 _BASE = "https://api.revolutbusiness.com/v1"
 _TOKEN_ENV = "REVOLUT_BUSINESS_TOKEN"
+_API_DOCS_URL  = "https://developer.revolut.com/docs/business/business-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

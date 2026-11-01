@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "amplitude-note2"
 _BASE = "https://api.amplitude2.com/v1"
 _TOKEN_ENV = "AMPLITUDE2_TOKEN"
+_API_DOCS_URL  = "https://www.docs.developers.amplitude.com/analytics/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

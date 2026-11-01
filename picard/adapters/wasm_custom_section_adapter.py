@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "wasm-custom-section"
 _BASE = "https://api.wasmcustomsection.com/v1"
 _TOKEN_ENV = "WASM_CUSTOM_SECTION_TOKEN"
+_API_DOCS_URL  = "https://webassembly.github.io/spec/core/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

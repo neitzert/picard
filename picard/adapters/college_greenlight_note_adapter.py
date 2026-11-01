@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "college-greenlight-note"
 _BASE = "https://api.collegegreenlight.com/v1"
-_TOKEN_ENV = "COLLEGE_GREENLIGHT_TOKEN"
+_TOKEN_ENV     = "COLLEGE_GREENLIGHT_TOKEN"
+_API_DOCS_URL  = "https://www.collegegreenlight.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

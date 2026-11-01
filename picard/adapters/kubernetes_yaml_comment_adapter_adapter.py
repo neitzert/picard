@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "kubernetes-yaml-comment-adapter"
-_TOKEN_ENV = "KUBERNETES_YAML_COMMENT_ADAPTER_API_TOKEN"
+_TOKEN_ENV     = "KUBERNETES_YAML_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.kubernetes.com/v1"
 
 

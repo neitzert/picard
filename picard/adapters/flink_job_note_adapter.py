@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "flink-job-note"
 _BASE = "https://api.flinkjob.com/v1"
 _TOKEN_ENV = "FLINK_JOB_TOKEN"
+_API_DOCS_URL  = "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

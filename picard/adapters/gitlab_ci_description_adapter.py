@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gitlab-ci-description"
 _BASE = "https://api.gitlabci.com/v1"
-_TOKEN_ENV = "GITLAB_CI_TOKEN"
+_TOKEN_ENV     = "GITLAB_CI_TOKEN"
+_API_DOCS_URL  = "https://docs.gitlab.com/ee/api/rest/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bend-lang-comment"
-_TOKEN_ENV = "BEND_LANG_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "BEND_LANG_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://github.com/HigherOrderCO/Bend"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.bend.com/v1"
 
 

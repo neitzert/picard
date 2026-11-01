@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "episerver-note"
 _BASE = "https://api.episerver.com/v1"
-_TOKEN_ENV = "EPISERVER_TOKEN"
+_TOKEN_ENV     = "EPISERVER_TOKEN"
+_API_DOCS_URL  = "https://world.optimizely.com/documentation/developer-guides/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

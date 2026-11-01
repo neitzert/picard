@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "notion-db-note"
 _BASE = "https://api.notiondb.com/v1"
-_TOKEN_ENV = "NOTION_DB_TOKEN"
+_TOKEN_ENV     = "NOTION_DB_TOKEN"
+_API_DOCS_URL  = "https://developers.notion.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

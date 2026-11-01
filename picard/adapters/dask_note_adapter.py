@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dask-note"
 _BASE = "https://api.dask.com/v1"
 _TOKEN_ENV = "DASK_TOKEN"
+_API_DOCS_URL  = "https://docs.dask.org/en/stable/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

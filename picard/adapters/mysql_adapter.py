@@ -12,7 +12,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "mysql"
+_NAME          = "mysql"
+_API_DOCS_URL  = "https://dev.mysql.com/doc/refman/8.0/en/"
+_API_VERSION   = "8.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 _DDL = """
 CREATE TABLE IF NOT EXISTS picard_chunks (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

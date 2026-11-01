@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rtp-sdes-cname"
 _BASE = "https://api.rtpsdescname.com/v1"
 _TOKEN_ENV = "RTP_SDES_CNAME_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3550"
+_API_VERSION   = "rfc-3550"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

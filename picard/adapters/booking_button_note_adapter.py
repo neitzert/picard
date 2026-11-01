@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "booking-button-note"
 _BASE = "https://api.bookingbutton.com/v1"
 _TOKEN_ENV = "BOOKING_BUTTON_TOKEN"
+_API_DOCS_URL  = "https://developers.booking.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "new-relic-browser-note"
 _BASE = "https://api.newrelicbrowser.com/v1"
-_TOKEN_ENV = "NEW_RELIC_BROWSER_TOKEN"
+_TOKEN_ENV     = "NEW_RELIC_BROWSER_TOKEN"
+_API_DOCS_URL  = "https://docs.newrelic.com/docs/apis/rest-api-v2/get-started/introduction-new-relic-rest-api-v2/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

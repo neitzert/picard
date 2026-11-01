@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "exim-acl-comment"
 _TOKEN_ENV = "EXIM_ACL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.exim.org/exim-html-current/doc/html/spec_html/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.exim.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "opc-ua-description"
 _BASE = "https://api.opcua.com/v1"
 _TOKEN_ENV = "OPC_UA_TOKEN"
+_API_DOCS_URL  = "https://opcfoundation.org/developer-tools/specifications-unified-architecture/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

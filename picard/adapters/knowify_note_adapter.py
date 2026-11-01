@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "knowify-note"
 _BASE = "https://api.knowify.com/v1"
-_TOKEN_ENV = "KNOWIFY_TOKEN"
+_TOKEN_ENV     = "KNOWIFY_TOKEN"
+_API_DOCS_URL  = "https://developer.knowify.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "j1939-note"
 _BASE = "https://api.j1939.com/v1"
 _TOKEN_ENV = "J1939_TOKEN"
+_API_DOCS_URL  = "https://www.sae.org/standards/content/j1939/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mudah-my-note"
 _BASE = "https://api.mudahmy.com/v1"
-_TOKEN_ENV = "MUDAH_MY_TOKEN"
+_TOKEN_ENV     = "MUDAH_MY_TOKEN"
+_API_DOCS_URL  = "https://developers.mudah.my/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

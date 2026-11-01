@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bc7-note"
 _BASE = "https://api.bc7.com/v1"
-_TOKEN_ENV = "BC7_TOKEN"
+_TOKEN_ENV     = "BC7_TOKEN"
+_API_DOCS_URL  = "https://docs.microsoft.com/en-us/windows/win32/direct3d11/bc7-format"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "wma-description"
-_TOKEN_ENV = "WMA_DESCRIPTION_API_TOKEN"
+_TOKEN_ENV     = "WMA_DESCRIPTION_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/wmformat/windows-media-format-sdk"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.wma.com/v1"
 
 

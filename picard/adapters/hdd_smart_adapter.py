@@ -53,7 +53,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "hdd-smart"
+_ADAPTER_NAME  = "hdd-smart"
+_API_DOCS_URL  = "https://www.smartmontools.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # SMART attribute IDs most likely to reflect seek history
 _ATTR_SEEK_ERROR_RATE = 0x07

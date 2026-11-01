@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'cloudflare-dns-txt'
-_API_BASE = 'https://api.cloudflare.com/client/v4'
+_API_BASE      = 'https://api.cloudflare.com/client/v4'
+_API_DOCS_URL  = "https://developers.cloudflare.com/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class CloudflareDnsTxtAdapter(Adapter):

@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "caesar-cipher"
+_ADAPTER_NAME  = "caesar-cipher"
+_API_DOCS_URL  = "https://en.wikipedia.org/wiki/Caesar_cipher"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

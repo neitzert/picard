@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "campaign-monitor-note"
 _BASE = "https://api.createsend.com/api/v3.3"
-_TOKEN_ENV = "CAMPAIGN_MONITOR_KEY"
+_TOKEN_ENV     = "CAMPAIGN_MONITOR_KEY"
+_API_DOCS_URL  = "https://www.campaignmonitor.com/api/v3-3/"
+_API_VERSION   = "v3.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

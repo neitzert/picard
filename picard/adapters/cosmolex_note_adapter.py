@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cosmolex-note"
 _BASE = "https://api.cosmolex.com/v1"
 _TOKEN_ENV = "COSMOLEX_TOKEN"
+_API_DOCS_URL  = "https://api.cosmolex.com/swagger/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

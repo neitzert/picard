@@ -5,7 +5,11 @@ import json, uuid
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "pillowfort-post"
+_NAME          = "pillowfort-post"
+_API_DOCS_URL  = "https://www.pillowfort.social/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 def _manifest_from(chunk: str) -> str:
     try:

@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'aweber-note'
+_ADAPTER_NAME  = 'aweber-note'
+_API_DOCS_URL  = "https://labs.aweber.com/docs/reference/1.0"
+_API_VERSION   = "1.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class AWeberNoteAdapter(Adapter):

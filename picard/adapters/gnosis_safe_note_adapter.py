@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gnosis-safe-note"
 _BASE = "https://api.gnosissafe.com/v1"
-_TOKEN_ENV = "GNOSIS_SAFE_TOKEN"
+_TOKEN_ENV     = "GNOSIS_SAFE_TOKEN"
+_API_DOCS_URL  = "https://docs.safe.global/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

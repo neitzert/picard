@@ -15,7 +15,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "enip-cip"
-_MAX_BYTES = 82
+_MAX_BYTES     = 82
+_API_DOCS_URL  = "https://www.odva.org/technology-standards/key-technologies/ethernet-ip"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class EnipCipAdapter(Adapter):

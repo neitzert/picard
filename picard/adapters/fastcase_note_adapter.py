@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fastcase-note"
 _BASE = "https://api.fastcase.com/v1"
-_TOKEN_ENV = "FASTCASE_TOKEN"
+_TOKEN_ENV     = "FASTCASE_TOKEN"
+_API_DOCS_URL  = "https://fastcase.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

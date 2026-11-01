@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "twilio-video-note"
 _BASE = "https://api.twiliovideo.com/v1"
 _TOKEN_ENV = "TWILIO_VIDEO_TOKEN"
+_API_DOCS_URL  = "https://www.twilio.com/docs/usage/api"
+_API_VERSION   = "2010-04-01"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

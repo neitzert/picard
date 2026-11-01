@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "case-text-note"
 _BASE = "https://api.casetext.com/v1"
-_TOKEN_ENV = "CASE_TEXT_TOKEN"
+_TOKEN_ENV     = "CASE_TEXT_TOKEN"
+_API_DOCS_URL  = "https://api.casetext.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

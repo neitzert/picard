@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "squarespace-product-note"
 _BASE = "https://api.squarespaceproduct.com/v1"
 _TOKEN_ENV = "SQUARESPACE_PRODUCT_TOKEN"
+_API_DOCS_URL  = "https://developers.squarespace.com/commerce-apis/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

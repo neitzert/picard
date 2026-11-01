@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "strapi-note"
 _BASE = "https://api.strapi.com/v1"
 _TOKEN_ENV = "STRAPI_TOKEN"
+_API_DOCS_URL  = "https://docs.strapi.io/dev-docs/api/rest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _API = "https://api.airtable.com/v0"
+_API_DOCS_URL  = "https://airtable.com/developers/web/api/introduction"
+_API_VERSION   = "v0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class AirtableAdapter(Adapter):

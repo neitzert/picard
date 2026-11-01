@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hl7-fhir-narrative"
 _BASE = "https://api.hl7fhirnarrative.com/v1"
 _TOKEN_ENV = "HL7_FHIR_NARRATIVE_TOKEN"
+_API_DOCS_URL  = "https://www.hl7.org/fhir/http.html"
+_API_VERSION   = "R4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

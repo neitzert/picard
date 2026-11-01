@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hundredms-note"
 _BASE = "https://api.hundredms.com/v1"
 _TOKEN_ENV = "HUNDREDMS_TOKEN"
+_API_DOCS_URL  = "https://www.100ms.live/docs/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

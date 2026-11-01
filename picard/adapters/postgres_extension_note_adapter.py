@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "postgres-extension-note"
 _BASE = "https://api.postgresextension.com/v1"
 _TOKEN_ENV = "POSTGRES_EXTENSION_TOKEN"
+_API_DOCS_URL  = "https://www.postgresql.org/docs/current/"
+_API_VERSION   = "16"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

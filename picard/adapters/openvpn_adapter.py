@@ -16,6 +16,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://openvpn.net/community-resources/how-to/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class OpenVpnAdapter(Adapter):
     """Scatter chunks through an OpenVPN tunnel."""

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zendesk-itsm-note"
 _BASE = "https://api.zendeskitsm.com/v1"
-_TOKEN_ENV = "ZENDESK_ITSM_TOKEN"
+_TOKEN_ENV     = "ZENDESK_ITSM_TOKEN"
+_API_DOCS_URL  = "https://developer.zendesk.com/api-reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

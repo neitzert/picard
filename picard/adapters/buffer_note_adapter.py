@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "buffer-note"
 _BASE = "https://api.buffer.com/v1"
 _TOKEN_ENV = "BUFFER_TOKEN"
+_API_DOCS_URL  = "https://buffer.com/developers/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

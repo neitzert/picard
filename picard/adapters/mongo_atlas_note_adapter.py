@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mongo-atlas-note"
 _BASE = "https://api.mongoatlas.com/v1"
-_TOKEN_ENV = "MONGO_ATLAS_TOKEN"
+_TOKEN_ENV     = "MONGO_ATLAS_TOKEN"
+_API_DOCS_URL  = "https://www.mongodb.com/docs/atlas/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "inkle-note"
 _BASE = "https://api.inkle.com/v1"
-_TOKEN_ENV = "INKLE_TOKEN"
+_TOKEN_ENV     = "INKLE_TOKEN"
+_API_DOCS_URL  = "https://www.inkle.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

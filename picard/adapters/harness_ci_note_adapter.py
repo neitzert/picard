@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "harness-ci-note"
 _BASE = "https://api.harnessci.com/v1"
 _TOKEN_ENV = "HARNESS_CI_TOKEN"
+_API_DOCS_URL  = "https://apidocs.harness.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

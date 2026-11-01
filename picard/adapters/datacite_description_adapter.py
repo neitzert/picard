@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "datacite-description"
 _API_BASE = "https://api.datacite.org"
+_API_DOCS_URL  = "https://support.datacite.org/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class DataciteDescriptionAdapter(Adapter):

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ecef-note"
 _BASE = "https://api.ecef.com/v1"
-_TOKEN_ENV = "ECEF_TOKEN"
+_TOKEN_ENV     = "ECEF_TOKEN"
+_API_DOCS_URL  = "https://epsg.io/4978"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nuendo-note"
 _BASE = "https://api.nuendo.com/v1"
-_TOKEN_ENV = "NUENDO_TOKEN"
+_TOKEN_ENV     = "NUENDO_TOKEN"
+_API_DOCS_URL  = "https://www.steinberg.net/nuendo/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

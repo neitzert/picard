@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mightycause-note"
 _BASE = "https://api.mightycause.com/v1"
-_TOKEN_ENV = "MIGHTYCAUSE_TOKEN"
+_TOKEN_ENV     = "MIGHTYCAUSE_TOKEN"
+_API_DOCS_URL  = "https://developers.mightycause.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

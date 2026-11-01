@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ntp-refid-note"
 _BASE = "https://api.ntprefid.com/v1"
 _TOKEN_ENV = "NTP_REFID_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5905"
+_API_VERSION   = "rfc-5905"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

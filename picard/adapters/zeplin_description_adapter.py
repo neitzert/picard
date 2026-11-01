@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zeplin-description"
 _BASE = "https://api.zeplin.com/v1"
 _TOKEN_ENV = "ZEPLIN_TOKEN"
+_API_DOCS_URL  = "https://docs.zeplin.dev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "taxii2-note"
 _BASE = "https://api.taxii2.com/v1"
-_TOKEN_ENV = "TAXII2_TOKEN"
+_TOKEN_ENV     = "TAXII2_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/cti/taxii/v2.1/taxii-v2.1.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

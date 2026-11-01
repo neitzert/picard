@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cerner-note2"
 _BASE = "https://api.cerner2.com/v1"
-_TOKEN_ENV = "CERNER2_TOKEN"
+_TOKEN_ENV     = "CERNER2_TOKEN"
+_API_DOCS_URL  = "https://fhir.cerner.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

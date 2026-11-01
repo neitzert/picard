@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "battlenet-note"
 _BASE = "https://api.battlenet.com/v1"
-_TOKEN_ENV = "BATTLENET_TOKEN"
+_TOKEN_ENV     = "BATTLENET_TOKEN"
+_API_DOCS_URL  = "https://develop.battle.net/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "select-star-note"
 _BASE = "https://api.selectstar.com/v1"
-_TOKEN_ENV = "SELECT_STAR_TOKEN"
+_TOKEN_ENV     = "SELECT_STAR_TOKEN"
+_API_DOCS_URL  = "https://docs.selectstar.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

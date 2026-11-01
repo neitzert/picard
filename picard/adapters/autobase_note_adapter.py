@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "autobase-note"
 _BASE = "https://api.autobase.com/v1"
-_TOKEN_ENV = "AUTOBASE_TOKEN"
+_TOKEN_ENV     = "AUTOBASE_TOKEN"
+_API_DOCS_URL  = "https://github.com/holepunchto/autobase"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

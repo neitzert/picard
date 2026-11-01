@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'trello-card-desc'
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/trello/rest/api-group-actions/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _API_BASE = 'https://api.trello.com/1'
 
 

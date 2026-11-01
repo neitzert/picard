@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "imagebrief-note"
 _BASE = "https://api.imagebrief.com/v1"
-_TOKEN_ENV = "IMAGEBRIEF_TOKEN"
+_TOKEN_ENV     = "IMAGEBRIEF_TOKEN"
+_API_DOCS_URL  = "https://www.imagebrief.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "calameo-note"
 _BASE = "https://api.calameo.com/v1"
-_TOKEN_ENV = "CALAMEO_TOKEN"
+_TOKEN_ENV     = "CALAMEO_TOKEN"
+_API_DOCS_URL  = "https://help.calameo.com/books/004670337eecd8b88e"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

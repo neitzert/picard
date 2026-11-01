@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lte-nas-esm-note"
 _BASE = "https://api.ltenasesm.com/v1"
-_TOKEN_ENV = "LTE_NAS_ESM_TOKEN"
+_TOKEN_ENV     = "LTE_NAS_ESM_TOKEN"
+_API_DOCS_URL  = "https://www.3gpp.org/ftp/Specs/archive/24_series/24.301/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

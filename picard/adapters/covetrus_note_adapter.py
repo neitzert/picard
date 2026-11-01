@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "covetrus-note"
 _BASE = "https://api.covetrus.com/v1"
-_TOKEN_ENV = "COVETRUS_TOKEN"
+_TOKEN_ENV     = "COVETRUS_TOKEN"
+_API_DOCS_URL  = "https://www.covetrus.com/about/developer-resources"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

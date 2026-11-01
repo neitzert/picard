@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "surveymonkey-note2"
 _BASE = "https://api.surveymonkey2.com/v1"
 _TOKEN_ENV = "SURVEYMONKEY2_TOKEN"
+_API_DOCS_URL  = "https://developer.surveymonkey.com/api/v3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

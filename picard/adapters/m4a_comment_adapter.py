@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "m4a-comment"
 _TOKEN_ENV = "M4A_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://wiki.multimedia.cx/index.php/MPEG-4_Audio"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.m4a.com/v1"
 
 

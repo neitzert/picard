@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stl-header"
 _BASE = "https://api.stlheader.com/v1"
 _TOKEN_ENV = "STL_HEADER_TOKEN"
+_API_DOCS_URL  = "https://www.loc.gov/preservation/digital/formats/fdd/fdd000507.shtml"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

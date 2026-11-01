@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sagemaker-note"
 _BASE = "https://api.sagemaker.com/v1"
-_TOKEN_ENV = "SAGEMAKER_TOKEN"
+_TOKEN_ENV     = "SAGEMAKER_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/sagemaker/latest/dg/api-and-sdk-reference.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

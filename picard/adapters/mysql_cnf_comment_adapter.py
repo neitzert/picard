@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mysql-cnf-comment"
-_TOKEN_ENV = "MYSQL_CNF_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "MYSQL_CNF_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://dev.mysql.com/doc/refman/8.0/en/"
+_API_VERSION   = "8.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 _BASE_DEFAULT = "https://api.mysql.com/v1"
 
 

@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "acars-message"
+_NAME          = "acars-message"
+_API_DOCS_URL  = "https://www.icao.int/safety/acp/Inactive%20working%20groups%20library/ACP-WGM/ACARS%20Seminar%202013/Day%201/2013_ACARS_Seminar_Day1_Session1_ACARS_Overview.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

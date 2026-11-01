@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mqtt5-correlation-data"
+_API_DOCS_URL  = "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+_API_VERSION   = "5.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class MQTT5CorrelationDataAdapter(Adapter):

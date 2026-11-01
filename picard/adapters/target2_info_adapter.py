@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "target2-info"
 _BASE = "https://api.target2info.com/v1"
-_TOKEN_ENV = "TARGET2_INFO_TOKEN"
+_TOKEN_ENV     = "TARGET2_INFO_TOKEN"
+_API_DOCS_URL  = "https://www.ecb.europa.eu/paym/target/target2/html/index.en.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

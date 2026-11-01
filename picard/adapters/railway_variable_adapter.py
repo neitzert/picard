@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "railway-variable"
 _GQL = "https://backboard.railway.app/graphql/v2"
+_API_DOCS_URL  = "https://docs.railway.com/reference/public-api"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

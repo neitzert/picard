@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "skycoord-note"
 _BASE = "https://api.skycoord.com/v1"
-_TOKEN_ENV = "SKYCOORD_TOKEN"
+_TOKEN_ENV     = "SKYCOORD_TOKEN"
+_API_DOCS_URL  = "https://docs.astropy.org/en/stable/api/astropy.coordinates.SkyCoord.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

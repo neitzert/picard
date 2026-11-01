@@ -4,7 +4,11 @@ import json
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "zendesk-ticket"
+_ADAPTER_NAME  = "zendesk-ticket"
+_API_DOCS_URL  = "https://developer.zendesk.com/api-reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class ZendeskTicketAdapter(Adapter):

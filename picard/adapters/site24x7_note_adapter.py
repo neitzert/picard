@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "site24x7-note"
 _BASE = "https://api.site24x7.com/v1"
-_TOKEN_ENV = "SITE24X7_TOKEN"
+_TOKEN_ENV     = "SITE24X7_TOKEN"
+_API_DOCS_URL  = "https://www.site24x7.com/help/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "wasabi-note"
 _BASE = "https://api.wasabi.com/v1"
 _TOKEN_ENV = "WASABI_TOKEN"
+_API_DOCS_URL  = "https://docs.wasabi.com/docs/wasabi-api-guide"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

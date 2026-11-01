@@ -24,6 +24,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _OLD_REDDIT = "https://old.reddit.com"
+_API_DOCS_URL  = "https://www.reddit.com/dev/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class RedditAdapter(Adapter):

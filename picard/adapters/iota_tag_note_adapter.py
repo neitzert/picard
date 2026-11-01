@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iota-tag-note"
 _BASE = "https://api.iotatag.com/v1"
 _TOKEN_ENV = "IOTA_TAG_TOKEN"
+_API_DOCS_URL  = "https://wiki.iota.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

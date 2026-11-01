@@ -11,7 +11,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "binhex-comment"
-_DIR_ENV = "BINHEX_COMMENT_DIR"
+_DIR_ENV       = "BINHEX_COMMENT_DIR"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1741"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class BinhexCommentAdapter(Adapter):

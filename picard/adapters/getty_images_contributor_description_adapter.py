@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "getty-images-contributor-description"
 _BASE = "https://api.gettyimagescontributor.com/v1"
-_TOKEN_ENV = "GETTY_IMAGES_CONTRIBUTOR_TOKEN"
+_TOKEN_ENV     = "GETTY_IMAGES_CONTRIBUTOR_TOKEN"
+_API_DOCS_URL  = "https://developer.gettyimages.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "posthog-note2"
 _BASE = "https://api.posthog2.com/v1"
 _TOKEN_ENV = "POSTHOG2_TOKEN"
+_API_DOCS_URL  = "https://posthog.com/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

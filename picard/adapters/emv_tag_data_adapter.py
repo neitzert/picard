@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "emv-tag-data"
 _BASE = "https://api.emvtagdata.com/v1"
-_TOKEN_ENV = "EMV_TAG_DATA_TOKEN"
+_TOKEN_ENV     = "EMV_TAG_DATA_TOKEN"
+_API_DOCS_URL  = "https://www.emvco.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

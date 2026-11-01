@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "twitch-prediction"
 _BASE = "https://api.twitch.tv/helix"
+_API_DOCS_URL  = "https://dev.twitch.tv/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _MAX_OUTCOME = 45
 _MAX_CHUNK = _MAX_OUTCOME * 2 - 4
 

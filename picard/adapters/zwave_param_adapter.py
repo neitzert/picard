@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "zwave-param"
+_API_DOCS_URL  = "https://www.silabs.com/developers/z-wave"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class ZwaveParamAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

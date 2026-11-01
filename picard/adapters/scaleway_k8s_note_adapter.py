@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "scaleway-k8s-note"
 _BASE = "https://api.scalewayk8s.com/v1"
-_TOKEN_ENV = "SCALEWAY_K8S_TOKEN"
+_TOKEN_ENV     = "SCALEWAY_K8S_TOKEN"
+_API_DOCS_URL  = "https://developers.scaleway.com/en/products/k8s/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jaspersoft-note"
 _BASE = "https://api.jaspersoft.com/v1"
-_TOKEN_ENV = "JASPERSOFT_TOKEN"
+_TOKEN_ENV     = "JASPERSOFT_TOKEN"
+_API_DOCS_URL  = "https://community.jaspersoft.com/documentation/tibco-jaspersoft-rest-api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

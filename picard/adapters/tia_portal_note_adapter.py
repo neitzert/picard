@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tia-portal-note"
 _BASE = "https://api.tiaportal.com/v1"
-_TOKEN_ENV = "TIA_PORTAL_TOKEN"
+_TOKEN_ENV     = "TIA_PORTAL_TOKEN"
+_API_DOCS_URL  = "https://support.industry.siemens.com/cs/document/109745954"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

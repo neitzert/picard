@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "canvas-note"
 _BASE = "https://api.canvas.com/v1"
-_TOKEN_ENV = "CANVAS_TOKEN"
+_TOKEN_ENV     = "CANVAS_TOKEN"
+_API_DOCS_URL  = "https://canvas.instructure.com/doc/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

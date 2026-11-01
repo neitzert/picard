@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pop3-user-note"
 _BASE = "https://api.pop3user.com/v1"
-_TOKEN_ENV = "POP3_USER_TOKEN"
+_TOKEN_ENV     = "POP3_USER_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1939"
+_API_VERSION   = "rfc-1939"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

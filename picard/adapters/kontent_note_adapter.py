@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "kontent-note"
 _BASE = "https://api.kontent.com/v1"
 _TOKEN_ENV = "KONTENT_TOKEN"
+_API_DOCS_URL  = "https://kontent.ai/learn/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

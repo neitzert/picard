@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ncar-note"
 _BASE = "https://api.ncar.com/v1"
-_TOKEN_ENV = "NCAR_TOKEN"
+_TOKEN_ENV     = "NCAR_TOKEN"
+_API_DOCS_URL  = "https://www2.cisl.ucar.edu/resources/storage-and-file-systems"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

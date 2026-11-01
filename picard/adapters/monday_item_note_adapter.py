@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "monday-item-note"
 _BASE = "https://api.mondayitem.com/v1"
 _TOKEN_ENV = "MONDAY_ITEM_TOKEN"
+_API_DOCS_URL  = "https://developer.monday.com/api-reference/docs"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'convertkit-broadcast'
 _API_BASE = 'https://api.convertkit.com/v3'
+_API_DOCS_URL  = "https://developers.convertkit.com/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class ConvertKitBroadcastAdapter(Adapter):

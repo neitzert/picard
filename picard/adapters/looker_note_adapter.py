@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "looker-note"
 _BASE = "https://{host}:19999/api/4.0"
-_TOKEN_ENV = "LOOKER_TOKEN"
+_TOKEN_ENV     = "LOOKER_TOKEN"
+_API_DOCS_URL  = "https://developers.looker.com/api/explorer/4.0/methods"
+_API_VERSION   = "4.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

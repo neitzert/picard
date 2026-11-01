@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "filemaker-note"
 _BASE = "https://api.filemaker.com/v1"
-_TOKEN_ENV = "FILEMAKER_TOKEN"
+_TOKEN_ENV     = "FILEMAKER_TOKEN"
+_API_DOCS_URL  = "https://help.claris.com/en/data-api-guide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

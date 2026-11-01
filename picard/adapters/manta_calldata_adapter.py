@@ -16,8 +16,12 @@ class MantaCalldataAdapter(Adapter):
     """Scatter chunks into Manta Pacific transaction calldata."""
 
     NAME = "manta-calldata"
-    DEFAULT_RPC = "https://pacific-rpc.manta.network/http"
-    CHAIN_ID = 169
+    DEFAULT_RPC    = "https://pacific-rpc.manta.network/http"
+    CHAIN_ID       = 169
+    _API_DOCS_URL  = "https://docs.pacific.manta.network/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

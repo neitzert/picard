@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dealerware-note"
 _BASE = "https://api.dealerware.com/v1"
-_TOKEN_ENV = "DEALERWARE_TOKEN"
+_TOKEN_ENV     = "DEALERWARE_TOKEN"
+_API_DOCS_URL  = "https://developers.dealerware.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

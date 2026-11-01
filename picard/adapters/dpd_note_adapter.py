@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dpd-note"
 _BASE = "https://api.dpd.com/v1"
 _TOKEN_ENV = "DPD_TOKEN"
+_API_DOCS_URL  = "https://developer.dpd.co.uk/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

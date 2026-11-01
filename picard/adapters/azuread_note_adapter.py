@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "azuread-note"
 _BASE = "https://api.azuread.com/v1"
-_TOKEN_ENV = "AZUREAD_TOKEN"
+_TOKEN_ENV     = "AZUREAD_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

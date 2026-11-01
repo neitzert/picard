@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "schematron-note"
 _BASE = "https://api.schematron.com/v1"
-_TOKEN_ENV = "SCHEMATRON_TOKEN"
+_TOKEN_ENV     = "SCHEMATRON_TOKEN"
+_API_DOCS_URL  = "https://www.schematron.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

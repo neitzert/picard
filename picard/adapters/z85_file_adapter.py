@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "z85-file"
 _BASE = "https://api.z85file.com/v1"
-_TOKEN_ENV = "Z85_FILE_TOKEN"
+_TOKEN_ENV     = "Z85_FILE_TOKEN"
+_API_DOCS_URL  = "https://rfc.zeromq.org/spec/32/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

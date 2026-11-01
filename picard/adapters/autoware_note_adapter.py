@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "autoware-note"
 _BASE = "https://api.autoware.com/v1"
-_TOKEN_ENV = "AUTOWARE_TOKEN"
+_TOKEN_ENV     = "AUTOWARE_TOKEN"
+_API_DOCS_URL  = "https://autowarefoundation.github.io/autoware-documentation/main/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

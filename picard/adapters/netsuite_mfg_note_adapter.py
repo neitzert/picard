@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netsuite-mfg-note"
 _BASE = "https://api.netsuitemfg.com/v1"
-_TOKEN_ENV = "NETSUITE_MFG_TOKEN"
+_TOKEN_ENV     = "NETSUITE_MFG_TOKEN"
+_API_DOCS_URL  = "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/"
+_API_VERSION   = "2024.1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

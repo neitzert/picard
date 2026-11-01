@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "talend-note"
 _BASE = "https://api.{region}.cloud.talend.com/tmc/swagger/swagger-ui.html"
 _TOKEN_ENV = "TALEND_TOKEN"
+_API_DOCS_URL  = "https://help.talend.com/r/en-US/Cloud/talend-cloud-api/apis"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

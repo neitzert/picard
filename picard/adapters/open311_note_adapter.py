@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "open311-note"
 _BASE = "https://api.open311.com/v1"
-_TOKEN_ENV = "OPEN311_TOKEN"
+_TOKEN_ENV     = "OPEN311_TOKEN"
+_API_DOCS_URL  = "https://wiki.open311.org/GeoReport_v2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

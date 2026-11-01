@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "drake-tax-description"
 _BASE = "https://api.draketax.com/v1"
-_TOKEN_ENV = "DRAKE_TAX_TOKEN"
+_TOKEN_ENV     = "DRAKE_TAX_TOKEN"
+_API_DOCS_URL  = "https://www.drakesoftware.com/site/content/api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

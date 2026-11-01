@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "netcdf4-attribute"
 _BASE = "https://api.netcdf4attribute.com/v1"
 _TOKEN_ENV = "NETCDF4_ATTRIBUTE_TOKEN"
+_API_DOCS_URL  = "https://docs.unidata.ucar.edu/netcdf-c/current/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

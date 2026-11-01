@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "postgres-ns-comment"
+_API_DOCS_URL  = "https://www.postgresql.org/docs/current/"
+_API_VERSION   = "16"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id(chunk: str) -> str:

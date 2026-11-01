@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "npi-note"
 _BASE = "https://api.npi.com/v1"
-_TOKEN_ENV = "NPI_TOKEN"
+_TOKEN_ENV     = "NPI_TOKEN"
+_API_DOCS_URL  = "https://npiregistry.cms.hhs.gov/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

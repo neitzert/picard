@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gzip-comment-field"
-_TOKEN_ENV = "GZIP_COMMENT_FIELD_API_TOKEN"
+_TOKEN_ENV     = "GZIP_COMMENT_FIELD_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1952"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.gzip.com/v1"
 
 

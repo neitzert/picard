@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "haxe-comment"
-_TOKEN_ENV = "HAXE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "HAXE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://haxe.org/documentation/introduction/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.haxe.com/v1"
 
 

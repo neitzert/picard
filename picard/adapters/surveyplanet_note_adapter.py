@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "surveyplanet-note"
 _BASE = "https://api.surveyplanet.com/v1"
 _TOKEN_ENV = "SURVEYPLANET_TOKEN"
+_API_DOCS_URL  = "https://docs.surveyplanet.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

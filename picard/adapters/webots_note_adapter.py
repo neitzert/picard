@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "webots-note"
 _BASE = "https://api.webots.com/v1"
-_TOKEN_ENV = "WEBOTS_TOKEN"
+_TOKEN_ENV     = "WEBOTS_TOKEN"
+_API_DOCS_URL  = "https://cyberbotics.com/doc/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

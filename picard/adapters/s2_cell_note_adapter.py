@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "s2-cell-note"
 _BASE = "https://api.s2cell.com/v1"
-_TOKEN_ENV = "S2_CELL_TOKEN"
+_TOKEN_ENV     = "S2_CELL_TOKEN"
+_API_DOCS_URL  = "https://s2geometry.io/about/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

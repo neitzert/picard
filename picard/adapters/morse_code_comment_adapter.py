@@ -10,8 +10,12 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "morse-code-comment"
-_TOKEN_ENV = "MORSE_CODE_COMMENT_API_TOKEN"
-_BASE_DEFAULT = "https://api.morse.com/v1"
+_TOKEN_ENV     = "MORSE_CODE_COMMENT_API_TOKEN"
+_BASE_DEFAULT  = "https://api.morse.com/v1"
+_API_DOCS_URL  = "https://www.itu.int/rec/R-REC-M.1677/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class MorseCodeCommentAdapter(Adapter):

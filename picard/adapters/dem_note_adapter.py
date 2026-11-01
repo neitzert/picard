@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dem-note"
 _BASE = "https://api.dem.com/v1"
 _TOKEN_ENV = "DEM_TOKEN"
+_API_DOCS_URL  = "https://www.usgs.gov/tools/national-map"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

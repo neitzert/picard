@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "proxmox-note"
 _BASE = "https://api.proxmox.com/v1"
 _TOKEN_ENV = "PROXMOX_TOKEN"
+_API_DOCS_URL  = "https://pve.proxmox.com/pve-docs/api-viewer/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

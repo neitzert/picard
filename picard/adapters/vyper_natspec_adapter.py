@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vyper-natspec"
 _BASE = "https://api.vypernatspec.com/v1"
 _TOKEN_ENV = "VYPER_NATSPEC_TOKEN"
+_API_DOCS_URL  = "https://docs.vyperlang.org/en/stable/natspec.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "compose-label"
 _BASE = "https://api.composelabel.com/v1"
-_TOKEN_ENV = "COMPOSE_LABEL_TOKEN"
+_TOKEN_ENV     = "COMPOSE_LABEL_TOKEN"
+_API_DOCS_URL  = "https://docs.docker.com/compose/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

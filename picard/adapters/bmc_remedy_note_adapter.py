@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bmc-remedy-note"
 _BASE = "https://api.bmcremedy.com/v1"
 _TOKEN_ENV = "BMC_REMEDY_TOKEN"
+_API_DOCS_URL  = "https://docs.bmc.com/docs/ars"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

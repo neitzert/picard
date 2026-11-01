@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "apparmor-note"
 _BASE = "https://api.apparmor.com/v1"
-_TOKEN_ENV = "APPARMOR_TOKEN"
+_TOKEN_ENV     = "APPARMOR_TOKEN"
+_API_DOCS_URL  = "https://apparmor.net/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

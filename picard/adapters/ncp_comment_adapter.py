@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ncp-comment"
-_TOKEN_ENV = "NCP_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "NCP_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://api.ncloud-docs.com/docs/en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.ncp.com/v1"
 
 

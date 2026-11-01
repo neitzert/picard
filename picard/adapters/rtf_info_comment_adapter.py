@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rtf-info-comment"
 _TOKEN_ENV = "RTF_INFO_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-rtf/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.rtf.com/v1"
 
 

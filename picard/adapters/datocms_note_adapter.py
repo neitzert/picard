@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "datocms-note"
 _BASE = "https://api.datocms.com/v1"
-_TOKEN_ENV = "DATOCMS_TOKEN"
+_TOKEN_ENV     = "DATOCMS_TOKEN"
+_API_DOCS_URL  = "https://www.datocms.com/docs/content-management-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

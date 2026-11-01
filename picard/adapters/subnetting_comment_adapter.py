@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "subnetting-comment"
-_TOKEN_ENV = "SUBNETTING_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SUBNETTING_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://subnetting.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.subnetting.com/v1"
 
 

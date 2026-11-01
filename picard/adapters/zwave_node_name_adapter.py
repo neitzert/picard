@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zwave-node-name"
 _BASE = "https://api.zwavenodename.com/v1"
 _TOKEN_ENV = "ZWAVE_NODE_NAME_TOKEN"
+_API_DOCS_URL  = "https://www.silabs.com/developers/z-wave"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

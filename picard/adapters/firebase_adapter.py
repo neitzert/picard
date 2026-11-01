@@ -15,6 +15,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://firebase.google.com/docs/reference/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 class FirebaseAdapter(Adapter):
     """Scatter chunks into Firebase Realtime Database nodes."""
 

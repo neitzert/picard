@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "u2f-app-id"
 _BASE = "https://api.u2fappid.com/v1"
-_TOKEN_ENV = "U2F_APP_ID_TOKEN"
+_TOKEN_ENV     = "U2F_APP_ID_TOKEN"
+_API_DOCS_URL  = "https://fidoalliance.org/specs/fido-u2f-v1.2-ps-20170411/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

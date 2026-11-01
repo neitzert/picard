@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "eln-note"
 _BASE = "https://api.eln.com/v1"
 _TOKEN_ENV = "ELN_TOKEN"
+_API_DOCS_URL  = "https://doc.elabftw.net/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

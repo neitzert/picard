@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vyos-note"
 _BASE = "https://api.vyos.com/v1"
-_TOKEN_ENV = "VYOS_TOKEN"
+_TOKEN_ENV     = "VYOS_TOKEN"
+_API_DOCS_URL  = "https://docs.vyos.io/en/latest/automation/vyos-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

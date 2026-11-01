@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "crontab-comment"
-_TOKEN_ENV = "CRONTAB_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "CRONTAB_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/crontab.5.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.crontab.com/v1"
 
 

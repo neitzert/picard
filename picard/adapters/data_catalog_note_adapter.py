@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "data-catalog-note"
 _BASE = "https://api.datacatalog.com/v1"
 _TOKEN_ENV = "DATA_CATALOG_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/data-catalog/docs/reference/rest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

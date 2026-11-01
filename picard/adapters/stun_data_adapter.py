@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stun-data"
 _BASE = "https://api.stundata.com/v1"
 _TOKEN_ENV = "STUN_DATA_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5389"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

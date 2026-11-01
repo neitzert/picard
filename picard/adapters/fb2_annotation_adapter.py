@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fb2-annotation"
 _BASE = "https://api.fb2annotation.com/v1"
-_TOKEN_ENV = "FB2_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "FB2_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://github.com/gribuser/fb2"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

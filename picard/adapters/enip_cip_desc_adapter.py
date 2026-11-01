@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "enip-cip-desc"
+_NAME          = "enip-cip-desc"
+_API_DOCS_URL  = "https://www.odva.org/technology-standards/key-technologies/ethernet-ip"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class EnipCipDescAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

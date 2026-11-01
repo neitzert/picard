@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "qtum-note"
 _BASE = "https://api.qtum.com/v1"
-_TOKEN_ENV = "QTUM_TOKEN"
+_TOKEN_ENV     = "QTUM_TOKEN"
+_API_DOCS_URL  = "https://qtum.info/api-doc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "oscp-description"
 _BASE = "https://api.oscp.com/v1"
-_TOKEN_ENV = "OSCP_TOKEN"
+_TOKEN_ENV     = "OSCP_TOKEN"
+_API_DOCS_URL  = "https://www.openchargealliance.org/protocols/oscp-2-0/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

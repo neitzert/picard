@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jobnimbus-note"
 _BASE = "https://api.jobnimbus.com/v1"
-_TOKEN_ENV = "JOBNIMBUS_TOKEN"
+_TOKEN_ENV     = "JOBNIMBUS_TOKEN"
+_API_DOCS_URL  = "https://app.jobnimbus.com/apidocs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

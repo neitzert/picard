@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rbxm-note"
 _BASE = "https://api.rbxm.com/v1"
-_TOKEN_ENV = "RBXM_TOKEN"
+_TOKEN_ENV     = "RBXM_TOKEN"
+_API_DOCS_URL  = "https://create.roblox.com/docs/reference/cloud"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

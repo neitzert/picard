@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hightower-note"
 _BASE = "https://api.hightower.com/v1"
 _TOKEN_ENV = "HIGHTOWER_TOKEN"
+_API_DOCS_URL  = "https://www.hightower.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

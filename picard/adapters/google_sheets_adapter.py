@@ -15,7 +15,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "google-sheets"
-_BASE = "https://sheets.googleapis.com/v4/spreadsheets"
+_BASE          = "https://sheets.googleapis.com/v4/spreadsheets"
+_API_DOCS_URL  = "https://developers.google.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

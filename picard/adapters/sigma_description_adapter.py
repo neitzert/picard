@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sigma-description"
 _BASE = "https://api.sigma.com/v1"
-_TOKEN_ENV = "SIGMA_TOKEN"
+_TOKEN_ENV     = "SIGMA_TOKEN"
+_API_DOCS_URL  = "https://help.sigmacomputing.com/reference/api-introduction"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

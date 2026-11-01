@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chronicle-note"
 _BASE = "https://api.chronicle.com/v1"
-_TOKEN_ENV = "CHRONICLE_TOKEN"
+_TOKEN_ENV     = "CHRONICLE_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/chronicle/docs/reference/rest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

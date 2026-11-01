@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gcs-note2"
 _BASE = "https://api.gcs2.com/v1"
 _TOKEN_ENV = "GCS2_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/storage/docs/json_api/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

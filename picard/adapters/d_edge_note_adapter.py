@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "d-edge-note"
 _BASE = "https://api.dedge.com/v1"
 _TOKEN_ENV = "D_EDGE_TOKEN"
+_API_DOCS_URL  = "https://dlang.org/spec/spec.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

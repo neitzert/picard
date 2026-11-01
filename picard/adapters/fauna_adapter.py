@@ -17,7 +17,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "fauna"
-_FAUNA_URL = "https://db.fauna.com/query/1"
+_FAUNA_URL     = "https://db.fauna.com/query/1"
+_API_DOCS_URL  = "https://docs.fauna.com/fauna/current/reference/http/"
+_API_VERSION   = "v10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class FaunaAdapter(Adapter):

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "verilator-note"
 _BASE = "https://api.verilator.com/v1"
-_TOKEN_ENV = "VERILATOR_TOKEN"
+_TOKEN_ENV     = "VERILATOR_TOKEN"
+_API_DOCS_URL  = "https://verilator.org/guide/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

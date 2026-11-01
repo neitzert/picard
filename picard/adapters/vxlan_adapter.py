@@ -20,7 +20,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
 # VXLAN header: flags (1B) + reserved (3B) + VNI (3B) + reserved (1B)
-_VXLAN_FLAGS = 0x08  # I flag set
+_VXLAN_FLAGS   = 0x08  # I flag set
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7348"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class VxlanAdapter(Adapter):

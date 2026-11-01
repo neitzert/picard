@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "splunk-note"
 _BASE = "https://{host}:8089/services"
 _TOKEN_ENV = "SPLUNK_TOKEN"
+_API_DOCS_URL  = "https://docs.splunk.com/Documentation/Splunk/latest/RESTREF/RESTprolog"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

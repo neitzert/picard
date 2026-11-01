@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "microstation-note"
 _BASE = "https://api.microstation.com/v1"
-_TOKEN_ENV = "MICROSTATION_TOKEN"
+_TOKEN_ENV     = "MICROSTATION_TOKEN"
+_API_DOCS_URL  = "https://docs.bentley.com/LiveContent/web/MicroStation%20Help-v23/en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

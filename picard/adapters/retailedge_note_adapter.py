@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "retailedge-note"
 _BASE = "https://api.retailedge.com/v1"
-_TOKEN_ENV = "RETAILEDGE_TOKEN"
+_TOKEN_ENV     = "RETAILEDGE_TOKEN"
+_API_DOCS_URL  = "https://www.retailedge.com/support"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

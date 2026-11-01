@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cloudfront-header-note"
 _BASE = "https://cloudfront.amazonaws.com/2020-05-31"
-_TOKEN_ENV = "AWS_ACCESS_KEY_ID"
+_TOKEN_ENV     = "AWS_ACCESS_KEY_ID"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/cloudfront/latest/APIReference/"
+_API_VERSION   = "2020-05-31"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

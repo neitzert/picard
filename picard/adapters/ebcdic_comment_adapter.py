@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ebcdic-comment"
-_TOKEN_ENV = "EBCDIC_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "EBCDIC_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.ibm.com/docs/en/zos/2.5.0?topic=reference-ebcdic-character-set"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.ebcdic.com/v1"
 
 

@@ -7,6 +7,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "chef-cookbook-desc"
+_API_DOCS_URL  = "https://docs.chef.io/"
+_API_VERSION   = "17"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 @register_adapter

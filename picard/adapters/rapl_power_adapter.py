@@ -24,6 +24,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rapl-power"
 _RAPL_BASE = "/sys/class/powercap/intel-rapl"
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/power/powercap/powercap.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class RaplPowerAdapter(Adapter):

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "instabug-note"
 _BASE = "https://api.instabug.com/v1"
-_TOKEN_ENV = "INSTABUG_TOKEN"
+_TOKEN_ENV     = "INSTABUG_TOKEN"
+_API_DOCS_URL  = "https://docs.instabug.com/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

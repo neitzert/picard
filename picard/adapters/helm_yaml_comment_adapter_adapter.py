@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "helm-yaml-comment-adapter"
 _TOKEN_ENV = "HELM_YAML_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://helm.sh/docs/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.helm.com/v1"
 
 

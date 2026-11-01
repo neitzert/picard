@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "upstash-kafka-note"
 _BASE = "https://api.upstashkafka.com/v1"
 _TOKEN_ENV = "UPSTASH_KAFKA_TOKEN"
+_API_DOCS_URL  = "https://upstash.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

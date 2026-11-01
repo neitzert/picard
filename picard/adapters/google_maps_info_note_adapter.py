@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "google-maps-info-note"
 _BASE = "https://api.googlemapsinfo.com/v1"
-_TOKEN_ENV = "GOOGLE_MAPS_INFO_TOKEN"
+_TOKEN_ENV     = "GOOGLE_MAPS_INFO_TOKEN"
+_API_DOCS_URL  = "https://developers.google.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "weights-biases-note"
 _BASE = "https://api.weightsbiases.com/v1"
-_TOKEN_ENV = "WEIGHTS_BIASES_TOKEN"
+_TOKEN_ENV     = "WEIGHTS_BIASES_TOKEN"
+_API_DOCS_URL  = "https://docs.wandb.ai/ref/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -15,6 +15,10 @@ _ENDPOINTS = {
     "eu-central-1": "https://eu-central-1.linodeobjects.com",
     "ap-south-1": "https://ap-south-1.linodeobjects.com",
 }
+_API_DOCS_URL  = "https://www.linode.com/docs/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class LinodeObjAdapter(Adapter):

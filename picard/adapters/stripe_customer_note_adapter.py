@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stripe-customer-note"
 _BASE = "https://api.stripecustomer.com/v1"
 _TOKEN_ENV = "STRIPE_CUSTOMER_TOKEN"
+_API_DOCS_URL  = "https://stripe.com/docs/api"
+_API_VERSION   = "2024-12-18"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

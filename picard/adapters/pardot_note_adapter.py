@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'pardot-note'
+_ADAPTER_NAME  = 'pardot-note'
+_API_DOCS_URL  = "https://developer.salesforce.com/docs/marketing/pardot/guide/overview.html"
+_API_VERSION   = "v5"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PardotNoteAdapter(Adapter):

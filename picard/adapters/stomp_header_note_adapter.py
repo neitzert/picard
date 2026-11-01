@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stomp-header-note"
 _BASE = "https://api.stompheader.com/v1"
 _TOKEN_ENV = "STOMP_HEADER_TOKEN"
+_API_DOCS_URL  = "https://stomp.github.io/stomp-specification-1.2.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

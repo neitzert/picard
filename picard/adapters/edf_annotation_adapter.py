@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "edf-annotation"
+_NAME          = "edf-annotation"
+_API_DOCS_URL  = "https://www.edfplus.info/specs/edfplus.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _TAL_START = b"+0" + bytes([0x14, 0x14])
 _TAL_SEP = bytes([0x14])
 _TAL_END = bytes([0x00])

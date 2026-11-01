@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ultratax-cs-note"
 _BASE = "https://api.ultrataxcs.com/v1"
 _TOKEN_ENV = "ULTRATAX_CS_TOKEN"
+_API_DOCS_URL  = "https://cs.thomsonreuters.com/ua/ultratax/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

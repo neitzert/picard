@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ospf-opaque-lsa"
 _BASE = "https://api.ospfopaquelsa.com/v1"
-_TOKEN_ENV = "OSPF_OPAQUE_LSA_TOKEN"
+_TOKEN_ENV     = "OSPF_OPAQUE_LSA_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2328"
+_API_VERSION   = "rfc-2328"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

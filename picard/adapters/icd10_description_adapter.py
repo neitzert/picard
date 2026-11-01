@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "icd10-description"
 _BASE = "https://api.icd10.com/v1"
-_TOKEN_ENV = "ICD10_TOKEN"
+_TOKEN_ENV     = "ICD10_TOKEN"
+_API_DOCS_URL  = "https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

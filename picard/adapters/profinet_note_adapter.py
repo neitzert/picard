@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "profinet-note"
 _BASE = "https://api.profinet.com/v1"
-_TOKEN_ENV = "PROFINET_TOKEN"
+_TOKEN_ENV     = "PROFINET_TOKEN"
+_API_DOCS_URL  = "https://www.profibus.com/technology/profinet/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

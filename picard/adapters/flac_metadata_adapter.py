@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "flac_metadata"
+_NAME          = "flac_metadata"
+_API_DOCS_URL  = "https://xiph.org/flac/format.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Minimal valid FLAC file: fLaC marker + STREAMINFO block (34 bytes)
 # STREAMINFO is mandatory and must be first. All fields can be zero/minimal.

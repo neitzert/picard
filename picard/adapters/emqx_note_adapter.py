@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "emqx-note"
 _BASE = "https://api.emqx.com/v1"
-_TOKEN_ENV = "EMQX_TOKEN"
+_TOKEN_ENV     = "EMQX_TOKEN"
+_API_DOCS_URL  = "https://docs.emqx.com/en/emqx/latest/admin/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

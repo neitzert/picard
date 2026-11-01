@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "onnx-model-doc"
 _BASE = "https://api.onnxmodeldoc.com/v1"
-_TOKEN_ENV = "ONNX_MODEL_DOC_TOKEN"
+_TOKEN_ENV     = "ONNX_MODEL_DOC_TOKEN"
+_API_DOCS_URL  = "https://onnx.ai/onnx/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

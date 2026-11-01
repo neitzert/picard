@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shepherd-vet-note"
 _BASE = "https://api.shepherdvet.com/v1"
-_TOKEN_ENV = "SHEPHERD_VET_TOKEN"
+_TOKEN_ENV     = "SHEPHERD_VET_TOKEN"
+_API_DOCS_URL  = "https://www.shepherdvet.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "flv-onmeta"
 _BASE = "https://api.flvonmeta.com/v1"
 _TOKEN_ENV = "FLV_ONMETA_TOKEN"
+_API_DOCS_URL  = "https://rtmp.veriskope.com/pdf/video_file_format_spec_v10.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

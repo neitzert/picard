@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "base58-file"
 _BASE = "https://api.base58file.com/v1"
-_TOKEN_ENV = "BASE58_FILE_TOKEN"
+_TOKEN_ENV     = "BASE58_FILE_TOKEN"
+_API_DOCS_URL  = "https://en.bitcoin.it/wiki/Base58Check_encoding"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

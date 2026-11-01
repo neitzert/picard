@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rawvideo-note"
 _BASE = "https://api.rawvideo.com/v1"
-_TOKEN_ENV = "RAWVIDEO_TOKEN"
+_TOKEN_ENV     = "RAWVIDEO_TOKEN"
+_API_DOCS_URL  = "https://ffmpeg.org/ffmpeg-formats.html#rawvideo"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

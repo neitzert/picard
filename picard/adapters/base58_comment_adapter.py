@@ -11,7 +11,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "base58-comment"
-_DIR_ENV = "BASE58_COMMENT_DIR"
+_DIR_ENV       = "BASE58_COMMENT_DIR"
+_API_DOCS_URL  = "https://en.bitcoin.it/wiki/Base58Check_encoding"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class Base58CommentAdapter(Adapter):

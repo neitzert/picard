@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "microstrategy-description"
 _BASE = "https://api.microstrategy.com/v1"
-_TOKEN_ENV = "MICROSTRATEGY_TOKEN"
+_TOKEN_ENV     = "MICROSTRATEGY_TOKEN"
+_API_DOCS_URL  = "https://lw.microstrategy.com/msdz/MSDL/GARelease_Current/docs/projects/RESTSDK/Content/topics/REST_API/REST_API_Introduction.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

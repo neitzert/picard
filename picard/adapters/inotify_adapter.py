@@ -24,6 +24,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "inotify"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/inotify.7.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _IN_ACCESS = 0x00000001
 _IN_MODIFY  = 0x00000002
 _IN_CLOSE   = 0x00000018

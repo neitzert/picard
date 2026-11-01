@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ngspice-comment"
-_TOKEN_ENV = "NGSPICE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "NGSPICE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://ngspice.sourceforge.net/docs.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.ngspice.com/v1"
 
 

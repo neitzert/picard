@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mattermost-note2"
 _BASE = "https://api.mattermost2.com/v1"
-_TOKEN_ENV = "MATTERMOST2_TOKEN"
+_TOKEN_ENV     = "MATTERMOST2_TOKEN"
+_API_DOCS_URL  = "https://api.mattermost.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "asyncapi-note"
 _BASE = "https://api.asyncapi.com/v1"
 _TOKEN_ENV = "ASYNCAPI_TOKEN"
+_API_DOCS_URL  = "https://www.asyncapi.com/docs/reference/specification/latest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pad2pad-note"
 _BASE = "https://api.pad2pad.com/v1"
-_TOKEN_ENV = "PAD2PAD_TOKEN"
+_TOKEN_ENV     = "PAD2PAD_TOKEN"
+_API_DOCS_URL  = "https://www.pad2pad.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

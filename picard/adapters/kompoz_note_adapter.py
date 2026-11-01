@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kompoz-note"
 _BASE = "https://api.kompoz.com/v1"
-_TOKEN_ENV = "KOMPOZ_TOKEN"
+_TOKEN_ENV     = "KOMPOZ_TOKEN"
+_API_DOCS_URL  = "https://www.kompoz.com/music/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

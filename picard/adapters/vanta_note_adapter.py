@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vanta-note"
 _BASE = "https://api.vanta.com/v1"
-_TOKEN_ENV = "VANTA_TOKEN"
+_TOKEN_ENV     = "VANTA_TOKEN"
+_API_DOCS_URL  = "https://developer.vanta.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -5,6 +5,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "wechat-moment-note"
+_API_DOCS_URL  = "https://developers.weixin.qq.com/miniprogram/en/dev/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

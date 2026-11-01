@@ -9,7 +9,15 @@ from picard.registry import register_adapter
 
 _NAME = "realtor-listing-note"
 _BASE = "https://api.realtorlisting.com/v1"
-_TOKEN_ENV = "REALTOR_LISTING_TOKEN"
+_TOKEN_ENV     = "REALTOR_LISTING_TOKEN"
+_API_DOCS_URL  = "https://www.realtor.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+_API_DOCS_URL  = "https://developer.realtor.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

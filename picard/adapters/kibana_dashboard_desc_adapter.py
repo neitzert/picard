@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "kibana-dashboard-desc"
 _BASE = "https://api.kibanadashboarddesc.com/v1"
 _TOKEN_ENV = "KIBANA_DASHBOARD_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.elastic.co/docs/api/doc/kibana"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

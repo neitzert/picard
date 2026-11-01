@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ravendb-note"
 _BASE = "https://api.ravendb.com/v1"
-_TOKEN_ENV = "RAVENDB_TOKEN"
+_TOKEN_ENV     = "RAVENDB_TOKEN"
+_API_DOCS_URL  = "https://ravendb.net/docs/article-page/6.0/csharp/client-api/rest-api/rest-api-intro"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

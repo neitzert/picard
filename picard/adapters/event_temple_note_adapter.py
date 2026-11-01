@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "event-temple-note"
 _BASE = "https://api.eventtemple.com/v1"
 _TOKEN_ENV = "EVENT_TEMPLE_TOKEN"
+_API_DOCS_URL  = "https://docs.eventtemple.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

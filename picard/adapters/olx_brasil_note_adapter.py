@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "olx-brasil-note"
 _BASE = "https://api.olxbrasil.com/v1"
 _TOKEN_ENV = "OLX_BRASIL_TOKEN"
+_API_DOCS_URL  = "https://developer.olx.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "papertrail-note"
 _BASE = "https://api.papertrail.com/v1"
-_TOKEN_ENV = "PAPERTRAIL_TOKEN"
+_TOKEN_ENV     = "PAPERTRAIL_TOKEN"
+_API_DOCS_URL  = "https://help.papertrailapp.com/kb/how-it-works/http-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

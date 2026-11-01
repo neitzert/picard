@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "segment-note2"
 _BASE = "https://api.segment2.com/v1"
 _TOKEN_ENV = "SEGMENT2_TOKEN"
+_API_DOCS_URL  = "https://segment.com/docs/connections/sources/catalog/libraries/server/http-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

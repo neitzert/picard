@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "smartsheet-note"
 _BASE = "https://api.smartsheet.com/2.0"
 _TOKEN_ENV = "SMARTSHEET_TOKEN"
+_API_DOCS_URL  = "https://smartsheet.redoc.ly/"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

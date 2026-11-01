@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fleetio-note"
 _BASE = "https://api.fleetio.com/v1"
-_TOKEN_ENV = "FLEETIO_TOKEN"
+_TOKEN_ENV     = "FLEETIO_TOKEN"
+_API_DOCS_URL  = "https://developer.fleetio.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

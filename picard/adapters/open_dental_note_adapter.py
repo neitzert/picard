@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "open-dental-note"
 _BASE = "https://api.opendental.com/v1"
 _TOKEN_ENV = "OPEN_DENTAL_TOKEN"
+_API_DOCS_URL  = "https://www.opendental.com/site/apihelp.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cj-affiliate-note"
 _BASE = "https://api.cjaffiliate.com/v1"
-_TOKEN_ENV = "CJ_AFFILIATE_TOKEN"
+_TOKEN_ENV     = "CJ_AFFILIATE_TOKEN"
+_API_DOCS_URL  = "https://developers.cj.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

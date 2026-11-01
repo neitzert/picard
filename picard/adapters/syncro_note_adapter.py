@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "syncro-note"
 _BASE = "https://api.syncro.com/v1"
-_TOKEN_ENV = "SYNCRO_TOKEN"
+_TOKEN_ENV     = "SYNCRO_TOKEN"
+_API_DOCS_URL  = "https://api.syncromsp.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

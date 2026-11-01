@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "xcp-ng-note"
 _BASE = "https://api.xcpng.com/v1"
-_TOKEN_ENV = "XCP_NG_TOKEN"
+_TOKEN_ENV     = "XCP_NG_TOKEN"
+_API_DOCS_URL  = "https://xcp-ng.org/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

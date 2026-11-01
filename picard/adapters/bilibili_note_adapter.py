@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bilibili-note"
 _BASE = "https://api.bilibili.com/v1"
 _TOKEN_ENV = "BILIBILI_TOKEN"
+_API_DOCS_URL  = "https://github.com/SocialSisterYi/bilibili-API-collect"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

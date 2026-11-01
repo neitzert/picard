@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "digital-will-note"
 _BASE = "https://api.digitalwill.com/v1"
 _TOKEN_ENV = "DIGITAL_WILL_TOKEN"
+_API_DOCS_URL  = "https://developer.digitalwill.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

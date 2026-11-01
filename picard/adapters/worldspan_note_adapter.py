@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "worldspan-note"
 _BASE = "https://api.worldspan.com/v1"
-_TOKEN_ENV = "WORLDSPAN_TOKEN"
+_TOKEN_ENV     = "WORLDSPAN_TOKEN"
+_API_DOCS_URL  = "https://developer.travelport.com/app/developer-network/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

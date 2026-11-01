@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "exchange-note"
 _BASE = "https://api.exchange.com/v1"
-_TOKEN_ENV = "EXCHANGE_TOKEN"
+_TOKEN_ENV     = "EXCHANGE_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/ews-reference-for-exchange"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

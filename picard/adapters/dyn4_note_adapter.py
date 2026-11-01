@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dyn4-note"
 _BASE = "https://api.dyn4.com/v1"
-_TOKEN_ENV = "DYN4_TOKEN"
+_TOKEN_ENV     = "DYN4_TOKEN"
+_API_DOCS_URL  = "https://dyn4.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

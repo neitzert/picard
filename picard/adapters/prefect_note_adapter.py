@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "prefect-note"
 _BASE = "https://api.prefect.com/v1"
 _TOKEN_ENV = "PREFECT_TOKEN"
+_API_DOCS_URL  = "https://app.prefect.cloud/api/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

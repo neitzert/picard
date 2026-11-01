@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "graphql-description-note"
 _BASE = "https://api.graphql.com/v1"
-_TOKEN_ENV = "GRAPHQL_TOKEN"
+_TOKEN_ENV     = "GRAPHQL_TOKEN"
+_API_DOCS_URL  = "https://spec.graphql.org/"
+_API_VERSION   = "2021"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

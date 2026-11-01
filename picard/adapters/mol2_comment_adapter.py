@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mol2-comment"
-_TOKEN_ENV = "MOL2_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "MOL2_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.sciencedirect.com/topics/chemistry/mol2-format"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.mol2.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "arxiv-abstract"
 _BASE = "https://api.arxivabstract.com/v1"
 _TOKEN_ENV = "ARXIV_ABSTRACT_TOKEN"
+_API_DOCS_URL  = "https://info.arxiv.org/help/api/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

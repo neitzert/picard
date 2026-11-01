@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rsa-archer-note"
 _BASE = "https://api.rsaarcher.com/v1"
-_TOKEN_ENV = "RSA_ARCHER_TOKEN"
+_TOKEN_ENV     = "RSA_ARCHER_TOKEN"
+_API_DOCS_URL  = "https://community.rsa.com/s/article/RSA-Archer-APIs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

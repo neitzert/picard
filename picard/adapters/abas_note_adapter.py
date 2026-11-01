@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "abas-note"
 _BASE = "https://api.abas.com/v1"
-_TOKEN_ENV = "ABAS_TOKEN"
+_TOKEN_ENV     = "ABAS_TOKEN"
+_API_DOCS_URL  = "https://abas-erp.com/en/developer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

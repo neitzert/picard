@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "freight-quote-note"
 _BASE = "https://api.freightquote.com/v1"
-_TOKEN_ENV = "FREIGHT_QUOTE_TOKEN"
+_TOKEN_ENV     = "FREIGHT_QUOTE_TOKEN"
+_API_DOCS_URL  = "https://www.freightquote.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "beds24-description"
 _BASE = "https://api.beds24.com/v1"
-_TOKEN_ENV = "BEDS24_TOKEN"
+_TOKEN_ENV     = "BEDS24_TOKEN"
+_API_DOCS_URL  = "https://beds24.com/api3.0/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

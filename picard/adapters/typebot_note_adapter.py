@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "typebot-note"
 _BASE = "https://api.typebot.com/v1"
-_TOKEN_ENV = "TYPEBOT_TOKEN"
+_TOKEN_ENV     = "TYPEBOT_TOKEN"
+_API_DOCS_URL  = "https://docs.typebot.io/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

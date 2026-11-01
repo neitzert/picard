@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "signal-note"
 _BASE = "https://api.signal.com/v1"
 _TOKEN_ENV = "SIGNAL_TOKEN"
+_API_DOCS_URL  = "https://bbernhard.github.io/signal-cli-rest-api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

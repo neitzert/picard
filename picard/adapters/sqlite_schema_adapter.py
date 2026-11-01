@@ -24,6 +24,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "sqlite_schema"
+_API_DOCS_URL  = "https://www.sqlite.org/docs.html"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _PREFIX = "pc_"  # column name prefix to identify PICARD data
 
 

@@ -15,7 +15,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "fly-secret"
-_BASE = "https://api.machines.dev/v1"
+_BASE          = "https://api.machines.dev/v1"
+_API_DOCS_URL  = "https://fly.io/docs/machines/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

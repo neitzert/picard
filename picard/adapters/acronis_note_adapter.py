@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "acronis-note"
 _BASE = "https://api.acronis.com/v1"
-_TOKEN_ENV = "ACRONIS_TOKEN"
+_TOKEN_ENV     = "ACRONIS_TOKEN"
+_API_DOCS_URL  = "https://developer.acronis.com/doc/platform/management/v2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

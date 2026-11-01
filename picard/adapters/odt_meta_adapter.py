@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "odt-meta"
+_API_DOCS_URL  = "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/"
+_API_VERSION   = "1.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _MANIFEST = """\
 <?xml version="1.0" encoding="UTF-8"?>

@@ -16,6 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class DocxMetadataAdapter(Adapter):
     """Store chunks in DOCX document custom properties."""

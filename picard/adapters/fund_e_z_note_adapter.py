@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fund-e-z-note"
 _BASE = "https://api.fundez.com/v1"
-_TOKEN_ENV = "FUND_E_Z_TOKEN"
+_TOKEN_ENV     = "FUND_E_Z_TOKEN"
+_API_DOCS_URL  = "https://www.fundez.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

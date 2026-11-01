@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "srv6-note"
 _BASE = "https://api.srv6.com/v1"
 _TOKEN_ENV = "SRV6_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8986"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

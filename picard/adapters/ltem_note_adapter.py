@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ltem-note"
 _BASE = "https://api.ltem.com/v1"
-_TOKEN_ENV = "LTEM_TOKEN"
+_TOKEN_ENV     = "LTEM_TOKEN"
+_API_DOCS_URL  = "https://www.gsma.com/solutions-and-impact/technologies/internet-of-things/lte-m/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

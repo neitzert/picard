@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tokopedia-desc"
 _BASE = "https://api.tokopediadesc.com/v1"
-_TOKEN_ENV = "TOKOPEDIA_DESC_TOKEN"
+_TOKEN_ENV     = "TOKOPEDIA_DESC_TOKEN"
+_API_DOCS_URL  = "https://developer.tokopedia.com/openapi"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

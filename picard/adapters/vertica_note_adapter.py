@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vertica-note"
 _BASE = "https://api.vertica.com/v1"
-_TOKEN_ENV = "VERTICA_TOKEN"
+_TOKEN_ENV     = "VERTICA_TOKEN"
+_API_DOCS_URL  = "https://docs.vertica.com/23.4.x/en/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

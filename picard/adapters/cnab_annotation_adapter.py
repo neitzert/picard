@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cnab-annotation"
 _BASE = "https://api.cnabannotation.com/v1"
-_TOKEN_ENV = "CNAB_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "CNAB_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://cnab.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "nginx-plus-note"
 _BASE = "https://api.nginxplus.com/v1"
 _TOKEN_ENV = "NGINX_PLUS_TOKEN"
+_API_DOCS_URL  = "https://nginx.org/en/docs/"
+_API_VERSION   = "1.26"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

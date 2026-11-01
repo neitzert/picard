@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vhd-footer-description"
 _BASE = "https://api.vhdfooter.com/v1"
-_TOKEN_ENV = "VHD_FOOTER_TOKEN"
+_TOKEN_ENV     = "VHD_FOOTER_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-vhd/190d3239-9dcc-4a22-b4a2-fb88ab5c2e05"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -7,7 +7,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_API = "https://hub.snapshot.org/graphql"
+_API           = "https://hub.snapshot.org/graphql"
+_API_DOCS_URL  = "https://docs.snapshot.org/developer-guides/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class SnapshotProposalAdapter(Adapter):

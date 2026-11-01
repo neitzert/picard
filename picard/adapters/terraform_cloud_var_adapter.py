@@ -16,6 +16,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API = "https://app.terraform.io/api/v2"
+_API_DOCS_URL  = "https://developer.hashicorp.com/terraform/cloud-docs/api-docs"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _NAME = "terraform-cloud-var"
 
 

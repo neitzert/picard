@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pkl-comment"
 _TOKEN_ENV = "PKL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://pkl-lang.org/main/current/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.pkl.com/v1"
 
 

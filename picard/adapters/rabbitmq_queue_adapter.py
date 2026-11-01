@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rabbitmq-queue"
+_API_DOCS_URL  = "https://www.rabbitmq.com/docs/management"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id(chunk: str) -> str:

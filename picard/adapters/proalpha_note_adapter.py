@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "proalpha-note"
 _BASE = "https://api.proalpha.com/v1"
-_TOKEN_ENV = "PROALPHA_TOKEN"
+_TOKEN_ENV     = "PROALPHA_TOKEN"
+_API_DOCS_URL  = "https://community.proalpha.com/t5/Developer/ct-p/developer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

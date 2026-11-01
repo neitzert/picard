@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "node-workspaces-note"
 _BASE = "https://api.nodeworkspaces.com/v1"
-_TOKEN_ENV = "NODE_WORKSPACES_TOKEN"
+_TOKEN_ENV     = "NODE_WORKSPACES_TOKEN"
+_API_DOCS_URL  = "https://docs.npmjs.com/cli/v10/using-npm/workspaces"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

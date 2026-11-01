@@ -14,6 +14,12 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://docs.couchdb.org/en/stable/"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
+
 class CouchDbAdapter(Adapter):
     """Scatter chunks into CouchDB documents."""
 

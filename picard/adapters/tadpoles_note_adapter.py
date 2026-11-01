@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tadpoles-note"
 _BASE = "https://api.tadpoles.com/v1"
-_TOKEN_ENV = "TADPOLES_TOKEN"
+_TOKEN_ENV     = "TADPOLES_TOKEN"
+_API_DOCS_URL  = "https://www.tadpoles.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

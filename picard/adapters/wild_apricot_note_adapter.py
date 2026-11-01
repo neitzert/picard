@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wild-apricot-note"
 _BASE = "https://api.wildapricot.com/v1"
-_TOKEN_ENV = "WILD_APRICOT_TOKEN"
+_TOKEN_ENV     = "WILD_APRICOT_TOKEN"
+_API_DOCS_URL  = "https://gethelp.wildapricot.com/en/articles/182"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "perforce-change-description"
 _BASE = "https://api.perforcechange.com/v1"
-_TOKEN_ENV = "PERFORCE_CHANGE_TOKEN"
+_TOKEN_ENV     = "PERFORCE_CHANGE_TOKEN"
+_API_DOCS_URL  = "https://www.perforce.com/manuals/p4api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

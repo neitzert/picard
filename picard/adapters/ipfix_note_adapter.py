@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ipfix-note"
 _BASE = "https://api.ipfix.com/v1"
 _TOKEN_ENV = "IPFIX_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7011"
+_API_VERSION   = "rfc-7011"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

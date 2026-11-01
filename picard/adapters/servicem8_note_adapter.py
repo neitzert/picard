@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "servicem8-note"
 _BASE = "https://api.servicem8.com/v1"
 _TOKEN_ENV = "SERVICEM8_TOKEN"
+_API_DOCS_URL  = "https://developer.servicem8.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

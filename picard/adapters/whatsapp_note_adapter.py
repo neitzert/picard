@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "whatsapp-note"
 _BASE = "https://api.whatsapp.com/v1"
 _TOKEN_ENV = "WHATSAPP_TOKEN"
+_API_DOCS_URL  = "https://developers.facebook.com/docs/whatsapp/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

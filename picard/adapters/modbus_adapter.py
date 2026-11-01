@@ -19,6 +19,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://modbus.org/specs.php"
+_API_VERSION   = "1.1b3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class ModbusAdapter(Adapter):
     """Scatter chunks into Modbus holding registers on PLCs/RTUs."""
 

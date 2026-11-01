@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jobscope-note"
 _BASE = "https://api.jobscope.com/v1"
-_TOKEN_ENV = "JOBSCOPE_TOKEN"
+_TOKEN_ENV     = "JOBSCOPE_TOKEN"
+_API_DOCS_URL  = "https://www.jobscope.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

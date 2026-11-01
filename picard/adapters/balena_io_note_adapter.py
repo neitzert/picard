@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "balena-io-note"
 _BASE = "https://api.balenaio.com/v1"
 _TOKEN_ENV = "BALENA_IO_TOKEN"
+_API_DOCS_URL  = "https://www.balena.io/docs/reference/api/overview/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

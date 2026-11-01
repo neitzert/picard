@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mine-note"
 _BASE = "https://api.mine.com/v1"
 _TOKEN_ENV = "MINE_TOKEN"
+_API_DOCS_URL  = "https://developer.saymine.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

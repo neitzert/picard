@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hal-note"
 _BASE = "https://api.hal.com/v1"
-_TOKEN_ENV = "HAL_TOKEN"
+_TOKEN_ENV     = "HAL_TOKEN"
+_API_DOCS_URL  = "https://stateless.group/hal_specification.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "elephantsql-note"
 _BASE = "https://api.elephantsql.com/v1"
-_TOKEN_ENV = "ELEPHANTSQL_TOKEN"
+_TOKEN_ENV     = "ELEPHANTSQL_TOKEN"
+_API_DOCS_URL  = "https://www.elephantsql.com/docs/api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gpx-note"
 _BASE = "https://api.gpx.com/v1"
 _TOKEN_ENV = "GPX_TOKEN"
+_API_DOCS_URL  = "https://www.topografix.com/gpx.asp"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

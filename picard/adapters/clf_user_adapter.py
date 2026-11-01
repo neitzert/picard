@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "clf-user"
 _BASE = "https://api.clfuser.com/v1"
 _TOKEN_ENV = "CLF_USER_TOKEN"
+_API_DOCS_URL  = "https://developers.clfident.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "suricata-rule-note"
 _BASE = "https://api.suricatarule.com/v1"
 _TOKEN_ENV = "SURICATA_RULE_TOKEN"
+_API_DOCS_URL  = "https://suricata.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

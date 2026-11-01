@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "helm-chart"
+_API_DOCS_URL  = "https://helm.sh/docs/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_from_chunk(encoded_chunk: str) -> str:

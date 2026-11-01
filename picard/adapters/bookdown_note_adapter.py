@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bookdown-note"
 _BASE = "https://api.bookdown.com/v1"
 _TOKEN_ENV = "BOOKDOWN_TOKEN"
+_API_DOCS_URL  = "https://pkgs.rstudio.com/bookdown/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

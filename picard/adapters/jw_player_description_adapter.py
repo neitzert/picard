@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jw-player-description"
 _BASE = "https://api.jwplayer.com/v1"
-_TOKEN_ENV = "JW_PLAYER_TOKEN"
+_TOKEN_ENV     = "JW_PLAYER_TOKEN"
+_API_DOCS_URL  = "https://developer.jwplayer.com/jwplayer/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

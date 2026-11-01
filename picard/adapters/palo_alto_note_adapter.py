@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "palo-alto-note"
 _BASE = "https://api.paloalto.com/v1"
 _TOKEN_ENV = "PALO_ALTO_TOKEN"
+_API_DOCS_URL  = "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-panorama-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

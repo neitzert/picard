@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pushbullet-note"
 _BASE = "https://api.pushbullet.com/v1"
-_TOKEN_ENV = "PUSHBULLET_TOKEN"
+_TOKEN_ENV     = "PUSHBULLET_TOKEN"
+_API_DOCS_URL  = "https://docs.pushbullet.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

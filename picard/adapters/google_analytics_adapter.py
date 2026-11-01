@@ -13,7 +13,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "google-analytics4"
-_GA4_ENDPOINT = "https://www.google-analytics.com/mp/collect"
+_GA4_ENDPOINT  = "https://www.google-analytics.com/mp/collect"
+_API_DOCS_URL  = "https://developers.google.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 class GoogleAnalytics4Adapter(Adapter):

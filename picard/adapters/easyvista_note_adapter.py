@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "easyvista-note"
 _BASE = "https://api.easyvista.com/v1"
-_TOKEN_ENV = "EASYVISTA_TOKEN"
+_TOKEN_ENV     = "EASYVISTA_TOKEN"
+_API_DOCS_URL  = "https://wiki.easyvista.com/xwiki/bin/view/Documentation/REST+API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

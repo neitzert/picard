@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "clubhouse-note"
 _BASE = "https://api.clubhouse.com/v1"
-_TOKEN_ENV = "CLUBHOUSE_TOKEN"
+_TOKEN_ENV     = "CLUBHOUSE_TOKEN"
+_API_DOCS_URL  = "https://developer.shortcut.com/api/rest/v3"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "flrig-note"
 _BASE = "https://api.flrig.com/v1"
-_TOKEN_ENV = "FLRIG_TOKEN"
+_TOKEN_ENV     = "FLRIG_TOKEN"
+_API_DOCS_URL  = "http://www.w1hkj.com/flrig-help/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

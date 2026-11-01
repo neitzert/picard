@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "superrare-note"
 _BASE = "https://api.superrare.com/v1"
-_TOKEN_ENV = "SUPERRARE_TOKEN"
+_TOKEN_ENV     = "SUPERRARE_TOKEN"
+_API_DOCS_URL  = "https://docs.superrare.com/developer-docs/superrare-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

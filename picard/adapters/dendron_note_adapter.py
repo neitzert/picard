@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dendron-note"
 _BASE = "https://api.dendron.com/v1"
 _TOKEN_ENV = "DENDRON_TOKEN"
+_API_DOCS_URL  = "https://wiki.dendron.so/notes/development.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

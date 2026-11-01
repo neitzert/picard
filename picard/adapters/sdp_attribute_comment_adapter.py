@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "sdp-attribute-comment"
-_TOKEN_ENV = "SDP_ATTRIBUTE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SDP_ATTRIBUTE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8866"
+_API_VERSION   = "rfc-8866"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.sdp.com/v1"
 
 

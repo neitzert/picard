@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iso15223-note"
 _BASE = "https://api.iso15223.com/v1"
 _TOKEN_ENV = "ISO15223_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/69081.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

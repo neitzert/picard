@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "routenote-description"
 _BASE = "https://api.routenote.com/v1"
-_TOKEN_ENV = "ROUTENOTE_TOKEN"
+_TOKEN_ENV     = "ROUTENOTE_TOKEN"
+_API_DOCS_URL  = "https://routenote.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

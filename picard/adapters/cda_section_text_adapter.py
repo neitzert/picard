@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cda-section-text"
 _BASE = "https://api.cdasectiontext.com/v1"
-_TOKEN_ENV = "CDA_SECTION_TEXT_TOKEN"
+_TOKEN_ENV     = "CDA_SECTION_TEXT_TOKEN"
+_API_DOCS_URL  = "https://www.hl7.org/implement/standards/product_brief.cfm?product_id=7"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

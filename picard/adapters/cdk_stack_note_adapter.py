@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cdk-stack-note"
 _BASE = "https://api.cdkstack.com/v1"
 _TOKEN_ENV = "CDK_STACK_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/cdk/api/v2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

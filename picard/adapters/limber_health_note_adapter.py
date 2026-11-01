@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "limber-health-note"
 _BASE = "https://api.limberhealth.com/v1"
 _TOKEN_ENV = "LIMBER_HEALTH_TOKEN"
+_API_DOCS_URL  = "https://docs.limberhealth.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -23,6 +23,10 @@ _PP2_SIG = b"\x0d\x0a\x0d\x0a\x00\x0d\x0a\x51\x55\x49\x54\x0a"
 _PP2_VERSION_COMMAND = 0x21  # version 2, PROXY command
 _PP2_FAMILY_TCP4 = 0x11  # AF_INET, STREAM
 _PP2_TLV_TYPE_CUSTOM = 0xE0  # private-use TLV range
+_API_DOCS_URL  = "https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class ProxyProtocolAdapter(Adapter):

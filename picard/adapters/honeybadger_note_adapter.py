@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "honeybadger-note"
 _API_BASE = "https://app.honeybadger.io/v2"
+_API_DOCS_URL  = "https://docs.honeybadger.io/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class HoneybadgerNoteAdapter(Adapter):

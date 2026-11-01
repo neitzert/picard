@@ -15,6 +15,12 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6455"
+_API_VERSION   = "rfc-6455"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class WebSocketAdapter(Adapter):
     """Scatter chunks over a WebSocket key-value protocol."""
 

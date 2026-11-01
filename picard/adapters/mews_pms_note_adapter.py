@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mews-pms-note"
 _BASE = "https://api.mewspms.com/v1"
 _TOKEN_ENV = "MEWS_PMS_TOKEN"
+_API_DOCS_URL  = "https://mews-systems.gitbook.io/connector-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "maestro-pms-note"
 _BASE = "https://api.maestropms.com/v1"
 _TOKEN_ENV = "MAESTRO_PMS_TOKEN"
+_API_DOCS_URL  = "https://www.maestropms.com/integrations"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

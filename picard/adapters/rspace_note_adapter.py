@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rspace-note"
 _BASE = "https://api.rspace.com/v1"
-_TOKEN_ENV = "RSPACE_TOKEN"
+_TOKEN_ENV     = "RSPACE_TOKEN"
+_API_DOCS_URL  = "https://community.researchspace.com/public/apiDocs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

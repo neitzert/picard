@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sctp-note"
 _BASE = "https://api.sctp.com/v1"
-_TOKEN_ENV = "SCTP_TOKEN"
+_TOKEN_ENV     = "SCTP_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9260"
+_API_VERSION   = "rfc-9260"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

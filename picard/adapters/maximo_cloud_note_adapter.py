@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "maximo-cloud-note"
 _BASE = "https://api.maximocloud.com/v1"
-_TOKEN_ENV = "MAXIMO_CLOUD_TOKEN"
+_TOKEN_ENV     = "MAXIMO_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://www.ibm.com/docs/en/maximo-application-suite"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

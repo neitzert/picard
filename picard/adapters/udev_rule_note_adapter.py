@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "udev-rule-note"
 _BASE = "https://api.udevrule.com/v1"
-_TOKEN_ENV = "UDEV_RULE_TOKEN"
+_TOKEN_ENV     = "UDEV_RULE_TOKEN"
+_API_DOCS_URL  = "https://www.freedesktop.org/software/systemd/man/udev_new.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

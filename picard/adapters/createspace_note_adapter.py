@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "createspace-note"
 _BASE = "https://api.createspace.com/v1"
-_TOKEN_ENV = "CREATESPACE_TOKEN"
+_TOKEN_ENV     = "CREATESPACE_TOKEN"
+_API_DOCS_URL  = "https://kdp.amazon.com/en_US/help/topic/G200635650"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

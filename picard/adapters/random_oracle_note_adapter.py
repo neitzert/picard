@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "random-oracle-note"
 _BASE = "https://api.randomoracle.com/v1"
-_TOKEN_ENV = "RANDOM_ORACLE_TOKEN"
+_TOKEN_ENV     = "RANDOM_ORACLE_TOKEN"
+_API_DOCS_URL  = "https://csrc.nist.gov/projects/interoperable-randomness-beacons"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

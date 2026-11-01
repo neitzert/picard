@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "radius-note2"
 _BASE = "https://api.radius2.com/v1"
 _TOKEN_ENV = "RADIUS2_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2865"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

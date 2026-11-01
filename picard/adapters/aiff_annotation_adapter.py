@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aiff-annotation"
 _TOKEN_ENV = "AIFF_ANNOTATION_API_TOKEN"
+_API_DOCS_URL  = "https://www.loc.gov/preservation/digital/formats/fdd/fdd000005.shtml"
+_API_VERSION   = "1.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.aiff.com/v1"
 
 

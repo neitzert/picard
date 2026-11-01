@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cube-dev-note"
 _BASE = "https://api.cubedev.com/v1"
-_TOKEN_ENV = "CUBE_DEV_TOKEN"
+_TOKEN_ENV     = "CUBE_DEV_TOKEN"
+_API_DOCS_URL  = "https://cube.dev/docs/reference/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

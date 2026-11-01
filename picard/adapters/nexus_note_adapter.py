@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nexus-note"
 _BASE = "https://api.nexus.com/v1"
-_TOKEN_ENV = "NEXUS_TOKEN"
+_TOKEN_ENV     = "NEXUS_TOKEN"
+_API_DOCS_URL  = "https://help.sonatype.com/en/nexus-repository-rest-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

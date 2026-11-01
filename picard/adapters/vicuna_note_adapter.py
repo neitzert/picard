@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vicuna-note"
 _BASE = "https://api.vicuna.com/v1"
 _TOKEN_ENV = "VICUNA_TOKEN"
+_API_DOCS_URL  = "https://github.com/lm-sys/FastChat"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "draxlr-note"
 _BASE = "https://api.draxlr.com/v1"
-_TOKEN_ENV = "DRAXLR_TOKEN"
+_TOKEN_ENV     = "DRAXLR_TOKEN"
+_API_DOCS_URL  = "https://docs.draxlr.com"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'keap-note'
+_ADAPTER_NAME  = 'keap-note'
+_API_DOCS_URL  = "https://developer.keap.com/docs/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class KeapNoteAdapter(Adapter):

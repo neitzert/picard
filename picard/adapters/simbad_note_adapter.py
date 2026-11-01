@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "simbad-note"
 _BASE = "https://api.simbad.com/v1"
-_TOKEN_ENV = "SIMBAD_TOKEN"
+_TOKEN_ENV     = "SIMBAD_TOKEN"
+_API_DOCS_URL  = "https://simbad.cds.unistra.fr/simbad/sim-tap"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lambdatest-note"
 _BASE = "https://api.lambdatest.com/v1"
-_TOKEN_ENV = "LAMBDATEST_TOKEN"
+_TOKEN_ENV     = "LAMBDATEST_TOKEN"
+_API_DOCS_URL  = "https://www.lambdatest.com/support/api-doc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

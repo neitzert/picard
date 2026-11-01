@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "paddle-note2"
 _BASE = "https://api.paddle2.com/v1"
-_TOKEN_ENV = "PADDLE2_TOKEN"
+_TOKEN_ENV     = "PADDLE2_TOKEN"
+_API_DOCS_URL  = "https://developer.paddle.com/api-reference/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

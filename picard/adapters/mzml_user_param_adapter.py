@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mzml-user-param"
+_API_DOCS_URL  = "https://www.psidev.info/mzML"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _chunk_fid(encoded_chunk: str) -> str:

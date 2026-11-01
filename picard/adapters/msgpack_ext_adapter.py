@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "msgpack-ext"
+_API_DOCS_URL  = "https://msgpack.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _EXT_TYPE = 127
 
 

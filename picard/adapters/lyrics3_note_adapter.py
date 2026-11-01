@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lyrics3-note"
 _BASE = "https://api.lyrics3.com/v1"
-_TOKEN_ENV = "LYRICS3_TOKEN"
+_TOKEN_ENV     = "LYRICS3_TOKEN"
+_API_DOCS_URL  = "https://id3.org/Lyrics3v2"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

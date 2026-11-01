@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "opower-note"
 _BASE = "https://api.opower.com/v1"
-_TOKEN_ENV = "OPOWER_TOKEN"
+_TOKEN_ENV     = "OPOWER_TOKEN"
+_API_DOCS_URL  = "https://developer.opower.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

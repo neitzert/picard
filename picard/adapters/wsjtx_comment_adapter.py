@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "wsjtx-comment"
-_TOKEN_ENV = "WSJTX_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "WSJTX_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://wsjt.sourceforge.io/wsjtx.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.wsjtx.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "framer-note"
 _BASE = "https://api.framer.com/v1"
 _TOKEN_ENV = "FRAMER_TOKEN"
+_API_DOCS_URL  = "https://www.framer.com/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

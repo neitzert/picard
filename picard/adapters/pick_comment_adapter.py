@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pick-comment"
-_TOKEN_ENV = "PICK_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "PICK_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.rocketsoftware.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.pick.com/v1"
 
 

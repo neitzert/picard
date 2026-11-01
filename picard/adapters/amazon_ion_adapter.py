@@ -13,7 +13,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "amazon-ion"
+_NAME          = "amazon-ion"
+_API_DOCS_URL  = "https://amazon-ion.github.io/ion-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class AmazonIonAdapter(Adapter):

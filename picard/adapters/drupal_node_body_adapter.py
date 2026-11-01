@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "drupal-node-body"
 _BASE = "https://api.drupalnodebody.com/v1"
-_TOKEN_ENV = "DRUPAL_NODE_BODY_TOKEN"
+_TOKEN_ENV     = "DRUPAL_NODE_BODY_TOKEN"
+_API_DOCS_URL  = "https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/api-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

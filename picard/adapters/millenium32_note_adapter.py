@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "millenium32-note"
 _BASE = "https://api.millenium32.com/v1"
-_TOKEN_ENV = "MILLENIUM32_TOKEN"
+_TOKEN_ENV     = "MILLENIUM32_TOKEN"
+_API_DOCS_URL  = "https://www.millenium32.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

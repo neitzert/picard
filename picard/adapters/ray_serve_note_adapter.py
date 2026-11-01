@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ray-serve-note"
 _BASE = "https://api.rayserve.com/v1"
 _TOKEN_ENV = "RAY_SERVE_TOKEN"
+_API_DOCS_URL  = "https://docs.ray.io/en/latest/serve/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

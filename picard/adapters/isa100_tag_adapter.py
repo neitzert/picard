@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "isa100-tag"
+_NAME          = "isa100-tag"
+_API_DOCS_URL  = "https://www.isa.org/standards-and-publications/isa-standards/isa-standards-committees/isa100"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class Isa100TagAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

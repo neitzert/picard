@@ -17,6 +17,12 @@ from urllib.parse import quote
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://docs.influxdata.com/influxdb/v2/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
+
+
 class InfluxdbAdapter(Adapter):
     """Scatter chunks into InfluxDB v2 as time-series points."""
 

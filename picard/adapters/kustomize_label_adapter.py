@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "kustomize-label"
 _BASE = "https://api.kustomizelabel.com/v1"
 _TOKEN_ENV = "KUSTOMIZE_LABEL_TOKEN"
+_API_DOCS_URL  = "https://kubectl.docs.kubernetes.io/references/kustomize/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

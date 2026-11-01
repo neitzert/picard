@@ -5,6 +5,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "mailchimp-campaign"
+_API_DOCS_URL  = "https://mailchimp.com/developer/marketing/api/"
+_API_VERSION   = "3.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class MailchimpCampaignAdapter(Adapter):

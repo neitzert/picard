@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kaspersky-note"
 _BASE = "https://api.kaspersky.com/v1"
-_TOKEN_ENV = "KASPERSKY_TOKEN"
+_TOKEN_ENV     = "KASPERSKY_TOKEN"
+_API_DOCS_URL  = "https://support.kaspersky.com/developer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

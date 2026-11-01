@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "coingecko-description"
-_API_BASE = "https://api.coingecko.com/api/v3"
+_API_BASE      = "https://api.coingecko.com/api/v3"
+_API_DOCS_URL  = "https://docs.coingecko.com/reference/introduction"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class CoinGeckoDescriptionAdapter(Adapter):

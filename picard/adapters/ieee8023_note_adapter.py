@@ -9,7 +9,15 @@ from picard.registry import register_adapter
 
 _NAME = "ieee8023-note"
 _BASE = "https://api.ieee8023.com/v1"
-_TOKEN_ENV = "IEEE8023_TOKEN"
+_TOKEN_ENV     = "IEEE8023_TOKEN"
+_API_DOCS_URL  = "https://standards.ieee.org/ieee/802.3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+_API_DOCS_URL  = "https://standards.ieee.org/ieee/802.3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

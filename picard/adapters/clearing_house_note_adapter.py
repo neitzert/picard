@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "clearing-house-note"
 _BASE = "https://api.clearinghouse.com/v1"
-_TOKEN_ENV = "CLEARING_HOUSE_TOKEN"
+_TOKEN_ENV     = "CLEARING_HOUSE_TOKEN"
+_API_DOCS_URL  = "https://developer.nacha.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

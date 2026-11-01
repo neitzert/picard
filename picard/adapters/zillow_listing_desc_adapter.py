@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zillow-listing-desc"
 _BASE = "https://api.zillowlistingdesc.com/v1"
 _TOKEN_ENV = "ZILLOW_LISTING_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.zillow.com/howto/api/APIOverview.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

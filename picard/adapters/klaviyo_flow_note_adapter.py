@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "klaviyo-flow-note"
 _BASE = "https://api.klaviyoflow.com/v1"
-_TOKEN_ENV = "KLAVIYO_FLOW_TOKEN"
+_TOKEN_ENV     = "KLAVIYO_FLOW_TOKEN"
+_API_DOCS_URL  = "https://developers.klaviyo.com/en/reference/api_overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

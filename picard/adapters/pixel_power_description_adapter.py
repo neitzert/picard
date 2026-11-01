@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pixel-power-description"
 _BASE = "https://api.pixelpower.com/v1"
 _TOKEN_ENV = "PIXEL_POWER_TOKEN"
+_API_DOCS_URL  = "https://www.pixelpower.com/support/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

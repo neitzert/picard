@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'pinboard-note'
-_API_BASE = 'https://api.pinboard.in/v1'
+_API_BASE      = 'https://api.pinboard.in/v1'
+_API_DOCS_URL  = "https://pinboard.in/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PinboardNoteAdapter(Adapter):

@@ -6,6 +6,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "line-message"
+_API_DOCS_URL  = "https://developers.line.biz/en/docs/messaging-api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 def _manifest_from(chunk: str) -> str:
     try:

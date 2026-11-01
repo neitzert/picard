@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gdevelop-note"
 _BASE = "https://api.gdevelop.com/v1"
-_TOKEN_ENV = "GDEVELOP_TOKEN"
+_TOKEN_ENV     = "GDEVELOP_TOKEN"
+_API_DOCS_URL  = "https://wiki.gdevelop.io/gdevelop5/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

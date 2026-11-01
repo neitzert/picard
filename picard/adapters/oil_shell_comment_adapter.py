@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "oil-shell-comment"
 _TOKEN_ENV = "OIL_SHELL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.oilshell.org/release/latest/doc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.oil.com/v1"
 
 

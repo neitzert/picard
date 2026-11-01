@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "carla-note"
 _BASE = "https://api.carla.com/v1"
 _TOKEN_ENV = "CARLA_TOKEN"
+_API_DOCS_URL  = "https://carla.readthedocs.io/en/latest/python_api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

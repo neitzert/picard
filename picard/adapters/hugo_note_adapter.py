@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hugo-note"
 _BASE = "https://api.hugo.com/v1"
-_TOKEN_ENV = "HUGO_TOKEN"
+_TOKEN_ENV     = "HUGO_TOKEN"
+_API_DOCS_URL  = "https://gohugo.io/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

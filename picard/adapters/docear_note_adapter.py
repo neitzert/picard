@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "docear-note"
 _BASE = "https://api.docear.com/v1"
-_TOKEN_ENV = "DOCEAR_TOKEN"
+_TOKEN_ENV     = "DOCEAR_TOKEN"
+_API_DOCS_URL  = "https://www.docear.org/software/docear-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

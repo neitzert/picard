@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "inno-setup-comment"
 _TOKEN_ENV = "INNO_SETUP_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://jrsoftware.org/ishelp/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.inno.com/v1"
 
 

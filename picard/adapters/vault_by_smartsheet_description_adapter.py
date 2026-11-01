@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vault-by-smartsheet-description"
 _BASE = "https://api.vaultbysmartsheet.com/v1"
 _TOKEN_ENV = "VAULT_BY_SMARTSHEET_TOKEN"
+_API_DOCS_URL  = "https://developer.hashicorp.com/vault/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mouser-note"
 _BASE = "https://api.mouser.com/v1"
 _TOKEN_ENV = "MOUSER_TOKEN"
+_API_DOCS_URL  = "https://api.mouser.com/api/docs/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

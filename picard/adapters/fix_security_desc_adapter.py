@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fix-security-desc"
 _BASE = "https://api.fixsecuritydesc.com/v1"
 _TOKEN_ENV = "FIX_SECURITY_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.fixtrading.org/standards/"
+_API_VERSION   = "5.0sp2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

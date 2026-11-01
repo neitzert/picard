@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "h266-sei-note"
 _BASE = "https://api.h266sei.com/v1"
-_TOKEN_ENV = "H266_SEI_TOKEN"
+_TOKEN_ENV     = "H266_SEI_TOKEN"
+_API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.266/en"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

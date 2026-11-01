@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "stitch-data-note"
 _BASE = "https://api.stitchdata.com/v1"
 _TOKEN_ENV = "STITCH_DATA_TOKEN"
+_API_DOCS_URL  = "https://www.stitchdata.com/docs/developers/import-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

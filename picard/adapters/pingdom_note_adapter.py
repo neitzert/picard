@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pingdom-note"
 _BASE = "https://api.pingdom.com/v1"
-_TOKEN_ENV = "PINGDOM_TOKEN"
+_TOKEN_ENV     = "PINGDOM_TOKEN"
+_API_DOCS_URL  = "https://docs.pingdom.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

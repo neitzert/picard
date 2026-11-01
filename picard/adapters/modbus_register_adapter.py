@@ -12,6 +12,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "modbus-register"
+_API_DOCS_URL  = "https://modbus.org/specs.php"
+_API_VERSION   = "1.1b3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 try:
     from pymodbus.client import AsyncModbusTcpClient as _ModbusClient

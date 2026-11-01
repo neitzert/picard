@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "lldp-port-desc"
 _BASE = "https://api.lldpportdesc.com/v1"
 _TOKEN_ENV = "LLDP_PORT_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.ieee802.org/1/pages/802.1ab.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

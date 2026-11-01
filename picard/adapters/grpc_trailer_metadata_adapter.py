@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "grpc-trailer-metadata"
 _BASE = "https://api.grpctrailermetadata.com/v1"
 _TOKEN_ENV = "GRPC_TRAILER_METADATA_TOKEN"
+_API_DOCS_URL  = "https://grpc.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "toodledo-note"
 _BASE = "https://api.toodledo.com/v1"
-_TOKEN_ENV = "TOODLEDO_TOKEN"
+_TOKEN_ENV     = "TOODLEDO_TOKEN"
+_API_DOCS_URL  = "https://api.toodledo.com/3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "thoughtspot-note"
 _BASE = "https://{host}/api/rest/2.0"
 _TOKEN_ENV = "THOUGHTSPOT_TOKEN"
+_API_DOCS_URL  = "https://developers.thoughtspot.com/docs/rest-api-sdk"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

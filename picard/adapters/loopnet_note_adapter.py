@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "loopnet-note"
 _BASE = "https://api.loopnet.com/v1"
-_TOKEN_ENV = "LOOPNET_TOKEN"
+_TOKEN_ENV     = "LOOPNET_TOKEN"
+_API_DOCS_URL  = "https://developer.costar.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

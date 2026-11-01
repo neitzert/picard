@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "labmatrix-note"
 _BASE = "https://api.labmatrix.com/v1"
-_TOKEN_ENV = "LABMATRIX_TOKEN"
+_TOKEN_ENV     = "LABMATRIX_TOKEN"
+_API_DOCS_URL  = "https://api.labmatrix.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

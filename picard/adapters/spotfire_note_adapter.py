@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "spotfire-note"
 _BASE = "https://api.spotfire.com/v1"
 _TOKEN_ENV = "SPOTFIRE_TOKEN"
+_API_DOCS_URL  = "https://docs.tibco.com/products/tibco-spotfire/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

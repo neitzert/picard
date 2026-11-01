@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "burp-note"
 _BASE = "https://api.burp.com/v1"
-_TOKEN_ENV = "BURP_TOKEN"
+_TOKEN_ENV     = "BURP_TOKEN"
+_API_DOCS_URL  = "https://portswigger.net/burp/documentation/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

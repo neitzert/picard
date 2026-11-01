@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gun-db-note"
 _BASE = "https://api.gundb.com/v1"
-_TOKEN_ENV = "GUN_DB_TOKEN"
+_TOKEN_ENV     = "GUN_DB_TOKEN"
+_API_DOCS_URL  = "https://gun.eco/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

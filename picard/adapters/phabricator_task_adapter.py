@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'phabricator-task'
 _API_BASE = 'https://phabricator.example.com/api'
+_API_DOCS_URL  = "https://secure.phabricator.com/book/phabdev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PhabricatorTaskAdapter(Adapter):

@@ -17,6 +17,10 @@ _BASE_URLS = {
     "development": "https://development.plaid.com",
     "production": "https://production.plaid.com",
 }
+_API_DOCS_URL  = "https://plaid.com/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

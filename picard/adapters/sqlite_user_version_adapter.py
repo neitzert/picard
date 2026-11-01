@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sqlite-user-version"
 _BASE = "https://api.sqliteuserversion.com/v1"
 _TOKEN_ENV = "SQLITE_USER_VERSION_TOKEN"
+_API_DOCS_URL  = "https://www.sqlite.org/docs.html"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

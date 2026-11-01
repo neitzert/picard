@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'semaphore-env'
-_API_BASE = 'https://api.semaphoreci.com/v2'
+_API_BASE      = 'https://api.semaphoreci.com/v2'
+_API_DOCS_URL  = "https://docs.semaphoreci.com/reference/api-v2-reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class SemaphoreEnvAdapter(Adapter):

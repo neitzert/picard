@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "crisp-chat-note"
 _BASE = "https://api.crispchat.com/v1"
 _TOKEN_ENV = "CRISP_CHAT_TOKEN"
+_API_DOCS_URL  = "https://docs.crisp.chat/api/v1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

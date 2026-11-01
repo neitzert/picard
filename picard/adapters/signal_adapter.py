@@ -11,6 +11,10 @@ import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+_API_DOCS_URL  = "https://bbernhard.github.io/signal-cli-rest-api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class SignalAdapter(Adapter):

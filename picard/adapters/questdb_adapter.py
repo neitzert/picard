@@ -17,6 +17,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "questdb"
+_API_DOCS_URL  = "https://questdb.io/docs/reference/api/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class QuestDBAdapter(Adapter):

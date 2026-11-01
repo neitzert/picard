@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "trip-advisor-transport"
 _BASE = "https://api.tripadvisortransport.com/v1"
-_TOKEN_ENV = "TRIP_ADVISOR_TRANSPORT_TOKEN"
+_TOKEN_ENV     = "TRIP_ADVISOR_TRANSPORT_TOKEN"
+_API_DOCS_URL  = "https://developer-tripadvisor.com/content-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

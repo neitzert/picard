@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dxf-note"
 _BASE = "https://api.dxf.com/v1"
 _TOKEN_ENV = "DXF_TOKEN"
+_API_DOCS_URL  = "https://help.autodesk.com/view/OARX/2024/ENU/?guid=GUID-235B22E0-A567-4CF6-92D3-38A2306D73F3"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

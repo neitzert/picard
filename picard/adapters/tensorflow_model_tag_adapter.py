@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tensorflow-model-tag"
 _BASE = "https://api.tensorflowmodeltag.com/v1"
-_TOKEN_ENV = "TENSORFLOW_MODEL_TAG_TOKEN"
+_TOKEN_ENV     = "TENSORFLOW_MODEL_TAG_TOKEN"
+_API_DOCS_URL  = "https://www.tensorflow.org/api_docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

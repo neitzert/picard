@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fortify-note"
 _BASE = "https://api.fortify.com/v1"
 _TOKEN_ENV = "FORTIFY_TOKEN"
+_API_DOCS_URL  = "https://www.microfocus.com/documentation/fortify-software-security-center/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

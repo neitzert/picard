@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "playmetrics-note"
 _BASE = "https://api.playmetrics.com/v1"
-_TOKEN_ENV = "PLAYMETRICS_TOKEN"
+_TOKEN_ENV     = "PLAYMETRICS_TOKEN"
+_API_DOCS_URL  = "https://api-docs.playmetrics.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

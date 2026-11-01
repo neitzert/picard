@@ -16,7 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "iec61850-goose"
+_NAME          = "iec61850-goose"
+_API_DOCS_URL  = "https://www.iec.ch/iec61850"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class Iec61850GooseAdapter(Adapter):

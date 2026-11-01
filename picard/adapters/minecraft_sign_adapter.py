@@ -18,6 +18,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "minecraft-sign"
 _MAX_LINE = 370
+_API_DOCS_URL  = "https://minecraft.wiki/w/Protocol"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

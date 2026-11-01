@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ssdp-note"
 _BASE = "https://api.ssdp.com/v1"
-_TOKEN_ENV = "SSDP_TOKEN"
+_TOKEN_ENV     = "SSDP_TOKEN"
+_API_DOCS_URL  = "https://tools.ietf.org/html/draft-cai-ssdp-v1-03"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

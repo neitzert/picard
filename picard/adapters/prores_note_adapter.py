@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "prores-note"
 _BASE = "https://api.prores.com/v1"
-_TOKEN_ENV = "PRORES_TOKEN"
+_TOKEN_ENV     = "PRORES_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/avfoundation/media_reading_and_writing"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

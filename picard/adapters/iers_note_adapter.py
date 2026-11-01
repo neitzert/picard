@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "iers-note"
 _BASE = "https://api.iers.com/v1"
-_TOKEN_ENV = "IERS_TOKEN"
+_TOKEN_ENV     = "IERS_TOKEN"
+_API_DOCS_URL  = "https://www.iers.org/IERS/EN/DataProducts/data.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

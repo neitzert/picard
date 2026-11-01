@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jd-note"
 _BASE = "https://api.jd.com/v1"
-_TOKEN_ENV = "JD_TOKEN"
+_TOKEN_ENV     = "JD_TOKEN"
+_API_DOCS_URL  = "https://open.jd.com/home/home#/doc/common?listId=2"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

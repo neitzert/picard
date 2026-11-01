@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "ascii-shift"
+_ADAPTER_NAME  = "ascii-shift"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc20"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

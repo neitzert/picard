@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "egencia-note"
 _BASE = "https://api.egencia.com/v1"
-_TOKEN_ENV = "EGENCIA_TOKEN"
+_TOKEN_ENV     = "EGENCIA_TOKEN"
+_API_DOCS_URL  = "https://developer.egencia.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

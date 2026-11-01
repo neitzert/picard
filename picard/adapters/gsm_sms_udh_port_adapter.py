@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gsm-sms-udh-port"
 _BASE = "https://api.gsmsmsudhport.com/v1"
 _TOKEN_ENV = "GSM_SMS_UDH_PORT_TOKEN"
+_API_DOCS_URL  = "https://www.etsi.org/deliver/etsi_ts/100900_100999/100900/08.09.00_60/ts_100900v080900p.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

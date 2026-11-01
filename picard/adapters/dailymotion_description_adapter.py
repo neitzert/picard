@@ -7,6 +7,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _ADAPTER_NAME = "dailymotion-description"
 _API_BASE = "https://api.dailymotion.com"
 _AUTH_URL = "https://api.dailymotion.com/oauth/token"
+_API_DOCS_URL  = "https://developers.dailymotion.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class DailymotionDescriptionAdapter(Adapter):

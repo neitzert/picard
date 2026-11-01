@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "bacnet-description"
+_API_DOCS_URL  = "https://bacnet.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class BacnetDescriptionAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

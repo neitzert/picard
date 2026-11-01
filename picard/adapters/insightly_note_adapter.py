@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "insightly-note"
 _BASE = "https://api.insightly.com/v3.1"
-_TOKEN_ENV = "INSIGHTLY_TOKEN"
+_TOKEN_ENV     = "INSIGHTLY_TOKEN"
+_API_DOCS_URL  = "https://api.insightly.com/v3.1/#!/Overview"
+_API_VERSION   = "v3.1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

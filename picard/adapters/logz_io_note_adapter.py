@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "logz-io-note"
 _BASE = "https://api.logzio.com/v1"
 _TOKEN_ENV = "LOGZ_IO_TOKEN"
+_API_DOCS_URL  = "https://docs.logz.io/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

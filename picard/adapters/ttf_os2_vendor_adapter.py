@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ttf-os2-vendor"
 _BASE = "https://api.ttfos2vendor.com/v1"
 _TOKEN_ENV = "TTF_OS2_VENDOR_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/typography/opentype/spec/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "smarthome-note"
 _BASE = "https://api.smarthome.com/v1"
-_TOKEN_ENV = "SMARTHOME_TOKEN"
+_TOKEN_ENV     = "SMARTHOME_TOKEN"
+_API_DOCS_URL  = "https://developers.home-assistant.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gcp-spanner"
 _TABLE = "PicardChunks"
+_API_DOCS_URL  = "https://cloud.google.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 def _manifest_from_chunk(chunk: str) -> str:

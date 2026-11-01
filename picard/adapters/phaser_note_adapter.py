@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "phaser-note"
 _BASE = "https://api.phaser.com/v1"
-_TOKEN_ENV = "PHASER_TOKEN"
+_TOKEN_ENV     = "PHASER_TOKEN"
+_API_DOCS_URL  = "https://newdocs.phaser.io/docs/3.88.0"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

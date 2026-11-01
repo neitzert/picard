@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mercurial-tag-description"
 _BASE = "https://api.mercurialtag.com/v1"
-_TOKEN_ENV = "MERCURIAL_TAG_TOKEN"
+_TOKEN_ENV     = "MERCURIAL_TAG_TOKEN"
+_API_DOCS_URL  = "https://www.mercurial-scm.org/wiki/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

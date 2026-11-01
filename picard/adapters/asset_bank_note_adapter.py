@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "asset-bank-note"
 _BASE = "https://api.assetbank.com/v1"
-_TOKEN_ENV = "ASSET_BANK_TOKEN"
+_TOKEN_ENV     = "ASSET_BANK_TOKEN"
+_API_DOCS_URL  = "https://www.assetbank.co.uk/info/assetbank-product/assetbank-developer-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

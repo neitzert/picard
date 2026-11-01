@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "godot-tres-comment"
 _TOKEN_ENV = "GODOT_TRES_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.godotengine.org/en/stable/"
+_API_VERSION   = "4.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.godot.com/v1"
 
 

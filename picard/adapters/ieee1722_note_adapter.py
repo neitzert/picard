@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ieee1722-note"
 _BASE = "https://api.ieee1722.com/v1"
 _TOKEN_ENV = "IEEE1722_TOKEN"
+_API_DOCS_URL  = "https://standards.ieee.org/ieee/1722/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

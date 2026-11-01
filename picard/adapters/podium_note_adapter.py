@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "podium-note"
 _BASE = "https://api.podium.com/v1"
-_TOKEN_ENV = "PODIUM_TOKEN"
+_TOKEN_ENV     = "PODIUM_TOKEN"
+_API_DOCS_URL  = "https://docs.podium.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

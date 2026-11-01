@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "activecampaign-flow-note"
 _BASE = "https://api.activecampaignflow.com/v1"
 _TOKEN_ENV = "ACTIVECAMPAIGN_FLOW_TOKEN"
+_API_DOCS_URL  = "https://developers.activecampaign.com/reference/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rebol-comment"
-_TOKEN_ENV = "REBOL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "REBOL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "http://www.rebol.com/docs.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.rebol.com/v1"
 
 

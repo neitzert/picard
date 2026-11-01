@@ -12,6 +12,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "groth16-comment"
 _TOKEN_ENV = "GROTH16_COMMENT_API_TOKEN"
 _BASE_DEFAULT = "https://api.groth16.com/v1"
+_API_DOCS_URL  = "https://eprint.iacr.org/2016/260"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class Groth16CommentAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "nfc-ndef-uri"
 _BASE = "https://api.nfcndefuri.com/v1"
 _TOKEN_ENV = "NFC_NDEF_URI_TOKEN"
+_API_DOCS_URL  = "https://nfc-forum.org/our-work/specification-releases/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

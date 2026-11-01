@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cpio-pad"
 _BASE = "https://api.cpiopad.com/v1"
-_TOKEN_ENV = "CPIO_PAD_TOKEN"
+_TOKEN_ENV     = "CPIO_PAD_TOKEN"
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/cpio.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

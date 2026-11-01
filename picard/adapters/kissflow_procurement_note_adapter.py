@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kissflow-procurement-note"
 _BASE = "https://api.kissflowprocurement.com/v1"
-_TOKEN_ENV = "KISSFLOW_PROCUREMENT_TOKEN"
+_TOKEN_ENV     = "KISSFLOW_PROCUREMENT_TOKEN"
+_API_DOCS_URL  = "https://api.kissflow.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

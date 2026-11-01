@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "lua-bytecode"
 _BASE = "https://api.luabytecode.com/v1"
 _TOKEN_ENV = "LUA_BYTECODE_TOKEN"
+_API_DOCS_URL  = "https://www.lua.org/manual/5.4/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

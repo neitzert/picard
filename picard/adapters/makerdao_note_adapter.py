@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "makerdao-note"
 _BASE = "https://api.makerdao.com/v1"
-_TOKEN_ENV = "MAKERDAO_TOKEN"
+_TOKEN_ENV     = "MAKERDAO_TOKEN"
+_API_DOCS_URL  = "https://docs.makerdao.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

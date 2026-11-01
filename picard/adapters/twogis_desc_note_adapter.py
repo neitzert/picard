@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "twogis-desc-note"
 _BASE = "https://api.twogisdesc.com/v1"
 _TOKEN_ENV = "TWOGIS_DESC_TOKEN"
+_API_DOCS_URL  = "https://docs.2gis.com/en/api/search/3.0/doc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

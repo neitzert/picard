@@ -27,6 +27,11 @@ def _strip_html(text: str) -> str:
     return _HTML_TAG_RE.sub("", text).strip()
 
 
+_API_DOCS_URL  = "https://docs.joinmastodon.org/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 class MastodonAdapter(Adapter):
     """Scatter chunks into Mastodon statuses via Mastodon.py."""
 

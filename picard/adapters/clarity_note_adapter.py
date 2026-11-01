@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "clarity-note"
 _BASE = "https://api.clarity.com/v1"
 _TOKEN_ENV = "CLARITY_TOKEN"
+_API_DOCS_URL  = "https://developer.broadcom.com/xapis/clarity-rest-api/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

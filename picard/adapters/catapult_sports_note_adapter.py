@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "catapult-sports-note"
 _BASE = "https://api.catapultsports.com/v1"
-_TOKEN_ENV = "CATAPULT_SPORTS_TOKEN"
+_TOKEN_ENV     = "CATAPULT_SPORTS_TOKEN"
+_API_DOCS_URL  = "https://www.catapultsports.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

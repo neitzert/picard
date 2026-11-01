@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "spinnaker-stage-note"
 _BASE = "https://api.spinnakerstage.com/v1"
-_TOKEN_ENV = "SPINNAKER_STAGE_TOKEN"
+_TOKEN_ENV     = "SPINNAKER_STAGE_TOKEN"
+_API_DOCS_URL  = "https://spinnaker.io/docs/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

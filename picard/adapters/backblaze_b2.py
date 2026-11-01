@@ -18,7 +18,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_AUTH_URL = "https://api.backblazeb2.com/b2api/v2/b2_authorize_account"
+_AUTH_URL      = "https://api.backblazeb2.com/b2api/v2/b2_authorize_account"
+_API_DOCS_URL  = "https://www.backblaze.com/apidocs/introduction-to-the-b2-native-api"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class BackblazeB2Adapter(Adapter):

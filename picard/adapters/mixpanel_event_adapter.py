@@ -17,6 +17,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mixpanel-event"
 _URL = "https://api.mixpanel.com/track"
+_API_DOCS_URL  = "https://developer.mixpanel.com/reference/overview"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

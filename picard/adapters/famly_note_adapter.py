@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "famly-note"
 _BASE = "https://api.famly.com/v1"
-_TOKEN_ENV = "FAMLY_TOKEN"
+_TOKEN_ENV     = "FAMLY_TOKEN"
+_API_DOCS_URL  = "https://developer.famly.co/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API_URL = "https://api.datadoghq.com/api/v1"
+_API_DOCS_URL  = "https://docs.datadoghq.com/api/latest/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class DatadogAdapter(Adapter):

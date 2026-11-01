@@ -17,7 +17,11 @@ class AstarCalldataAdapter(Adapter):
 
     NAME = "astar-calldata"
     DEFAULT_RPC = "https://evm.astar.network"
-    CHAIN_ID = 592
+    CHAIN_ID       = 592
+    _API_DOCS_URL  = "https://docs.astar.network/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

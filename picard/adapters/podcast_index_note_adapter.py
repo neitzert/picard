@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "podcast-index-note"
 _BASE = "https://api.podcastindex.com/v1"
 _TOKEN_ENV = "PODCAST_INDEX_TOKEN"
+_API_DOCS_URL  = "https://podcastindex-org.github.io/docs-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

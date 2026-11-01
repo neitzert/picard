@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "g726-note"
 _BASE = "https://api.g726.com/v1"
-_TOKEN_ENV = "G726_TOKEN"
+_TOKEN_ENV     = "G726_TOKEN"
+_API_DOCS_URL  = "https://www.itu.int/rec/T-REC-G.726/en"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

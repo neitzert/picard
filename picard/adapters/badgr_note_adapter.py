@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "badgr-note"
 _BASE = "https://api.badgr.com/v1"
-_TOKEN_ENV = "BADGR_TOKEN"
+_TOKEN_ENV     = "BADGR_TOKEN"
+_API_DOCS_URL  = "https://api.badgr.io/docs/v2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

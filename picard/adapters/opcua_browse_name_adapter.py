@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "opcua-browse-name"
+_API_DOCS_URL  = "https://opcfoundation.org/developer-tools/specifications-unified-architecture/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class OpcuaBrowseNameAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

@@ -15,7 +15,11 @@ from urllib.parse import quote
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gitlab-wiki"
-_DEFAULT_BASE = "https://gitlab.com/api/v4"
+_DEFAULT_BASE  = "https://gitlab.com/api/v4"
+_API_DOCS_URL  = "https://docs.gitlab.com/ee/api/rest/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

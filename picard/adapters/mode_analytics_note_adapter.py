@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mode-analytics-note"
 _BASE = "https://api.modeanalytics.com/v1"
-_TOKEN_ENV = "MODE_ANALYTICS_TOKEN"
+_TOKEN_ENV     = "MODE_ANALYTICS_TOKEN"
+_API_DOCS_URL  = "https://mode.com/developer/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

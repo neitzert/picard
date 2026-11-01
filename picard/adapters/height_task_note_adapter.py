@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "height-task-note"
 _BASE = "https://api.heighttask.com/v1"
-_TOKEN_ENV = "HEIGHT_TASK_TOKEN"
+_TOKEN_ENV     = "HEIGHT_TASK_TOKEN"
+_API_DOCS_URL  = "https://height.app/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

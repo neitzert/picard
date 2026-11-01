@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pptx-notes"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pptx/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _CONTENT_TYPES = """\
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>

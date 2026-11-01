@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cpp-doxygen"
 _BASE = "https://api.cppdoxygen.com/v1"
-_TOKEN_ENV = "CPP_DOXYGEN_TOKEN"
+_TOKEN_ENV     = "CPP_DOXYGEN_TOKEN"
+_API_DOCS_URL  = "https://www.doxygen.nl/manual/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

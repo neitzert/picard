@@ -19,6 +19,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _NAME = "qdrant"
 _COLLECTION = "picard_chunks"
 _DIM = 64  # vector dimension
+_API_DOCS_URL  = "https://qdrant.tech/documentation/interfaces/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _vec_from_chunk(encoded_chunk: str) -> list[float]:

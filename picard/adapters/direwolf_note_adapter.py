@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "direwolf-note"
 _BASE = "https://api.direwolf.com/v1"
-_TOKEN_ENV = "DIREWOLF_TOKEN"
+_TOKEN_ENV     = "DIREWOLF_TOKEN"
+_API_DOCS_URL  = "https://github.com/wb2osz/direwolf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

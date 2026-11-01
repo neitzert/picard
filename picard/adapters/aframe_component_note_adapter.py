@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aframe-component-note"
 _BASE = "https://api.aframecomponent.com/v1"
-_TOKEN_ENV = "AFRAME_COMPONENT_TOKEN"
+_TOKEN_ENV     = "AFRAME_COMPONENT_TOKEN"
+_API_DOCS_URL  = "https://aframe.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

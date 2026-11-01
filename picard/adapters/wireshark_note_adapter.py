@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wireshark-note"
 _BASE = "https://api.wireshark.com/v1"
-_TOKEN_ENV = "WIRESHARK_TOKEN"
+_TOKEN_ENV     = "WIRESHARK_TOKEN"
+_API_DOCS_URL  = "https://www.wireshark.org/docs/wsdg_html_chunked/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

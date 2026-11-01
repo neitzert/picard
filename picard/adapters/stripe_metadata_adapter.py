@@ -13,6 +13,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "stripe-metadata"
+_API_DOCS_URL  = "https://stripe.com/docs/api"
+_API_VERSION   = "2024-12-18"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _STRIPE_BASE = "https://api.stripe.com/v1"
 
 

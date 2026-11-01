@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fossil-scm-note"
 _BASE = "https://api.fossilscm.com/v1"
-_TOKEN_ENV = "FOSSIL_SCM_TOKEN"
+_TOKEN_ENV     = "FOSSIL_SCM_TOKEN"
+_API_DOCS_URL  = "https://www.fossil-scm.org/home/doc/trunk/www/json-api.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

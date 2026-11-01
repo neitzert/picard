@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ahk2-comment"
-_TOKEN_ENV = "AHK2_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "AHK2_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.autohotkey.com/docs/v2/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ahk2.com/v1"
 
 

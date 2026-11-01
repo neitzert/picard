@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "abaqus-note"
 _BASE = "https://api.abaqus.com/v1"
-_TOKEN_ENV = "ABAQUS_TOKEN"
+_TOKEN_ENV     = "ABAQUS_TOKEN"
+_API_DOCS_URL  = "https://help.3ds.com/2022/english/dssimulia_established/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

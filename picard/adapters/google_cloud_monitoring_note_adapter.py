@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "google-cloud-monitoring-note"
 _BASE = "https://api.googlecloudmonitoring.com/v1"
-_TOKEN_ENV = "GOOGLE_CLOUD_MONITORING_TOKEN"
+_TOKEN_ENV     = "GOOGLE_CLOUD_MONITORING_TOKEN"
+_API_DOCS_URL  = "https://developers.google.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

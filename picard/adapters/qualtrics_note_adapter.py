@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'qualtrics-note'
+_ADAPTER_NAME  = 'qualtrics-note'
+_API_DOCS_URL  = "https://api.qualtrics.com/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class QualtricsNoteAdapter(Adapter):

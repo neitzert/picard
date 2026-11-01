@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chemaxon-note"
 _BASE = "https://api.chemaxon.com/v1"
-_TOKEN_ENV = "CHEMAXON_TOKEN"
+_TOKEN_ENV     = "CHEMAXON_TOKEN"
+_API_DOCS_URL  = "https://docs.chemaxon.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

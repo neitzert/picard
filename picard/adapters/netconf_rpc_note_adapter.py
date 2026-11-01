@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netconf-rpc-note"
 _BASE = "https://api.netconfrpc.com/v1"
-_TOKEN_ENV = "NETCONF_RPC_TOKEN"
+_TOKEN_ENV     = "NETCONF_RPC_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6241"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

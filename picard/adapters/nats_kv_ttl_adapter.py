@@ -14,9 +14,13 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "nats-kv-ttl"
-_BUCKET = "PICARD_TTL"
-_TTL_SECONDS = 86400
+_NAME          = "nats-kv-ttl"
+_BUCKET        = "PICARD_TTL"
+_TTL_SECONDS   = 86400
+_API_DOCS_URL  = "https://docs.nats.io/"
+_API_VERSION   = "2.10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id(chunk: str) -> str:

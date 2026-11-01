@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hare-comment"
-_TOKEN_ENV = "HARE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "HARE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://hare.com/api/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.hare.com/v1"
 
 

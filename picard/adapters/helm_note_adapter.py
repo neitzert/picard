@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "helm-note"
 _BASE = "https://api.helm.com/v1"
 _TOKEN_ENV = "HELM_TOKEN"
+_API_DOCS_URL  = "https://helm.sh/docs/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

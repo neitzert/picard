@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_API_BASE = "https://api.pinterest.com/v5"
+_API_BASE      = "https://api.pinterest.com/v5"
+_API_DOCS_URL  = "https://developers.pinterest.com/docs/api/v5/"
+_API_VERSION   = "v5"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PinterestAdapter(Adapter):

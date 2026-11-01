@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "school-messenger-note"
 _BASE = "https://api.schoolmessenger.com/v1"
-_TOKEN_ENV = "SCHOOL_MESSENGER_TOKEN"
+_TOKEN_ENV     = "SCHOOL_MESSENGER_TOKEN"
+_API_DOCS_URL  = "https://developer.schoolmessenger.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

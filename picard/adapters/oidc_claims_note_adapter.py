@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "oidc-claims-note"
 _BASE = "https://api.oidcclaims.com/v1"
 _TOKEN_ENV = "OIDC_CLAIMS_TOKEN"
+_API_DOCS_URL  = "https://openid.net/specs/openid-connect-core-1_0.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

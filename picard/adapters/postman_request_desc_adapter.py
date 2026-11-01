@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "postman-request-desc"
 _BASE = "https://api.postmanrequestdesc.com/v1"
-_TOKEN_ENV = "POSTMAN_REQUEST_DESC_TOKEN"
+_TOKEN_ENV     = "POSTMAN_REQUEST_DESC_TOKEN"
+_API_DOCS_URL  = "https://learning.postman.com/docs/developer/postman-api/intro-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

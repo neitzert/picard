@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "curve-dental-note"
 _BASE = "https://api.curvedental.com/v1"
 _TOKEN_ENV = "CURVE_DENTAL_TOKEN"
+_API_DOCS_URL  = "https://www.curvedental.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

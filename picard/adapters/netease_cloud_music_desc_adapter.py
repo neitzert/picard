@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netease-cloud-music-desc"
 _BASE = "https://api.neteasecloudmusicdesc.com/v1"
-_TOKEN_ENV = "NETEASE_CLOUD_MUSIC_DESC_TOKEN"
+_TOKEN_ENV     = "NETEASE_CLOUD_MUSIC_DESC_TOKEN"
+_API_DOCS_URL  = "https://music.163.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

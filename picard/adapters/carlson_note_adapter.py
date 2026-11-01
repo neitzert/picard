@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "carlson-note"
 _BASE = "https://api.carlson.com/v1"
-_TOKEN_ENV = "CARLSON_TOKEN"
+_TOKEN_ENV     = "CARLSON_TOKEN"
+_API_DOCS_URL  = "https://www.carlsonsw.com/support/manuals/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

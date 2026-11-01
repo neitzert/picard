@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bnp-note"
 _BASE = "https://api.bnp.com/v1"
-_TOKEN_ENV = "BNP_TOKEN"
+_TOKEN_ENV     = "BNP_TOKEN"
+_API_DOCS_URL  = "https://developer.bnpparibas.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

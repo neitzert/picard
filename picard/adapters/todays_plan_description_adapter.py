@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "todays-plan-description"
 _BASE = "https://api.todaysplan.com/v1"
-_TOKEN_ENV = "TODAYS_PLAN_TOKEN"
+_TOKEN_ENV     = "TODAYS_PLAN_TOKEN"
+_API_DOCS_URL  = "https://todaysplan.com.au/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "base91-comment"
-_TOKEN_ENV = "BASE91_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "BASE91_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://base91.sourceforge.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.base91.com/v1"
 
 

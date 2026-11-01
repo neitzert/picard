@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jeli-description"
 _BASE = "https://api.jeli.com/v1"
-_TOKEN_ENV = "JELI_TOKEN"
+_TOKEN_ENV     = "JELI_TOKEN"
+_API_DOCS_URL  = "https://developer.pagerduty.com/docs/ZG9jOjExMDI5NTUx-jeli-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

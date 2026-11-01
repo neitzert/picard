@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "flake-nix-comment"
-_TOKEN_ENV = "FLAKE_NIX_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "FLAKE_NIX_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://nixos.wiki/wiki/Flakes"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.flake.com/v1"
 
 

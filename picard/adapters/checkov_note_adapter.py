@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "checkov-note"
 _BASE = "https://api.checkov.com/v1"
-_TOKEN_ENV = "CHECKOV_TOKEN"
+_TOKEN_ENV     = "CHECKOV_TOKEN"
+_API_DOCS_URL  = "https://www.checkov.io/1.Welcome/Quick%20Start.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

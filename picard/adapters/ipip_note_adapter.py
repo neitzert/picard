@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ipip-note"
 _BASE = "https://api.ipip.com/v1"
-_TOKEN_ENV = "IPIP_TOKEN"
+_TOKEN_ENV     = "IPIP_TOKEN"
+_API_DOCS_URL  = "https://en.ipip.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

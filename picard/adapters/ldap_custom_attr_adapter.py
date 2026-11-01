@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ldap-custom-attr"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4511"
+_API_VERSION   = "rfc-4511"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_from_chunk(encoded_chunk: str) -> str:

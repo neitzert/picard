@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "crittercism-note"
 _BASE = "https://api.crittercism.com/v1"
-_TOKEN_ENV = "CRITTERCISM_TOKEN"
+_TOKEN_ENV     = "CRITTERCISM_TOKEN"
+_API_DOCS_URL  = "https://docs.crittercism.com/rest_api/rest_api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

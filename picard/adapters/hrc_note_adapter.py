@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hrc-note"
 _BASE = "https://api.hrc.com/v1"
-_TOKEN_ENV = "HRC_TOKEN"
+_TOKEN_ENV     = "HRC_TOKEN"
+_API_DOCS_URL  = "https://www.hrc.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

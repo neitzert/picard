@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "affinity-publisher-note"
 _BASE = "https://api.affinitypublisher.com/v1"
 _TOKEN_ENV = "AFFINITY_PUBLISHER_TOKEN"
+_API_DOCS_URL  = "https://affinity.help/publisher2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

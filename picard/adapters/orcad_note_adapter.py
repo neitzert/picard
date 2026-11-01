@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "orcad-note"
 _BASE = "https://api.orcad.com/v1"
 _TOKEN_ENV = "ORCAD_TOKEN"
+_API_DOCS_URL  = "https://www.orcad.com/resources/find-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

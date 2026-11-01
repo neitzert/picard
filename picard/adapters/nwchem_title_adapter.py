@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "nwchem-title"
 _BASE = "https://api.nwchemtitle.com/v1"
 _TOKEN_ENV = "NWCHEM_TITLE_TOKEN"
+_API_DOCS_URL  = "https://nwchemgit.github.io/Home.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

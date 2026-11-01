@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cloudnine-description"
 _BASE = "https://api.cloudnine.com/v1"
 _TOKEN_ENV = "CLOUDNINE_TOKEN"
+_API_DOCS_URL  = "https://cloudninehr.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

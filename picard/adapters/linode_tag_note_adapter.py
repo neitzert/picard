@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "linode-tag-note"
 _BASE = "https://api.linodetag.com/v1"
 _TOKEN_ENV = "LINODE_TAG_TOKEN"
+_API_DOCS_URL  = "https://www.linode.com/docs/api/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

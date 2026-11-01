@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "saleor-note"
 _BASE = "https://api.saleor.com/v1"
 _TOKEN_ENV = "SALEOR_TOKEN"
+_API_DOCS_URL  = "https://docs.saleor.io/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

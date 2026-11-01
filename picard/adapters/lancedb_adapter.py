@@ -16,7 +16,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "lancedb"
-_VECTOR_DIM = 4  # minimal dummy vector
+_VECTOR_DIM    = 4  # minimal dummy vector
+_API_DOCS_URL  = "https://lancedb.github.io/lancedb/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class LanceDBAdapter(Adapter):

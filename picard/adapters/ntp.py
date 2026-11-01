@@ -48,6 +48,11 @@ def _parse_extension(data: bytes) -> tuple[int, bytes]:
     return op, payload
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5905"
+_API_VERSION   = "rfc-5905"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class NtpAdapter(Adapter):
     """Scatter chunks into NTP extension fields via a cooperating server."""
 

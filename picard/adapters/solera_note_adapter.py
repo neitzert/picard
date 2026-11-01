@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "solera-note"
 _BASE = "https://api.solera.com/v1"
-_TOKEN_ENV = "SOLERA_TOKEN"
+_TOKEN_ENV     = "SOLERA_TOKEN"
+_API_DOCS_URL  = "https://developer.solera.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

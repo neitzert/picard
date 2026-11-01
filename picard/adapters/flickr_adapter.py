@@ -23,6 +23,10 @@ import aiohttp
 
 _API_BASE = "https://www.flickr.com/services"
 _REST_URL = "https://api.flickr.com/services/rest/"
+_API_DOCS_URL  = "https://www.flickr.com/services/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _tiny_png() -> bytes:

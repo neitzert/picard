@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rdfa-description"
 _BASE = "https://api.rdfa.com/v1"
-_TOKEN_ENV = "RDFA_TOKEN"
+_TOKEN_ENV     = "RDFA_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/rdfa-core/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "psd-file-info"
 _BASE = "https://api.psdfileinfo.com/v1"
-_TOKEN_ENV = "PSD_FILE_INFO_TOKEN"
+_TOKEN_ENV     = "PSD_FILE_INFO_TOKEN"
+_API_DOCS_URL  = "https://developer.adobe.com/photoshop/photoshop-api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

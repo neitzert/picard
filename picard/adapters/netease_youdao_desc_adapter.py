@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netease-youdao-desc"
 _BASE = "https://api.neteaseyoudaodesc.com/v1"
-_TOKEN_ENV = "NETEASE_YOUDAO_DESC_TOKEN"
+_TOKEN_ENV     = "NETEASE_YOUDAO_DESC_TOKEN"
+_API_DOCS_URL  = "https://ai.youdao.com/doc.s"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

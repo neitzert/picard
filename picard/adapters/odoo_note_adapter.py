@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "odoo-note"
 _BASE = "https://api.odoo.com/v1"
-_TOKEN_ENV = "ODOO_TOKEN"
+_TOKEN_ENV     = "ODOO_TOKEN"
+_API_DOCS_URL  = "https://www.odoo.com/documentation/17.0/developer/reference/external_api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

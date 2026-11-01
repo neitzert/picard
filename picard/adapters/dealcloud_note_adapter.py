@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dealcloud-note"
 _BASE = "https://api.dealcloud.com/v1"
-_TOKEN_ENV = "DEALCLOUD_TOKEN"
+_TOKEN_ENV     = "DEALCLOUD_TOKEN"
+_API_DOCS_URL  = "https://developer.dealcloud.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

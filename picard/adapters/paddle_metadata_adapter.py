@@ -13,7 +13,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "paddle-metadata"
-_PADDLE_BASE = "https://api.paddle.com"
+_PADDLE_BASE   = "https://api.paddle.com"
+_API_DOCS_URL  = "https://developer.paddle.com/api-reference/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PaddleMetadataAdapter(Adapter):

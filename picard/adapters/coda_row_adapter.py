@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "coda-row"
 _BASE = "https://coda.io/apis/v1"
+_API_DOCS_URL  = "https://coda.io/developers/apis/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

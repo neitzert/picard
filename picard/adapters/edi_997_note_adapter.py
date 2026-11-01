@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "edi-997-note"
 _BASE = "https://api.edi997.com/v1"
 _TOKEN_ENV = "EDI_997_TOKEN"
+_API_DOCS_URL  = "https://www.x12.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

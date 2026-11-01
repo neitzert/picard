@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shacl-note"
 _BASE = "https://api.shacl.com/v1"
-_TOKEN_ENV = "SHACL_TOKEN"
+_TOKEN_ENV     = "SHACL_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/shacl/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

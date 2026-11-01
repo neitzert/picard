@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "nwb-description"
+_NAME          = "nwb-description"
+_API_DOCS_URL  = "https://nwb-schema.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _chunk_fid(encoded_chunk: str) -> str:

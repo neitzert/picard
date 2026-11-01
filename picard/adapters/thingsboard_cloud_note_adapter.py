@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "thingsboard-cloud-note"
 _BASE = "https://api.thingsboardcloud.com/v1"
 _TOKEN_ENV = "THINGSBOARD_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://thingsboard.io/docs/reference/rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

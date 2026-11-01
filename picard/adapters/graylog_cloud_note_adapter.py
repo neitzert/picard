@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "graylog-cloud-note"
 _BASE = "https://api.graylogcloud.com/v1"
 _TOKEN_ENV = "GRAYLOG_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://docs.graylog.org/docs/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

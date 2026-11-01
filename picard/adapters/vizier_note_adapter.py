@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vizier-note"
 _BASE = "https://api.vizier.com/v1"
-_TOKEN_ENV = "VIZIER_TOKEN"
+_TOKEN_ENV     = "VIZIER_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/vertex-ai/docs/reference/rest/v1/projects.locations.studies"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

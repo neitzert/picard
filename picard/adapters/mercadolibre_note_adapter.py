@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mercadolibre-note"
 _BASE = "https://api.mercadolibre.com/v1"
-_TOKEN_ENV = "MERCADOLIBRE_TOKEN"
+_TOKEN_ENV     = "MERCADOLIBRE_TOKEN"
+_API_DOCS_URL  = "https://developers.mercadolibre.com.ar/en_us/api-docs-landing-page"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pacer-note"
 _BASE = "https://api.pacer.com/v1"
 _TOKEN_ENV = "PACER_TOKEN"
+_API_DOCS_URL  = "https://pacer.uscourts.gov/help/pacer/pacer-application-programming-interface-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

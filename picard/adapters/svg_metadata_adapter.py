@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "svg_metadata"
+_API_DOCS_URL  = "https://www.w3.org/TR/SVG2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _SVG_NS = "http://www.w3.org/2000/svg"
 _PICARD_NS = "https://picard.storage/ns"

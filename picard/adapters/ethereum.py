@@ -15,6 +15,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://ethereum.org/en/developers/docs/apis/json-rpc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class EthereumAdapter(Adapter):
     """Scatter chunks into Ethereum contract storage via JSON-RPC."""

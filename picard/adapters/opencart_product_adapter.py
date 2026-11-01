@@ -8,7 +8,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "opencart-product"
+_ADAPTER_NAME  = "opencart-product"
+_API_DOCS_URL  = "https://docs.opencart.com/en-gb/system/users/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class OpenCartProductAdapter(Adapter):

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "coindcx-note"
 _BASE = "https://api.coindcx.com/v1"
-_TOKEN_ENV = "COINDCX_TOKEN"
+_TOKEN_ENV     = "COINDCX_TOKEN"
+_API_DOCS_URL  = "https://docs.coindcx.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

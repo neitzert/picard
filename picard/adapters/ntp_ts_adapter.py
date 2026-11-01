@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ntp_ts"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5905"
+_API_VERSION   = "rfc-5905"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # NTP packet: 48 bytes minimum
 # LI=0, VN=4, Mode=3 (client): first byte = 0x23

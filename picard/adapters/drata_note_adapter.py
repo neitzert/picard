@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "drata-note"
 _BASE = "https://api.drata.com/v1"
-_TOKEN_ENV = "DRATA_TOKEN"
+_TOKEN_ENV     = "DRATA_TOKEN"
+_API_DOCS_URL  = "https://developer.drata.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

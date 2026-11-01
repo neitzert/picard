@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zotero-abstract"
 _BASE = "https://api.zoteroabstract.com/v1"
-_TOKEN_ENV = "ZOTERO_ABSTRACT_TOKEN"
+_TOKEN_ENV     = "ZOTERO_ABSTRACT_TOKEN"
+_API_DOCS_URL  = "https://www.zotero.org/support/dev/web_api/v3/start"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

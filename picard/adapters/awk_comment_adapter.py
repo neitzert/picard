@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "awk-comment"
-_TOKEN_ENV = "AWK_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "AWK_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/awk.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.awk.com/v1"
 
 

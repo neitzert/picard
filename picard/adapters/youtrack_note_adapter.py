@@ -6,7 +6,11 @@ import json
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_ADAPTER_NAME = "youtrack-note"
+_ADAPTER_NAME  = "youtrack-note"
+_API_DOCS_URL  = "https://www.jetbrains.com/help/youtrack/devportal/youtrack-rest-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

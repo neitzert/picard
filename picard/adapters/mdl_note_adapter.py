@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mdl-note"
 _BASE = "https://api.mdl.com/v1"
-_TOKEN_ENV = "MDL_TOKEN"
+_TOKEN_ENV     = "MDL_TOKEN"
+_API_DOCS_URL  = "https://api.mdl.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "veeam-note"
 _BASE = "https://api.veeam.com/v1"
-_TOKEN_ENV = "VEEAM_TOKEN"
+_TOKEN_ENV     = "VEEAM_TOKEN"
+_API_DOCS_URL  = "https://helpcenter.veeam.com/docs/backup/vbr_rest/overview.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

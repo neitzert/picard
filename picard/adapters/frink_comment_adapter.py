@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "frink-comment"
-_TOKEN_ENV = "FRINK_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "FRINK_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://frinklang.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.frink.com/v1"
 
 

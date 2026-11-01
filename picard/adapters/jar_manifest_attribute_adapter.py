@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jar-manifest-attribute"
 _BASE = "https://api.jarmanifestattribute.com/v1"
-_TOKEN_ENV = "JAR_MANIFEST_ATTRIBUTE_TOKEN"
+_TOKEN_ENV     = "JAR_MANIFEST_ATTRIBUTE_TOKEN"
+_API_DOCS_URL  = "https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shopify-collection-desc"
 _BASE = "https://api.shopifycollectiondesc.com/v1"
-_TOKEN_ENV = "SHOPIFY_COLLECTION_DESC_TOKEN"
+_TOKEN_ENV     = "SHOPIFY_COLLECTION_DESC_TOKEN"
+_API_DOCS_URL  = "https://shopify.dev/docs/api/admin-rest"
+_API_VERSION   = "2024-10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

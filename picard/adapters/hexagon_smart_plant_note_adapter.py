@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hexagon-smart-plant-note"
 _BASE = "https://api.hexagonsmartplant.com/v1"
 _TOKEN_ENV = "HEXAGON_SMART_PLANT_TOKEN"
+_API_DOCS_URL  = "https://hexagon.com/products"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

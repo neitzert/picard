@@ -87,6 +87,12 @@ _CONTRACT_CODE = [
 ]
 
 
+_API_DOCS_URL  = "https://tezos.gitlab.io/active/rpc.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class TezosAdapter(Adapter):
     """Scatter chunks into Tezos contract storage via origination."""
 

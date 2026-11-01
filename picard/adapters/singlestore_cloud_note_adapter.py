@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "singlestore-cloud-note"
 _BASE = "https://api.singlestorecloud.com/v1"
-_TOKEN_ENV = "SINGLESTORE_CLOUD_TOKEN"
+_TOKEN_ENV     = "SINGLESTORE_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://docs.singlestore.com/cloud/reference/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

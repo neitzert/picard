@@ -14,7 +14,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "spotify-playlist"
-_BASE_URL = "https://api.spotify.com/v1"
+_BASE_URL      = "https://api.spotify.com/v1"
+_API_DOCS_URL  = "https://developer.spotify.com/documentation/web-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'teamcity-build'
-_API_BASE = 'https://teamcity.example.com'
+_API_BASE      = 'https://teamcity.example.com'
+_API_DOCS_URL  = "https://www.jetbrains.com/help/teamcity/rest/teamcity-rest-api-documentation.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class TeamCityBuildAdapter(Adapter):

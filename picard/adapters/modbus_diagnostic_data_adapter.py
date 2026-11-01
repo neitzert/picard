@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "modbus-diagnostic-data"
 _BASE = "https://api.modbusdiagnosticdata.com/v1"
 _TOKEN_ENV = "MODBUS_DIAGNOSTIC_DATA_TOKEN"
+_API_DOCS_URL  = "https://modbus.org/specs.php"
+_API_VERSION   = "1.1b3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

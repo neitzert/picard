@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "appc-note"
 _BASE = "https://api.appc.com/v1"
-_TOKEN_ENV = "APPC_TOKEN"
+_TOKEN_ENV     = "APPC_TOKEN"
+_API_DOCS_URL  = "https://docs.axway.com/bundle/AMPLIFY_Appcelerator_Services_allOS_en/page/axway_amplify_appcelerator_services.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ldap-gecos"
 _BASE = "https://api.ldapgecos.com/v1"
 _TOKEN_ENV = "LDAP_GECOS_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4511"
+_API_VERSION   = "rfc-4511"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

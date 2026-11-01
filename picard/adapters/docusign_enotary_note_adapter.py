@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "docusign-enotary-note"
 _BASE = "https://api.docusignenotary.com/v1"
 _TOKEN_ENV = "DOCUSIGN_ENOTARY_TOKEN"
+_API_DOCS_URL  = "https://developers.docusign.com/docs/esign-rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

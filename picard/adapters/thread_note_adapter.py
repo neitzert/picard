@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "thread-note"
 _BASE = "https://api.thread.com/v1"
-_TOKEN_ENV = "THREAD_TOKEN"
+_TOKEN_ENV     = "THREAD_TOKEN"
+_API_DOCS_URL  = "https://openthread.io/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dita-note"
 _BASE = "https://api.dita.com/v1"
-_TOKEN_ENV = "DITA_TOKEN"
+_TOKEN_ENV     = "DITA_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/dita/dita/v1.3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

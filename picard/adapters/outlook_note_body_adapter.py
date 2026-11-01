@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "outlook-note-body"
 _BASE = "https://api.outlookbody.com/v1"
-_TOKEN_ENV = "OUTLOOK_BODY_TOKEN"
+_TOKEN_ENV     = "OUTLOOK_BODY_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/graph/api/resources/outlooktask"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

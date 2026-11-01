@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iso3166-note"
 _BASE = "https://api.iso3166.com/v1"
 _TOKEN_ENV = "ISO3166_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/iso-3166-country-codes.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

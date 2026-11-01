@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "acm-abstract"
 _BASE = "https://api.acmabstract.com/v1"
-_TOKEN_ENV = "ACM_ABSTRACT_TOKEN"
+_TOKEN_ENV     = "ACM_ABSTRACT_TOKEN"
+_API_DOCS_URL  = "https://dl.acm.org/developers"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

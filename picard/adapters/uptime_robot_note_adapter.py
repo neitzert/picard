@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "uptime-robot-note"
 _BASE = "https://api.uptimerobot.com/v1"
-_TOKEN_ENV = "UPTIME_ROBOT_TOKEN"
+_TOKEN_ENV     = "UPTIME_ROBOT_TOKEN"
+_API_DOCS_URL  = "https://uptimerobot.com/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

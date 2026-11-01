@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dynatrace-rum-note"
 _BASE = "https://api.dynatracerum.com/v1"
-_TOKEN_ENV = "DYNATRACE_RUM_TOKEN"
+_TOKEN_ENV     = "DYNATRACE_RUM_TOKEN"
+_API_DOCS_URL  = "https://docs.dynatrace.com/docs/dynatrace-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

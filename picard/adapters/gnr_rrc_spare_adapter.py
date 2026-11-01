@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "5gnr-rrc-spare"
+_NAME          = "5gnr-rrc-spare"
+_API_DOCS_URL  = "https://www.3gpp.org/ftp/Specs/archive/38_series/38.331/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class FiveGNrRrcSpareAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

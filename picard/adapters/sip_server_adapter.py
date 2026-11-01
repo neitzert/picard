@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sip-server"
 _BASE = "https://api.sipserver.com/v1"
-_TOKEN_ENV = "SIP_SERVER_TOKEN"
+_TOKEN_ENV     = "SIP_SERVER_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3261"
+_API_VERSION   = "rfc-3261"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

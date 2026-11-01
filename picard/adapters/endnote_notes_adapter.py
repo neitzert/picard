@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "endnote-notes"
 _BASE = "https://api.endnotes.com/v1"
-_TOKEN_ENV = "ENDNOTES_TOKEN"
+_TOKEN_ENV     = "ENDNOTES_TOKEN"
+_API_DOCS_URL  = "https://developer.clarivate.com/apis/endnote"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

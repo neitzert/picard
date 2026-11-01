@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "docx-revision-comment"
-_TOKEN_ENV = "DOCX_REVISION_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "DOCX_REVISION_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.docx.com/v1"
 
 

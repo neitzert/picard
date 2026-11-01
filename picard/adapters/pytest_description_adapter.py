@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pytest-description"
 _BASE = "https://api.pytest.com/v1"
-_TOKEN_ENV = "PYTEST_TOKEN"
+_TOKEN_ENV     = "PYTEST_TOKEN"
+_API_DOCS_URL  = "https://docs.pytest.org/en/stable/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

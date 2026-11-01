@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zeek-notice-note"
 _BASE = "https://api.zeeknotice.com/v1"
 _TOKEN_ENV = "ZEEK_NOTICE_TOKEN"
+_API_DOCS_URL  = "https://docs.zeek.org/en/master/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rrdtool-comment"
-_TOKEN_ENV = "RRDTOOL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "RRDTOOL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://oss.oetiker.ch/rrdtool/doc/rrdtool.en.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.rrdtool.com/v1"
 
 

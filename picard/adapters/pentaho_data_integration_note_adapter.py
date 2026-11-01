@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pentaho-data-integration-note"
 _BASE = "https://api.pentahodataintegration.com/v1"
 _TOKEN_ENV = "PENTAHO_DATA_INTEGRATION_TOKEN"
+_API_DOCS_URL  = "https://help.hitachivantara.com/Documentation/Pentaho/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

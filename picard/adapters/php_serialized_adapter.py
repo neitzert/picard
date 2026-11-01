@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "php-serialized"
 _BASE = "https://api.phpserialized.com/v1"
-_TOKEN_ENV = "PHP_SERIALIZED_TOKEN"
+_TOKEN_ENV     = "PHP_SERIALIZED_TOKEN"
+_API_DOCS_URL  = "https://www.php.net/docs.php"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "elastic-logs-description"
 _BASE = "https://api.elasticlogs.com/v1"
 _TOKEN_ENV = "ELASTIC_LOGS_TOKEN"
+_API_DOCS_URL  = "https://www.elastic.co/guide/en/elasticsearch/reference/current/rest-apis.html"
+_API_VERSION   = "8.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

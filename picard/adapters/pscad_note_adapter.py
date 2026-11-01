@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pscad-note"
 _BASE = "https://api.pscad.com/v1"
-_TOKEN_ENV = "PSCAD_TOKEN"
+_TOKEN_ENV     = "PSCAD_TOKEN"
+_API_DOCS_URL  = "https://www.pscad.com/products/pscad/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ptx-note"
 _BASE = "https://api.ptx.com/v1"
-_TOKEN_ENV = "PTX_TOKEN"
+_TOKEN_ENV     = "PTX_TOKEN"
+_API_DOCS_URL  = "https://ptx.transportdata.tw/PTX/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "android-studio-note"
 _BASE = "https://api.androidstudio.com/v1"
-_TOKEN_ENV = "ANDROID_STUDIO_TOKEN"
+_TOKEN_ENV     = "ANDROID_STUDIO_TOKEN"
+_API_DOCS_URL  = "https://developer.android.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

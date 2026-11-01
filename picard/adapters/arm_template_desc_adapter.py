@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "arm-template-desc"
 _BASE = "https://api.armtemplatedesc.com/v1"
 _TOKEN_ENV = "ARM_TEMPLATE_DESC_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

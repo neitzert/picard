@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chatra-note"
 _BASE = "https://api.chatra.com/v1"
-_TOKEN_ENV = "CHATRA_TOKEN"
+_TOKEN_ENV     = "CHATRA_TOKEN"
+_API_DOCS_URL  = "https://app.chatra.io/api/v1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

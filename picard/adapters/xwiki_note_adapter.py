@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "xwiki-note"
 _BASE = "https://api.xwiki.com/v1"
 _TOKEN_ENV = "XWIKI_TOKEN"
+_API_DOCS_URL  = "https://www.xwiki.org/xwiki/bin/view/Documentation/UserGuide/Features/XWikiRESTfulAPI"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

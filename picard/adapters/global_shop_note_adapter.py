@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "global-shop-note"
 _BASE = "https://api.globalshop.com/v1"
 _TOKEN_ENV = "GLOBAL_SHOP_TOKEN"
+_API_DOCS_URL  = "https://www.globalshopsolutions.com/support/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

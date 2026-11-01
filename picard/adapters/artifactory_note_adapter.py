@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "artifactory-note"
 _BASE = "https://api.artifactory.com/v1"
-_TOKEN_ENV = "ARTIFACTORY_TOKEN"
+_TOKEN_ENV     = "ARTIFACTORY_TOKEN"
+_API_DOCS_URL  = "https://jfrog.com/help/r/jfrog-rest-apis"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

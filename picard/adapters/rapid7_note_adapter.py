@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rapid7-note"
 _BASE = "https://api.rapid7.com/v1"
-_TOKEN_ENV = "RAPID7_TOKEN"
+_TOKEN_ENV     = "RAPID7_TOKEN"
+_API_DOCS_URL  = "https://docs.rapid7.com/insight/api-overview/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mqtt5-user-property"
+_API_DOCS_URL  = "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+_API_VERSION   = "5.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _USER_PROP_KEY = "picard-chunk"
 
 

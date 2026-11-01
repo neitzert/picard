@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "total-management-note"
 _BASE = "https://api.totalmanagement.com/v1"
 _TOKEN_ENV = "TOTAL_MANAGEMENT_TOKEN"
+_API_DOCS_URL  = "https://api.totalmanagement.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

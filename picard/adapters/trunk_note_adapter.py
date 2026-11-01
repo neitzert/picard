@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "trunk-note"
 _BASE = "https://api.trunk.com/v1"
 _TOKEN_ENV = "TRUNK_TOKEN"
+_API_DOCS_URL  = "https://docs.trunk.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

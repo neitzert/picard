@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "solidworks-comment"
-_TOKEN_ENV = "SOLIDWORKS_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SOLIDWORKS_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://help.solidworks.com/2023/English/api/sldworksapiprogguide/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.solidworks.com/v1"
 
 

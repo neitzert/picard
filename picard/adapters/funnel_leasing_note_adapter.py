@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "funnel-leasing-note"
 _BASE = "https://api.funnelleasing.com/v1"
-_TOKEN_ENV = "FUNNEL_LEASING_TOKEN"
+_TOKEN_ENV     = "FUNNEL_LEASING_TOKEN"
+_API_DOCS_URL  = "https://developer.funnelleasing.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

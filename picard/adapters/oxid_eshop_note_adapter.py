@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "oxid-eshop-note"
 _BASE = "https://api.oxideshop.com/v1"
-_TOKEN_ENV = "OXID_ESHOP_TOKEN"
+_TOKEN_ENV     = "OXID_ESHOP_TOKEN"
+_API_DOCS_URL  = "https://docs.oxid-esales.com/developer/en/6.5/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

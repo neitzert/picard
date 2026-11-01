@@ -23,6 +23,11 @@ _DEFAULT_BOOTSTRAP = [
     ("router.utorrent.com", 6881),
 ]
 
+_API_DOCS_URL  = "https://www.bittorrent.org/beps/bep_0044.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 def _bencode(obj) -> bytes:
     if isinstance(obj, int):

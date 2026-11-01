@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "json-log-message"
 _BASE = "https://api.jsonlogmessage.com/v1"
 _TOKEN_ENV = "JSON_LOG_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8259"
+_API_VERSION   = "rfc-8259"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

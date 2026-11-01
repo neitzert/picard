@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "r-comment"
 _TOKEN_ENV = "R_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://cran.r-project.org/doc/manuals/R-lang.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.r.com/v1"
 
 

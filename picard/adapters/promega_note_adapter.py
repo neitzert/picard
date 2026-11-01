@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "promega-note"
 _BASE = "https://api.promega.com/v1"
-_TOKEN_ENV = "PROMEGA_TOKEN"
+_TOKEN_ENV     = "PROMEGA_TOKEN"
+_API_DOCS_URL  = "https://www.promega.com/resources/tools/online-tools/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

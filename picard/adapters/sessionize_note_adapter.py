@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sessionize-note"
 _BASE = "https://api.sessionize.com/v1"
 _TOKEN_ENV = "SESSIONIZE_TOKEN"
+_API_DOCS_URL  = "https://sessionize.com/api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

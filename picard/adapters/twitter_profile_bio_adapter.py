@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "twitter-profile-bio"
 _BASE = "https://api.twitterprofilebio.com/v1"
 _TOKEN_ENV = "TWITTER_PROFILE_BIO_TOKEN"
+_API_DOCS_URL  = "https://developer.x.com/en/docs/x-api"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

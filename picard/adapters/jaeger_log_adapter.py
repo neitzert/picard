@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "jaeger_log"
+_API_DOCS_URL  = "https://www.jaegertracing.io/docs/latest/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _OTLP_URL = "http://127.0.0.1:4318/v1/traces"
 _QUERY_URL = "http://127.0.0.1:16686"
 _SVC = "picard-log"

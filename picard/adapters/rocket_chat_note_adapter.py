@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rocket-chat-note"
 _BASE = "https://api.rocketchat.com/v1"
-_TOKEN_ENV = "ROCKET_CHAT_TOKEN"
+_TOKEN_ENV     = "ROCKET_CHAT_TOKEN"
+_API_DOCS_URL  = "https://developer.rocket.chat/reference/api/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

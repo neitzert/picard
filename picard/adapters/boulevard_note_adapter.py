@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "boulevard-note"
 _BASE = "https://api.boulevard.com/v1"
 _TOKEN_ENV = "BOULEVARD_TOKEN"
+_API_DOCS_URL  = "https://developers.joinblvd.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

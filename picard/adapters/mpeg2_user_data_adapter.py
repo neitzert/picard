@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mpeg2-user-data"
 _BASE = "https://api.mpeg2userdata.com/v1"
-_TOKEN_ENV = "MPEG2_USER_DATA_TOKEN"
+_TOKEN_ENV     = "MPEG2_USER_DATA_TOKEN"
+_API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.222.0/en"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "conservice-note"
 _BASE = "https://api.conservice.com/v1"
-_TOKEN_ENV = "CONSERVICE_TOKEN"
+_TOKEN_ENV     = "CONSERVICE_TOKEN"
+_API_DOCS_URL  = "https://api.conservice.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

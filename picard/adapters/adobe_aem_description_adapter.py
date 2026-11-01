@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "adobe-aem-description"
 _BASE = "https://api.adobeaem.com/v1"
 _TOKEN_ENV = "ADOBE_AEM_TOKEN"
+_API_DOCS_URL  = "https://developer.adobe.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -20,6 +20,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://core.telegram.org/bots/api"
+_API_VERSION   = "7.10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
+
 class TelegramAdapter(Adapter):
     """Scatter chunks into Telegram messages via the Bot API."""
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "worldpay-note"
 _BASE = "https://api.worldpay.com/v1"
-_TOKEN_ENV = "WORLDPAY_TOKEN"
+_TOKEN_ENV     = "WORLDPAY_TOKEN"
+_API_DOCS_URL  = "https://developer.worldpay.com/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

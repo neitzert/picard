@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "braille-unicode"
 _BASE = "https://api.brailleunicode.com/v1"
-_TOKEN_ENV = "BRAILLE_UNICODE_TOKEN"
+_TOKEN_ENV     = "BRAILLE_UNICODE_TOKEN"
+_API_DOCS_URL  = "https://www.unicode.org/charts/PDF/U2800.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cups-printer-desc"
 _BASE = "https://api.cupsprinterdesc.com/v1"
 _TOKEN_ENV = "CUPS_PRINTER_DESC_TOKEN"
+_API_DOCS_URL  = "https://www.cups.org/documentation.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

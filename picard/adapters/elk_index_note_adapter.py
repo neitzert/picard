@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "elk-index-note"
 _BASE = "https://api.elkindex.com/v1"
-_TOKEN_ENV = "ELK_INDEX_TOKEN"
+_TOKEN_ENV     = "ELK_INDEX_TOKEN"
+_API_DOCS_URL  = "https://www.elastic.co/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

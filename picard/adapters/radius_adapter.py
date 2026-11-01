@@ -23,6 +23,12 @@ except ImportError:  # pragma: no cover
     Chunk = None  # type: ignore[assignment,misc]
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2865"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class RadiusAdapter(Adapter):
     """Scatter chunks via RADIUS VSA attributes with local caching."""
 

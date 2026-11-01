@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "proagrica-note"
 _BASE = "https://api.proagrica.com/v1"
-_TOKEN_ENV = "PROAGRICA_TOKEN"
+_TOKEN_ENV     = "PROAGRICA_TOKEN"
+_API_DOCS_URL  = "https://developer.proagrica.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

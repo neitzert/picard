@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "phpkb-note"
 _BASE = "https://api.phpkb.com/v1"
-_TOKEN_ENV = "PHPKB_TOKEN"
+_TOKEN_ENV     = "PHPKB_TOKEN"
+_API_DOCS_URL  = "https://www.phpkb.com/kb/category/api-documentation-10.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

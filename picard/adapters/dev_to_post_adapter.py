@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "devto-post"
 _API_BASE = "https://dev.to/api"
+_API_DOCS_URL  = "https://developers.forem.com/api/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class DevToPostAdapter(Adapter):

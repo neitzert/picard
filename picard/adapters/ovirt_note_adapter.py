@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ovirt-note"
 _BASE = "https://api.ovirt.com/v1"
-_TOKEN_ENV = "OVIRT_TOKEN"
+_TOKEN_ENV     = "OVIRT_TOKEN"
+_API_DOCS_URL  = "https://ovirt.github.io/ovirt-engine-api-model/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

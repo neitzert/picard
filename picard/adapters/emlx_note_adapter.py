@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "emlx-note"
 _BASE = "https://api.emlx.com/v1"
-_TOKEN_ENV = "EMLX_TOKEN"
+_TOKEN_ENV     = "EMLX_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/NetworkingOverview/Introduction/Introduction.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

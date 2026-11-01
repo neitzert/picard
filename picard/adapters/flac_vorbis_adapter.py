@@ -15,8 +15,12 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "flac-vorbis"
-_TAG_KEY = "PICARD"
+_NAME          = "flac-vorbis"
+_TAG_KEY       = "PICARD"
+_API_DOCS_URL  = "https://xiph.org/flac/format.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Minimal valid FLAC file: fLaC magic + STREAMINFO block (type 0, last=1, length=34)
 # STREAMINFO layout (34 bytes): min_bs(2) + max_bs(2) + min_fs(3) + max_fs(3)

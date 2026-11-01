@@ -16,7 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API = "https://api.render.com/v1"
-_NAME = "render-env"
+_NAME          = "render-env"
+_API_DOCS_URL  = "https://api-docs.render.com/reference/introduction"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id(encoded: str) -> str:

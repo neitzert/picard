@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "neustar-note"
 _BASE = "https://api.neustar.com/v1"
-_TOKEN_ENV = "NEUSTAR_TOKEN"
+_TOKEN_ENV     = "NEUSTAR_TOKEN"
+_API_DOCS_URL  = "https://docs.neustar.biz/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

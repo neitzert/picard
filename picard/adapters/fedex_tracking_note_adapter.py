@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fedex-tracking-note"
 _BASE = "https://api.fedextracking.com/v1"
-_TOKEN_ENV = "FEDEX_TRACKING_TOKEN"
+_TOKEN_ENV     = "FEDEX_TRACKING_TOKEN"
+_API_DOCS_URL  = "https://developer.fedex.com/api/en-us/home.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

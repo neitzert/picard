@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "outsystems-note"
 _BASE = "https://api.outsystems.com/v1"
-_TOKEN_ENV = "OUTSYSTEMS_TOKEN"
+_TOKEN_ENV     = "OUTSYSTEMS_TOKEN"
+_API_DOCS_URL  = "https://success.outsystems.com/Documentation/11/Reference/REST_APIs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

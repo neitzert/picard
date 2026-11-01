@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "jira-issue-note"
 _BASE = "https://api.jiraissue.com/v1"
 _TOKEN_ENV = "JIRA_ISSUE_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

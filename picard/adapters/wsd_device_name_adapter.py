@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wsd-device-name"
 _BASE = "https://api.wsddevicename.com/v1"
-_TOKEN_ENV = "WSD_DEVICE_NAME_TOKEN"
+_TOKEN_ENV     = "WSD_DEVICE_NAME_TOKEN"
+_API_DOCS_URL  = "https://specs.xmlsoap.org/ws/2006/02/devprof/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

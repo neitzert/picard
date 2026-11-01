@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "fossil-event-comment"
-_TOKEN_ENV = "FOSSIL_EVENT_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "FOSSIL_EVENT_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.fossil-scm.org/home/doc/trunk/www/json-api.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fossil.com/v1"
 
 

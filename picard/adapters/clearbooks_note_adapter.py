@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "clearbooks-note"
 _BASE = "https://api.clearbooks.com/v1"
-_TOKEN_ENV = "CLEARBOOKS_TOKEN"
+_TOKEN_ENV     = "CLEARBOOKS_TOKEN"
+_API_DOCS_URL  = "https://www.clearbooks.co.uk/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

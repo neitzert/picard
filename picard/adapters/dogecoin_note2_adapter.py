@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dogecoin-note2"
 _BASE = "https://api.dogecoin2.com/v1"
 _TOKEN_ENV = "DOGECOIN2_TOKEN"
+_API_DOCS_URL  = "https://github.com/dogecoin/dogecoin/blob/master/doc/JSON-RPC-interface.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

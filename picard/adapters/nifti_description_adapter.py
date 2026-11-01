@@ -15,7 +15,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nifti-description"
 _NIFTI1_MAGIC = b"n+1\x00"
-_HEADER_SIZE = 348
+_HEADER_SIZE   = 348
+_API_DOCS_URL  = "https://nifti.nimh.nih.gov/nifti1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _chunk_fid(encoded_chunk: str) -> str:

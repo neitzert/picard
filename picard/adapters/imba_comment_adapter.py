@@ -10,8 +10,12 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "imba-comment"
-_TOKEN_ENV = "IMBA_COMMENT_API_TOKEN"
-_BASE_DEFAULT = "https://api.imba.com/v1"
+_TOKEN_ENV     = "IMBA_COMMENT_API_TOKEN"
+_BASE_DEFAULT  = "https://api.imba.com/v1"
+_API_DOCS_URL  = "https://imba.io/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class ImbaCommentAdapter(Adapter):

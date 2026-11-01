@@ -13,6 +13,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
+_API_DOCS_URL  = "https://developer.wordpress.org/rest-api/reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
+
 
 class WordPressAdapter(Adapter):
     """Scatter chunks into WordPress draft posts via API or Playwright."""

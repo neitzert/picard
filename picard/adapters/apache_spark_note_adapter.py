@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "apache-spark-note"
 _BASE = "https://api.apachespark.com/v1"
 _TOKEN_ENV = "APACHE_SPARK_TOKEN"
+_API_DOCS_URL  = "https://httpd.apache.org/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

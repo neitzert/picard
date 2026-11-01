@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "iec60601-note"
 _BASE = "https://api.iec60601.com/v1"
-_TOKEN_ENV = "IEC60601_TOKEN"
+_TOKEN_ENV     = "IEC60601_TOKEN"
+_API_DOCS_URL  = "https://www.iec.ch/homepage"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

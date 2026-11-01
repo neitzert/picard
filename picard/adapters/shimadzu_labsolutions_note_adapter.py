@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "shimadzu-labsolutions-note"
 _BASE = "https://api.shimadzulabsolutions.com/v1"
 _TOKEN_ENV = "SHIMADZU_LABSOLUTIONS_TOKEN"
+_API_DOCS_URL  = "https://www.shimadzu.com/an/products/lab-software/labsolutions/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

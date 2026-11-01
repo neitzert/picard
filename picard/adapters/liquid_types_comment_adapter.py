@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "liquid-types-comment"
-_TOKEN_ENV = "LIQUID_TYPES_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "LIQUID_TYPES_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://developers.liquid.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.liquid.com/v1"
 
 

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "fabric-comment-adapter"
-_TOKEN_ENV = "FABRIC_COMMENT_ADAPTER_API_TOKEN"
+_TOKEN_ENV     = "FABRIC_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/fabric/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fabric.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "loggly-note"
 _BASE = "https://api.loggly.com/v1"
-_TOKEN_ENV = "LOGGLY_TOKEN"
+_TOKEN_ENV     = "LOGGLY_TOKEN"
+_API_DOCS_URL  = "https://documentation.solarwinds.com/en/success_center/loggly/content/api.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

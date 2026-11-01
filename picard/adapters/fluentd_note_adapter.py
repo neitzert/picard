@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fluentd-note"
 _BASE = "https://api.fluentd.com/v1"
 _TOKEN_ENV = "FLUENTD_TOKEN"
+_API_DOCS_URL  = "https://docs.fluentd.org/monitoring-fluentd/monitoring-rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

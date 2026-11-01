@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "craftybase-note"
 _BASE = "https://api.craftybase.com/v1"
 _TOKEN_ENV = "CRAFTYBASE_TOKEN"
+_API_DOCS_URL  = "https://developer.craftybase.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

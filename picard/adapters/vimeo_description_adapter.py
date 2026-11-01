@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "vimeo-description"
 _API_BASE = "https://api.vimeo.com"
+_API_DOCS_URL  = "https://developer.vimeo.com/api/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class VimeoDescriptionAdapter(Adapter):

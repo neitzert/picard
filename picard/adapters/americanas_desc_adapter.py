@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "americanas-desc"
 _BASE = "https://api.americanasdesc.com/v1"
 _TOKEN_ENV = "AMERICANAS_DESC_TOKEN"
+_API_DOCS_URL  = "https://desenvolvedores.americanas.com.br/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

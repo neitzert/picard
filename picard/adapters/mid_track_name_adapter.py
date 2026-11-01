@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mid-track-name"
 _BASE = "https://api.midtrackname.com/v1"
-_TOKEN_ENV = "MID_TRACK_NAME_TOKEN"
+_TOKEN_ENV     = "MID_TRACK_NAME_TOKEN"
+_API_DOCS_URL  = "https://midi.org/midi-1-0-detailed-specification"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

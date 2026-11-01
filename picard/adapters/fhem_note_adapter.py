@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fhem-note"
 _BASE = "https://api.fhem.com/v1"
-_TOKEN_ENV = "FHEM_TOKEN"
+_TOKEN_ENV     = "FHEM_TOKEN"
+_API_DOCS_URL  = "https://wiki.fhem.de/wiki/HTTPAPIREST"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

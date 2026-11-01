@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "skos-note"
 _BASE = "https://api.skos.com/v1"
-_TOKEN_ENV = "SKOS_TOKEN"
+_TOKEN_ENV     = "SKOS_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/skos-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

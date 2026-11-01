@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lastpass-enterprise-note"
 _BASE = "https://api.lastpassenterprise.com/v1"
-_TOKEN_ENV = "LASTPASS_ENTERPRISE_TOKEN"
+_TOKEN_ENV     = "LASTPASS_ENTERPRISE_TOKEN"
+_API_DOCS_URL  = "https://support.lastpass.com/s/article/LastPass-API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

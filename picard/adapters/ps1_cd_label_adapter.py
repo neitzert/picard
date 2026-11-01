@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ps1-cd-label"
 _BASE = "https://api.ps1cdlabel.com/v1"
-_TOKEN_ENV = "PS1_CD_LABEL_TOKEN"
+_TOKEN_ENV     = "PS1_CD_LABEL_TOKEN"
+_API_DOCS_URL  = "https://www.psdevwiki.com/ps1/CD_Header"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "myob-note"
 _BASE = "https://api.myob.com/v1"
-_TOKEN_ENV = "MYOB_TOKEN"
+_TOKEN_ENV     = "MYOB_TOKEN"
+_API_DOCS_URL  = "https://developer.myob.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

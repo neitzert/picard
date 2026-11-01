@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "devcycle-note"
 _BASE = "https://api.devcycle.com/v1"
-_TOKEN_ENV = "DEVCYCLE_TOKEN"
+_TOKEN_ENV     = "DEVCYCLE_TOKEN"
+_API_DOCS_URL  = "https://docs.devcycle.com/bucketing-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -8,7 +8,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "eprints-abstract"
+_ADAPTER_NAME  = "eprints-abstract"
+_API_DOCS_URL  = "https://wiki.eprints.org/w/EPrints_REST_API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class EprintsAbstractAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "datto-rmm-note"
 _BASE = "https://api.dattormm.com/v1"
 _TOKEN_ENV = "DATTO_RMM_TOKEN"
+_API_DOCS_URL  = "https://rmm.datto.com/help/en/Content/2RESTAPI/RESTAPIoverview.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

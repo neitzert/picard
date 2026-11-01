@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tsv-note"
 _BASE = "https://api.tsv.com/v1"
-_TOKEN_ENV = "TSV_TOKEN"
+_TOKEN_ENV     = "TSV_TOKEN"
+_API_DOCS_URL  = "https://www.iana.org/assignments/media-types/text/tab-separated-values"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "chaos-monkey-note"
 _BASE = "https://api.chaosmonkey.com/v1"
 _TOKEN_ENV = "CHAOS_MONKEY_TOKEN"
+_API_DOCS_URL  = "https://netflix.github.io/chaosmonkey/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

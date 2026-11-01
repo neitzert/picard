@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "p4-comment"
-_TOKEN_ENV = "P4_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "P4_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.perforce.com/manuals/p4api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.p4.com/v1"
 
 

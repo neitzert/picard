@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aptos-move-note"
 _BASE = "https://api.aptosmove.com/v1"
 _TOKEN_ENV = "APTOS_MOVE_TOKEN"
+_API_DOCS_URL  = "https://aptos.dev/en/build/apis"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "amazon-seller-note"
 _BASE = "https://api.amazonseller.com/v1"
-_TOKEN_ENV = "AMAZON_SELLER_TOKEN"
+_TOKEN_ENV     = "AMAZON_SELLER_TOKEN"
+_API_DOCS_URL  = "https://developer-docs.amazon.com/sp-api/docs/sp-api-overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

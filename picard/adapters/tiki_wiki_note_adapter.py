@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tiki-wiki-note"
 _BASE = "https://api.tikiwiki.com/v1"
-_TOKEN_ENV = "TIKI_WIKI_TOKEN"
+_TOKEN_ENV     = "TIKI_WIKI_TOKEN"
+_API_DOCS_URL  = "https://doc.tiki.org/REST-API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

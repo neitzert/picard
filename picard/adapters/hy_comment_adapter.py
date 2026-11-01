@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hy-comment"
-_TOKEN_ENV = "HY_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "HY_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.hylang.org/en/stable/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hy.com/v1"
 
 

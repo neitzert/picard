@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wsdl-documentation"
 _BASE = "https://api.wsdldocumentation.com/v1"
-_TOKEN_ENV = "WSDL_DOCUMENTATION_TOKEN"
+_TOKEN_ENV     = "WSDL_DOCUMENTATION_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/wsdl20/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

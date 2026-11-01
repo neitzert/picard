@@ -7,7 +7,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_STARKNET_RPC = "https://starknet-mainnet.public.blastapi.io"
+_STARKNET_RPC  = "https://starknet-mainnet.public.blastapi.io"
+_API_DOCS_URL  = "https://docs.starknet.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class StarknetCalldataAdapter(Adapter):

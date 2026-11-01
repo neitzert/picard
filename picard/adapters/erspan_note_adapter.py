@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "erspan-note"
 _BASE = "https://api.erspan.com/v1"
-_TOKEN_ENV = "ERSPAN_TOKEN"
+_TOKEN_ENV     = "ERSPAN_TOKEN"
+_API_DOCS_URL  = "https://datatracker.ietf.org/doc/html/draft-foschiano-erspan"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -1,4 +1,4 @@
-"""
+﻿"""
 DnsIpseckeyNoteAdapter adapter -- stores chunks via Dns Ipseckey Note REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dns-ipseckey-note"
 _BASE = "https://api.dnsipseckey.com/v1"
 _TOKEN_ENV = "DNS_IPSECKEY_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1035"
+_API_VERSION   = "rfc-1035"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

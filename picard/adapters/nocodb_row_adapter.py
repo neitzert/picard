@@ -12,7 +12,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "nocodb-row"
+_NAME          = "nocodb-row"
+_API_DOCS_URL  = "https://docs.nocodb.com/developer-resources/rest-apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class NocodbRowAdapter(Adapter):

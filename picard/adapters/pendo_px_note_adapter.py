@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pendo-px-note"
 _BASE = "https://api.pendopx.com/v1"
 _TOKEN_ENV = "PENDO_PX_TOKEN"
+_API_DOCS_URL  = "https://developers.pendo.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

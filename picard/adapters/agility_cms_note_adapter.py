@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "agility-cms-note"
 _BASE = "https://api.agilitycms.com/v1"
-_TOKEN_ENV = "AGILITY_CMS_TOKEN"
+_TOKEN_ENV     = "AGILITY_CMS_TOKEN"
+_API_DOCS_URL  = "https://agilitycms.com/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

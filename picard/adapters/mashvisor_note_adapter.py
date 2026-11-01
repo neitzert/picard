@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mashvisor-note"
 _BASE = "https://api.mashvisor.com/v1"
-_TOKEN_ENV = "MASHVISOR_TOKEN"
+_TOKEN_ENV     = "MASHVISOR_TOKEN"
+_API_DOCS_URL  = "https://www.mashvisor.com/api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

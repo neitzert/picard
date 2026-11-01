@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "beats-field-value"
 _BASE = "https://api.beatsfieldvalue.com/v1"
-_TOKEN_ENV = "BEATS_FIELD_VALUE_TOKEN"
+_TOKEN_ENV     = "BEATS_FIELD_VALUE_TOKEN"
+_API_DOCS_URL  = "https://www.elastic.co/guide/en/beats/libbeat/current/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

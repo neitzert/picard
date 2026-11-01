@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "matrix-event-content-body"
 _BASE = "https://api.matrixeventcontentbody.com/v1"
-_TOKEN_ENV = "MATRIX_EVENT_CONTENT_BODY_TOKEN"
+_TOKEN_ENV     = "MATRIX_EVENT_CONTENT_BODY_TOKEN"
+_API_DOCS_URL  = "https://spec.matrix.org/latest/client-server-api/"
+_API_VERSION   = "v1.11"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

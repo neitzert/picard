@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "peertube-description"
 _BASE = "https://api.peertube.com/v1"
 _TOKEN_ENV = "PEERTUBE_TOKEN"
+_API_DOCS_URL  = "https://docs.joinpeertube.org/api-rest-reference.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

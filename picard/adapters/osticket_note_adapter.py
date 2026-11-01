@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "osticket-note"
 _BASE = "https://api.osticket.com/v1"
-_TOKEN_ENV = "OSTICKET_TOKEN"
+_TOKEN_ENV     = "OSTICKET_TOKEN"
+_API_DOCS_URL  = "https://docs.osticket.com/en/latest/Developer%20Documentation/API/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

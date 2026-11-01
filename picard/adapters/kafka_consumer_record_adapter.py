@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "kafka-consumer-record"
+_API_DOCS_URL  = "https://kafka.apache.org/documentation/"
+_API_VERSION   = "3.7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

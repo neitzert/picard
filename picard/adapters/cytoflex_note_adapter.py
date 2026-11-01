@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cytoflex-note"
 _BASE = "https://api.cytoflex.com/v1"
-_TOKEN_ENV = "CYTOFLEX_TOKEN"
+_TOKEN_ENV     = "CYTOFLEX_TOKEN"
+_API_DOCS_URL  = "https://www.beckmancoulter.com/en/products/flow-cytometry/cytoflex-platform"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

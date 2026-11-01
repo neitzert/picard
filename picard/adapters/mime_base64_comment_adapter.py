@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mime-base64-comment"
 _TOKEN_ENV = "MIME_BASE64_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2045"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.mime.com/v1"
 
 

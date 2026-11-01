@@ -20,6 +20,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://www.mediawiki.org/wiki/API:Main_page"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class MediaWikiAdapter(Adapter):
     """Scatter chunks into MediaWiki page edits."""
 

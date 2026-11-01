@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bgp-attr-note"
 _BASE = "https://api.bgpattr.com/v1"
 _TOKEN_ENV = "BGP_ATTR_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4271"
+_API_VERSION   = "rfc-4271"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

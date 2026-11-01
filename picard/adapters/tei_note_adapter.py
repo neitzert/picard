@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tei-note"
 _BASE = "https://api.tei.com/v1"
-_TOKEN_ENV = "TEI_TOKEN"
+_TOKEN_ENV     = "TEI_TOKEN"
+_API_DOCS_URL  = "https://tei-c.org/guidelines/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vectra-ai-note"
 _BASE = "https://api.vectraai.com/v1"
-_TOKEN_ENV = "VECTRA_AI_TOKEN"
+_TOKEN_ENV     = "VECTRA_AI_TOKEN"
+_API_DOCS_URL  = "https://developer.vectra.ai/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -15,7 +15,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "redis_geo"
+_NAME          = "redis_geo"
+_API_DOCS_URL  = "https://redis.io/docs/"
+_API_VERSION   = "7.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _KEY_PREFIX = "picard:geo:"
 _LON = 13.404954
 _LAT = 52.520008

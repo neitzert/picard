@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wrike-task-note"
 _BASE = "https://api.wriketask.com/v1"
-_TOKEN_ENV = "WRIKE_TASK_TOKEN"
+_TOKEN_ENV     = "WRIKE_TASK_TOKEN"
+_API_DOCS_URL  = "https://developers.wrike.com/api/v4/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

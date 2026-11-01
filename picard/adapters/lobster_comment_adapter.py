@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "lobster-comment"
 _TOKEN_ENV = "LOBSTER_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://lobste.rs/about#features"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lobster.com/v1"
 
 

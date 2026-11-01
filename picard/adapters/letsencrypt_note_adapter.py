@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "letsencrypt-note"
 _BASE = "https://api.letsencrypt.com/v1"
-_TOKEN_ENV = "LETSENCRYPT_TOKEN"
+_TOKEN_ENV     = "LETSENCRYPT_TOKEN"
+_API_DOCS_URL  = "https://letsencrypt.org/docs/acme-protocol-updates/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

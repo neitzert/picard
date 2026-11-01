@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "workplace-meta-note"
 _BASE = "https://api.workplacemeta.com/v1"
 _TOKEN_ENV = "WORKPLACE_META_TOKEN"
+_API_DOCS_URL  = "https://developers.facebook.com/docs/workplace"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

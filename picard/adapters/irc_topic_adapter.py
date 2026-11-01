@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "irc-topic"
 _BASE = "https://api.irctopic.com/v1"
-_TOKEN_ENV = "IRC_TOPIC_TOKEN"
+_TOKEN_ENV     = "IRC_TOPIC_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2812"
+_API_VERSION   = "rfc-2812"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

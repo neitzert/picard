@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "webp-exif-metadata"
 _BASE = "https://api.webpexifmetadata.com/v1"
 _TOKEN_ENV = "WEBP_EXIF_METADATA_TOKEN"
+_API_DOCS_URL  = "https://developers.google.com/speed/webp/docs/riff_container"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

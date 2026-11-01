@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mgcp-endpoint"
 _BASE = "https://api.mgcpendpoint.com/v1"
-_TOKEN_ENV = "MGCP_ENDPOINT_TOKEN"
+_TOKEN_ENV     = "MGCP_ENDPOINT_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3435"
+_API_VERSION   = "rfc-3435"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

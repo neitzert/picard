@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ipns-record-note"
 _BASE = "https://api.ipnsrecord.com/v1"
-_TOKEN_ENV = "IPNS_RECORD_TOKEN"
+_TOKEN_ENV     = "IPNS_RECORD_TOKEN"
+_API_DOCS_URL  = "https://specs.ipfs.tech/ipns/ipns-record/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

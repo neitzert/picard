@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "quirk-circuit-note"
 _BASE = "https://api.quirkcircuit.com/v1"
-_TOKEN_ENV = "QUIRK_CIRCUIT_TOKEN"
+_TOKEN_ENV     = "QUIRK_CIRCUIT_TOKEN"
+_API_DOCS_URL  = "https://github.com/Strilanc/Quirk"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

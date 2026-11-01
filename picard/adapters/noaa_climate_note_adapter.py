@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "noaa-climate-note"
 _BASE = "https://api.noaaclimate.com/v1"
 _TOKEN_ENV = "NOAA_CLIMATE_TOKEN"
+_API_DOCS_URL  = "https://www.weather.gov/documentation/services-web-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

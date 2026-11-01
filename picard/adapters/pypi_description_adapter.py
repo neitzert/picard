@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pypi-description"
+_API_DOCS_URL  = "https://warehouse.pypa.io/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _TESTPYPI_UPLOAD = "https://test.pypi.org/legacy/"
 _PYPI_JSON = "https://test.pypi.org/pypi/{name}/json"
 

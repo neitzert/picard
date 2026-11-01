@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ext4-user-attr"
 _BASE = "https://api.ext4userattr.com/v1"
-_TOKEN_ENV = "EXT4_USER_ATTR_TOKEN"
+_TOKEN_ENV     = "EXT4_USER_ATTR_TOKEN"
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/filesystems/ext4/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

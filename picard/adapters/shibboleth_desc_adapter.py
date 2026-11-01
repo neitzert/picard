@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shibboleth-desc"
 _BASE = "https://api.shibbolethdesc.com/v1"
-_TOKEN_ENV = "SHIBBOLETH_DESC_TOKEN"
+_TOKEN_ENV     = "SHIBBOLETH_DESC_TOKEN"
+_API_DOCS_URL  = "https://shibboleth.atlassian.net/wiki/spaces/DEV/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

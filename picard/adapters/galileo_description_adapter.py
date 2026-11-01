@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "galileo-description"
 _BASE = "https://api.galileo.com/v1"
 _TOKEN_ENV = "GALILEO_TOKEN"
+_API_DOCS_URL  = "https://docs.rungalileo.io/galileo/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

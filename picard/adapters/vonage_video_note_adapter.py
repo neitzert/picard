@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vonage-video-note"
 _BASE = "https://api.vonagevideo.com/v1"
 _TOKEN_ENV = "VONAGE_VIDEO_TOKEN"
+_API_DOCS_URL  = "https://developer.vonage.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

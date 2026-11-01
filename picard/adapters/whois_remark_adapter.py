@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "whois-remark"
 _BASE = "https://api.whoisremark.com/v1"
 _TOKEN_ENV = "WHOIS_REMARK_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3912"
+_API_VERSION   = "rfc-3912"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

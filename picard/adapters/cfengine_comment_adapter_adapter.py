@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cfengine-comment-adapter"
 _TOKEN_ENV = "CFENGINE_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://docs.cfengine.com/docs/3.21/reference-enterprise-api-reference.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.cfengine.com/v1"
 
 

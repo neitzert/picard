@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'gandi-dns-txt'
-_API_BASE = 'https://api.gandi.net/v5'
+_API_BASE      = 'https://api.gandi.net/v5'
+_API_DOCS_URL  = "https://api.gandi.net/docs/"
+_API_VERSION   = "v5"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class GandiDnsTxtAdapter(Adapter):

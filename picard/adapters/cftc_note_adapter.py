@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cftc-note"
 _BASE = "https://api.cftc.com/v1"
-_TOKEN_ENV = "CFTC_TOKEN"
+_TOKEN_ENV     = "CFTC_TOKEN"
+_API_DOCS_URL  = "https://www.cftc.gov/cftc-api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

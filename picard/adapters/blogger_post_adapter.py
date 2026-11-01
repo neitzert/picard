@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "blogger-post"
 _API_BASE = "https://www.googleapis.com/blogger/v3"
+_API_DOCS_URL  = "https://developers.google.com/blogger/docs/3.0/reference"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class BloggerPostAdapter(Adapter):

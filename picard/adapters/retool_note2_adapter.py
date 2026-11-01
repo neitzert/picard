@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "retool-note2"
 _BASE = "https://api.retool2.com/v1"
-_TOKEN_ENV = "RETOOL2_TOKEN"
+_TOKEN_ENV     = "RETOOL2_TOKEN"
+_API_DOCS_URL  = "https://docs.retool.com/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "x3d-metadata"
 _BASE = "https://api.x3dmetadata.com/v1"
-_TOKEN_ENV = "X3D_METADATA_TOKEN"
+_TOKEN_ENV     = "X3D_METADATA_TOKEN"
+_API_DOCS_URL  = "https://www.web3d.org/standards/number/19775-1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

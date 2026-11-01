@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pixelfed-caption"
 _BASE = "https://api.pixelfedcaption.com/v1"
 _TOKEN_ENV = "PIXELFED_CAPTION_TOKEN"
+_API_DOCS_URL  = "https://docs.pixelfed.org/technical-documentation/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

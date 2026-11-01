@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "opencart-product-note"
 _BASE = "https://api.opencartproduct.com/v1"
-_TOKEN_ENV = "OPENCART_PRODUCT_TOKEN"
+_TOKEN_ENV     = "OPENCART_PRODUCT_TOKEN"
+_API_DOCS_URL  = "https://docs.opencart.com/en-gb/system/users/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

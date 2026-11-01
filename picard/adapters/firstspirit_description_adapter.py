@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "firstspirit-description"
 _BASE = "https://api.firstspirit.com/v1"
-_TOKEN_ENV = "FIRSTSPIRIT_TOKEN"
+_TOKEN_ENV     = "FIRSTSPIRIT_TOKEN"
+_API_DOCS_URL  = "https://docs.e-spirit.com/odfs/edfs-en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "passkey-note"
 _BASE = "https://api.passkey.com/v1"
-_TOKEN_ENV = "PASSKEY_TOKEN"
+_TOKEN_ENV     = "PASSKEY_TOKEN"
+_API_DOCS_URL  = "https://fidoalliance.org/fido2/fido2-web-authentication-webauthn/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

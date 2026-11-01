@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "agilent-chemstation-note"
 _BASE = "https://api.agilentchemstation.com/v1"
-_TOKEN_ENV = "AGILENT_CHEMSTATION_TOKEN"
+_TOKEN_ENV     = "AGILENT_CHEMSTATION_TOKEN"
+_API_DOCS_URL  = "https://www.agilent.com/en/product/software-informatics/chromatography-data-systems/openlab-cds"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

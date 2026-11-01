@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "portmone-note"
 _BASE = "https://api.portmone.com/v1"
-_TOKEN_ENV = "PORTMONE_TOKEN"
+_TOKEN_ENV     = "PORTMONE_TOKEN"
+_API_DOCS_URL  = "https://docs.portmone.com.ua/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

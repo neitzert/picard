@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "latex-pdfinfo"
 _BASE = "https://api.latexpdfinfo.com/v1"
 _TOKEN_ENV = "LATEX_PDFINFO_TOKEN"
+_API_DOCS_URL  = "https://www.latex-project.org/help/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

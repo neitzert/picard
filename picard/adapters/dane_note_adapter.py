@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dane-note"
 _BASE = "https://api.dane.com/v1"
-_TOKEN_ENV = "DANE_TOKEN"
+_TOKEN_ENV     = "DANE_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6698"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

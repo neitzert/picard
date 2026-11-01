@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "shodan-note"
 _BASE = "https://api.shodan.com/v1"
 _TOKEN_ENV = "SHODAN_TOKEN"
+_API_DOCS_URL  = "https://developer.shodan.io/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

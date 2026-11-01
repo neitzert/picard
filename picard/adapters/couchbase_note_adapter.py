@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "couchbase-note"
 _BASE = "https://api.couchbase.com/v1"
-_TOKEN_ENV = "COUCHBASE_TOKEN"
+_TOKEN_ENV     = "COUCHBASE_TOKEN"
+_API_DOCS_URL  = "https://docs.couchbase.com/server/current/rest-api/rest-intro.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

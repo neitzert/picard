@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "honeycomb-note"
 _BASE = "https://api.honeycomb.io/1/markers/{dataset}"
 _TOKEN_ENV = "HONEYCOMB_KEY"
+_API_DOCS_URL  = "https://docs.honeycomb.io/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

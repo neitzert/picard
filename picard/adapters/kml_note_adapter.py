@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "kml-note"
 _BASE = "https://api.kml.com/v1"
 _TOKEN_ENV = "KML_TOKEN"
+_API_DOCS_URL  = "https://developers.google.com/kml/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

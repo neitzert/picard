@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "ogg_comment"
+_NAME          = "ogg_comment"
+_API_DOCS_URL  = "https://www.xiph.org/vorbis/doc/v-comment.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Minimal OGG Vorbis file: identification packet + comment packet + setup packet
 # Enough for mutagen to open and modify the comment header.

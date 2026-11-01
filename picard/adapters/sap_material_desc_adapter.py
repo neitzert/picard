@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sap-material-desc"
 _BASE = "https://api.sapmaterialdesc.com/v1"
 _TOKEN_ENV = "SAP_MATERIAL_DESC_TOKEN"
+_API_DOCS_URL  = "https://api.sap.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

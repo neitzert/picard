@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lawmatics-note"
 _BASE = "https://api.lawmatics.com/v1"
-_TOKEN_ENV = "LAWMATICS_TOKEN"
+_TOKEN_ENV     = "LAWMATICS_TOKEN"
+_API_DOCS_URL  = "https://developers.lawmatics.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

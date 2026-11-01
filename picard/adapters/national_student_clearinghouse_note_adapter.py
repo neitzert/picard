@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "national-student-clearinghouse-note"
 _BASE = "https://api.nationalstudentclearinghouse.com/v1"
-_TOKEN_ENV = "NATIONAL_STUDENT_CLEARINGHOUSE_TOKEN"
+_TOKEN_ENV     = "NATIONAL_STUDENT_CLEARINGHOUSE_TOKEN"
+_API_DOCS_URL  = "https://studentclearinghouse.org/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

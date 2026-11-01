@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pcf-notice"
 _BASE = "https://api.pcfnotice.com/v1"
-_TOKEN_ENV = "PCF_NOTICE_TOKEN"
+_TOKEN_ENV     = "PCF_NOTICE_TOKEN"
+_API_DOCS_URL  = "https://docs.cloudfoundry.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

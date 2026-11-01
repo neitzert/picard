@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "avi-info-note"
 _TOKEN_ENV = "AVI_INFO_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.avi.com/v1"
 
 

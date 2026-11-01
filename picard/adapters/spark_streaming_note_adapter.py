@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "spark-streaming-note"
 _BASE = "https://api.sparkstreaming.com/v1"
 _TOKEN_ENV = "SPARK_STREAMING_TOKEN"
+_API_DOCS_URL  = "https://spark.apache.org/docs/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

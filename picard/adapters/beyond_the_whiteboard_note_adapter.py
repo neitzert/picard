@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "beyond-the-whiteboard-note"
 _BASE = "https://api.beyondthewhiteboard.com/v1"
-_TOKEN_ENV = "BEYOND_THE_WHITEBOARD_TOKEN"
+_TOKEN_ENV     = "BEYOND_THE_WHITEBOARD_TOKEN"
+_API_DOCS_URL  = "https://www.beyondthewhiteboard.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nix-flake-note"
 _BASE = "https://api.nixflake.com/v1"
-_TOKEN_ENV = "NIX_FLAKE_TOKEN"
+_TOKEN_ENV     = "NIX_FLAKE_TOKEN"
+_API_DOCS_URL  = "https://nixos.org/manual/nix/stable/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

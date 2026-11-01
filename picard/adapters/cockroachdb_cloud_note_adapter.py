@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cockroachdb-cloud-note"
 _BASE = "https://api.cockroachdbcloud.com/v1"
 _TOKEN_ENV = "COCKROACHDB_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://www.cockroachlabs.com/docs/api/cloud/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

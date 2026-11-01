@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "moveit-note"
 _BASE = "https://api.moveit.com/v1"
 _TOKEN_ENV = "MOVEIT_TOKEN"
+_API_DOCS_URL  = "https://docs.ipswitch.com/MOVEit/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

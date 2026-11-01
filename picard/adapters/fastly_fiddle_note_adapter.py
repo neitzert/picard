@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fastly-fiddle-note"
 _BASE = "https://api.fastlyfiddle.com/v1"
 _TOKEN_ENV = "FASTLY_FIDDLE_TOKEN"
+_API_DOCS_URL  = "https://developer.fastly.com/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

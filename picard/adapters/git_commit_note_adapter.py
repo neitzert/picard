@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "git-commit-note"
 _BASE = "https://api.gitcommit.com/v1"
 _TOKEN_ENV = "GIT_COMMIT_TOKEN"
+_API_DOCS_URL  = "https://git-scm.com/docs/"
+_API_VERSION   = "2.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

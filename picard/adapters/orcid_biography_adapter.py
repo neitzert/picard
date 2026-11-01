@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "orcid-biography"
 _API_BASE = "https://api.orcid.org/v3.0"
+_API_DOCS_URL  = "https://info.orcid.org/documentation/api-tutorials/"
+_API_VERSION   = "v3.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class OrcidBiographyAdapter(Adapter):

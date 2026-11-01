@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "flextera-note"
 _BASE = "https://api.flextera.com/v1"
-_TOKEN_ENV = "FLEXTERA_TOKEN"
+_TOKEN_ENV     = "FLEXTERA_TOKEN"
+_API_DOCS_URL  = "https://api.flextera.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

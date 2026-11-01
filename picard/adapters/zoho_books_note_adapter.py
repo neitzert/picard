@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'zoho-books-note'
+_API_DOCS_URL  = "https://www.zoho.com/crm/developer/docs/api/v7/"
+_API_VERSION   = "v7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class ZohoBooksNoteAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "apple-calendar-note"
 _BASE = "https://api.applecalendar.com/v1"
 _TOKEN_ENV = "APPLE_CALENDAR_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/cloudkit"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "axiom-note"
 _BASE = "https://api.axiom.com/v1"
-_TOKEN_ENV = "AXIOM_TOKEN"
+_TOKEN_ENV     = "AXIOM_TOKEN"
+_API_DOCS_URL  = "https://axiom.co/docs/reference/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

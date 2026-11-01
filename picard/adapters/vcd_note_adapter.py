@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vcd-note"
 _BASE = "https://api.vcd.com/v1"
-_TOKEN_ENV = "VCD_TOKEN"
+_TOKEN_ENV     = "VCD_TOKEN"
+_API_DOCS_URL  = "https://ieeexplore.ieee.org/document/1620780"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

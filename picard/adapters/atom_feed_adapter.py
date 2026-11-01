@@ -16,6 +16,10 @@ from xml.etree import ElementTree as ET
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "atom-feed"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4287"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _NS = "http://www.w3.org/2005/Atom"
 
 

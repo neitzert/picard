@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cran-description"
 _BASE = "https://api.cran.com/v1"
-_TOKEN_ENV = "CRAN_TOKEN"
+_TOKEN_ENV     = "CRAN_TOKEN"
+_API_DOCS_URL  = "https://cran.r-project.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "telegram-bot-caption"
 _BASE = "https://api.telegram.org"
+_API_DOCS_URL  = "https://core.telegram.org/bots/api"
+_API_VERSION   = "7.10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 # Minimal 1x1 transparent PNG
 _PNG_1X1 = (

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sysdig-note"
 _BASE = "https://api.sysdig.com/v1"
-_TOKEN_ENV = "SYSDIG_TOKEN"
+_TOKEN_ENV     = "SYSDIG_TOKEN"
+_API_DOCS_URL  = "https://docs.sysdig.com/en/docs/developer-tools/sysdig-rest-api-conventions/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

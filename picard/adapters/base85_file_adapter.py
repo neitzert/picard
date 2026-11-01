@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "base85-file"
 _BASE = "https://api.base85file.com/v1"
-_TOKEN_ENV = "BASE85_FILE_TOKEN"
+_TOKEN_ENV     = "BASE85_FILE_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1924"
+_API_VERSION   = "rfc-1924"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "deepsource-note"
 _BASE = "https://api.deepsource.com/v1"
-_TOKEN_ENV = "DEEPSOURCE_TOKEN"
+_TOKEN_ENV     = "DEEPSOURCE_TOKEN"
+_API_DOCS_URL  = "https://docs.deepsource.com/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

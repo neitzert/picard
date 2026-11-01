@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "csv-comment"
 _TOKEN_ENV = "CSV_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4180"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.csv.com/v1"
 
 

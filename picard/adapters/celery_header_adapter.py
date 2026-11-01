@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "celery-header"
 _BASE = "https://api.celeryheader.com/v1"
-_TOKEN_ENV = "CELERY_HEADER_TOKEN"
+_TOKEN_ENV     = "CELERY_HEADER_TOKEN"
+_API_DOCS_URL  = "https://docs.celeryq.dev/en/stable/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

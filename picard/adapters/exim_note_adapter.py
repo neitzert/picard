@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "exim-note"
 _BASE = "https://api.exim.com/v1"
 _TOKEN_ENV = "EXIM_TOKEN"
+_API_DOCS_URL  = "https://www.exim.org/exim-html-current/doc/html/spec_html/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

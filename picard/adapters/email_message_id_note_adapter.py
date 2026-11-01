@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "email-message-id-note"
 _BASE = "https://api.emailmessageid.com/v1"
-_TOKEN_ENV = "EMAIL_MESSAGE_ID_TOKEN"
+_TOKEN_ENV     = "EMAIL_MESSAGE_ID_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5321"
+_API_VERSION   = "rfc-5321"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

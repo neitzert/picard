@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "boogie-comment"
-_TOKEN_ENV = "BOOGIE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "BOOGIE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://api.boogie.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.boogie.com/v1"
 
 

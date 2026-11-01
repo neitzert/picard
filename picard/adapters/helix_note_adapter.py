@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "helix-note"
 _BASE = "https://api.helix.com/v1"
 _TOKEN_ENV = "HELIX_TOKEN"
+_API_DOCS_URL  = "https://www.perforce.com/manuals/helix-core-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aeries-sis-description"
 _BASE = "https://api.aeriessis.com/v1"
 _TOKEN_ENV = "AERIES_SIS_TOKEN"
+_API_DOCS_URL  = "https://support.aeries.com/support/solutions/articles/14000126046-api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

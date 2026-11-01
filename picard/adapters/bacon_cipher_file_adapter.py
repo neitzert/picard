@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bacon-cipher-file"
 _BASE = "https://api.baconcipherfile.com/v1"
-_TOKEN_ENV = "BACON_CIPHER_FILE_TOKEN"
+_TOKEN_ENV     = "BACON_CIPHER_FILE_TOKEN"
+_API_DOCS_URL  = "https://en.wikipedia.org/wiki/Bacon%27s_cipher"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

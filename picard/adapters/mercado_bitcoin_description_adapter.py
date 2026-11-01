@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mercado-bitcoin-description"
 _BASE = "https://api.mercadobitcoin.com/v1"
-_TOKEN_ENV = "MERCADO_BITCOIN_TOKEN"
+_TOKEN_ENV     = "MERCADO_BITCOIN_TOKEN"
+_API_DOCS_URL  = "https://www.mercadobitcoin.com.br/en/api-doc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

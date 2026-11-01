@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "m3u8-comment"
-_TOKEN_ENV = "M3U8_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "M3U8_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8216"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.m3u8.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "codeql-message"
 _BASE = "https://api.codeqlmessage.com/v1"
 _TOKEN_ENV = "CODEQL_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://docs.github.com/en/rest/code-scanning"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

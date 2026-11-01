@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "synergy-sis-note"
 _BASE = "https://api.synergysis.com/v1"
-_TOKEN_ENV = "SYNERGY_SIS_TOKEN"
+_TOKEN_ENV     = "SYNERGY_SIS_TOKEN"
+_API_DOCS_URL  = "https://developer.edupoint.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

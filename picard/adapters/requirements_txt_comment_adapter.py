@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "requirements-txt-comment"
 _TOKEN_ENV = "REQUIREMENTS_TXT_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://pip.pypa.io/en/stable/reference/requirements-file-format/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.requirements.com/v1"
 
 

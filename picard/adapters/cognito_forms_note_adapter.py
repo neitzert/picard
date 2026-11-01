@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cognito-forms-note"
 _BASE = "https://api.cognitoforms.com/v1"
 _TOKEN_ENV = "COGNITO_FORMS_TOKEN"
+_API_DOCS_URL  = "https://www.cognitoforms.com/support/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

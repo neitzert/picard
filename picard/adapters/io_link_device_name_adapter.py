@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "io-link-device-name"
 _BASE = "https://api.iolinkdevicename.com/v1"
 _TOKEN_ENV = "IO_LINK_DEVICE_NAME_TOKEN"
+_API_DOCS_URL  = "https://io-link.com/en/Technology/Technical_Specification.php"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

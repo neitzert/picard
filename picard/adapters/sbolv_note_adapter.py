@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sbolv-note"
 _BASE = "https://api.sbolv.com/v1"
 _TOKEN_ENV = "SBOLV_TOKEN"
+_API_DOCS_URL  = "https://sbolstandards.org/data-model/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "coinbase-address-memo"
 _BASE_URL = "https://api.commerce.coinbase.com"
+_API_DOCS_URL  = "https://docs.cloud.coinbase.com/commerce/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

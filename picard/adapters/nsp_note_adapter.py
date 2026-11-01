@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nsp-note"
 _BASE = "https://api.nsp.com/v1"
-_TOKEN_ENV = "NSP_TOKEN"
+_TOKEN_ENV     = "NSP_TOKEN"
+_API_DOCS_URL  = "https://network.developer.nokia.com/api-documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

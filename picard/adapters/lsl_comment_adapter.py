@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "lsl-comment"
-_TOKEN_ENV = "LSL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "LSL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://wiki.secondlife.com/wiki/LSL_Portal"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lsl.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chm-topic-metadata"
 _BASE = "https://api.chmtopicmetadata.com/v1"
-_TOKEN_ENV = "CHM_TOPIC_METADATA_TOKEN"
+_TOKEN_ENV     = "CHM_TOPIC_METADATA_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-1-4-sdk"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pushwoosh-note"
 _BASE = "https://api.pushwoosh.com/v1"
-_TOKEN_ENV = "PUSHWOOSH_TOKEN"
+_TOKEN_ENV     = "PUSHWOOSH_TOKEN"
+_API_DOCS_URL  = "https://docs.pushwoosh.com/platform-guides/pushwoosh-rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

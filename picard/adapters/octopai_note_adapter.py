@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "octopai-note"
 _BASE = "https://api.octopai.com/v1"
-_TOKEN_ENV = "OCTOPAI_TOKEN"
+_TOKEN_ENV     = "OCTOPAI_TOKEN"
+_API_DOCS_URL  = "https://docs.octopai.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

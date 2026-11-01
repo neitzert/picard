@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sourcehut-note"
 _BASE = "https://api.sourcehut.com/v1"
 _TOKEN_ENV = "SOURCEHUT_TOKEN"
+_API_DOCS_URL  = "https://man.sr.ht/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

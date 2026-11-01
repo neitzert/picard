@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "helpscout-support-note"
 _BASE = "https://api.helpscoutsupport.com/v1"
-_TOKEN_ENV = "HELPSCOUT_SUPPORT_TOKEN"
+_TOKEN_ENV     = "HELPSCOUT_SUPPORT_TOKEN"
+_API_DOCS_URL  = "https://developer.helpscout.com/mailbox-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

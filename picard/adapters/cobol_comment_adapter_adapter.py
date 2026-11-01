@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cobol-comment-adapter"
-_TOKEN_ENV = "COBOL_COMMENT_ADAPTER_API_TOKEN"
+_TOKEN_ENV     = "COBOL_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://gnucobol.sourceforge.io/doc/gnucobol.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.cobol.com/v1"
 
 

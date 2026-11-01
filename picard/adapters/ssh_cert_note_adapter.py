@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ssh-cert-note"
 _BASE = "https://api.sshcert.com/v1"
 _TOKEN_ENV = "SSH_CERT_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4253"
+_API_VERSION   = "rfc-4253"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

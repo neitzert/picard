@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "linear-note"
 _BASE = "https://api.linear.app/graphql"
 _TOKEN_ENV = "LINEAR_TOKEN"
+_API_DOCS_URL  = "https://developers.linear.app/docs/graphql/working-with-the-graphql-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "matlab-comment"
 _TOKEN_ENV = "MATLAB_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.mathworks.com/help/matlab/ref/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.matlab.com/v1"
 
 

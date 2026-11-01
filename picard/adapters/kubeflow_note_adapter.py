@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kubeflow-note"
 _BASE = "https://api.kubeflow.com/v1"
-_TOKEN_ENV = "KUBEFLOW_TOKEN"
+_TOKEN_ENV     = "KUBEFLOW_TOKEN"
+_API_DOCS_URL  = "https://www.kubeflow.org/docs/components/pipelines/reference/api/kubeflow-pipeline-api-spec/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

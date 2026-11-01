@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cassandra-table-comment"
 _TOKEN_ENV = "CASSANDRA_TABLE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://cassandra.apache.org/doc/latest/"
+_API_VERSION   = "4.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 _BASE_DEFAULT = "https://api.cassandra.com/v1"
 
 

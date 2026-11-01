@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sugarcrm-note"
 _BASE = "https://{host}/rest/v10"
-_TOKEN_ENV = "SUGARCRM_TOKEN"
+_TOKEN_ENV     = "SUGARCRM_TOKEN"
+_API_DOCS_URL  = "https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide/Integration/Web_Services/REST_API/"
+_API_VERSION   = "v10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

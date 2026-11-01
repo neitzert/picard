@@ -7,6 +7,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "vercel-function-note"
+_API_DOCS_URL  = "https://vercel.com/docs/rest-api"
+_API_VERSION   = "v9"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

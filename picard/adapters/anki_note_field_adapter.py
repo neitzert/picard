@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "anki-note-field"
 _BASE = "https://api.ankifield.com/v1"
-_TOKEN_ENV = "ANKI_FIELD_TOKEN"
+_TOKEN_ENV     = "ANKI_FIELD_TOKEN"
+_API_DOCS_URL  = "https://foosoft.net/projects/anki-connect/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

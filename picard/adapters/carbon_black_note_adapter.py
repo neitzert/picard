@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "carbon-black-note"
 _BASE = "https://api.carbonblack.com/v1"
-_TOKEN_ENV = "CARBON_BLACK_TOKEN"
+_TOKEN_ENV     = "CARBON_BLACK_TOKEN"
+_API_DOCS_URL  = "https://developer.carbonblack.com/reference/carbon-black-cloud/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

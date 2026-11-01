@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "yuan-note"
 _BASE = "https://api.yuan.com/v1"
-_TOKEN_ENV = "YUAN_TOKEN"
+_TOKEN_ENV     = "YUAN_TOKEN"
+_API_DOCS_URL  = "https://www.yuan.video/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

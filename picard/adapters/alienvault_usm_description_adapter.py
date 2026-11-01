@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "alienvault-usm-description"
 _BASE = "https://api.alienvaultusm.com/v1"
 _TOKEN_ENV = "ALIENVAULT_USM_TOKEN"
+_API_DOCS_URL  = "https://cybersecurity.att.com/documentation/usm-anywhere/api/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

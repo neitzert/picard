@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vechain-note-note"
 _BASE = "https://api.vechain.com/v1"
 _TOKEN_ENV = "VECHAIN_TOKEN"
+_API_DOCS_URL  = "https://docs.vechain.org/developer-resources/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

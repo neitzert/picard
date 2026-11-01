@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "idms-comment"
-_TOKEN_ENV = "IDMS_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "IDMS_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://techdocs.broadcom.com/us/en/ca-mainframe-software/database-management/ca-idms/19-0.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.idms.com/v1"
 
 

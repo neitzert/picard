@@ -4,7 +4,11 @@ import json
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = "friendica-post"
+_ADAPTER_NAME  = "friendica-post"
+_API_DOCS_URL  = "https://friendi.ca/resources/api-documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class FriendicaPostAdapter(Adapter):

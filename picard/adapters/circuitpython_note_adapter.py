@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "circuitpython-note"
 _BASE = "https://api.circuitpython.com/v1"
-_TOKEN_ENV = "CIRCUITPYTHON_TOKEN"
+_TOKEN_ENV     = "CIRCUITPYTHON_TOKEN"
+_API_DOCS_URL  = "https://docs.circuitpython.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

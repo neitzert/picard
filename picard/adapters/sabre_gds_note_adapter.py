@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sabre-gds-note"
 _BASE = "https://api.sabregds.com/v1"
 _TOKEN_ENV = "SABRE_GDS_TOKEN"
+_API_DOCS_URL  = "https://developer.sabre.com/docs/rest_apis"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

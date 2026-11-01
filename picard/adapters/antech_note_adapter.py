@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "antech-note"
 _BASE = "https://api.antech.com/v1"
-_TOKEN_ENV = "ANTECH_TOKEN"
+_TOKEN_ENV     = "ANTECH_TOKEN"
+_API_DOCS_URL  = "https://www.antechdiagnostics.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

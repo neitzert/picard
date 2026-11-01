@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "socarxiv-note"
 _BASE = "https://api.socarxiv.com/v1"
-_TOKEN_ENV = "SOCARXIV_TOKEN"
+_TOKEN_ENV     = "SOCARXIV_TOKEN"
+_API_DOCS_URL  = "https://developer.osf.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

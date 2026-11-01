@@ -16,6 +16,12 @@ from urllib.parse import urlparse
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9000"
+_API_VERSION   = "rfc-9000"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class QuicAdapter(Adapter):
     """Scatter chunks over QUIC/HTTP3 to a storage endpoint."""
 

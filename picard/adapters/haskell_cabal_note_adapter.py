@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "haskell-cabal-note"
 _BASE = "https://api.haskellcabal.com/v1"
 _TOKEN_ENV = "HASKELL_CABAL_TOKEN"
+_API_DOCS_URL  = "https://www.haskell.org/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

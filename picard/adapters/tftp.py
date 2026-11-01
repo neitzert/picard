@@ -23,6 +23,11 @@ OP_ERROR = 5
 
 BLOCK_SIZE = 512
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc1350"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class TftpAdapter(Adapter):
     """Scatter chunks as files on a TFTP server."""

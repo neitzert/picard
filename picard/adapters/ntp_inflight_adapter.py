@@ -29,6 +29,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "ntp-inflight"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5905"
+_API_VERSION   = "rfc-5905"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _NTP_EPOCH_DELTA = 2208988800  # seconds between 1900 and 1970
 
 # NTP packet: LI=0, VN=4, Mode=3 (client), 48 bytes total

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "coap-payload"
 _BASE = "https://api.coappayload.com/v1"
 _TOKEN_ENV = "COAP_PAYLOAD_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7252"
+_API_VERSION   = "rfc-7252"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

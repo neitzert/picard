@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'notion-comment'
+_ADAPTER_NAME  = 'notion-comment'
+_API_DOCS_URL  = "https://developers.notion.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class NotionCommentAdapter(Adapter):

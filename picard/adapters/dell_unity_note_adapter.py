@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dell-unity-note"
-_TOKEN_ENV = "DELL_UNITY_NOTE_API_TOKEN"
+_TOKEN_ENV     = "DELL_UNITY_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://developer.dell.com/apis/3.0/openapi/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.dell.com/v1"
 
 

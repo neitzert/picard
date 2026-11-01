@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "agora-note2"
 _BASE = "https://api.agora2.com/v1"
-_TOKEN_ENV = "AGORA2_TOKEN"
+_TOKEN_ENV     = "AGORA2_TOKEN"
+_API_DOCS_URL  = "https://docs.agora.io/en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

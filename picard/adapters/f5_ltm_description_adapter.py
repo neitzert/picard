@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "f5-ltm-description"
 _BASE = "https://api.f5ltm.com/v1"
 _TOKEN_ENV = "F5_LTM_TOKEN"
+_API_DOCS_URL  = "https://clouddocs.f5.com/api/icontrol-rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "amadeus-gds-note"
 _BASE = "https://api.amadeusgds.com/v1"
 _TOKEN_ENV = "AMADEUS_GDS_TOKEN"
+_API_DOCS_URL  = "https://developers.amadeus.com/self-service/apis-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "extensis-note"
 _BASE = "https://api.extensis.com/v1"
-_TOKEN_ENV = "EXTENSIS_TOKEN"
+_TOKEN_ENV     = "EXTENSIS_TOKEN"
+_API_DOCS_URL  = "https://www.extensis.com/support/portfolio-flow-2/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

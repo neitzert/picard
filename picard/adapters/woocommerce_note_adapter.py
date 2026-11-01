@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "woocommerce-note"
 _BASE = "https://api.woocommerce.com/v1"
 _TOKEN_ENV = "WOOCOMMERCE_TOKEN"
+_API_DOCS_URL  = "https://woocommerce.github.io/woocommerce-rest-api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

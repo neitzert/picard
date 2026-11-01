@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "csgo-demo-note"
 _BASE = "https://api.csgodemo.com/v1"
 _TOKEN_ENV = "CSGO_DEMO_TOKEN"
+_API_DOCS_URL  = "https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Demo_Format"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

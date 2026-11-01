@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "sqlite-comment"
 _TOKEN_ENV = "SQLITE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.sqlite.org/docs.html"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sqlite.com/v1"
 
 

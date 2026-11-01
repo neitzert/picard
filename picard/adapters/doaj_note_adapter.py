@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "doaj-note"
 _BASE = "https://api.doaj.com/v1"
-_TOKEN_ENV = "DOAJ_TOKEN"
+_TOKEN_ENV     = "DOAJ_TOKEN"
+_API_DOCS_URL  = "https://doaj.org/api/v3/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

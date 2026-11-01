@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "weixin-note"
 _BASE = "https://api.weixin.com/v1"
-_TOKEN_ENV = "WEIXIN_TOKEN"
+_TOKEN_ENV     = "WEIXIN_TOKEN"
+_API_DOCS_URL  = "https://developers.weixin.qq.com/doc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

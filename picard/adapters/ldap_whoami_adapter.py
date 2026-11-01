@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "ldap-whoami"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4511"
+_API_VERSION   = "rfc-4511"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class LdapWhoamiAdapter(Adapter):

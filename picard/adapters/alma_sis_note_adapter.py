@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "alma-sis-note"
 _BASE = "https://api.almasis.com/v1"
 _TOKEN_ENV = "ALMA_SIS_TOKEN"
+_API_DOCS_URL  = "https://developer.getalma.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

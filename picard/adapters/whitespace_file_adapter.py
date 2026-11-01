@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "whitespace-file"
 _BASE = "https://api.whitespacefile.com/v1"
 _TOKEN_ENV = "WHITESPACE_FILE_TOKEN"
+_API_DOCS_URL  = "https://web.archive.org/web/20150623025348/http://compsoc.dur.ac.uk/whitespace/tutorial.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

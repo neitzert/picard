@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "estes-freight-note"
 _BASE = "https://api.estesfreight.com/v1"
-_TOKEN_ENV = "ESTES_FREIGHT_TOKEN"
+_TOKEN_ENV     = "ESTES_FREIGHT_TOKEN"
+_API_DOCS_URL  = "https://www.estesexpress.com/technology/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

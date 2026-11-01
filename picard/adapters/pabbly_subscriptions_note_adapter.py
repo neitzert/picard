@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pabbly-subscriptions-note"
 _BASE = "https://api.pabblysubscriptions.com/v1"
-_TOKEN_ENV = "PABBLY_SUBSCRIPTIONS_TOKEN"
+_TOKEN_ENV     = "PABBLY_SUBSCRIPTIONS_TOKEN"
+_API_DOCS_URL  = "https://apidocs.pabbly.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

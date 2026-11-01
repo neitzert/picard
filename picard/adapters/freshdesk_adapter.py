@@ -14,6 +14,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 import aiohttp
 
 
+_API_DOCS_URL  = "https://developers.freshdesk.com/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
+
 class FreshdeskAdapter(Adapter):
     """Scatter chunks into Freshdesk ticket notes."""
 

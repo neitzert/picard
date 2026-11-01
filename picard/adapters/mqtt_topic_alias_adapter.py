@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mqtt-topic-alias"
 _BASE = "https://api.mqtttopicalias.com/v1"
-_TOKEN_ENV = "MQTT_TOPIC_ALIAS_TOKEN"
+_TOKEN_ENV     = "MQTT_TOPIC_ALIAS_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html"
+_API_VERSION   = "5.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

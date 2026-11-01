@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "quickbooks-payroll-description"
 _BASE = "https://api.quickbookspayroll.com/v1"
 _TOKEN_ENV = "QUICKBOOKS_PAYROLL_TOKEN"
+_API_DOCS_URL  = "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/account"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

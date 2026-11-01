@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "backup-exec-note"
 _BASE = "https://api.backupexec.com/v1"
-_TOKEN_ENV = "BACKUP_EXEC_TOKEN"
+_TOKEN_ENV     = "BACKUP_EXEC_TOKEN"
+_API_DOCS_URL  = "https://www.veritas.com/support/en_US/doc/backup_exec_restapi"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gridpoint-note"
 _BASE = "https://api.gridpoint.com/v1"
-_TOKEN_ENV = "GRIDPOINT_TOKEN"
+_TOKEN_ENV     = "GRIDPOINT_TOKEN"
+_API_DOCS_URL  = "https://developer.gridpoint.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "eiffel-comment"
-_TOKEN_ENV = "EIFFEL_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "EIFFEL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://eiffel-community.github.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.eiffel.com/v1"
 
 

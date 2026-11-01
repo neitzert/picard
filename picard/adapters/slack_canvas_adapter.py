@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "slack-canvas"
 _BASE = "https://slack.com/api"
+_API_DOCS_URL  = "https://api.slack.com/web"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_from(encoded_chunk: str) -> str:

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "veracode-note"
 _BASE = "https://api.veracode.com/v1"
-_TOKEN_ENV = "VERACODE_TOKEN"
+_TOKEN_ENV     = "VERACODE_TOKEN"
+_API_DOCS_URL  = "https://docs.veracode.com/r/c_gettingstarted"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pfb-comment"
-_TOKEN_ENV = "PFB_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "PFB_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://adobe-type-tools.github.io/font-tech-notes/pdfs/5040.Format_for_Type_1_Font_Programs.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.pfb.com/v1"
 
 

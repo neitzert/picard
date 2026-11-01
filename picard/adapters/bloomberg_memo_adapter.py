@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "bloomberg-memo"
+_API_DOCS_URL  = "https://developer.bloomberg.com/portal/documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class BloombergMemoAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

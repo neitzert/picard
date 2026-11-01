@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zarr-attribute"
 _BASE = "https://api.zarrattribute.com/v1"
 _TOKEN_ENV = "ZARR_ATTRIBUTE_TOKEN"
+_API_DOCS_URL  = "https://zarr-specs.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

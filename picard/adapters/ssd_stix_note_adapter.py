@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ssd-stix-note"
 _BASE = "https://api.ssdstix.com/v1"
-_TOKEN_ENV = "SSD_STIX_TOKEN"
+_TOKEN_ENV     = "SSD_STIX_TOKEN"
+_API_DOCS_URL  = "https://oasis-open.github.io/cti-documentation/stix/intro.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

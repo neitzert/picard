@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sap-delivery-note"
 _BASE = "https://api.sapdelivery.com/v1"
 _TOKEN_ENV = "SAP_DELIVERY_TOKEN"
+_API_DOCS_URL  = "https://api.sap.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

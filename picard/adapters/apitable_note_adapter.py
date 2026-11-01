@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "apitable-note"
 _BASE = "https://api.apitable.com/v1"
-_TOKEN_ENV = "APITABLE_TOKEN"
+_TOKEN_ENV     = "APITABLE_TOKEN"
+_API_DOCS_URL  = "https://developers.apitable.com/api/introduction/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

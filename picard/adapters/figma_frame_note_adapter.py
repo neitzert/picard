@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "figma-frame-note"
 _BASE = "https://api.figmaframe.com/v1"
-_TOKEN_ENV = "FIGMA_FRAME_TOKEN"
+_TOKEN_ENV     = "FIGMA_FRAME_TOKEN"
+_API_DOCS_URL  = "https://www.figma.com/developers/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

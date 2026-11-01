@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "salsa-note"
 _BASE = "https://api.salsa.com/v1"
-_TOKEN_ENV = "SALSA_TOKEN"
+_TOKEN_ENV     = "SALSA_TOKEN"
+_API_DOCS_URL  = "https://help.salsalabs.com/hc/en-us/categories/115000028173"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

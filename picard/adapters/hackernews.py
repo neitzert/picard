@@ -20,7 +20,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _MARKER = "[PCHK]"
 _HN_API = "https://hacker-news.firebaseio.com"
-_HN_WEB = "https://news.ycombinator.com"
+_HN_WEB        = "https://news.ycombinator.com"
+_API_DOCS_URL  = "https://github.com/HackerNews/API"
+_API_VERSION   = "v0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class HackerNewsAdapter(Adapter):

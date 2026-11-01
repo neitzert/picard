@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cozy-note"
 _BASE = "https://api.cozy.com/v1"
 _TOKEN_ENV = "COZY_TOKEN"
+_API_DOCS_URL  = "https://docs.cozy.io/en/cozy-stack/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

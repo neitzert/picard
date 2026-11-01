@@ -16,6 +16,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://docs.sentry.io/api/"
+_API_VERSION   = "v0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 class SentryAdapter(Adapter):
     """Scatter chunks as Sentry error events."""
 

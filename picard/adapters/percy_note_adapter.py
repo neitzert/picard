@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "percy-note"
 _BASE = "https://api.percy.com/v1"
-_TOKEN_ENV = "PERCY_TOKEN"
+_TOKEN_ENV     = "PERCY_TOKEN"
+_API_DOCS_URL  = "https://www.browserstack.com/docs/percy/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

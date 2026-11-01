@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "statuspage-incident"
 _API_BASE = "https://api.statuspage.io/v1"
+_API_DOCS_URL  = "https://developer.statuspage.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class StatuspageIncidentAdapter(Adapter):

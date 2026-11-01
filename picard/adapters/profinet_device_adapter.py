@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "profinet-device"
+_NAME          = "profinet-device"
+_API_DOCS_URL  = "https://www.profibus.com/technology/profinet/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class ProfinetDeviceAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

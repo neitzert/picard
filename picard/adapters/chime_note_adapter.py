@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chime-note"
 _BASE = "https://api.chime.com/v1"
-_TOKEN_ENV = "CHIME_TOKEN"
+_TOKEN_ENV     = "CHIME_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/chime-sdk/latest/APIReference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netlify-edge-note"
 _BASE = "https://api.netlifyedge.com/v1"
-_TOKEN_ENV = "NETLIFY_EDGE_TOKEN"
+_TOKEN_ENV     = "NETLIFY_EDGE_TOKEN"
+_API_DOCS_URL  = "https://docs.netlify.com/api/get-started/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

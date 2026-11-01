@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "contiki-note"
 _BASE = "https://api.contiki.com/v1"
-_TOKEN_ENV = "CONTIKI_TOKEN"
+_TOKEN_ENV     = "CONTIKI_TOKEN"
+_API_DOCS_URL  = "https://docs.contiki-ng.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

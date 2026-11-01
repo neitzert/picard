@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ft8-free-text"
+_API_DOCS_URL  = "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.1.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

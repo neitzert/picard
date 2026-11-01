@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "x509-cn-note"
 _BASE = "https://api.x509cn.com/v1"
 _TOKEN_ENV = "X509_CN_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5280"
+_API_VERSION   = "rfc-5280"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

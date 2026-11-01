@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "boomi-api-note"
 _BASE = "https://api.boomiapi.com/v1"
-_TOKEN_ENV = "BOOMI_API_TOKEN"
+_TOKEN_ENV     = "BOOMI_API_TOKEN"
+_API_DOCS_URL  = "https://developer.boomi.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

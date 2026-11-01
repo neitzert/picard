@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netex-note"
 _BASE = "https://api.netex.com/v1"
-_TOKEN_ENV = "NETEX_TOKEN"
+_TOKEN_ENV     = "NETEX_TOKEN"
+_API_DOCS_URL  = "https://netex-cen.eu/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

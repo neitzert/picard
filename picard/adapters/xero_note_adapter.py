@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "xero-note"
 _BASE = "https://api.xero.com/v1"
 _TOKEN_ENV = "XERO_TOKEN"
+_API_DOCS_URL  = "https://developer.xero.com/documentation/api/accounting/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

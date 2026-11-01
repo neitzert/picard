@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "virtuoso-comment"
-_TOKEN_ENV = "VIRTUOSO_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "VIRTUOSO_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.openlinksw.com/virtuoso/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.virtuoso.com/v1"
 
 

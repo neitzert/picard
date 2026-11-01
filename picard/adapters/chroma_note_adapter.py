@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chroma-note"
 _BASE = "https://api.chroma.com/v1"
-_TOKEN_ENV = "CHROMA_TOKEN"
+_TOKEN_ENV     = "CHROMA_TOKEN"
+_API_DOCS_URL  = "https://docs.trychroma.com/reference/py-client"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

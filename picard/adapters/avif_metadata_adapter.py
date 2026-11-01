@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "avif-metadata"
 _BASE = "https://api.avifmetadata.com/v1"
-_TOKEN_ENV = "AVIF_METADATA_TOKEN"
+_TOKEN_ENV     = "AVIF_METADATA_TOKEN"
+_API_DOCS_URL  = "https://aomediacodec.github.io/av1-avif/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

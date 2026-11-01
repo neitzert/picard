@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zoho-creator-note"
 _BASE = "https://api.zohocreator.com/v1"
 _TOKEN_ENV = "ZOHO_CREATOR_TOKEN"
+_API_DOCS_URL  = "https://www.zoho.com/crm/developer/docs/api/v7/"
+_API_VERSION   = "v7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

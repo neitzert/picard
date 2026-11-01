@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "swarm-metadata"
 _BASE = "https://api.swarmmetadata.com/v1"
-_TOKEN_ENV = "SWARM_METADATA_TOKEN"
+_TOKEN_ENV     = "SWARM_METADATA_TOKEN"
+_API_DOCS_URL  = "https://developer.foursquare.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wazuh-rule-note"
 _BASE = "https://api.wazuhrule.com/v1"
-_TOKEN_ENV = "WAZUH_RULE_TOKEN"
+_TOKEN_ENV     = "WAZUH_RULE_TOKEN"
+_API_DOCS_URL  = "https://documentation.wazuh.com/current/user-manual/api/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "iso8583-field60"
+_API_DOCS_URL  = "https://www.iso.org/standard/31628.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class Iso8583Field60Adapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "earthly-note"
 _BASE = "https://api.earthly.com/v1"
-_TOKEN_ENV = "EARTHLY_TOKEN"
+_TOKEN_ENV     = "EARTHLY_TOKEN"
+_API_DOCS_URL  = "https://docs.earthly.dev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "zoho-crm-lead-note"
 _BASE = "https://api.zohocrmlead.com/v1"
 _TOKEN_ENV = "ZOHO_CRM_LEAD_TOKEN"
+_API_DOCS_URL  = "https://www.zoho.com/crm/developer/docs/api/v7/"
+_API_VERSION   = "v7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

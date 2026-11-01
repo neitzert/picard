@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "clearcase-comment"
 _TOKEN_ENV = "CLEARCASE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.ibm.com/docs/en/rational-clearcase/9.1.0?topic=clearcase-rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.clearcase.com/v1"
 
 

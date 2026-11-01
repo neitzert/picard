@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nostr-about"
 _BASE = "https://api.nostrabout.com/v1"
-_TOKEN_ENV = "NOSTR_ABOUT_TOKEN"
+_TOKEN_ENV     = "NOSTR_ABOUT_TOKEN"
+_API_DOCS_URL  = "https://github.com/nostr-protocol/nips/blob/master/01.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

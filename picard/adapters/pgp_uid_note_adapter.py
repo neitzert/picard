@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pgp-uid-note"
 _BASE = "https://api.pgpuid.com/v1"
 _TOKEN_ENV = "PGP_UID_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4880"
+_API_VERSION   = "rfc-4880"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

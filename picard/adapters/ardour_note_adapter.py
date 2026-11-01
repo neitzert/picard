@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ardour-note"
 _BASE = "https://api.ardour.com/v1"
-_TOKEN_ENV = "ARDOUR_TOKEN"
+_TOKEN_ENV     = "ARDOUR_TOKEN"
+_API_DOCS_URL  = "https://ardour.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

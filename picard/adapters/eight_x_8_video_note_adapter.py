@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "eight-x-8-video-note"
 _BASE = "https://api.eightx8video.com/v1"
-_TOKEN_ENV = "EIGHT_X_8_VIDEO_TOKEN"
+_TOKEN_ENV     = "EIGHT_X_8_VIDEO_TOKEN"
+_API_DOCS_URL  = "https://developer.8x8.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

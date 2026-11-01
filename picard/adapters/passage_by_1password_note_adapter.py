@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "passage-by-1password-note"
 _BASE = "https://api.passageby1password.com/v1"
 _TOKEN_ENV = "PASSAGE_BY_1PASSWORD_TOKEN"
+_API_DOCS_URL  = "https://docs.passage.id/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

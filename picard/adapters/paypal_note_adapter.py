@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "paypal-note"
 _BASE = "https://api.paypal.com/v1"
-_TOKEN_ENV = "PAYPAL_TOKEN"
+_TOKEN_ENV     = "PAYPAL_TOKEN"
+_API_DOCS_URL  = "https://developer.paypal.com/api/rest/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

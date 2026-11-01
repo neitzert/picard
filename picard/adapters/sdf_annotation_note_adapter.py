@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sdf-annotation-note"
 _BASE = "https://api.sdfannotation.com/v1"
-_TOKEN_ENV = "SDF_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "SDF_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://discover.3ds.com/sites/default/files/2020-08/biovia_ctfileformats_2020.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

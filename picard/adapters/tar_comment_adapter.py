@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "tar-comment"
 _TOKEN_ENV = "TAR_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.tar.com/v1"
 
 

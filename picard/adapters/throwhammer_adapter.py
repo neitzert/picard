@@ -69,6 +69,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://www.usenix.org/conference/usenixsecurity18/presentation/tatar"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 _HAS_PYVERBS = False
 try:
     import pyverbs.device as pvd

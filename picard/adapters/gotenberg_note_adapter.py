@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gotenberg-note"
 _BASE = "https://api.gotenberg.com/v1"
-_TOKEN_ENV = "GOTENBERG_TOKEN"
+_TOKEN_ENV     = "GOTENBERG_TOKEN"
+_API_DOCS_URL  = "https://gotenberg.dev/docs/getting-started/introduction"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

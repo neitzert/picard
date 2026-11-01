@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hpfs-note"
 _BASE = "https://api.hpfs.com/v1"
 _TOKEN_ENV = "HPFS_TOKEN"
+_API_DOCS_URL  = "https://www.ibm.com/docs/en/aix/7.3?topic=hpfs-high-performance-file-system"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

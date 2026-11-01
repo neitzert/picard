@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sendgrid-note"
 _BASE = "https://api.sendgrid.com/v3"
-_TOKEN_ENV = "SENDGRID_TOKEN"
+_TOKEN_ENV     = "SENDGRID_TOKEN"
+_API_DOCS_URL  = "https://docs.sendgrid.com/api-reference/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

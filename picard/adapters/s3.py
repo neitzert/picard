@@ -14,6 +14,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://docs.aws.amazon.com/AmazonS3/latest/API/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class S3Adapter(Adapter):
     """Scatter chunks into S3 objects."""

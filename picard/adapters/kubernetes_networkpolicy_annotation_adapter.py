@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kubernetes-networkpolicy-annotation"
 _BASE = "https://api.kubernetesnetworkpolicyannotation.com/v1"
-_TOKEN_ENV = "KUBERNETES_NETWORKPOLICY_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "KUBERNETES_NETWORKPOLICY_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sendible-note"
 _BASE = "https://api.sendible.com/v1"
-_TOKEN_ENV = "SENDIBLE_TOKEN"
+_TOKEN_ENV     = "SENDIBLE_TOKEN"
+_API_DOCS_URL  = "https://sendible.com/developers/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

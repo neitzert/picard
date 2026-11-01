@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zendesk-chat-note"
 _BASE = "https://api.zendeskchat.com/v1"
-_TOKEN_ENV = "ZENDESK_CHAT_TOKEN"
+_TOKEN_ENV     = "ZENDESK_CHAT_TOKEN"
+_API_DOCS_URL  = "https://developer.zendesk.com/api-reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

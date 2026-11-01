@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pagerduty-note2"
 _BASE = "https://api.pagerduty2.com/v1"
 _TOKEN_ENV = "PAGERDUTY2_TOKEN"
+_API_DOCS_URL  = "https://developer.pagerduty.com/api-reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pro-tools-note"
 _BASE = "https://api.protools.com/v1"
-_TOKEN_ENV = "PRO_TOOLS_TOKEN"
+_TOKEN_ENV     = "PRO_TOOLS_TOKEN"
+_API_DOCS_URL  = "https://resources.avid.com/SupportFiles/PT/Pro_Tools_REST_API.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

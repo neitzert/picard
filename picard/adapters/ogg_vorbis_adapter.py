@@ -17,7 +17,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ogg-vorbis"
-_TAG_KEY = "PICARD"
+_TAG_KEY       = "PICARD"
+_API_DOCS_URL  = "https://www.xiph.org/vorbis/doc/v-comment.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class OggVorbisAdapter(Adapter):

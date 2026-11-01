@@ -12,6 +12,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "greenhouse-note"
 _BASE_URL = "https://harvest.greenhouse.io/v1"
+_API_DOCS_URL  = "https://developers.greenhouse.io/harvest.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

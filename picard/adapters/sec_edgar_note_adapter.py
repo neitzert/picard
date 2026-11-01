@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sec-edgar-note"
 _BASE = "https://api.secedgar.com/v1"
 _TOKEN_ENV = "SEC_EDGAR_TOKEN"
+_API_DOCS_URL  = "https://www.sec.gov/developer"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

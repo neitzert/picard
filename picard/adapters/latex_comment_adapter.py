@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "latex-comment"
 _TOKEN_ENV = "LATEX_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.latex-project.org/help/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.latex.com/v1"
 
 

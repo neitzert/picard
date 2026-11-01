@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gooddata-note"
 _BASE = "https://api.gooddata.com/v1"
-_TOKEN_ENV = "GOODDATA_TOKEN"
+_TOKEN_ENV     = "GOODDATA_TOKEN"
+_API_DOCS_URL  = "https://www.gooddata.com/developers/cloud-native/doc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lims365-note"
 _BASE = "https://api.lims365.com/v1"
-_TOKEN_ENV = "LIMS365_TOKEN"
+_TOKEN_ENV     = "LIMS365_TOKEN"
+_API_DOCS_URL  = "https://www.lims365.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

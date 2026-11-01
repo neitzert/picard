@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hspice-comment"
 _TOKEN_ENV = "HSPICE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.synopsys.com/implementation-and-signoff/ams-simulation/primesim-hspice.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.hspice.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "openmetadata-description"
 _BASE = "https://api.openmetadata.com/v1"
-_TOKEN_ENV = "OPENMETADATA_TOKEN"
+_TOKEN_ENV     = "OPENMETADATA_TOKEN"
+_API_DOCS_URL  = "https://docs.open-metadata.org/swagger.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

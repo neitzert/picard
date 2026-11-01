@@ -17,7 +17,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "nvme-vs-field"
+_NAME          = "nvme-vs-field"
+_API_DOCS_URL  = "https://nvmexpress.org/developers/nvme-specification/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _STORE: dict[str, str] = {}
 
 

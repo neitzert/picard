@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "synop-remark"
 _BASE = "https://api.synopremark.com/v1"
-_TOKEN_ENV = "SYNOP_REMARK_TOKEN"
+_TOKEN_ENV     = "SYNOP_REMARK_TOKEN"
+_API_DOCS_URL  = "https://library.wmo.int/records/item/35713"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

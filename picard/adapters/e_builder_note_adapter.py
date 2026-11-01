@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "e-builder-note"
 _BASE = "https://api.ebuilder.com/v1"
-_TOKEN_ENV = "E_BUILDER_TOKEN"
+_TOKEN_ENV     = "E_BUILDER_TOKEN"
+_API_DOCS_URL  = "https://developer.e-builder.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

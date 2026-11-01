@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "collada-extra"
 _BASE = "https://api.colladaextra.com/v1"
-_TOKEN_ENV = "COLLADA_EXTRA_TOKEN"
+_TOKEN_ENV     = "COLLADA_EXTRA_TOKEN"
+_API_DOCS_URL  = "https://www.khronos.org/collada/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

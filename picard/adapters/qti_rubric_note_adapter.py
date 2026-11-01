@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "qti-rubric-note"
 _BASE = "https://api.qtirubric.com/v1"
-_TOKEN_ENV = "QTI_RUBRIC_TOKEN"
+_TOKEN_ENV     = "QTI_RUBRIC_TOKEN"
+_API_DOCS_URL  = "https://www.imsglobal.org/question/qtiv3p0/imsqti_v3p0_impl.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

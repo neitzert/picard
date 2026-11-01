@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fastly-vcl-note"
 _BASE = "https://api.fastlyvcl.com/v1"
 _TOKEN_ENV = "FASTLY_VCL_TOKEN"
+_API_DOCS_URL  = "https://developer.fastly.com/reference/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

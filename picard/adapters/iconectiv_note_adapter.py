@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "iconectiv-note"
 _BASE = "https://api.iconectiv.com/v1"
-_TOKEN_ENV = "ICONECTIV_TOKEN"
+_TOKEN_ENV     = "ICONECTIV_TOKEN"
+_API_DOCS_URL  = "https://developer.iconectiv.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

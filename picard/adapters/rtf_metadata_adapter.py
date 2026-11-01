@@ -18,6 +18,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rtf_metadata"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-rtf/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 # Regex to extract the content of \doccomm {...}
 _DOCCOMM_RE = re.compile(r"\{\\doccomm ([^}]*)\}", re.DOTALL)

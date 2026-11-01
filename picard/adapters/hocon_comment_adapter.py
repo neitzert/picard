@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hocon-comment"
-_TOKEN_ENV = "HOCON_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "HOCON_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://github.com/lightbend/config/blob/main/HOCON.md"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hocon.com/v1"
 
 

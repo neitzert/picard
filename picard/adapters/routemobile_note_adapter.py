@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "routemobile-note"
 _BASE = "https://api.routemobile.com/v1"
-_TOKEN_ENV = "ROUTEMOBILE_TOKEN"
+_TOKEN_ENV     = "ROUTEMOBILE_TOKEN"
+_API_DOCS_URL  = "https://routemobile.com/developer-portal/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

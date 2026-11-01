@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "monero-extra-note"
 _BASE = "https://api.moneroextra.com/v1"
-_TOKEN_ENV = "MONERO_EXTRA_TOKEN"
+_TOKEN_ENV     = "MONERO_EXTRA_TOKEN"
+_API_DOCS_URL  = "https://www.getmonero.org/resources/developer-guides/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

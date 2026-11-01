@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "yourcause-note"
 _BASE = "https://api.yourcause.com/v1"
-_TOKEN_ENV = "YOURCAUSE_TOKEN"
+_TOKEN_ENV     = "YOURCAUSE_TOKEN"
+_API_DOCS_URL  = "https://solutions.blackbaud.com/yourcause/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

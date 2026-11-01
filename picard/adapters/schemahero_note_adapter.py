@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "schemahero-note"
 _BASE = "https://api.schemahero.com/v1"
 _TOKEN_ENV = "SCHEMAHERO_TOKEN"
+_API_DOCS_URL  = "https://schemahero.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

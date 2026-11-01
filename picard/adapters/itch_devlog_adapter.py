@@ -13,6 +13,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "itch-devlog"
 _BASE = "https://itch.io"
+_API_DOCS_URL  = "https://itch.io/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

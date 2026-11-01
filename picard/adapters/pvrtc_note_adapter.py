@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pvrtc-note"
 _BASE = "https://api.pvrtc.com/v1"
-_TOKEN_ENV = "PVRTC_TOKEN"
+_TOKEN_ENV     = "PVRTC_TOKEN"
+_API_DOCS_URL  = "https://developer.imaginationtech.com/pvrtc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -6,7 +6,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "deviantart-description"
 _API_BASE = "https://www.deviantart.com/api/v1/oauth2"
-_AUTH_URL = "https://www.deviantart.com/oauth2/token"
+_AUTH_URL      = "https://www.deviantart.com/oauth2/token"
+_API_DOCS_URL  = "https://www.deviantart.com/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class DeviantArtDescriptionAdapter(Adapter):

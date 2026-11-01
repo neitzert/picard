@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "incapsula-note"
 _BASE = "https://api.incapsula.com/v1"
-_TOKEN_ENV = "INCAPSULA_TOKEN"
+_TOKEN_ENV     = "INCAPSULA_TOKEN"
+_API_DOCS_URL  = "https://docs.imperva.com/bundle/cloud-application-security/page/api/api.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

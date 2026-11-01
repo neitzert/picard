@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "junodownload-note"
 _BASE = "https://api.junodownload.com/v1"
-_TOKEN_ENV = "JUNODOWNLOAD_TOKEN"
+_TOKEN_ENV     = "JUNODOWNLOAD_TOKEN"
+_API_DOCS_URL  = "https://www.junodownload.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

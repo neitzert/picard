@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "meditech-note"
 _BASE = "https://api.meditech.com/v1"
-_TOKEN_ENV = "MEDITECH_TOKEN"
+_TOKEN_ENV     = "MEDITECH_TOKEN"
+_API_DOCS_URL  = "https://ehr.meditech.com/api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

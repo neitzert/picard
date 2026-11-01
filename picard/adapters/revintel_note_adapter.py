@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "revintel-note"
 _BASE = "https://api.revintel.com/v1"
-_TOKEN_ENV = "REVINTEL_TOKEN"
+_TOKEN_ENV     = "REVINTEL_TOKEN"
+_API_DOCS_URL  = "https://docs.revintel.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

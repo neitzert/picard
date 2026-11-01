@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "elixir-mix-note"
 _BASE = "https://api.elixirmix.com/v1"
 _TOKEN_ENV = "ELIXIR_MIX_TOKEN"
+_API_DOCS_URL  = "https://hexdocs.pm/elixir/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

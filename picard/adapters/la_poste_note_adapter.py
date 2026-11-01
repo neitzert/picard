@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "la-poste-note"
 _BASE = "https://api.laposte.com/v1"
 _TOKEN_ENV = "LA_POSTE_TOKEN"
+_API_DOCS_URL  = "https://developer.laposte.fr/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

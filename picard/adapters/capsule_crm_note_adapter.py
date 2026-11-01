@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'capsule-crm-note'
+_ADAPTER_NAME  = 'capsule-crm-note'
+_API_DOCS_URL  = "https://developer.capsulecrm.com/v2/overview/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class CapsuleCrmNoteAdapter(Adapter):

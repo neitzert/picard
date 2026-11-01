@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'campaign-monitor'
-_API_BASE = 'https://api.createsend.com/api/v3.3'
+_API_BASE      = 'https://api.createsend.com/api/v3.3'
+_API_DOCS_URL  = "https://www.campaignmonitor.com/api/v3-3/"
+_API_VERSION   = "v3.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 class CampaignMonitorAdapter(Adapter):

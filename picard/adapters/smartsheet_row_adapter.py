@@ -12,6 +12,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "smartsheet-row"
 _BASE = "https://api.smartsheet.com/2.0"
+_API_DOCS_URL  = "https://smartsheet.redoc.ly/"
+_API_VERSION   = "2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

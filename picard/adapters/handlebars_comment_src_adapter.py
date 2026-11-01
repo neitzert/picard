@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "handlebars-comment-src"
-_TOKEN_ENV = "HANDLEBARS_COMMENT_SRC_API_TOKEN"
+_TOKEN_ENV     = "HANDLEBARS_COMMENT_SRC_API_TOKEN"
+_API_DOCS_URL  = "https://handlebarsjs.com/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.handlebars.com/v1"
 
 

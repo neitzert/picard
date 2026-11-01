@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "keystone-note"
 _BASE = "https://api.keystone.com/v1"
-_TOKEN_ENV = "KEYSTONE_TOKEN"
+_TOKEN_ENV     = "KEYSTONE_TOKEN"
+_API_DOCS_URL  = "https://keystonejs.com/docs/graphql/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

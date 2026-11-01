@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "radware-policy-description"
 _BASE = "https://api.radwarepolicy.com/v1"
-_TOKEN_ENV = "RADWARE_POLICY_TOKEN"
+_TOKEN_ENV     = "RADWARE_POLICY_TOKEN"
+_API_DOCS_URL  = "https://portals.radware.com/DevRadware/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

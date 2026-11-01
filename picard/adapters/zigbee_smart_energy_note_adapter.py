@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zigbee-smart-energy-note"
 _BASE = "https://api.zigbeesmartenergy.com/v1"
-_TOKEN_ENV = "ZIGBEE_SMART_ENERGY_TOKEN"
+_TOKEN_ENV     = "ZIGBEE_SMART_ENERGY_TOKEN"
+_API_DOCS_URL  = "https://zigbeealliance.org/solution/zigbee/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

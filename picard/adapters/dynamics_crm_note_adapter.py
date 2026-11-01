@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dynamics-crm-note"
 _BASE = "https://api.dynamicscrm.com/v1"
 _TOKEN_ENV = "DYNAMICS_CRM_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/dynamics365/"
+_API_VERSION   = "v9.2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "systemd-unit-doc"
 _BASE = "https://api.systemdunitdoc.com/v1"
 _TOKEN_ENV = "SYSTEMD_UNIT_DOC_TOKEN"
+_API_DOCS_URL  = "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

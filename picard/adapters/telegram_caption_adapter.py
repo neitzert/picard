@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "telegram-caption"
 _BASE = "https://api.telegramcaption.com/v1"
 _TOKEN_ENV = "TELEGRAM_CAPTION_TOKEN"
+_API_DOCS_URL  = "https://core.telegram.org/bots/api"
+_API_VERSION   = "7.10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "kusto-comment"
 _TOKEN_ENV = "KUSTO_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/api/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.kusto.com/v1"
 
 

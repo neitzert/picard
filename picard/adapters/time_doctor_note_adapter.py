@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "time-doctor-note"
 _BASE = "https://api.timedoctor.com/v1"
-_TOKEN_ENV = "TIME_DOCTOR_TOKEN"
+_TOKEN_ENV     = "TIME_DOCTOR_TOKEN"
+_API_DOCS_URL  = "https://webapi.timedoctor.com/doc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

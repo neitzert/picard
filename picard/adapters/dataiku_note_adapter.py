@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dataiku-note"
 _BASE = "https://api.dataiku.com/v1"
 _TOKEN_ENV = "DATAIKU_TOKEN"
+_API_DOCS_URL  = "https://doc.dataiku.com/dss/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

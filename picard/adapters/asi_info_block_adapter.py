@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "asi-info-block"
 _BASE = "https://api.asiinfoblock.com/v1"
-_TOKEN_ENV = "ASI_INFO_BLOCK_TOKEN"
+_TOKEN_ENV     = "ASI_INFO_BLOCK_TOKEN"
+_API_DOCS_URL  = "https://developer.asicentral.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

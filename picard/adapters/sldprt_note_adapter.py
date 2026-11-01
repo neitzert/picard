@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sldprt-note"
 _BASE = "https://api.sldprt.com/v1"
-_TOKEN_ENV = "SLDPRT_TOKEN"
+_TOKEN_ENV     = "SLDPRT_TOKEN"
+_API_DOCS_URL  = "https://help.solidworks.com/2023/english/SolidWorks/sldworks/c_file_types.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

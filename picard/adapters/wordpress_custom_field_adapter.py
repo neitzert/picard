@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wordpress-custom-field"
 _BASE = "https://api.wordpresscustomfield.com/v1"
-_TOKEN_ENV = "WORDPRESS_CUSTOM_FIELD_TOKEN"
+_TOKEN_ENV     = "WORDPRESS_CUSTOM_FIELD_TOKEN"
+_API_DOCS_URL  = "https://developer.wordpress.org/rest-api/reference/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

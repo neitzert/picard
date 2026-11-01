@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "accumatica-note"
 _BASE = "https://api.accumatica.com/v1"
-_TOKEN_ENV = "ACCUMATICA_TOKEN"
+_TOKEN_ENV     = "ACCUMATICA_TOKEN"
+_API_DOCS_URL  = "https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=developer_guide_intro"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

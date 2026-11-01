@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "civicplus-note"
 _BASE = "https://api.civicplus.com/v1"
-_TOKEN_ENV = "CIVICPLUS_TOKEN"
+_TOKEN_ENV     = "CIVICPLUS_TOKEN"
+_API_DOCS_URL  = "https://developer.civicplus.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

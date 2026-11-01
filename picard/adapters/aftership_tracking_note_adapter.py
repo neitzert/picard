@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aftership-tracking-note"
 _BASE = "https://api.aftershiptracking.com/v1"
-_TOKEN_ENV = "AFTERSHIP_TRACKING_TOKEN"
+_TOKEN_ENV     = "AFTERSHIP_TRACKING_TOKEN"
+_API_DOCS_URL  = "https://developers.aftership.com/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

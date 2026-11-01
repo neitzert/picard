@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mulesoft-anypoint-note"
 _BASE = "https://api.mulesoftanypoint.com/v1"
 _TOKEN_ENV = "MULESOFT_ANYPOINT_TOKEN"
+_API_DOCS_URL  = "https://docs.mulesoft.com/mule-runtime/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

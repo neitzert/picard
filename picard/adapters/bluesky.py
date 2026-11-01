@@ -20,6 +20,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _AT_URI_RE = re.compile(r"at://[^/]+/app\.bsky\.feed\.post/([a-z0-9]+)")
+_API_DOCS_URL  = "https://docs.bsky.app/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class BlueskyAdapter(Adapter):

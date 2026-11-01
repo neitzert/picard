@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aac-itunes-tag"
-_TOKEN_ENV = "AAC_ITUNES_TAG_API_TOKEN"
+_TOKEN_ENV     = "AAC_ITUNES_TAG_API_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/avfoundation/media_assets"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.aac.com/v1"
 
 

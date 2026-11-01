@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "prepr-cms-note"
 _BASE = "https://api.preprcms.com/v1"
-_TOKEN_ENV = "PREPR_CMS_TOKEN"
+_TOKEN_ENV     = "PREPR_CMS_TOKEN"
+_API_DOCS_URL  = "https://docs.prepr.io/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

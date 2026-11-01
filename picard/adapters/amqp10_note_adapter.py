@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "amqp10-note"
 _BASE = "https://api.amqp10.com/v1"
 _TOKEN_ENV = "AMQP10_TOKEN"
+_API_DOCS_URL  = "https://www.amqp.org/resources/specifications"
+_API_VERSION   = "1.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'youtrack-issue'
+_ADAPTER_NAME  = 'youtrack-issue'
+_API_DOCS_URL  = "https://www.jetbrains.com/help/youtrack/devportal/youtrack-rest-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _API_BASE = 'https://youtrack.example.com/api'
 
 

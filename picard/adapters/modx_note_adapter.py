@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "modx-note"
 _BASE = "https://api.modx.com/v1"
-_TOKEN_ENV = "MODX_TOKEN"
+_TOKEN_ENV     = "MODX_TOKEN"
+_API_DOCS_URL  = "https://docs.modx.com/current/en/developing-in-modx/other-development-resources/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -18,7 +18,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "kaspa-payload"
 _TESTNET_URL = "https://api-tn11.kaspa.org"
-_MAINNET_URL = "https://api.kaspa.org"
+_MAINNET_URL   = "https://api.kaspa.org"
+_API_DOCS_URL  = "https://api.kaspa.org/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class KaspaPayloadAdapter(Adapter):

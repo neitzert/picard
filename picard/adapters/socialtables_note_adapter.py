@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "socialtables-note"
 _BASE = "https://api.socialtables.com/v1"
-_TOKEN_ENV = "SOCIALTABLES_TOKEN"
+_TOKEN_ENV     = "SOCIALTABLES_TOKEN"
+_API_DOCS_URL  = "https://developer.socialtables.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

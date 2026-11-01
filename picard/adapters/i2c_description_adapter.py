@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "i2c-description"
 _BASE = "https://api.i2c.com/v1"
-_TOKEN_ENV = "I2C_TOKEN"
+_TOKEN_ENV     = "I2C_TOKEN"
+_API_DOCS_URL  = "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

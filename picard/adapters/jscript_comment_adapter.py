@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "jscript-comment"
-_TOKEN_ENV = "JSCRIPT_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "JSCRIPT_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/scripting/jscript/jscript-language-reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.jscript.com/v1"
 
 

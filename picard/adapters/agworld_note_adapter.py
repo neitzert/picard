@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "agworld-note"
 _BASE = "https://api.agworld.com/v1"
-_TOKEN_ENV = "AGWORLD_TOKEN"
+_TOKEN_ENV     = "AGWORLD_TOKEN"
+_API_DOCS_URL  = "https://developers.agworld.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

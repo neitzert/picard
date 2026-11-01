@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "housing-com-note"
 _BASE = "https://api.housingcom.com/v1"
-_TOKEN_ENV = "HOUSING_COM_TOKEN"
+_TOKEN_ENV     = "HOUSING_COM_TOKEN"
+_API_DOCS_URL  = "https://housing.com/in/developers"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gmp-note"
 _BASE = "https://api.gmp.com/v1"
-_TOKEN_ENV = "GMP_TOKEN"
+_TOKEN_ENV     = "GMP_TOKEN"
+_API_DOCS_URL  = "https://gmplib.org/manual/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

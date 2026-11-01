@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cvs-commit-comment"
 _TOKEN_ENV = "CVS_COMMIT_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://savannah.nongnu.org/projects/cvs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.cvs.com/v1"
 
 

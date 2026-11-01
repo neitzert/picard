@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "avionte-note"
 _BASE = "https://api.avionte.com/v1"
-_TOKEN_ENV = "AVIONTE_TOKEN"
+_TOKEN_ENV     = "AVIONTE_TOKEN"
+_API_DOCS_URL  = "https://developers.avionte.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "groovy-comment"
 _TOKEN_ENV = "GROOVY_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.groovy-lang.org/latest/html/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.groovy.com/v1"
 
 

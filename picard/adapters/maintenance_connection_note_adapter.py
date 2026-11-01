@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "maintenance-connection-note"
 _BASE = "https://api.maintenanceconnection.com/v1"
-_TOKEN_ENV = "MAINTENANCE_CONNECTION_TOKEN"
+_TOKEN_ENV     = "MAINTENANCE_CONNECTION_TOKEN"
+_API_DOCS_URL  = "https://www.maintenanceconnection.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

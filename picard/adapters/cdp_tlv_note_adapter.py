@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cdp-tlv-note"
 _BASE = "https://api.cdptlv.com/v1"
-_TOKEN_ENV = "CDP_TLV_TOKEN"
+_TOKEN_ENV     = "CDP_TLV_TOKEN"
+_API_DOCS_URL  = "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/configuration/xe-16/cdp-xe-16-book.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

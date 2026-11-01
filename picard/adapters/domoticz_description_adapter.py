@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "domoticz-description"
 _BASE = "https://api.domoticz.com/v1"
-_TOKEN_ENV = "DOMOTICZ_TOKEN"
+_TOKEN_ENV     = "DOMOTICZ_TOKEN"
+_API_DOCS_URL  = "https://www.domoticz.com/wiki/Domoticz_API/JSON_URL%27s"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

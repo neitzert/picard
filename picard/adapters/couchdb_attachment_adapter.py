@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "couchdb-attachment"
 _BASE = "https://api.couchdbattachment.com/v1"
 _TOKEN_ENV = "COUCHDB_ATTACHMENT_TOKEN"
+_API_DOCS_URL  = "https://docs.couchdb.org/en/stable/"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

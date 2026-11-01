@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "thingspeak-note"
 _BASE = "https://api.thingspeak.com/v1"
-_TOKEN_ENV = "THINGSPEAK_TOKEN"
+_TOKEN_ENV     = "THINGSPEAK_TOKEN"
+_API_DOCS_URL  = "https://www.mathworks.com/help/thingspeak/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

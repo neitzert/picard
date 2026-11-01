@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chili-piper-note"
 _BASE = "https://api.chilipiper.com/v1"
-_TOKEN_ENV = "CHILI_PIPER_TOKEN"
+_TOKEN_ENV     = "CHILI_PIPER_TOKEN"
+_API_DOCS_URL  = "https://developers.chilipiper.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

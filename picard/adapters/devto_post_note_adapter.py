@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "devto-post-note"
 _BASE = "https://api.devtopost.com/v1"
 _TOKEN_ENV = "DEVTO_POST_TOKEN"
+_API_DOCS_URL  = "https://developers.forem.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

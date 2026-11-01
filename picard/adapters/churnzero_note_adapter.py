@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "churnzero-note"
 _BASE = "https://api.churnzero.com/v1"
-_TOKEN_ENV = "CHURNZERO_TOKEN"
+_TOKEN_ENV     = "CHURNZERO_TOKEN"
+_API_DOCS_URL  = "https://support.churnzero.com/hc/en-us/articles/360004683552"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

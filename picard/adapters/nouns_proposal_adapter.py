@@ -8,7 +8,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NOUNS_GOVERNOR = "0x6f3E6272A167e8AcCb32072d08E0957F9c79223d"
-_ETH_RPC = "https://cloudflare-eth.com"
+_ETH_RPC       = "https://cloudflare-eth.com"
+_API_DOCS_URL  = "https://nouns.wtf/vote"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class NounsProposalAdapter(Adapter):

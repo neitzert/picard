@@ -17,7 +17,11 @@ class LineaCalldataAdapter(Adapter):
 
     NAME = "linea-calldata"
     DEFAULT_RPC = "https://rpc.linea.build"
-    CHAIN_ID = 59144
+    CHAIN_ID       = 59144
+    _API_DOCS_URL  = "https://docs.linea.build/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

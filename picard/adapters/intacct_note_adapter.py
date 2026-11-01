@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "intacct-note"
 _BASE = "https://api.intacct.com/v1"
-_TOKEN_ENV = "INTACCT_TOKEN"
+_TOKEN_ENV     = "INTACCT_TOKEN"
+_API_DOCS_URL  = "https://developer.intacct.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

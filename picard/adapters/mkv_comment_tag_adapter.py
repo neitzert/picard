@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mkv-comment-tag"
 _TOKEN_ENV = "MKV_COMMENT_TAG_API_TOKEN"
+_API_DOCS_URL  = "https://www.matroska.org/technical/specs/index.html"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.mkv.com/v1"
 
 

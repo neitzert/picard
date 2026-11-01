@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "neos-litigation-note"
 _BASE = "https://api.neoslitigation.com/v1"
-_TOKEN_ENV = "NEOS_LITIGATION_TOKEN"
+_TOKEN_ENV     = "NEOS_LITIGATION_TOKEN"
+_API_DOCS_URL  = "https://docs.neos.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

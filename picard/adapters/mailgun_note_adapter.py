@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mailgun-note"
 _BASE = "https://api.mailgun.net/v3"
-_TOKEN_ENV = "MAILGUN_TOKEN"
+_TOKEN_ENV     = "MAILGUN_TOKEN"
+_API_DOCS_URL  = "https://documentation.mailgun.com/docs/mailgun/api-reference/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

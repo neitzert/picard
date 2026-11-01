@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mp3-id3-geob"
-_TOKEN_ENV = "MP3_ID3_GEOB_API_TOKEN"
+_TOKEN_ENV     = "MP3_ID3_GEOB_API_TOKEN"
+_API_DOCS_URL  = "https://id3.org/id3v2.3.0"
+_API_VERSION   = "v2.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mp3.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "determine-note"
 _BASE = "https://api.determine.com/v1"
-_TOKEN_ENV = "DETERMINE_TOKEN"
+_TOKEN_ENV     = "DETERMINE_TOKEN"
+_API_DOCS_URL  = "https://compass.coupa.com/en-US/products/product-documentation/technical-documentation/determine-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

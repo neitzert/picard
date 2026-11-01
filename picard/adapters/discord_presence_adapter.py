@@ -24,7 +24,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "discord-presence"
+_NAME          = "discord-presence"
+_API_DOCS_URL  = "https://discord.com/developers/docs/reference"
+_API_VERSION   = "10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _extract_manifest(encoded_chunk: str) -> str:

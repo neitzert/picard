@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "xlsx-category"
 _BASE = "https://api.xlsxcategory.com/v1"
 _TOKEN_ENV = "XLSX_CATEGORY_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

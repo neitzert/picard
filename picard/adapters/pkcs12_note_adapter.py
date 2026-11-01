@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "pkcs12-note"
 _BASE = "https://api.pkcs12.com/v1"
 _TOKEN_ENV = "PKCS12_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc7292"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

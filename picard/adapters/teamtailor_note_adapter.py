@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "teamtailor-note"
 _BASE = "https://api.teamtailor.com/v1"
 _TOKEN_ENV = "TEAMTAILOR_TOKEN"
+_API_DOCS_URL  = "https://docs.teamtailor.com/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

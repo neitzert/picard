@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "marqeta-description"
 _BASE = "https://api.marqeta.com/v1"
-_TOKEN_ENV = "MARQETA_TOKEN"
+_TOKEN_ENV     = "MARQETA_TOKEN"
+_API_DOCS_URL  = "https://www.marqeta.com/docs/developer-guides/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

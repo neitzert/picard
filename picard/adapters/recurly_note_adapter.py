@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "recurly-note"
 _BASE = "https://v3.recurly.com"
 _TOKEN_ENV = "RECURLY_TOKEN"
+_API_DOCS_URL  = "https://developers.recurly.com/api/v2021-02-25/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

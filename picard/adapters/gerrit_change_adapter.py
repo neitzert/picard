@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "gerrit-change"
+_API_DOCS_URL  = "https://gerrit-review.googlesource.com/Documentation/rest-api.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

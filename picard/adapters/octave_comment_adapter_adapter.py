@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "octave-comment-adapter"
 _TOKEN_ENV = "OCTAVE_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://octave.org/doc/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.octave.com/v1"
 
 

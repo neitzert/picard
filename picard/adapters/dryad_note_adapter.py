@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dryad-note"
 _BASE = "https://api.dryad.com/v1"
-_TOKEN_ENV = "DRYAD_TOKEN"
+_TOKEN_ENV     = "DRYAD_TOKEN"
+_API_DOCS_URL  = "https://datadryad.org/api/v2/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

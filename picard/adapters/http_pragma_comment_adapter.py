@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "http-pragma-comment"
-_TOKEN_ENV = "HTTP_PRAGMA_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "HTTP_PRAGMA_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9110"
+_API_VERSION   = "rfc-9110"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.http.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "redis-search-note"
 _BASE = "https://api.redissearch.com/v1"
-_TOKEN_ENV = "REDIS_SEARCH_TOKEN"
+_TOKEN_ENV     = "REDIS_SEARCH_TOKEN"
+_API_DOCS_URL  = "https://redis.io/docs/"
+_API_VERSION   = "7.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

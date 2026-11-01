@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hl7-fhir-comment"
 _TOKEN_ENV = "HL7_FHIR_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.hl7.org/fhir/http.html"
+_API_VERSION   = "R4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hl7.com/v1"
 
 

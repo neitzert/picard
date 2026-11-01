@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "openlayers-note"
 _BASE = "https://api.openlayers.com/v1"
 _TOKEN_ENV = "OPENLAYERS_TOKEN"
+_API_DOCS_URL  = "https://openlayers.org/en/latest/apidoc/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "routing-graph-note"
 _BASE = "https://api.routinggraph.com/v1"
-_TOKEN_ENV = "ROUTING_GRAPH_TOKEN"
+_TOKEN_ENV     = "ROUTING_GRAPH_TOKEN"
+_API_DOCS_URL  = "https://openrouteservice.org/dev/#/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

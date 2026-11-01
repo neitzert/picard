@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sqitch-note"
 _BASE = "https://api.sqitch.com/v1"
 _TOKEN_ENV = "SQITCH_TOKEN"
+_API_DOCS_URL  = "https://sqitch.org/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

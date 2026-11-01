@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "govqa-note"
 _BASE = "https://api.govqa.com/v1"
-_TOKEN_ENV = "GOVQA_TOKEN"
+_TOKEN_ENV     = "GOVQA_TOKEN"
+_API_DOCS_URL  = "https://www.govqa.com/integrations/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "rex-comment-adapter"
 _TOKEN_ENV = "REX_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://api.rexsoftware.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.rex.com/v1"
 
 

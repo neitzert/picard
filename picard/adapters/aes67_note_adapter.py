@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "aes67-note"
 _BASE = "https://api.aes67.com/v1"
-_TOKEN_ENV = "AES67_TOKEN"
+_TOKEN_ENV     = "AES67_TOKEN"
+_API_DOCS_URL  = "https://www.aes.org/publications/standards/search.cfm?docID=96"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

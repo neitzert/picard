@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "symantec-description"
 _BASE = "https://api.symantec.com/v1"
-_TOKEN_ENV = "SYMANTEC_TOKEN"
+_TOKEN_ENV     = "SYMANTEC_TOKEN"
+_API_DOCS_URL  = "https://apidocs.broadcom.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

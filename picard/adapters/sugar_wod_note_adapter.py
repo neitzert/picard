@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sugar-wod-note"
 _BASE = "https://api.sugarwod.com/v1"
-_TOKEN_ENV = "SUGAR_WOD_TOKEN"
+_TOKEN_ENV     = "SUGAR_WOD_TOKEN"
+_API_DOCS_URL  = "https://www.sugarwod.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

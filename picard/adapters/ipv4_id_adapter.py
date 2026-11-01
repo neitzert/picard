@@ -25,6 +25,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _ADAPTER_NAME = "ipv4-id"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc791"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 async def _companion_cmd(sock_path: str, command: str) -> str | None:

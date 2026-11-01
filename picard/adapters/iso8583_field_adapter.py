@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "iso8583-field"
 _BASE = "https://api.iso8583field.com/v1"
 _TOKEN_ENV = "ISO8583_FIELD_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/31628.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

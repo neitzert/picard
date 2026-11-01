@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "loc8-note"
 _BASE = "https://api.loc8.com/v1"
-_TOKEN_ENV = "LOC8_TOKEN"
+_TOKEN_ENV     = "LOC8_TOKEN"
+_API_DOCS_URL  = "https://loc8.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

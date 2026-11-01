@@ -22,7 +22,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "sysv_shm"
+_NAME          = "sysv_shm"
+_API_DOCS_URL  = "https://man7.org/linux/man-pages/man2/shmget.2.html"
+_API_VERSION   = "linux-6.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _IPC_PRIVATE = 0
 _IPC_CREAT   = 0o1000

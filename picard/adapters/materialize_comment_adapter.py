@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "materialize-comment"
 _TOKEN_ENV = "MATERIALIZE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://materialize.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.materialize.com/v1"
 
 

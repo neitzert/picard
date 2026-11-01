@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "hirebridge-note"
 _BASE = "https://api.hirebridge.com/v1"
-_TOKEN_ENV = "HIREBRIDGE_TOKEN"
+_TOKEN_ENV     = "HIREBRIDGE_TOKEN"
+_API_DOCS_URL  = "https://developer.hirebridge.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

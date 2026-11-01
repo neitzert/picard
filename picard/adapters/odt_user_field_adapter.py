@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "odt-user-field"
 _BASE = "https://api.odtuserfield.com/v1"
 _TOKEN_ENV = "ODT_USER_FIELD_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/"
+_API_VERSION   = "1.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

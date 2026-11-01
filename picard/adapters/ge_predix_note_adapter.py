@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "ge-predix-note"
 _BASE = "https://api.gepredix.com/v1"
-_TOKEN_ENV = "GE_PREDIX_TOKEN"
+_TOKEN_ENV     = "GE_PREDIX_TOKEN"
+_API_DOCS_URL  = "https://docs.predix.io/en-US/content/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

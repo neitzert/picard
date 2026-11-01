@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zuper-note"
 _BASE = "https://api.zuper.com/v1"
-_TOKEN_ENV = "ZUPER_TOKEN"
+_TOKEN_ENV     = "ZUPER_TOKEN"
+_API_DOCS_URL  = "https://docs.zuper.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

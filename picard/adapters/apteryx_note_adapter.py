@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "apteryx-note"
 _BASE = "https://api.apteryx.com/v1"
-_TOKEN_ENV = "APTERYX_TOKEN"
+_TOKEN_ENV     = "APTERYX_TOKEN"
+_API_DOCS_URL  = "https://www.apteryx.com/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

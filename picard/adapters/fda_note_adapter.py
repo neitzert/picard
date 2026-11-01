@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fda-note"
 _BASE = "https://api.fda.com/v1"
-_TOKEN_ENV = "FDA_TOKEN"
+_TOKEN_ENV     = "FDA_TOKEN"
+_API_DOCS_URL  = "https://open.fda.gov/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

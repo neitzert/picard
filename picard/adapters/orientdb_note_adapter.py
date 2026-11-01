@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "orientdb-note"
 _BASE = "https://api.orientdb.com/v1"
-_TOKEN_ENV = "ORIENTDB_TOKEN"
+_TOKEN_ENV     = "ORIENTDB_TOKEN"
+_API_DOCS_URL  = "https://orientdb.org/docs/3.2.x/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

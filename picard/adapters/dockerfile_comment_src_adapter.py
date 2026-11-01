@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "dockerfile-comment-src"
-_TOKEN_ENV = "DOCKERFILE_COMMENT_SRC_API_TOKEN"
+_TOKEN_ENV     = "DOCKERFILE_COMMENT_SRC_API_TOKEN"
+_API_DOCS_URL  = "https://docs.docker.com/engine/reference/builder/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.dockerfile.com/v1"
 
 

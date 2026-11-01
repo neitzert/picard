@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "coinbase-pro-note"
 _BASE = "https://api.coinbasepro.com/v1"
 _TOKEN_ENV = "COINBASE_PRO_TOKEN"
+_API_DOCS_URL  = "https://docs.cloud.coinbase.com/advanced-trade/reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

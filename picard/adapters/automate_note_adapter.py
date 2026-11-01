@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "automate-note"
 _BASE = "https://api.automate.com/v1"
-_TOKEN_ENV = "AUTOMATE_TOKEN"
+_TOKEN_ENV     = "AUTOMATE_TOKEN"
+_API_DOCS_URL  = "https://docs.connectwise.com/ConnectWise_Automate_Documentation/ConnectWise_Automate_API_Documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,8 +10,12 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "cmd-comment"
-_TOKEN_ENV = "CMD_COMMENT_API_TOKEN"
-_BASE_DEFAULT = "https://api.cmd.com/v1"
+_TOKEN_ENV     = "CMD_COMMENT_API_TOKEN"
+_BASE_DEFAULT  = "https://api.cmd.com/v1"
+_API_DOCS_URL  = "https://api.cmd.com/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class CmdCommentAdapter(Adapter):

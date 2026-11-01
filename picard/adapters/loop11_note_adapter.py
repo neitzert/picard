@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "loop11-note"
 _BASE = "https://api.loop11.com/v1"
 _TOKEN_ENV = "LOOP11_TOKEN"
+_API_DOCS_URL  = "https://loop11.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

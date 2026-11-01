@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pinot-note"
 _BASE = "https://api.pinot.com/v1"
-_TOKEN_ENV = "PINOT_TOKEN"
+_TOKEN_ENV     = "PINOT_TOKEN"
+_API_DOCS_URL  = "https://docs.pinot.apache.org/users/api/pinot-rest-admin-interface"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

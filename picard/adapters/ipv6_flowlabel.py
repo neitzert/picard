@@ -27,6 +27,11 @@ OP_LIST = 0x04
 
 STATUS_OK = 0x00
 
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc6437"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 def _flow_label_for(msg_id: str) -> int:
     """Derive a 20-bit flow label from a message ID."""

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "x500-description"
 _BASE = "https://api.x500.com/v1"
 _TOKEN_ENV = "X500_TOKEN"
+_API_DOCS_URL  = "https://docs.x500.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

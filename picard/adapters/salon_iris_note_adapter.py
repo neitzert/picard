@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "salon-iris-note"
 _BASE = "https://api.saloniris.com/v1"
-_TOKEN_ENV = "SALON_IRIS_TOKEN"
+_TOKEN_ENV     = "SALON_IRIS_TOKEN"
+_API_DOCS_URL  = "https://saloniris.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

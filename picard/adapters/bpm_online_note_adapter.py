@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bpm-online-note"
 _BASE = "https://api.bpmonline.com/v1"
-_TOKEN_ENV = "BPM_ONLINE_TOKEN"
+_TOKEN_ENV     = "BPM_ONLINE_TOKEN"
+_API_DOCS_URL  = "https://academy.creatio.com/docs/developer/platform-basics/api-and-integrations"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

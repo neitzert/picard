@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "origami-risk-note"
 _BASE = "https://api.origamirisk.com/v1"
-_TOKEN_ENV = "ORIGAMI_RISK_TOKEN"
+_TOKEN_ENV     = "ORIGAMI_RISK_TOKEN"
+_API_DOCS_URL  = "https://docs.origamirisk.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

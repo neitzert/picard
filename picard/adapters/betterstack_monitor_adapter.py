@@ -15,7 +15,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "betterstack-monitor"
-_API = "https://uptime.betterstack.com/api/v2"
+_API           = "https://uptime.betterstack.com/api/v2"
+_API_DOCS_URL  = "https://betterstack.com/docs/uptime/api/getting-started-with-the-uptime-api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _DUMMY_URL = "https://httpbin.org/status/200"
 
 

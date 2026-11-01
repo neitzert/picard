@@ -74,6 +74,10 @@ def _require_web3() -> None:
 
 # Minimum replacement fee to evict a zero-fee queued transaction via RBF.
 _RBF_GAS_PRICE = 1_000_000_000  # 1 gwei
+_API_DOCS_URL  = "https://ethereum.github.io/execution-apis/api-documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class MempoolAdapter(Adapter):

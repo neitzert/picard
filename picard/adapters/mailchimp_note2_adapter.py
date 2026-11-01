@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "mailchimp-note2"
 _BASE = "https://api.mailchimp2.com/v1"
 _TOKEN_ENV = "MAILCHIMP2_TOKEN"
+_API_DOCS_URL  = "https://mailchimp.com/developer/marketing/api/"
+_API_VERSION   = "3.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 @register_adapter

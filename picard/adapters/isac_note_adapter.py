@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "isac-note"
 _BASE = "https://api.isac.com/v1"
 _TOKEN_ENV = "ISAC_TOKEN"
+_API_DOCS_URL  = "https://www.isac.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

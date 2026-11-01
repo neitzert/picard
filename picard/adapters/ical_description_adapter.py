@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ical-description"
 _BASE = "https://api.ical.com/v1"
 _TOKEN_ENV = "ICAL_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc5545"
+_API_VERSION   = "rfc-5545"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

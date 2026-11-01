@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "clicksend-note"
 _BASE = "https://api.clicksend.com/v1"
-_TOKEN_ENV = "CLICKSEND_TOKEN"
+_TOKEN_ENV     = "CLICKSEND_TOKEN"
+_API_DOCS_URL  = "https://developers.clicksend.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

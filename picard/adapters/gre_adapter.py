@@ -20,6 +20,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _GRE_PROTO_PICARD = 0x88B5  # IEEE Local Experimental Ethertype
 _IPPROTO_GRE = 47  # GRE protocol number (not in socket module on Windows)
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2784"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class GreAdapter(Adapter):

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "g-core-labs-note"
 _BASE = "https://api.gcorelabs.com/v1"
-_TOKEN_ENV = "G_CORE_LABS_TOKEN"
+_TOKEN_ENV     = "G_CORE_LABS_TOKEN"
+_API_DOCS_URL  = "https://api.gcore.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bson-comment"
 _DIR_ENV = "BSON_COMMENT_DIR"
+_API_DOCS_URL  = "https://bsonspec.org/spec.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class BsonCommentAdapter(Adapter):

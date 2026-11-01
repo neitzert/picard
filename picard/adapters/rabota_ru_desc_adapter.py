@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rabota-ru-desc"
 _BASE = "https://api.rabotarudesc.com/v1"
 _TOKEN_ENV = "RABOTA_RU_DESC_TOKEN"
+_API_DOCS_URL  = "https://developer.rabota.ru/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

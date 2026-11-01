@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bytewax-note"
 _BASE = "https://api.bytewax.com/v1"
-_TOKEN_ENV = "BYTEWAX_TOKEN"
+_TOKEN_ENV     = "BYTEWAX_TOKEN"
+_API_DOCS_URL  = "https://docs.bytewax.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

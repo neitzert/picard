@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cif-journal-ref"
 _BASE = "https://api.cifjournalref.com/v1"
 _TOKEN_ENV = "CIF_JOURNAL_REF_TOKEN"
+_API_DOCS_URL  = "https://www.iucr.org/resources/cif"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

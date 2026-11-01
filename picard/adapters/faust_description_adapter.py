@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "faust-description"
 _BASE = "https://api.faust.com/v1"
-_TOKEN_ENV = "FAUST_TOKEN"
+_TOKEN_ENV     = "FAUST_TOKEN"
+_API_DOCS_URL  = "https://faust-streaming.github.io/faust/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

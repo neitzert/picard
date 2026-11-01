@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "metasploit-note"
 _BASE = "https://api.metasploit.com/v1"
-_TOKEN_ENV = "METASPLOIT_TOKEN"
+_TOKEN_ENV     = "METASPLOIT_TOKEN"
+_API_DOCS_URL  = "https://docs.rapid7.com/metasploit/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sat-note"
 _BASE = "https://api.sat.com/v1"
-_TOKEN_ENV = "SAT_TOKEN"
+_TOKEN_ENV     = "SAT_TOKEN"
+_API_DOCS_URL  = "https://api.sat.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

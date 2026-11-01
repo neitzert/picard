@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vtt-subtitle"
 _BASE = "https://api.vttsubtitle.com/v1"
 _TOKEN_ENV = "VTT_SUBTITLE_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/webvtt1/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

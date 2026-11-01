@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gpsd-note"
 _BASE = "https://api.gpsd.com/v1"
-_TOKEN_ENV = "GPSD_TOKEN"
+_TOKEN_ENV     = "GPSD_TOKEN"
+_API_DOCS_URL  = "https://gpsd.gitlab.io/gpsd/gpsd_json.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

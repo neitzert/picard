@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "dynamodb-attr"
 _BASE = "https://api.dynamodbattr.com/v1"
 _TOKEN_ENV = "DYNAMODB_ATTR_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "usda-note"
 _BASE = "https://api.usda.com/v1"
-_TOKEN_ENV = "USDA_TOKEN"
+_TOKEN_ENV     = "USDA_TOKEN"
+_API_DOCS_URL  = "https://api.nal.usda.gov/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

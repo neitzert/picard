@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rpm-summary"
 _BASE = "https://api.rpmsummary.com/v1"
-_TOKEN_ENV = "RPM_SUMMARY_TOKEN"
+_TOKEN_ENV     = "RPM_SUMMARY_TOKEN"
+_API_DOCS_URL  = "https://rpm-software-management.github.io/rpm/manual/spec.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

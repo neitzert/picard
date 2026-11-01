@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mako-comment"
 _TOKEN_ENV = "MAKO_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.makotemplates.org/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mako.com/v1"
 
 

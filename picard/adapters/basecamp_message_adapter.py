@@ -6,6 +6,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "basecamp-message"
 _API_BASE = "https://3.basecampapi.com"
+_API_DOCS_URL  = "https://github.com/basecamp/bc3-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class BasecampMessageAdapter(Adapter):

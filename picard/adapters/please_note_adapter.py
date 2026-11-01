@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "please-note"
 _BASE = "https://api.please.com/v1"
 _TOKEN_ENV = "PLEASE_TOKEN"
+_API_DOCS_URL  = "https://please.build/docs.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

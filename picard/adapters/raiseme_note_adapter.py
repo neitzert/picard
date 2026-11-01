@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "raiseme-note"
 _BASE = "https://api.raiseme.com/v1"
-_TOKEN_ENV = "RAISEME_TOKEN"
+_TOKEN_ENV     = "RAISEME_TOKEN"
+_API_DOCS_URL  = "https://developer.raiseme.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

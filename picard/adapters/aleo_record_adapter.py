@@ -15,7 +15,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "aleo-record"
+_NAME          = "aleo-record"
+_API_DOCS_URL  = "https://developer.aleo.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class AleoRecordAdapter(Adapter):

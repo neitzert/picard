@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bencode-comment"
-_TOKEN_ENV = "BENCODE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "BENCODE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.bittorrent.org/beps/bep_0003.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.bencode.com/v1"
 
 

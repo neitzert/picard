@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "mikrotik-comment"
 _TOKEN_ENV = "MIKROTIK_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://help.mikrotik.com/docs/display/ROS/REST+API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mikrotik.com/v1"
 
 

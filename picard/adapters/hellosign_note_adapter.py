@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hellosign-note"
 _BASE = "https://api.hellosign.com/v1"
 _TOKEN_ENV = "HELLOSIGN_TOKEN"
+_API_DOCS_URL  = "https://developers.hellosign.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

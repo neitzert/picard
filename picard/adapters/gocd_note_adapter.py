@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gocd-note"
 _BASE = "https://api.gocd.com/v1"
-_TOKEN_ENV = "GOCD_TOKEN"
+_TOKEN_ENV     = "GOCD_TOKEN"
+_API_DOCS_URL  = "https://api.gocd.org/current/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -17,6 +17,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "avro-ocf"
+_API_DOCS_URL  = "https://avro.apache.org/docs/current/specification/"
+_API_VERSION   = "1.11"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _SCHEMA = {
     "type": "record",

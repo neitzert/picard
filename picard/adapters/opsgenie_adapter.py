@@ -13,6 +13,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API_URL = "https://api.opsgenie.com/v2"
+_API_DOCS_URL  = "https://docs.opsgenie.com/docs/api-overview"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class OpsGenieAdapter(Adapter):

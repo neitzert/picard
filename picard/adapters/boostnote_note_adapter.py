@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "boostnote-note"
 _BASE = "https://api.boostnote.com/v1"
-_TOKEN_ENV = "BOOSTNOTE_TOKEN"
+_TOKEN_ENV     = "BOOSTNOTE_TOKEN"
+_API_DOCS_URL  = "https://boostnote.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

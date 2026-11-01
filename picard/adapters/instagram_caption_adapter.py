@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "instagram-caption"
 _BASE = "https://api.instagramcaption.com/v1"
-_TOKEN_ENV = "INSTAGRAM_CAPTION_TOKEN"
+_TOKEN_ENV     = "INSTAGRAM_CAPTION_TOKEN"
+_API_DOCS_URL  = "https://developers.facebook.com/docs/instagram-api"
+_API_VERSION   = "v21.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

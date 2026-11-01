@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'mailerlite-note'
+_API_DOCS_URL  = "https://developers.mailerlite.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class MailerLiteNoteAdapter(Adapter):

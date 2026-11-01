@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "caldera-forms-note"
 _BASE = "https://api.calderaforms.com/v1"
-_TOKEN_ENV = "CALDERA_FORMS_TOKEN"
+_TOKEN_ENV     = "CALDERA_FORMS_TOKEN"
+_API_DOCS_URL  = "https://calderaforms.com/documentation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

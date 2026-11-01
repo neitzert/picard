@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "readme-note"
 _BASE = "https://api.readme.com/v1"
 _TOKEN_ENV = "README_TOKEN"
+_API_DOCS_URL  = "https://docs.readme.com/main/reference/intro-to-readme-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

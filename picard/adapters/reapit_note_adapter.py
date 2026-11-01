@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "reapit-note"
 _BASE = "https://api.reapit.com/v1"
-_TOKEN_ENV = "REAPIT_TOKEN"
+_TOKEN_ENV     = "REAPIT_TOKEN"
+_API_DOCS_URL  = "https://developers.reapit.cloud/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

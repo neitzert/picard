@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nginx-conf-comment"
 _TOKEN_ENV = "NGINX_CONF_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://nginx.org/en/docs/"
+_API_VERSION   = "1.26"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.nginx.com/v1"
 
 

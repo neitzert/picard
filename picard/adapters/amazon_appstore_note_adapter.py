@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "amazon-appstore-note"
 _BASE = "https://api.amazonappstore.com/v1"
-_TOKEN_ENV = "AMAZON_APPSTORE_TOKEN"
+_TOKEN_ENV     = "AMAZON_APPSTORE_TOKEN"
+_API_DOCS_URL  = "https://developer.amazon.com/docs/app-submission/app-submission-api-overview.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "threads-note"
 _BASE = "https://api.threads.com/v1"
-_TOKEN_ENV = "THREADS_TOKEN"
+_TOKEN_ENV     = "THREADS_TOKEN"
+_API_DOCS_URL  = "https://developers.facebook.com/docs/threads/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

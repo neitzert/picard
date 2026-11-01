@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "whatsapp-cloud-api"
 _BASE = "https://graph.facebook.com/v18.0"
+_API_DOCS_URL  = "https://developers.facebook.com/docs/whatsapp/"
+_API_VERSION   = "v18.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_from(encoded_chunk: str) -> str:

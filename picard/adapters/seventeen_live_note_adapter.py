@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "seventeen-live-note"
 _BASE = "https://api.seventeenlive.com/v1"
 _TOKEN_ENV = "SEVENTEEN_LIVE_TOKEN"
+_API_DOCS_URL  = "https://docs.17live.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

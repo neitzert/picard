@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sdp-session-name"
 _BASE = "https://api.sdpsessionname.com/v1"
-_TOKEN_ENV = "SDP_SESSION_NAME_TOKEN"
+_TOKEN_ENV     = "SDP_SESSION_NAME_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc8866"
+_API_VERSION   = "rfc-8866"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

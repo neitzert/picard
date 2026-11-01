@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "render-deploy-note"
 _BASE = "https://api.renderdeploy.com/v1"
-_TOKEN_ENV = "RENDER_DEPLOY_TOKEN"
+_TOKEN_ENV     = "RENDER_DEPLOY_TOKEN"
+_API_DOCS_URL  = "https://api-docs.render.com/reference/introduction"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pulsar-property-note"
 _BASE = "https://api.pulsarproperty.com/v1"
 _TOKEN_ENV = "PULSAR_PROPERTY_TOKEN"
+_API_DOCS_URL  = "https://pulsar.apache.org/docs/admin-api-overview/"
+_API_VERSION   = "3.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "huawei-appgallery-note"
 _BASE = "https://api.huaweiappgallery.com/v1"
 _TOKEN_ENV = "HUAWEI_APPGALLERY_TOKEN"
+_API_DOCS_URL  = "https://developer.huawei.com/consumer/en/doc/AppGallery-connect-References/agcapi-getstarted"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

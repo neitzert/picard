@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "graphite-note"
 _BASE = "https://api.graphite.com/v1"
 _TOKEN_ENV = "GRAPHITE_TOKEN"
+_API_DOCS_URL  = "https://graphite.dev/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

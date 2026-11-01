@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "id3v2-user-text"
 _BASE = "https://api.id3v2usertext.com/v1"
-_TOKEN_ENV = "ID3V2_USER_TEXT_TOKEN"
+_TOKEN_ENV     = "ID3V2_USER_TEXT_TOKEN"
+_API_DOCS_URL  = "https://id3.org/id3v2.3.0"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

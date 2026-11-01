@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "go-build-tag-note"
 _BASE = "https://api.gobuildtag.com/v1"
-_TOKEN_ENV = "GO_BUILD_TAG_TOKEN"
+_TOKEN_ENV     = "GO_BUILD_TAG_TOKEN"
+_API_DOCS_URL  = "https://pkg.go.dev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

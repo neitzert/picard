@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "phi-note"
 _BASE = "https://api.phi.com/v1"
-_TOKEN_ENV = "PHI_TOKEN"
+_TOKEN_ENV     = "PHI_TOKEN"
+_API_DOCS_URL  = "https://api.phi.com/v1/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -13,6 +13,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "square-catalog"
+_API_DOCS_URL  = "https://developer.squareup.com/reference/square"
+_API_VERSION   = "2024-11-20"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _SQUARE_BASE = "https://connect.squareup.com/v2"
 
 

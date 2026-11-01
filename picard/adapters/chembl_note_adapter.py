@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "chembl-note"
 _BASE = "https://api.chembl.com/v1"
-_TOKEN_ENV = "CHEMBL_TOKEN"
+_TOKEN_ENV     = "CHEMBL_TOKEN"
+_API_DOCS_URL  = "https://chembl.gitbook.io/chembl-interface-documentation/web-services"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

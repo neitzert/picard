@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "stack-ct-note"
 _BASE = "https://api.stackct.com/v1"
-_TOKEN_ENV = "STACK_CT_TOKEN"
+_TOKEN_ENV     = "STACK_CT_TOKEN"
+_API_DOCS_URL  = "https://api.stackct.com/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

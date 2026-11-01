@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "swift-package-desc"
 _BASE = "https://api.swiftpackagedesc.com/v1"
-_TOKEN_ENV = "SWIFT_PACKAGE_DESC_TOKEN"
+_TOKEN_ENV     = "SWIFT_PACKAGE_DESC_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/packagedescription"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

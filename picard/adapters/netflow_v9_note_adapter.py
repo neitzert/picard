@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "netflow-v9-note"
 _BASE = "https://api.netflowv9.com/v1"
 _TOKEN_ENV = "NETFLOW_V9_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc3954"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

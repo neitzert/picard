@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "apple-itunes-note"
 _BASE = "https://api.appleitunes.com/v1"
 _TOKEN_ENV = "APPLE_ITUNES_TOKEN"
+_API_DOCS_URL  = "https://developer.apple.com/documentation/cloudkit"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

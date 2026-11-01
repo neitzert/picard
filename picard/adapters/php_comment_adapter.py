@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "php-comment"
-_TOKEN_ENV = "PHP_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "PHP_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.php.net/docs.php"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.php.com/v1"
 
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "thanos-ruler-note"
 _BASE = "https://api.thanosruler.com/v1"
-_TOKEN_ENV = "THANOS_RULER_TOKEN"
+_TOKEN_ENV     = "THANOS_RULER_TOKEN"
+_API_DOCS_URL  = "https://thanos.io/tip/thanos/api.md/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

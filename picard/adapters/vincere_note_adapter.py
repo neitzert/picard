@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vincere-note"
 _BASE = "https://api.vincere.com/v1"
-_TOKEN_ENV = "VINCERE_TOKEN"
+_TOKEN_ENV     = "VINCERE_TOKEN"
+_API_DOCS_URL  = "https://api.vincere.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

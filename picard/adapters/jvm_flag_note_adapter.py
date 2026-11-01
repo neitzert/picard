@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jvm-flag-note"
 _BASE = "https://api.jvmflag.com/v1"
-_TOKEN_ENV = "JVM_FLAG_TOKEN"
+_TOKEN_ENV     = "JVM_FLAG_TOKEN"
+_API_DOCS_URL  = "https://api.jvmflag.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

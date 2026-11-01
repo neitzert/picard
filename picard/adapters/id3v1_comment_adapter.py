@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "id3v1-comment"
 _TOKEN_ENV = "ID3V1_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://id3.org/ID3v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.id3v1.com/v1"
 
 

@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'peertube-desc'
 _API_BASE = 'https://peertube.example.com'
+_API_DOCS_URL  = "https://docs.joinpeertube.org/api-rest-reference.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class PeerTubeDescAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "agency-matrix-description"
 _BASE = "https://api.agencymatrix.com/v1"
 _TOKEN_ENV = "AGENCY_MATRIX_TOKEN"
+_API_DOCS_URL  = "https://agencymatrix.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

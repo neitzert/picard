@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "acord-note"
 _BASE = "https://api.acord.com/v1"
-_TOKEN_ENV = "ACORD_TOKEN"
+_TOKEN_ENV     = "ACORD_TOKEN"
+_API_DOCS_URL  = "https://developer.acord.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

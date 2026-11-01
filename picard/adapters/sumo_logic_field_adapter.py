@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "sumo-logic-field"
 _BASE = "https://api.sumologicfield.com/v1"
 _TOKEN_ENV = "SUMO_LOGIC_FIELD_TOKEN"
+_API_DOCS_URL  = "https://help.sumologic.com/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

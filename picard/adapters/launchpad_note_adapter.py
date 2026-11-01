@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "launchpad-note"
 _BASE = "https://api.launchpad.com/v1"
-_TOKEN_ENV = "LAUNCHPAD_TOKEN"
+_TOKEN_ENV     = "LAUNCHPAD_TOKEN"
+_API_DOCS_URL  = "https://api.launchpad.net/1.0/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

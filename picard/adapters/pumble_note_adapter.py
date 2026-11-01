@@ -13,7 +13,11 @@ from picard.registry import register_adapter
 
 _ADAPTER_NAME = "pumble-note"
 _BASE = "https://api.pumble.com/v1"
-_TOKEN_ENV = "PUMBLE_TOKEN"
+_TOKEN_ENV     = "PUMBLE_TOKEN"
+_API_DOCS_URL  = "https://pumble.com/help/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

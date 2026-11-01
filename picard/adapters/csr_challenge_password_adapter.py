@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "csr-challenge-password"
 _BASE = "https://api.csrchallengepassword.com/v1"
 _TOKEN_ENV = "CSR_CHALLENGE_PASSWORD_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2986"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

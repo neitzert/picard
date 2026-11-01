@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shelby-note"
 _BASE = "https://api.shelby.com/v1"
-_TOKEN_ENV = "SHELBY_TOKEN"
+_TOKEN_ENV     = "SHELBY_TOKEN"
+_API_DOCS_URL  = "https://www.shelbysystems.com/products/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

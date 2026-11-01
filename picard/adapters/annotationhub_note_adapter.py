@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "annotationhub-note"
 _BASE = "https://api.annotationhub.com/v1"
-_TOKEN_ENV = "ANNOTATIONHUB_TOKEN"
+_TOKEN_ENV     = "ANNOTATIONHUB_TOKEN"
+_API_DOCS_URL  = "https://bioconductor.org/packages/release/bioc/html/AnnotationHub.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,8 +10,12 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "ton-comment-note"
-_TOKEN_ENV = "TON_COMMENT_NOTE_API_TOKEN"
-_BASE_DEFAULT = "https://api.ton.com/v1"
+_TOKEN_ENV     = "TON_COMMENT_NOTE_API_TOKEN"
+_BASE_DEFAULT  = "https://api.ton.com/v1"
+_API_DOCS_URL  = "https://docs.ton.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class TonCommentNoteAdapter(Adapter):

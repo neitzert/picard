@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "riot-os-comment-adapter"
 _TOKEN_ENV = "RIOT_OS_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://doc.riot-os.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.riot.com/v1"
 
 

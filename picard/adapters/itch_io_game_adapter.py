@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "itchio-game"
 _API_BASE = "https://itch.io/api/1"
+_API_DOCS_URL  = "https://itch.io/docs/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class ItchIoGameAdapter(Adapter):

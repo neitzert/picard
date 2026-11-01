@@ -22,6 +22,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _LLMNR_MCAST = "224.0.0.252"
 _LLMNR_PORT = 5355
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc4795"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class LlmnrAdapter(Adapter):

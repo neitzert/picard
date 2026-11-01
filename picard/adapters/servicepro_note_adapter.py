@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "servicepro-note"
 _BASE = "https://api.servicepro.com/v1"
 _TOKEN_ENV = "SERVICEPRO_TOKEN"
+_API_DOCS_URL  = "https://developer.servicepro.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cfssl-note"
 _BASE = "https://api.cfssl.com/v1"
 _TOKEN_ENV = "CFSSL_TOKEN"
+_API_DOCS_URL  = "https://github.com/cloudflare/cfssl"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

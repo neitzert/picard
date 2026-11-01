@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "jobber-note"
 _BASE = "https://api.jobber.com/v1"
-_TOKEN_ENV = "JOBBER_TOKEN"
+_TOKEN_ENV     = "JOBBER_TOKEN"
+_API_DOCS_URL  = "https://developer.getjobber.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

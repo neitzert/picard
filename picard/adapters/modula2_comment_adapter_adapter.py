@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "modula2-comment-adapter"
-_TOKEN_ENV = "MODULA2_COMMENT_ADAPTER_API_TOKEN"
+_TOKEN_ENV     = "MODULA2_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://www.modula2.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.modula2.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "hippo-note"
 _BASE = "https://api.hippo.com/v1"
 _TOKEN_ENV = "HIPPO_TOKEN"
+_API_DOCS_URL  = "https://developer.hippovideo.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

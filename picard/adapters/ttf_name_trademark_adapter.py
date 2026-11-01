@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ttf-name-trademark"
 _BASE = "https://api.ttfnametrademark.com/v1"
 _TOKEN_ENV = "TTF_NAME_TRADEMARK_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/typography/opentype/spec/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

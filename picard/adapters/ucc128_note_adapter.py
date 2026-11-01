@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ucc128-note"
 _BASE = "https://api.ucc128.com/v1"
 _TOKEN_ENV = "UCC128_TOKEN"
+_API_DOCS_URL  = "https://www.gs1.org/standards/barcodes/application-identifiers"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

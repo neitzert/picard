@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "icmp-message-note"
 _BASE = "https://api.icmpmessage.com/v1"
 _TOKEN_ENV = "ICMP_MESSAGE_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc792"
+_API_VERSION   = "rfc-792"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "saml-attribute-value"
 _BASE = "https://api.samlattributevalue.com/v1"
-_TOKEN_ENV = "SAML_ATTRIBUTE_VALUE_TOKEN"
+_TOKEN_ENV     = "SAML_ATTRIBUTE_VALUE_TOKEN"
+_API_DOCS_URL  = "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+_API_VERSION   = "v2.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

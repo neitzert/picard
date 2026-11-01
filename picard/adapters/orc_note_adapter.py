@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "orc-note"
 _BASE = "https://api.orc.com/v1"
 _TOKEN_ENV = "ORC_TOKEN"
+_API_DOCS_URL  = "https://orc.apache.org/specification/ORCv1.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

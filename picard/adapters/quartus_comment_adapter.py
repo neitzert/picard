@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "quartus-comment"
-_TOKEN_ENV = "QUARTUS_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "QUARTUS_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.intel.com/content/www/us/en/docs/programmable/683461/current/scripting-reference-manual.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.quartus.com/v1"
 
 

@@ -14,6 +14,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "timescaledb-row"
 _TABLE = "picard_chunks_ts"
+_API_DOCS_URL  = "https://docs.timescale.com/api/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _DDL = f"""
 CREATE TABLE IF NOT EXISTS {_TABLE} (
     time        TIMESTAMPTZ NOT NULL DEFAULT NOW(),

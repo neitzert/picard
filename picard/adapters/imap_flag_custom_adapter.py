@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "imap-flag-custom"
 _BASE = "https://api.imapflagcustom.com/v1"
 _TOKEN_ENV = "IMAP_FLAG_CUSTOM_TOKEN"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc9051"
+_API_VERSION   = "rfc-9051"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "basic"
 
 
 @register_adapter

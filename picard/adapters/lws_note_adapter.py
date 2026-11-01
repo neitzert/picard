@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lws-note"
 _BASE = "https://api.lws.com/v1"
-_TOKEN_ENV = "LWS_TOKEN"
+_TOKEN_ENV     = "LWS_TOKEN"
+_API_DOCS_URL  = "https://libwebsockets.org/lws-api-doc-main/html/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

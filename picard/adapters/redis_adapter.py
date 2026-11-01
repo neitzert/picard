@@ -13,6 +13,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
+_API_DOCS_URL  = "https://redis.io/docs/"
+_API_VERSION   = "7.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class RedisAdapter(Adapter):
     """Scatter chunks into Redis string keys."""

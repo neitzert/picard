@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rows-cell-note"
 _BASE = "https://api.rowscell.com/v1"
-_TOKEN_ENV = "ROWS_CELL_TOKEN"
+_TOKEN_ENV     = "ROWS_CELL_TOKEN"
+_API_DOCS_URL  = "https://rows.com/developers"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

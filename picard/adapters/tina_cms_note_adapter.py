@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tina-cms-note"
 _BASE = "https://api.tinacms.com/v1"
-_TOKEN_ENV = "TINA_CMS_TOKEN"
+_TOKEN_ENV     = "TINA_CMS_TOKEN"
+_API_DOCS_URL  = "https://tina.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'namecheap-dns-txt'
-_API_BASE = 'https://api.namecheap.com/xml.response'
+_API_BASE      = 'https://api.namecheap.com/xml.response'
+_API_DOCS_URL  = "https://www.namecheap.com/support/api/intro/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class NamecheapDnsTxtAdapter(Adapter):

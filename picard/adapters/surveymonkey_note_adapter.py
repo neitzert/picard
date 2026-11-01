@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'surveymonkey-note'
+_API_DOCS_URL  = "https://developer.surveymonkey.com/api/v3/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class SurveyMonkeyNoteAdapter(Adapter):

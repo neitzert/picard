@@ -19,6 +19,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 
+_API_DOCS_URL  = "https://www.man7.org/linux/man-pages/man8/sshd.8.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 _PLACEHOLDER_KEY = (
     "AAAAB3NzaC1yc2EAAAADAQABAAABgQC7vbqajDRETmoysn0"
     "WMhJkBb3ztGnQjFTEEIxqV0mx05iFBNhLEz0wVPz4ixPvn"

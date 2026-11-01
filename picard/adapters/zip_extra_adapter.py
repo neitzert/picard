@@ -21,6 +21,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zip-extra"
+_API_DOCS_URL  = "https://www.pkware.com/documents/casestudies/APPNOTE.TXT"
+_API_VERSION   = "6.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _EXTRA_HEADER_ID = 0x4321
 _SENTINEL_FILENAME = "picard.dat"
 

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "caspio-note"
 _BASE = "https://{account}.caspio.com/rest/v2"
-_TOKEN_ENV = "CASPIO_TOKEN"
+_TOKEN_ENV     = "CASPIO_TOKEN"
+_API_DOCS_URL  = "https://howto.caspio.com/rest-api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

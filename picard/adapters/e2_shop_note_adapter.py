@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "e2-shop-note"
 _BASE = "https://api.e2shop.com/v1"
-_TOKEN_ENV = "E2_SHOP_TOKEN"
+_TOKEN_ENV     = "E2_SHOP_TOKEN"
+_API_DOCS_URL  = "https://www.e2mfg.com/integration-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kubernetes-daemonset-annotation"
 _BASE = "https://api.kubernetesdaemonsetannotation.com/v1"
-_TOKEN_ENV = "KUBERNETES_DAEMONSET_ANNOTATION_TOKEN"
+_TOKEN_ENV     = "KUBERNETES_DAEMONSET_ANNOTATION_TOKEN"
+_API_DOCS_URL  = "https://kubernetes.io/docs/reference/kubernetes-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

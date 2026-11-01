@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "cachefly-note"
 _BASE = "https://api.cachefly.com/v1"
-_TOKEN_ENV = "CACHEFLY_TOKEN"
+_TOKEN_ENV     = "CACHEFLY_TOKEN"
+_API_DOCS_URL  = "https://api.cachefly.com/api/2.5/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

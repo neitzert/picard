@@ -18,7 +18,11 @@ from urllib.parse import urlencode
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "binance-client-order"
-_BASE_URL = "https://api.binance.com"
+_BASE_URL      = "https://api.binance.com"
+_API_DOCS_URL  = "https://developers.binance.com/docs/binance-spot-api-docs/rest-api"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

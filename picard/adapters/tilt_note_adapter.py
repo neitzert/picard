@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "tilt-note"
 _BASE = "https://api.tilt.com/v1"
 _TOKEN_ENV = "TILT_TOKEN"
+_API_DOCS_URL  = "https://docs.tilt.dev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

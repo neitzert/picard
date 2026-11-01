@@ -17,6 +17,12 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 
+_API_DOCS_URL  = "https://www.ieee802.org/1/pages/802.1ab.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
+
 class LldpAdapter(Adapter):
     """Scatter chunks as LLDP organizationally-specific TLVs."""
 

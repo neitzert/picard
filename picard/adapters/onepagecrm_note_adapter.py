@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "onepagecrm-note"
 _BASE = "https://api.onepagecrm.com/v1"
-_TOKEN_ENV = "ONEPAGECRM_TOKEN"
+_TOKEN_ENV     = "ONEPAGECRM_TOKEN"
+_API_DOCS_URL  = "https://developer.onepagecrm.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

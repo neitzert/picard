@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "deposco-note"
 _BASE = "https://api.deposco.com/v1"
-_TOKEN_ENV = "DEPOSCO_TOKEN"
+_TOKEN_ENV     = "DEPOSCO_TOKEN"
+_API_DOCS_URL  = "https://api.deposco.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

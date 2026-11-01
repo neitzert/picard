@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "constructor-io-note"
 _BASE = "https://api.constructorio.com/v1"
 _TOKEN_ENV = "CONSTRUCTOR_IO_TOKEN"
+_API_DOCS_URL  = "undefined"
+_API_VERSION   = "undefined"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "undefined"
 
 
 @register_adapter

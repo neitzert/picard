@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "discord-note2"
 _BASE = "https://api.discord2.com/v1"
-_TOKEN_ENV = "DISCORD2_TOKEN"
+_TOKEN_ENV     = "DISCORD2_TOKEN"
+_API_DOCS_URL  = "https://discord.com/developers/docs/reference"
+_API_VERSION   = "10"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

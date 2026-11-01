@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "contactually-note"
 _BASE = "https://api.contactually.com/v1"
-_TOKEN_ENV = "CONTACTUALLY_TOKEN"
+_TOKEN_ENV     = "CONTACTUALLY_TOKEN"
+_API_DOCS_URL  = "https://developers.contactually.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "av1-metadata"
 _TOKEN_ENV = "AV1_METADATA_API_TOKEN"
+_API_DOCS_URL  = "https://aomediacodec.github.io/av1-spec/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.av1.com/v1"
 
 

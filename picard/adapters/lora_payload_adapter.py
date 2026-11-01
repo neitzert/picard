@@ -10,7 +10,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "lora-payload"
+_NAME          = "lora-payload"
+_API_DOCS_URL  = "https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_id(encoded: str) -> str:

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "unity-script-comment-adapter"
 _TOKEN_ENV = "UNITY_SCRIPT_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://services.docs.unity.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.unity.com/v1"
 
 

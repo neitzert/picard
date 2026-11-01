@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nist-control-note"
 _BASE = "https://api.nistcontrol.com/v1"
-_TOKEN_ENV = "NIST_CONTROL_TOKEN"
+_TOKEN_ENV     = "NIST_CONTROL_TOKEN"
+_API_DOCS_URL  = "https://csrc.nist.gov/projects/risk-management/sp800-53-controls/release-search"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

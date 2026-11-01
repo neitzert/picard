@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "apigee-x-note"
 _BASE = "https://api.apigeex.com/v1"
-_TOKEN_ENV = "APIGEE_X_TOKEN"
+_TOKEN_ENV     = "APIGEE_X_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/apigee/docs/reference/apis/apigee/rest"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

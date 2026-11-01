@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "project44-note"
 _BASE = "https://api.project44.com/v1"
-_TOKEN_ENV = "PROJECT44_TOKEN"
+_TOKEN_ENV     = "PROJECT44_TOKEN"
+_API_DOCS_URL  = "https://developers.project44.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

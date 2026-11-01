@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "golf-genius-note"
 _BASE = "https://api.golfgenius.com/v1"
-_TOKEN_ENV = "GOLF_GENIUS_TOKEN"
+_TOKEN_ENV     = "GOLF_GENIUS_TOKEN"
+_API_DOCS_URL  = "https://www.golfgenius.com/api-docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

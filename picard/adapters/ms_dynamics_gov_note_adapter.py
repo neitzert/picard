@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ms-dynamics-gov-note"
 _BASE = "https://api.msdynamicsgov.com/v1"
 _TOKEN_ENV = "MS_DYNAMICS_GOV_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

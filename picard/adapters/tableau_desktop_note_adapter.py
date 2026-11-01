@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tableau-desktop-note"
 _BASE = "https://api.tableaudesktop.com/v1"
-_TOKEN_ENV = "TABLEAU_DESKTOP_TOKEN"
+_TOKEN_ENV     = "TABLEAU_DESKTOP_TOKEN"
+_API_DOCS_URL  = "https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

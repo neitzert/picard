@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "huobi-note"
 _BASE = "https://api.huobi.com/v1"
-_TOKEN_ENV = "HUOBI_TOKEN"
+_TOKEN_ENV     = "HUOBI_TOKEN"
+_API_DOCS_URL  = "https://huobiapi.github.io/docs/spot/v1/en/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

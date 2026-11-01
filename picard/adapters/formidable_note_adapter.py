@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "formidable-note"
 _BASE = "https://api.formidable.com/v1"
-_TOKEN_ENV = "FORMIDABLE_TOKEN"
+_TOKEN_ENV     = "FORMIDABLE_TOKEN"
+_API_DOCS_URL  = "https://formidableforms.com/knowledgebase/formidable-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

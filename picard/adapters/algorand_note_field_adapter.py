@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "algorand-note-field"
 _BASE = "https://api.algorandfield.com/v1"
 _TOKEN_ENV = "ALGORAND_FIELD_TOKEN"
+_API_DOCS_URL  = "https://developer.algorand.org/docs/rest-apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _API_URL = "https://api.intercom.io"
+_API_DOCS_URL  = "https://developers.intercom.com/docs/references/rest-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class IntercomAdapter(Adapter):

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "png-ztxt-chunk"
 _BASE = "https://api.pngztxtchunk.com/v1"
 _TOKEN_ENV = "PNG_ZTXT_CHUNK_TOKEN"
+_API_DOCS_URL  = "https://www.w3.org/TR/PNG/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

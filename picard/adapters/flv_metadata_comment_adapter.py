@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "flv-metadata-comment"
 _TOKEN_ENV = "FLV_METADATA_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://rtmp.veriskope.com/pdf/video_file_format_spec_v10.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.flv.com/v1"
 
 

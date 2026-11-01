@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "answerhub-note"
 _BASE = "https://api.answerhub.com/v1"
-_TOKEN_ENV = "ANSWERHUB_TOKEN"
+_TOKEN_ENV     = "ANSWERHUB_TOKEN"
+_API_DOCS_URL  = "https://support.answerhub.com/hc/en-us/categories/200181743-REST-API"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "fits-instrument"
 _BASE = "https://api.fitsinstrument.com/v1"
 _TOKEN_ENV = "FITS_INSTRUMENT_TOKEN"
+_API_DOCS_URL  = "https://fits.gsfc.nasa.gov/fits_standard.html"
+_API_VERSION   = "4.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

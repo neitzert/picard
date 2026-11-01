@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "nfo-comment"
 _TOKEN_ENV = "NFO_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://docs.nfo.com/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.nfo.com/v1"
 
 

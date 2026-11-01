@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rsa-securid-note"
 _BASE = "https://api.rsasecurid.com/v1"
-_TOKEN_ENV = "RSA_SECURID_TOKEN"
+_TOKEN_ENV     = "RSA_SECURID_TOKEN"
+_API_DOCS_URL  = "https://community.rsa.com/s/article/RSA-SecurID-Access-APIs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

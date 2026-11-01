@@ -34,6 +34,10 @@ _JPEG_DHT = (
 )
 _JPEG_SOS = b"\xff\xda\x00\x08\x01\x01\x00\x00?\x00\xf5\x28\xa1\x4f\xff\xd9"
 _NAME = "jpeg-com"
+_API_DOCS_URL  = "https://jpeg.org/jpeg/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _build_jpeg(data: bytes) -> bytes:

@@ -15,7 +15,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "flatbuffers"
+_NAME          = "flatbuffers"
+_API_DOCS_URL  = "https://flatbuffers.dev/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _build_flatbuffer(token: str, chunk: str, manifest_id: str) -> bytes:

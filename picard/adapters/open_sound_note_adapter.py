@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "open-sound-note"
 _BASE = "https://api.opensound.com/v1"
 _TOKEN_ENV = "OPEN_SOUND_TOKEN"
+_API_DOCS_URL  = "https://opensoundcontrol.stanford.edu/spec-1_0.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

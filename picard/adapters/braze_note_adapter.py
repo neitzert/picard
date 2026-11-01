@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "braze-note"
 _BASE = "https://{instance_url}/messages"
-_TOKEN_ENV = "BRAZE_TOKEN"
+_TOKEN_ENV     = "BRAZE_TOKEN"
+_API_DOCS_URL  = "https://www.braze.com/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "readthedocs-note"
 _BASE = "https://api.readthedocs.com/v1"
-_TOKEN_ENV = "READTHEDOCS_TOKEN"
+_TOKEN_ENV     = "READTHEDOCS_TOKEN"
+_API_DOCS_URL  = "https://docs.readthedocs.io/en/stable/api/v3.html"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "geotiff-metadata"
 _BASE = "https://api.geotiffmetadata.com/v1"
 _TOKEN_ENV = "GEOTIFF_METADATA_TOKEN"
+_API_DOCS_URL  = "https://docs.ogc.org/is/19-008r4/19-008r4.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -8,7 +8,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'porkbun-dns-txt'
-_API_BASE = 'https://porkbun.com/api/json/v3'
+_API_BASE      = 'https://porkbun.com/api/json/v3'
+_API_DOCS_URL  = "https://porkbun.com/api/json/v3/documentation"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class PorkbunDnsTxtAdapter(Adapter):

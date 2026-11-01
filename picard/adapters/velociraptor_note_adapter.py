@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "velociraptor-note"
 _BASE = "https://api.velociraptor.com/v1"
 _TOKEN_ENV = "VELOCIRAPTOR_TOKEN"
+_API_DOCS_URL  = "https://docs.velociraptor.app/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

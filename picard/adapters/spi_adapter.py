@@ -22,6 +22,11 @@ _CMD_READ_STATUS = 0x05
 _CMD_SECTOR_ERASE = 0x20
 _CMD_JEDEC_ID = 0x9F
 
+_API_DOCS_URL  = "https://www.jedec.org/standards-documents/results/jesd68-01"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 
 class SpiAdapter(Adapter):
     """Scatter chunks into SPI flash pages."""

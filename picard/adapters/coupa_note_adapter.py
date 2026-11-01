@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "coupa-note"
 _BASE = "https://api.coupa.com/v1"
-_TOKEN_ENV = "COUPA_TOKEN"
+_TOKEN_ENV     = "COUPA_TOKEN"
+_API_DOCS_URL  = "https://developer.coupa.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

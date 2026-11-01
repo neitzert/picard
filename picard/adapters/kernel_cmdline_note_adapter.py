@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kernel-cmdline-note"
 _BASE = "https://api.kernelcmdline.com/v1"
-_TOKEN_ENV = "KERNEL_CMDLINE_TOKEN"
+_TOKEN_ENV     = "KERNEL_CMDLINE_TOKEN"
+_API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

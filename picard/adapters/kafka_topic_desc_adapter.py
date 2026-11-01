@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "kafka-topic-desc"
 _BASE = "https://api.kafkatopicdesc.com/v1"
 _TOKEN_ENV = "KAFKA_TOPIC_DESC_TOKEN"
+_API_DOCS_URL  = "https://kafka.apache.org/documentation/"
+_API_VERSION   = "3.7"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

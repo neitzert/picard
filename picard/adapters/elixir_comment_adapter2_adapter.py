@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "elixir-comment-adapter2"
 _TOKEN_ENV = "ELIXIR_COMMENT_ADAPTER2_API_TOKEN"
+_API_DOCS_URL  = "https://hexdocs.pm/elixir/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.elixir.com/v1"
 
 

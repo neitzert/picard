@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "great-expectations-note"
 _BASE = "https://api.greatexpectations.com/v1"
-_TOKEN_ENV = "GREAT_EXPECTATIONS_TOKEN"
+_TOKEN_ENV     = "GREAT_EXPECTATIONS_TOKEN"
+_API_DOCS_URL  = "https://docs.greatexpectations.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

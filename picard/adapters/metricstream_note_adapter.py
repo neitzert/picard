@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "metricstream-note"
 _BASE = "https://api.metricstream.com/v1"
-_TOKEN_ENV = "METRICSTREAM_TOKEN"
+_TOKEN_ENV     = "METRICSTREAM_TOKEN"
+_API_DOCS_URL  = "https://www.metricstream.com/integration-platform/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dentrixnote"
 _BASE = "https://api.dentrixnote.com/v1"
-_TOKEN_ENV = "DENTRIXNOTE_TOKEN"
+_TOKEN_ENV     = "DENTRIXNOTE_TOKEN"
+_API_DOCS_URL  = "https://developer.dentrix.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

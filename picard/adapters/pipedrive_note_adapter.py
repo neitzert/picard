@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pipedrive-note"
+_API_DOCS_URL  = "https://developers.pipedrive.com/docs/api/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_URL = "https://api.pipedrive.com/v1"
 
 

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "s3-tagging"
 _BASE = "https://api.s3tagging.com/v1"
 _TOKEN_ENV = "S3_TAGGING_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/AmazonS3/latest/API/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

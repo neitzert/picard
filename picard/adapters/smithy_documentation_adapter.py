@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "smithy-documentation"
 _BASE = "https://api.smithydocumentation.com/v1"
 _TOKEN_ENV = "SMITHY_DOCUMENTATION_TOKEN"
+_API_DOCS_URL  = "https://smithy.io/2.0/index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

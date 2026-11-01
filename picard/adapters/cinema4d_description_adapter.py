@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "cinema4d-description"
 _BASE = "https://api.cinema4d.com/v1"
 _TOKEN_ENV = "CINEMA4D_TOKEN"
+_API_DOCS_URL  = "https://developers.maxon.net/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

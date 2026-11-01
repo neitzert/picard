@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tiket-com-desc"
 _BASE = "https://api.tiketcomdesc.com/v1"
-_TOKEN_ENV = "TIKET_COM_DESC_TOKEN"
+_TOKEN_ENV     = "TIKET_COM_DESC_TOKEN"
+_API_DOCS_URL  = "https://developer.tiket.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

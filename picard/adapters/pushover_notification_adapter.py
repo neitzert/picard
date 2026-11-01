@@ -15,6 +15,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "pushover-notification"
+_API_DOCS_URL  = "https://pushover.net/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _API_URL = "https://api.pushover.net/1/messages.json"
 _VALIDATE_URL = "https://api.pushover.net/1/users/validate.json"
 

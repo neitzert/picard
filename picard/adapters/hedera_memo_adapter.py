@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hedera-tx-memo"
+_API_DOCS_URL  = "https://docs.hedera.com/hedera/sdks-and-apis/rest-api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _TESTNET_MIRROR = "https://testnet.mirrornode.hedera.com"
 _MAINNET_MIRROR = "https://mainnet-public.mirrornode.hedera.com"
 

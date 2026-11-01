@@ -75,6 +75,11 @@ def _load_seed(keypair_path: str | None, keypair_hex: str) -> bytes:
     raise ValueError("SolanaAdapter: keypair_path or keypair_hex is required")
 
 
+_API_DOCS_URL  = "https://solana.com/docs/rpc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
+
 class SolanaAdapter(Adapter):
     """Scatter chunks into Solana Memo instructions."""
 

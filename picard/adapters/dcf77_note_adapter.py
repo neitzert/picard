@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dcf77-note"
 _BASE = "https://api.dcf77.com/v1"
-_TOKEN_ENV = "DCF77_TOKEN"
+_TOKEN_ENV     = "DCF77_TOKEN"
+_API_DOCS_URL  = "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

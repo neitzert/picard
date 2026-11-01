@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "limble-cmms-note"
 _BASE = "https://api.limblecmms.com/v1"
-_TOKEN_ENV = "LIMBLE_CMMS_TOKEN"
+_TOKEN_ENV     = "LIMBLE_CMMS_TOKEN"
+_API_DOCS_URL  = "https://api.limblecmms.com/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

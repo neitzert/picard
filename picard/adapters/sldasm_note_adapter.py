@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sldasm-note"
 _BASE = "https://api.sldasm.com/v1"
-_TOKEN_ENV = "SLDASM_TOKEN"
+_TOKEN_ENV     = "SLDASM_TOKEN"
+_API_DOCS_URL  = "https://help.solidworks.com/2023/english/api/sldworksapi/solidworks_api_help.htm"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

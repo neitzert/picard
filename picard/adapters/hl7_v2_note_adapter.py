@@ -11,6 +11,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hl7-v2-note"
+_API_DOCS_URL  = "https://www.hl7.org/fhir/http.html"
+_API_VERSION   = "R4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id(encoded: str) -> str:

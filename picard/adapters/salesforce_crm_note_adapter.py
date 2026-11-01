@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "salesforce-crm-note"
 _BASE = "https://api.salesforcecrm.com/v1"
-_TOKEN_ENV = "SALESFORCE_CRM_TOKEN"
+_TOKEN_ENV     = "SALESFORCE_CRM_TOKEN"
+_API_DOCS_URL  = "https://developer.salesforce.com/docs/apis/"
+_API_VERSION   = "v60.0"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

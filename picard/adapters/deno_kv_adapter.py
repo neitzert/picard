@@ -13,7 +13,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "deno-kv"
-_BASE = "https://api.deno.com/databases"
+_BASE          = "https://api.deno.com/databases"
+_API_DOCS_URL  = "https://docs.deno.com/deploy/api/rest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

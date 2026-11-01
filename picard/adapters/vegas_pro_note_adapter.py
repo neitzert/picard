@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "vegas-pro-note"
 _BASE = "https://api.vegaspro.com/v1"
 _TOKEN_ENV = "VEGAS_PRO_TOKEN"
+_API_DOCS_URL  = "https://www.vegascreativesoftware.com/us/vegas-pro/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

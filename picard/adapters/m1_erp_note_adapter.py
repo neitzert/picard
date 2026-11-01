@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "m1-erp-note"
 _BASE = "https://api.m1erp.com/v1"
-_TOKEN_ENV = "M1_ERP_TOKEN"
+_TOKEN_ENV     = "M1_ERP_TOKEN"
+_API_DOCS_URL  = "https://help.m1erp.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

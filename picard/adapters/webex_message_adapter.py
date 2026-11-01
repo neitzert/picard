@@ -9,6 +9,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "webex-message"
 _BASE = "https://webexapis.com/v1"
+_API_DOCS_URL  = "https://developer.webex.com/docs/api/getting-started"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _manifest_from(encoded_chunk: str) -> str:

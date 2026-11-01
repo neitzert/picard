@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = "wix-cms-item"
 _API_BASE = "https://www.wixapis.com/wix-data/v2"
+_API_DOCS_URL  = "https://dev.wix.com/api/rest/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class WixCmsItemAdapter(Adapter):

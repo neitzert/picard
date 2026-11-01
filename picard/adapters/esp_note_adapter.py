@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "esp-note"
 _BASE = "https://api.esp.com/v1"
 _TOKEN_ENV = "ESP_TOKEN"
+_API_DOCS_URL  = "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

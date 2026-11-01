@@ -10,8 +10,12 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "circuitpython-comment"
-_TOKEN_ENV = "CIRCUITPYTHON_COMMENT_API_TOKEN"
-_BASE_DEFAULT = "https://api.circuitpython.com/v1"
+_TOKEN_ENV     = "CIRCUITPYTHON_COMMENT_API_TOKEN"
+_BASE_DEFAULT  = "https://api.circuitpython.com/v1"
+_API_DOCS_URL  = "https://docs.circuitpython.org/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class CircuitpythonCommentAdapter(Adapter):

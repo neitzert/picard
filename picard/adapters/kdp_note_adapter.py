@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "kdp-note"
 _BASE = "https://api.kdp.com/v1"
-_TOKEN_ENV = "KDP_TOKEN"
+_TOKEN_ENV     = "KDP_TOKEN"
+_API_DOCS_URL  = "https://kdp.amazon.com/en_US/help/topic/G200634540"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

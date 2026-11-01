@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pixieset-note"
 _BASE = "https://api.pixieset.com/v1"
 _TOKEN_ENV = "PIXIESET_TOKEN"
+_API_DOCS_URL  = "https://pixieset.com/apidocs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

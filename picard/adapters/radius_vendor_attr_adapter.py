@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _NAME = "radius-vendor-attr"
+_API_DOCS_URL  = "https://www.rfc-editor.org/rfc/rfc2865"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class RadiusVendorAttrAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

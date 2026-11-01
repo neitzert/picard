@@ -10,6 +10,11 @@ from picard.registry import register_adapter
 _NAME = "brightpearl-note"
 _BASE = "https://api.brightpearl.com/v1"
 _TOKEN_ENV = "BRIGHTPEARL_TOKEN"
+_API_DOCS_URL  = "https://api-docs.brightpearl.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "vetter-software-note"
 _BASE = "https://api.vettersoftware.com/v1"
-_TOKEN_ENV = "VETTER_SOFTWARE_TOKEN"
+_TOKEN_ENV     = "VETTER_SOFTWARE_TOKEN"
+_API_DOCS_URL  = "https://developers.vetter.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

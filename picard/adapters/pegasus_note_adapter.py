@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pegasus-note"
 _BASE = "https://api.pegasus.com/v1"
-_TOKEN_ENV = "PEGASUS_TOKEN"
+_TOKEN_ENV     = "PEGASUS_TOKEN"
+_API_DOCS_URL  = "https://www.pegasusnotesapp.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

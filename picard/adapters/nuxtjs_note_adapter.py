@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nuxtjs-note"
 _BASE = "https://api.nuxtjs.com/v1"
-_TOKEN_ENV = "NUXTJS_TOKEN"
+_TOKEN_ENV     = "NUXTJS_TOKEN"
+_API_DOCS_URL  = "https://nuxt.com/docs/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

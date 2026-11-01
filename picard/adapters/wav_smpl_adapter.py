@@ -19,6 +19,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "wav-smpl"
+_API_DOCS_URL  = "https://tech.ebu.ch/docs/tech/tech3285.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 def _riff_chunk(id4: bytes, data: bytes) -> bytes:

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "beekeeper-studio-note"
 _BASE = "https://api.beekeeperstudio.com/v1"
-_TOKEN_ENV = "BEEKEEPER_STUDIO_TOKEN"
+_TOKEN_ENV     = "BEEKEEPER_STUDIO_TOKEN"
+_API_DOCS_URL  = "https://docs.beekeeperstudio.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

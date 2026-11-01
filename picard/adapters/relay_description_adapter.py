@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "relay-description"
 _BASE = "https://api.relay.com/v1"
-_TOKEN_ENV = "RELAY_TOKEN"
+_TOKEN_ENV     = "RELAY_TOKEN"
+_API_DOCS_URL  = "https://relay.fi/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

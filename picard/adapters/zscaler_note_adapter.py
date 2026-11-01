@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "zscaler-note"
 _BASE = "https://api.zscaler.com/v1"
-_TOKEN_ENV = "ZSCALER_TOKEN"
+_TOKEN_ENV     = "ZSCALER_TOKEN"
+_API_DOCS_URL  = "https://help.zscaler.com/zia/api"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

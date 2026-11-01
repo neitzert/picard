@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "lora-note"
 _BASE = "https://api.lora.com/v1"
-_TOKEN_ENV = "LORA_TOKEN"
+_TOKEN_ENV     = "LORA_TOKEN"
+_API_DOCS_URL  = "https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

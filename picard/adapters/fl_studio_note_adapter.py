@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "fl-studio-note"
 _BASE = "https://api.flstudio.com/v1"
-_TOKEN_ENV = "FL_STUDIO_TOKEN"
+_TOKEN_ENV     = "FL_STUDIO_TOKEN"
+_API_DOCS_URL  = "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

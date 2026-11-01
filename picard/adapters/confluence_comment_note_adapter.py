@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "confluence-comment-note"
 _TOKEN_ENV = "CONFLUENCE_COMMENT_NOTE_API_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.confluence.com/v1"
 
 

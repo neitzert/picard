@@ -10,6 +10,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hellosign-signature-request"
 _API_BASE = "https://api.hellosign.com/v3"
+_API_DOCS_URL  = "https://developers.hellosign.com/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

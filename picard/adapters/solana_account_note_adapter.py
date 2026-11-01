@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "solana-account-note"
 _BASE = "https://api.solanaaccount.com/v1"
 _TOKEN_ENV = "SOLANA_ACCOUNT_TOKEN"
+_API_DOCS_URL  = "https://solana.com/docs/rpc"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 @register_adapter

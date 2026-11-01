@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "youtube-studio-note"
 _BASE = "https://api.youtubestudio.com/v1"
 _TOKEN_ENV = "YOUTUBE_STUDIO_TOKEN"
+_API_DOCS_URL  = "https://developers.google.com/youtube/v3/docs"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

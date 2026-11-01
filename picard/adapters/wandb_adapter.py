@@ -16,6 +16,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
 _WANDB_API = "https://api.wandb.ai"
+_API_DOCS_URL  = "https://docs.wandb.ai/ref/python/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class WandbAdapter(Adapter):

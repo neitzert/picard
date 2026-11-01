@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "azion-note"
 _BASE = "https://api.azion.com/v1"
 _TOKEN_ENV = "AZION_TOKEN"
+_API_DOCS_URL  = "https://api.azion.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

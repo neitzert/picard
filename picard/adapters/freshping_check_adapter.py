@@ -16,7 +16,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "freshping-check"
-_API = "https://api.freshping.io/v1"
+_API           = "https://api.freshping.io/v1"
+_API_DOCS_URL  = "https://apidocs.freshping.io/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _DUMMY_URL = "https://httpbin.org/status/200"
 
 

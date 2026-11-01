@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "thermo-xcalibur-note"
 _BASE = "https://api.thermoxcalibur.com/v1"
-_TOKEN_ENV = "THERMO_XCALIBUR_TOKEN"
+_TOKEN_ENV     = "THERMO_XCALIBUR_TOKEN"
+_API_DOCS_URL  = "https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/multi-quad-data-acquisition-software/xcalibur-software.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

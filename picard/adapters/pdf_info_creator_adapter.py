@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pdf-info-creator"
 _BASE = "https://api.pdfinfocreator.com/v1"
-_TOKEN_ENV = "PDF_INFO_CREATOR_TOKEN"
+_TOKEN_ENV     = "PDF_INFO_CREATOR_TOKEN"
+_API_DOCS_URL  = "https://pdfa.org/resource/pdf-specification-archive/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "ok-ru-note"
 _BASE = "https://api.okru.com/v1"
 _TOKEN_ENV = "OK_RU_TOKEN"
+_API_DOCS_URL  = "https://apiok.ru/en/dev/methods/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

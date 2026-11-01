@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bytebase-comment"
-_TOKEN_ENV = "BYTEBASE_SERVICE_KEY"
+_TOKEN_ENV     = "BYTEBASE_SERVICE_KEY"
+_API_DOCS_URL  = "https://api.bytebase.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE = "https://bytebase-host/v1"
 _PATH = "/projects/proj/sheets"
 _ID_FIELD = "name"

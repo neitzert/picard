@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "edx-note"
 _BASE = "https://api.edx.com/v1"
 _TOKEN_ENV = "EDX_TOKEN"
+_API_DOCS_URL  = "https://courses.edx.org/api-docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

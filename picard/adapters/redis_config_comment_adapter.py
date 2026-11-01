@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "redis-config-comment"
-_TOKEN_ENV = "REDIS_CONFIG_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "REDIS_CONFIG_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://redis.io/docs/"
+_API_VERSION   = "7.x"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.redis.com/v1"
 
 

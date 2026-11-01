@@ -14,6 +14,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "stripe-payment"
+_API_DOCS_URL  = "https://stripe.com/docs/api"
+_API_VERSION   = "2024-12-18"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_URL = "https://api.stripe.com/v1"
 
 

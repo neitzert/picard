@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "keba-note"
 _BASE = "https://api.keba.com/v1"
-_TOKEN_ENV = "KEBA_TOKEN"
+_TOKEN_ENV     = "KEBA_TOKEN"
+_API_DOCS_URL  = "https://www.keba.com/en/industrial-automation/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

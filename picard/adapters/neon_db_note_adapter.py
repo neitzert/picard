@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "neon-db-note"
 _BASE = "https://api.neondb.com/v1"
-_TOKEN_ENV = "NEON_DB_TOKEN"
+_TOKEN_ENV     = "NEON_DB_TOKEN"
+_API_DOCS_URL  = "https://api-docs.neon.tech/reference/getting-started-with-neon-api"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

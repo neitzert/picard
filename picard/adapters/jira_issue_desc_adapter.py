@@ -11,6 +11,11 @@ _ADAPTER_NAME = 'jira-issue-desc'
 _API_BASE = 'https://your-domain.atlassian.net'
 
 
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 class JiraIssueDescAdapter(Adapter):
 
     def __init__(

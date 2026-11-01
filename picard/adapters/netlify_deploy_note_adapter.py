@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "netlify-deploy-note"
 _BASE = "https://api.netlifydeploy.com/v1"
-_TOKEN_ENV = "NETLIFY_DEPLOY_TOKEN"
+_TOKEN_ENV     = "NETLIFY_DEPLOY_TOKEN"
+_API_DOCS_URL  = "https://docs.netlify.com/api/get-started/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

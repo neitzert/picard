@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "upcloud-tag-note"
 _BASE = "https://api.upcloudtag.com/v1"
 _TOKEN_ENV = "UPCLOUD_TAG_TOKEN"
+_API_DOCS_URL  = "https://developers.upcloud.com/1.3/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

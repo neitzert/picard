@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "emacs-file-var-note"
 _BASE = "https://api.emacsfilevar.com/v1"
 _TOKEN_ENV = "EMACS_FILE_VAR_TOKEN"
+_API_DOCS_URL  = "https://www.gnu.org/software/emacs/manual/html_node/emacs/Specifying-File-Variables.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

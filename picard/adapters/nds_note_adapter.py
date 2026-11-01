@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "nds-note"
 _BASE = "https://api.nds.com/v1"
-_TOKEN_ENV = "NDS_TOKEN"
+_TOKEN_ENV     = "NDS_TOKEN"
+_API_DOCS_URL  = "https://api.nds.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pir-query-note"
 _BASE = "https://api.pirquery.com/v1"
-_TOKEN_ENV = "PIR_QUERY_TOKEN"
+_TOKEN_ENV     = "PIR_QUERY_TOKEN"
+_API_DOCS_URL  = "https://api.pirquery.com/docs"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "puppet-epp-comment-adapter"
 _TOKEN_ENV = "PUPPET_EPP_COMMENT_ADAPTER_API_TOKEN"
+_API_DOCS_URL  = "https://www.puppet.com/docs/puppet/latest/http_api/http_api_index.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.puppet.com/v1"
 
 

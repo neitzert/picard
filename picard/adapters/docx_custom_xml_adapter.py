@@ -18,7 +18,11 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "docx-custom-xml"
+_NAME          = "docx-custom-xml"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 _CONTENT_TYPES = """\
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>

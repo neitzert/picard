@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "shopee-desc"
 _BASE = "https://api.shopeedesc.com/v1"
-_TOKEN_ENV = "SHOPEE_DESC_TOKEN"
+_TOKEN_ENV     = "SHOPEE_DESC_TOKEN"
+_API_DOCS_URL  = "https://open.shopee.com/documents/v2/OpenAPI"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pypi-keywords"
 _BASE = "https://api.pypikeywords.com/v1"
 _TOKEN_ENV = "PYPI_KEYWORDS_TOKEN"
+_API_DOCS_URL  = "https://warehouse.pypa.io/api-reference/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

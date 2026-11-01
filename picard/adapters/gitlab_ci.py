@@ -15,6 +15,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 import aiohttp
 
+_API_DOCS_URL  = "https://docs.gitlab.com/ee/api/rest/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
+
 
 class GitLabCIAdapter(Adapter):
     """Scatter chunks into GitLab CI job artifacts."""

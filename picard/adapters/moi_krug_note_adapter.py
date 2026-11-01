@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "moi-krug-note"
 _BASE = "https://api.moikrug.com/v1"
-_TOKEN_ENV = "MOI_KRUG_TOKEN"
+_TOKEN_ENV     = "MOI_KRUG_TOKEN"
+_API_DOCS_URL  = "https://api.moikrug.ru/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "wien2k-note"
 _BASE = "https://api.wien2k.com/v1"
-_TOKEN_ENV = "WIEN2K_TOKEN"
+_TOKEN_ENV     = "WIEN2K_TOKEN"
+_API_DOCS_URL  = "https://www.wien2k.at/reg_user/textbooks/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

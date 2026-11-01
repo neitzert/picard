@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "bitbucket-snippet-description"
 _BASE = "https://api.bitbucketsnippet.com/v1"
 _TOKEN_ENV = "BITBUCKET_SNIPPET_TOKEN"
+_API_DOCS_URL  = "https://developer.atlassian.com/cloud/bitbucket/rest/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

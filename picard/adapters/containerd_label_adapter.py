@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "containerd-label"
 _BASE = "https://api.containerdlabel.com/v1"
 _TOKEN_ENV = "CONTAINERD_LABEL_TOKEN"
+_API_DOCS_URL  = "https://containerd.io/docs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "crystal-pm-note"
 _BASE = "https://api.crystalpm.com/v1"
 _TOKEN_ENV = "CRYSTAL_PM_TOKEN"
+_API_DOCS_URL  = "https://help.crystalpm.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

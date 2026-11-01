@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "sportsman-track"
 _BASE = "https://api.sportsmantrack.com/v1"
-_TOKEN_ENV = "SPORTSMAN_TRACK_TOKEN"
+_TOKEN_ENV     = "SPORTSMAN_TRACK_TOKEN"
+_API_DOCS_URL  = "https://www.sportsmantrack.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

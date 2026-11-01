@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "zip-comment"
 _TOKEN_ENV = "ZIP_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://www.pkware.com/documents/casestudies/APPNOTE.TXT"
+_API_VERSION   = "6.3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.zip.com/v1"
 
 

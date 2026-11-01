@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rentmanager-note"
 _BASE = "https://api.rentmanager.com/v1"
 _TOKEN_ENV = "RENTMANAGER_TOKEN"
+_API_DOCS_URL  = "https://www.rentmanager.com/features/integrations/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

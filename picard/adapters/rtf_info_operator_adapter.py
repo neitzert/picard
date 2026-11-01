@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "rtf-info-operator"
 _BASE = "https://api.rtfinfooperator.com/v1"
 _TOKEN_ENV = "RTF_INFO_OPERATOR_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-rtf/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

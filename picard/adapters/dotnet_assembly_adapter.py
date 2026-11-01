@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "dotnet-assembly"
 _BASE = "https://api.dotnetassembly.com/v1"
-_TOKEN_ENV = "DOTNET_ASSEMBLY_TOKEN"
+_TOKEN_ENV     = "DOTNET_ASSEMBLY_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/dotnet/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

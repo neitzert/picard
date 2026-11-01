@@ -11,6 +11,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "bigquery-sql-comment"
 _TOKEN_ENV = "BIGQUERY_SQL_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/bigquery/docs/reference/rest"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.bigquery.com/v1"
 
 

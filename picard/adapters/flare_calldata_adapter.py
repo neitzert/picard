@@ -17,7 +17,11 @@ class FlareCalldataAdapter(Adapter):
 
     NAME = "flare-calldata"
     DEFAULT_RPC = "https://flare-api.flare.network/ext/C/rpc"
-    CHAIN_ID = 14
+    CHAIN_ID       = 14
+    _API_DOCS_URL  = "https://dev.flare.network/"
+    _API_VERSION   = "v1"
+    _LAST_VERIFIED = "2026-11-01"
+    _AUTH_TYPE     = "none"
 
     def __init__(
         self,

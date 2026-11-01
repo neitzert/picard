@@ -9,7 +9,11 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_NAME = "hart-device-message"
+_NAME          = "hart-device-message"
+_API_DOCS_URL  = "https://fieldcommgroup.org/technologies/hart"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 class HartDeviceMessageAdapter(Adapter):
     def __init__(self, *, max_chunk_bytes: int = 65536) -> None:

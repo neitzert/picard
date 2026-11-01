@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "semrush-social-note"
 _BASE = "https://api.semrushsocial.com/v1"
-_TOKEN_ENV = "SEMRUSH_SOCIAL_TOKEN"
+_TOKEN_ENV     = "SEMRUSH_SOCIAL_TOKEN"
+_API_DOCS_URL  = "https://developer.semrush.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

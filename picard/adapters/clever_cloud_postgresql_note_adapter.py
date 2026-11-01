@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "clever-cloud-postgresql-note"
 _BASE = "https://api.clevercloudpostgresql.com/v1"
 _TOKEN_ENV = "CLEVER_CLOUD_POSTGRESQL_TOKEN"
+_API_DOCS_URL  = "https://www.clever-cloud.com/doc/extend/cc-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

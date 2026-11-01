@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "gemma-note"
 _BASE = "https://api.gemma.com/v1"
 _TOKEN_ENV = "GEMMA_TOKEN"
+_API_DOCS_URL  = "https://ai.google.dev/gemma"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "step-ap242"
 _BASE = "https://api.stepap242.com/v1"
 _TOKEN_ENV = "STEP_AP242_TOKEN"
+_API_DOCS_URL  = "https://www.iso.org/standard/57620.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

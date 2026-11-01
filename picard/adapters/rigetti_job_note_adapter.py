@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "rigetti-job-note"
 _BASE = "https://api.rigettijob.com/v1"
-_TOKEN_ENV = "RIGETTI_JOB_TOKEN"
+_TOKEN_ENV     = "RIGETTI_JOB_TOKEN"
+_API_DOCS_URL  = "https://docs.rigetti.com/qcs/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

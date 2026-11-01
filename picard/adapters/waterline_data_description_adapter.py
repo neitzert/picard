@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "waterline-data-description"
 _BASE = "https://api.waterlinedata.com/v1"
-_TOKEN_ENV = "WATERLINE_DATA_TOKEN"
+_TOKEN_ENV     = "WATERLINE_DATA_TOKEN"
+_API_DOCS_URL  = "https://docs.waterlinedata.com/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

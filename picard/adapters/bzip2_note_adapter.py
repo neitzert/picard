@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "bzip2-note"
 _BASE = "https://api.bzip2.com/v1"
-_TOKEN_ENV = "BZIP2_TOKEN"
+_TOKEN_ENV     = "BZIP2_TOKEN"
+_API_DOCS_URL  = "https://sourceware.org/bzip2/manual/manual.html"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "digitalocean-k8s-note"
 _BASE = "https://api.digitaloceank8s.com/v1"
 _TOKEN_ENV = "DIGITALOCEAN_K8S_TOKEN"
+_API_DOCS_URL  = "https://docs.digitalocean.com/reference/api/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

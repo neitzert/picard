@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "sdf-molecule-comment"
-_TOKEN_ENV = "SDF_MOLECULE_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "SDF_MOLECULE_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://discover.3ds.com/sites/default/files/2020-08/biovia_ctfileformats_2020.pdf"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sdf.com/v1"
 
 

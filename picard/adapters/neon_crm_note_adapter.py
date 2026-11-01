@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "neon-crm-note"
 _BASE = "https://api.neoncrm.com/v1"
-_TOKEN_ENV = "NEON_CRM_TOKEN"
+_TOKEN_ENV     = "NEON_CRM_TOKEN"
+_API_DOCS_URL  = "https://developer.neoncrm.com/api-v2/"
+_API_VERSION   = "v2"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

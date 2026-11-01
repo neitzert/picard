@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "meilisearch-cloud-note"
 _BASE = "https://api.meilisearchcloud.com/v1"
 _TOKEN_ENV = "MEILISEARCH_CLOUD_TOKEN"
+_API_DOCS_URL  = "https://www.meilisearch.com/docs/reference/api/overview"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

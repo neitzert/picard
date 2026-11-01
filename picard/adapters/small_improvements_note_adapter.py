@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "small-improvements-note"
 _BASE = "https://api.smallimprovements.com/v1"
-_TOKEN_ENV = "SMALL_IMPROVEMENTS_TOKEN"
+_TOKEN_ENV     = "SMALL_IMPROVEMENTS_TOKEN"
+_API_DOCS_URL  = "https://www.small-improvements.com/developer/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

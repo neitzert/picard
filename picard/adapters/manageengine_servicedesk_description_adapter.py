@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "manageengine-servicedesk-description"
 _BASE = "https://api.manageengineservicedesk.com/v1"
-_TOKEN_ENV = "MANAGEENGINE_SERVICEDESK_TOKEN"
+_TOKEN_ENV     = "MANAGEENGINE_SERVICEDESK_TOKEN"
+_API_DOCS_URL  = "https://www.manageengine.com/products/service-desk/sdpod-v3-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

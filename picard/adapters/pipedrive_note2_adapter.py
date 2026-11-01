@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "pipedrive-note2"
 _BASE = "https://api.pipedrive2.com/v1"
 _TOKEN_ENV = "PIPEDRIVE2_TOKEN"
+_API_DOCS_URL  = "https://developers.pipedrive.com/docs/api/v1"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

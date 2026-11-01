@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "pancakeswap-note"
 _BASE = "https://api.pancakeswap.com/v1"
-_TOKEN_ENV = "PANCAKESWAP_TOKEN"
+_TOKEN_ENV     = "PANCAKESWAP_TOKEN"
+_API_DOCS_URL  = "https://docs.pancakeswap.finance/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

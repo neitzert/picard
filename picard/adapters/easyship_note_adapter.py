@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "easyship-note"
 _BASE = "https://api.easyship.com/v1"
-_TOKEN_ENV = "EASYSHIP_TOKEN"
+_TOKEN_ENV     = "EASYSHIP_TOKEN"
+_API_DOCS_URL  = "https://developers.easyship.com/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

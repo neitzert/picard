@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "glencore-ag-description"
 _BASE = "https://api.glencoreag.com/v1"
-_TOKEN_ENV = "GLENCORE_AG_TOKEN"
+_TOKEN_ENV     = "GLENCORE_AG_TOKEN"
+_API_DOCS_URL  = "https://developer.glencoreag.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

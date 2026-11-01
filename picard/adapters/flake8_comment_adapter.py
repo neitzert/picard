@@ -10,7 +10,11 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "flake8-comment"
-_TOKEN_ENV = "FLAKE8_COMMENT_API_TOKEN"
+_TOKEN_ENV     = "FLAKE8_COMMENT_API_TOKEN"
+_API_DOCS_URL  = "https://flake8.pycqa.org/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.flake8.com/v1"
 
 

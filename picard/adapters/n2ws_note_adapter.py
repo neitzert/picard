@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "n2ws-note"
 _BASE = "https://api.n2ws.com/v1"
 _TOKEN_ENV = "N2WS_TOKEN"
+_API_DOCS_URL  = "https://n2ws.com/api-documentation"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

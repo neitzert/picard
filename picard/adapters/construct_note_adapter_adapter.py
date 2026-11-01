@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "construct-note-adapter"
 _BASE = "https://api.constructadapter.com/v1"
-_TOKEN_ENV = "CONSTRUCT_ADAPTER_TOKEN"
+_TOKEN_ENV     = "CONSTRUCT_ADAPTER_TOKEN"
+_API_DOCS_URL  = "https://construct.readthedocs.io/en/latest/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

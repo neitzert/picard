@@ -7,7 +7,11 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'getresponse-note'
+_ADAPTER_NAME  = 'getresponse-note'
+_API_DOCS_URL  = "https://apidocs.getresponse.com/v3/"
+_API_VERSION   = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "api-key"
 
 
 class GetResponseNoteAdapter(Adapter):

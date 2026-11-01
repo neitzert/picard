@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "icao-doc-note"
 _BASE = "https://api.icaodoc.com/v1"
-_TOKEN_ENV = "ICAO_DOC_TOKEN"
+_TOKEN_ENV     = "ICAO_DOC_TOKEN"
+_API_DOCS_URL  = "https://applications.icao.int/dataservices/api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

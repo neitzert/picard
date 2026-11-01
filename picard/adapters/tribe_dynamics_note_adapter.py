@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "tribe-dynamics-note"
 _BASE = "https://api.tribedynamics.com/v1"
-_TOKEN_ENV = "TRIBE_DYNAMICS_TOKEN"
+_TOKEN_ENV     = "TRIBE_DYNAMICS_TOKEN"
+_API_DOCS_URL  = "https://developers.tribedynamics.com/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

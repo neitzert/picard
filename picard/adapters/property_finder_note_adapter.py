@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "property-finder-note"
 _BASE = "https://api.propertyfinder.com/v1"
-_TOKEN_ENV = "PROPERTY_FINDER_TOKEN"
+_TOKEN_ENV     = "PROPERTY_FINDER_TOKEN"
+_API_DOCS_URL  = "https://developer.propertyfinder.ae/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

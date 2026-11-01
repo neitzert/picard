@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aave-note"
 _BASE = "https://api.aave.com/v1"
 _TOKEN_ENV = "AAVE_TOKEN"
+_API_DOCS_URL  = "https://docs.aave.com/developers/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

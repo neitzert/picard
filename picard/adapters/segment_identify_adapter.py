@@ -8,6 +8,10 @@ import aiohttp
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _ADAPTER_NAME = 'segment-identify'
+_API_DOCS_URL  = "https://segment.com/docs/connections/sources/catalog/libraries/server/http-api/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "none"
 
 
 class SegmentIdentifyAdapter(Adapter):

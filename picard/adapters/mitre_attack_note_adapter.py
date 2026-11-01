@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "mitre-attack-note"
 _BASE = "https://api.mitreattack.com/v1"
-_TOKEN_ENV = "MITRE_ATTACK_TOKEN"
+_TOKEN_ENV     = "MITRE_ATTACK_TOKEN"
+_API_DOCS_URL  = "https://attack.mitre.org/resources/attack-data-and-tools/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

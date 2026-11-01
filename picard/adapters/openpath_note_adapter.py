@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "openpath-note"
 _BASE = "https://api.openpath.com/v1"
-_TOKEN_ENV = "OPENPATH_TOKEN"
+_TOKEN_ENV     = "OPENPATH_TOKEN"
+_API_DOCS_URL  = "https://openpath.readme.io/reference"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter
