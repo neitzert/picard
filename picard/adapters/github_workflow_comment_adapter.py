@@ -1,26 +1,36 @@
 """
-github-workflow-comment adapter -- stores chunks in Github via REST API.
+github-workflow-comment adapter -- stores chunks as commit comments via the GitHub REST API.
 """
 from __future__ import annotations
-import json, os
+import aiohttp, json, os
 from typing import Sequence
-
-import aiohttp
-
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "github-workflow-comment"
-_TOKEN_ENV = "GITHUB_WORKFLOW_COMMENT_API_TOKEN"
-_BASE_DEFAULT = "https://api.github.com/v1"
+_NAME          = "github-workflow-comment"
+_BASE          = "https://api.github.com"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "2022-11-28"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class GithubWorkflowCommentAdapter(Adapter):
-    """Store chunks in Github via REST API."""
+    """Stores PICARD chunks as commit comments on GitHub."""
 
-    def __init__(self, api_token: str = "", base_url: str = "", *, max_chunk_bytes: int = 65_536) -> None:
-        self._token = api_token or os.environ.get(_TOKEN_ENV, "")
-        base_env = _TOKEN_ENV.replace("_API_TOKEN", "_BASE_URL")
-        self._base = (base_url or os.environ.get(base_env, "") or _BASE_DEFAULT).rstrip("/")
+    def __init__(
+        self,
+        api_token: str = "",
+        owner: str = "",
+        repo: str = "",
+        commit_sha: str = "HEAD",
+        *,
+        max_chunk_bytes: int = 65_536,
+    ) -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
+        self._owner = owner or os.getenv("GITHUB_OWNER", "")
+        self._repo = repo or os.getenv("GITHUB_REPO", "")
+        self._commit_sha = commit_sha
         self._max = max_chunk_bytes
 
     def profile(self) -> AdapterProfile:
@@ -29,75 +39,84 @@ class GithubWorkflowCommentAdapter(Adapter):
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
             tags={},
         )
 
+    def _headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self._token}",
+            "X-GitHub-Api-Version": _API_VERSION,
+            "Accept": "application/vnd.github+json",
+        }
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
-        async with aiohttp.ClientSession() as session:
-            async with session.post(
-                self._base + "/notes",
-                headers=headers,
-                json={"content": encoded_chunk},
-            ) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
-        item_id = data.get("id") or data.get("ID") or data.get("uid") or data.get("name")
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)}))
+        if not self._token:
+            raise RuntimeError(f"{_TOKEN_ENV} not set")
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/repos/{self._owner}/{self._repo}/commits/{self._commit_sha}/comments",
+                headers=self._headers(),
+                json={"body": encoded_chunk},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": data["id"]}))
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        item_id = loc["id"]
-        headers = {"Authorization": f"Bearer {self._token}"}
-        async with aiohttp.ClientSession() as session:
-            async with session.get(
-                f"{self._base}/notes/{item_id}",
-                headers=headers,
-            ) as resp:
-                resp.raise_for_status()
-                data = await resp.json()
-        return data.get("content") or data.get("body") or data.get("note") or ""
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/repos/{self._owner}/{self._repo}/comments/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data["body"]
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        item_id = loc["id"]
-        headers = {"Authorization": f"Bearer {self._token}"}
-        async with aiohttp.ClientSession() as session:
-            async with session.delete(
-                f"{self._base}/notes/{item_id}",
-                headers=headers,
-            ) as resp:
-                return resp.status < 400
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.delete(
+                    f"{_BASE}/repos/{self._owner}/{self._repo}/comments/{loc['id']}",
+                    headers=self._headers(),
+                ) as r:
+                    return r.status == 204
+        except Exception:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        headers = {"Authorization": f"Bearer {self._token}"}
-        try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(self._base + "/notes", headers=headers) as resp:
-                    if resp.status >= 400:
-                        return []
-                    items = await resp.json()
-        except Exception:
-            return []
-        if isinstance(items, dict):
-            items = items.get("items") or items.get("data") or items.get("results") or []
-        if not isinstance(items, list):
-            return []
         refs = []
-        for item in items:
-            content = item.get("content") or item.get("body") or item.get("note") or ""
-            if manifest_id in str(content):
-                item_id = item.get("id") or item.get("ID")
-                refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": str(item_id)})))
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/repos/{self._owner}/{self._repo}/commits/{self._commit_sha}/comments",
+                    headers=self._headers(),
+                    params={"per_page": 100},
+                ) as r:
+                    if r.status >= 400:
+                        return []
+                    items = await r.json()
+            for item in items:
+                body = item.get("body", "")
+                if manifest_id in body:
+                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": item["id"]})))
+        except Exception:
+            pass
         return refs
 
     async def health_check(self) -> bool:
-        headers = {"Authorization": f"Bearer {self._token}"}
+        if not self._token:
+            return False
         try:
-            async with aiohttp.ClientSession() as session:
-                async with session.get(self._base + "/notes", headers=headers) as resp:
-                    return resp.status < 500
+            async with aiohttp.ClientSession() as s:
+                async with s.get(
+                    f"{_BASE}/user",
+                    headers=self._headers(),
+                    timeout=aiohttp.ClientTimeout(total=5),
+                ) as r:
+                    return r.status == 200
         except Exception:
             return False
 

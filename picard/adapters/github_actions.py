@@ -15,7 +15,13 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_API = "https://api.github.com"
+_NAME          = "github-actions"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API           = "https://api.github.com"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "2022-11-28"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class GitHubActionsAdapter(Adapter):
@@ -55,7 +61,7 @@ class GitHubActionsAdapter(Adapter):
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
         )
 
     def _headers(self) -> dict[str, str]:

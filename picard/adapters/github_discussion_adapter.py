@@ -7,8 +7,13 @@ import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_ADAPTER_NAME = 'github-discussion'
-_API_BASE = 'https://api.github.com/graphql'
+_ADAPTER_NAME  = "github-discussion"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API_BASE      = "https://api.github.com/graphql"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "graphql"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class GitHubDiscussionAdapter(Adapter):
@@ -43,21 +48,27 @@ class GitHubDiscussionAdapter(Adapter):
             max_chunk_bytes=65536,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
             tags={"substrate": "community"},
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         sess = await self._sess()
         repo_q = "query GetRepo($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { id } }"
-        async with sess.post(_API_BASE, headers={"Authorization": f"token {self._token}", "Content-Type": "application/json"}, json={"query": repo_q, "variables": {"owner": self._owner, "name": self._repo}}) as r:
+        _gh_headers = {
+            "Authorization": f"Bearer {self._token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+        }
+        async with sess.post(_API_BASE, headers=_gh_headers, json={"query": repo_q, "variables": {"owner": self._owner, "name": self._repo}}) as r:
             r.raise_for_status()
             repo_data = await r.json()
             repo_id = repo_data.get("data", {}).get("repository", {}).get("id", "")
         mutation = ("mutation CreateDiscussion($repoId: ID!, $categoryId: ID!, $body: String!, $title: String!)"
             "{ createDiscussion(input: {repositoryId: $repoId, categoryId: $categoryId, body: $body, title: $title})"
             "{ discussion { id } } }")
-        async with sess.post(_API_BASE, headers={"Authorization": f"token {self._token}", "Content-Type": "application/json"}, json={"query": mutation, "variables": {"repoId": repo_id, "categoryId": self._category, "body": encoded_chunk, "title": "pchk"}}) as resp:
+        async with sess.post(_API_BASE, headers=_gh_headers, json={"query": mutation, "variables": {"repoId": repo_id, "categoryId": self._category, "body": encoded_chunk, "title": "pchk"}}) as resp:
             resp.raise_for_status()
             data = await resp.json()
             disc_id = data.get("data", {}).get("createDiscussion", {}).get("discussion", {}).get("id", "")
@@ -84,7 +95,7 @@ class GitHubDiscussionAdapter(Adapter):
     async def health_check(self) -> bool:
         try:
             sess = await self._sess()
-            async with sess.get("https://api.github.com/user", headers={"Authorization": f"token {self._token}", "Accept": "application/vnd.github+json"}) as r:
+            async with sess.get("https://api.github.com/user", headers={"Authorization": f"Bearer {self._token}", "X-GitHub-Api-Version": "2022-11-28", "Accept": "application/vnd.github+json"}) as r:
                 return r.status == 200
         except Exception:
             return False

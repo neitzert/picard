@@ -8,12 +8,19 @@ Requires: pip install picard-store[github]
 
 from __future__ import annotations
 
+import os
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_API_BASE = "https://api.github.com"
+_NAME          = "github"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API_BASE      = "https://api.github.com"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "2022-11-28"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _pack_location(gist_id: str, filename: str) -> str:
@@ -30,12 +37,12 @@ class GitHubAdapter(Adapter):
 
     def __init__(
         self,
-        token: str,
+        token: str = "",
         *,
         gist_description: str = "picard-chunks",
         max_chunk_bytes: int = 900_000,
     ) -> None:
-        self._token = token
+        self._token = token or os.getenv(_TOKEN_ENV, "")
         self._gist_description = gist_description
         self._max = max_chunk_bytes
         self._client: object | None = None
@@ -47,8 +54,9 @@ class GitHubAdapter(Adapter):
 
         self._client = httpx.AsyncClient(
             headers={
-                "Authorization": f"token {self._token}",
-                "Accept": "application/vnd.github.v3+json",
+                "Authorization": f"Bearer {self._token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Accept": "application/vnd.github+json",
             },
             timeout=30.0,
         )
@@ -60,7 +68,7 @@ class GitHubAdapter(Adapter):
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
         )
 
     @staticmethod

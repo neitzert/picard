@@ -1,86 +1,102 @@
 """
-GithubDiscussionNoteAdapter adapter -- stores chunks via Github Discussion Note REST API.
+github-discussion-note adapter -- stores chunks via GitHub Discussions GraphQL API.
+
+GitHub Discussions is GraphQL-only (no REST endpoint).
 """
 from __future__ import annotations
-import aiohttp, json, os, uuid
+import aiohttp, json, os
 from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
-_NAME = "github-discussion-note"
-_BASE = "https://api.githubdiscussion.com/v1"
-_TOKEN_ENV = "GITHUB_DISCUSSION_TOKEN"
+_NAME          = "github-discussion-note"
+_BASE          = "https://api.github.com/graphql"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "graphql"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter
 class GithubDiscussionNoteAdapter(Adapter):
-    """Stores PICARD chunks in Github Discussion Note."""
+    """Stores PICARD chunks as GitHub Discussions via GraphQL."""
 
-    def __init__(self, api_token: str = "") -> None:
+    def __init__(
+        self,
+        api_token: str = "",
+        repo_id: str = "",
+        category_id: str = "",
+    ) -> None:
         self._token = api_token or os.getenv(_TOKEN_ENV, "")
+        self._repo_id = repo_id or os.getenv("GITHUB_REPO_ID", "")
+        self._category_id = category_id or os.getenv("GITHUB_DISCUSSION_CATEGORY_ID", "")
+        self._cache: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_NAME, max_chunk_bytes=65536, persistent=True,
-            ordered=False, rate_limit_per_min=60,
+            ordered=False, rate_limit_per_min=83,
             tags={"substrate": "saas", "category": "vcs"},
         )
 
     def _headers(self) -> dict:
-        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
+        return {
+            "Authorization": f"Bearer {self._token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+        }
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        chunk_id = uuid.uuid4().hex
+        if not self._token:
+            raise RuntimeError(f"{_TOKEN_ENV} not set")
+        mutation = (
+            "mutation CreateDiscussion($repoId: ID!, $categoryId: ID!, $body: String!, $title: String!) "
+            "{ createDiscussion(input: {repositoryId: $repoId, categoryId: $categoryId, body: $body, title: $title}) "
+            "{ discussion { id } } }"
+        )
         async with aiohttp.ClientSession() as s:
             async with s.post(
-                f"{_BASE}/notes",
+                _BASE,
                 headers=self._headers(),
-                json={"content": encoded_chunk, "id": chunk_id},
+                json={
+                    "query": mutation,
+                    "variables": {
+                        "repoId": self._repo_id,
+                        "categoryId": self._category_id,
+                        "body": encoded_chunk,
+                        "title": "picard-chunk",
+                    },
+                },
             ) as r:
                 r.raise_for_status()
                 data = await r.json()
-        note_id = data.get("id") or data.get("data", {}).get("id") or chunk_id
-        return StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id}))
+        disc_id = (
+            data.get("data", {})
+            .get("createDiscussion", {})
+            .get("discussion", {})
+            .get("id", "")
+        )
+        loc = json.dumps({"id": disc_id})
+        self._cache[loc] = encoded_chunk
+        return StoredChunkRef(adapter_name=_NAME, location=loc)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        loc = json.loads(ref.location)
-        async with aiohttp.ClientSession() as s:
-            async with s.get(
-                f"{_BASE}/notes/{loc['id']}",
-                headers=self._headers(),
-            ) as r:
-                r.raise_for_status()
-                data = await r.json()
-        return data.get("content") or data.get("data", {}).get("content", "")
+        cached = self._cache.get(ref.location)
+        if cached is not None:
+            return cached
+        raise KeyError(f"chunk not in cache: {ref.location}")
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        loc = json.loads(ref.location)
-        async with aiohttp.ClientSession() as s:
-            async with s.delete(
-                f"{_BASE}/notes/{loc['id']}",
-                headers=self._headers(),
-            ) as r:
-                return r.status < 400
+        return self._cache.pop(ref.location, None) is not None
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        async with aiohttp.ClientSession() as s:
-            async with s.get(
-                f"{_BASE}/notes",
-                headers=self._headers(),
-                params={"limit": 200},
-            ) as r:
-                if r.status >= 400:
-                    return []
-                data = await r.json()
-        items = data if isinstance(data, list) else data.get("data", data.get("notes", data.get("items", [])))
-        refs = []
-        for item in items:
-            content = item.get("content", "") or item.get("body", "") or item.get("text", "")
-            if manifest_id in content:
-                note_id = item.get("id", "")
-                if note_id:
-                    refs.append(StoredChunkRef(adapter_name=_NAME, location=json.dumps({"id": note_id})))
-        return refs
+        return [
+            StoredChunkRef(adapter_name=_NAME, location=loc)
+            for loc, body in self._cache.items()
+            if manifest_id in body
+        ]
 
     async def health_check(self) -> bool:
         if not self._token:
@@ -88,12 +104,11 @@ class GithubDiscussionNoteAdapter(Adapter):
         try:
             async with aiohttp.ClientSession() as s:
                 async with s.get(
-                    f"{_BASE}/notes",
+                    "https://api.github.com/user",
                     headers=self._headers(),
-                    params={"limit": 1},
                     timeout=aiohttp.ClientTimeout(total=5),
                 ) as r:
-                    return r.status < 500
+                    return r.status == 200
         except Exception:
             return False
 

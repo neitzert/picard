@@ -8,13 +8,20 @@ Requires: pip install picard-store[gist]
 
 from __future__ import annotations
 
+import os
 import uuid
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
 
-_API = "https://api.github.com"
+_NAME          = "github-gist"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_API           = "https://api.github.com"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "2022-11-28"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 class GitHubGistAdapter(Adapter):
@@ -22,11 +29,11 @@ class GitHubGistAdapter(Adapter):
 
     def __init__(
         self,
-        token: str,
+        token: str = "",
         *,
         max_chunk_bytes: int = 10_485_760,
     ) -> None:
-        self._token = token
+        self._token = token or os.getenv(_TOKEN_ENV, "")
         self._max = max_chunk_bytes
         self._session = None
 
@@ -48,12 +55,13 @@ class GitHubGistAdapter(Adapter):
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
         )
 
     def _headers(self) -> dict:
         return {
-            "Authorization": f"token {self._token}",
+            "Authorization": f"Bearer {self._token}",
+            "X-GitHub-Api-Version": "2022-11-28",
             "Accept": "application/vnd.github+json",
         }
 

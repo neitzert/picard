@@ -7,8 +7,13 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
-_NAME = "github-gist"
-_FILE_KEY = "chunk.txt"
+_NAME          = "github-gist"
+_TOKEN_ENV     = "GITHUB_TOKEN"
+_FILE_KEY      = "chunk.txt"
+_API_DOCS_URL  = "https://docs.github.com/en/rest"
+_API_VERSION   = "2022-11-28"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:
@@ -49,7 +54,7 @@ class GithubGistAdapter(Adapter):
             max_chunk_bytes=65536,
             persistent=True,
             ordered=False,
-            rate_limit_per_min=30,
+            rate_limit_per_min=83,
             tags={"requires": "aiohttp", "substrate": "github-gist"},
         )
 
