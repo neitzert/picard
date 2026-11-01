@@ -677,11 +677,11 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
       <div style="flex:1"></div>
 
       <!-- Global Tor toggle -->
-      <div class="tor-global" onclick="toggleGlobalTor()">
+      <div class="tor-global">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span class="tor-global-label">ALL VIA TOR</span>
-        <label class="toggle toggle-purple" style="margin-left:4px" onclick="event.stopPropagation()">
-          <input type="checkbox" id="global-tor-toggle" onchange="toggleGlobalTor()">
+        <label class="toggle toggle-purple" style="margin-left:4px">
+          <input type="checkbox" id="global-tor-toggle" onchange="toggleGlobalTor(event)">
           <span class="toggle-track"></span>
           <span class="toggle-thumb"></span>
         </label>
@@ -1163,7 +1163,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
                   <span style="font-size:15px;font-weight:600">Route All Traffic via Tor</span>
                   <label class="toggle toggle-purple" style="margin-left:auto">
-                    <input type="checkbox" id="settings-tor-toggle" onchange="toggleGlobalTor()">
+                    <input type="checkbox" id="settings-tor-toggle" onchange="toggleGlobalTor(event)">
                     <span class="toggle-track"></span>
                     <span class="toggle-thumb"></span>
                   </label>
@@ -2831,12 +2831,13 @@ async function _torStop() {
 
 // Called by the global toggle div (onclick) AND both checkboxes (onchange).
 // Programmatic .checked changes do NOT fire onchange, so _torApply() is safe.
-async function toggleGlobalTor() {
+async function toggleGlobalTor(e) {
   if (_torBusy) { _torApply(_torRunning, _torRunning ? 'running' : 'stopped'); return; }
-  // Read the desired state from the checkbox -- works for both the div click
-  // (which toggles the checkbox before onclick fires via the label) and
-  // direct checkbox interaction via onchange.
-  const want = document.getElementById('global-tor-toggle').checked;
+  // Read from whichever checkbox triggered this (topbar or settings panel).
+  // Both are kept in sync by _torApply so either gives the right answer.
+  const src = (e && e.target && e.target.type === 'checkbox') ? e.target
+              : document.getElementById('global-tor-toggle');
+  const want = src.checked;
   if (want === _torRunning) return;
   _torBusy = true;
   try {
