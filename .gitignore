@@ -24,8 +24,11 @@ env/
 *.swo
 *~
 
-# Claude Code
+# Claude Code -- ignore personal settings, track project config and skills
 .claude/
+!.claude/CLAUDE.md
+!.claude/skills/
+!.claude/skills/*.md
 
 # Testing / Coverage
 .coverage
