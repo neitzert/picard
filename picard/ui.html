@@ -1473,58 +1473,7 @@ async function loadFiles() {
   } catch { renderFiles([]); }
 }
 
-// ── Global Tor Toggle ──
-
-async function toggleGlobalTor() {
-  const turningOn = !globalTorEnabled;
-  // Immediately reflect in UI
-  globalTorEnabled = turningOn;
-  document.getElementById('global-tor-toggle').checked = turningOn;
-  document.getElementById('settings-tor-toggle').checked = turningOn;
-
-  if (turningOn) {
-    document.getElementById('tor-sidebar-status').textContent = 'Starting...';
-    document.getElementById('tor-settings-label').textContent = 'Starting...';
-    document.getElementById('tor-settings-label').style.color = 'var(--text3)';
-    try {
-      const r = await api('/tor/start', { method: 'POST' });
-      if (r.status === 'started' || r.status === 'already_running') {
-        document.getElementById('tor-sidebar-dot').style.background = 'var(--green)';
-        document.getElementById('tor-settings-dot').style.background = 'var(--green)';
-        document.getElementById('tor-settings-label').textContent = 'Running';
-        document.getElementById('tor-settings-label').style.color = 'var(--green)';
-        document.getElementById('tor-sidebar-status').textContent = 'SOCKS5 :' + (r.socks_proxy || '').split(':').pop();
-        toast('Tor started');
-      } else {
-        throw new Error(r.error || r.status);
-      }
-    } catch (e) {
-      // Revert toggle on failure
-      globalTorEnabled = false;
-      document.getElementById('global-tor-toggle').checked = false;
-      document.getElementById('settings-tor-toggle').checked = false;
-      document.getElementById('tor-sidebar-dot').style.background = 'var(--red, #ef4444)';
-      document.getElementById('tor-settings-dot').style.background = 'var(--red, #ef4444)';
-      document.getElementById('tor-settings-label').textContent = 'Failed';
-      document.getElementById('tor-settings-label').style.color = 'var(--red, #ef4444)';
-      document.getElementById('tor-sidebar-status').textContent = 'failed';
-      toast('Tor failed to start: ' + e.message, true);
-    }
-  } else {
-    document.getElementById('tor-sidebar-status').textContent = 'Stopping...';
-    try {
-      await api('/tor/stop', { method: 'POST' });
-    } catch (e) { /* ignore */ }
-    document.getElementById('tor-sidebar-dot').style.background = 'var(--text3)';
-    document.getElementById('tor-settings-dot').style.background = 'var(--text3)';
-    document.getElementById('tor-settings-label').textContent = 'Stopped';
-    document.getElementById('tor-settings-label').style.color = 'var(--text2)';
-    document.getElementById('tor-sidebar-status').textContent = 'SOCKS5 :9050';
-    toast('Tor stopped');
-  }
-
-  await torCheckStatus();
-}
+// ── Global Tor Toggle ── (stub -- real impl below with rest of Tor control)
 
 // ── VPN ──
 
@@ -2814,66 +2763,133 @@ document.addEventListener('DOMContentLoaded', () => {
 // ── Tor control ────────────────────────────────────────────────────────────
 
 let _torRunning = false;
+let _torBusy    = false;
 
+// Update every Tor-related UI element from a single state descriptor.
+// Programmatic .checked = x does NOT fire onchange, so calling this from
+// torCheckStatus() is safe and will not re-enter toggleGlobalTor().
+function _torApply(running, phase) {
+  const C = { running:'#4caf50', stopped:'var(--text3)', starting:'#f59e0b', stopping:'#f59e0b', error:'#ef4444' };
+  const L = { running:'Running', stopped:'Stopped', starting:'Starting…', stopping:'Stopping…', error:'Error' };
+  const color = C[phase] || C.stopped;
+  const label = L[phase] || phase;
+
+  // Both toggle checkboxes
+  const gt = document.getElementById('global-tor-toggle');
+  const st = document.getElementById('settings-tor-toggle');
+  if (gt) gt.checked = running;
+  if (st) st.checked = running;
+
+  // Sidebar
+  const sdot  = document.getElementById('tor-sidebar-dot');
+  const sstat = document.getElementById('tor-sidebar-status');
+  if (sdot)  sdot.style.background = color;
+  if (sstat) sstat.textContent = (phase === 'starting' || phase === 'stopping') ? label : 'SOCKS5 :9050';
+
+  // Settings panel
+  const setDot   = document.getElementById('tor-settings-dot');
+  const setLabel = document.getElementById('tor-settings-label');
+  if (setDot)   setDot.style.background = color;
+  if (setLabel) { setLabel.textContent = label; setLabel.style.color = color; }
+
+  // Credentials card badge + button
+  const badge = document.getElementById('tor-status-badge');
+  const tbtn  = document.getElementById('tor-toggle-btn');
+  if (badge) {
+    badge.textContent      = label;
+    badge.style.background = running ? 'rgba(76,175,80,0.15)' : 'var(--bg2)';
+    badge.style.color      = color;
+  }
+  if (tbtn) tbtn.textContent = running ? 'Stop Tor' : 'Start Tor';
+}
+
+async function _torStart() {
+  _torApply(false, 'starting');
+  const log = document.getElementById('tor-log');
+  if (log) log.textContent = 'Starting Tor -- may take 30-60 s while bootstrapping…';
+  const r = await api('/tor/start', { method: 'POST' });
+  if (r.status === 'started' || r.status === 'already_running') {
+    _torRunning = true;
+    _torApply(true, 'running');
+    if (log) log.textContent = 'Tor running. SOCKS5 on ' + (r.socks_proxy || '127.0.0.1:9050');
+    toast('Tor started');
+  } else {
+    throw new Error(r.error || r.status);
+  }
+}
+
+async function _torStop() {
+  _torApply(true, 'stopping');
+  const log = document.getElementById('tor-log');
+  if (log) log.textContent = 'Stopping Tor…';
+  try { await api('/tor/stop', { method: 'POST' }); } catch(e) {}
+  _torRunning = false;
+  _torApply(false, 'stopped');
+  if (log) log.textContent = 'Tor stopped.';
+  toast('Tor stopped');
+}
+
+// Called by the global toggle div (onclick) AND both checkboxes (onchange).
+// Programmatic .checked changes do NOT fire onchange, so _torApply() is safe.
+async function toggleGlobalTor() {
+  if (_torBusy) { _torApply(_torRunning, _torRunning ? 'running' : 'stopped'); return; }
+  // Read the desired state from the checkbox -- works for both the div click
+  // (which toggles the checkbox before onclick fires via the label) and
+  // direct checkbox interaction via onchange.
+  const want = document.getElementById('global-tor-toggle').checked;
+  if (want === _torRunning) return;
+  _torBusy = true;
+  try {
+    if (want) await _torStart(); else await _torStop();
+  } catch(e) {
+    _torRunning = false;
+    _torApply(false, 'error');
+    const log = document.getElementById('tor-log');
+    if (log) log.textContent = 'Failed: ' + e.message;
+    toast('Tor error: ' + e.message, true);
+  }
+  _torBusy = false;
+}
+
+// Credentials card explicit Start/Stop button (does not go through the toggle)
+async function torToggle() {
+  if (_torBusy) return;
+  _torBusy = true;
+  try { if (_torRunning) await _torStop(); else await _torStart(); }
+  catch(e) { _torApply(false, 'error'); const log = document.getElementById('tor-log'); if (log) log.textContent = 'Failed: ' + e.message; }
+  _torBusy = false;
+}
+
+// Polls the server and syncs ALL UI to actual state. Safe to call any time.
 async function torCheckStatus() {
   try {
     const d = await api('/tor/status');
     _torRunning = d.running;
-    const badge = document.getElementById('tor-status-badge');
-    const btn = document.getElementById('tor-toggle-btn');
+    if (!_torBusy) _torApply(d.running, d.running ? 'running' : 'stopped');
+
     const ip = document.getElementById('tor-ip-display');
+    if (ip) ip.textContent = (d.running && d.ip) ? 'Exit IP: ' + d.ip : '';
 
-    // Credentials card
-    if (badge) {
-      if (d.running) {
-        badge.textContent = 'Running';
-        badge.style.background = 'rgba(76,175,80,0.15)';
-        badge.style.color = '#4caf50';
-        if (btn) btn.textContent = 'Stop Tor';
-        if (ip) ip.textContent = d.ip ? 'Exit IP: ' + d.ip : '';
-      } else {
-        badge.textContent = 'Stopped';
-        badge.style.background = 'var(--bg2)';
-        badge.style.color = 'var(--text2)';
-        if (btn) btn.textContent = 'Start Tor';
-        if (ip) ip.textContent = '';
-      }
-    }
+    // Binary fields -- only overwrite if the user hasn't started editing
+    const set = (id, val) => { const el = document.getElementById(id); if (el && !el.dataset.userEdited) el.value = val; };
+    const port = (d.socks_proxy || '').split(':').pop() || '9050';
+    set('tor-binary-input',          d.binary || 'tor');
+    set('tor-socks-port',            port);
+    set('tor-settings-binary-input', d.binary || 'tor');
+    set('tor-settings-port-input',   port);
 
-    // Binary path field in credentials card
-    const binInput = document.getElementById('tor-binary-input');
-    const portInput = document.getElementById('tor-socks-port');
-    const binWarning = document.getElementById('tor-binary-warning');
-    const binResolved = document.getElementById('tor-binary-resolved');
-    if (binInput && !binInput.dataset.userEdited) binInput.value = d.binary || 'tor';
-    if (portInput && !portInput.dataset.userEdited) {
-      const port = d.socks_proxy ? d.socks_proxy.split(':').pop() : '9050';
-      portInput.value = port;
-    }
-    if (binWarning) binWarning.style.display = d.binary_found ? 'none' : 'block';
-    if (binResolved) binResolved.textContent = d.binary_found ? ('Found: ' + d.binary_resolved) : '';
+    const txt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    txt('tor-settings-binary', d.binary || 'tor');
+    txt('tor-settings-socks',  (d.socks_proxy || 'socks5://127.0.0.1:9050').replace('socks5://', ''));
 
-    // Settings panel Tor section
-    const settingsBinary = document.getElementById('tor-settings-binary');
-    const settingsSocks = document.getElementById('tor-settings-socks');
-    const settingsDot = document.getElementById('tor-settings-dot');
-    const settingsLabel = document.getElementById('tor-settings-label');
-    const settingsBinInput = document.getElementById('tor-settings-binary-input');
-    const settingsPortInput = document.getElementById('tor-settings-port-input');
-    const settingsWarning = document.getElementById('tor-settings-warning');
-    const settingsResolved = document.getElementById('tor-settings-resolved');
-    if (settingsBinary) settingsBinary.textContent = d.binary || 'tor';
-    if (settingsSocks) settingsSocks.textContent = (d.socks_proxy || 'socks5://127.0.0.1:9050').replace('socks5://', '');
-    if (settingsDot) settingsDot.style.background = d.running ? '#4caf50' : 'var(--text3)';
-    if (settingsLabel) settingsLabel.textContent = d.running ? 'Running' : (d.binary_found ? 'Stopped' : 'Binary not found');
-    if (settingsBinInput && !settingsBinInput.dataset.userEdited) settingsBinInput.value = d.binary || 'tor';
-    if (settingsPortInput && !settingsPortInput.dataset.userEdited) {
-      const port = d.socks_proxy ? d.socks_proxy.split(':').pop() : '9050';
-      settingsPortInput.value = port;
-    }
-    if (settingsWarning) settingsWarning.style.display = d.binary_found ? 'none' : 'block';
-    if (settingsResolved) settingsResolved.textContent = d.binary_found ? ('Found: ' + d.binary_resolved) : '';
-  } catch (e) {
+    const show = (id, visible) => { const el = document.getElementById(id); if (el) el.style.display = visible ? 'block' : 'none'; };
+    show('tor-binary-warning',   !d.binary_found);
+    show('tor-settings-warning', !d.binary_found);
+
+    const res = d.binary_found ? 'Found: ' + d.binary_resolved : '';
+    txt('tor-binary-resolved',   res);
+    txt('tor-settings-resolved', res);
+  } catch(e) {
     const log = document.getElementById('tor-log');
     if (log) log.textContent = 'Status check failed: ' + e.message;
   }
@@ -2881,80 +2897,32 @@ async function torCheckStatus() {
 
 async function torBrowse(targetId) {
   const btn = event.target;
-  btn.disabled = true;
-  btn.textContent = 'Opening...';
+  btn.disabled = true; btn.textContent = 'Opening…';
   try {
-    const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe&initialdir=C%3A%5C', {
-      headers: { 'Origin': location.origin }
-    });
+    const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe&initialdir=C%3A%5C', { headers: { Origin: location.origin } });
     const d = await r.json();
     if (d.path) {
       document.getElementById(targetId).value = d.path;
-      // keep both panels in sync
       const other = targetId === 'tor-binary-input' ? 'tor-settings-binary-input' : 'tor-binary-input';
       const el = document.getElementById(other);
       if (el) el.value = d.path;
-    } else if (d.error) {
-      toast('Browse failed: ' + d.error, true);
-    }
-  } catch(e) {
-    toast('Browse failed: ' + e.message, true);
-  }
-  btn.disabled = false;
-  btn.textContent = 'Browse...';
+    } else if (d.error) toast('Browse failed: ' + d.error, true);
+  } catch(e) { toast('Browse failed: ' + e.message, true); }
+  btn.disabled = false; btn.textContent = 'Browse…';
 }
 
 async function torSaveConfig() {
   const binary = (document.getElementById('tor-binary-input').value || 'tor').trim();
-  const port = parseInt(document.getElementById('tor-socks-port').value) || 9050;
-  try {
-    await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } });
-    await torCheckStatus();
-  } catch (e) {
-    const log = document.getElementById('tor-log');
-    if (log) log.textContent = 'Save failed: ' + e.message;
-  }
+  const port   = parseInt(document.getElementById('tor-socks-port').value) || 9050;
+  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } }); toast('Tor config saved'); await torCheckStatus(); }
+  catch(e) { toast('Save failed: ' + e.message, true); }
 }
 
 async function torSaveConfigFromSettings() {
   const binary = (document.getElementById('tor-settings-binary-input').value || 'tor').trim();
-  const port = parseInt(document.getElementById('tor-settings-port-input').value) || 9050;
-  try {
-    await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } });
-    await torCheckStatus();
-  } catch (e) {
-    const resolved = document.getElementById('tor-settings-resolved');
-    if (resolved) resolved.textContent = 'Save failed: ' + e.message;
-  }
-}
-
-async function torToggle() {
-  const btn = document.getElementById('tor-toggle-btn');
-  const log = document.getElementById('tor-log');
-  btn.disabled = true;
-  if (_torRunning) {
-    log.textContent = 'Stopping Tor...';
-    try {
-      await api('/tor/stop', { method: 'POST' });
-      log.textContent = 'Tor stopped.';
-    } catch (e) {
-      log.textContent = 'Error: ' + (e.message || e);
-    }
-  } else {
-    log.textContent = 'Starting Tor -- this may take 30-60 seconds while bootstrapping...';
-    try {
-      const r = await api('/tor/start', { method: 'POST' });
-      if (r.status === 'started') {
-        log.textContent = 'Tor started. SOCKS5 on ' + r.socks_proxy;
-      } else {
-        log.textContent = r.error || r.status;
-      }
-    } catch (e) {
-      log.textContent = 'Error: ' + (e.message || e);
-    }
-  }
-  btn.disabled = false;
-  await torCheckStatus();
+  const port   = parseInt(document.getElementById('tor-settings-port-input').value) || 9050;
+  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } }); toast('Tor config saved'); await torCheckStatus(); }
+  catch(e) { toast('Save failed: ' + e.message, true); }
 }
 </script>
 </body>
