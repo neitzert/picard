@@ -4,18 +4,18 @@ Each chunk becomes a Usenet article posted to a configured newsgroup.
 Articles propagate across NNTP servers and persist according to server
 retention policy.
 
-Requires: no extra dependencies (stdlib nntplib)
+Uses an async NNTP client (no stdlib nntplib dependency, removed in 3.13).
 """
 
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timezone
 from email.utils import formatdate
 from typing import Sequence
 from uuid import uuid4
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
+from picard.adapters.nntp_article_adapter import _NNTP
 from picard.chunker import Chunk
 
 
@@ -42,24 +42,13 @@ class UsenetAdapter(Adapter):
         self._use_ssl = use_ssl
         self._max = max_chunk_bytes
         self._from_address = from_address
-        self._client: object | None = None
 
-    def _ensure_client(self):
-        if self._client is not None:
-            return self._client
-        import nntplib
-
-        if self._use_ssl:
-            client = nntplib.NNTP_SSL(self._host, port=self._port)
-        else:
-            client = nntplib.NNTP(self._host, port=self._port)
-
+    async def _connect(self) -> _NNTP:
+        conn = _NNTP(self._host, self._port, self._use_ssl)
+        await conn.connect()
         if self._username and self._password:
-            client.login(self._username, self._password)
-
-        client.group(self._newsgroup)
-        self._client = client
-        return client
+            await conn.login(self._username, self._password)
+        return conn
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
@@ -70,126 +59,83 @@ class UsenetAdapter(Adapter):
             rate_limit_per_min=30,
         )
 
-    def _build_article(self, encoded_chunk: str, message_id: str) -> list[bytes]:
+    def _build_article(self, encoded_chunk: str, message_id: str) -> bytes:
         chunk = Chunk.decode(encoded_chunk)
-        subject = (
-            f"PCHK {chunk.manifest_id} "
-            f"b{chunk.block_index} c{chunk.chunk_index}"
+        subject = f"PCHK {chunk.manifest_id} b{chunk.block_index} c{chunk.chunk_index}"
+        from_header = self._from_address or (
+            f"{self._username}@{self._host}" if self._username else f"picard@{self._host}"
         )
-        date_str = formatdate(usegmt=True)
-        if self._from_address:
-            from_header = self._from_address
-        elif self._username:
-            from_header = f"{self._username}@{self._host}"
-        else:
-            from_header = f"picard@{self._host}"
-        lines = [
-            f"From: {from_header}",
-            f"Newsgroups: {self._newsgroup}",
-            f"Subject: {subject}",
-            f"Message-ID: {message_id}",
-            f"Date: {date_str}",
-            "",
-            encoded_chunk,
-        ]
-        return [line.encode() for line in lines]
+        return (
+            f"From: {from_header}\r\n"
+            f"Newsgroups: {self._newsgroup}\r\n"
+            f"Subject: {subject}\r\n"
+            f"Message-ID: {message_id}\r\n"
+            f"Date: {formatdate(usegmt=True)}\r\n"
+            f"\r\n"
+            f"{encoded_chunk}\r\n"
+        ).encode()
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        client = self._ensure_client()
         msg_id = f"<{uuid4().hex}@picard>"
         article = self._build_article(encoded_chunk, msg_id)
-
-        def _post():
-            client.post(article)
-
-        await asyncio.to_thread(_post)
+        conn = await self._connect()
+        try:
+            await conn.post(article)
+        finally:
+            await conn.quit()
         return StoredChunkRef(adapter_name="usenet", location=msg_id)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
-        client = self._ensure_client()
-
-        def _read():
-            resp, info = client.article(ref.location)
-            lines = [
-                line.decode(errors="replace")
-                if isinstance(line, bytes)
-                else line
-                for line in info.lines
-            ]
-            body_start = None
-            for i, line in enumerate(lines):
-                if line == "":
-                    body_start = i + 1
-                    break
-            if body_start is None:
-                raise ValueError("malformed article: no body separator")
-            return "\n".join(lines[body_start:])
-
-        return await asyncio.to_thread(_read)
+        conn = await self._connect()
+        try:
+            lines = await conn.article(ref.location)
+        finally:
+            await conn.quit()
+        body_start = next((i + 1 for i, l in enumerate(lines) if l == ""), 0)
+        return "\n".join(lines[body_start:])
 
     async def delete_chunk(self, ref: StoredChunkRef) -> bool:
-        client = self._ensure_client()
         cancel_id = f"<{uuid4().hex}@picard>"
-
-        def _cancel():
+        from_header = self._from_address or (
+            f"{self._username}@{self._host}" if self._username else f"picard@{self._host}"
+        )
+        cancel_article = (
+            f"From: {from_header}\r\n"
+            f"Newsgroups: {self._newsgroup}\r\n"
+            f"Subject: cancel\r\n"
+            f"Message-ID: {cancel_id}\r\n"
+            f"Control: cancel {ref.location}\r\n"
+            f"\r\n"
+            f"Chunk removed by PICARD.\r\n"
+        ).encode()
+        try:
+            conn = await self._connect()
             try:
-                if self._from_address:
-                    from_header = self._from_address
-                elif self._username:
-                    from_header = f"{self._username}@{self._host}"
-                else:
-                    from_header = f"picard@{self._host}"
-                article = [
-                    f"From: {from_header}".encode(),
-                    f"Newsgroups: {self._newsgroup}".encode(),
-                    f"Subject: cancel".encode(),
-                    f"Message-ID: {cancel_id}".encode(),
-                    f"Control: cancel {ref.location}".encode(),
-                    b"",
-                    b"Chunk removed by PICARD.",
-                ]
-                client.post(article)
-                return True
-            except Exception:
-                return False
-
-        return await asyncio.to_thread(_cancel)
+                await conn.post(cancel_article)
+            finally:
+                await conn.quit()
+            return True
+        except Exception:
+            return False
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
-        client = self._ensure_client()
         prefix = f"PCHK {manifest_id} "
-
-        def _list():
-            refs: list[StoredChunkRef] = []
-            try:
-                resp, subjects = client.xhdr("subject", "1-")
-                for art_num, subject in subjects:
-                    if isinstance(subject, bytes):
-                        subject = subject.decode(errors="replace")
-                    if subject.startswith(prefix):
-                        resp2, info = client.article(str(art_num))
-                        msg_id = None
-                        for line in info.lines:
-                            s = line.decode(errors="replace") if isinstance(line, bytes) else line
-                            if s.lower().startswith("message-id:"):
-                                msg_id = s.split(":", 1)[1].strip()
-                                break
-                        if msg_id:
-                            refs.append(
-                                StoredChunkRef(
-                                    adapter_name="usenet",
-                                    location=msg_id,
-                                )
-                            )
-            except Exception:
-                pass
-            return refs
-
-        return await asyncio.to_thread(_list)
+        conn = await self._connect()
+        try:
+            count, first, last = await conn.group(self._newsgroup)
+            overviews = await conn.over(first, last)
+        finally:
+            await conn.quit()
+        refs = []
+        for ov in overviews:
+            if ov.get("subject", "").startswith(prefix):
+                refs.append(StoredChunkRef(adapter_name="usenet", location=ov["message-id"]))
+        return refs
 
     async def health_check(self) -> bool:
         try:
-            self._ensure_client()
+            conn = await self._connect()
+            await conn.quit()
             return True
         except Exception:
             return False
