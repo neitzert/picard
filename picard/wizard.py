@@ -538,6 +538,16 @@ def generate_from_openapi(url: str, text: str) -> str:
 # Claude-assisted generation (HTML / RFC)                                     #
 # --------------------------------------------------------------------------- #
 
+def _strip_html(text: str) -> str:
+    """Remove style/script blocks and HTML tags, collapse whitespace."""
+    text = re.sub(r"<style[^>]*>.*?</style>", "", text, flags=re.S | re.I)
+    text = re.sub(r"<script[^>]*>.*?</script>", "", text, flags=re.S | re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
 async def generate_via_llm(url: str, text: str, spec_type: str) -> str:
     """Call an OpenAI-compatible LLM to generate an adapter from HTML docs or RFC text."""
     llm_url, api_key, model = llm_config()
@@ -550,6 +560,10 @@ async def generate_via_llm(url: str, text: str, spec_type: str) -> str:
             "http://localhost:11434/v1) which does not need a key.\n"
             "For OpenAPI/Swagger specs, no LLM is required at all."
         )
+
+    # Strip HTML tags before truncating so the LLM gets actual spec content
+    if spec_type == "html" or text.strip().startswith("<"):
+        text = _strip_html(text)
 
     # Truncate to ~40k chars to stay within context budget
     max_chars = 40_000
