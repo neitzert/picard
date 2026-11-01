@@ -912,7 +912,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)">Tor binary</label>
               <div style="display:flex;gap:8px;margin-bottom:6px">
                 <input type="text" id="tor-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
-                <button class="btn" id="tor-browse-btn" onclick="torBrowse('tor-binary-input')">Browse...</button>
+                <button class="btn" id="tor-browse-btn" onclick="torBrowse(event,'tor-binary-input')">Browse...</button>
               </div>
               <div style="display:flex;gap:8px">
                 <div style="flex:1">
@@ -1203,7 +1203,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                       <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">Path or command</label>
                       <div style="display:flex;gap:6px">
                         <input type="text" id="tor-settings-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
-                        <button class="btn" onclick="torBrowse('tor-settings-binary-input')">Browse...</button>
+                        <button class="btn" onclick="torBrowse(event,'tor-settings-binary-input')">Browse...</button>
                       </div>
                     </div>
                     <div>
@@ -1848,6 +1848,7 @@ function llmModelReset() {
   sel.style.display = 'none';
   sel.innerHTML = '';
   document.getElementById('llm-models-status').textContent = '';
+  document.getElementById('llm-model').style.display = '';
 }
 
 async function llmFetchModels() {
@@ -1860,12 +1861,10 @@ async function llmFetchModels() {
   status.textContent = 'Fetching...';
   document.getElementById('llm-fetch-models-btn').disabled = true;
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (key) headers['Authorization'] = 'Bearer ' + key;
-    // Normalize: strip trailing slash, append /models
-    const base = url.replace(/\/$/, '');
-    const modelsUrl = base + '/models';
-    const resp = await fetch(modelsUrl, { headers });
+    // Proxy through the server (CSP blocks direct fetch to external URLs)
+    const params = new URLSearchParams({ url });
+    if (key) params.set('key', key);
+    const resp = await fetch('/api/llm/models?' + params);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
     // OpenAI format: data.data[].id  OR  data.models[].name (Anthropic/Gemini variant)
@@ -2903,8 +2902,8 @@ async function torCheckStatus() {
   }
 }
 
-async function torBrowse(targetId) {
-  const btn = event.target;
+async function torBrowse(e, targetId) {
+  const btn = e.currentTarget || e.target;
   btn.disabled = true; btn.textContent = 'Opening…';
   try {
     const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe&initialdir=C%3A%5C', { headers: { Origin: location.origin } });

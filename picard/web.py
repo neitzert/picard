@@ -834,6 +834,31 @@ async def save_llm_config(request: Request):
     return JSONResponse({"status": "saved"})
 
 
+@app.get("/api/llm/models")
+async def llm_models_proxy(url: str, key: str = ""):
+    """Proxy a /models request to any OpenAI-compatible LLM endpoint.
+
+    The browser cannot call external URLs directly (CSP: connect-src 'self'),
+    so this endpoint does the fetch server-side and returns the model list.
+    """
+    import httpx
+
+    base = url.rstrip("/")
+    models_url = base + "/models"
+    headers: dict[str, str] = {}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            r = await client.get(models_url, headers=headers)
+        r.raise_for_status()
+        return JSONResponse(r.json())
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(status_code=exc.response.status_code, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
 @app.post("/api/credentials/env")
 async def save_env_credential(request: Request):
     """Save an adapter env var to ~/.picard/picard.toml [env] section and current process env."""
