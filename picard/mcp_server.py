@@ -268,6 +268,31 @@ TOOLS = [
         },
     ),
     Tool(
+        name="picard_check_docs",
+        description=(
+            "Check if an adapter's API docs have changed since it was last verified. "
+            "Fetches the _API_DOCS_URL, strips HTML noise, computes a content hash, and "
+            "compares to the stored _API_DOCS_HASH. "
+            "Returns status per adapter: 'changed', 'unchanged', 'new' (no stored hash yet), "
+            "'fetch_error' (URL unreachable), or 'no_url'. "
+            "Use this to know when an adapter needs re-verification with the update-adapter skill."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "adapter_name": {
+                    "type": "string",
+                    "description": "Adapter name or filename (e.g. 'github_commit' or 'github_commit_note_adapter.py'). Omit with check_all=true to check everything.",
+                },
+                "check_all": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Check all adapters (runs concurrently, may take a minute).",
+                },
+            },
+        },
+    ),
+    Tool(
         name="picard_adapter_docs_status",
         description=(
             "Return a summary of how many adapters are missing API docs metadata "
@@ -466,6 +491,31 @@ async def call_tool(name: str, arguments: dict):
                 result["path"] = str(out_path)
                 result["filename"] = out_path.name
             return [TextContent(type="text", text=json.dumps(result))]
+
+        elif name == "picard_check_docs":
+            from picard.adapter_docs_checker import check_adapters
+            from pathlib import Path as _Path
+            adapters_dir = _Path(__file__).parent / "adapters"
+            adapter_name = arguments.get("adapter_name") or None
+            check_all = bool(arguments.get("check_all", False))
+            if not adapter_name and not check_all:
+                return [TextContent(type="text", text='error: provide adapter_name or set check_all=true')]
+            names = [adapter_name] if adapter_name else None
+            results = await check_adapters(adapters_dir, names=names)
+            summary: dict = {"changed": [], "new": [], "fetch_error": [], "unchanged": 0, "no_url": 0}
+            for r in results:
+                if r["status"] == "unchanged":
+                    summary["unchanged"] += 1
+                elif r["status"] == "no_url":
+                    summary["no_url"] += 1
+                elif r["status"] in summary:
+                    summary[r["status"]].append({
+                        "adapter": r["adapter"],
+                        "url": r.get("url"),
+                        "old_hash": r.get("old_hash"),
+                        "new_hash": r.get("new_hash"),
+                    })
+            return [TextContent(type="text", text=json.dumps(summary, indent=2))]
 
         elif name == "picard_adapter_docs_status":
             import os as _os

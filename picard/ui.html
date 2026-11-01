@@ -758,6 +758,15 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
             <span style="color:var(--text3);font-size:12px">Loading...</span>
           </div>
         </div>
+        <div class="card" id="check-docs-card" style="margin-bottom:12px">
+          <div class="card-header">
+            <h3>Docs Change Detection</h3>
+            <button class="btn btn-sm" id="check-docs-btn" onclick="runCheckDocs()" style="margin-left:auto">Check All</button>
+          </div>
+          <div class="card-body" id="check-docs-body" style="padding:12px 16px">
+            <span style="color:var(--text3);font-size:12px">Fetches each adapter's <code>_API_DOCS_URL</code> and compares content fingerprints to detect spec changes.</span>
+          </div>
+        </div>
         <div class="card">
           <div class="card-header">
             <h3>Adapter Registry</h3>
@@ -2261,6 +2270,62 @@ async function loadDocsCoverage() {
       </div>`;
   } catch(e) {
     body.innerHTML = `<span style="color:var(--text3);font-size:12px">Could not load coverage data</span>`;
+  }
+}
+
+// ── Docs Change Detection ────────────────────────────────────────────────
+async function runCheckDocs(adapterName) {
+  const body = document.getElementById('check-docs-body');
+  const btn = document.getElementById('check-docs-btn');
+  if (!body) return;
+  body.innerHTML = '<span style="color:var(--text3);font-size:12px">Fetching docs and comparing hashes... this may take a minute.</span>';
+  if (btn) btn.disabled = true;
+  try {
+    const payload = adapterName ? { adapter_name: adapterName } : { check_all: true };
+    const r = await fetch('/api/adapters/check-docs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const d = await r.json();
+    const changed = d.changed || [];
+    const newHashes = d.new || [];
+    const errors = d.fetch_error || [];
+    const unchanged = d.unchanged || 0;
+    const noUrl = d.no_url || 0;
+
+    let html = `<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;font-size:12px">
+      <span><strong style="color:var(--accent)">${unchanged}</strong> unchanged</span>
+      <span><strong style="color:${changed.length ? '#f59e0b' : 'var(--text2)'}">${changed.length}</strong> changed</span>
+      <span><strong style="color:var(--text2)">${newHashes.length}</strong> new (no hash yet)</span>
+      <span><strong style="color:var(--text3)">${errors.length}</strong> unreachable</span>
+      <span><strong style="color:var(--text3)">${noUrl}</strong> no URL</span>
+    </div>`;
+
+    if (changed.length) {
+      html += `<div style="font-size:11px;font-weight:600;color:#f59e0b;margin-bottom:6px">Changed specs (re-verify these):</div>`;
+      html += `<div style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto">`;
+      for (const c of changed) {
+        html += `<div style="background:var(--bg2);border-radius:6px;padding:8px 10px;font-size:11px">
+          <div style="font-family:var(--mono);font-weight:600">${c.adapter}</div>
+          <div style="color:var(--text3);margin:2px 0">${c.url || ''}</div>
+          <div style="color:var(--text3)"><span style="color:#ef4444">${c.old_hash || 'none'}</span> &rarr; <span style="color:#22c55e">${c.new_hash || '?'}</span></div>
+        </div>`;
+      }
+      html += `</div>`;
+    } else if (unchanged > 0) {
+      html += `<div style="font-size:12px;color:var(--text3);margin-top:4px">All reachable docs match stored hashes.</div>`;
+    }
+
+    if (newHashes.length) {
+      html += `<div style="font-size:11px;color:var(--text3);margin-top:8px">${newHashes.length} adapters need <code>--populate</code> to store initial hashes.</div>`;
+    }
+
+    body.innerHTML = html;
+  } catch(e) {
+    body.innerHTML = `<span style="color:var(--text3);font-size:12px">Check failed: ${e.message}</span>`;
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 

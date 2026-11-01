@@ -692,6 +692,34 @@ async def adapter_docs_status(top_n: int = 20):
     }
 
 
+@app.post("/api/adapters/check-docs")
+async def adapter_check_docs(request: Request):
+    """Check adapter docs for content changes since _API_DOCS_HASH was stored."""
+    try:
+        data = await request.json()
+    except Exception:
+        data = {}
+    adapter_name = data.get("adapter_name") or None
+    check_all = bool(data.get("check_all", False))
+    if not adapter_name and not check_all:
+        from fastapi.responses import JSONResponse as _JR
+        return _JR({"error": "provide adapter_name or check_all=true"}, status_code=400)
+    from picard.adapter_docs_checker import check_adapters
+    from pathlib import Path as _Path
+    from fastapi.responses import JSONResponse as _JR
+    adapters_dir = _Path(__file__).parent / "adapters"
+    names = [adapter_name] if adapter_name else None
+    results = await check_adapters(adapters_dir, names=names)
+    summary = {
+        "changed": [r for r in results if r["status"] == "changed"],
+        "new": [r for r in results if r["status"] == "new"],
+        "fetch_error": [r for r in results if r["status"] == "fetch_error"],
+        "unchanged": sum(1 for r in results if r["status"] == "unchanged"),
+        "no_url": sum(1 for r in results if r["status"] == "no_url"),
+    }
+    return _JR(summary)
+
+
 @app.get("/api/wizard/llm-config")
 async def wizard_llm_config():
     """Return current LLM config (URL and model; key presence only, never the value)."""

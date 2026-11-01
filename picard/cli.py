@@ -1348,5 +1348,105 @@ def wizard(
     asyncio.run(_run())
 
 
+@app.command(name="check-docs")
+def check_docs(
+    name: str = typer.Argument("", help="Adapter filename or name prefix to check."),
+    check_all: bool = typer.Option(False, "--all", help="Check all adapters."),
+    update: bool = typer.Option(False, "--update", help="Write updated _API_DOCS_HASH for changed/new adapters."),
+    populate: bool = typer.Option(False, "--populate", help="Fetch and store initial hashes for adapters missing _API_DOCS_HASH."),
+    concurrency: int = typer.Option(20, "--concurrency", show_default=True, help="Max concurrent HTTP requests."),
+) -> None:
+    """Check adapter API docs for changes since last verification.
+
+    Fetches each adapter's _API_DOCS_URL, strips HTML noise, and compares the
+    content hash to the stored _API_DOCS_HASH to detect spec changes.
+
+    Examples:
+
+      picard check-docs --populate          # seed hashes for all adapters
+
+      picard check-docs --all               # report changed/unchanged/new
+
+      picard check-docs github_commit       # check one adapter
+
+      picard check-docs --all --update      # check and update changed hashes
+    """
+    from picard.adapter_docs_checker import check_adapters, populate_hashes
+
+    adapters_dir = Path(__file__).parent / "adapters"
+
+    if populate:
+        with console.status("[bold cyan]Fetching docs and populating hashes..."):
+            result = asyncio.run(populate_hashes(adapters_dir, concurrency=concurrency))
+        console.print(
+            f"[bold green]Done.[/] fetched={result['fetched']} "
+            f"patched={result['patched']} skipped={result['skipped']} "
+            f"errors={result['errors']} already_hashed={result.get('already_hashed', 0)}"
+        )
+        return
+
+    names = [name] if name else None
+    if not check_all and not names:
+        console.print("[red]Specify an adapter name or pass --all.[/]")
+        raise typer.Exit(1)
+
+    with console.status("[bold cyan]Checking docs..."):
+        results = asyncio.run(check_adapters(adapters_dir, names=names, concurrency=concurrency))
+
+    changed = [r for r in results if r["status"] == "changed"]
+    new_ = [r for r in results if r["status"] == "new"]
+    errors = [r for r in results if r["status"] == "fetch_error"]
+    unchanged = [r for r in results if r["status"] == "unchanged"]
+
+    if changed:
+        console.print(f"\n[bold yellow]{len(changed)} adapter(s) with CHANGED docs:[/]")
+        for r in changed:
+            console.print(f"  [yellow]{r['adapter']}[/]: {r['old_hash']} -> {r['new_hash']}")
+            console.print(f"    [dim]{r['url']}[/]")
+
+    if new_:
+        console.print(f"\n[bold blue]{len(new_)} adapter(s) have no stored hash yet:[/]")
+        for r in new_[:8]:
+            console.print(f"  {r['adapter']}: [dim]{r['new_hash']}[/]")
+        if len(new_) > 8:
+            console.print(f"  [dim]... and {len(new_)-8} more[/]")
+
+    if errors:
+        console.print(f"\n[dim]{len(errors)} fetch error(s) (URLs unreachable or auth-gated)[/]")
+
+    console.print(
+        f"\n[bold]Summary:[/] {len(unchanged)} unchanged, "
+        f"{len(changed)} changed, {len(new_)} new, {len(errors)} errors"
+    )
+
+    if update and (changed or new_):
+        import re as _re
+        to_update = changed + new_
+        patched = 0
+        for r in to_update:
+            if not r["new_hash"]:
+                continue
+            p = adapters_dir / r["adapter"]
+            try:
+                src = p.read_text(encoding="utf-8", errors="ignore")
+                new_hash_line = f'_API_DOCS_HASH = "{r["new_hash"]}"'
+                if "_API_DOCS_HASH" in src:
+                    src = _re.sub(r'_API_DOCS_HASH\s*=\s*"[^"]*"', new_hash_line, src)
+                else:
+                    src = _re.sub(
+                        r'(_LAST_VERIFIED\s*=\s*"[^"]*")',
+                        r"\1\n" + new_hash_line,
+                        src,
+                    )
+                p.write_text(src, encoding="utf-8")
+                patched += 1
+            except Exception:
+                pass
+        console.print(f"[bold green]Updated {patched} file(s).[/]")
+
+    if changed:
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()
