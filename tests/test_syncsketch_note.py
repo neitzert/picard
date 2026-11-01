@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.syncsketch_note_adapter import SyncsketchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYNCSKETCH_TOKEN"),
+    reason="SYNCSKETCH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SYNCSKETCH_TOKEN"), reason="SYNCSKETCH_TOKEN not set")
 

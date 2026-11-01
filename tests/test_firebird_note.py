@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.firebird_note_adapter import FirebirdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIREBIRD_TOKEN"),
+    reason="FIREBIRD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIREBIRD_TOKEN"), reason="FIREBIRD_TOKEN not set")

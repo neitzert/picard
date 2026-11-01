@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.couchbase_note_adapter import CouchbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HBASE_HOST"),
+    reason="HBASE_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COUCHBASE_TOKEN"), reason="COUCHBASE_TOKEN not set")

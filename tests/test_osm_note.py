@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.osm_note_adapter import OsmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OSM_TOKEN"),
+    reason="OSM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OSM_TOKEN"), reason="OSM_TOKEN not set")

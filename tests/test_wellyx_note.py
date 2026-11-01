@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wellyx_note_adapter import WellyxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WELLYX_TOKEN"),
+    reason="WELLYX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WELLYX_TOKEN"), reason="WELLYX_TOKEN not set")

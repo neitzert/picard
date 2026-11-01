@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ennov_note_adapter import EnnovNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENNOV_TOKEN"),
+    reason="ENNOV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENNOV_TOKEN"), reason="ENNOV_TOKEN not set")

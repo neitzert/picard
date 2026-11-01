@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.donorperfect_note_adapter import DonorperfectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DONORPERFECT_TOKEN"),
+    reason="DONORPERFECT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DONORPERFECT_TOKEN"), reason="DONORPERFECT_TOKEN not set")

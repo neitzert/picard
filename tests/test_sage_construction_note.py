@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sage_construction_note_adapter import SageConstructionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAGE_CONSTRUCTION_TOKEN"),
+    reason="SAGE_CONSTRUCTION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAGE_CONSTRUCTION_TOKEN"), reason="SAGE_CONSTRUCTION_TOKEN not set")
 

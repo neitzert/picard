@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cospective_note_adapter import CospectiveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COSPECTIVE_TOKEN"),
+    reason="COSPECTIVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("COSPECTIVE_TOKEN"), reason="COSPECTIVE_TOKEN not set")
 

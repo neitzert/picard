@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cur_note_adapter import CurNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CUR_TOKEN"),
+    reason="CUR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CUR_TOKEN"), reason="CUR_TOKEN not set")

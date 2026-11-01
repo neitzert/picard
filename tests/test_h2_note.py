@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.h2_note_adapter import H2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("H2_TOKEN"),
+    reason="H2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("H2_TOKEN"), reason="H2_TOKEN not set")

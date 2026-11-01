@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gumtree_note_adapter import GumtreeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GUMTREE_TOKEN"),
+    reason="GUMTREE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GUMTREE_TOKEN"), reason="GUMTREE_TOKEN not set")

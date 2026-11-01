@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ccsds_note_adapter import CcsdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CCSDS_TOKEN"),
+    reason="CCSDS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CCSDS_TOKEN"), reason="CCSDS_TOKEN not set")
 

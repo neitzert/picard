@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.talend_catalog_note_adapter import TalendCatalogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TALEND_CATALOG_TOKEN"),
+    reason="TALEND_CATALOG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TALEND_CATALOG_TOKEN"), reason="TALEND_CATALOG_TOKEN not set")
 

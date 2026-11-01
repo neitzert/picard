@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.darcs_patch_note_adapter import DarcsPatchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DARCS_PATCH_TOKEN"),
+    reason="DARCS_PATCH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DARCS_PATCH_TOKEN"), reason="DARCS_PATCH_TOKEN not set")

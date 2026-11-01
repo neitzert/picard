@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shoptech_e2_note_adapter import ShoptechE2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHOPTECH_E2_TOKEN"),
+    reason="SHOPTECH_E2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHOPTECH_E2_TOKEN"), reason="SHOPTECH_E2_TOKEN not set")

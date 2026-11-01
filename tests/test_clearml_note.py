@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clearml_note_adapter import ClearmlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLEARML_TOKEN"),
+    reason="CLEARML_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLEARML_TOKEN"), reason="CLEARML_TOKEN not set")

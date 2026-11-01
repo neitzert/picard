@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gitlab_release_note_adapter import GitlabReleaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITLAB_RELEASE_TOKEN"),
+    reason="GITLAB_RELEASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITLAB_RELEASE_TOKEN"), reason="GITLAB_RELEASE_TOKEN not set")

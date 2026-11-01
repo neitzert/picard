@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ericsson_bss_note_adapter import EricssonBssNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ERICSSON_BSS_TOKEN"),
+    reason="ERICSSON_BSS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ERICSSON_BSS_TOKEN"), reason="ERICSSON_BSS_TOKEN not set")

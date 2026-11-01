@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cbor_web_token_note_adapter import CborWebTokenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CBOR_WEB_TOKEN_TOKEN"),
+    reason="CBOR_WEB_TOKEN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CBOR_WEB_TOKEN_TOKEN"), reason="CBOR_WEB_TOKEN_TOKEN not set")

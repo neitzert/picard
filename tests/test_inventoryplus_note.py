@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.inventoryplus_note_adapter import InventoryplusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INVENTORYPLUS_TOKEN"), reason="INVENTORYPLUS_TOKEN not set")
 

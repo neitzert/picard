@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.sip_presence_adapter import SipPresenceAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIP_SERVER"),
+    reason="SIP_SERVER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

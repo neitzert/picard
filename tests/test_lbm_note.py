@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lbm_note_adapter import LbmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LBM_TOKEN"),
+    reason="LBM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LBM_TOKEN"), reason="LBM_TOKEN not set")
 

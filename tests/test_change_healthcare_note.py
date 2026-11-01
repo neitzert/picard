@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.change_healthcare_note_adapter import ChangeHealthcareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHANGE_HEALTHCARE_TOKEN"),
+    reason="CHANGE_HEALTHCARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHANGE_HEALTHCARE_TOKEN"), reason="CHANGE_HEALTHCARE_TOKEN not set")

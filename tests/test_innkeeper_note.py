@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.innkeeper_note_adapter import InnkeeperNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INNKEEPER_TOKEN"),
+    reason="INNKEEPER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INNKEEPER_TOKEN"), reason="INNKEEPER_TOKEN not set")

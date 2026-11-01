@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pk3_description_adapter import Pk3DescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PK3_TOKEN"),
+    reason="PK3_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PK3_TOKEN"), reason="PK3_TOKEN not set")

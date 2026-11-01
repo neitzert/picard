@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shopify_pos_note_adapter import ShopifyPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHOPIFY_POS_TOKEN"),
+    reason="SHOPIFY_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHOPIFY_POS_TOKEN"), reason="SHOPIFY_POS_TOKEN not set")

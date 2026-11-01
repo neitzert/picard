@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.etc2_note_adapter import Etc2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETC2_TOKEN"),
+    reason="ETC2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ETC2_TOKEN"), reason="ETC2_TOKEN not set")

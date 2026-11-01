@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.servicetitan_note_adapter import ServicetitanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICETITAN_TOKEN"),
+    reason="SERVICETITAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SERVICETITAN_TOKEN"), reason="SERVICETITAN_TOKEN not set")

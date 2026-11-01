@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cocoapods_description_adapter import CocoapodsDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COCOAPODS_TOKEN"),
+    reason="COCOAPODS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COCOAPODS_TOKEN"), reason="COCOAPODS_TOKEN not set")

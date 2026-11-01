@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.real_page_note_adapter import RealPageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REAL_PAGE_TOKEN"),
+    reason="REAL_PAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REAL_PAGE_TOKEN"), reason="REAL_PAGE_TOKEN not set")

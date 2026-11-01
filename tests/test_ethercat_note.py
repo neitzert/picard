@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ethercat_note_adapter import EthercatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETHERCAT_TOKEN"),
+    reason="ETHERCAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ETHERCAT_TOKEN"), reason="ETHERCAT_TOKEN not set")

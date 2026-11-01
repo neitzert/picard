@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_dataflow_note_adapter import GcpDataflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_DATAFLOW_TOKEN"),
+    reason="GCP_DATAFLOW_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_DATAFLOW_TOKEN"), reason="GCP_DATAFLOW_TOKEN not set")
 

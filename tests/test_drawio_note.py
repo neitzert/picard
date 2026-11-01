@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.drawio_note_adapter import DrawioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DRAWIO_TOKEN"),
+    reason="DRAWIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DRAWIO_TOKEN"), reason="DRAWIO_TOKEN not set")
 

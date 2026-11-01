@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zwave_note_adapter import ZwaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZWAVE_PORT"),
+    reason="ZWAVE_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZWAVE_TOKEN"), reason="ZWAVE_TOKEN not set")

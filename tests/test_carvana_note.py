@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carvana_note_adapter import CarvanaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARVANA_TOKEN"),
+    reason="CARVANA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CARVANA_TOKEN"), reason="CARVANA_TOKEN not set")
 

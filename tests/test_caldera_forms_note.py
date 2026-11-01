@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.caldera_forms_note_adapter import CalderaFormsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CALDERA_FORMS_TOKEN"),
+    reason="CALDERA_FORMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CALDERA_FORMS_TOKEN"), reason="CALDERA_FORMS_TOKEN not set")

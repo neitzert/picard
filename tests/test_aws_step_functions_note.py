@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_step_functions_note_adapter import AwsStepFunctionsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_STEP_FUNCTIONS_TOKEN"),
+    reason="AWS_STEP_FUNCTIONS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_STEP_FUNCTIONS_TOKEN"), reason="AWS_STEP_FUNCTIONS_TOKEN not set")
 

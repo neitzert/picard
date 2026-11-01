@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fieldpulse_note_adapter import FieldpulseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELDPULSE_TOKEN"),
+    reason="FIELDPULSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELDPULSE_TOKEN"), reason="FIELDPULSE_TOKEN not set")

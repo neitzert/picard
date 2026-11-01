@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xola_note_adapter import XolaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XOLA_TOKEN"),
+    reason="XOLA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XOLA_TOKEN"), reason="XOLA_TOKEN not set")

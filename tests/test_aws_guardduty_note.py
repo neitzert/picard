@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_guardduty_note_adapter import AwsGuarddutyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_GUARDDUTY_TOKEN"),
+    reason="AWS_GUARDDUTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_GUARDDUTY_TOKEN"), reason="AWS_GUARDDUTY_TOKEN not set")
 

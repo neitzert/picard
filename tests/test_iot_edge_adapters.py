@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.aws_iot_shadow_adapter import AwsIotShadowAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ACCESS_KEY_ID"),
+    reason="AWS_ACCESS_KEY_ID not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

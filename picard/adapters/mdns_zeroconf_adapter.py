@@ -34,7 +34,7 @@ class MdnsZeroconfAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="mdns_zeroconf",
+            name="mdns-zeroconf",
             max_chunk_bytes=self._max,
             persistent=False,
             ordered=False,
@@ -85,7 +85,7 @@ class MdnsZeroconfAdapter(Adapter):
         except ImportError:
             self._registry[token] = (None, encoded_chunk)
 
-        return StoredChunkRef(adapter_name="mdns_zeroconf", location=f"mdns://{token}")
+        return StoredChunkRef(adapter_name="mdns-zeroconf", location=f"mdns://{token}")
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         token = ref.location.removeprefix("mdns://")
@@ -128,7 +128,7 @@ class MdnsZeroconfAdapter(Adapter):
         for token, (_, data) in self._registry.items():
             try:
                 if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="mdns_zeroconf", location=f"mdns://{token}"))
+                    refs.append(StoredChunkRef(adapter_name="mdns-zeroconf", location=f"mdns://{token}"))
             except Exception:
                 continue
         return refs

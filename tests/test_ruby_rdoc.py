@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ruby_rdoc_adapter import RubyRdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RUBY_RDOC_TOKEN"),
+    reason="RUBY_RDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RUBY_RDOC_TOKEN"), reason="RUBY_RDOC_TOKEN not set")

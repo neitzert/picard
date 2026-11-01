@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cam_commerce_note_adapter import CamCommerceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAM_COMMERCE_TOKEN"),
+    reason="CAM_COMMERCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAM_COMMERCE_TOKEN"), reason="CAM_COMMERCE_TOKEN not set")

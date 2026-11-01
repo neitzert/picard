@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rspace_note_adapter import RspaceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RSPACE_TOKEN"),
+    reason="RSPACE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RSPACE_TOKEN"), reason="RSPACE_TOKEN not set")
 

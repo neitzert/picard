@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.garnet_note_adapter import GarnetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GARNET_TOKEN"),
+    reason="GARNET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GARNET_TOKEN"), reason="GARNET_TOKEN not set")

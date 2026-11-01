@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shoptech_note_adapter import ShoptechNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHOPTECH_TOKEN"),
+    reason="SHOPTECH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHOPTECH_TOKEN"), reason="SHOPTECH_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.corona_sdk_comment_adapter_adapter import CoronaSdkCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORONA_SDK_COMMENT_ADAPTER_API_TOKEN"),
+    reason="CORONA_SDK_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.foxpass_note_adapter import FoxpassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FOXPASS_TOKEN"),
+    reason="FOXPASS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FOXPASS_TOKEN"), reason="FOXPASS_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ltc_note_adapter import LtcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LTC_TOKEN"),
+    reason="LTC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LTC_TOKEN"), reason="LTC_TOKEN not set")

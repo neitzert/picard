@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.http_sunset_header_adapter import HttpSunsetHeaderAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HTTP_SUNSET_HEADER_TOKEN"),
+    reason="HTTP_SUNSET_HEADER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HTTP_SUNSET_HEADER_TOKEN"), reason="HTTP_SUNSET_HEADER_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.photobiz_note_adapter import PhotobizNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PHOTOBIZ_TOKEN"),
+    reason="PHOTOBIZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PHOTOBIZ_TOKEN"), reason="PHOTOBIZ_TOKEN not set")

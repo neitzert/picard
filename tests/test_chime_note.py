@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.chime_note_adapter import ChimeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHIME_TOKEN"),
+    reason="CHIME_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CHIME_TOKEN"), reason="CHIME_TOKEN not set")
 

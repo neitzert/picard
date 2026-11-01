@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.abas_note_adapter import AbasNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ABAS_TOKEN"),
+    reason="ABAS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ABAS_TOKEN"), reason="ABAS_TOKEN not set")

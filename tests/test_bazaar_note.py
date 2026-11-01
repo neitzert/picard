@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bazaar_note_adapter import BazaarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BAZAAR_TOKEN"),
+    reason="BAZAAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BAZAAR_TOKEN"), reason="BAZAAR_TOKEN not set")

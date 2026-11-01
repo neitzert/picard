@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.glip_note_adapter import GlipNoteAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLIP_TOKEN"),
+    reason="GLIP_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asf_note_adapter import AsfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASF_TOKEN"),
+    reason="ASF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASF_TOKEN"), reason="ASF_TOKEN not set")

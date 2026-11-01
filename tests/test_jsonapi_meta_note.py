@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jsonapi_meta_note_adapter import JsonapiMetaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JSONAPI_META_TOKEN"),
+    reason="JSONAPI_META_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JSONAPI_META_TOKEN"), reason="JSONAPI_META_TOKEN not set")

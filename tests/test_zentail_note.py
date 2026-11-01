@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zentail_note_adapter import ZentailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZENTAIL_TOKEN"),
+    reason="ZENTAIL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZENTAIL_TOKEN"), reason="ZENTAIL_TOKEN not set")

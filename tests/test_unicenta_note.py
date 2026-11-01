@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unicenta_note_adapter import UnicentaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNICENTA_TOKEN"),
+    reason="UNICENTA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNICENTA_TOKEN"), reason="UNICENTA_TOKEN not set")

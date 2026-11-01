@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wahoo_note_adapter import WahooNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAHOO_TOKEN"),
+    reason="WAHOO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WAHOO_TOKEN"), reason="WAHOO_TOKEN not set")
 

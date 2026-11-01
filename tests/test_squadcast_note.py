@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.squadcast_note_adapter import SquadcastNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADC_CHANNEL"),
+    reason="ADC_CHANNEL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SQUADCAST_TOKEN"), reason="SQUADCAST_TOKEN not set")

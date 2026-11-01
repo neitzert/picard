@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jd_note_adapter import JdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JD_TOKEN"),
+    reason="JD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JD_TOKEN"), reason="JD_TOKEN not set")

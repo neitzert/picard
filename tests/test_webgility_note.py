@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.webgility_note_adapter import WebgilityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBGILITY_TOKEN"),
+    reason="WEBGILITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEBGILITY_TOKEN"), reason="WEBGILITY_TOKEN not set")

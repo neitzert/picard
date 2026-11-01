@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spring_hr_note_adapter import SpringHrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPRING_HR_TOKEN"),
+    reason="SPRING_HR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPRING_HR_TOKEN"), reason="SPRING_HR_TOKEN not set")
 

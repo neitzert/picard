@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.maximeyes_note_adapter import MaximeyesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAXIMEYES_TOKEN"),
+    reason="MAXIMEYES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAXIMEYES_TOKEN"), reason="MAXIMEYES_TOKEN not set")

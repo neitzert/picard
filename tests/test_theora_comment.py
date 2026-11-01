@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.theora_comment_adapter import TheoraCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THEORA_COMMENT_API_TOKEN"),
+    reason="THEORA_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THEORA_COMMENT_API_TOKEN"), reason="THEORA_COMMENT_API_TOKEN not set")

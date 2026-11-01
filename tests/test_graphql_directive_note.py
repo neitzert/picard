@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.graphql_directive_note_adapter import GraphqlDirectiveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAPHQL_URL"),
+    reason="GRAPHQL_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GRAPHQL_DIRECTIVE_TOKEN"), reason="GRAPHQL_DIRECTIVE_TOKEN not set")

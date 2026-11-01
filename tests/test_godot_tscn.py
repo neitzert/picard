@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.godot_tscn_adapter import GodotTscnAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GODOT_TSCN_API_TOKEN"),
+    reason="GODOT_TSCN_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GODOT_TSCN_API_TOKEN"), reason="GODOT_TSCN_API_TOKEN not set")

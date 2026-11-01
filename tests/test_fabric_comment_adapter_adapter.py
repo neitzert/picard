@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.fabric_comment_adapter_adapter import FabricCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FABRIC_COMMENT_ADAPTER_API_TOKEN"),
+    reason="FABRIC_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

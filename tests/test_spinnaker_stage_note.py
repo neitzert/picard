@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spinnaker_stage_note_adapter import SpinnakerStageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPI_BUS_NUMBER"),
+    reason="SPI_BUS_NUMBER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPINNAKER_STAGE_TOKEN"), reason="SPINNAKER_STAGE_TOKEN not set")

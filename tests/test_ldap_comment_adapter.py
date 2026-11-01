@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.ldap_comment_adapter import LdapCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LDAP_URL"),
+    reason="LDAP_URL not set",
+)
+
+
 def _enc(mid="m1"):
     from picard.chunker import Chunk
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dt_search_note_adapter import DtSearchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DT_SEARCH_TOKEN"),
+    reason="DT_SEARCH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DT_SEARCH_TOKEN"), reason="DT_SEARCH_TOKEN not set")

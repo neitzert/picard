@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vegas_pro_note_adapter import VegasProNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VEGAS_PRO_TOKEN"),
+    reason="VEGAS_PRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VEGAS_PRO_TOKEN"), reason="VEGAS_PRO_TOKEN not set")

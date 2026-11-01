@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.realtor_note_adapter import RealtorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REALTOR_TOKEN"), reason="REALTOR_TOKEN not set")

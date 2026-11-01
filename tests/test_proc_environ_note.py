@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.proc_environ_note_adapter import ProcEnvironNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROC_ENVIRON_TOKEN"),
+    reason="PROC_ENVIRON_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PROC_ENVIRON_TOKEN"), reason="PROC_ENVIRON_TOKEN not set")
 

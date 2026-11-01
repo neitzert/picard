@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scaleway_k8s_note_adapter import ScalewayK8sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCALEWAY_K8S_TOKEN"), reason="SCALEWAY_K8S_TOKEN not set")

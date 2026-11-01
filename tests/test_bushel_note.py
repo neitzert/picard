@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bushel_note_adapter import BushelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUSHEL_TOKEN"),
+    reason="BUSHEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BUSHEL_TOKEN"), reason="BUSHEL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flyte_note_adapter import FlyteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLYTE_TOKEN"),
+    reason="FLYTE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FLYTE_TOKEN"), reason="FLYTE_TOKEN not set")
 

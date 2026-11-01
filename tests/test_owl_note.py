@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.owl_note_adapter import OwlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OWL_TOKEN"),
+    reason="OWL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OWL_TOKEN"), reason="OWL_TOKEN not set")

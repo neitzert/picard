@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pgp_uid_note_adapter import PgpUidNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PGP_UID_TOKEN"),
+    reason="PGP_UID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PGP_UID_TOKEN"), reason="PGP_UID_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.jackrabbit_note_adapter import JackrabbitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JACKRABBIT_TOKEN"),
+    reason="JACKRABBIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JACKRABBIT_TOKEN"), reason="JACKRABBIT_TOKEN not set")

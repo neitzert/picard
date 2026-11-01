@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.swoogo_note_adapter import SwoogoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SWOOGO_TOKEN"),
+    reason="SWOOGO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SWOOGO_TOKEN"), reason="SWOOGO_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.postfix_note_adapter import PostfixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POSTFIX_TOKEN"),
+    reason="POSTFIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POSTFIX_TOKEN"), reason="POSTFIX_TOKEN not set")

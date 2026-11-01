@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trello_note_adapter import TrelloNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRELLO_TOKEN"),
+    reason="TRELLO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRELLO_TOKEN"), reason="TRELLO_TOKEN not set")

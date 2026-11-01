@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.linode_obj_adapter import LinodeObjAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINODE_OBJ_ACCESS_KEY"),
+    reason="LINODE_OBJ_ACCESS_KEY not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

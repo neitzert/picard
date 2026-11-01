@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.convercent_note_adapter import ConvercentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONVERCENT_TOKEN"),
+    reason="CONVERCENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONVERCENT_TOKEN"), reason="CONVERCENT_TOKEN not set")

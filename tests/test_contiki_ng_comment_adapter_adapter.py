@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.contiki_ng_comment_adapter_adapter import ContikiNgCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTIKI_NG_COMMENT_ADAPTER_API_TOKEN"),
+    reason="CONTIKI_NG_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

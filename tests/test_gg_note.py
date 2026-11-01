@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gg_note_adapter import GgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GG_TOKEN"),
+    reason="GG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GG_TOKEN"), reason="GG_TOKEN not set")

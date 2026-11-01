@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.usb_hid import UsbHidAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USB_DEVICE"),
+    reason="USB_DEVICE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

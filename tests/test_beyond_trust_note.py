@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.beyond_trust_note_adapter import BeyondTrustNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BEYOND_TRUST_TOKEN"),
+    reason="BEYOND_TRUST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BEYOND_TRUST_TOKEN"), reason="BEYOND_TRUST_TOKEN not set")

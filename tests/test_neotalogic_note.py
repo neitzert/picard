@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.neotalogic_note_adapter import NeotalogicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEOTALOGIC_TOKEN"),
+    reason="NEOTALOGIC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NEOTALOGIC_TOKEN"), reason="NEOTALOGIC_TOKEN not set")
 

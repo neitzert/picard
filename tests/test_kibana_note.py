@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kibana_note_adapter import KibanaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KIBANA_TOKEN"),
+    reason="KIBANA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KIBANA_TOKEN"), reason="KIBANA_TOKEN not set")
 

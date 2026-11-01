@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arxspan_note_adapter import ArxspanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARXSPAN_TOKEN"),
+    reason="ARXSPAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARXSPAN_TOKEN"), reason="ARXSPAN_TOKEN not set")

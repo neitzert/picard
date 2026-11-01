@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.casamba_note_adapter import CasambaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAMBA_HOST"),
+    reason="SAMBA_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CASAMBA_TOKEN"), reason="CASAMBA_TOKEN not set")

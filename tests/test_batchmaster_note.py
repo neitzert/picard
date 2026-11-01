@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.batchmaster_note_adapter import BatchmasterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BATCHMASTER_TOKEN"),
+    reason="BATCHMASTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BATCHMASTER_TOKEN"), reason="BATCHMASTER_TOKEN not set")

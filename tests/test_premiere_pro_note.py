@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.premiere_pro_note_adapter import PremiereProNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREMIERE_PRO_TOKEN"),
+    reason="PREMIERE_PRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PREMIERE_PRO_TOKEN"), reason="PREMIERE_PRO_TOKEN not set")

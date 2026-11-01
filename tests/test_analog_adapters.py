@@ -1,7 +1,14 @@
 """Tests for thermal adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="ThermalAdapter requires Linux sysfs",
+)
+
 from picard.adapters.thermal_adapter import ThermalAdapter
 
 

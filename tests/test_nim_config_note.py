@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nim_config_note_adapter import NimConfigNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NIM_CONFIG_TOKEN"),
+    reason="NIM_CONFIG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NIM_CONFIG_TOKEN"), reason="NIM_CONFIG_TOKEN not set")
 

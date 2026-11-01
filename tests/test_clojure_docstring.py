@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clojure_docstring_adapter import ClojureDocstringAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOJURE_DOCSTRING_TOKEN"),
+    reason="CLOJURE_DOCSTRING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOJURE_DOCSTRING_TOKEN"), reason="CLOJURE_DOCSTRING_TOKEN not set")

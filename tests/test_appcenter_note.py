@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.appcenter_note_adapter import AppcenterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPCENTER_TOKEN"),
+    reason="APPCENTER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APPCENTER_TOKEN"), reason="APPCENTER_TOKEN not set")
 

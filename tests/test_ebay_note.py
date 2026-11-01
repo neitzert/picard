@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ebay_note_adapter import EbayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EBAY_TOKEN"),
+    reason="EBAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EBAY_TOKEN"), reason="EBAY_TOKEN not set")
 

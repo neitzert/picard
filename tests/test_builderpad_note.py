@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.builderpad_note_adapter import BuilderpadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUILDERPAD_TOKEN"),
+    reason="BUILDERPAD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUILDERPAD_TOKEN"), reason="BUILDERPAD_TOKEN not set")
 

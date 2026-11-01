@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ecomdash_note_adapter import EcomdashNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ECOMDASH_TOKEN"),
+    reason="ECOMDASH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ECOMDASH_TOKEN"), reason="ECOMDASH_TOKEN not set")

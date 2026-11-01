@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.poshmark_note_adapter import PoshmarkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POSHMARK_TOKEN"),
+    reason="POSHMARK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("POSHMARK_TOKEN"), reason="POSHMARK_TOKEN not set")
 

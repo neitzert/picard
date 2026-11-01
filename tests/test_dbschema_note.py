@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dbschema_note_adapter import DbschemaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DBSCHEMA_TOKEN"),
+    reason="DBSCHEMA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DBSCHEMA_TOKEN"), reason="DBSCHEMA_TOKEN not set")
 

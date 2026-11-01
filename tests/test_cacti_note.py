@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cacti_note_adapter import CactiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CACTI_TOKEN"),
+    reason="CACTI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CACTI_TOKEN"), reason="CACTI_TOKEN not set")

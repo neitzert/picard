@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cyclic_note_adapter import CyclicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CYCLIC_TOKEN"),
+    reason="CYCLIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CYCLIC_TOKEN"), reason="CYCLIC_TOKEN not set")

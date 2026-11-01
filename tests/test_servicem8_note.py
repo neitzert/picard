@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.servicem8_note_adapter import Servicem8NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICEM8_TOKEN"),
+    reason="SERVICEM8_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SERVICEM8_TOKEN"), reason="SERVICEM8_TOKEN not set")

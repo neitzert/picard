@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.http_deprecation_header_adapter import HttpDeprecationHeaderAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HTTP_DEPRECATION_HEADER_TOKEN"),
+    reason="HTTP_DEPRECATION_HEADER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HTTP_DEPRECATION_HEADER_TOKEN"), reason="HTTP_DEPRECATION_HEADER_TOKEN not set")

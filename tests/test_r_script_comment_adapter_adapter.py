@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.r_script_comment_adapter_adapter import RScriptCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("R_SCRIPT_COMMENT_ADAPTER_API_TOKEN"),
+    reason="R_SCRIPT_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

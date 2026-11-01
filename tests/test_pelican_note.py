@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pelican_note_adapter import PelicanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PELICAN_TOKEN"),
+    reason="PELICAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PELICAN_TOKEN"), reason="PELICAN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scala_scaladoc_adapter import ScalaScaladocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCALA_SCALADOC_TOKEN"),
+    reason="SCALA_SCALADOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCALA_SCALADOC_TOKEN"), reason="SCALA_SCALADOC_TOKEN not set")

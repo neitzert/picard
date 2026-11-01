@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sap_co_note_adapter import SapCoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAP_CO_TOKEN"),
+    reason="SAP_CO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAP_CO_TOKEN"), reason="SAP_CO_TOKEN not set")
 

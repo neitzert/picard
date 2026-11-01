@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mng_note_adapter import MngNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MNG_TOKEN"),
+    reason="MNG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MNG_TOKEN"), reason="MNG_TOKEN not set")

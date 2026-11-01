@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.archbee_note_adapter import ArchbeeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARCHBEE_TOKEN"),
+    reason="ARCHBEE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARCHBEE_TOKEN"), reason="ARCHBEE_TOKEN not set")

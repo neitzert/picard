@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pica9_note_adapter import Pica9NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PICA9_TOKEN"),
+    reason="PICA9_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PICA9_TOKEN"), reason="PICA9_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cova_pos_note_adapter import CovaPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COVA_POS_TOKEN"),
+    reason="COVA_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COVA_POS_TOKEN"), reason="COVA_POS_TOKEN not set")

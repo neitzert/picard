@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.userlytics_note_adapter import UserlyticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USERLYTICS_TOKEN"),
+    reason="USERLYTICS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("USERLYTICS_TOKEN"), reason="USERLYTICS_TOKEN not set")
 

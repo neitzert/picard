@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mergermarket_note_adapter import MergermarketNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MERGERMARKET_TOKEN"),
+    reason="MERGERMARKET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MERGERMARKET_TOKEN"), reason="MERGERMARKET_TOKEN not set")
 

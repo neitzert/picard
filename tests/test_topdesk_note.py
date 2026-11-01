@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.topdesk_note_adapter import TopdeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOPDESK_TOKEN"),
+    reason="TOPDESK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOPDESK_TOKEN"), reason="TOPDESK_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flatpak_note_adapter import FlatpakNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLATPAK_TOKEN"),
+    reason="FLATPAK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLATPAK_TOKEN"), reason="FLATPAK_TOKEN not set")

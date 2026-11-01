@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pro_tools_note_adapter import ProToolsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRO_TOOLS_TOKEN"),
+    reason="PRO_TOOLS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRO_TOOLS_TOKEN"), reason="PRO_TOOLS_TOKEN not set")

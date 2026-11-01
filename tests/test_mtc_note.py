@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mtc_note_adapter import MtcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MTC_TOKEN"),
+    reason="MTC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MTC_TOKEN"), reason="MTC_TOKEN not set")

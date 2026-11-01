@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.keydb_note_adapter import KeydbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KEYDB_TOKEN"),
+    reason="KEYDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KEYDB_TOKEN"), reason="KEYDB_TOKEN not set")

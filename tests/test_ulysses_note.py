@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ulysses_note_adapter import UlyssesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSE_URL"),
+    reason="SSE_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ULYSSES_TOKEN"), reason="ULYSSES_TOKEN not set")

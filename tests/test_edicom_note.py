@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.edicom_note_adapter import EdicomNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EDICOM_TOKEN"),
+    reason="EDICOM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EDICOM_TOKEN"), reason="EDICOM_TOKEN not set")
 

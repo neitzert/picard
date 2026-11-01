@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sqlite_user_note_adapter import SqliteUserNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQLITE_USER_TOKEN"),
+    reason="SQLITE_USER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SQLITE_USER_TOKEN"), reason="SQLITE_USER_TOKEN not set")

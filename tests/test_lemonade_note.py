@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lemonade_note_adapter import LemonadeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LEMONADE_TOKEN"),
+    reason="LEMONADE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LEMONADE_TOKEN"), reason="LEMONADE_TOKEN not set")
 

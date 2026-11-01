@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.amf_note_adapter import AmfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMF_TOKEN"),
+    reason="AMF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AMF_TOKEN"), reason="AMF_TOKEN not set")

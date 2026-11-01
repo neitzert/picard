@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.typescript_tsdoc_adapter import TypescriptTsdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TYPESCRIPT_TSDOC_TOKEN"),
+    reason="TYPESCRIPT_TSDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TYPESCRIPT_TSDOC_TOKEN"), reason="TYPESCRIPT_TSDOC_TOKEN not set")

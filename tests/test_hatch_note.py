@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hatch_note_adapter import HatchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HATCH_TOKEN"),
+    reason="HATCH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HATCH_TOKEN"), reason="HATCH_TOKEN not set")
 

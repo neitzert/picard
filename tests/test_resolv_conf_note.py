@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.resolv_conf_note_adapter import ResolvConfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RESOLV_CONF_TOKEN"),
+    reason="RESOLV_CONF_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RESOLV_CONF_TOKEN"), reason="RESOLV_CONF_TOKEN not set")
 

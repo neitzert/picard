@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.davinci_resolve_note_adapter import DavinciResolveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DAVINCI_RESOLVE_TOKEN"),
+    reason="DAVINCI_RESOLVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DAVINCI_RESOLVE_TOKEN"), reason="DAVINCI_RESOLVE_TOKEN not set")

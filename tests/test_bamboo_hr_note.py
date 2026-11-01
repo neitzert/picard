@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bamboo_hr_note_adapter import BambooHrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BAMBOO_HR_TOKEN"),
+    reason="BAMBOO_HR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BAMBOO_HR_TOKEN"), reason="BAMBOO_HR_TOKEN not set")

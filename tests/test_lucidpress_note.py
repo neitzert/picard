@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lucidpress_note_adapter import LucidpressNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LUCIDPRESS_TOKEN"),
+    reason="LUCIDPRESS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LUCIDPRESS_TOKEN"), reason="LUCIDPRESS_TOKEN not set")

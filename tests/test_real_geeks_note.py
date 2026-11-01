@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.real_geeks_note_adapter import RealGeeksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REAL_GEEKS_TOKEN"),
+    reason="REAL_GEEKS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("REAL_GEEKS_TOKEN"), reason="REAL_GEEKS_TOKEN not set")
 

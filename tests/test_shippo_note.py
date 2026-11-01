@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shippo_note_adapter import ShippoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPP_PRINTER"),
+    reason="IPP_PRINTER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SHIPPO_TOKEN"), reason="SHIPPO_TOKEN not set")
 

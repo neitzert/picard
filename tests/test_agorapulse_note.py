@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agorapulse_note_adapter import AgorapulseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGORAPULSE_TOKEN"),
+    reason="AGORAPULSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGORAPULSE_TOKEN"), reason="AGORAPULSE_TOKEN not set")

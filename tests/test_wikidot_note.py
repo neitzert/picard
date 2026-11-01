@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wikidot_note_adapter import WikidotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WIKIDOT_TOKEN"),
+    reason="WIKIDOT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WIKIDOT_TOKEN"), reason="WIKIDOT_TOKEN not set")
 

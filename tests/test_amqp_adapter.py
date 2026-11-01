@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMQP_URL"),
+    reason="AMQP_URL not set",
+)
+
 from picard.adapters.amqp import AmqpAdapter
 
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rvt_note_adapter import RvtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RVT_TOKEN"),
+    reason="RVT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RVT_TOKEN"), reason="RVT_TOKEN not set")

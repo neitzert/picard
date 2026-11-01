@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tanzu_note_adapter import TanzuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TANZU_TOKEN"),
+    reason="TANZU_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TANZU_TOKEN"), reason="TANZU_TOKEN not set")

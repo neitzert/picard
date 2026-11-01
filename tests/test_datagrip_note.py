@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.datagrip_note_adapter import DatagripNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATAGRIP_TOKEN"),
+    reason="DATAGRIP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DATAGRIP_TOKEN"), reason="DATAGRIP_TOKEN not set")
 

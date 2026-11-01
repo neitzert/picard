@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.coverhound_note_adapter import CoverhoundNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COVERHOUND_TOKEN"),
+    reason="COVERHOUND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COVERHOUND_TOKEN"), reason="COVERHOUND_TOKEN not set")

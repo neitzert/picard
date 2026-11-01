@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pushpress_note_adapter import PushpressNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUSHPRESS_TOKEN"),
+    reason="PUSHPRESS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PUSHPRESS_TOKEN"), reason="PUSHPRESS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.phocas_note_adapter import PhocasNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PHOCAS_TOKEN"),
+    reason="PHOCAS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PHOCAS_TOKEN"), reason="PHOCAS_TOKEN not set")

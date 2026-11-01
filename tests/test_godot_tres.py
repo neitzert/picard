@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.godot_tres_adapter import GodotTresAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GODOT_TRES_API_TOKEN"),
+    reason="GODOT_TRES_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GODOT_TRES_API_TOKEN"), reason="GODOT_TRES_API_TOKEN not set")

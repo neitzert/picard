@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ieee80211ax_note_adapter import Ieee80211axNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IEEE80211AX_TOKEN"),
+    reason="IEEE80211AX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IEEE80211AX_TOKEN"), reason="IEEE80211AX_TOKEN not set")

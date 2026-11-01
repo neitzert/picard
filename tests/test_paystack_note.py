@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.paystack_note_adapter import PaystackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAYSTACK_TOKEN"),
+    reason="PAYSTACK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PAYSTACK_TOKEN"), reason="PAYSTACK_TOKEN not set")
 

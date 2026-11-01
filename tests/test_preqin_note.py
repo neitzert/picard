@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.preqin_note_adapter import PreqinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREQIN_TOKEN"),
+    reason="PREQIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PREQIN_TOKEN"), reason="PREQIN_TOKEN not set")
 

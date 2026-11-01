@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mongodb_atlas_note_adapter import MongodbAtlasNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MONGODB_URI"),
+    reason="MONGODB_URI not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ATLAS_TOKEN"), reason="ATLAS_TOKEN not set")

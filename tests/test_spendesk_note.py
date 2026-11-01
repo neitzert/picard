@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spendesk_note_adapter import SpendeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPENDESK_TOKEN"),
+    reason="SPENDESK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPENDESK_TOKEN"), reason="SPENDESK_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hootsuite_note_adapter import HootsuiteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOOTSUITE_TOKEN"),
+    reason="HOOTSUITE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HOOTSUITE_TOKEN"), reason="HOOTSUITE_TOKEN not set")

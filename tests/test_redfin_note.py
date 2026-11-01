@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.redfin_note_adapter import RedfinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REDFIN_TOKEN"),
+    reason="REDFIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REDFIN_TOKEN"), reason="REDFIN_TOKEN not set")

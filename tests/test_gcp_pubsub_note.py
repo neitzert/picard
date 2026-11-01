@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_pubsub_note_adapter import GcpPubsubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_PUBSUB_TOKEN"),
+    reason="GCP_PUBSUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GCP_PUBSUB_TOKEN"), reason="GCP_PUBSUB_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.slice_note_adapter import SliceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SLICE_TOKEN"),
+    reason="SLICE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SLICE_TOKEN"), reason="SLICE_TOKEN not set")
 

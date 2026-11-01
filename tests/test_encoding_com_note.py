@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.encoding_com_note_adapter import EncodingComNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENCODING_COM_TOKEN"),
+    reason="ENCODING_COM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENCODING_COM_TOKEN"), reason="ENCODING_COM_TOKEN not set")

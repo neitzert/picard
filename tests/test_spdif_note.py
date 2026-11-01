@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spdif_note_adapter import SpdifNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPDIF_TOKEN"),
+    reason="SPDIF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPDIF_TOKEN"), reason="SPDIF_TOKEN not set")

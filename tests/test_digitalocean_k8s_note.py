@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.digitalocean_k8s_note_adapter import DigitaloceanK8sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DIGITALOCEAN_K8S_TOKEN"), reason="DIGITALOCEAN_K8S_TOKEN not set")

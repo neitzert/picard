@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.applied_epic_note_adapter import AppliedEpicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPLIED_EPIC_TOKEN"),
+    reason="APPLIED_EPIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APPLIED_EPIC_TOKEN"), reason="APPLIED_EPIC_TOKEN not set")

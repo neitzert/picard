@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.prt_note_adapter import PrtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRT_TOKEN"),
+    reason="PRT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRT_TOKEN"), reason="PRT_TOKEN not set")

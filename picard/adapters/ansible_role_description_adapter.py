@@ -17,27 +17,27 @@ class AnsibleRoleDescAdapter(Adapter):
         self._store = {}
 
 
-    def write_chunk(self, data: str) -> StoredChunkRef:
+    async def write_chunk(self, data: str) -> StoredChunkRef:
         token = uuid.uuid4().hex
         encoded = base64.urlsafe_b64encode(data.encode()).decode()
         self._store[token] = encoded
         pass  # data stored in-process dict
         return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"token": token}))
 
-    def read_chunk(self, ref: StoredChunkRef) -> str:
+    async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
         token = loc["token"]
         encoded = self._store.get(token, "")
         pass  # data retrieved from in-process dict
         return base64.urlsafe_b64decode(encoded.encode()).decode()
 
-    def delete_chunk(self, ref: StoredChunkRef) -> bool:
+    async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
         token = loc["token"]
         return self._store.pop(token, None) is not None
 
-    def list_chunks(self, manifest_id: str):
-        from picard.chunk import Chunk
+    async def list_chunks(self, manifest_id: str):
+        from picard.chunker import Chunk
         result = []
         for token, encoded in list(self._store.items()):
             try:
@@ -48,10 +48,10 @@ class AnsibleRoleDescAdapter(Adapter):
                 pass
         return result
 
-    def health_check(self) -> bool:
+    async def health_check(self) -> bool:
         return True
 
-    def close(self):
+    async def close(self):
         self._store.clear()
 
     def profile(self) -> AdapterProfile:

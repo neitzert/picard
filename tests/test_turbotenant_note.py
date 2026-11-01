@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.turbotenant_note_adapter import TurbotenantNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TURBOTENANT_TOKEN"),
+    reason="TURBOTENANT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TURBOTENANT_TOKEN"), reason="TURBOTENANT_TOKEN not set")

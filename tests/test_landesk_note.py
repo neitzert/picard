@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.landesk_note_adapter import LandeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LANDESK_TOKEN"),
+    reason="LANDESK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LANDESK_TOKEN"), reason="LANDESK_TOKEN not set")
 

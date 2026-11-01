@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.autosar_note_adapter import AutosarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AUTOSAR_TOKEN"),
+    reason="AUTOSAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AUTOSAR_TOKEN"), reason="AUTOSAR_TOKEN not set")

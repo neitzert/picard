@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.plex_systems_note_adapter import PlexSystemsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PLEX_SYSTEMS_TOKEN"),
+    reason="PLEX_SYSTEMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PLEX_SYSTEMS_TOKEN"), reason="PLEX_SYSTEMS_TOKEN not set")

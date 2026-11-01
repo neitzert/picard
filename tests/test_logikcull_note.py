@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.logikcull_note_adapter import LogikcullNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOGIKCULL_TOKEN"),
+    reason="LOGIKCULL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOGIKCULL_TOKEN"), reason="LOGIKCULL_TOKEN not set")

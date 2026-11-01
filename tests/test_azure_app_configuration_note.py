@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_app_configuration_note_adapter import AzureAppConfigurationNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_APP_CONFIGURATION_TOKEN"),
+    reason="AZURE_APP_CONFIGURATION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_APP_CONFIGURATION_TOKEN"), reason="AZURE_APP_CONFIGURATION_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.silverware_note_adapter import SilverwareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SILVERWARE_TOKEN"),
+    reason="SILVERWARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SILVERWARE_TOKEN"), reason="SILVERWARE_TOKEN not set")

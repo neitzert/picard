@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.getaround_note_adapter import GetaroundNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GETAROUND_TOKEN"),
+    reason="GETAROUND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GETAROUND_TOKEN"), reason="GETAROUND_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.engrxiv_note_adapter import EngrxivNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENGRXIV_TOKEN"),
+    reason="ENGRXIV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENGRXIV_TOKEN"), reason="ENGRXIV_TOKEN not set")

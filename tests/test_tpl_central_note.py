@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tpl_central_note_adapter import TplCentralNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TPL_CENTRAL_TOKEN"),
+    reason="TPL_CENTRAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TPL_CENTRAL_TOKEN"), reason="TPL_CENTRAL_TOKEN not set")

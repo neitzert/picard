@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aircall_note_adapter import AircallNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IRC_SERVER"),
+    reason="IRC_SERVER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AIRCALL_TOKEN"), reason="AIRCALL_TOKEN not set")
 

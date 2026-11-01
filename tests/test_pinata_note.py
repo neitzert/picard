@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pinata_note_adapter import PinataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PINATA_TOKEN"),
+    reason="PINATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PINATA_TOKEN"), reason="PINATA_TOKEN not set")

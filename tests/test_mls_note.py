@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mls_note_adapter import MlsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MLS_TOKEN"),
+    reason="MLS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MLS_TOKEN"), reason="MLS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gather_it_note_adapter import GatherItNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GATHER_IT_TOKEN"),
+    reason="GATHER_IT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GATHER_IT_TOKEN"), reason="GATHER_IT_TOKEN not set")
 

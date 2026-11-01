@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hornbill_note_adapter import HornbillNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HORNBILL_TOKEN"),
+    reason="HORNBILL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HORNBILL_TOKEN"), reason="HORNBILL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sql_comment_line_adapter import SqlCommentLineAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQL_COMMENT_LINE_API_TOKEN"),
+    reason="SQL_COMMENT_LINE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SQL_COMMENT_LINE_API_TOKEN"), reason="SQL_COMMENT_LINE_API_TOKEN not set")
 

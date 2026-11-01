@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.maze_note_adapter import MazeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAZE_TOKEN"),
+    reason="MAZE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MAZE_TOKEN"), reason="MAZE_TOKEN not set")
 

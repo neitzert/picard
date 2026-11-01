@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dwg_note_adapter import DwgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DWG_TOKEN"),
+    reason="DWG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DWG_TOKEN"), reason="DWG_TOKEN not set")

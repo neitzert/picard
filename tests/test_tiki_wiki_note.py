@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tiki_wiki_note_adapter import TikiWikiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIKI_WIKI_TOKEN"),
+    reason="TIKI_WIKI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TIKI_WIKI_TOKEN"), reason="TIKI_WIKI_TOKEN not set")
 

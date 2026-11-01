@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ariba_note_adapter import AribaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARIBA_TOKEN"),
+    reason="ARIBA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARIBA_TOKEN"), reason="ARIBA_TOKEN not set")

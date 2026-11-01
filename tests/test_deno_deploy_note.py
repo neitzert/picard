@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.deno_deploy_note_adapter import DenoDeployNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DENO_DEPLOY_TOKEN"),
+    reason="DENO_DEPLOY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DENO_DEPLOY_TOKEN"), reason="DENO_DEPLOY_TOKEN not set")

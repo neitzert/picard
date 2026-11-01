@@ -77,7 +77,7 @@ class BrowserCacheAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="browser_cache",
+            name="browser-cache",
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
@@ -117,7 +117,7 @@ class BrowserCacheAdapter(Adapter):
         page = await self._ensure_page()
         token = uuid.uuid4().hex
         await page.evaluate(_WRITE_JS, {"token": token, "value": encoded_chunk})
-        return StoredChunkRef(adapter_name="browser_cache", location=token)
+        return StoredChunkRef(adapter_name="browser-cache", location=token)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         page = await self._ensure_page()
@@ -141,7 +141,7 @@ class BrowserCacheAdapter(Adapter):
             token = entry["url"].rsplit("/chunk/", 1)[-1]
             try:
                 if Chunk.decode(entry["value"]).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="browser_cache", location=token))
+                    refs.append(StoredChunkRef(adapter_name="browser-cache", location=token))
             except Exception:
                 continue
         return refs

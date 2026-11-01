@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.telegram_note_adapter import TelegramNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TELEGRAM_TOKEN"),
+    reason="TELEGRAM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TELEGRAM_TOKEN"), reason="TELEGRAM_TOKEN not set")
 

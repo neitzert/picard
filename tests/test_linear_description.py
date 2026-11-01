@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.linear_description_adapter import LinearDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINEAR_TOKEN"),
+    reason="LINEAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LINEAR_TOKEN"), reason="LINEAR_TOKEN not set")

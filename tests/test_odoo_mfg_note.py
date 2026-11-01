@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.odoo_mfg_note_adapter import OdooMfgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ODOO_MFG_TOKEN"),
+    reason="ODOO_MFG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ODOO_MFG_TOKEN"), reason="ODOO_MFG_TOKEN not set")

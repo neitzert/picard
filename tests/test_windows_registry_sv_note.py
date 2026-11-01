@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.windows_registry_sv_note_adapter import WindowsRegistrySvNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WINDOWS_REGISTRY_SV_TOKEN"),
+    reason="WINDOWS_REGISTRY_SV_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WINDOWS_REGISTRY_SV_TOKEN"), reason="WINDOWS_REGISTRY_SV_TOKEN not set")
 

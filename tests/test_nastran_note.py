@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nastran_note_adapter import NastranNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NASTRAN_TOKEN"),
+    reason="NASTRAN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NASTRAN_TOKEN"), reason="NASTRAN_TOKEN not set")
 

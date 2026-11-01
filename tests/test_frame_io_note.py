@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.frame_io_note_adapter import FrameIoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRAME_IO_TOKEN"),
+    reason="FRAME_IO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FRAME_IO_TOKEN"), reason="FRAME_IO_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.netflow_v9_note_adapter import NetflowV9NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETFLOW_V9_TOKEN"),
+    reason="NETFLOW_V9_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NETFLOW_V9_TOKEN"), reason="NETFLOW_V9_TOKEN not set")
 

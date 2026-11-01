@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tga_note_adapter import TgaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TGA_TOKEN"),
+    reason="TGA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TGA_TOKEN"), reason="TGA_TOKEN not set")

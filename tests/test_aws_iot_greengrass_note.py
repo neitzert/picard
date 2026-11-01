@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_iot_greengrass_note_adapter import AwsIotGreengrassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_IOT_GREENGRASS_TOKEN"),
+    reason="AWS_IOT_GREENGRASS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_IOT_GREENGRASS_TOKEN"), reason="AWS_IOT_GREENGRASS_TOKEN not set")
 

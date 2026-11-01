@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hippo_manager_note_adapter import HippoManagerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPP_PRINTER"),
+    reason="IPP_PRINTER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HIPPO_MANAGER_TOKEN"), reason="HIPPO_MANAGER_TOKEN not set")
 

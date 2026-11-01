@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tezos_annotation_note_adapter import TezosAnnotationNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TEZOS_ANNOTATION_TOKEN"),
+    reason="TEZOS_ANNOTATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TEZOS_ANNOTATION_TOKEN"), reason="TEZOS_ANNOTATION_TOKEN not set")

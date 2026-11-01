@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.docker_label_adapter import DockerLabelAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOCKER_HOST"),
+    reason="DOCKER_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOCKER_LABEL_TOKEN"), reason="DOCKER_LABEL_TOKEN not set")

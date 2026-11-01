@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.loopnet_note_adapter import LoopnetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOOPNET_TOKEN"),
+    reason="LOOPNET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOOPNET_TOKEN"), reason="LOOPNET_TOKEN not set")

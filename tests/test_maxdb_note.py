@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.maxdb_note_adapter import MaxdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAXDB_TOKEN"),
+    reason="MAXDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAXDB_TOKEN"), reason="MAXDB_TOKEN not set")

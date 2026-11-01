@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rails_comment_adapter import RailsCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAILS_COMMENT_API_TOKEN"),
+    reason="RAILS_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAILS_COMMENT_API_TOKEN"), reason="RAILS_COMMENT_API_TOKEN not set")

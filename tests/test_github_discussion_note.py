@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.github_discussion_note_adapter import GithubDiscussionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITHUB_DISCUSSION_TOKEN"),
+    reason="GITHUB_DISCUSSION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITHUB_DISCUSSION_TOKEN"), reason="GITHUB_DISCUSSION_TOKEN not set")

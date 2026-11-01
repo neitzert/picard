@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_event_hubs_note_adapter import AzureEventHubsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_EVENT_HUBS_TOKEN"),
+    reason="AZURE_EVENT_HUBS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AZURE_EVENT_HUBS_TOKEN"), reason="AZURE_EVENT_HUBS_TOKEN not set")

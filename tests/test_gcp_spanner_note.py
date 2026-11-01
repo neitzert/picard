@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_spanner_note_adapter import GcpSpannerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_SPANNER_TOKEN"),
+    reason="GCP_SPANNER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_SPANNER_TOKEN"), reason="GCP_SPANNER_TOKEN not set")
 

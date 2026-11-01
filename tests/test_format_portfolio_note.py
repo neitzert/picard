@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.format_portfolio_note_adapter import FormatPortfolioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORMAT_PORTFOLIO_TOKEN"),
+    reason="FORMAT_PORTFOLIO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORMAT_PORTFOLIO_TOKEN"), reason="FORMAT_PORTFOLIO_TOKEN not set")

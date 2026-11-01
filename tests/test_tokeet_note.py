@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tokeet_note_adapter import TokeetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOKEET_TOKEN"),
+    reason="TOKEET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TOKEET_TOKEN"), reason="TOKEET_TOKEN not set")
 

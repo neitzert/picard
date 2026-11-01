@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fillout_note_adapter import FilloutNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FILLOUT_TOKEN"),
+    reason="FILLOUT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FILLOUT_TOKEN"), reason="FILLOUT_TOKEN not set")

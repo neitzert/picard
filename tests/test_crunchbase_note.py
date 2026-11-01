@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crunchbase_note_adapter import CrunchbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HBASE_HOST"),
+    reason="HBASE_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CRUNCHBASE_TOKEN"), reason="CRUNCHBASE_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kounta_note_adapter import KountaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KOUNTA_TOKEN"),
+    reason="KOUNTA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KOUNTA_TOKEN"), reason="KOUNTA_TOKEN not set")
 

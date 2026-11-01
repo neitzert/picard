@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.elabnext_note_adapter import ElabnextNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELABNEXT_TOKEN"),
+    reason="ELABNEXT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ELABNEXT_TOKEN"), reason="ELABNEXT_TOKEN not set")
 

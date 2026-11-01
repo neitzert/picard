@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kitomba_note_adapter import KitombaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KITOMBA_TOKEN"),
+    reason="KITOMBA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KITOMBA_TOKEN"), reason="KITOMBA_TOKEN not set")

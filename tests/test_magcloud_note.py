@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.magcloud_note_adapter import MagcloudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAGCLOUD_TOKEN"),
+    reason="MAGCLOUD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MAGCLOUD_TOKEN"), reason="MAGCLOUD_TOKEN not set")
 

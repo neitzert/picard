@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.f5_note_adapter import F5NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("F5_TOKEN"),
+    reason="F5_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("F5_TOKEN"), reason="F5_TOKEN not set")

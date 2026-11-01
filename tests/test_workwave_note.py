@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.workwave_note_adapter import WorkwaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORKWAVE_TOKEN"),
+    reason="WORKWAVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORKWAVE_TOKEN"), reason="WORKWAVE_TOKEN not set")

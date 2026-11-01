@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hpfs_note_adapter import HpfsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HPFS_TOKEN"),
+    reason="HPFS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HPFS_TOKEN"), reason="HPFS_TOKEN not set")
 

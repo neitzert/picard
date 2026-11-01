@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aldelo_note_adapter import AldeloNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALDELO_TOKEN"),
+    reason="ALDELO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALDELO_TOKEN"), reason="ALDELO_TOKEN not set")

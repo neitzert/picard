@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.quorum_crm_note_adapter import QuorumCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QUORUM_CRM_TOKEN"),
+    reason="QUORUM_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QUORUM_CRM_TOKEN"), reason="QUORUM_CRM_TOKEN not set")

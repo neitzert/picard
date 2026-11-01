@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.hemlane_note_adapter import HemlaneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEMLANE_TOKEN"),
+    reason="HEMLANE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HEMLANE_TOKEN"), reason="HEMLANE_TOKEN not set")

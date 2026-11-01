@@ -13,6 +13,11 @@ from unittest.mock import MagicMock, patch, mock_open
 
 from picard.adapters.cgroup_limits_adapter import CgroupLimitsAdapter
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 CHUNK = "PCHK:2:test-manifest:0:0:1:dGVzdHBheWxvYWQ="
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kind_note_adapter import KindNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KIND_TOKEN"),
+    reason="KIND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KIND_TOKEN"), reason="KIND_TOKEN not set")

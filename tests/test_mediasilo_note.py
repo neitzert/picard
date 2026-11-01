@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mediasilo_note_adapter import MediasiloNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDIASILO_TOKEN"),
+    reason="MEDIASILO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MEDIASILO_TOKEN"), reason="MEDIASILO_TOKEN not set")
 

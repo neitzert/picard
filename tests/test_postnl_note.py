@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.postnl_note_adapter import PostnlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POSTNL_TOKEN"),
+    reason="POSTNL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("POSTNL_TOKEN"), reason="POSTNL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.intercom_support_note_adapter import IntercomSupportNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INTERCOM_SUPPORT_TOKEN"),
+    reason="INTERCOM_SUPPORT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INTERCOM_SUPPORT_TOKEN"), reason="INTERCOM_SUPPORT_TOKEN not set")
 

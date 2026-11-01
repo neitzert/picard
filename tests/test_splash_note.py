@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.splash_note_adapter import SplashNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPLASH_TOKEN"),
+    reason="SPLASH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPLASH_TOKEN"), reason="SPLASH_TOKEN not set")
 

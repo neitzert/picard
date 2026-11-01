@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.php_phpdoc_adapter import PhpPhpdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PHP_PHPDOC_TOKEN"),
+    reason="PHP_PHPDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PHP_PHPDOC_TOKEN"), reason="PHP_PHPDOC_TOKEN not set")

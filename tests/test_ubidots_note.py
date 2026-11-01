@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ubidots_note_adapter import UbidotsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UBIDOTS_TOKEN"),
+    reason="UBIDOTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UBIDOTS_TOKEN"), reason="UBIDOTS_TOKEN not set")

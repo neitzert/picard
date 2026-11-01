@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.twilio_authy_note_adapter import TwilioAuthyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TWILIO_AUTHY_TOKEN"),
+    reason="TWILIO_AUTHY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TWILIO_AUTHY_TOKEN"), reason="TWILIO_AUTHY_TOKEN not set")
 

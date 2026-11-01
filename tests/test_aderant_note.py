@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.aderant_note_adapter import AderantNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADERANT_TOKEN"),
+    reason="ADERANT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ADERANT_TOKEN"), reason="ADERANT_TOKEN not set")

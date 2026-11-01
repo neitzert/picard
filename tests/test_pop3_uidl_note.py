@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pop3_uidl_note_adapter import Pop3UidlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POP3_HOST"),
+    reason="POP3_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POP3_UIDL_TOKEN"), reason="POP3_UIDL_TOKEN not set")

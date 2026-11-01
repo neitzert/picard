@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mqtt3_note_adapter import Mqtt3NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MQTT3_TOKEN"),
+    reason="MQTT3_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MQTT3_TOKEN"), reason="MQTT3_TOKEN not set")
 

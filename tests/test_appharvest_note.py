@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.appharvest_note_adapter import AppharvestNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPHARVEST_TOKEN"),
+    reason="APPHARVEST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APPHARVEST_TOKEN"), reason="APPHARVEST_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rethinkdb_note_adapter import RethinkdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RETHINKDB_HOST"),
+    reason="RETHINKDB_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RETHINKDB_TOKEN"), reason="RETHINKDB_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.amr_note_adapter import AmrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMR_TOKEN"),
+    reason="AMR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AMR_TOKEN"), reason="AMR_TOKEN not set")

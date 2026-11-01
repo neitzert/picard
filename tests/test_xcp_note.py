@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xcp_note_adapter import XcpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XCP_TOKEN"),
+    reason="XCP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XCP_TOKEN"), reason="XCP_TOKEN not set")

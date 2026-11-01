@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dns_hip_note_adapter import DnsHipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DNS_HIP_TOKEN"), reason="DNS_HIP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.basf_agro_note_adapter import BasfAgroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BASF_AGRO_TOKEN"),
+    reason="BASF_AGRO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BASF_AGRO_TOKEN"), reason="BASF_AGRO_TOKEN not set")
 

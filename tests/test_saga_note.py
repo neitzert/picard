@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.saga_note_adapter import SagaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAGA_TOKEN"),
+    reason="SAGA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAGA_TOKEN"), reason="SAGA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.radius_attr_note_adapter import RadiusAttrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RADIUS_ATTR_TOKEN"),
+    reason="RADIUS_ATTR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RADIUS_ATTR_TOKEN"), reason="RADIUS_ATTR_TOKEN not set")
 

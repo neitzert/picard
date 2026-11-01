@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.duo_note_adapter import DuoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DUO_TOKEN"),
+    reason="DUO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DUO_TOKEN"), reason="DUO_TOKEN not set")
 

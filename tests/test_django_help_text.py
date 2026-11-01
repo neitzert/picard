@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.django_help_text_adapter import DjangoHelpTextAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DJANGO_HELP_TEXT_TOKEN"),
+    reason="DJANGO_HELP_TEXT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DJANGO_HELP_TEXT_TOKEN"), reason="DJANGO_HELP_TEXT_TOKEN not set")

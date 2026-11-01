@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.kafka_adapter import KafkaAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KAFKA_BOOTSTRAP"),
+    reason="KAFKA_BOOTSTRAP not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

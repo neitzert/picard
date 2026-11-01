@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jane_app_note_adapter import JaneAppNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JANE_APP_TOKEN"),
+    reason="JANE_APP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JANE_APP_TOKEN"), reason="JANE_APP_TOKEN not set")

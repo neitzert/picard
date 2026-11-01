@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tcp_option_note_adapter import TcpOptionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TCP_OPTION_TOKEN"),
+    reason="TCP_OPTION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TCP_OPTION_TOKEN"), reason="TCP_OPTION_TOKEN not set")

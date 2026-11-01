@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.solarwinds_energy_note_adapter import SolarwindsEnergyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOLARWINDS_ENERGY_TOKEN"),
+    reason="SOLARWINDS_ENERGY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOLARWINDS_ENERGY_TOKEN"), reason="SOLARWINDS_ENERGY_TOKEN not set")

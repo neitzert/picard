@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_textract_note_adapter import AwsTextractNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_TEXTRACT_TOKEN"),
+    reason="AWS_TEXTRACT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_TEXTRACT_TOKEN"), reason="AWS_TEXTRACT_TOKEN not set")
 

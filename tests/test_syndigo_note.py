@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.syndigo_note_adapter import SyndigoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYNDIGO_TOKEN"),
+    reason="SYNDIGO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SYNDIGO_TOKEN"), reason="SYNDIGO_TOKEN not set")
 

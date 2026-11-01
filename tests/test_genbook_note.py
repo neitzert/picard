@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.genbook_note_adapter import GenbookNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GENBOOK_TOKEN"),
+    reason="GENBOOK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GENBOOK_TOKEN"), reason="GENBOOK_TOKEN not set")

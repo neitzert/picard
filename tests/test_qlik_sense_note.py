@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.qlik_sense_note_adapter import QlikSenseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QLIK_SENSE_TOKEN"),
+    reason="QLIK_SENSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QLIK_SENSE_TOKEN"), reason="QLIK_SENSE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dutchie_note_adapter import DutchieNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DUTCHIE_TOKEN"),
+    reason="DUTCHIE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DUTCHIE_TOKEN"), reason="DUTCHIE_TOKEN not set")

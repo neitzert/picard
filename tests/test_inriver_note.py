@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.inriver_note_adapter import InriverNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INRIVER_TOKEN"),
+    reason="INRIVER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INRIVER_TOKEN"), reason="INRIVER_TOKEN not set")
 

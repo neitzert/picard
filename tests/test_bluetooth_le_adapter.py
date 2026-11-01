@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLE_DEVICE_ADDR"),
+    reason="BLE_DEVICE_ADDR not set",
+)
+
 from picard.adapters.bluetooth_le import BluetoothLeAdapter
 
 

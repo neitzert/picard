@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_codedeploy_note_adapter import AwsCodedeployNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_CODEDEPLOY_TOKEN"),
+    reason="AWS_CODEDEPLOY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_CODEDEPLOY_TOKEN"), reason="AWS_CODEDEPLOY_TOKEN not set")
 

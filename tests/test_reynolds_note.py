@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.reynolds_note_adapter import ReynoldsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REYNOLDS_TOKEN"),
+    reason="REYNOLDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REYNOLDS_TOKEN"), reason="REYNOLDS_TOKEN not set")

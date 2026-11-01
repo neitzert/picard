@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.real_green_note_adapter import RealGreenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REAL_GREEN_TOKEN"),
+    reason="REAL_GREEN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REAL_GREEN_TOKEN"), reason="REAL_GREEN_TOKEN not set")

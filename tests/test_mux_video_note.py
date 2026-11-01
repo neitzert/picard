@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mux_video_note_adapter import MuxVideoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MUX_VIDEO_TOKEN"),
+    reason="MUX_VIDEO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MUX_VIDEO_TOKEN"), reason="MUX_VIDEO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.backup_exec_note_adapter import BackupExecNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BACKUP_EXEC_TOKEN"),
+    reason="BACKUP_EXEC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BACKUP_EXEC_TOKEN"), reason="BACKUP_EXEC_TOKEN not set")

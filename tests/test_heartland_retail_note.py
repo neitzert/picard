@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.heartland_retail_note_adapter import HeartlandRetailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEARTLAND_RETAIL_TOKEN"),
+    reason="HEARTLAND_RETAIL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HEARTLAND_RETAIL_TOKEN"), reason="HEARTLAND_RETAIL_TOKEN not set")

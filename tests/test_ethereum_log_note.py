@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ethereum_log_note_adapter import EthereumLogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETH_RPC_URL"),
+    reason="ETH_RPC_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ETHEREUM_LOG_TOKEN"), reason="ETHEREUM_LOG_TOKEN not set")

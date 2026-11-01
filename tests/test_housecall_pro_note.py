@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.housecall_pro_note_adapter import HousecallProNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOUSECALL_PRO_TOKEN"),
+    reason="HOUSECALL_PRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HOUSECALL_PRO_TOKEN"), reason="HOUSECALL_PRO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glsl_comment_note_adapter import GlslCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLSL_COMMENT_NOTE_API_TOKEN"),
+    reason="GLSL_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GLSL_COMMENT_NOTE_API_TOKEN"), reason="GLSL_COMMENT_NOTE_API_TOKEN not set")
 

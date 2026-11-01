@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_cdn_note_adapter import GcpCdnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_CDN_TOKEN"),
+    reason="GCP_CDN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GCP_CDN_TOKEN"), reason="GCP_CDN_TOKEN not set")

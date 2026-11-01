@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nifty_note_adapter import NiftyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NIFTY_TOKEN"),
+    reason="NIFTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NIFTY_TOKEN"), reason="NIFTY_TOKEN not set")
 

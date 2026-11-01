@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_vision_note_adapter import GcpVisionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_VISION_TOKEN"),
+    reason="GCP_VISION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_VISION_TOKEN"), reason="GCP_VISION_TOKEN not set")
 

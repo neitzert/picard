@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.salesforce_chatter_note_adapter import SalesforceChatterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_CHATTER_TOKEN"),
+    reason="SALESFORCE_CHATTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALESFORCE_CHATTER_TOKEN"), reason="SALESFORCE_CHATTER_TOKEN not set")

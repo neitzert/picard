@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.g722_note_adapter import G722NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("G722_TOKEN"),
+    reason="G722_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("G722_TOKEN"), reason="G722_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.imovie_note_adapter import ImovieNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IMOVIE_TOKEN"),
+    reason="IMOVIE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IMOVIE_TOKEN"), reason="IMOVIE_TOKEN not set")

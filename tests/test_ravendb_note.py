@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ravendb_note_adapter import RavendbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAVENDB_TOKEN"),
+    reason="RAVENDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAVENDB_TOKEN"), reason="RAVENDB_TOKEN not set")

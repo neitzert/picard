@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.oracle_table_comment_adapter import OracleTableCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_TABLE_COMMENT_API_TOKEN"),
+    reason="ORACLE_TABLE_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

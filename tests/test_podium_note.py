@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.podium_note_adapter import PodiumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PODIUM_TOKEN"),
+    reason="PODIUM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PODIUM_TOKEN"), reason="PODIUM_TOKEN not set")

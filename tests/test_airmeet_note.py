@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airmeet_note_adapter import AirmeetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRMEET_TOKEN"),
+    reason="AIRMEET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AIRMEET_TOKEN"), reason="AIRMEET_TOKEN not set")
 

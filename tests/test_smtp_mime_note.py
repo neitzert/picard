@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smtp_mime_note_adapter import SmtpMimeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMTP_HOST"),
+    reason="SMTP_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMTP_MIME_TOKEN"), reason="SMTP_MIME_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aftership_note_adapter import AftershipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AFTERSHIP_TOKEN"),
+    reason="AFTERSHIP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AFTERSHIP_TOKEN"), reason="AFTERSHIP_TOKEN not set")
 

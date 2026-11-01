@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lorawan_note_adapter import LorawanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERIAL_PORT"),
+    reason="SERIAL_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LORAWAN_TOKEN"), reason="LORAWAN_TOKEN not set")

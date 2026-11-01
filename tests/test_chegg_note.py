@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.chegg_note_adapter import CheggNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHEGG_TOKEN"),
+    reason="CHEGG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CHEGG_TOKEN"), reason="CHEGG_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pager_tree_note_adapter import PagerTreeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAGER_TREE_TOKEN"),
+    reason="PAGER_TREE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PAGER_TREE_TOKEN"), reason="PAGER_TREE_TOKEN not set")
 

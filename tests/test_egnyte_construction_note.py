@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.egnyte_construction_note_adapter import EgnyteConstructionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EGNYTE_CONSTRUCTION_TOKEN"),
+    reason="EGNYTE_CONSTRUCTION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EGNYTE_CONSTRUCTION_TOKEN"), reason="EGNYTE_CONSTRUCTION_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.drivepoint_note_adapter import DrivepointNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DRIVEPOINT_TOKEN"),
+    reason="DRIVEPOINT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DRIVEPOINT_TOKEN"), reason="DRIVEPOINT_TOKEN not set")

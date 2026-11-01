@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stova_note_adapter import StovaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STOVA_TOKEN"),
+    reason="STOVA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STOVA_TOKEN"), reason="STOVA_TOKEN not set")
 

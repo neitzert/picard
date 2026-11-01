@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.haskell_comment_adapter2_adapter import HaskellCommentAdapter2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HASKELL_COMMENT_ADAPTER2_API_TOKEN"),
+    reason="HASKELL_COMMENT_ADAPTER2_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

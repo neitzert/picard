@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gather_town_note_adapter import GatherTownNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GATHER_TOWN_TOKEN"),
+    reason="GATHER_TOWN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GATHER_TOWN_TOKEN"), reason="GATHER_TOWN_TOKEN not set")
 

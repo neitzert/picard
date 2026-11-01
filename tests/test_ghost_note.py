@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ghost_note_adapter import GhostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GHOST_TOKEN"),
+    reason="GHOST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GHOST_TOKEN"), reason="GHOST_TOKEN not set")
 

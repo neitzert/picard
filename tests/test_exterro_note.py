@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exterro_note_adapter import ExterroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXTERRO_TOKEN"),
+    reason="EXTERRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXTERRO_TOKEN"), reason="EXTERRO_TOKEN not set")

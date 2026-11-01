@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exr_note_adapter import ExrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXR_TOKEN"),
+    reason="EXR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXR_TOKEN"), reason="EXR_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.vin_solutions_note_adapter import VinSolutionsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIN_SOLUTIONS_TOKEN"),
+    reason="VIN_SOLUTIONS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VIN_SOLUTIONS_TOKEN"), reason="VIN_SOLUTIONS_TOKEN not set")

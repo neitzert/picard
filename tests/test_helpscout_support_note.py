@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.helpscout_support_note_adapter import HelpscoutSupportNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HELPSCOUT_SUPPORT_TOKEN"),
+    reason="HELPSCOUT_SUPPORT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HELPSCOUT_SUPPORT_TOKEN"), reason="HELPSCOUT_SUPPORT_TOKEN not set")
 

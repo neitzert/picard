@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.f_i_express_note_adapter import FIExpressNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("F_I_EXPRESS_TOKEN"),
+    reason="F_I_EXPRESS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("F_I_EXPRESS_TOKEN"), reason="F_I_EXPRESS_TOKEN not set")
 

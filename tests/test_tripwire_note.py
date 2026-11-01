@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tripwire_note_adapter import TripwireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRIPWIRE_TOKEN"),
+    reason="TRIPWIRE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRIPWIRE_TOKEN"), reason="TRIPWIRE_TOKEN not set")
 

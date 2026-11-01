@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.adp_workforce_note_adapter import AdpWorkforceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADP_WORKFORCE_TOKEN"),
+    reason="ADP_WORKFORCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ADP_WORKFORCE_TOKEN"), reason="ADP_WORKFORCE_TOKEN not set")

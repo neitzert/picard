@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.terraform_variable_note_adapter import TerraformVariableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TERRAFORM_VARIABLE_TOKEN"),
+    reason="TERRAFORM_VARIABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TERRAFORM_VARIABLE_TOKEN"), reason="TERRAFORM_VARIABLE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.checkout_com_note_adapter import CheckoutComNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHECKOUT_COM_TOKEN"),
+    reason="CHECKOUT_COM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHECKOUT_COM_TOKEN"), reason="CHECKOUT_COM_TOKEN not set")

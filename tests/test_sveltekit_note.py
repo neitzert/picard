@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sveltekit_note_adapter import SveltekitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SVELTEKIT_TOKEN"),
+    reason="SVELTEKIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SVELTEKIT_TOKEN"), reason="SVELTEKIT_TOKEN not set")

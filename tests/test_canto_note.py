@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.canto_note_adapter import CantoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CANTO_TOKEN"),
+    reason="CANTO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CANTO_TOKEN"), reason="CANTO_TOKEN not set")

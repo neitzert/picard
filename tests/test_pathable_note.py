@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pathable_note_adapter import PathableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PATHABLE_TOKEN"),
+    reason="PATHABLE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PATHABLE_TOKEN"), reason="PATHABLE_TOKEN not set")
 

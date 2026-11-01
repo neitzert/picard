@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cron_comment_note_adapter import CronCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRON_COMMENT_NOTE_API_TOKEN"),
+    reason="CRON_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CRON_COMMENT_NOTE_API_TOKEN"), reason="CRON_COMMENT_NOTE_API_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dovetail_note_adapter import DovetailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOVETAIL_TOKEN"),
+    reason="DOVETAIL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DOVETAIL_TOKEN"), reason="DOVETAIL_TOKEN not set")
 

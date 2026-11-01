@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.wild_apricot_note_adapter import WildApricotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WILD_APRICOT_TOKEN"),
+    reason="WILD_APRICOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WILD_APRICOT_TOKEN"), reason="WILD_APRICOT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.taskrabbit_note_adapter import TaskrabbitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TASKRABBIT_TOKEN"),
+    reason="TASKRABBIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TASKRABBIT_TOKEN"), reason="TASKRABBIT_TOKEN not set")

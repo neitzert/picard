@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.json_ld_note_adapter import JsonLdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JSON_LD_TOKEN"),
+    reason="JSON_LD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JSON_LD_TOKEN"), reason="JSON_LD_TOKEN not set")

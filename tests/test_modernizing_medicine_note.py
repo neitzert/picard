@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.modernizing_medicine_note_adapter import ModernizingMedicineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MODERNIZING_MEDICINE_TOKEN"),
+    reason="MODERNIZING_MEDICINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MODERNIZING_MEDICINE_TOKEN"), reason="MODERNIZING_MEDICINE_TOKEN not set")

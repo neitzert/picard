@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.homebase_note_adapter import HomebaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOMEBASE_TOKEN"),
+    reason="HOMEBASE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HOMEBASE_TOKEN"), reason="HOMEBASE_TOKEN not set")
 

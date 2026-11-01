@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ofr_note_adapter import OfrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OFR_TOKEN"),
+    reason="OFR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OFR_TOKEN"), reason="OFR_TOKEN not set")

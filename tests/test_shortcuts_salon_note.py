@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shortcuts_salon_note_adapter import ShortcutsSalonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHORTCUTS_SALON_TOKEN"),
+    reason="SHORTCUTS_SALON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHORTCUTS_SALON_TOKEN"), reason="SHORTCUTS_SALON_TOKEN not set")

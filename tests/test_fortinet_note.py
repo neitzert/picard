@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fortinet_note_adapter import FortinetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORTINET_TOKEN"),
+    reason="FORTINET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORTINET_TOKEN"), reason="FORTINET_TOKEN not set")

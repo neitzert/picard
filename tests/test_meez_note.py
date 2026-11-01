@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.meez_note_adapter import MeezNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEEZ_TOKEN"),
+    reason="MEEZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEEZ_TOKEN"), reason="MEEZ_TOKEN not set")

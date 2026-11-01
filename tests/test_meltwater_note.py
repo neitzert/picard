@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.meltwater_note_adapter import MeltwaterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MELTWATER_TOKEN"),
+    reason="MELTWATER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MELTWATER_TOKEN"), reason="MELTWATER_TOKEN not set")
 

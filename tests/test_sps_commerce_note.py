@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sps_commerce_note_adapter import SpsCommerceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPS_COMMERCE_TOKEN"),
+    reason="SPS_COMMERCE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPS_COMMERCE_TOKEN"), reason="SPS_COMMERCE_TOKEN not set")
 

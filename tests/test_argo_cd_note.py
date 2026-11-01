@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.argo_cd_note_adapter import ArgoCdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARGO_CD_TOKEN"),
+    reason="ARGO_CD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ARGO_CD_TOKEN"), reason="ARGO_CD_TOKEN not set")
 

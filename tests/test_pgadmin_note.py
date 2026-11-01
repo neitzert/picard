@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pgadmin_note_adapter import PgadminNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PGADMIN_TOKEN"),
+    reason="PGADMIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PGADMIN_TOKEN"), reason="PGADMIN_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mindseye_note_adapter import MindseyeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MINDSEYE_TOKEN"),
+    reason="MINDSEYE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MINDSEYE_TOKEN"), reason="MINDSEYE_TOKEN not set")

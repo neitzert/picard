@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pipefy_procurement_note_adapter import PipefyProcurementNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIPEFY_PROCUREMENT_TOKEN"),
+    reason="PIPEFY_PROCUREMENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PIPEFY_PROCUREMENT_TOKEN"), reason="PIPEFY_PROCUREMENT_TOKEN not set")

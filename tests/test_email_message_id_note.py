@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_message_id_note_adapter import EmailMessageIdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_MESSAGE_ID_TOKEN"),
+    reason="EMAIL_MESSAGE_ID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_MESSAGE_ID_TOKEN"), reason="EMAIL_MESSAGE_ID_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_form_recognizer_note_adapter import AzureFormRecognizerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_FORM_RECOGNIZER_TOKEN"),
+    reason="AZURE_FORM_RECOGNIZER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_FORM_RECOGNIZER_TOKEN"), reason="AZURE_FORM_RECOGNIZER_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cpan_description_adapter import CpanDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CPAN_TOKEN"),
+    reason="CPAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CPAN_TOKEN"), reason="CPAN_TOKEN not set")

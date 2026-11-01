@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.forgerock_note_adapter import ForgerockNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORGEROCK_TOKEN"),
+    reason="FORGEROCK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORGEROCK_TOKEN"), reason="FORGEROCK_TOKEN not set")

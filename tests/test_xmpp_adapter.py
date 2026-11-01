@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XMPP_JID"),
+    reason="XMPP_JID not set",
+)
+
 from picard.adapters.xmpp import XmppAdapter
 
 

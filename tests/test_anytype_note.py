@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.anytype_note_adapter import AnytypeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANYTYPE_TOKEN"),
+    reason="ANYTYPE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ANYTYPE_TOKEN"), reason="ANYTYPE_TOKEN not set")

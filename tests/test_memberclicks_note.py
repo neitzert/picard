@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.memberclicks_note_adapter import MemberclicksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEMBERCLICKS_TOKEN"),
+    reason="MEMBERCLICKS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEMBERCLICKS_TOKEN"), reason="MEMBERCLICKS_TOKEN not set")

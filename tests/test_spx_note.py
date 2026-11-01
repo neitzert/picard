@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spx_note_adapter import SpxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPX_TOKEN"),
+    reason="SPX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPX_TOKEN"), reason="SPX_TOKEN not set")

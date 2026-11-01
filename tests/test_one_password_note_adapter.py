@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.one_password_note_adapter import OnePasswordNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ONE_PASSWORD_TOKEN"),
+    reason="ONE_PASSWORD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ONE_PASSWORD_TOKEN"), reason="ONE_PASSWORD_TOKEN not set")

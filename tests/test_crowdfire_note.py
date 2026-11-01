@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crowdfire_note_adapter import CrowdfireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CROWDFIRE_TOKEN"),
+    reason="CROWDFIRE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CROWDFIRE_TOKEN"), reason="CROWDFIRE_TOKEN not set")

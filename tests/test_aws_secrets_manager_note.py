@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_secrets_manager_note_adapter import AwsSecretsManagerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_SECRETS_MANAGER_TOKEN"),
+    reason="AWS_SECRETS_MANAGER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_SECRETS_MANAGER_TOKEN"), reason="AWS_SECRETS_MANAGER_TOKEN not set")
 

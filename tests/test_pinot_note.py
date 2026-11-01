@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pinot_note_adapter import PinotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PINOT_TOKEN"),
+    reason="PINOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PINOT_TOKEN"), reason="PINOT_TOKEN not set")

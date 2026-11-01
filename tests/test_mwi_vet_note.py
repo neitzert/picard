@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mwi_vet_note_adapter import MwiVetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MWI_VET_TOKEN"),
+    reason="MWI_VET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MWI_VET_TOKEN"), reason="MWI_VET_TOKEN not set")
 

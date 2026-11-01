@@ -4,6 +4,14 @@ import os
 import pytest
 from picard.adapters.icmp_inflight_adapter import IcmpInflightAdapter
 
+import sys
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="requires Linux",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

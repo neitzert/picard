@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shift4shop_note_adapter import Shift4shopNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHIFT4SHOP_TOKEN"),
+    reason="SHIFT4SHOP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHIFT4SHOP_TOKEN"), reason="SHIFT4SHOP_TOKEN not set")

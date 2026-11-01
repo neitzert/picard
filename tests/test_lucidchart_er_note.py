@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lucidchart_er_note_adapter import LucidchartErNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LUCIDCHART_ER_TOKEN"),
+    reason="LUCIDCHART_ER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LUCIDCHART_ER_TOKEN"), reason="LUCIDCHART_ER_TOKEN not set")
 

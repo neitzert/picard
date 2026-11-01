@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.weights_biases_note_adapter import WeightsBiasesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEIGHTS_BIASES_TOKEN"),
+    reason="WEIGHTS_BIASES_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WEIGHTS_BIASES_TOKEN"), reason="WEIGHTS_BIASES_TOKEN not set")
 

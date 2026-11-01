@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ibase_note_adapter import IbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IBASE_TOKEN"),
+    reason="IBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IBASE_TOKEN"), reason="IBASE_TOKEN not set")

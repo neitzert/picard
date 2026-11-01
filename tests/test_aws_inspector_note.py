@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_inspector_note_adapter import AwsInspectorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_INSPECTOR_TOKEN"), reason="AWS_INSPECTOR_TOKEN not set")
 

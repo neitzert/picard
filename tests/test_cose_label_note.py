@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cose_label_note_adapter import CoseLabelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COSE_LABEL_TOKEN"),
+    reason="COSE_LABEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COSE_LABEL_TOKEN"), reason="COSE_LABEL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dataiku_note_adapter import DataikuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATAIKU_TOKEN"),
+    reason="DATAIKU_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DATAIKU_TOKEN"), reason="DATAIKU_TOKEN not set")

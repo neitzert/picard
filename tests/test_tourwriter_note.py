@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tourwriter_note_adapter import TourwriterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOURWRITER_TOKEN"),
+    reason="TOURWRITER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOURWRITER_TOKEN"), reason="TOURWRITER_TOKEN not set")

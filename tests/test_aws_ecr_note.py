@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_ecr_note_adapter import AwsEcrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ECR_TOKEN"),
+    reason="AWS_ECR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_ECR_TOKEN"), reason="AWS_ECR_TOKEN not set")
 

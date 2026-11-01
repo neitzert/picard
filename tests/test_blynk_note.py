@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.blynk_note_adapter import BlynkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLYNK_TOKEN"),
+    reason="BLYNK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLYNK_TOKEN"), reason="BLYNK_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.litify_note_adapter import LitifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LITIFY_TOKEN"),
+    reason="LITIFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LITIFY_TOKEN"), reason="LITIFY_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.access_note_adapter import AccessNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACCESS_TOKEN"),
+    reason="ACCESS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACCESS_TOKEN"), reason="ACCESS_TOKEN not set")

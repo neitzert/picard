@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.itsacheckmate_note_adapter import ItsacheckmateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ITSACHECKMATE_TOKEN"),
+    reason="ITSACHECKMATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ITSACHECKMATE_TOKEN"), reason="ITSACHECKMATE_TOKEN not set")

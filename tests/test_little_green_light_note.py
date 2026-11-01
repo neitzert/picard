@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.little_green_light_note_adapter import LittleGreenLightNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LITTLE_GREEN_LIGHT_TOKEN"),
+    reason="LITTLE_GREEN_LIGHT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LITTLE_GREEN_LIGHT_TOKEN"), reason="LITTLE_GREEN_LIGHT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.go_build_tag_note_adapter import GoBuildTagNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GO_BUILD_TAG_TOKEN"),
+    reason="GO_BUILD_TAG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GO_BUILD_TAG_TOKEN"), reason="GO_BUILD_TAG_TOKEN not set")
 

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.postgresql_schema_comment_adapter import PostgresqlSchemaCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POSTGRES_DSN"),
+    reason="POSTGRES_DSN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

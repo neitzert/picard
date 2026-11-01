@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bmp_note_adapter import BmpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BMP_TOKEN"),
+    reason="BMP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BMP_TOKEN"), reason="BMP_TOKEN not set")

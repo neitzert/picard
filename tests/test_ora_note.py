@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ora_note_adapter import OraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORA_TOKEN"),
+    reason="ORA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORA_TOKEN"), reason="ORA_TOKEN not set")

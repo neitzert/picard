@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.finalcad_note_adapter import FinalcadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FINALCAD_TOKEN"),
+    reason="FINALCAD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FINALCAD_TOKEN"), reason="FINALCAD_TOKEN not set")
 

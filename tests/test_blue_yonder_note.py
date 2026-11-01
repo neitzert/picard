@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.blue_yonder_note_adapter import BlueYonderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLUE_YONDER_TOKEN"),
+    reason="BLUE_YONDER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLUE_YONDER_TOKEN"), reason="BLUE_YONDER_TOKEN not set")

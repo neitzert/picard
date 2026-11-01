@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.parcelhub_note_adapter import ParcelhubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PARCELHUB_TOKEN"),
+    reason="PARCELHUB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PARCELHUB_TOKEN"), reason="PARCELHUB_TOKEN not set")
 

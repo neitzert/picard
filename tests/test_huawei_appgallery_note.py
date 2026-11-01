@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.huawei_appgallery_note_adapter import HuaweiAppgalleryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HUAWEI_APPGALLERY_TOKEN"),
+    reason="HUAWEI_APPGALLERY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HUAWEI_APPGALLERY_TOKEN"), reason="HUAWEI_APPGALLERY_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.personio_note_adapter import PersonioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PERSONIO_TOKEN"),
+    reason="PERSONIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PERSONIO_TOKEN"), reason="PERSONIO_TOKEN not set")
 

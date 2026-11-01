@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apteryx_note_adapter import ApteryxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APTERYX_TOKEN"),
+    reason="APTERYX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APTERYX_TOKEN"), reason="APTERYX_TOKEN not set")

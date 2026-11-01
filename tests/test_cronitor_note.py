@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cronitor_note_adapter import CronitorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CRONITOR_TOKEN"), reason="CRONITOR_TOKEN not set")
 

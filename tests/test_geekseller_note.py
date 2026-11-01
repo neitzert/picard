@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.geekseller_note_adapter import GeeksellerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GEEKSELLER_TOKEN"),
+    reason="GEEKSELLER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GEEKSELLER_TOKEN"), reason="GEEKSELLER_TOKEN not set")

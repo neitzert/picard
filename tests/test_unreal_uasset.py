@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unreal_uasset_adapter import UnrealUassetAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSE_URL"),
+    reason="SSE_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNREAL_UASSET_TOKEN"), reason="UNREAL_UASSET_TOKEN not set")

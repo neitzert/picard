@@ -14,7 +14,7 @@ def _enc(mid="m1"):
 class TestOpentelemetryResourceAdapter:
     async def test_profile(self, tmp_path):
         a = OpentelemetryResourceAdapter()
-        assert a.profile().name == "opentelemetry-resource"
+        assert a.profile().name == "otel-resource"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):

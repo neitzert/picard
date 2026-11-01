@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pscad_note_adapter import PscadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PSCAD_TOKEN"),
+    reason="PSCAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PSCAD_TOKEN"), reason="PSCAD_TOKEN not set")

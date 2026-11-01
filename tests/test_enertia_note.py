@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.enertia_note_adapter import EnertiaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENERTIA_TOKEN"),
+    reason="ENERTIA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENERTIA_TOKEN"), reason="ENERTIA_TOKEN not set")

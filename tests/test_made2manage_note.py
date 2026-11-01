@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.made2manage_note_adapter import Made2manageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MADE2MANAGE_TOKEN"),
+    reason="MADE2MANAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MADE2MANAGE_TOKEN"), reason="MADE2MANAGE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iheartjane_note_adapter import IheartjaneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IHEARTJANE_TOKEN"),
+    reason="IHEARTJANE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IHEARTJANE_TOKEN"), reason="IHEARTJANE_TOKEN not set")

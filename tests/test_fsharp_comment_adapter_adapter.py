@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.fsharp_comment_adapter_adapter import FsharpCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FSHARP_COMMENT_ADAPTER_API_TOKEN"),
+    reason="FSHARP_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

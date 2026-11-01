@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BACNET_HOST"),
+    reason="BACNET_HOST not set",
+)
+
 from picard.adapters.bacnet_adapter import BacnetAdapter
 
 

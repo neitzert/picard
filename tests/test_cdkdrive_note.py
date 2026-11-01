@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cdkdrive_note_adapter import CdkdriveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CDKDRIVE_TOKEN"),
+    reason="CDKDRIVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CDKDRIVE_TOKEN"), reason="CDKDRIVE_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rave_edc_note_adapter import RaveEdcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAVE_EDC_TOKEN"),
+    reason="RAVE_EDC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAVE_EDC_TOKEN"), reason="RAVE_EDC_TOKEN not set")

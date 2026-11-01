@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.particle_note_adapter import ParticleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PARTICLE_TOKEN"),
+    reason="PARTICLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PARTICLE_TOKEN"), reason="PARTICLE_TOKEN not set")

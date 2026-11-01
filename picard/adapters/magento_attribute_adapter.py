@@ -39,7 +39,7 @@ class MagentoAttributeAdapter(Adapter):
         sku = f"picard-{token}"
         manifest_id = ""
         try:
-            from picard.chunk import Chunk
+            from picard.chunker import Chunk
             manifest_id = Chunk.decode(encoded_chunk).manifest_id
         except Exception:
             pass

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.contract_express_note_adapter import ContractExpressNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTRACT_EXPRESS_TOKEN"),
+    reason="CONTRACT_EXPRESS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONTRACT_EXPRESS_TOKEN"), reason="CONTRACT_EXPRESS_TOKEN not set")

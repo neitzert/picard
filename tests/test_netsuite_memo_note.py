@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.netsuite_memo_note_adapter import NetsuiteMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETSUITE_MEMO_TOKEN"),
+    reason="NETSUITE_MEMO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NETSUITE_MEMO_TOKEN"), reason="NETSUITE_MEMO_TOKEN not set")
 

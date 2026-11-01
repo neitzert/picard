@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.weavedentalNote_adapter import WeavedentalnoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEAVEDENTALNOTE_TOKEN"),
+    reason="WEAVEDENTALNOTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEAVEDENTALNOTE_TOKEN"), reason="WEAVEDENTALNOTE_TOKEN not set")

@@ -1,18 +1,14 @@
-"""Tests for wave 5 comment-in-source and encoding adapters.
+"""Tests for wave 5 comment-in-source and encoding adapters."""
 
+from __future__ import annotations
 
 import os
+import pytest
+
 pytestmark = pytest.mark.skipif(
     not os.getenv("C_COMMENT_API_TOKEN"),
     reason="C_COMMENT_API_TOKEN not set",
 )
-
-All adapters use local file storage -- no credentials needed.
-"""
-
-from __future__ import annotations
-
-import pytest
 import tempfile
 from pathlib import Path
 

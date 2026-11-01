@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wpforms_note_adapter import WpformsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WPFORMS_TOKEN"),
+    reason="WPFORMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WPFORMS_TOKEN"), reason="WPFORMS_TOKEN not set")

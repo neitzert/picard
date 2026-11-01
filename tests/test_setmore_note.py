@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.setmore_note_adapter import SetmoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SETMORE_TOKEN"),
+    reason="SETMORE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SETMORE_TOKEN"), reason="SETMORE_TOKEN not set")

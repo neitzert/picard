@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.jobnimbus_note_adapter import JobnimbusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JOBNIMBUS_TOKEN"),
+    reason="JOBNIMBUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JOBNIMBUS_TOKEN"), reason="JOBNIMBUS_TOKEN not set")

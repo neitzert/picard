@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.laravel_docblock_adapter import LaravelDocblockAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LARAVEL_DOCBLOCK_TOKEN"),
+    reason="LARAVEL_DOCBLOCK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LARAVEL_DOCBLOCK_TOKEN"), reason="LARAVEL_DOCBLOCK_TOKEN not set")

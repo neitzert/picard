@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.romexis_note_adapter import RomexisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROMEXIS_TOKEN"),
+    reason="ROMEXIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ROMEXIS_TOKEN"), reason="ROMEXIS_TOKEN not set")

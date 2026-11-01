@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPCUA_ENDPOINT"),
+    reason="OPCUA_ENDPOINT not set",
+)
+
 from picard.adapters.opcua_adapter import OpcuaAdapter
 
 

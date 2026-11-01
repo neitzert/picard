@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.hubspot_note_field_adapter import HubspotNoteFieldAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HUBSPOT_FIELD_TOKEN"),
+    reason="HUBSPOT_FIELD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HUBSPOT_FIELD_TOKEN"), reason="HUBSPOT_FIELD_TOKEN not set")

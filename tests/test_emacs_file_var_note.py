@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.emacs_file_var_note_adapter import EmacsFileVarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMACS_FILE_VAR_TOKEN"),
+    reason="EMACS_FILE_VAR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EMACS_FILE_VAR_TOKEN"), reason="EMACS_FILE_VAR_TOKEN not set")
 

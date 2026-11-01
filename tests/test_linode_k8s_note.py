@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.linode_k8s_note_adapter import LinodeK8sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LINODE_K8S_TOKEN"), reason="LINODE_K8S_TOKEN not set")

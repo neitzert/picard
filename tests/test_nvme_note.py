@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nvme_note_adapter import NvmeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NVME_TOKEN"),
+    reason="NVME_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NVME_TOKEN"), reason="NVME_TOKEN not set")
 

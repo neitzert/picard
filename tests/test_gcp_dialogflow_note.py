@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_dialogflow_note_adapter import GcpDialogflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_DIALOGFLOW_TOKEN"),
+    reason="GCP_DIALOGFLOW_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_DIALOGFLOW_TOKEN"), reason="GCP_DIALOGFLOW_TOKEN not set")
 

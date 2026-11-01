@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.saltstack_comment_adapter import SaltstackCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALTSTACK_COMMENT_API_TOKEN"),
+    reason="SALTSTACK_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

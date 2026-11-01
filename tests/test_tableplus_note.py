@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tableplus_note_adapter import TableplusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TABLEPLUS_TOKEN"),
+    reason="TABLEPLUS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TABLEPLUS_TOKEN"), reason="TABLEPLUS_TOKEN not set")
 

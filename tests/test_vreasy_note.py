@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vreasy_note_adapter import VreasyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VREASY_TOKEN"),
+    reason="VREASY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VREASY_TOKEN"), reason="VREASY_TOKEN not set")
 

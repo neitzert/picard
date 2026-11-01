@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vultr_k8s_note_adapter import VultrK8sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VULTR_K8S_TOKEN"), reason="VULTR_K8S_TOKEN not set")

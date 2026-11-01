@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zipwhip_note_adapter import ZipwhipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZIPWHIP_TOKEN"),
+    reason="ZIPWHIP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZIPWHIP_TOKEN"), reason="ZIPWHIP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.swift_markup_adapter import SwiftMarkupAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SWIFT_MARKUP_TOKEN"),
+    reason="SWIFT_MARKUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SWIFT_MARKUP_TOKEN"), reason="SWIFT_MARKUP_TOKEN not set")

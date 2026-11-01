@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_security_command_note_adapter import GcpSecurityCommandNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_SECURITY_COMMAND_TOKEN"),
+    reason="GCP_SECURITY_COMMAND_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_SECURITY_COMMAND_TOKEN"), reason="GCP_SECURITY_COMMAND_TOKEN not set")
 

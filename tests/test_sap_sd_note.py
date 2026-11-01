@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sap_sd_note_adapter import SapSdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAP_SD_TOKEN"),
+    reason="SAP_SD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAP_SD_TOKEN"), reason="SAP_SD_TOKEN not set")
 

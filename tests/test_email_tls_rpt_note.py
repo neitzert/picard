@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_tls_rpt_note_adapter import EmailTlsRptNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_TLS_RPT_TOKEN"),
+    reason="EMAIL_TLS_RPT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_TLS_RPT_TOKEN"), reason="EMAIL_TLS_RPT_TOKEN not set")

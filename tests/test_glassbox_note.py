@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glassbox_note_adapter import GlassboxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLASSBOX_TOKEN"),
+    reason="GLASSBOX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GLASSBOX_TOKEN"), reason="GLASSBOX_TOKEN not set")
 

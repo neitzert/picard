@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lims365_note_adapter import Lims365NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIMS365_TOKEN"),
+    reason="LIMS365_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIMS365_TOKEN"), reason="LIMS365_TOKEN not set")
 

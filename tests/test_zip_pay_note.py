@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zip_pay_note_adapter import ZipPayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZIP_PAY_TOKEN"),
+    reason="ZIP_PAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ZIP_PAY_TOKEN"), reason="ZIP_PAY_TOKEN not set")
 

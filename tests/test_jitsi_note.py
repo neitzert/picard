@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jitsi_note_adapter import JitsiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JITSI_TOKEN"),
+    reason="JITSI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("JITSI_TOKEN"), reason="JITSI_TOKEN not set")
 

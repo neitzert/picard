@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.source_bsp_adapter import SourceBspAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOURCE_BSP_API_TOKEN"),
+    reason="SOURCE_BSP_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOURCE_BSP_API_TOKEN"), reason="SOURCE_BSP_API_TOKEN not set")

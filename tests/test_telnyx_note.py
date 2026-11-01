@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.telnyx_note_adapter import TelnyxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TELNYX_TOKEN"),
+    reason="TELNYX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TELNYX_TOKEN"), reason="TELNYX_TOKEN not set")

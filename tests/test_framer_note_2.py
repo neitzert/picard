@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.framer_note_2_adapter import FramerNote2Adapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRAMER_2_TOKEN"),
+    reason="FRAMER_2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FRAMER_2_TOKEN"), reason="FRAMER_2_TOKEN not set")

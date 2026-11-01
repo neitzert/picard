@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.dhcp_lease_adapter import DhcpLeaseAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DHCP_INTERFACE"),
+    reason="DHCP_INTERFACE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

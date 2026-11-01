@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rxworks_note_adapter import RxworksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RXWORKS_TOKEN"),
+    reason="RXWORKS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RXWORKS_TOKEN"), reason="RXWORKS_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.natero_note_adapter import NateroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NATERO_TOKEN"),
+    reason="NATERO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NATERO_TOKEN"), reason="NATERO_TOKEN not set")
 

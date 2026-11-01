@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.quarkxpress_note_adapter import QuarkxpressNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QUARKXPRESS_TOKEN"),
+    reason="QUARKXPRESS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("QUARKXPRESS_TOKEN"), reason="QUARKXPRESS_TOKEN not set")
 

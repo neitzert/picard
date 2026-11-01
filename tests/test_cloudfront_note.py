@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cloudfront_note_adapter import CloudfrontNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDFRONT_TOKEN"),
+    reason="CLOUDFRONT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOUDFRONT_TOKEN"), reason="CLOUDFRONT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.artnet_note_adapter import ArtnetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARTNET_TOKEN"),
+    reason="ARTNET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARTNET_TOKEN"), reason="ARTNET_TOKEN not set")

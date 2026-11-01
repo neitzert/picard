@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bugzilla_note_adapter import BugzillaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUGZILLA_TOKEN"),
+    reason="BUGZILLA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUGZILLA_TOKEN"), reason="BUGZILLA_TOKEN not set")
 

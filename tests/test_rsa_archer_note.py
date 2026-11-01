@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rsa_archer_note_adapter import RsaArcherNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RSA_ARCHER_TOKEN"),
+    reason="RSA_ARCHER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RSA_ARCHER_TOKEN"), reason="RSA_ARCHER_TOKEN not set")

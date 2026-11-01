@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azur_lane_note_adapter import AzurLaneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZUR_LANE_TOKEN"),
+    reason="AZUR_LANE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AZUR_LANE_TOKEN"), reason="AZUR_LANE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.yahoo_japan_note_adapter import YahooJapanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YAHOO_JAPAN_TOKEN"),
+    reason="YAHOO_JAPAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("YAHOO_JAPAN_TOKEN"), reason="YAHOO_JAPAN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.acuity_scheduling_note_adapter import AcuitySchedulingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACUITY_SCHEDULING_TOKEN"),
+    reason="ACUITY_SCHEDULING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACUITY_SCHEDULING_TOKEN"), reason="ACUITY_SCHEDULING_TOKEN not set")

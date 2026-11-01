@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.athens_note_adapter import AthensNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATHENS_TOKEN"),
+    reason="ATHENS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ATHENS_TOKEN"), reason="ATHENS_TOKEN not set")

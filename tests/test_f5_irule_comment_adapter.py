@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.f5_irule_comment_adapter import F5IruleCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("F5_IRULE_COMMENT_API_TOKEN"),
+    reason="F5_IRULE_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

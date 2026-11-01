@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xpm_note_adapter import XpmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XPM_TOKEN"),
+    reason="XPM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XPM_TOKEN"), reason="XPM_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.field_nation_note_adapter import FieldNationNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELD_NATION_TOKEN"),
+    reason="FIELD_NATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELD_NATION_TOKEN"), reason="FIELD_NATION_TOKEN not set")

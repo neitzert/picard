@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cropx_note_adapter import CropxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CROPX_TOKEN"),
+    reason="CROPX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CROPX_TOKEN"), reason="CROPX_TOKEN not set")
 

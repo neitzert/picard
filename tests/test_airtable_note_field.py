@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airtable_note_field_adapter import AirtableNoteFieldAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRTABLE_FIELD_TOKEN"),
+    reason="AIRTABLE_FIELD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AIRTABLE_FIELD_TOKEN"), reason="AIRTABLE_FIELD_TOKEN not set")

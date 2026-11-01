@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dns_afsdb_note_adapter import DnsAfsdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DNS_AFSDB_TOKEN"), reason="DNS_AFSDB_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.la_poste_note_adapter import LaPosteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LA_POSTE_TOKEN"),
+    reason="LA_POSTE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LA_POSTE_TOKEN"), reason="LA_POSTE_TOKEN not set")
 

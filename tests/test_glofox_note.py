@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.glofox_note_adapter import GlofoxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLOFOX_TOKEN"),
+    reason="GLOFOX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GLOFOX_TOKEN"), reason="GLOFOX_TOKEN not set")

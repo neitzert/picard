@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cumulus_note_adapter import CumulusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CUMULUS_TOKEN"),
+    reason="CUMULUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CUMULUS_TOKEN"), reason="CUMULUS_TOKEN not set")

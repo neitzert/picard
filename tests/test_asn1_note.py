@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asn1_note_adapter import Asn1NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASN1_TOKEN"),
+    reason="ASN1_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASN1_TOKEN"), reason="ASN1_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scylladb_note_adapter import ScylladbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCYLLA_HOST"),
+    reason="SCYLLA_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCYLLADB_TOKEN"), reason="SCYLLADB_TOKEN not set")

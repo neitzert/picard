@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nookal_note_adapter import NookalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOOKAL_TOKEN"),
+    reason="NOOKAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOOKAL_TOKEN"), reason="NOOKAL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bluetooth_gatt_note_adapter import BluetoothGattNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLE_DEVICE_ADDR"),
+    reason="BLE_DEVICE_ADDR not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLUETOOTH_GATT_TOKEN"), reason="BLUETOOTH_GATT_TOKEN not set")

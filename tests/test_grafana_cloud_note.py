@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.grafana_cloud_note_adapter import GrafanaCloudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAFANA_CLOUD_TOKEN"),
+    reason="GRAFANA_CLOUD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GRAFANA_CLOUD_TOKEN"), reason="GRAFANA_CLOUD_TOKEN not set")

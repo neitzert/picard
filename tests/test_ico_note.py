@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ico_note_adapter import IcoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ICO_TOKEN"),
+    reason="ICO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ICO_TOKEN"), reason="ICO_TOKEN not set")

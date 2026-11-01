@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.khan_academy_note_adapter import KhanAcademyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KHAN_ACADEMY_TOKEN"),
+    reason="KHAN_ACADEMY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KHAN_ACADEMY_TOKEN"), reason="KHAN_ACADEMY_TOKEN not set")
 

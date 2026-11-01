@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.rethink_crm_note_adapter import RethinkCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RETHINK_CRM_TOKEN"),
+    reason="RETHINK_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RETHINK_CRM_TOKEN"), reason="RETHINK_CRM_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_header_xmailer_adapter import EmailHeaderXmailerAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_HEADER_XMAILER_TOKEN"),
+    reason="EMAIL_HEADER_XMAILER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_HEADER_XMAILER_TOKEN"), reason="EMAIL_HEADER_XMAILER_TOKEN not set")

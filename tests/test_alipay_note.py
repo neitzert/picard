@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.alipay_note_adapter import AlipayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALIPAY_TOKEN"),
+    reason="ALIPAY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALIPAY_TOKEN"), reason="ALIPAY_TOKEN not set")

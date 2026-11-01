@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dagster_note_adapter import DagsterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DAGSTER_TOKEN"),
+    reason="DAGSTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DAGSTER_TOKEN"), reason="DAGSTER_TOKEN not set")

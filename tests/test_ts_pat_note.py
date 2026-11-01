@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ts_pat_note_adapter import TsPatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TS_PAT_TOKEN"),
+    reason="TS_PAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TS_PAT_TOKEN"), reason="TS_PAT_TOKEN not set")

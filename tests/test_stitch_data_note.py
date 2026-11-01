@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stitch_data_note_adapter import StitchDataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STITCH_DATA_TOKEN"),
+    reason="STITCH_DATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STITCH_DATA_TOKEN"), reason="STITCH_DATA_TOKEN not set")

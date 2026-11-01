@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.qnx_comment_adapter_adapter import QnxCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QNX_COMMENT_ADAPTER_API_TOKEN"),
+    reason="QNX_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

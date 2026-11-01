@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vetter_note_adapter import VetterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VETTER_TOKEN"),
+    reason="VETTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VETTER_TOKEN"), reason="VETTER_TOKEN not set")

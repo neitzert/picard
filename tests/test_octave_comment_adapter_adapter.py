@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.octave_comment_adapter_adapter import OctaveCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OCTAVE_COMMENT_ADAPTER_API_TOKEN"),
+    reason="OCTAVE_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

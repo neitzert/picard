@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cloudspot_note_adapter import CloudspotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDSPOT_TOKEN"),
+    reason="CLOUDSPOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOUDSPOT_TOKEN"), reason="CLOUDSPOT_TOKEN not set")

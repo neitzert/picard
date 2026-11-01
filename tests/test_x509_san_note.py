@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.x509_san_note_adapter import X509SanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("X509_SAN_TOKEN"),
+    reason="X509_SAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("X509_SAN_TOKEN"), reason="X509_SAN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.studio_ninja_note_adapter import StudioNinjaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STUDIO_NINJA_TOKEN"),
+    reason="STUDIO_NINJA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STUDIO_NINJA_TOKEN"), reason="STUDIO_NINJA_TOKEN not set")

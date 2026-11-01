@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.climate_corp_note_adapter import ClimateCorpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLIMATE_CORP_TOKEN"),
+    reason="CLIMATE_CORP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLIMATE_CORP_TOKEN"), reason="CLIMATE_CORP_TOKEN not set")

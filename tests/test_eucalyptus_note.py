@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eucalyptus_note_adapter import EucalyptusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EUCALYPTUS_TOKEN"),
+    reason="EUCALYPTUS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EUCALYPTUS_TOKEN"), reason="EUCALYPTUS_TOKEN not set")
 

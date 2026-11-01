@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.noco_note_adapter import NocoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOCO_TOKEN"),
+    reason="NOCO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOCO_TOKEN"), reason="NOCO_TOKEN not set")

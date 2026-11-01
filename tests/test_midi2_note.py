@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.midi2_note_adapter import Midi2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MIDI2_TOKEN"),
+    reason="MIDI2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MIDI2_TOKEN"), reason="MIDI2_TOKEN not set")

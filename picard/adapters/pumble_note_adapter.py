@@ -1,66 +1,97 @@
-import os
+from __future__ import annotations
+
 import base64
-import uuid
 import json
+import os
+import uuid
+from typing import Sequence
+
+import aiohttp
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _ADAPTER_NAME = "pumble-note"
+_BASE = "https://api.pumble.com/v1"
+_TOKEN_ENV = "PUMBLE_TOKEN"
 
 
 @register_adapter
 class PumbleNoteAdapter(Adapter):
-    """Pumble message body"""
+    """Stores chunks as Pumble message body text."""
 
-    def __init__(self, **kwargs):
-        self._store = {}
+    def __init__(self, api_token: str = "", **kwargs) -> None:
+        self._token = api_token or os.getenv(_TOKEN_ENV, "")
 
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json"}
 
-    def write_chunk(self, data: str) -> StoredChunkRef:
-        token = uuid.uuid4().hex
-        encoded = base64.urlsafe_b64encode(data.encode()).decode()
-        self._store[token] = encoded
-        pass  # data stored in-process dict
-        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"token": token}))
+    async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
+        chunk_id = uuid.uuid4().hex
+        async with aiohttp.ClientSession() as s:
+            async with s.post(
+                f"{_BASE}/messages",
+                headers=self._headers(),
+                json={"text": encoded_chunk, "id": chunk_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        msg_id = data.get("id") or chunk_id
+        return StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"id": msg_id}))
 
-    def read_chunk(self, ref: StoredChunkRef) -> str:
+    async def read_chunk(self, ref: StoredChunkRef) -> str:
         loc = json.loads(ref.location)
-        token = loc["token"]
-        encoded = self._store.get(token, "")
-        pass  # data retrieved from in-process dict
-        return base64.urlsafe_b64decode(encoded.encode()).decode()
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/messages/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return data.get("text", "")
 
-    def delete_chunk(self, ref: StoredChunkRef) -> bool:
+    async def delete_chunk(self, ref: StoredChunkRef) -> bool:
         loc = json.loads(ref.location)
-        token = loc["token"]
-        return self._store.pop(token, None) is not None
+        async with aiohttp.ClientSession() as s:
+            async with s.delete(
+                f"{_BASE}/messages/{loc['id']}",
+                headers=self._headers(),
+            ) as r:
+                return r.status in (200, 204)
 
-    def list_chunks(self, manifest_id: str):
-        from picard.chunk import Chunk
-        result = []
-        for token, encoded in list(self._store.items()):
-            try:
-                chunk = Chunk.decode(base64.urlsafe_b64decode(encoded.encode()).decode())
-                if chunk.manifest_id == manifest_id:
-                    result.append(StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"token": token})))
-            except Exception:
-                pass
-        return result
+    async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
+        async with aiohttp.ClientSession() as s:
+            async with s.get(
+                f"{_BASE}/messages",
+                headers=self._headers(),
+                params={"q": manifest_id},
+            ) as r:
+                r.raise_for_status()
+                data = await r.json()
+        return [
+            StoredChunkRef(adapter_name=_ADAPTER_NAME, location=json.dumps({"id": m["id"]}))
+            for m in data.get("messages", [])
+            if manifest_id in m.get("text", "")
+        ]
 
-    def health_check(self) -> bool:
-        return True
+    async def health_check(self) -> bool:
+        try:
+            async with aiohttp.ClientSession() as s:
+                async with s.get(f"{_BASE}/me", headers=self._headers()) as r:
+                    return r.status == 200
+        except Exception:
+            return False
 
-    def close(self):
-        self._store.clear()
+    async def close(self) -> None:
+        pass
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
             name=_ADAPTER_NAME,
             max_chunk_bytes=65536,
-            persistent=False,
+            persistent=True,
             ordered=False,
             ttl_seconds=None,
-            rate_limit_per_min=None,
-            tags=['saas', 'pumble', 'messaging'],
+            rate_limit_per_min=60,
+            tags=["saas", "pumble", "messaging"],
         )

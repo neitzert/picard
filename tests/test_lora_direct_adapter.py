@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.lora_direct import LoRaDirectAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERIAL_PORT"),
+    reason="SERIAL_PORT not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

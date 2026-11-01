@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.webex_message_note_adapter import WebexMessageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBEX_MESSAGE_TOKEN"),
+    reason="WEBEX_MESSAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEBEX_MESSAGE_TOKEN"), reason="WEBEX_MESSAGE_TOKEN not set")

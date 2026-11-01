@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.silk_note_adapter import SilkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SILK_TOKEN"),
+    reason="SILK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SILK_TOKEN"), reason="SILK_TOKEN not set")

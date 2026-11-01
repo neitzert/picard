@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.diawi_note_adapter import DiawiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIAWI_TOKEN"),
+    reason="DIAWI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DIAWI_TOKEN"), reason="DIAWI_TOKEN not set")
 

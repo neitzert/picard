@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bitbucket_snippet_note_adapter import BitbucketSnippetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPP_PRINTER"),
+    reason="IPP_PRINTER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BITBUCKET_SNIPPET_TOKEN"), reason="BITBUCKET_SNIPPET_TOKEN not set")

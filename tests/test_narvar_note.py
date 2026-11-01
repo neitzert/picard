@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.narvar_note_adapter import NarvarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NARVAR_TOKEN"),
+    reason="NARVAR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NARVAR_TOKEN"), reason="NARVAR_TOKEN not set")
 

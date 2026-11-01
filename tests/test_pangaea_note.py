@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pangaea_note_adapter import PangaeaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PANGAEA_TOKEN"),
+    reason="PANGAEA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PANGAEA_TOKEN"), reason="PANGAEA_TOKEN not set")

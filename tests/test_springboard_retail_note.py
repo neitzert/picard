@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.springboard_retail_note_adapter import SpringboardRetailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPRINGBOARD_RETAIL_TOKEN"),
+    reason="SPRINGBOARD_RETAIL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPRINGBOARD_RETAIL_TOKEN"), reason="SPRINGBOARD_RETAIL_TOKEN not set")
 

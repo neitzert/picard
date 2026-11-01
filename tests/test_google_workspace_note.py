@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.google_workspace_note_adapter import GoogleWorkspaceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GOOGLE_WORKSPACE_TOKEN"),
+    reason="GOOGLE_WORKSPACE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GOOGLE_WORKSPACE_TOKEN"), reason="GOOGLE_WORKSPACE_TOKEN not set")
 

@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQLITE_REMOTE_URL"),
+    reason="SQLITE_REMOTE_URL not set",
+)
+
 from picard.adapters.sqlite_remote import SqliteRemoteAdapter
 
 

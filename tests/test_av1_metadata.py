@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.av1_metadata_adapter import Av1MetadataAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AV1_METADATA_API_TOKEN"),
+    reason="AV1_METADATA_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AV1_METADATA_API_TOKEN"), reason="AV1_METADATA_API_TOKEN not set")

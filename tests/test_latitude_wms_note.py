@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.latitude_wms_note_adapter import LatitudeWmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LATITUDE_WMS_TOKEN"),
+    reason="LATITUDE_WMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LATITUDE_WMS_TOKEN"), reason="LATITUDE_WMS_TOKEN not set")

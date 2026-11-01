@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oss_vet_note_adapter import OssVetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OSS_VET_TOKEN"),
+    reason="OSS_VET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OSS_VET_TOKEN"), reason="OSS_VET_TOKEN not set")

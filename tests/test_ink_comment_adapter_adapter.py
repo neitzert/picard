@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.ink_comment_adapter_adapter import InkCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INK_COMMENT_ADAPTER_API_TOKEN"),
+    reason="INK_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

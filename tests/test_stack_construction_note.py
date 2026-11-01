@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stack_construction_note_adapter import StackConstructionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STACK_CONSTRUCTION_TOKEN"),
+    reason="STACK_CONSTRUCTION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STACK_CONSTRUCTION_TOKEN"), reason="STACK_CONSTRUCTION_TOKEN not set")

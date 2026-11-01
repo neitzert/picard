@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.consul_config_comment_adapter_adapter import ConsulConfigCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONSUL_HTTP_ADDR"),
+    reason="CONSUL_HTTP_ADDR not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

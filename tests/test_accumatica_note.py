@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.accumatica_note_adapter import AccumaticaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACCUMATICA_TOKEN"),
+    reason="ACCUMATICA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACCUMATICA_TOKEN"), reason="ACCUMATICA_TOKEN not set")

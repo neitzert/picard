@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airbnb_channel_note_adapter import AirbnbChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRBNB_CHANNEL_TOKEN"),
+    reason="AIRBNB_CHANNEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AIRBNB_CHANNEL_TOKEN"), reason="AIRBNB_CHANNEL_TOKEN not set")

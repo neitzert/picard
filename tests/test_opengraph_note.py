@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opengraph_note_adapter import OpengraphNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENGRAPH_TOKEN"),
+    reason="OPENGRAPH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENGRAPH_TOKEN"), reason="OPENGRAPH_TOKEN not set")

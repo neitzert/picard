@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jsonschema_note_adapter import JsonschemaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JSONSCHEMA_TOKEN"),
+    reason="JSONSCHEMA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("JSONSCHEMA_TOKEN"), reason="JSONSCHEMA_TOKEN not set")
 

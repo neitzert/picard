@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_scheduler_note_adapter import GcpSchedulerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_SCHEDULER_TOKEN"),
+    reason="GCP_SCHEDULER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_SCHEDULER_TOKEN"), reason="GCP_SCHEDULER_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agilysys_note_adapter import AgilysysNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGILYSYS_TOKEN"),
+    reason="AGILYSYS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGILYSYS_TOKEN"), reason="AGILYSYS_TOKEN not set")

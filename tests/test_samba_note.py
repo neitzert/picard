@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.samba_note_adapter import SambaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAMBA_HOST"),
+    reason="SAMBA_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAMBA_TOKEN"), reason="SAMBA_TOKEN not set")
 

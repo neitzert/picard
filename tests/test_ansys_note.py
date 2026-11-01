@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ansys_note_adapter import AnsysNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANSYS_TOKEN"),
+    reason="ANSYS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ANSYS_TOKEN"), reason="ANSYS_TOKEN not set")
 

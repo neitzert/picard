@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stampli_note_adapter import StampliNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STAMPLI_TOKEN"),
+    reason="STAMPLI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STAMPLI_TOKEN"), reason="STAMPLI_TOKEN not set")
 

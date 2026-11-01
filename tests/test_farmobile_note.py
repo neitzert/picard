@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.farmobile_note_adapter import FarmobileNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FARMOBILE_TOKEN"),
+    reason="FARMOBILE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FARMOBILE_TOKEN"), reason="FARMOBILE_TOKEN not set")

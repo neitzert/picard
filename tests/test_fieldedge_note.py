@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fieldedge_note_adapter import FieldedgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELDEDGE_TOKEN"),
+    reason="FIELDEDGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELDEDGE_TOKEN"), reason="FIELDEDGE_TOKEN not set")

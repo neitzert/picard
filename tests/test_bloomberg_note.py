@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bloomberg_note_adapter import BloombergNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLOOMBERG_TOKEN"),
+    reason="BLOOMBERG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BLOOMBERG_TOKEN"), reason="BLOOMBERG_TOKEN not set")
 

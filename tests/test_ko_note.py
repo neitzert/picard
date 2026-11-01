@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ko_note_adapter import KoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KO_TOKEN"),
+    reason="KO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KO_TOKEN"), reason="KO_TOKEN not set")

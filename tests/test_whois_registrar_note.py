@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.whois_registrar_note_adapter import WhoisRegistrarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WHOIS_SERVER"),
+    reason="WHOIS_SERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WHOIS_REGISTRAR_TOKEN"), reason="WHOIS_REGISTRAR_TOKEN not set")

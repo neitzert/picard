@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mollie_note_adapter import MollieNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MOLLIE_TOKEN"),
+    reason="MOLLIE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MOLLIE_TOKEN"), reason="MOLLIE_TOKEN not set")
 

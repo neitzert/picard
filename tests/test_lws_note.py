@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lws_note_adapter import LwsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LWS_TOKEN"),
+    reason="LWS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LWS_TOKEN"), reason="LWS_TOKEN not set")

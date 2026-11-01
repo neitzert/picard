@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.domino_note_adapter import DominoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOMINO_TOKEN"),
+    reason="DOMINO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOMINO_TOKEN"), reason="DOMINO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.e57_note_adapter import E57NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("E57_TOKEN"),
+    reason="E57_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("E57_TOKEN"), reason="E57_TOKEN not set")

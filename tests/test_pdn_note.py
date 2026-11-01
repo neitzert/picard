@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pdn_note_adapter import PdnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PDN_TOKEN"),
+    reason="PDN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PDN_TOKEN"), reason="PDN_TOKEN not set")

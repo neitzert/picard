@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_vertex_pipelines_note_adapter import GcpVertexPipelinesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_VERTEX_PIPELINES_TOKEN"),
+    reason="GCP_VERTEX_PIPELINES_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_VERTEX_PIPELINES_TOKEN"), reason="GCP_VERTEX_PIPELINES_TOKEN not set")
 

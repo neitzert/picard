@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nopcommerce_note_adapter import NopcommerceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOPCOMMERCE_TOKEN"),
+    reason="NOPCOMMERCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOPCOMMERCE_TOKEN"), reason="NOPCOMMERCE_TOKEN not set")

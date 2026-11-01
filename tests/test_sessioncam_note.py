@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sessioncam_note_adapter import SessioncamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SESSIONCAM_TOKEN"),
+    reason="SESSIONCAM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SESSIONCAM_TOKEN"), reason="SESSIONCAM_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcs_bucket_label_adapter import GcsBucketLabelAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCS_BUCKET_LABEL_TOKEN"),
+    reason="GCS_BUCKET_LABEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GCS_BUCKET_LABEL_TOKEN"), reason="GCS_BUCKET_LABEL_TOKEN not set")

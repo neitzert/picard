@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dynamics_gp_note_adapter import DynamicsGpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DYNAMICS_GP_TOKEN"),
+    reason="DYNAMICS_GP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DYNAMICS_GP_TOKEN"), reason="DYNAMICS_GP_TOKEN not set")
 

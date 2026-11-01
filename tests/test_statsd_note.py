@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.statsd_note_adapter import StatsdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STATSD_TOKEN"),
+    reason="STATSD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STATSD_TOKEN"), reason="STATSD_TOKEN not set")

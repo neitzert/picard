@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.biorender_note_adapter import BiorenderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIORENDER_TOKEN"),
+    reason="BIORENDER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BIORENDER_TOKEN"), reason="BIORENDER_TOKEN not set")

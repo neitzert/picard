@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.x_cart_note_adapter import XCartNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("X_CART_TOKEN"),
+    reason="X_CART_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("X_CART_TOKEN"), reason="X_CART_TOKEN not set")

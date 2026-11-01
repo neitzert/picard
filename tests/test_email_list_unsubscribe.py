@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_list_unsubscribe_adapter import EmailListUnsubscribeAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_LIST_UNSUBSCRIBE_TOKEN"),
+    reason="EMAIL_LIST_UNSUBSCRIBE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_LIST_UNSUBSCRIBE_TOKEN"), reason="EMAIL_LIST_UNSUBSCRIBE_TOKEN not set")

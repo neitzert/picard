@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qad_erp_note_adapter import QadErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QAD_ERP_TOKEN"),
+    reason="QAD_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QAD_ERP_TOKEN"), reason="QAD_ERP_TOKEN not set")

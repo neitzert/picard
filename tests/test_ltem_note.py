@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ltem_note_adapter import LtemNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LTEM_TOKEN"),
+    reason="LTEM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LTEM_TOKEN"), reason="LTEM_TOKEN not set")

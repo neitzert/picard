@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pulsar_property_note_adapter import PulsarPropertyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PULSAR_PROPERTY_TOKEN"),
+    reason="PULSAR_PROPERTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PULSAR_PROPERTY_TOKEN"), reason="PULSAR_PROPERTY_TOKEN not set")
 

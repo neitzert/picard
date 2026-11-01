@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pg_dump_note_adapter import PgDumpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PG_DUMP_TOKEN"),
+    reason="PG_DUMP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PG_DUMP_TOKEN"), reason="PG_DUMP_TOKEN not set")

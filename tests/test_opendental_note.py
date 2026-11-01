@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opendental_note_adapter import OpendentalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENDENTAL_TOKEN"),
+    reason="OPENDENTAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENDENTAL_TOKEN"), reason="OPENDENTAL_TOKEN not set")

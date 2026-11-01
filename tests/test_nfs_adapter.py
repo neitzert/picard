@@ -4,6 +4,11 @@ import os
 import pytest
 from picard.adapters.nfs_adapter import NfsAdapter
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

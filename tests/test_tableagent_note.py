@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tableagent_note_adapter import TableagentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TABLEAGENT_TOKEN"),
+    reason="TABLEAGENT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TABLEAGENT_TOKEN"), reason="TABLEAGENT_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sentinelone_note_adapter import SentineloneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SENTINELONE_TOKEN"),
+    reason="SENTINELONE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SENTINELONE_TOKEN"), reason="SENTINELONE_TOKEN not set")

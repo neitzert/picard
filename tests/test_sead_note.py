@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sead_note_adapter import SeadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEAD_TOKEN"),
+    reason="SEAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SEAD_TOKEN"), reason="SEAD_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fastly_vcl_note_adapter import FastlyVclNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FASTLY_VCL_TOKEN"),
+    reason="FASTLY_VCL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FASTLY_VCL_TOKEN"), reason="FASTLY_VCL_TOKEN not set")

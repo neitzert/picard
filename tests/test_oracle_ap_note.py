@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_ap_note_adapter import OracleApNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_AP_TOKEN"),
+    reason="ORACLE_AP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ORACLE_AP_TOKEN"), reason="ORACLE_AP_TOKEN not set")
 

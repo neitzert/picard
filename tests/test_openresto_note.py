@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openresto_note_adapter import OpenrestoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENRESTO_TOKEN"),
+    reason="OPENRESTO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENRESTO_TOKEN"), reason="OPENRESTO_TOKEN not set")
 

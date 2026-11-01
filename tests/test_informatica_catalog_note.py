@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.informatica_catalog_note_adapter import InformaticaCatalogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INFORMATICA_CATALOG_TOKEN"),
+    reason="INFORMATICA_CATALOG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INFORMATICA_CATALOG_TOKEN"), reason="INFORMATICA_CATALOG_TOKEN not set")
 

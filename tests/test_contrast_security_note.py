@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.contrast_security_note_adapter import ContrastSecurityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTRAST_SECURITY_TOKEN"),
+    reason="CONTRAST_SECURITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONTRAST_SECURITY_TOKEN"), reason="CONTRAST_SECURITY_TOKEN not set")

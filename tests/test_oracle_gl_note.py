@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_gl_note_adapter import OracleGlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_GL_TOKEN"),
+    reason="ORACLE_GL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ORACLE_GL_TOKEN"), reason="ORACLE_GL_TOKEN not set")
 

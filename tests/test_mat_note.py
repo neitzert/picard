@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mat_note_adapter import MatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAT_TOKEN"),
+    reason="MAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAT_TOKEN"), reason="MAT_TOKEN not set")

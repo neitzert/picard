@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.argo_workflows_note_adapter import ArgoWorkflowsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARGO_WORKFLOWS_TOKEN"),
+    reason="ARGO_WORKFLOWS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARGO_WORKFLOWS_TOKEN"), reason="ARGO_WORKFLOWS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sevensh_note_adapter import SevenshNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEVENSH_TOKEN"),
+    reason="SEVENSH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SEVENSH_TOKEN"), reason="SEVENSH_TOKEN not set")
 

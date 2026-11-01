@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exchange_note_adapter import ExchangeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXCHANGE_TOKEN"),
+    reason="EXCHANGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXCHANGE_TOKEN"), reason="EXCHANGE_TOKEN not set")

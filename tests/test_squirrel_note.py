@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.squirrel_note_adapter import SquirrelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQUIRREL_TOKEN"),
+    reason="SQUIRREL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SQUIRREL_TOKEN"), reason="SQUIRREL_TOKEN not set")

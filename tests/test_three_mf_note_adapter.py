@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.three_mf_note_adapter import ThreeMfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THREE_MF_TOKEN"),
+    reason="THREE_MF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THREE_MF_TOKEN"), reason="THREE_MF_TOKEN not set")

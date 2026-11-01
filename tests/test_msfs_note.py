@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.msfs_note_adapter import MsfsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MSFS_TOKEN"),
+    reason="MSFS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MSFS_TOKEN"), reason="MSFS_TOKEN not set")
 

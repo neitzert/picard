@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dub_description_adapter import DubDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DUB_TOKEN"),
+    reason="DUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DUB_TOKEN"), reason="DUB_TOKEN not set")

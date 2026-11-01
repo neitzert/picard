@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.cobol_comment_adapter_adapter import CobolCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COBOL_COMMENT_ADAPTER_API_TOKEN"),
+    reason="COBOL_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

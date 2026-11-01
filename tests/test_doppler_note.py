@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.doppler_note_adapter import DopplerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOPPLER_TOKEN"),
+    reason="DOPPLER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOPPLER_TOKEN"), reason="DOPPLER_TOKEN not set")

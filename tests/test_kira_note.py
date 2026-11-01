@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kira_note_adapter import KiraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KIRA_TOKEN"),
+    reason="KIRA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KIRA_TOKEN"), reason="KIRA_TOKEN not set")

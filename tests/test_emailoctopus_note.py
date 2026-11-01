@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.emailoctopus_note_adapter import EmailoctopusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAILOCTOPUS_NOTE_API_TOKEN"),
+    reason="EMAILOCTOPUS_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAILOCTOPUS_NOTE_API_TOKEN"), reason="EMAILOCTOPUS_NOTE_API_TOKEN not set")

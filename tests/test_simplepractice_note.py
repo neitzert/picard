@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.simplepractice_note_adapter import SimplepracticeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIMPLEPRACTICE_TOKEN"),
+    reason="SIMPLEPRACTICE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIMPLEPRACTICE_TOKEN"), reason="SIMPLEPRACTICE_TOKEN not set")

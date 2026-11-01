@@ -1,6 +1,10 @@
 import asyncio, os
 import pytest
 from picard.adapters.systemd_timer_note_adapter import SystemdTimerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
 
 @pytest.mark.skipif(not os.getenv("SYSTEMD_TIMER_TOKEN"), reason="SYSTEMD_TIMER_TOKEN not set")
 

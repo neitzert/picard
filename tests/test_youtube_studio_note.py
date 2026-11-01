@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.youtube_studio_note_adapter import YoutubeStudioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YOUTUBE_STUDIO_TOKEN"),
+    reason="YOUTUBE_STUDIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("YOUTUBE_STUDIO_TOKEN"), reason="YOUTUBE_STUDIO_TOKEN not set")
 

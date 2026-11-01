@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.dealertrack_note_adapter import DealertrackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEALERTRACK_TOKEN"),
+    reason="DEALERTRACK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEALERTRACK_TOKEN"), reason="DEALERTRACK_TOKEN not set")

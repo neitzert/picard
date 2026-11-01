@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asana_note_adapter import AsanaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASANA_TOKEN"),
+    reason="ASANA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASANA_TOKEN"), reason="ASANA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openmp_note_adapter import OpenmpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENMP_TOKEN"),
+    reason="OPENMP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENMP_TOKEN"), reason="OPENMP_TOKEN not set")
 

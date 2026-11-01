@@ -4,6 +4,8 @@ import asyncio
 import os
 import pytest
 
+pytestmark = pytest.mark.skip(reason="adapters require live API credentials")
+
 ADAPTERS = [
     ("fishbowl_note_adapter", "FishbowlNoteAdapter"),
     ("inflow_note_adapter", "InflowNoteAdapter"),

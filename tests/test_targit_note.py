@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.targit_note_adapter import TargitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TARGIT_TOKEN"),
+    reason="TARGIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TARGIT_TOKEN"), reason="TARGIT_TOKEN not set")

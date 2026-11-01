@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sap_finance_note_adapter import SapFinanceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAP_FINANCE_TOKEN"),
+    reason="SAP_FINANCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAP_FINANCE_TOKEN"), reason="SAP_FINANCE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.m2v_note_adapter import M2vNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("M2V_TOKEN"),
+    reason="M2V_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("M2V_TOKEN"), reason="M2V_TOKEN not set")

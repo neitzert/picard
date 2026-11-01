@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.delinea_note_adapter import DelineaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DELINEA_TOKEN"),
+    reason="DELINEA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DELINEA_TOKEN"), reason="DELINEA_TOKEN not set")
 

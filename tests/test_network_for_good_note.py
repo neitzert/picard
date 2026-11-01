@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.network_for_good_note_adapter import NetworkForGoodNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETWORK_FOR_GOOD_TOKEN"),
+    reason="NETWORK_FOR_GOOD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NETWORK_FOR_GOOD_TOKEN"), reason="NETWORK_FOR_GOOD_TOKEN not set")

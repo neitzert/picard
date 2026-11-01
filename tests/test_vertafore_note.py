@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vertafore_note_adapter import VertaforeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERTAFORE_TOKEN"),
+    reason="VERTAFORE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERTAFORE_TOKEN"), reason="VERTAFORE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salsa_crm_note_adapter import SalsaCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALSA_CRM_TOKEN"),
+    reason="SALSA_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALSA_CRM_TOKEN"), reason="SALSA_CRM_TOKEN not set")

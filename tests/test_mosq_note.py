@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mosq_note_adapter import MosqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MOSQ_TOKEN"),
+    reason="MOSQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MOSQ_TOKEN"), reason="MOSQ_TOKEN not set")

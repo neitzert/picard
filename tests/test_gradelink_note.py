@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.gradelink_note_adapter import GradelinkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRADELINK_TOKEN"),
+    reason="GRADELINK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GRADELINK_TOKEN"), reason="GRADELINK_TOKEN not set")

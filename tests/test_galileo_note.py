@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.galileo_note_adapter import GalileoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GALILEO_TOKEN"),
+    reason="GALILEO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GALILEO_TOKEN"), reason="GALILEO_TOKEN not set")

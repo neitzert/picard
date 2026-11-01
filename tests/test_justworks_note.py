@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.justworks_note_adapter import JustworksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JUSTWORKS_TOKEN"),
+    reason="JUSTWORKS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JUSTWORKS_TOKEN"), reason="JUSTWORKS_TOKEN not set")

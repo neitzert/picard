@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.demio_note_adapter import DemioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEMIO_TOKEN"),
+    reason="DEMIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DEMIO_TOKEN"), reason="DEMIO_TOKEN not set")
 

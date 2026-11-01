@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.litecoin_memo_note_adapter import LitecoinMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LITECOIN_MEMO_TOKEN"),
+    reason="LITECOIN_MEMO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LITECOIN_MEMO_TOKEN"), reason="LITECOIN_MEMO_TOKEN not set")

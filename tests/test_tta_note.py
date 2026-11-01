@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tta_note_adapter import TtaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TTA_TOKEN"),
+    reason="TTA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TTA_TOKEN"), reason="TTA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nix_description_adapter import NixDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NIX_TOKEN"),
+    reason="NIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NIX_TOKEN"), reason="NIX_TOKEN not set")

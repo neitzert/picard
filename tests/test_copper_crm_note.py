@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.copper_crm_note_adapter import CopperCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COPPER_CRM_TOKEN"),
+    reason="COPPER_CRM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("COPPER_CRM_TOKEN"), reason="COPPER_CRM_TOKEN not set")
 

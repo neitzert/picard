@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vk_note_adapter import VkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VK_TOKEN"),
+    reason="VK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VK_TOKEN"), reason="VK_TOKEN not set")

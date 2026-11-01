@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.webflow_note_adapter import WebflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBFLOW_TOKEN"),
+    reason="WEBFLOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEBFLOW_TOKEN"), reason="WEBFLOW_TOKEN not set")

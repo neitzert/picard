@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.litera_note_adapter import LiteraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LITERA_TOKEN"),
+    reason="LITERA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LITERA_TOKEN"), reason="LITERA_TOKEN not set")

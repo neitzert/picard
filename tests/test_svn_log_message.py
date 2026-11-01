@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.svn_log_message_adapter import SvnLogMessageAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SVN_LOG_MESSAGE_TOKEN"),
+    reason="SVN_LOG_MESSAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SVN_LOG_MESSAGE_TOKEN"), reason="SVN_LOG_MESSAGE_TOKEN not set")

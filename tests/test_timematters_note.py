@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.timematters_note_adapter import TimemattersNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIMEMATTERS_TOKEN"),
+    reason="TIMEMATTERS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TIMEMATTERS_TOKEN"), reason="TIMEMATTERS_TOKEN not set")

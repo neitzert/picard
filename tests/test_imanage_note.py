@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.imanage_note_adapter import ImanageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IMANAGE_TOKEN"),
+    reason="IMANAGE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IMANAGE_TOKEN"), reason="IMANAGE_TOKEN not set")
 

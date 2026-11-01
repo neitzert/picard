@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_cloudwatch_alarm_note_adapter import AwsCloudwatchAlarmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_CLOUDWATCH_ALARM_TOKEN"),
+    reason="AWS_CLOUDWATCH_ALARM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_CLOUDWATCH_ALARM_TOKEN"), reason="AWS_CLOUDWATCH_ALARM_TOKEN not set")
 

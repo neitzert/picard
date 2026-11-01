@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.waters_masslynx_note_adapter import WatersMasslynxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WATERS_MASSLYNX_TOKEN"),
+    reason="WATERS_MASSLYNX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WATERS_MASSLYNX_TOKEN"), reason="WATERS_MASSLYNX_TOKEN not set")

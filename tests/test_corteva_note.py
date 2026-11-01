@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.corteva_note_adapter import CortevaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORTEVA_TOKEN"),
+    reason="CORTEVA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CORTEVA_TOKEN"), reason="CORTEVA_TOKEN not set")
 

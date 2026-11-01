@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.erwin_note_adapter import ErwinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ERWIN_TOKEN"),
+    reason="ERWIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ERWIN_TOKEN"), reason="ERWIN_TOKEN not set")
 

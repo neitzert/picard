@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sage_intacct_note_adapter import SageIntacctNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAGE_INTACCT_TOKEN"),
+    reason="SAGE_INTACCT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAGE_INTACCT_TOKEN"), reason="SAGE_INTACCT_TOKEN not set")

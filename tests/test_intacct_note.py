@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.intacct_note_adapter import IntacctNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INTACCT_TOKEN"),
+    reason="INTACCT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INTACCT_TOKEN"), reason="INTACCT_TOKEN not set")

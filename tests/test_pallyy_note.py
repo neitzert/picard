@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pallyy_note_adapter import PallyyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PALLYY_TOKEN"),
+    reason="PALLYY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PALLYY_TOKEN"), reason="PALLYY_TOKEN not set")

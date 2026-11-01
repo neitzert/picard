@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.buymeacoffee_note_adapter import BuymeacoffeeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUYMEACOFFEE_TOKEN"),
+    reason="BUYMEACOFFEE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUYMEACOFFEE_TOKEN"), reason="BUYMEACOFFEE_TOKEN not set")
 

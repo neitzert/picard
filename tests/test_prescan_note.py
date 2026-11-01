@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.prescan_note_adapter import PrescanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRESCAN_TOKEN"),
+    reason="PRESCAN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PRESCAN_TOKEN"), reason="PRESCAN_TOKEN not set")
 

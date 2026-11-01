@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.razorsync_note_adapter import RazorsyncNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAZORSYNC_TOKEN"),
+    reason="RAZORSYNC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAZORSYNC_TOKEN"), reason="RAZORSYNC_TOKEN not set")

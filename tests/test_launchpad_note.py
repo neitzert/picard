@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.launchpad_note_adapter import LaunchpadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAUNCHPAD_TOKEN"),
+    reason="LAUNCHPAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAUNCHPAD_TOKEN"), reason="LAUNCHPAD_TOKEN not set")

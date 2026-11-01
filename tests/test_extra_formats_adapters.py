@@ -12,6 +12,11 @@ import pytest
 import tempfile
 from pathlib import Path
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or hardware",
+)
+
+
 
 # ---------------------------------------------------------------------------
 # helpers

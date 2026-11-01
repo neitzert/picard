@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pipe17_note_adapter import Pipe17NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIPE17_TOKEN"),
+    reason="PIPE17_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PIPE17_TOKEN"), reason="PIPE17_TOKEN not set")

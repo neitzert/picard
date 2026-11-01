@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.doorloop_note_adapter import DoorloopNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOORLOOP_TOKEN"),
+    reason="DOORLOOP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOORLOOP_TOKEN"), reason="DOORLOOP_TOKEN not set")

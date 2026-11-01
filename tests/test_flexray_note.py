@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flexray_note_adapter import FlexrayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLEXRAY_TOKEN"),
+    reason="FLEXRAY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLEXRAY_TOKEN"), reason="FLEXRAY_TOKEN not set")

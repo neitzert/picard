@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wad_note_adapter import WadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAD_TOKEN"),
+    reason="WAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WAD_TOKEN"), reason="WAD_TOKEN not set")

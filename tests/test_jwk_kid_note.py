@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jwk_kid_note_adapter import JwkKidNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JWK_KID_TOKEN"),
+    reason="JWK_KID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JWK_KID_TOKEN"), reason="JWK_KID_TOKEN not set")

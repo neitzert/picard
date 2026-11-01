@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zigbee_note_adapter import ZigbeeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZIGBEE_SERIAL_PORT"),
+    reason="ZIGBEE_SERIAL_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZIGBEE_TOKEN"), reason="ZIGBEE_TOKEN not set")

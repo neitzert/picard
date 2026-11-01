@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.evrc_note_adapter import EvrcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EVRC_TOKEN"),
+    reason="EVRC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EVRC_TOKEN"), reason="EVRC_TOKEN not set")

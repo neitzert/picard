@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sage_x3_note_adapter import SageX3NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAGE_X3_TOKEN"),
+    reason="SAGE_X3_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAGE_X3_TOKEN"), reason="SAGE_X3_TOKEN not set")

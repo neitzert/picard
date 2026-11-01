@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.coverwallet_note_adapter import CoverwalletNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COVERWALLET_TOKEN"),
+    reason="COVERWALLET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("COVERWALLET_TOKEN"), reason="COVERWALLET_TOKEN not set")
 

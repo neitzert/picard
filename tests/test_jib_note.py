@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jib_note_adapter import JibNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JIB_TOKEN"),
+    reason="JIB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JIB_TOKEN"), reason="JIB_TOKEN not set")

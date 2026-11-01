@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ninja_forms_note_adapter import NinjaFormsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NINJA_FORMS_TOKEN"),
+    reason="NINJA_FORMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NINJA_FORMS_TOKEN"), reason="NINJA_FORMS_TOKEN not set")

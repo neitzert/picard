@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.axosoft_note_adapter import AxosoftNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AXOSOFT_TOKEN"),
+    reason="AXOSOFT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AXOSOFT_TOKEN"), reason="AXOSOFT_TOKEN not set")
 

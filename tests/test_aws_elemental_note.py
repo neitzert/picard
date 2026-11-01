@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_elemental_note_adapter import AwsElementalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ELEMENTAL_TOKEN"),
+    reason="AWS_ELEMENTAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AWS_ELEMENTAL_TOKEN"), reason="AWS_ELEMENTAL_TOKEN not set")

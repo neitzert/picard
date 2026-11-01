@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.nphies_note_adapter import NphiesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NPHIES_TOKEN"),
+    reason="NPHIES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NPHIES_TOKEN"), reason="NPHIES_TOKEN not set")

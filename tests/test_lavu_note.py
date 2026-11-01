@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lavu_note_adapter import LavuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAVU_TOKEN"),
+    reason="LAVU_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAVU_TOKEN"), reason="LAVU_TOKEN not set")

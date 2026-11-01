@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.s3_object_metadata_adapter import S3ObjectMetadataAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("S3_OBJECT_METADATA_TOKEN"),
+    reason="S3_OBJECT_METADATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("S3_OBJECT_METADATA_TOKEN"), reason="S3_OBJECT_METADATA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.concur_note_adapter import ConcurNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONCUR_TOKEN"),
+    reason="CONCUR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONCUR_TOKEN"), reason="CONCUR_TOKEN not set")

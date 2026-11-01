@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gravity_forms_note_adapter import GravityFormsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAVITY_FORMS_TOKEN"),
+    reason="GRAVITY_FORMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GRAVITY_FORMS_TOKEN"), reason="GRAVITY_FORMS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.reveal_note_adapter import RevealNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REVEAL_TOKEN"),
+    reason="REVEAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REVEAL_TOKEN"), reason="REVEAL_TOKEN not set")

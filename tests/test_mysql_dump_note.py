@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mysql_dump_note_adapter import MysqlDumpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MYSQL_HOST"),
+    reason="MYSQL_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MYSQL_DUMP_TOKEN"), reason="MYSQL_DUMP_TOKEN not set")

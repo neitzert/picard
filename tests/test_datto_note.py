@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.datto_note_adapter import DattoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATTO_TOKEN"),
+    reason="DATTO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DATTO_TOKEN"), reason="DATTO_TOKEN not set")

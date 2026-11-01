@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.matrixcare_note_adapter import MatrixcareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MATRIXCARE_TOKEN"),
+    reason="MATRIXCARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MATRIXCARE_TOKEN"), reason="MATRIXCARE_TOKEN not set")

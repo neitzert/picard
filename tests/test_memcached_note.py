@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.memcached_note_adapter import MemcachedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEMCACHED_HOST"),
+    reason="MEMCACHED_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEMCACHED_TOKEN"), reason="MEMCACHED_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.splitit_note_adapter import SplititNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPLITIT_TOKEN"),
+    reason="SPLITIT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPLITIT_TOKEN"), reason="SPLITIT_TOKEN not set")
 

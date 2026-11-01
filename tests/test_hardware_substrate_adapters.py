@@ -1,6 +1,13 @@
 from __future__ import annotations
 import sys
 import pytest
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAMBA_HOST"),
+    reason="SAMBA_HOST not set",
+)
+
 
 CHUNK = "PCHK:2:test-manifest:0:0:1:aGVsbG8td29ybGQ"
 

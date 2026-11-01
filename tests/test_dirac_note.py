@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dirac_note_adapter import DiracNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIRAC_TOKEN"),
+    reason="DIRAC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DIRAC_TOKEN"), reason="DIRAC_TOKEN not set")

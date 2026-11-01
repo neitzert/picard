@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.svg_comment_adapter import SvgCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SVG_COMMENT_API_TOKEN"),
+    reason="SVG_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

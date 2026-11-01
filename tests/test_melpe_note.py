@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.melpe_note_adapter import MelpeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MELPE_TOKEN"),
+    reason="MELPE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MELPE_TOKEN"), reason="MELPE_TOKEN not set")

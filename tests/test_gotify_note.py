@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gotify_note_adapter import GotifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GOTIFY_TOKEN"),
+    reason="GOTIFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GOTIFY_TOKEN"), reason="GOTIFY_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wedding_wire_note_adapter import WeddingWireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEDDING_WIRE_TOKEN"),
+    reason="WEDDING_WIRE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEDDING_WIRE_TOKEN"), reason="WEDDING_WIRE_TOKEN not set")

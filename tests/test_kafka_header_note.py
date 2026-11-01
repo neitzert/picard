@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kafka_header_note_adapter import KafkaHeaderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KAFKA_BOOTSTRAP"),
+    reason="KAFKA_BOOTSTRAP not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KAFKA_HEADER_TOKEN"), reason="KAFKA_HEADER_TOKEN not set")
 

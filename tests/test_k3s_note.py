@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.k3s_note_adapter import K3sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("K3S_TOKEN"),
+    reason="K3S_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("K3S_TOKEN"), reason="K3S_TOKEN not set")

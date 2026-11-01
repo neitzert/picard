@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_iot_events_note_adapter import AwsIotEventsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_IOT_EVENTS_TOKEN"),
+    reason="AWS_IOT_EVENTS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_IOT_EVENTS_TOKEN"), reason="AWS_IOT_EVENTS_TOKEN not set")
 

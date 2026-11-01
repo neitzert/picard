@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xcf_note_adapter import XcfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XCF_TOKEN"),
+    reason="XCF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XCF_TOKEN"), reason="XCF_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.roomkey_note_adapter import RoomkeyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROOMKEY_TOKEN"),
+    reason="ROOMKEY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ROOMKEY_TOKEN"), reason="ROOMKEY_TOKEN not set")

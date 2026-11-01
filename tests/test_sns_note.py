@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sns_note_adapter import SnsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SNS_TOKEN"),
+    reason="SNS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SNS_TOKEN"), reason="SNS_TOKEN not set")

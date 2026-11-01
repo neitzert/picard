@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opentsdb_note_adapter import OpentsdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENTSDB_TOKEN"),
+    reason="OPENTSDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENTSDB_TOKEN"), reason="OPENTSDB_TOKEN not set")

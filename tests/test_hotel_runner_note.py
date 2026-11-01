@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hotel_runner_note_adapter import HotelRunnerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOTEL_RUNNER_TOKEN"),
+    reason="HOTEL_RUNNER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HOTEL_RUNNER_TOKEN"), reason="HOTEL_RUNNER_TOKEN not set")
 

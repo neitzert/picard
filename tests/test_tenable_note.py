@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tenable_note_adapter import TenableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TENABLE_TOKEN"),
+    reason="TENABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TENABLE_TOKEN"), reason="TENABLE_TOKEN not set")

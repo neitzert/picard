@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.himama_note_adapter import HimamaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIMAMA_TOKEN"),
+    reason="HIMAMA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HIMAMA_TOKEN"), reason="HIMAMA_TOKEN not set")

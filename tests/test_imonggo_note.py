@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.imonggo_note_adapter import ImonggoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IMONGGO_TOKEN"),
+    reason="IMONGGO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IMONGGO_TOKEN"), reason="IMONGGO_TOKEN not set")

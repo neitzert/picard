@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.d_edge_note_adapter import DEdgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("D_EDGE_TOKEN"),
+    reason="D_EDGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("D_EDGE_TOKEN"), reason="D_EDGE_TOKEN not set")

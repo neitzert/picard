@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azalea_health_note_adapter import AzaleaHealthNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZALEA_HEALTH_TOKEN"),
+    reason="AZALEA_HEALTH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZALEA_HEALTH_TOKEN"), reason="AZALEA_HEALTH_TOKEN not set")
 

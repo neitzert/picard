@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.powerdesigner_note_adapter import PowerdesignerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POWERDESIGNER_TOKEN"),
+    reason="POWERDESIGNER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("POWERDESIGNER_TOKEN"), reason="POWERDESIGNER_TOKEN not set")
 

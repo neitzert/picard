@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.draftbit_note_adapter import DraftbitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DRAFTBIT_TOKEN"),
+    reason="DRAFTBIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DRAFTBIT_TOKEN"), reason="DRAFTBIT_TOKEN not set")

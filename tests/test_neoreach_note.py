@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.neoreach_note_adapter import NeoreachNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEOREACH_TOKEN"),
+    reason="NEOREACH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NEOREACH_TOKEN"), reason="NEOREACH_TOKEN not set")
 

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.dali_scene_adapter import DaliSceneAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DALI_INTERFACE"),
+    reason="DALI_INTERFACE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.amadeus_gds_note_adapter import AmadeusGdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMADEUS_GDS_TOKEN"),
+    reason="AMADEUS_GDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AMADEUS_GDS_TOKEN"), reason="AMADEUS_GDS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cetec_erp_note_adapter import CetecErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CETEC_ERP_TOKEN"),
+    reason="CETEC_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CETEC_ERP_TOKEN"), reason="CETEC_ERP_TOKEN not set")

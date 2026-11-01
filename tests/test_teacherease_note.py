@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.teacherease_note_adapter import TeachereaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TEACHEREASE_TOKEN"),
+    reason="TEACHEREASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TEACHEREASE_TOKEN"), reason="TEACHEREASE_TOKEN not set")

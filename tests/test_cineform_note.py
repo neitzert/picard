@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cineform_note_adapter import CineformNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CINEFORM_TOKEN"),
+    reason="CINEFORM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CINEFORM_TOKEN"), reason="CINEFORM_TOKEN not set")

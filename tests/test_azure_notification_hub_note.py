@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_notification_hub_note_adapter import AzureNotificationHubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_NOTIFICATION_HUB_TOKEN"),
+    reason="AZURE_NOTIFICATION_HUB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_NOTIFICATION_HUB_TOKEN"), reason="AZURE_NOTIFICATION_HUB_TOKEN not set")
 

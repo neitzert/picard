@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.active_network_note_adapter import ActiveNetworkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACTIVE_NETWORK_TOKEN"),
+    reason="ACTIVE_NETWORK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACTIVE_NETWORK_TOKEN"), reason="ACTIVE_NETWORK_TOKEN not set")

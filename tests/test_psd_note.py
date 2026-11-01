@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.psd_note_adapter import PsdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PSD_TOKEN"),
+    reason="PSD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PSD_TOKEN"), reason="PSD_TOKEN not set")

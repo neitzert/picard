@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.geneve_note_adapter import GeneveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GENEVE_TOKEN"),
+    reason="GENEVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GENEVE_TOKEN"), reason="GENEVE_TOKEN not set")

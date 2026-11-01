@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.manhattan_associates_note_adapter import ManhattanAssociatesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MANHATTAN_ASSOCIATES_TOKEN"),
+    reason="MANHATTAN_ASSOCIATES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MANHATTAN_ASSOCIATES_TOKEN"), reason="MANHATTAN_ASSOCIATES_TOKEN not set")

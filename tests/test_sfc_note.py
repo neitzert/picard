@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sfc_note_adapter import SfcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SFC_TOKEN"),
+    reason="SFC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SFC_TOKEN"), reason="SFC_TOKEN not set")

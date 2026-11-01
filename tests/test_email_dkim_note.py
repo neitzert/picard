@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_dkim_note_adapter import EmailDkimNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_DKIM_TOKEN"),
+    reason="EMAIL_DKIM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_DKIM_TOKEN"), reason="EMAIL_DKIM_TOKEN not set")

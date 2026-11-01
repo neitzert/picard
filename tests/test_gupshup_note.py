@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gupshup_note_adapter import GupshupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GUPSHUP_TOKEN"),
+    reason="GUPSHUP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GUPSHUP_TOKEN"), reason="GUPSHUP_TOKEN not set")
 

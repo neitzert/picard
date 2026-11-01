@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dynamodb_attr_adapter import DynamodbAttrAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ACCESS_KEY_ID"),
+    reason="AWS_ACCESS_KEY_ID not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DYNAMODB_ATTR_TOKEN"), reason="DYNAMODB_ATTR_TOKEN not set")

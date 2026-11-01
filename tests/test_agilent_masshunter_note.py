@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agilent_masshunter_note_adapter import AgilentMasshunterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGILENT_MASSHUNTER_TOKEN"),
+    reason="AGILENT_MASSHUNTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGILENT_MASSHUNTER_TOKEN"), reason="AGILENT_MASSHUNTER_TOKEN not set")

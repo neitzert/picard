@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.akamai_note_adapter import AkamaiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AKAMAI_TOKEN"),
+    reason="AKAMAI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AKAMAI_TOKEN"), reason="AKAMAI_TOKEN not set")

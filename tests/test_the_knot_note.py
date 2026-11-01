@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.the_knot_note_adapter import TheKnotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THE_KNOT_TOKEN"),
+    reason="THE_KNOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THE_KNOT_TOKEN"), reason="THE_KNOT_TOKEN not set")

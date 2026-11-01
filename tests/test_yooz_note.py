@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.yooz_note_adapter import YoozNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YOOZ_TOKEN"),
+    reason="YOOZ_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("YOOZ_TOKEN"), reason="YOOZ_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mainflux_note_adapter import MainfluxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAINFLUX_TOKEN"),
+    reason="MAINFLUX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAINFLUX_TOKEN"), reason="MAINFLUX_TOKEN not set")

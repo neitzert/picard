@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azuread_note_adapter import AzureadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZUREAD_TOKEN"),
+    reason="AZUREAD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZUREAD_TOKEN"), reason="AZUREAD_TOKEN not set")
 

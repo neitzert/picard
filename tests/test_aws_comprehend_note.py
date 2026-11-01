@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_comprehend_note_adapter import AwsComprehendNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_COMPREHEND_TOKEN"),
+    reason="AWS_COMPREHEND_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_COMPREHEND_TOKEN"), reason="AWS_COMPREHEND_TOKEN not set")
 

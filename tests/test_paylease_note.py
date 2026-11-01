@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.paylease_note_adapter import PayleaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAYLEASE_TOKEN"),
+    reason="PAYLEASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAYLEASE_TOKEN"), reason="PAYLEASE_TOKEN not set")

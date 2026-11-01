@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lucky_orange_note_adapter import LuckyOrangeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LUCKY_ORANGE_TOKEN"),
+    reason="LUCKY_ORANGE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LUCKY_ORANGE_TOKEN"), reason="LUCKY_ORANGE_TOKEN not set")
 

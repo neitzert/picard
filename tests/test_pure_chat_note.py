@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pure_chat_note_adapter import PureChatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PURE_CHAT_TOKEN"),
+    reason="PURE_CHAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PURE_CHAT_TOKEN"), reason="PURE_CHAT_TOKEN not set")

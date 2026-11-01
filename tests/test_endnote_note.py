@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.endnote_note_adapter import EndnoteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENDNOTE_TOKEN"),
+    reason="ENDNOTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENDNOTE_TOKEN"), reason="ENDNOTE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bundled_note_adapter import BundledNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUNDLED_TOKEN"),
+    reason="BUNDLED_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUNDLED_TOKEN"), reason="BUNDLED_TOKEN not set")
 

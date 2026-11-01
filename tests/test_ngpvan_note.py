@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ngpvan_note_adapter import NgpvanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NGPVAN_TOKEN"),
+    reason="NGPVAN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NGPVAN_TOKEN"), reason="NGPVAN_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cliq_note_adapter import CliqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLIQ_TOKEN"),
+    reason="CLIQ_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CLIQ_TOKEN"), reason="CLIQ_TOKEN not set")
 

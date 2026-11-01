@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.revintel_note_adapter import RevintelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REVINTEL_TOKEN"),
+    reason="REVINTEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REVINTEL_TOKEN"), reason="REVINTEL_TOKEN not set")

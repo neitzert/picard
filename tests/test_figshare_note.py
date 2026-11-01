@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.figshare_note_adapter import FigshareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIGSHARE_TOKEN"),
+    reason="FIGSHARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIGSHARE_TOKEN"), reason="FIGSHARE_TOKEN not set")

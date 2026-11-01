@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sevenrooms_note_adapter import SevenroomsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEVENROOMS_TOKEN"),
+    reason="SEVENROOMS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SEVENROOMS_TOKEN"), reason="SEVENROOMS_TOKEN not set")
 

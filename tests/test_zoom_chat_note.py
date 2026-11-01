@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zoom_chat_note_adapter import ZoomChatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZOOM_CHAT_TOKEN"),
+    reason="ZOOM_CHAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZOOM_CHAT_TOKEN"), reason="ZOOM_CHAT_TOKEN not set")

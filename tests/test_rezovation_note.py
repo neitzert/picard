@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rezovation_note_adapter import RezovationNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REZOVATION_TOKEN"),
+    reason="REZOVATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REZOVATION_TOKEN"), reason="REZOVATION_TOKEN not set")

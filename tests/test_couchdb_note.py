@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.couchdb_note_adapter import CouchdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COUCHDB_URL"),
+    reason="COUCHDB_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COUCHDB_TOKEN"), reason="COUCHDB_TOKEN not set")

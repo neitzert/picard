@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ravenna_note_adapter import RavennaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAVENNA_TOKEN"),
+    reason="RAVENNA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAVENNA_TOKEN"), reason="RAVENNA_TOKEN not set")

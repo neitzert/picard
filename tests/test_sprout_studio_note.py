@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sprout_studio_note_adapter import SproutStudioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPROUT_STUDIO_TOKEN"),
+    reason="SPROUT_STUDIO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPROUT_STUDIO_TOKEN"), reason="SPROUT_STUDIO_TOKEN not set")

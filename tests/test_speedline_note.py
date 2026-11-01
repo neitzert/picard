@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.speedline_note_adapter import SpeedlineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPEEDLINE_TOKEN"),
+    reason="SPEEDLINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPEEDLINE_TOKEN"), reason="SPEEDLINE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ruby_gc_note_adapter import RubyGcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RUBY_GC_TOKEN"),
+    reason="RUBY_GC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RUBY_GC_TOKEN"), reason="RUBY_GC_TOKEN not set")
 

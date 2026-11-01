@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shn_note_adapter import ShnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHN_TOKEN"),
+    reason="SHN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHN_TOKEN"), reason="SHN_TOKEN not set")

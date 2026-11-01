@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.sml_comment_adapter_adapter import SmlCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SML_COMMENT_ADAPTER_API_TOKEN"),
+    reason="SML_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

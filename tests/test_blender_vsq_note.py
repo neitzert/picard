@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.blender_vsq_note_adapter import BlenderVsqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLENDER_VSQ_TOKEN"),
+    reason="BLENDER_VSQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLENDER_VSQ_TOKEN"), reason="BLENDER_VSQ_TOKEN not set")

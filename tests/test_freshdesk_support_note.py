@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.freshdesk_support_note_adapter import FreshdeskSupportNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRESHDESK_SUPPORT_TOKEN"),
+    reason="FRESHDESK_SUPPORT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FRESHDESK_SUPPORT_TOKEN"), reason="FRESHDESK_SUPPORT_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aptos_comment_note_adapter import AptosCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APTOS_COMMENT_NOTE_API_TOKEN"),
+    reason="APTOS_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APTOS_COMMENT_NOTE_API_TOKEN"), reason="APTOS_COMMENT_NOTE_API_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ms_dynamics_finance_note_adapter import MsDynamicsFinanceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MS_DYNAMICS_FINANCE_TOKEN"),
+    reason="MS_DYNAMICS_FINANCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MS_DYNAMICS_FINANCE_TOKEN"), reason="MS_DYNAMICS_FINANCE_TOKEN not set")

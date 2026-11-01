@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.yellowfin_note_adapter import YellowfinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YELLOWFIN_TOKEN"),
+    reason="YELLOWFIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("YELLOWFIN_TOKEN"), reason="YELLOWFIN_TOKEN not set")

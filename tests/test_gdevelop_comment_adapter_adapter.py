@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.gdevelop_comment_adapter_adapter import GdevelopCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GDEVELOP_COMMENT_ADAPTER_API_TOKEN"),
+    reason="GDEVELOP_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

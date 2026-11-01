@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pegasus_note_adapter import PegasusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PEGASUS_TOKEN"),
+    reason="PEGASUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PEGASUS_TOKEN"), reason="PEGASUS_TOKEN not set")

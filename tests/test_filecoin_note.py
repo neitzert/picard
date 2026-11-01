@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.filecoin_note_adapter import FilecoinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FILECOIN_TOKEN"),
+    reason="FILECOIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FILECOIN_TOKEN"), reason="FILECOIN_TOKEN not set")

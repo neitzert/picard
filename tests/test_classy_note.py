@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.classy_note_adapter import ClassyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLASSY_TOKEN"),
+    reason="CLASSY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLASSY_TOKEN"), reason="CLASSY_TOKEN not set")

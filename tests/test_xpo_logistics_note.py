@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xpo_logistics_note_adapter import XpoLogisticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XPO_LOGISTICS_TOKEN"),
+    reason="XPO_LOGISTICS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XPO_LOGISTICS_TOKEN"), reason="XPO_LOGISTICS_TOKEN not set")

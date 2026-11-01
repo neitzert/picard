@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.panda_security_note_adapter import PandaSecurityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PANDA_SECURITY_TOKEN"),
+    reason="PANDA_SECURITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PANDA_SECURITY_TOKEN"), reason="PANDA_SECURITY_TOKEN not set")

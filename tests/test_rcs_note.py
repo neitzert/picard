@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rcs_note_adapter import RcsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RCS_TOKEN"),
+    reason="RCS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RCS_TOKEN"), reason="RCS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ros_note_adapter import RosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROS_TOKEN"),
+    reason="ROS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ROS_TOKEN"), reason="ROS_TOKEN not set")
 

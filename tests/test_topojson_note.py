@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.topojson_note_adapter import TopojsonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOPOJSON_TOKEN"),
+    reason="TOPOJSON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOPOJSON_TOKEN"), reason="TOPOJSON_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sgi_note_adapter import SgiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SGI_TOKEN"),
+    reason="SGI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SGI_TOKEN"), reason="SGI_TOKEN not set")

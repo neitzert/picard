@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kvm_note_adapter import KvmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KVM_TOKEN"),
+    reason="KVM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KVM_TOKEN"), reason="KVM_TOKEN not set")
 

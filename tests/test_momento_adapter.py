@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MOMENTO_AUTH_TOKEN"),
+    reason="MOMENTO_AUTH_TOKEN not set",
+)
+
 from picard.adapters.momento_adapter import MomentoAdapter
 
 

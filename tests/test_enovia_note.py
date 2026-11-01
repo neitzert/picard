@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.enovia_note_adapter import EnoviaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENOVIA_TOKEN"),
+    reason="ENOVIA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ENOVIA_TOKEN"), reason="ENOVIA_TOKEN not set")
 

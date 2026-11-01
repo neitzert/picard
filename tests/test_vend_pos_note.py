@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vend_pos_note_adapter import VendPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VEND_POS_TOKEN"),
+    reason="VEND_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VEND_POS_TOKEN"), reason="VEND_POS_TOKEN not set")

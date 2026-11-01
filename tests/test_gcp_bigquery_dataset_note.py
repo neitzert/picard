@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_bigquery_dataset_note_adapter import GcpBigqueryDatasetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_BIGQUERY_DATASET_TOKEN"),
+    reason="GCP_BIGQUERY_DATASET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_BIGQUERY_DATASET_TOKEN"), reason="GCP_BIGQUERY_DATASET_TOKEN not set")
 

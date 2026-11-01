@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vmware_vsphere_note_adapter import VmwareVsphereNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VMWARE_VSPHERE_TOKEN"),
+    reason="VMWARE_VSPHERE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VMWARE_VSPHERE_TOKEN"), reason="VMWARE_VSPHERE_TOKEN not set")
 

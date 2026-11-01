@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.microk8s_note_adapter import Microk8sNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MICROK8S_TOKEN"), reason="MICROK8S_TOKEN not set")

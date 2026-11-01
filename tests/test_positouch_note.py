@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.positouch_note_adapter import PositouchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POSITOUCH_TOKEN"),
+    reason="POSITOUCH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POSITOUCH_TOKEN"), reason="POSITOUCH_TOKEN not set")

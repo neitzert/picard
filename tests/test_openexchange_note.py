@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openexchange_note_adapter import OpenexchangeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENEXCHANGE_TOKEN"),
+    reason="OPENEXCHANGE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENEXCHANGE_TOKEN"), reason="OPENEXCHANGE_TOKEN not set")
 

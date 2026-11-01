@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.bmc_remedy_note_adapter import BmcRemedyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BMC_REMEDY_TOKEN"),
+    reason="BMC_REMEDY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BMC_REMEDY_TOKEN"), reason="BMC_REMEDY_TOKEN not set")

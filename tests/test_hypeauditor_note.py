@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hypeauditor_note_adapter import HypeauditorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HYPEAUDITOR_TOKEN"), reason="HYPEAUDITOR_TOKEN not set")
 

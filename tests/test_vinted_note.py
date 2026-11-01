@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vinted_note_adapter import VintedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VINTED_TOKEN"),
+    reason="VINTED_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VINTED_TOKEN"), reason="VINTED_TOKEN not set")
 

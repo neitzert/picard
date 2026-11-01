@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.virtualbox_note_adapter import VirtualboxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIRTUALBOX_TOKEN"),
+    reason="VIRTUALBOX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VIRTUALBOX_TOKEN"), reason="VIRTUALBOX_TOKEN not set")
 

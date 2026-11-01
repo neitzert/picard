@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arweave_data_note_adapter import ArweaveDataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARWEAVE_DATA_TOKEN"),
+    reason="ARWEAVE_DATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARWEAVE_DATA_TOKEN"), reason="ARWEAVE_DATA_TOKEN not set")

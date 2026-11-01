@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zenplanner_note_adapter import ZenplannerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZENPLANNER_TOKEN"),
+    reason="ZENPLANNER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZENPLANNER_TOKEN"), reason="ZENPLANNER_TOKEN not set")

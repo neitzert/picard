@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lotus123_note_adapter import Lotus123NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOTUS123_TOKEN"),
+    reason="LOTUS123_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOTUS123_TOKEN"), reason="LOTUS123_TOKEN not set")

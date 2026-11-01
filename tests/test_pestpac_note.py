@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pestpac_note_adapter import PestpacNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PESTPAC_TOKEN"),
+    reason="PESTPAC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PESTPAC_TOKEN"), reason="PESTPAC_TOKEN not set")

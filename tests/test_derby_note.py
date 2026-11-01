@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.derby_note_adapter import DerbyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DERBY_TOKEN"),
+    reason="DERBY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DERBY_TOKEN"), reason="DERBY_TOKEN not set")

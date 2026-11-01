@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.esp_note_adapter import EspNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ESP_TOKEN"),
+    reason="ESP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ESP_TOKEN"), reason="ESP_TOKEN not set")

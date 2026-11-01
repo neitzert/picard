@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gs1_note_adapter import Gs1NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GS1_TOKEN"),
+    reason="GS1_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GS1_TOKEN"), reason="GS1_TOKEN not set")
 

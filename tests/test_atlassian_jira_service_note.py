@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.atlassian_jira_service_note_adapter import AtlassianJiraServiceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATLASSIAN_JIRA_SERVICE_TOKEN"),
+    reason="ATLASSIAN_JIRA_SERVICE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ATLASSIAN_JIRA_SERVICE_TOKEN"), reason="ATLASSIAN_JIRA_SERVICE_TOKEN not set")

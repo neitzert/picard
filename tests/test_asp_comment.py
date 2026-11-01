@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asp_comment_adapter import AspCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASP_COMMENT_API_TOKEN"),
+    reason="ASP_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ASP_COMMENT_API_TOKEN"), reason="ASP_COMMENT_API_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.millenium32_note_adapter import Millenium32NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MILLENIUM32_TOKEN"),
+    reason="MILLENIUM32_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MILLENIUM32_TOKEN"), reason="MILLENIUM32_TOKEN not set")

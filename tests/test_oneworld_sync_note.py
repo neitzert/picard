@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oneworld_sync_note_adapter import OneworldSyncNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ONEWORLD_SYNC_TOKEN"),
+    reason="ONEWORLD_SYNC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ONEWORLD_SYNC_TOKEN"), reason="ONEWORLD_SYNC_TOKEN not set")
 

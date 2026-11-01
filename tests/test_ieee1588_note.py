@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ieee1588_note_adapter import Ieee1588NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IEEE1588_TOKEN"),
+    reason="IEEE1588_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IEEE1588_TOKEN"), reason="IEEE1588_TOKEN not set")

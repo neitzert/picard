@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.consul_note_adapter import ConsulNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONSUL_HTTP_ADDR"),
+    reason="CONSUL_HTTP_ADDR not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONSUL_TOKEN"), reason="CONSUL_TOKEN not set")

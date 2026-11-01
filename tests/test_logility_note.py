@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.logility_note_adapter import LogilityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOGILITY_TOKEN"),
+    reason="LOGILITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOGILITY_TOKEN"), reason="LOGILITY_TOKEN not set")

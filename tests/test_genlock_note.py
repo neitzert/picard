@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.genlock_note_adapter import GenlockNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GENLOCK_TOKEN"),
+    reason="GENLOCK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GENLOCK_TOKEN"), reason="GENLOCK_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.udp_checksum_note_adapter import UdpChecksumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UDP_CHECKSUM_TOKEN"),
+    reason="UDP_CHECKSUM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UDP_CHECKSUM_TOKEN"), reason="UDP_CHECKSUM_TOKEN not set")

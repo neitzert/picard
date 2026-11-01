@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.prism_note_adapter import PrismNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRISM_TOKEN"),
+    reason="PRISM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRISM_TOKEN"), reason="PRISM_TOKEN not set")

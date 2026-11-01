@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dude_solutions_note_adapter import DudeSolutionsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DUDE_SOLUTIONS_TOKEN"),
+    reason="DUDE_SOLUTIONS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DUDE_SOLUTIONS_TOKEN"), reason="DUDE_SOLUTIONS_TOKEN not set")
 

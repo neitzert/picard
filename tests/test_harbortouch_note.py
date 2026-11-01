@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.harbortouch_note_adapter import HarbortouchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HARBORTOUCH_TOKEN"),
+    reason="HARBORTOUCH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HARBORTOUCH_TOKEN"), reason="HARBORTOUCH_TOKEN not set")
 

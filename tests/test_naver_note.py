@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.naver_note_adapter import NaverNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NAVER_TOKEN"),
+    reason="NAVER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NAVER_TOKEN"), reason="NAVER_TOKEN not set")

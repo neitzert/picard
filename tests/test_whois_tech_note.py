@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.whois_tech_note_adapter import WhoisTechNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WHOIS_SERVER"),
+    reason="WHOIS_SERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WHOIS_TECH_TOKEN"), reason="WHOIS_TECH_TOKEN not set")

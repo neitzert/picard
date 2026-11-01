@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.codeship_note_adapter import CodeshipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CODESHIP_TOKEN"),
+    reason="CODESHIP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CODESHIP_TOKEN"), reason="CODESHIP_TOKEN not set")

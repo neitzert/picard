@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rpx_note_adapter import RpxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RPX_TOKEN"),
+    reason="RPX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RPX_TOKEN"), reason="RPX_TOKEN not set")

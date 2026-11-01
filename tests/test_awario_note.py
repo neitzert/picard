@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.awario_note_adapter import AwarioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWARIO_TOKEN"),
+    reason="AWARIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWARIO_TOKEN"), reason="AWARIO_TOKEN not set")
 

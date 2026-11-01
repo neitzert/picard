@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vrbo_channel_note_adapter import VrboChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VRBO_CHANNEL_TOKEN"),
+    reason="VRBO_CHANNEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VRBO_CHANNEL_TOKEN"), reason="VRBO_CHANNEL_TOKEN not set")

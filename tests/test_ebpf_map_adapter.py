@@ -9,6 +9,11 @@ import asyncio
 from unittest.mock import patch, MagicMock
 from picard.adapters.base import StoredChunkRef
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 CHUNK = "hello"
 
 

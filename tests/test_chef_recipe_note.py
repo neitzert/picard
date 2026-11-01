@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.chef_recipe_note_adapter import ChefRecipeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHEF_RECIPE_TOKEN"),
+    reason="CHEF_RECIPE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHEF_RECIPE_TOKEN"), reason="CHEF_RECIPE_TOKEN not set")

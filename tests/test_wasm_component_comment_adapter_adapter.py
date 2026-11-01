@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.wasm_component_comment_adapter_adapter import WasmComponentCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WASM_COMPONENT_COMMENT_ADAPTER_API_TOKEN"),
+    reason="WASM_COMPONENT_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mdl_note_adapter import MdlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MDL_TOKEN"),
+    reason="MDL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MDL_TOKEN"), reason="MDL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.seccomp_note_adapter import SeccompNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SECCOMP_TOKEN"),
+    reason="SECCOMP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SECCOMP_TOKEN"), reason="SECCOMP_TOKEN not set")
 

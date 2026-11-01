@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_bot_note_adapter import AzureBotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_BOT_TOKEN"),
+    reason="AZURE_BOT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_BOT_TOKEN"), reason="AZURE_BOT_TOKEN not set")
 

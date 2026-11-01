@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.purchasing_insight_note_adapter import PurchasingInsightNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PURCHASING_INSIGHT_TOKEN"),
+    reason="PURCHASING_INSIGHT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PURCHASING_INSIGHT_TOKEN"), reason="PURCHASING_INSIGHT_TOKEN not set")

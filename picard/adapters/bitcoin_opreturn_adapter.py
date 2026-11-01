@@ -46,7 +46,7 @@ class BitcoinOpReturnAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="bitcoin_opreturn",
+            name="bitcoin-opreturn",
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
@@ -135,7 +135,7 @@ class BitcoinOpReturnAdapter(Adapter):
         txid = await asyncio.to_thread(_broadcast)
         location = f"bitcoin://{txid}"
         self._registry[location] = encoded_chunk
-        return StoredChunkRef(adapter_name="bitcoin_opreturn", location=location)
+        return StoredChunkRef(adapter_name="bitcoin-opreturn", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         if ref.location in self._registry:
@@ -217,7 +217,7 @@ class BitcoinOpReturnAdapter(Adapter):
         for loc, data in self._registry.items():
             try:
                 if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="bitcoin_opreturn", location=loc))
+                    refs.append(StoredChunkRef(adapter_name="bitcoin-opreturn", location=loc))
             except Exception:
                 continue
         return refs

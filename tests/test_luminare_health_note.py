@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.luminare_health_note_adapter import LuminareHealthNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LUMINARE_HEALTH_TOKEN"),
+    reason="LUMINARE_HEALTH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LUMINARE_HEALTH_TOKEN"), reason="LUMINARE_HEALTH_TOKEN not set")

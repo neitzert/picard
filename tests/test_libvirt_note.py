@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.libvirt_note_adapter import LibvirtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIBVIRT_TOKEN"),
+    reason="LIBVIRT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIBVIRT_TOKEN"), reason="LIBVIRT_TOKEN not set")
 

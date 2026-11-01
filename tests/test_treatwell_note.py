@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.treatwell_note_adapter import TreatwellNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TREATWELL_TOKEN"),
+    reason="TREATWELL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TREATWELL_TOKEN"), reason="TREATWELL_TOKEN not set")

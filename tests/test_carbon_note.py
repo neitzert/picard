@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carbon_note_adapter import CarbonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARBON_TOKEN"),
+    reason="CARBON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CARBON_TOKEN"), reason="CARBON_TOKEN not set")

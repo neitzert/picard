@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.franspring_note_adapter import FranspringNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRANSPRING_TOKEN"),
+    reason="FRANSPRING_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FRANSPRING_TOKEN"), reason="FRANSPRING_TOKEN not set")
 

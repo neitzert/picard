@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.doom_emacs_note_adapter import DoomEmacsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOOM_EMACS_NOTE_API_TOKEN"),
+    reason="DOOM_EMACS_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DOOM_EMACS_NOTE_API_TOKEN"), reason="DOOM_EMACS_NOTE_API_TOKEN not set")
 

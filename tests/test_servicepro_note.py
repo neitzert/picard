@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.servicepro_note_adapter import ServiceproNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICEPRO_TOKEN"),
+    reason="SERVICEPRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SERVICEPRO_TOKEN"), reason="SERVICEPRO_TOKEN not set")

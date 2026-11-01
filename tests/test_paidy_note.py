@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.paidy_note_adapter import PaidyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAIDY_TOKEN"),
+    reason="PAIDY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PAIDY_TOKEN"), reason="PAIDY_TOKEN not set")
 

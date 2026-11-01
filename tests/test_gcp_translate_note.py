@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_translate_note_adapter import GcpTranslateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_TRANSLATE_TOKEN"),
+    reason="GCP_TRANSLATE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_TRANSLATE_TOKEN"), reason="GCP_TRANSLATE_TOKEN not set")
 

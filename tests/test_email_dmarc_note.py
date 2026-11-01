@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_dmarc_note_adapter import EmailDmarcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_DMARC_TOKEN"),
+    reason="EMAIL_DMARC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_DMARC_TOKEN"), reason="EMAIL_DMARC_TOKEN not set")

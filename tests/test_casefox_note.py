@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.casefox_note_adapter import CasefoxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CASEFOX_TOKEN"),
+    reason="CASEFOX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CASEFOX_TOKEN"), reason="CASEFOX_TOKEN not set")

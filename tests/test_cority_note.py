@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cority_note_adapter import CorityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORITY_TOKEN"),
+    reason="CORITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CORITY_TOKEN"), reason="CORITY_TOKEN not set")

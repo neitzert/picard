@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glowroot_note_adapter import GlowrootNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLOWROOT_TOKEN"),
+    reason="GLOWROOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GLOWROOT_TOKEN"), reason="GLOWROOT_TOKEN not set")

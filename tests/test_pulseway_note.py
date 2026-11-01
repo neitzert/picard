@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pulseway_note_adapter import PulsewayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PULSEWAY_TOKEN"),
+    reason="PULSEWAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PULSEWAY_TOKEN"), reason="PULSEWAY_TOKEN not set")
 

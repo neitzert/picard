@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cayenne_note_adapter import CayenneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAYENNE_TOKEN"),
+    reason="CAYENNE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAYENNE_TOKEN"), reason="CAYENNE_TOKEN not set")

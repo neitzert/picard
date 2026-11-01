@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_document_ai_note_adapter import GcpDocumentAiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_DOCUMENT_AI_TOKEN"),
+    reason="GCP_DOCUMENT_AI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_DOCUMENT_AI_TOKEN"), reason="GCP_DOCUMENT_AI_TOKEN not set")
 

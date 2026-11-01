@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.at_job_note_adapter import AtJobNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AT_JOB_TOKEN"),
+    reason="AT_JOB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AT_JOB_TOKEN"), reason="AT_JOB_TOKEN not set")
 

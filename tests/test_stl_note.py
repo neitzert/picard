@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stl_note_adapter import StlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STL_TOKEN"),
+    reason="STL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STL_TOKEN"), reason="STL_TOKEN not set")

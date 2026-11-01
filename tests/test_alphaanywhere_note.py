@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.alphaanywhere_note_adapter import AlphaanywhereNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALPHAANYWHERE_TOKEN"),
+    reason="ALPHAANYWHERE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALPHAANYWHERE_TOKEN"), reason="ALPHAANYWHERE_TOKEN not set")

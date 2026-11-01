@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.orgmode_note_adapter import OrgmodeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORGMODE_TOKEN"),
+    reason="ORGMODE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORGMODE_TOKEN"), reason="ORGMODE_TOKEN not set")

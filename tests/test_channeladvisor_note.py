@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.channeladvisor_note_adapter import ChanneladvisorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHANNELADVISOR_TOKEN"),
+    reason="CHANNELADVISOR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHANNELADVISOR_TOKEN"), reason="CHANNELADVISOR_TOKEN not set")

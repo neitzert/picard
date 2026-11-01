@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pontus_networks_note_adapter import PontusNetworksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PONTUS_NETWORKS_TOKEN"),
+    reason="PONTUS_NETWORKS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PONTUS_NETWORKS_TOKEN"), reason="PONTUS_NETWORKS_TOKEN not set")

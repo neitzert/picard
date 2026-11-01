@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exotel_note_adapter import ExotelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXOTEL_TOKEN"),
+    reason="EXOTEL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EXOTEL_TOKEN"), reason="EXOTEL_TOKEN not set")
 

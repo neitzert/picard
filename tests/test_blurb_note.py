@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.blurb_note_adapter import BlurbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLURB_TOKEN"),
+    reason="BLURB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BLURB_TOKEN"), reason="BLURB_TOKEN not set")
 

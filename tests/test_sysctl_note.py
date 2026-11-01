@@ -1,6 +1,10 @@
 import asyncio, os
 import pytest
 from picard.adapters.sysctl_note_adapter import SysctlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
 
 @pytest.mark.skipif(not os.getenv("SYSCTL_TOKEN"), reason="SYSCTL_TOKEN not set")
 

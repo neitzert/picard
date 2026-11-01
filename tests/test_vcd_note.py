@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vcd_note_adapter import VcdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VCD_TOKEN"),
+    reason="VCD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VCD_TOKEN"), reason="VCD_TOKEN not set")
 

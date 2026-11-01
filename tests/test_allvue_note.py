@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.allvue_note_adapter import AllvueNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALLVUE_TOKEN"),
+    reason="ALLVUE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ALLVUE_TOKEN"), reason="ALLVUE_TOKEN not set")
 

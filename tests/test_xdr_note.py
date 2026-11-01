@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xdr_note_adapter import XdrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XDR_TOKEN"),
+    reason="XDR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XDR_TOKEN"), reason="XDR_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cubrid_note_adapter import CubridNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CUBRID_TOKEN"),
+    reason="CUBRID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CUBRID_TOKEN"), reason="CUBRID_TOKEN not set")

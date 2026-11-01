@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fusion_web_clinic_note_adapter import FusionWebClinicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FUSION_WEB_CLINIC_TOKEN"),
+    reason="FUSION_WEB_CLINIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FUSION_WEB_CLINIC_TOKEN"), reason="FUSION_WEB_CLINIC_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.isakmp_note_adapter import IsakmpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISAKMP_TOKEN"),
+    reason="ISAKMP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISAKMP_TOKEN"), reason="ISAKMP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gigwalk_note_adapter import GigwalkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GIGWALK_TOKEN"),
+    reason="GIGWALK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GIGWALK_TOKEN"), reason="GIGWALK_TOKEN not set")

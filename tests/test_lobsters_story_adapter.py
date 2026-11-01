@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.lobsters_story_adapter import LobstersStoryAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

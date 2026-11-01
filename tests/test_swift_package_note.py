@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.swift_package_note_adapter import SwiftPackageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SWIFT_PACKAGE_TOKEN"),
+    reason="SWIFT_PACKAGE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SWIFT_PACKAGE_TOKEN"), reason="SWIFT_PACKAGE_TOKEN not set")
 

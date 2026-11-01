@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.filemaker_note_adapter import FilemakerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FILEMAKER_TOKEN"),
+    reason="FILEMAKER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FILEMAKER_TOKEN"), reason="FILEMAKER_TOKEN not set")

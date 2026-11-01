@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_tasks_note_adapter import GcpTasksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_TASKS_TOKEN"),
+    reason="GCP_TASKS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_TASKS_TOKEN"), reason="GCP_TASKS_TOKEN not set")
 

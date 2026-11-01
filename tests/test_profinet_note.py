@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.profinet_note_adapter import ProfinetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROFINET_TOKEN"),
+    reason="PROFINET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROFINET_TOKEN"), reason="PROFINET_TOKEN not set")

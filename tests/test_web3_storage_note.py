@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.web3_storage_note_adapter import Web3StorageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEB3_STORAGE_TOKEN"), reason="WEB3_STORAGE_TOKEN not set")

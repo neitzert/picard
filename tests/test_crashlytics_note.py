@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crashlytics_note_adapter import CrashlyticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRASHLYTICS_TOKEN"),
+    reason="CRASHLYTICS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CRASHLYTICS_TOKEN"), reason="CRASHLYTICS_TOKEN not set")
 

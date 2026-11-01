@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bill4time_note_adapter import Bill4timeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BILL4TIME_TOKEN"),
+    reason="BILL4TIME_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BILL4TIME_TOKEN"), reason="BILL4TIME_TOKEN not set")
 

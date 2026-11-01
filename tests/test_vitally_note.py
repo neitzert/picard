@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vitally_note_adapter import VitallyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VITALLY_TOKEN"),
+    reason="VITALLY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VITALLY_TOKEN"), reason="VITALLY_TOKEN not set")
 

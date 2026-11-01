@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rallyup_note_adapter import RallyupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RALLYUP_TOKEN"),
+    reason="RALLYUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RALLYUP_TOKEN"), reason="RALLYUP_TOKEN not set")

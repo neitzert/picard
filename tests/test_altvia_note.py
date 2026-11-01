@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.altvia_note_adapter import AltviaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALTVIA_TOKEN"),
+    reason="ALTVIA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ALTVIA_TOKEN"), reason="ALTVIA_TOKEN not set")
 

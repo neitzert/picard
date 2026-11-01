@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sap_fi_note_adapter import SapFiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAP_FI_TOKEN"),
+    reason="SAP_FI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAP_FI_TOKEN"), reason="SAP_FI_TOKEN not set")
 

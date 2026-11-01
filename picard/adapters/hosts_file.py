@@ -37,7 +37,7 @@ class HostsFileAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="hosts_file",
+            name="hosts-file",
             max_chunk_bytes=self._max,
             persistent=self._file_path is not None,
             ordered=True,
@@ -98,7 +98,7 @@ class HostsFileAdapter(Adapter):
         self._cache[location] = encoded_chunk
         self._counter += 1
         self._flush()
-        return StoredChunkRef(adapter_name="hosts_file", location=location)
+        return StoredChunkRef(adapter_name="hosts-file", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         if ref.location in self._cache:
@@ -117,7 +117,7 @@ class HostsFileAdapter(Adapter):
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         return [
-            StoredChunkRef(adapter_name="hosts_file", location=loc)
+            StoredChunkRef(adapter_name="hosts-file", location=loc)
             for loc in self._cache
         ]
 

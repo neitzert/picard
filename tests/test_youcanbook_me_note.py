@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.youcanbook_me_note_adapter import YoucanbookMeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YOUCANBOOK_ME_TOKEN"),
+    reason="YOUCANBOOK_ME_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("YOUCANBOOK_ME_TOKEN"), reason="YOUCANBOOK_ME_TOKEN not set")

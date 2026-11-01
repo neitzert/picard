@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rss_description_adapter import RssDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RSS_TOKEN"),
+    reason="RSS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RSS_TOKEN"), reason="RSS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tock_note_adapter import TockNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOCK_TOKEN"),
+    reason="TOCK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TOCK_TOKEN"), reason="TOCK_TOKEN not set")
 

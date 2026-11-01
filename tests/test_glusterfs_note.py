@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glusterfs_note_adapter import GlusterfsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLUSTER_HOST"),
+    reason="GLUSTER_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GLUSTERFS_TOKEN"), reason="GLUSTERFS_TOKEN not set")
 

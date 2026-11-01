@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.talech_note_adapter import TalechNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TALECH_TOKEN"),
+    reason="TALECH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TALECH_TOKEN"), reason="TALECH_TOKEN not set")

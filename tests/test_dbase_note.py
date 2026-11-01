@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dbase_note_adapter import DbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DBASE_TOKEN"),
+    reason="DBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DBASE_TOKEN"), reason="DBASE_TOKEN not set")

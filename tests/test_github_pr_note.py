@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.github_pr_note_adapter import GithubPrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITHUB_PR_TOKEN"),
+    reason="GITHUB_PR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITHUB_PR_TOKEN"), reason="GITHUB_PR_TOKEN not set")

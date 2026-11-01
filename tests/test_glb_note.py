@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glb_note_adapter import GlbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLB_TOKEN"),
+    reason="GLB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GLB_TOKEN"), reason="GLB_TOKEN not set")

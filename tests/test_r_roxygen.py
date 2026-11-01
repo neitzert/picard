@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.r_roxygen_adapter import RRoxygenAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("R_ROXYGEN_TOKEN"),
+    reason="R_ROXYGEN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("R_ROXYGEN_TOKEN"), reason="R_ROXYGEN_TOKEN not set")

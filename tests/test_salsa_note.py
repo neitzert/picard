@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salsa_note_adapter import SalsaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALSA_TOKEN"),
+    reason="SALSA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SALSA_TOKEN"), reason="SALSA_TOKEN not set")
 

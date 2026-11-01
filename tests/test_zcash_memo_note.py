@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zcash_memo_note_adapter import ZcashMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZCASH_MEMO_TOKEN"),
+    reason="ZCASH_MEMO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZCASH_MEMO_TOKEN"), reason="ZCASH_MEMO_TOKEN not set")

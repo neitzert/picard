@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.las_note_adapter import LasNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAS_TOKEN"),
+    reason="LAS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAS_TOKEN"), reason="LAS_TOKEN not set")

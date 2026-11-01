@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.novatime_note_adapter import NovatimeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOVATIME_TOKEN"),
+    reason="NOVATIME_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOVATIME_TOKEN"), reason="NOVATIME_TOKEN not set")

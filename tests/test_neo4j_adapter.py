@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.neo4j_adapter import Neo4jAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEO4J_URI"),
+    reason="NEO4J_URI not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

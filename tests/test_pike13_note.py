@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.pike13_note_adapter import Pike13NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIKE13_TOKEN"),
+    reason="PIKE13_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PIKE13_TOKEN"), reason="PIKE13_TOKEN not set")

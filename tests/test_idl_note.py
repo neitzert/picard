@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.idl_note_adapter import IdlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IDL_TOKEN"),
+    reason="IDL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IDL_TOKEN"), reason="IDL_TOKEN not set")

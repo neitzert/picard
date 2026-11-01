@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.missinglettr_note_adapter import MissinglettrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MISSINGLETTR_TOKEN"),
+    reason="MISSINGLETTR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MISSINGLETTR_TOKEN"), reason="MISSINGLETTR_TOKEN not set")

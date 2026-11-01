@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cian_note_adapter import CianNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CIAN_TOKEN"),
+    reason="CIAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CIAN_TOKEN"), reason="CIAN_TOKEN not set")

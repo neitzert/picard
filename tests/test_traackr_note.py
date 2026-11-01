@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.traackr_note_adapter import TraackrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRAACKR_TOKEN"),
+    reason="TRAACKR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRAACKR_TOKEN"), reason="TRAACKR_TOKEN not set")
 

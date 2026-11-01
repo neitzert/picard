@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.uds_note_adapter import UdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UDS_TOKEN"),
+    reason="UDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UDS_TOKEN"), reason="UDS_TOKEN not set")

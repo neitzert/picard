@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ceph_note_adapter import CephNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CEPH_MON"),
+    reason="CEPH_MON not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CEPH_TOKEN"), reason="CEPH_TOKEN not set")
 

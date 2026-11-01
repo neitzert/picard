@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_spf_note_adapter import EmailSpfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_SPF_TOKEN"),
+    reason="EMAIL_SPF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_SPF_TOKEN"), reason="EMAIL_SPF_TOKEN not set")

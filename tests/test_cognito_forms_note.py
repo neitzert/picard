@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cognito_forms_note_adapter import CognitoFormsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COGNITO_FORMS_TOKEN"),
+    reason="COGNITO_FORMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COGNITO_FORMS_TOKEN"), reason="COGNITO_FORMS_TOKEN not set")

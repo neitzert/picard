@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.yubico_note_adapter import YubicoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YUBICO_TOKEN"),
+    reason="YUBICO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("YUBICO_TOKEN"), reason="YUBICO_TOKEN not set")
 

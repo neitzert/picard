@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smpte_note_adapter import SmpteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMPTE_TOKEN"),
+    reason="SMPTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMPTE_TOKEN"), reason="SMPTE_TOKEN not set")

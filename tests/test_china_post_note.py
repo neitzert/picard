@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.china_post_note_adapter import ChinaPostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHINA_POST_TOKEN"),
+    reason="CHINA_POST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CHINA_POST_TOKEN"), reason="CHINA_POST_TOKEN not set")
 

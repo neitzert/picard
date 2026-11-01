@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eight_x_8_video_note_adapter import EightX8VideoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EIGHT_X_8_VIDEO_TOKEN"),
+    reason="EIGHT_X_8_VIDEO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EIGHT_X_8_VIDEO_TOKEN"), reason="EIGHT_X_8_VIDEO_TOKEN not set")
 

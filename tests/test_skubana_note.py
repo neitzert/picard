@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.skubana_note_adapter import SkubanaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SKUBANA_TOKEN"),
+    reason="SKUBANA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SKUBANA_TOKEN"), reason="SKUBANA_TOKEN not set")

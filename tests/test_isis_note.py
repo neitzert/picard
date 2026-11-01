@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.isis_note_adapter import IsisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISIS_TOKEN"),
+    reason="ISIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISIS_TOKEN"), reason="ISIS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smd_note_adapter import SmdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMD_TOKEN"),
+    reason="SMD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMD_TOKEN"), reason="SMD_TOKEN not set")

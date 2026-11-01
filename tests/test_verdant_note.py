@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.verdant_note_adapter import VerdantNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERDANT_TOKEN"),
+    reason="VERDANT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERDANT_TOKEN"), reason="VERDANT_TOKEN not set")

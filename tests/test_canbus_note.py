@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.canbus_note_adapter import CanbusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CANBUS_INTERFACE"),
+    reason="CANBUS_INTERFACE not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CANBUS_TOKEN"), reason="CANBUS_TOKEN not set")

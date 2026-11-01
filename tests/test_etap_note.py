@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.etap_note_adapter import EtapNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETAP_TOKEN"),
+    reason="ETAP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ETAP_TOKEN"), reason="ETAP_TOKEN not set")

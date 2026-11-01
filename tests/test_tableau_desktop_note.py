@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.tableau_desktop_note_adapter import TableauDesktopNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TABLEAU_DESKTOP_TOKEN"),
+    reason="TABLEAU_DESKTOP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TABLEAU_DESKTOP_TOKEN"), reason="TABLEAU_DESKTOP_TOKEN not set")

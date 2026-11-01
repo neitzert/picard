@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dali_note_adapter import DaliNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DALI_INTERFACE"),
+    reason="DALI_INTERFACE not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DALI_TOKEN"), reason="DALI_TOKEN not set")

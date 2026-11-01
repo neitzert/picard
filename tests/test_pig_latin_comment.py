@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pig_latin_comment_adapter import PigLatinCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIG_LATIN_COMMENT_API_TOKEN"),
+    reason="PIG_LATIN_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PIG_LATIN_COMMENT_API_TOKEN"), reason="PIG_LATIN_COMMENT_API_TOKEN not set")
 

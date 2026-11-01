@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.lwip_comment_adapter_adapter import LwipCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LWIP_COMMENT_ADAPTER_API_TOKEN"),
+    reason="LWIP_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

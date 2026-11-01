@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.boehringer_vet_note_adapter import BoehringerVetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOEHRINGER_VET_TOKEN"),
+    reason="BOEHRINGER_VET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BOEHRINGER_VET_TOKEN"), reason="BOEHRINGER_VET_TOKEN not set")
 

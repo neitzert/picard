@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tyk_note_adapter import TykNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TYK_TOKEN"),
+    reason="TYK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TYK_TOKEN"), reason="TYK_TOKEN not set")

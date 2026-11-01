@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.form_note_adapter import FormNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORM_TOKEN"),
+    reason="FORM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORM_TOKEN"), reason="FORM_TOKEN not set")

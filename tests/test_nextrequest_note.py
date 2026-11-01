@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nextrequest_note_adapter import NextrequestNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEXTREQUEST_TOKEN"),
+    reason="NEXTREQUEST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NEXTREQUEST_TOKEN"), reason="NEXTREQUEST_TOKEN not set")
 

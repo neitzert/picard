@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.service_channel_note_adapter import ServiceChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICE_CHANNEL_TOKEN"),
+    reason="SERVICE_CHANNEL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SERVICE_CHANNEL_TOKEN"), reason="SERVICE_CHANNEL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.screenlight_note_adapter import ScreenlightNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCREENLIGHT_TOKEN"),
+    reason="SCREENLIGHT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SCREENLIGHT_TOKEN"), reason="SCREENLIGHT_TOKEN not set")
 

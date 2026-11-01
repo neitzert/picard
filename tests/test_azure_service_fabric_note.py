@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_service_fabric_note_adapter import AzureServiceFabricNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_SERVICE_FABRIC_TOKEN"),
+    reason="AZURE_SERVICE_FABRIC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_SERVICE_FABRIC_TOKEN"), reason="AZURE_SERVICE_FABRIC_TOKEN not set")
 

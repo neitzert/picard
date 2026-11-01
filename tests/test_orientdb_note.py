@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.orientdb_note_adapter import OrientdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORIENTDB_TOKEN"),
+    reason="ORIENTDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORIENTDB_TOKEN"), reason="ORIENTDB_TOKEN not set")

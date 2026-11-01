@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.amanda_note_adapter import AmandaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMANDA_TOKEN"),
+    reason="AMANDA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AMANDA_TOKEN"), reason="AMANDA_TOKEN not set")

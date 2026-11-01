@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crystal_pm_note_adapter import CrystalPmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRYSTAL_PM_TOKEN"),
+    reason="CRYSTAL_PM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRYSTAL_PM_TOKEN"), reason="CRYSTAL_PM_TOKEN not set")

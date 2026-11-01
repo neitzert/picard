@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mend_note_adapter import MendNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEND_TOKEN"),
+    reason="MEND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEND_TOKEN"), reason="MEND_TOKEN not set")

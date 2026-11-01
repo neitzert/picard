@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sourcehut_note_adapter import SourcehutNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOURCEHUT_TOKEN"),
+    reason="SOURCEHUT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOURCEHUT_TOKEN"), reason="SOURCEHUT_TOKEN not set")

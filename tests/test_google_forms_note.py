@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.google_forms_note_adapter import GoogleFormsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GOOGLE_TOKEN"),
+    reason="GOOGLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GOOGLE_TOKEN"), reason="GOOGLE_TOKEN not set")

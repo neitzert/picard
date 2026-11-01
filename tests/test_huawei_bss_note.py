@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.huawei_bss_note_adapter import HuaweiBssNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HUAWEI_BSS_TOKEN"),
+    reason="HUAWEI_BSS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HUAWEI_BSS_TOKEN"), reason="HUAWEI_BSS_TOKEN not set")

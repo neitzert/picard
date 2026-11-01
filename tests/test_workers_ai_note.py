@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.workers_ai_note_adapter import WorkersAiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORKERS_AI_TOKEN"),
+    reason="WORKERS_AI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORKERS_AI_TOKEN"), reason="WORKERS_AI_TOKEN not set")

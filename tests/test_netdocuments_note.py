@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.netdocuments_note_adapter import NetdocumentsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETDOCUMENTS_TOKEN"),
+    reason="NETDOCUMENTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NETDOCUMENTS_TOKEN"), reason="NETDOCUMENTS_TOKEN not set")

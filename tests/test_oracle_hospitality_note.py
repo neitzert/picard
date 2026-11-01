@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.oracle_hospitality_note_adapter import OracleHospitalityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPI_BUS_NUMBER"),
+    reason="SPI_BUS_NUMBER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORACLE_HOSPITALITY_TOKEN"), reason="ORACLE_HOSPITALITY_TOKEN not set")

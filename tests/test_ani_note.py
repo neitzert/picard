@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ani_note_adapter import AniNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANI_TOKEN"),
+    reason="ANI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ANI_TOKEN"), reason="ANI_TOKEN not set")

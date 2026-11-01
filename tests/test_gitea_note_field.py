@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gitea_note_field_adapter import GiteaNoteFieldAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITEA_FIELD_TOKEN"),
+    reason="GITEA_FIELD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITEA_FIELD_TOKEN"), reason="GITEA_FIELD_TOKEN not set")

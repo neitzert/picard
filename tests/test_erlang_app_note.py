@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.erlang_app_note_adapter import ErlangAppNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ERLANG_APP_TOKEN"),
+    reason="ERLANG_APP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ERLANG_APP_TOKEN"), reason="ERLANG_APP_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xplane_note_adapter import XplaneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XPLANE_TOKEN"),
+    reason="XPLANE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("XPLANE_TOKEN"), reason="XPLANE_TOKEN not set")
 

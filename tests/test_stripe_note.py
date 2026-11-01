@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stripe_note_adapter import StripeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STRIPE_KEY"),
+    reason="STRIPE_KEY not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STRIPE_KEY"), reason="STRIPE_KEY not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.directx_note_adapter import DirectxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIRECTX_TOKEN"),
+    reason="DIRECTX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DIRECTX_TOKEN"), reason="DIRECTX_TOKEN not set")
 

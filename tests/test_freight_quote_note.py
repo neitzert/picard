@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.freight_quote_note_adapter import FreightQuoteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FREIGHT_QUOTE_TOKEN"),
+    reason="FREIGHT_QUOTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FREIGHT_QUOTE_TOKEN"), reason="FREIGHT_QUOTE_TOKEN not set")

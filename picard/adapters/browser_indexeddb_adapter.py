@@ -111,7 +111,7 @@ class BrowserIndexedDBAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="browser_indexeddb",
+            name="browser-indexeddb",
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
@@ -144,7 +144,7 @@ class BrowserIndexedDBAdapter(Adapter):
         page = await self._ensure_page()
         token = uuid.uuid4().hex
         await page.evaluate(_WRITE_JS, {"token": token, "value": encoded_chunk})
-        return StoredChunkRef(adapter_name="browser_indexeddb", location=token)
+        return StoredChunkRef(adapter_name="browser-indexeddb", location=token)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         page = await self._ensure_page()
@@ -167,7 +167,7 @@ class BrowserIndexedDBAdapter(Adapter):
         for token, value in zip(result["keys"], result["values"]):
             try:
                 if Chunk.decode(value).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="browser_indexeddb", location=token))
+                    refs.append(StoredChunkRef(adapter_name="browser-indexeddb", location=token))
             except Exception:
                 continue
         return refs

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.epacket_note_adapter import EpacketNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EPACKET_TOKEN"),
+    reason="EPACKET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EPACKET_TOKEN"), reason="EPACKET_TOKEN not set")
 

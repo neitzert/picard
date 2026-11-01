@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.glide_apps_note_adapter import GlideAppsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GLIDE_APPS_TOKEN"),
+    reason="GLIDE_APPS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GLIDE_APPS_TOKEN"), reason="GLIDE_APPS_TOKEN not set")

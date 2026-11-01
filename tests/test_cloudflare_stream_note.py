@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cloudflare_stream_note_adapter import CloudflareStreamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDFLARE_STREAM_TOKEN"),
+    reason="CLOUDFLARE_STREAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOUDFLARE_STREAM_TOKEN"), reason="CLOUDFLARE_STREAM_TOKEN not set")

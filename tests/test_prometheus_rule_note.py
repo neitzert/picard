@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.prometheus_rule_note_adapter import PrometheusRuleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROMETHEUS_RULE_TOKEN"),
+    reason="PROMETHEUS_RULE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PROMETHEUS_RULE_TOKEN"), reason="PROMETHEUS_RULE_TOKEN not set")
 

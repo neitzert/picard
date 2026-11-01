@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lpac_note_adapter import LpacNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LPAC_TOKEN"),
+    reason="LPAC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LPAC_TOKEN"), reason="LPAC_TOKEN not set")

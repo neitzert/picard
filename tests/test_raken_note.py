@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.raken_note_adapter import RakenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAKEN_TOKEN"),
+    reason="RAKEN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RAKEN_TOKEN"), reason="RAKEN_TOKEN not set")
 

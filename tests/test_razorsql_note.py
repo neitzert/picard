@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.razorsql_note_adapter import RazorsqlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAZORSQL_TOKEN"),
+    reason="RAZORSQL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RAZORSQL_TOKEN"), reason="RAZORSQL_TOKEN not set")
 

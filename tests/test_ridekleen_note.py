@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ridekleen_note_adapter import RidekleenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RIDEKLEEN_TOKEN"),
+    reason="RIDEKLEEN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RIDEKLEEN_TOKEN"), reason="RIDEKLEEN_TOKEN not set")
 

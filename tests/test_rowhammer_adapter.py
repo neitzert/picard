@@ -1,7 +1,14 @@
 """Tests for rowhammer adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="rowhammer adapter requires Linux x86-64",
+)
+
 from picard.adapters.rowhammer_adapter import RowhammerAdapter
 
 

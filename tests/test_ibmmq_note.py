@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ibmmq_note_adapter import IbmmqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IBMMQ_TOKEN"),
+    reason="IBMMQ_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IBMMQ_TOKEN"), reason="IBMMQ_TOKEN not set")
 

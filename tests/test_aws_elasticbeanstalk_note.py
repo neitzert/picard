@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_elasticbeanstalk_note_adapter import AwsElasticbeanstalkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ELASTICBEANSTALK_TOKEN"),
+    reason="AWS_ELASTICBEANSTALK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_ELASTICBEANSTALK_TOKEN"), reason="AWS_ELASTICBEANSTALK_TOKEN not set")
 

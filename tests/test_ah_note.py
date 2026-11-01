@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ah_note_adapter import AhNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AH_TOKEN"),
+    reason="AH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AH_TOKEN"), reason="AH_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.sisense_note_adapter import SisenseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SISENSE_TOKEN"),
+    reason="SISENSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SISENSE_TOKEN"), reason="SISENSE_TOKEN not set")

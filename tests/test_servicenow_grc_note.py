@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.servicenow_grc_note_adapter import ServicenowGrcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICENOW_GRC_TOKEN"),
+    reason="SERVICENOW_GRC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SERVICENOW_GRC_TOKEN"), reason="SERVICENOW_GRC_TOKEN not set")

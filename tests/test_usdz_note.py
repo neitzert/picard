@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.usdz_note_adapter import UsdzNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USDZ_TOKEN"),
+    reason="USDZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("USDZ_TOKEN"), reason="USDZ_TOKEN not set")

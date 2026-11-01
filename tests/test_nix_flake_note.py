@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nix_flake_note_adapter import NixFlakeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NIX_FLAKE_TOKEN"),
+    reason="NIX_FLAKE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NIX_FLAKE_TOKEN"), reason="NIX_FLAKE_TOKEN not set")

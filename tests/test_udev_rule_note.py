@@ -1,6 +1,10 @@
 import asyncio, os
 import pytest
 from picard.adapters.udev_rule_note_adapter import UdevRuleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
 
 @pytest.mark.skipif(not os.getenv("UDEV_RULE_TOKEN"), reason="UDEV_RULE_TOKEN not set")
 

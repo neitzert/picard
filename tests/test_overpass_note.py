@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.overpass_note_adapter import OverpassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OVERPASS_TOKEN"),
+    reason="OVERPASS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OVERPASS_TOKEN"), reason="OVERPASS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bim360_note_adapter import Bim360NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIM360_TOKEN"),
+    reason="BIM360_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BIM360_TOKEN"), reason="BIM360_TOKEN not set")
 

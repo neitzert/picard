@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.semios_note_adapter import SemiosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEMIOS_TOKEN"),
+    reason="SEMIOS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SEMIOS_TOKEN"), reason="SEMIOS_TOKEN not set")

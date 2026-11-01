@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.css_comment_adapter import CssCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CSS_COMMENT_API_TOKEN"),
+    reason="CSS_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

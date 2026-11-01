@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ms_dynamics365_note_adapter import MsDynamics365NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MS_DYNAMICS365_TOKEN"),
+    reason="MS_DYNAMICS365_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MS_DYNAMICS365_TOKEN"), reason="MS_DYNAMICS365_TOKEN not set")

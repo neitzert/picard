@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salon_iris_note_adapter import SalonIrisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALON_IRIS_TOKEN"),
+    reason="SALON_IRIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALON_IRIS_TOKEN"), reason="SALON_IRIS_TOKEN not set")

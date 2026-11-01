@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.revolut_note_adapter import RevolutNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REVOLUT_TOKEN"),
+    reason="REVOLUT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REVOLUT_TOKEN"), reason="REVOLUT_TOKEN not set")

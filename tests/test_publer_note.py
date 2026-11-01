@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.publer_note_adapter import PublerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUBLER_TOKEN"),
+    reason="PUBLER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PUBLER_TOKEN"), reason="PUBLER_TOKEN not set")

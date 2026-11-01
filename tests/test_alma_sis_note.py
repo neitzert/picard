@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.alma_sis_note_adapter import AlmaSisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALMA_SIS_TOKEN"),
+    reason="ALMA_SIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALMA_SIS_TOKEN"), reason="ALMA_SIS_TOKEN not set")

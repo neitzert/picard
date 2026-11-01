@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wordclock_note_adapter import WordclockNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORDCLOCK_TOKEN"),
+    reason="WORDCLOCK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORDCLOCK_TOKEN"), reason="WORDCLOCK_TOKEN not set")

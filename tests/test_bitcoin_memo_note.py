@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bitcoin_memo_note_adapter import BitcoinMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BITCOIN_RPC_URL"),
+    reason="BITCOIN_RPC_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BITCOIN_MEMO_TOKEN"), reason="BITCOIN_MEMO_TOKEN not set")

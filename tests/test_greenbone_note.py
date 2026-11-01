@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.greenbone_note_adapter import GreenboneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GREENBONE_TOKEN"),
+    reason="GREENBONE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GREENBONE_TOKEN"), reason="GREENBONE_TOKEN not set")
 

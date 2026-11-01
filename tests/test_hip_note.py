@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hip_note_adapter import HipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIP_TOKEN"),
+    reason="HIP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HIP_TOKEN"), reason="HIP_TOKEN not set")
 

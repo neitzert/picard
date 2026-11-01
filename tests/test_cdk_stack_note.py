@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cdk_stack_note_adapter import CdkStackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CDK_STACK_TOKEN"),
+    reason="CDK_STACK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CDK_STACK_TOKEN"), reason="CDK_STACK_TOKEN not set")

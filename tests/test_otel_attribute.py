@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.otel_attribute_adapter import OtelAttributeAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OTEL_ATTRIBUTE_TOKEN"),
+    reason="OTEL_ATTRIBUTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OTEL_ATTRIBUTE_TOKEN"), reason="OTEL_ATTRIBUTE_TOKEN not set")

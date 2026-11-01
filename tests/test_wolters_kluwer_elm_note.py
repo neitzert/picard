@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.wolters_kluwer_elm_note_adapter import WoltersKluwerElmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WOLTERS_KLUWER_ELM_TOKEN"),
+    reason="WOLTERS_KLUWER_ELM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WOLTERS_KLUWER_ELM_TOKEN"), reason="WOLTERS_KLUWER_ELM_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.zip_comment_adapter import ZipCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZIP_COMMENT_API_TOKEN"),
+    reason="ZIP_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

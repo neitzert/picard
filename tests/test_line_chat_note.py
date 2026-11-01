@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.line_chat_note_adapter import LineChatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINE_CHAT_TOKEN"),
+    reason="LINE_CHAT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LINE_CHAT_TOKEN"), reason="LINE_CHAT_TOKEN not set")
 

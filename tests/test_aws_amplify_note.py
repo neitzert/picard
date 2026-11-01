@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_amplify_note_adapter import AwsAmplifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_AMPLIFY_TOKEN"),
+    reason="AWS_AMPLIFY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_AMPLIFY_TOKEN"), reason="AWS_AMPLIFY_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agent_wise_note_adapter import AgentWiseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGENT_WISE_TOKEN"),
+    reason="AGENT_WISE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AGENT_WISE_TOKEN"), reason="AGENT_WISE_TOKEN not set")
 

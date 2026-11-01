@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kindful_note_adapter import KindfulNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KINDFUL_TOKEN"),
+    reason="KINDFUL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KINDFUL_TOKEN"), reason="KINDFUL_TOKEN not set")

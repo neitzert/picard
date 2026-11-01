@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mdadm_note_adapter import MdadmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MDADM_TOKEN"),
+    reason="MDADM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MDADM_TOKEN"), reason="MDADM_TOKEN not set")
 

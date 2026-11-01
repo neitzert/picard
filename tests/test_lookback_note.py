@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lookback_note_adapter import LookbackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOOKBACK_TOKEN"),
+    reason="LOOKBACK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LOOKBACK_TOKEN"), reason="LOOKBACK_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.firmex_note_adapter import FirmexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIRMEX_TOKEN"),
+    reason="FIRMEX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FIRMEX_TOKEN"), reason="FIRMEX_TOKEN not set")
 

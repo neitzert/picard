@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.csharp_xmldoc_adapter import CsharpXmldocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CSHARP_XMLDOC_TOKEN"),
+    reason="CSHARP_XMLDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CSHARP_XMLDOC_TOKEN"), reason="CSHARP_XMLDOC_TOKEN not set")

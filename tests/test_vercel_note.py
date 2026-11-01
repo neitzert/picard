@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vercel_note_adapter import VercelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERCEL_TOKEN"),
+    reason="VERCEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERCEL_TOKEN"), reason="VERCEL_TOKEN not set")

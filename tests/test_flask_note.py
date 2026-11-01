@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flask_note_adapter import FlaskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLASK_TOKEN"),
+    reason="FLASK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLASK_TOKEN"), reason="FLASK_TOKEN not set")

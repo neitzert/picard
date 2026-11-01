@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.python_sitecustomize_note_adapter import PythonSitecustomizeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PYTHON_SITECUSTOMIZE_TOKEN"),
+    reason="PYTHON_SITECUSTOMIZE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PYTHON_SITECUSTOMIZE_TOKEN"), reason="PYTHON_SITECUSTOMIZE_TOKEN not set")
 

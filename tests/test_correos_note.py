@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.correos_note_adapter import CorreosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORREOS_TOKEN"),
+    reason="CORREOS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CORREOS_TOKEN"), reason="CORREOS_TOKEN not set")
 

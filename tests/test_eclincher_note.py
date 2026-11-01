@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eclincher_note_adapter import EclincherNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ECLINCHER_TOKEN"),
+    reason="ECLINCHER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ECLINCHER_TOKEN"), reason="ECLINCHER_TOKEN not set")
 

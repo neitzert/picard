@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.transaction_desk_note_adapter import TransactionDeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRANSACTION_DESK_TOKEN"),
+    reason="TRANSACTION_DESK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRANSACTION_DESK_TOKEN"), reason="TRANSACTION_DESK_TOKEN not set")

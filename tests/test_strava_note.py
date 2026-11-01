@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.strava_note_adapter import StravaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STRAVA_TOKEN"),
+    reason="STRAVA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STRAVA_TOKEN"), reason="STRAVA_TOKEN not set")
 

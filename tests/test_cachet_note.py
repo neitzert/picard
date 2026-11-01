@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cachet_note_adapter import CachetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CACHET_TOKEN"),
+    reason="CACHET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CACHET_TOKEN"), reason="CACHET_TOKEN not set")
 

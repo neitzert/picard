@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_nlp_note_adapter import GcpNlpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_NLP_TOKEN"),
+    reason="GCP_NLP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_NLP_TOKEN"), reason="GCP_NLP_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dcs_world_note_adapter import DcsWorldNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DCS_WORLD_TOKEN"),
+    reason="DCS_WORLD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DCS_WORLD_TOKEN"), reason="DCS_WORLD_TOKEN not set")
 

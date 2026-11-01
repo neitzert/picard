@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.medidata_rave_note_adapter import MedidataRaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDIDATA_RAVE_TOKEN"),
+    reason="MEDIDATA_RAVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEDIDATA_RAVE_TOKEN"), reason="MEDIDATA_RAVE_TOKEN not set")

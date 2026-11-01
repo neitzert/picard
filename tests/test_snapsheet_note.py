@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.snapsheet_note_adapter import SnapsheetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SNAPSHEET_TOKEN"),
+    reason="SNAPSHEET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SNAPSHEET_TOKEN"), reason="SNAPSHEET_TOKEN not set")
 

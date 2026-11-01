@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.workforce_ready_note_adapter import WorkforceReadyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORKFORCE_READY_TOKEN"),
+    reason="WORKFORCE_READY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WORKFORCE_READY_TOKEN"), reason="WORKFORCE_READY_TOKEN not set")
 

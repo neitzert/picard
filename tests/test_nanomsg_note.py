@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nanomsg_note_adapter import NanomsgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NANOMSG_TOKEN"),
+    reason="NANOMSG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NANOMSG_TOKEN"), reason="NANOMSG_TOKEN not set")

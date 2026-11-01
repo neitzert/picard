@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.visibility_note_adapter import VisibilityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VISIBILITY_TOKEN"),
+    reason="VISIBILITY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VISIBILITY_TOKEN"), reason="VISIBILITY_TOKEN not set")
 

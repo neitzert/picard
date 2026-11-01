@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.icmp_message_note_adapter import IcmpMessageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ICMP_MESSAGE_TOKEN"),
+    reason="ICMP_MESSAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ICMP_MESSAGE_TOKEN"), reason="ICMP_MESSAGE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shimadzu_labsolutions_note_adapter import ShimadzuLabsolutionsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHIMADZU_LABSOLUTIONS_TOKEN"),
+    reason="SHIMADZU_LABSOLUTIONS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHIMADZU_LABSOLUTIONS_TOKEN"), reason="SHIMADZU_LABSOLUTIONS_TOKEN not set")

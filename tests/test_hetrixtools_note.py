@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hetrixtools_note_adapter import HetrixtoolsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HETRIXTOOLS_TOKEN"),
+    reason="HETRIXTOOLS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HETRIXTOOLS_TOKEN"), reason="HETRIXTOOLS_TOKEN not set")
 

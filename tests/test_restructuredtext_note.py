@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.restructuredtext_note_adapter import RestructuredtextNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RESTRUCTUREDTEXT_TOKEN"),
+    reason="RESTRUCTUREDTEXT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RESTRUCTUREDTEXT_TOKEN"), reason="RESTRUCTUREDTEXT_TOKEN not set")
 

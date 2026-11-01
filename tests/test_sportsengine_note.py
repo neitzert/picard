@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.sportsengine_note_adapter import SportsengineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPORTSENGINE_TOKEN"),
+    reason="SPORTSENGINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPORTSENGINE_TOKEN"), reason="SPORTSENGINE_TOKEN not set")

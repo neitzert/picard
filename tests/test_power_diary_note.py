@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.power_diary_note_adapter import PowerDiaryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POWER_DIARY_TOKEN"),
+    reason="POWER_DIARY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POWER_DIARY_TOKEN"), reason="POWER_DIARY_TOKEN not set")

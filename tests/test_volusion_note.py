@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.volusion_note_adapter import VolusionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VOLUSION_TOKEN"),
+    reason="VOLUSION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VOLUSION_TOKEN"), reason="VOLUSION_TOKEN not set")

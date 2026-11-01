@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.homebrew_description_adapter import HomebrewDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOMEBREW_TOKEN"),
+    reason="HOMEBREW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HOMEBREW_TOKEN"), reason="HOMEBREW_TOKEN not set")

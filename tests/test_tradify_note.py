@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tradify_note_adapter import TradifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRADIFY_TOKEN"),
+    reason="TRADIFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRADIFY_TOKEN"), reason="TRADIFY_TOKEN not set")

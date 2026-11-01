@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.statii_note_adapter import StatiiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STATII_TOKEN"),
+    reason="STATII_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STATII_TOKEN"), reason="STATII_TOKEN not set")

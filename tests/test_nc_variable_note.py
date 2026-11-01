@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nc_variable_note_adapter import NcVariableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NC_VARIABLE_TOKEN"),
+    reason="NC_VARIABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NC_VARIABLE_TOKEN"), reason="NC_VARIABLE_TOKEN not set")

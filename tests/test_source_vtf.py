@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.source_vtf_adapter import SourceVtfAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOURCE_VTF_TOKEN"),
+    reason="SOURCE_VTF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOURCE_VTF_TOKEN"), reason="SOURCE_VTF_TOKEN not set")

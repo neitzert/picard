@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.workiva_note_adapter import WorkivaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORKIVA_TOKEN"),
+    reason="WORKIVA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORKIVA_TOKEN"), reason="WORKIVA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.screenflow_note_adapter import ScreenflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCREENFLOW_TOKEN"),
+    reason="SCREENFLOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCREENFLOW_TOKEN"), reason="SCREENFLOW_TOKEN not set")

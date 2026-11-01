@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agworld_note_adapter import AgworldNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGWORLD_TOKEN"),
+    reason="AGWORLD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGWORLD_TOKEN"), reason="AGWORLD_TOKEN not set")

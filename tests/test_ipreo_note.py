@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ipreo_note_adapter import IpreoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPREO_TOKEN"),
+    reason="IPREO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IPREO_TOKEN"), reason="IPREO_TOKEN not set")
 

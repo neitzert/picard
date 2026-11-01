@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.simplybook_note_adapter import SimplybookNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIMPLYBOOK_TOKEN"),
+    reason="SIMPLYBOOK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIMPLYBOOK_TOKEN"), reason="SIMPLYBOOK_TOKEN not set")

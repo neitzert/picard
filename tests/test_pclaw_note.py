@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pclaw_note_adapter import PclawNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PCLAW_TOKEN"),
+    reason="PCLAW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PCLAW_TOKEN"), reason="PCLAW_TOKEN not set")

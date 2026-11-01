@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.woodwing_note_adapter import WoodwingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WOODWING_TOKEN"),
+    reason="WOODWING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WOODWING_TOKEN"), reason="WOODWING_TOKEN not set")

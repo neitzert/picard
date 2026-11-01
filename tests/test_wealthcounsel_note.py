@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wealthcounsel_note_adapter import WealthcounselNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEALTHCOUNSEL_TOKEN"),
+    reason="WEALTHCOUNSEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEALTHCOUNSEL_TOKEN"), reason="WEALTHCOUNSEL_TOKEN not set")

@@ -50,7 +50,7 @@ class PosthogEventAdapter(Adapter):
         }
         # Decode manifest_id from chunk
         try:
-            from picard.chunk import Chunk
+            from picard.chunker import Chunk
             c = Chunk.decode(encoded_chunk)
             payload["properties"]["picard_manifest"] = c.manifest_id
         except Exception:

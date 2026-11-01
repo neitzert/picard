@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lawpay_note_adapter import LawpayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAWPAY_TOKEN"),
+    reason="LAWPAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LAWPAY_TOKEN"), reason="LAWPAY_TOKEN not set")
 

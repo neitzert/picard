@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rkhunter_note_adapter import RkhunterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RKHUNTER_TOKEN"),
+    reason="RKHUNTER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RKHUNTER_TOKEN"), reason="RKHUNTER_TOKEN not set")
 

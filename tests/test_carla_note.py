@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carla_note_adapter import CarlaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARLA_TOKEN"),
+    reason="CARLA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CARLA_TOKEN"), reason="CARLA_TOKEN not set")
 

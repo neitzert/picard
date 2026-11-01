@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nordpass_note_adapter import NordpassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NORDPASS_TOKEN"),
+    reason="NORDPASS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NORDPASS_TOKEN"), reason="NORDPASS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.abacus_note_adapter import AbacusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ABACUS_TOKEN"),
+    reason="ABACUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ABACUS_TOKEN"), reason="ABACUS_TOKEN not set")

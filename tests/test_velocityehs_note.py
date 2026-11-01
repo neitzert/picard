@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.velocityehs_note_adapter import VelocityehsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VELOCITYEHS_TOKEN"),
+    reason="VELOCITYEHS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VELOCITYEHS_TOKEN"), reason="VELOCITYEHS_TOKEN not set")

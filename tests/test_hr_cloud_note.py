@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.hr_cloud_note_adapter import HrCloudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HR_CLOUD_TOKEN"),
+    reason="HR_CLOUD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HR_CLOUD_TOKEN"), reason="HR_CLOUD_TOKEN not set")

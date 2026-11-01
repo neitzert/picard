@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lvm_note_adapter import LvmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LVM_VG"),
+    reason="LVM_VG not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LVM_TOKEN"), reason="LVM_TOKEN not set")
 

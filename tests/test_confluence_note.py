@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.confluence_note_adapter import ConfluenceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONFLUENCE_TOKEN"),
+    reason="CONFLUENCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONFLUENCE_TOKEN"), reason="CONFLUENCE_TOKEN not set")

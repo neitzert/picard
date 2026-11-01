@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scout_apm_note_adapter import ScoutApmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCOUT_APM_TOKEN"),
+    reason="SCOUT_APM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SCOUT_APM_TOKEN"), reason="SCOUT_APM_TOKEN not set")
 

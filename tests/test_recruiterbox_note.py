@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.recruiterbox_note_adapter import RecruiterboxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RECRUITERBOX_TOKEN"),
+    reason="RECRUITERBOX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RECRUITERBOX_TOKEN"), reason="RECRUITERBOX_TOKEN not set")

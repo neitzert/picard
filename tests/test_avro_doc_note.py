@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.avro_doc_note_adapter import AvroDocNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVRO_DOC_TOKEN"),
+    reason="AVRO_DOC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AVRO_DOC_TOKEN"), reason="AVRO_DOC_TOKEN not set")
 

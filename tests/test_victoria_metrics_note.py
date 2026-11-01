@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.victoria_metrics_note_adapter import VictoriaMetricsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VICTORIA_METRICS_TOKEN"), reason="VICTORIA_METRICS_TOKEN not set")

@@ -1,7 +1,14 @@
 """Tests for unix-xattr adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="unix-xattr adapter requires Linux",
+)
+
 from picard.adapters.unix_xattr import UnixXattrAdapter
 
 

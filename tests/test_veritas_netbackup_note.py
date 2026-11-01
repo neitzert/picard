@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.veritas_netbackup_note_adapter import VeritasNetbackupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERITAS_NETBACKUP_TOKEN"),
+    reason="VERITAS_NETBACKUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERITAS_NETBACKUP_TOKEN"), reason="VERITAS_NETBACKUP_TOKEN not set")

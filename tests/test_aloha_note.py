@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aloha_note_adapter import AlohaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALOHA_TOKEN"),
+    reason="ALOHA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALOHA_TOKEN"), reason="ALOHA_TOKEN not set")

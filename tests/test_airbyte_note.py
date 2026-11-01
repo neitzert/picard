@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airbyte_note_adapter import AirbyteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRBYTE_TOKEN"),
+    reason="AIRBYTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AIRBYTE_TOKEN"), reason="AIRBYTE_TOKEN not set")

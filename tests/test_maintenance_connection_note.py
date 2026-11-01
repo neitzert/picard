@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.maintenance_connection_note_adapter import MaintenanceConnectionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAINTENANCE_CONNECTION_TOKEN"),
+    reason="MAINTENANCE_CONNECTION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MAINTENANCE_CONNECTION_TOKEN"), reason="MAINTENANCE_CONNECTION_TOKEN not set")
 

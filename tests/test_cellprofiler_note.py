@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cellprofiler_note_adapter import CellprofilerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CELLPROFILER_TOKEN"),
+    reason="CELLPROFILER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CELLPROFILER_TOKEN"), reason="CELLPROFILER_TOKEN not set")

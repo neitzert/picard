@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.chronogolf_note_adapter import ChronogolfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHRONOGOLF_TOKEN"),
+    reason="CHRONOGOLF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHRONOGOLF_TOKEN"), reason="CHRONOGOLF_TOKEN not set")

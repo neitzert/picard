@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.cvs_commit_comment_adapter import CvsCommitCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CVS_COMMIT_COMMENT_API_TOKEN"),
+    reason="CVS_COMMIT_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

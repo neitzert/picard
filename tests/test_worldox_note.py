@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.worldox_note_adapter import WorldoxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORLDOX_TOKEN"),
+    reason="WORLDOX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORLDOX_TOKEN"), reason="WORLDOX_TOKEN not set")

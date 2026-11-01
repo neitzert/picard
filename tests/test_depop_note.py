@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.depop_note_adapter import DepopNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEPOP_TOKEN"),
+    reason="DEPOP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DEPOP_TOKEN"), reason="DEPOP_TOKEN not set")
 

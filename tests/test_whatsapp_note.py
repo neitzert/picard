@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.whatsapp_note_adapter import WhatsappNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WHATSAPP_TOKEN"),
+    reason="WHATSAPP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WHATSAPP_TOKEN"), reason="WHATSAPP_TOKEN not set")

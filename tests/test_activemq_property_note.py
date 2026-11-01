@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.activemq_property_note_adapter import ActivemqPropertyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACTIVEMQ_PROPERTY_TOKEN"),
+    reason="ACTIVEMQ_PROPERTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ACTIVEMQ_PROPERTY_TOKEN"), reason="ACTIVEMQ_PROPERTY_TOKEN not set")
 

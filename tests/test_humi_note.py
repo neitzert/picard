@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.humi_note_adapter import HumiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HUMI_TOKEN"),
+    reason="HUMI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HUMI_TOKEN"), reason="HUMI_TOKEN not set")
 

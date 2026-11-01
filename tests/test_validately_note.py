@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.validately_note_adapter import ValidatelyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VALIDATELY_TOKEN"),
+    reason="VALIDATELY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VALIDATELY_TOKEN"), reason="VALIDATELY_TOKEN not set")
 

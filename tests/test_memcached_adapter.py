@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.memcached import MemcachedAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEMCACHED_HOST"),
+    reason="MEMCACHED_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

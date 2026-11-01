@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.microdata_note_adapter import MicrodataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MICRODATA_TOKEN"),
+    reason="MICRODATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MICRODATA_TOKEN"), reason="MICRODATA_TOKEN not set")

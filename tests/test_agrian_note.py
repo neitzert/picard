@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agrian_note_adapter import AgrianNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGRIAN_TOKEN"),
+    reason="AGRIAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGRIAN_TOKEN"), reason="AGRIAN_TOKEN not set")

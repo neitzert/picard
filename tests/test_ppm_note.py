@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ppm_note_adapter import PpmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PPM_TOKEN"),
+    reason="PPM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PPM_TOKEN"), reason="PPM_TOKEN not set")

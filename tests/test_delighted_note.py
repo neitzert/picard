@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.delighted_note_adapter import DelightedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DELIGHTED_TOKEN"),
+    reason="DELIGHTED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DELIGHTED_TOKEN"), reason="DELIGHTED_TOKEN not set")

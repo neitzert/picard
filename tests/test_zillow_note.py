@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zillow_note_adapter import ZillowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZILLOW_TOKEN"),
+    reason="ZILLOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZILLOW_TOKEN"), reason="ZILLOW_TOKEN not set")

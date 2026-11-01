@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.talking_points_note_adapter import TalkingPointsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TALKING_POINTS_TOKEN"),
+    reason="TALKING_POINTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TALKING_POINTS_TOKEN"), reason="TALKING_POINTS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zendesk_note_adapter import ZendeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZENDESK_TOKEN"),
+    reason="ZENDESK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZENDESK_TOKEN"), reason="ZENDESK_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kangarootime_note_adapter import KangarootimeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KANGAROOTIME_TOKEN"),
+    reason="KANGAROOTIME_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KANGAROOTIME_TOKEN"), reason="KANGAROOTIME_TOKEN not set")

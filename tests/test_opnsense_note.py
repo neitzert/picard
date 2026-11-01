@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opnsense_note_adapter import OpnsenseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPNSENSE_TOKEN"),
+    reason="OPNSENSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPNSENSE_TOKEN"), reason="OPNSENSE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.compumed_note_adapter import CompumedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COMPUMED_TOKEN"),
+    reason="COMPUMED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COMPUMED_TOKEN"), reason="COMPUMED_TOKEN not set")

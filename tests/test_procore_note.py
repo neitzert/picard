@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.procore_note_adapter import ProcoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROCORE_TOKEN"),
+    reason="PROCORE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PROCORE_TOKEN"), reason="PROCORE_TOKEN not set")
 

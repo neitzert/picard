@@ -10,6 +10,14 @@ from unittest.mock import patch
 from picard.adapters.dram_refresh_adapter import DramRefreshAdapter
 from picard.adapters.base import StoredChunkRef
 
+import sys
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="requires Linux",
+)
+
+
 SHORT_CHUNK = "hello"  # 5 bytes, within 6-byte limit
 
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.i_audit_note_adapter import IAuditNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("I_AUDIT_TOKEN"),
+    reason="I_AUDIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("I_AUDIT_TOKEN"), reason="I_AUDIT_TOKEN not set")

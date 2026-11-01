@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wercs_note_adapter import WercsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WERCS_TOKEN"),
+    reason="WERCS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WERCS_TOKEN"), reason="WERCS_TOKEN not set")
 

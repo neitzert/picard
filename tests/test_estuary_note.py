@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.estuary_note_adapter import EstuaryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ESTUARY_TOKEN"),
+    reason="ESTUARY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ESTUARY_TOKEN"), reason="ESTUARY_TOKEN not set")

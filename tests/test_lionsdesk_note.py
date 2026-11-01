@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lionsdesk_note_adapter import LionsdeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIONSDESK_TOKEN"),
+    reason="LIONSDESK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIONSDESK_TOKEN"), reason="LIONSDESK_TOKEN not set")
 

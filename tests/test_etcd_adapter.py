@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.etcd import EtcdAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETCD_HOST"),
+    reason="ETCD_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

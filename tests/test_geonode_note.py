@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.geonode_note_adapter import GeonodeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GEONODE_TOKEN"),
+    reason="GEONODE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GEONODE_TOKEN"), reason="GEONODE_TOKEN not set")

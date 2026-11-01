@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kronos_note_adapter import KronosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KRONOS_TOKEN"),
+    reason="KRONOS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KRONOS_TOKEN"), reason="KRONOS_TOKEN not set")

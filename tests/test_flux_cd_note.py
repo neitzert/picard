@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flux_cd_note_adapter import FluxCdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLUX_CD_TOKEN"),
+    reason="FLUX_CD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FLUX_CD_TOKEN"), reason="FLUX_CD_TOKEN not set")
 

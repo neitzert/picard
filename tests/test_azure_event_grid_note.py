@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_event_grid_note_adapter import AzureEventGridNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_EVENT_GRID_TOKEN"),
+    reason="AZURE_EVENT_GRID_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_EVENT_GRID_TOKEN"), reason="AZURE_EVENT_GRID_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_memorystore_note_adapter import GcpMemorystoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_MEMORYSTORE_TOKEN"), reason="GCP_MEMORYSTORE_TOKEN not set")
 

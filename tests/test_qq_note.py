@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qq_note_adapter import QqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QQ_TOKEN"),
+    reason="QQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QQ_TOKEN"), reason="QQ_TOKEN not set")

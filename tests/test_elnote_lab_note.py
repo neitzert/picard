@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.elnote_lab_note_adapter import ElnoteLabNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELNOTE_LAB_TOKEN"),
+    reason="ELNOTE_LAB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ELNOTE_LAB_TOKEN"), reason="ELNOTE_LAB_TOKEN not set")

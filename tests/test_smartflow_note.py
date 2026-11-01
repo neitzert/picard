@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smartflow_note_adapter import SmartflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMARTFLOW_TOKEN"),
+    reason="SMARTFLOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMARTFLOW_TOKEN"), reason="SMARTFLOW_TOKEN not set")

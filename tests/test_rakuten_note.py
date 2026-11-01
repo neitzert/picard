@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rakuten_note_adapter import RakutenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAKUTEN_TOKEN"),
+    reason="RAKUTEN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAKUTEN_TOKEN"), reason="RAKUTEN_TOKEN not set")

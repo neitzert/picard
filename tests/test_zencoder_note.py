@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zencoder_note_adapter import ZencoderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZENCODER_TOKEN"),
+    reason="ZENCODER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZENCODER_TOKEN"), reason="ZENCODER_TOKEN not set")

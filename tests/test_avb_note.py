@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.avb_note_adapter import AvbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVB_TOKEN"),
+    reason="AVB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AVB_TOKEN"), reason="AVB_TOKEN not set")

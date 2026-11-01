@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.praxis_emr_note_adapter import PraxisEmrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRAXIS_EMR_TOKEN"),
+    reason="PRAXIS_EMR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRAXIS_EMR_TOKEN"), reason="PRAXIS_EMR_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pkl_note_adapter import PklNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PKL_TOKEN"),
+    reason="PKL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PKL_TOKEN"), reason="PKL_TOKEN not set")

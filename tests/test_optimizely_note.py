@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.optimizely_note_adapter import OptimizelyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPTIMIZELY_TOKEN"),
+    reason="OPTIMIZELY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPTIMIZELY_TOKEN"), reason="OPTIMIZELY_TOKEN not set")
 

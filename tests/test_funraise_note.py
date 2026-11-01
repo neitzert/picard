@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.funraise_note_adapter import FunraiseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FUNRAISE_TOKEN"),
+    reason="FUNRAISE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FUNRAISE_TOKEN"), reason="FUNRAISE_TOKEN not set")

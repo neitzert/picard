@@ -203,7 +203,7 @@ class EbpfMapAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="ebpf_map",
+            name="ebpf-map",
             max_chunk_bytes=self._max,
             persistent=True,
             ordered=False,
@@ -237,7 +237,7 @@ class EbpfMapAdapter(Adapter):
         value_bytes = encoded_chunk.encode("utf-8")
         _map_update(fd, self._key_bytes(token), value_bytes)
         location = f"ebpf://{self._map_name}/{token}"
-        return StoredChunkRef(adapter_name="ebpf_map", location=location)
+        return StoredChunkRef(adapter_name="ebpf-map", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         token = ref.location.rsplit("/", 1)[-1]
@@ -275,7 +275,7 @@ class EbpfMapAdapter(Adapter):
                 if Chunk.decode(data).manifest_id == manifest_id:
                     refs.append(
                         StoredChunkRef(
-                            adapter_name="ebpf_map",
+                            adapter_name="ebpf-map",
                             location=f"ebpf://{self._map_name}/{token}",
                         )
                     )

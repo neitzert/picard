@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dante_note_adapter import DanteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DANTE_TOKEN"),
+    reason="DANTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DANTE_TOKEN"), reason="DANTE_TOKEN not set")

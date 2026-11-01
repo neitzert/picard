@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oneupapp_note_adapter import OneupappNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ONEUPAPP_TOKEN"),
+    reason="ONEUPAPP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ONEUPAPP_TOKEN"), reason="ONEUPAPP_TOKEN not set")

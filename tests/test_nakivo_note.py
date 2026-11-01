@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nakivo_note_adapter import NakivoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NAKIVO_TOKEN"),
+    reason="NAKIVO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NAKIVO_TOKEN"), reason="NAKIVO_TOKEN not set")

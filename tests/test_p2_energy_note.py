@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.p2_energy_note_adapter import P2EnergyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("P2_ENERGY_TOKEN"),
+    reason="P2_ENERGY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("P2_ENERGY_TOKEN"), reason="P2_ENERGY_TOKEN not set")

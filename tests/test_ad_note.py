@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ad_note_adapter import AdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AD_TOKEN"),
+    reason="AD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AD_TOKEN"), reason="AD_TOKEN not set")
 

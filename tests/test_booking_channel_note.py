@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.booking_channel_note_adapter import BookingChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOOKING_CHANNEL_TOKEN"),
+    reason="BOOKING_CHANNEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BOOKING_CHANNEL_TOKEN"), reason="BOOKING_CHANNEL_TOKEN not set")

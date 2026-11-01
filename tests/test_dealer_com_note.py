@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.dealer_com_note_adapter import DealerComNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEALER_COM_TOKEN"),
+    reason="DEALER_COM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEALER_COM_TOKEN"), reason="DEALER_COM_TOKEN not set")

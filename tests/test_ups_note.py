@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ups_note_adapter import UpsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UPS_TOKEN"),
+    reason="UPS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("UPS_TOKEN"), reason="UPS_TOKEN not set")
 

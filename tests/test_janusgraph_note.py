@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.janusgraph_note_adapter import JanusgraphNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JANUSGRAPH_TOKEN"),
+    reason="JANUSGRAPH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JANUSGRAPH_TOKEN"), reason="JANUSGRAPH_TOKEN not set")

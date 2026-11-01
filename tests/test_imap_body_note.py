@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.imap_body_note_adapter import ImapBodyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IMAP_HOST"),
+    reason="IMAP_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IMAP_BODY_TOKEN"), reason="IMAP_BODY_TOKEN not set")

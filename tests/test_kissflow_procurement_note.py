@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kissflow_procurement_note_adapter import KissflowProcurementNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KISSFLOW_PROCUREMENT_TOKEN"),
+    reason="KISSFLOW_PROCUREMENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KISSFLOW_PROCUREMENT_TOKEN"), reason="KISSFLOW_PROCUREMENT_TOKEN not set")

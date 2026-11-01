@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arm_template_note_adapter import ArmTemplateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARM_TEMPLATE_TOKEN"),
+    reason="ARM_TEMPLATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARM_TEMPLATE_TOKEN"), reason="ARM_TEMPLATE_TOKEN not set")

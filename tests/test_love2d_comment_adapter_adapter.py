@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.love2d_comment_adapter_adapter import Love2dCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOVE2D_COMMENT_ADAPTER_API_TOKEN"),
+    reason="LOVE2D_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

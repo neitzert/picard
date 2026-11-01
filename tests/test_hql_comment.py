@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hql_comment_adapter import HqlCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HQL_COMMENT_API_TOKEN"),
+    reason="HQL_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HQL_COMMENT_API_TOKEN"), reason="HQL_COMMENT_API_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.perl_pod_adapter import PerlPodAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PERL_POD_TOKEN"),
+    reason="PERL_POD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PERL_POD_TOKEN"), reason="PERL_POD_TOKEN not set")

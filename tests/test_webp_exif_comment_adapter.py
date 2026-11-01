@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.webp_exif_comment_adapter import WebpExifCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBP_EXIF_COMMENT_API_TOKEN"),
+    reason="WEBP_EXIF_COMMENT_API_TOKEN not set",
+)
+
+
 def _enc(mid="m1"):
     from picard.chunker import Chunk
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()

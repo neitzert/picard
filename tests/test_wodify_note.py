@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.wodify_note_adapter import WodifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WODIFY_TOKEN"),
+    reason="WODIFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WODIFY_TOKEN"), reason="WODIFY_TOKEN not set")

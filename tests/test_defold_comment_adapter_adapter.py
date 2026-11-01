@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.defold_comment_adapter_adapter import DefoldCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEFOLD_COMMENT_ADAPTER_API_TOKEN"),
+    reason="DEFOLD_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

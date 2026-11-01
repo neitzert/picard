@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gorilladesk_note_adapter import GorilladeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GORILLADESK_TOKEN"),
+    reason="GORILLADESK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GORILLADESK_TOKEN"), reason="GORILLADESK_TOKEN not set")

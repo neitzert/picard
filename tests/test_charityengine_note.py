@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.charityengine_note_adapter import CharityengineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHARITYENGINE_TOKEN"),
+    reason="CHARITYENGINE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CHARITYENGINE_TOKEN"), reason="CHARITYENGINE_TOKEN not set")
 

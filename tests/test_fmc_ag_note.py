@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fmc_ag_note_adapter import FmcAgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FMC_AG_TOKEN"),
+    reason="FMC_AG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FMC_AG_TOKEN"), reason="FMC_AG_TOKEN not set")
 

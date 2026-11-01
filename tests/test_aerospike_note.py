@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aerospike_note_adapter import AerospikeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AEROSPIKE_HOST"),
+    reason="AEROSPIKE_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AEROSPIKE_TOKEN"), reason="AEROSPIKE_TOKEN not set")

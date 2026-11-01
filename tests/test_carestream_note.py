@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.carestream_note_adapter import CarestreamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARESTREAM_TOKEN"),
+    reason="CARESTREAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CARESTREAM_TOKEN"), reason="CARESTREAM_TOKEN not set")

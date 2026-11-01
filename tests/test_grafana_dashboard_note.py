@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.grafana_dashboard_note_adapter import GrafanaDashboardNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAFANA_DASHBOARD_TOKEN"),
+    reason="GRAFANA_DASHBOARD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GRAFANA_DASHBOARD_TOKEN"), reason="GRAFANA_DASHBOARD_TOKEN not set")
 

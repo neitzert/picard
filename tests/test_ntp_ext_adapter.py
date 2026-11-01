@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.ntp_ext_adapter import NtpExtAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NTP_SERVER"),
+    reason="NTP_SERVER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

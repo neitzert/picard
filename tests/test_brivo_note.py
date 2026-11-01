@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.brivo_note_adapter import BrivoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BRIVO_TOKEN"),
+    reason="BRIVO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BRIVO_TOKEN"), reason="BRIVO_TOKEN not set")

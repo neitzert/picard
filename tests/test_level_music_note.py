@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.level_music_note_adapter import LevelMusicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LEVEL_MUSIC_TOKEN"),
+    reason="LEVEL_MUSIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LEVEL_MUSIC_TOKEN"), reason="LEVEL_MUSIC_TOKEN not set")

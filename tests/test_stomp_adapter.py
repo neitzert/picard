@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STOMP_HOST"),
+    reason="STOMP_HOST not set",
+)
+
 from picard.adapters.stomp_adapter import StompAdapter
 
 

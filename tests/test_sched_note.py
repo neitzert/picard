@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sched_note_adapter import SchedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCHED_TOKEN"),
+    reason="SCHED_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SCHED_TOKEN"), reason="SCHED_TOKEN not set")
 

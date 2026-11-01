@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openstack_note_adapter import OpenstackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENSTACK_TOKEN"),
+    reason="OPENSTACK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENSTACK_TOKEN"), reason="OPENSTACK_TOKEN not set")
 

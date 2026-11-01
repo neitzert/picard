@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dear_systems_note_adapter import DearSystemsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEAR_SYSTEMS_TOKEN"),
+    reason="DEAR_SYSTEMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEAR_SYSTEMS_TOKEN"), reason="DEAR_SYSTEMS_TOKEN not set")

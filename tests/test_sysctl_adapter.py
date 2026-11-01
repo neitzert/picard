@@ -1,8 +1,11 @@
 """Tests for sysctl adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
 from picard.adapters.sysctl_adapter import SysctlAdapter
+
+_linux = pytest.mark.skipif(sys.platform != "linux", reason="requires Linux sysctl command")
 
 
 def _enc(mid="m1"):
@@ -34,6 +37,7 @@ class TestSysctlAdapter:
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
+    @_linux
     async def test_health(self, tmp_path):
         a = SysctlAdapter()
         assert await a.health_check() is True

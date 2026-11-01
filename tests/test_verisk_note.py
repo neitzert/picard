@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.verisk_note_adapter import VeriskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERISK_TOKEN"),
+    reason="VERISK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VERISK_TOKEN"), reason="VERISK_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dentrixnote_adapter import DentrixnoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DENTRIXNOTE_TOKEN"),
+    reason="DENTRIXNOTE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DENTRIXNOTE_TOKEN"), reason="DENTRIXNOTE_TOKEN not set")

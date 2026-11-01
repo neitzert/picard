@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.google_wallet_note_adapter import GoogleWalletNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GOOGLE_WALLET_TOKEN"),
+    reason="GOOGLE_WALLET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GOOGLE_WALLET_TOKEN"), reason="GOOGLE_WALLET_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ospf_note_adapter import OspfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OSPF_INTERFACE"),
+    reason="OSPF_INTERFACE not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OSPF_TOKEN"), reason="OSPF_TOKEN not set")

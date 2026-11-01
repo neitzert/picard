@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.phorest_note_adapter import PhorestNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PHOREST_TOKEN"),
+    reason="PHOREST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PHOREST_TOKEN"), reason="PHOREST_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zoho_social_note_adapter import ZohoSocialNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZOHO_SOCIAL_TOKEN"),
+    reason="ZOHO_SOCIAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZOHO_SOCIAL_TOKEN"), reason="ZOHO_SOCIAL_TOKEN not set")

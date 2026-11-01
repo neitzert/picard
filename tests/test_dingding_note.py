@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dingding_note_adapter import DingdingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DINGDING_TOKEN"),
+    reason="DINGDING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DINGDING_TOKEN"), reason="DINGDING_TOKEN not set")

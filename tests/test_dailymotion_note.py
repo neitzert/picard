@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dailymotion_note_adapter import DailymotionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DAILYMOTION_TOKEN"),
+    reason="DAILYMOTION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DAILYMOTION_TOKEN"), reason="DAILYMOTION_TOKEN not set")

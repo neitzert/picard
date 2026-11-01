@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vonage_video_note_adapter import VonageVideoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VONAGE_VIDEO_TOKEN"),
+    reason="VONAGE_VIDEO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VONAGE_VIDEO_TOKEN"), reason="VONAGE_VIDEO_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dryad_note_adapter import DryadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DRYAD_TOKEN"),
+    reason="DRYAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DRYAD_TOKEN"), reason="DRYAD_TOKEN not set")

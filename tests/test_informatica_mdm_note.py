@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.informatica_mdm_note_adapter import InformaticaMdmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INFORMATICA_MDM_TOKEN"),
+    reason="INFORMATICA_MDM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INFORMATICA_MDM_TOKEN"), reason="INFORMATICA_MDM_TOKEN not set")
 

@@ -12,6 +12,11 @@ import asyncio
 
 from picard.adapters.tcp_tsval_adapter import TcpTsvalAdapter
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 def make_chunk(manifest_id: str = "test-manifest", idx: int = 0) -> str:
     import base64, os

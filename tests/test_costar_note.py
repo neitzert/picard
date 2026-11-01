@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.costar_note_adapter import CostarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COSTAR_TOKEN"),
+    reason="COSTAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COSTAR_TOKEN"), reason="COSTAR_TOKEN not set")

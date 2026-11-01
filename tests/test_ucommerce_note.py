@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ucommerce_note_adapter import UcommerceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UCOMMERCE_TOKEN"),
+    reason="UCOMMERCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UCOMMERCE_TOKEN"), reason="UCOMMERCE_TOKEN not set")

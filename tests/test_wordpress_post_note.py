@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wordpress_post_note_adapter import WordpressPostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORDPRESS_POST_TOKEN"),
+    reason="WORDPRESS_POST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WORDPRESS_POST_TOKEN"), reason="WORDPRESS_POST_TOKEN not set")
 

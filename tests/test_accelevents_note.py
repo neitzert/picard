@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.accelevents_note_adapter import AcceleventsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACCELEVENTS_TOKEN"),
+    reason="ACCELEVENTS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ACCELEVENTS_TOKEN"), reason="ACCELEVENTS_TOKEN not set")
 

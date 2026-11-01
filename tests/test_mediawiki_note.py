@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mediawiki_note_adapter import MediawikiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDIAWIKI_TOKEN"),
+    reason="MEDIAWIKI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MEDIAWIKI_TOKEN"), reason="MEDIAWIKI_TOKEN not set")
 

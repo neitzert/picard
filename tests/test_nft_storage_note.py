@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nft_storage_note_adapter import NftStorageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NFT_STORAGE_TOKEN"), reason="NFT_STORAGE_TOKEN not set")

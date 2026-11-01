@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dovecot_note_adapter import DovecotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOVECOT_TOKEN"),
+    reason="DOVECOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOVECOT_TOKEN"), reason="DOVECOT_TOKEN not set")

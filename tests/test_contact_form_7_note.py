@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.contact_form_7_note_adapter import ContactForm7NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTACT_FORM_7_TOKEN"),
+    reason="CONTACT_FORM_7_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONTACT_FORM_7_TOKEN"), reason="CONTACT_FORM_7_TOKEN not set")

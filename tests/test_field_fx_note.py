@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.field_fx_note_adapter import FieldFxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELD_FX_TOKEN"),
+    reason="FIELD_FX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELD_FX_TOKEN"), reason="FIELD_FX_TOKEN not set")

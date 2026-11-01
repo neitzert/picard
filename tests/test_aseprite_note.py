@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aseprite_note_adapter import AsepriteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASEPRITE_TOKEN"),
+    reason="ASEPRITE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASEPRITE_TOKEN"), reason="ASEPRITE_TOKEN not set")

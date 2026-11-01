@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lifesize_note_adapter import LifesizeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIFESIZE_TOKEN"),
+    reason="LIFESIZE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIFESIZE_TOKEN"), reason="LIFESIZE_TOKEN not set")
 

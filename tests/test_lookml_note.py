@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lookml_note_adapter import LookmlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOOKML_TOKEN"),
+    reason="LOOKML_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LOOKML_TOKEN"), reason="LOOKML_TOKEN not set")
 

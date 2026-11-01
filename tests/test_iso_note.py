@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iso_note_adapter import IsoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISO_TOKEN"),
+    reason="ISO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISO_TOKEN"), reason="ISO_TOKEN not set")

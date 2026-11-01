@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pvrtc_note_adapter import PvrtcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PVRTC_TOKEN"),
+    reason="PVRTC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PVRTC_TOKEN"), reason="PVRTC_TOKEN not set")

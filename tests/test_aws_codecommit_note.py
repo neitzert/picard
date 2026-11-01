@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_codecommit_note_adapter import AwsCodecommitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_CODECOMMIT_TOKEN"),
+    reason="AWS_CODECOMMIT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_CODECOMMIT_TOKEN"), reason="AWS_CODECOMMIT_TOKEN not set")
 

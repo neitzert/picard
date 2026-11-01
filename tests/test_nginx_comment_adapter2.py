@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.nginx_comment_adapter2 import NginxComment2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NGINX_COMMENT2_API_TOKEN"),
+    reason="NGINX_COMMENT2_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

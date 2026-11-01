@@ -36,7 +36,7 @@ class GpuVramAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="gpu_vram",
+            name="gpu-vram",
             max_chunk_bytes=self._max,
             persistent=False,
             ordered=False,
@@ -88,7 +88,7 @@ class GpuVramAdapter(Adapter):
         except ConnectionError as e:
             warnings.warn(str(e), RuntimeWarning, stacklevel=2)
             self._fallback[token] = encoded_chunk
-        return StoredChunkRef(adapter_name="gpu_vram", location=token)
+        return StoredChunkRef(adapter_name="gpu-vram", location=token)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         if ref.location in self._fallback:
@@ -117,7 +117,7 @@ class GpuVramAdapter(Adapter):
         for token, data in self._fallback.items():
             try:
                 if Chunk.decode(data).manifest_id == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="gpu_vram", location=token))
+                    refs.append(StoredChunkRef(adapter_name="gpu-vram", location=token))
             except Exception:
                 continue
 
@@ -132,7 +132,7 @@ class GpuVramAdapter(Adapter):
                         continue
                     data = base64.b64decode(resp).decode()
                     if Chunk.decode(data).manifest_id == manifest_id:
-                        refs.append(StoredChunkRef(adapter_name="gpu_vram", location=token))
+                        refs.append(StoredChunkRef(adapter_name="gpu-vram", location=token))
                 except Exception:
                     continue
         except ConnectionError:

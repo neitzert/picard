@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bicep_note_adapter import BicepNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BICEP_TOKEN"),
+    reason="BICEP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BICEP_TOKEN"), reason="BICEP_TOKEN not set")

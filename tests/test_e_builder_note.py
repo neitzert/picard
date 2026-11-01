@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.e_builder_note_adapter import EBuilderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("E_BUILDER_TOKEN"),
+    reason="E_BUILDER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("E_BUILDER_TOKEN"), reason="E_BUILDER_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.frr_note_adapter import FrrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRR_TOKEN"),
+    reason="FRR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FRR_TOKEN"), reason="FRR_TOKEN not set")

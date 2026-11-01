@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.three_dcart_note_adapter import ThreeDcartNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THREE_DCART_TOKEN"),
+    reason="THREE_DCART_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THREE_DCART_TOKEN"), reason="THREE_DCART_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.canbus_adapter import CanBusAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CANBUS_INTERFACE"),
+    reason="CANBUS_INTERFACE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

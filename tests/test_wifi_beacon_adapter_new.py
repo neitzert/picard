@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.wifi_beacon_adapter import WifiBeaconAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WIFI_INTERFACE"),
+    reason="WIFI_INTERFACE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

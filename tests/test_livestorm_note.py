@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.livestorm_note_adapter import LivestormNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIVESTORM_TOKEN"), reason="LIVESTORM_TOKEN not set")
 

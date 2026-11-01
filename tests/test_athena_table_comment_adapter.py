@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.athena_table_comment_adapter import AthenaTableCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATHENA_TABLE_COMMENT_API_TOKEN"),
+    reason="ATHENA_TABLE_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rentals_united_note_adapter import RentalsUnitedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RENTALS_UNITED_TOKEN"),
+    reason="RENTALS_UNITED_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RENTALS_UNITED_TOKEN"), reason="RENTALS_UNITED_TOKEN not set")
 

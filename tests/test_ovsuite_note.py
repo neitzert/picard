@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ovsuite_note_adapter import OvsuiteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OVSUITE_TOKEN"),
+    reason="OVSUITE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OVSUITE_TOKEN"), reason="OVSUITE_TOKEN not set")
 

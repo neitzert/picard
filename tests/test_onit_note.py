@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.onit_note_adapter import OnitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ONIT_TOKEN"),
+    reason="ONIT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ONIT_TOKEN"), reason="ONIT_TOKEN not set")

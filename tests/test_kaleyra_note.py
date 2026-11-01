@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kaleyra_note_adapter import KaleyraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KALEYRA_TOKEN"),
+    reason="KALEYRA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KALEYRA_TOKEN"), reason="KALEYRA_TOKEN not set")
 

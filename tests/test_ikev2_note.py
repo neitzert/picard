@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ikev2_note_adapter import Ikev2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IKEV2_TOKEN"),
+    reason="IKEV2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IKEV2_TOKEN"), reason="IKEV2_TOKEN not set")

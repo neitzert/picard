@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cylance_note_adapter import CylanceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CYLANCE_TOKEN"),
+    reason="CYLANCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CYLANCE_TOKEN"), reason="CYLANCE_TOKEN not set")

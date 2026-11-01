@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.manus_note_adapter import ManusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MANUS_TOKEN"),
+    reason="MANUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MANUS_TOKEN"), reason="MANUS_TOKEN not set")

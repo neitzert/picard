@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qemu_note_adapter import QemuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QEMU_TOKEN"),
+    reason="QEMU_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("QEMU_TOKEN"), reason="QEMU_TOKEN not set")
 

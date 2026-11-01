@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.zeromq_adapter import ZeromqAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZMQ_HOST"),
+    reason="ZMQ_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

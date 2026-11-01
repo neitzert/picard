@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.agrisys_note_adapter import AgrisysNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AGRISYS_TOKEN"),
+    reason="AGRISYS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AGRISYS_TOKEN"), reason="AGRISYS_TOKEN not set")

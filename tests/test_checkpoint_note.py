@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.checkpoint_note_adapter import CheckpointNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHECKPOINT_TOKEN"),
+    reason="CHECKPOINT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHECKPOINT_TOKEN"), reason="CHECKPOINT_TOKEN not set")

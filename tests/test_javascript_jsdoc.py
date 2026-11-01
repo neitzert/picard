@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.javascript_jsdoc_adapter import JavascriptJsdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JAVASCRIPT_JSDOC_TOKEN"),
+    reason="JAVASCRIPT_JSDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JAVASCRIPT_JSDOC_TOKEN"), reason="JAVASCRIPT_JSDOC_TOKEN not set")

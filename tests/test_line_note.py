@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.line_note_adapter import LineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINE_TOKEN"),
+    reason="LINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LINE_TOKEN"), reason="LINE_TOKEN not set")

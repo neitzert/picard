@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.thrift_comment_note_adapter import ThriftCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THRIFT_COMMENT_NOTE_API_TOKEN"),
+    reason="THRIFT_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("THRIFT_COMMENT_NOTE_API_TOKEN"), reason="THRIFT_COMMENT_NOTE_API_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hosts_comment_note_adapter import HostsCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOSTS_COMMENT_NOTE_API_TOKEN"),
+    reason="HOSTS_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HOSTS_COMMENT_NOTE_API_TOKEN"), reason="HOSTS_COMMENT_NOTE_API_TOKEN not set")
 

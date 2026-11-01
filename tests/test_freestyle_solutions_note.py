@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.freestyle_solutions_note_adapter import FreestyleSolutionsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FREESTYLE_SOLUTIONS_TOKEN"),
+    reason="FREESTYLE_SOLUTIONS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FREESTYLE_SOLUTIONS_TOKEN"), reason="FREESTYLE_SOLUTIONS_TOKEN not set")

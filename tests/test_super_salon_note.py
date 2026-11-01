@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.super_salon_note_adapter import SuperSalonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SUPER_SALON_TOKEN"),
+    reason="SUPER_SALON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SUPER_SALON_TOKEN"), reason="SUPER_SALON_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ninja_rmm_note_adapter import NinjaRmmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NINJA_RMM_TOKEN"),
+    reason="NINJA_RMM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NINJA_RMM_TOKEN"), reason="NINJA_RMM_TOKEN not set")
 

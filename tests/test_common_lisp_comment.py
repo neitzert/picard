@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.common_lisp_comment_adapter import CommonLispCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COMMON_LISP_COMMENT_API_TOKEN"),
+    reason="COMMON_LISP_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COMMON_LISP_COMMENT_API_TOKEN"), reason="COMMON_LISP_COMMENT_API_TOKEN not set")

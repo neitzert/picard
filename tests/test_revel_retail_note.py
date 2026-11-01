@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.revel_retail_note_adapter import RevelRetailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REVEL_RETAIL_TOKEN"),
+    reason="REVEL_RETAIL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("REVEL_RETAIL_TOKEN"), reason="REVEL_RETAIL_TOKEN not set")
 

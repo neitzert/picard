@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.geojson_note_adapter import GeojsonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GEOJSON_TOKEN"),
+    reason="GEOJSON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GEOJSON_TOKEN"), reason="GEOJSON_TOKEN not set")

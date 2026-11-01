@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pv_note_adapter import PvNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PV_TOKEN"),
+    reason="PV_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PV_TOKEN"), reason="PV_TOKEN not set")
 

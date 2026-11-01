@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nominatim_note_adapter import NominatimNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOMINATIM_TOKEN"),
+    reason="NOMINATIM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOMINATIM_TOKEN"), reason="NOMINATIM_TOKEN not set")

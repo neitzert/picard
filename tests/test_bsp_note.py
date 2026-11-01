@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bsp_note_adapter import BspNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BSP_TOKEN"),
+    reason="BSP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BSP_TOKEN"), reason="BSP_TOKEN not set")

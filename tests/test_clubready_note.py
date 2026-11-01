@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.clubready_note_adapter import ClubreadyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLUBREADY_TOKEN"),
+    reason="CLUBREADY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLUBREADY_TOKEN"), reason="CLUBREADY_TOKEN not set")

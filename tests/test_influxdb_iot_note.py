@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.influxdb_iot_note_adapter import InfluxdbIotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INFLUXDB_TOKEN"),
+    reason="INFLUXDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INFLUXDB_IOT_TOKEN"), reason="INFLUXDB_IOT_TOKEN not set")

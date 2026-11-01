@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vp9_superframe_adapter import Vp9SuperframeAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VP9_SUPERFRAME_API_TOKEN"),
+    reason="VP9_SUPERFRAME_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VP9_SUPERFRAME_API_TOKEN"), reason="VP9_SUPERFRAME_API_TOKEN not set")

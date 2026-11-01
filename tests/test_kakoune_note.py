@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kakoune_note_adapter import KakouneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KAKOUNE_TOKEN"),
+    reason="KAKOUNE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KAKOUNE_TOKEN"), reason="KAKOUNE_TOKEN not set")
 

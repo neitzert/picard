@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.epiq_note_adapter import EpiqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EPIQ_TOKEN"),
+    reason="EPIQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EPIQ_TOKEN"), reason="EPIQ_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.samba_share_comment_adapter import SambaShareCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAMBA_HOST"),
+    reason="SAMBA_HOST not set",
+)
+
+
 def _enc(mid="m1"):
     from picard.chunker import Chunk
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()

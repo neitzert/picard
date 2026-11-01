@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aventri_note_adapter import AventriNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVENTRI_TOKEN"),
+    reason="AVENTRI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AVENTRI_TOKEN"), reason="AVENTRI_TOKEN not set")
 

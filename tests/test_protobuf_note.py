@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.protobuf_note_adapter import ProtobufNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROTOBUF_TOKEN"),
+    reason="PROTOBUF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROTOBUF_TOKEN"), reason="PROTOBUF_TOKEN not set")

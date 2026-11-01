@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bioclinica_note_adapter import BioclinicaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIOCLINICA_TOKEN"),
+    reason="BIOCLINICA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BIOCLINICA_TOKEN"), reason="BIOCLINICA_TOKEN not set")

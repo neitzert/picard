@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.isaac_sim_note_adapter import IsaacSimNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISAAC_SIM_NOTE_API_TOKEN"),
+    reason="ISAAC_SIM_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ISAAC_SIM_NOTE_API_TOKEN"), reason="ISAAC_SIM_NOTE_API_TOKEN not set")
 

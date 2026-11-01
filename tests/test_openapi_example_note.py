@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openapi_example_note_adapter import OpenapiExampleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENAPI_EXAMPLE_TOKEN"),
+    reason="OPENAPI_EXAMPLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENAPI_EXAMPLE_TOKEN"), reason="OPENAPI_EXAMPLE_TOKEN not set")

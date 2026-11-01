@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.unity_script_comment_adapter_adapter import UnityScriptCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNITY_SCRIPT_COMMENT_ADAPTER_API_TOKEN"),
+    reason="UNITY_SCRIPT_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

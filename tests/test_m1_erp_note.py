@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.m1_erp_note_adapter import M1ErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("M1_ERP_TOKEN"),
+    reason="M1_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("M1_ERP_TOKEN"), reason="M1_ERP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.weibo_note_adapter import WeiboNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEIBO_TOKEN"),
+    reason="WEIBO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEIBO_TOKEN"), reason="WEIBO_TOKEN not set")

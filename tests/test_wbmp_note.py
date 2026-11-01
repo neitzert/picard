@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wbmp_note_adapter import WbmpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WBMP_TOKEN"),
+    reason="WBMP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WBMP_TOKEN"), reason="WBMP_TOKEN not set")

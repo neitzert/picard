@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.linkerd_note_adapter import LinkerdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINKERD_TOKEN"),
+    reason="LINKERD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LINKERD_TOKEN"), reason="LINKERD_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pkg_note_adapter import PkgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PKG_TOKEN"),
+    reason="PKG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PKG_TOKEN"), reason="PKG_TOKEN not set")

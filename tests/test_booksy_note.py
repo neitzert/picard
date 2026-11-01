@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.booksy_note_adapter import BooksyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOOKSY_TOKEN"),
+    reason="BOOKSY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BOOKSY_TOKEN"), reason="BOOKSY_TOKEN not set")

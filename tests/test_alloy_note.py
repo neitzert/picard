@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.alloy_note_adapter import AlloyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALLOY_TOKEN"),
+    reason="ALLOY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALLOY_TOKEN"), reason="ALLOY_TOKEN not set")

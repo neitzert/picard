@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSDP_ENABLED"),
+    reason="SSDP_ENABLED not set",
+)
+
 from picard.adapters.ssdp import SsdpAdapter
 
 

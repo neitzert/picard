@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.perforce_note_adapter import PerforceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PERFORCE_TOKEN"),
+    reason="PERFORCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PERFORCE_TOKEN"), reason="PERFORCE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.lawyaw_note_adapter import LawyawNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAWYAW_TOKEN"),
+    reason="LAWYAW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAWYAW_TOKEN"), reason="LAWYAW_TOKEN not set")

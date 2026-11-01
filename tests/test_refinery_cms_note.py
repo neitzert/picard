@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.refinery_cms_note_adapter import RefineryCmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REFINERY_CMS_TOKEN"),
+    reason="REFINERY_CMS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("REFINERY_CMS_TOKEN"), reason="REFINERY_CMS_TOKEN not set")
 

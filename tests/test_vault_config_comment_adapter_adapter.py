@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.vault_config_comment_adapter_adapter import VaultConfigCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VAULT_ADDR"),
+    reason="VAULT_ADDR not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ingram_spark_note_adapter import IngramSparkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPARK_HOST"),
+    reason="SPARK_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INGRAM_SPARK_TOKEN"), reason="INGRAM_SPARK_TOKEN not set")
 

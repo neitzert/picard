@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.socialbee_note_adapter import SocialbeeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOCIALBEE_TOKEN"),
+    reason="SOCIALBEE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOCIALBEE_TOKEN"), reason="SOCIALBEE_TOKEN not set")

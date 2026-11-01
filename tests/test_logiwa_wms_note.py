@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.logiwa_wms_note_adapter import LogiwaWmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOGIWA_WMS_TOKEN"),
+    reason="LOGIWA_WMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOGIWA_WMS_TOKEN"), reason="LOGIWA_WMS_TOKEN not set")

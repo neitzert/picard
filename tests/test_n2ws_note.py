@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.n2ws_note_adapter import N2wsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("N2WS_TOKEN"),
+    reason="N2WS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("N2WS_TOKEN"), reason="N2WS_TOKEN not set")

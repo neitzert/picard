@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.h264_sei_note_adapter import H264SeiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("H264_SEI_NOTE_API_TOKEN"),
+    reason="H264_SEI_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("H264_SEI_NOTE_API_TOKEN"), reason="H264_SEI_NOTE_API_TOKEN not set")

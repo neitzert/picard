@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.algorand_note_field_note_adapter import AlgorandNoteFieldNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALGORAND_FIELD_TOKEN"),
+    reason="ALGORAND_FIELD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ALGORAND_FIELD_TOKEN"), reason="ALGORAND_FIELD_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dsf_note_adapter import DsfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DSF_TOKEN"),
+    reason="DSF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DSF_TOKEN"), reason="DSF_TOKEN not set")

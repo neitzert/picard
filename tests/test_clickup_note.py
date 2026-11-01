@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clickup_note_adapter import ClickupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLICKUP_TOKEN"),
+    reason="CLICKUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLICKUP_TOKEN"), reason="CLICKUP_TOKEN not set")

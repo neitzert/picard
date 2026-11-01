@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.recommind_note_adapter import RecommindNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RECOMMIND_TOKEN"),
+    reason="RECOMMIND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RECOMMIND_TOKEN"), reason="RECOMMIND_TOKEN not set")

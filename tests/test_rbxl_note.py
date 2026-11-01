@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rbxl_note_adapter import RbxlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RBXL_TOKEN"),
+    reason="RBXL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RBXL_TOKEN"), reason="RBXL_TOKEN not set")

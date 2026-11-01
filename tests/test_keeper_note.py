@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.keeper_note_adapter import KeeperNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KEEPER_TOKEN"),
+    reason="KEEPER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KEEPER_TOKEN"), reason="KEEPER_TOKEN not set")

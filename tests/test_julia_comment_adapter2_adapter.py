@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.julia_comment_adapter2_adapter import JuliaCommentAdapter2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JULIA_COMMENT_ADAPTER2_API_TOKEN"),
+    reason="JULIA_COMMENT_ADAPTER2_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

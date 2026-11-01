@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_finance_note_adapter import OracleFinanceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_FINANCE_TOKEN"),
+    reason="ORACLE_FINANCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORACLE_FINANCE_TOKEN"), reason="ORACLE_FINANCE_TOKEN not set")

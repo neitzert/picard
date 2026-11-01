@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.babbel_note_adapter import BabbelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BABBEL_TOKEN"),
+    reason="BABBEL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BABBEL_TOKEN"), reason="BABBEL_TOKEN not set")
 

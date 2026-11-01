@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sprout_social_note_adapter import SproutSocialNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPROUT_SOCIAL_TOKEN"),
+    reason="SPROUT_SOCIAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPROUT_SOCIAL_TOKEN"), reason="SPROUT_SOCIAL_TOKEN not set")

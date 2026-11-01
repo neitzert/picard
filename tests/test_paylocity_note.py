@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.paylocity_note_adapter import PaylocityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAYLOCITY_TOKEN"),
+    reason="PAYLOCITY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAYLOCITY_TOKEN"), reason="PAYLOCITY_TOKEN not set")

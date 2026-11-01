@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rebag_note_adapter import RebagNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REBAG_TOKEN"),
+    reason="REBAG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("REBAG_TOKEN"), reason="REBAG_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.avimark_note_adapter import AvimarkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVIMARK_TOKEN"),
+    reason="AVIMARK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AVIMARK_TOKEN"), reason="AVIMARK_TOKEN not set")

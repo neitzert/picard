@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.datarobot_note_adapter import DatarobotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATAROBOT_TOKEN"),
+    reason="DATAROBOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DATAROBOT_TOKEN"), reason="DATAROBOT_TOKEN not set")

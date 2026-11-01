@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zfs_property_note_adapter import ZfsPropertyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZFS_POOL"),
+    reason="ZFS_POOL not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ZFS_PROPERTY_TOKEN"), reason="ZFS_PROPERTY_TOKEN not set")
 

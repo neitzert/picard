@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cliniview_note_adapter import CliniviewNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLINIVIEW_TOKEN"),
+    reason="CLINIVIEW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLINIVIEW_TOKEN"), reason="CLINIVIEW_TOKEN not set")

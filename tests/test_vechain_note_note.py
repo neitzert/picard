@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vechain_note_note_adapter import VechainNoteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VECHAIN_TOKEN"),
+    reason="VECHAIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VECHAIN_TOKEN"), reason="VECHAIN_TOKEN not set")
 

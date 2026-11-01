@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.isac_note_adapter import IsacNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISAC_TOKEN"),
+    reason="ISAC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISAC_TOKEN"), reason="ISAC_TOKEN not set")

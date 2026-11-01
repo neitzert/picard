@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vertex_tax_note_adapter import VertexTaxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERTEX_TAX_TOKEN"),
+    reason="VERTEX_TAX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERTEX_TAX_TOKEN"), reason="VERTEX_TAX_TOKEN not set")

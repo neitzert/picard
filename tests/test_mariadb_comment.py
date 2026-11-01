@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mariadb_comment_adapter import MariadbCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MARIADB_COMMENT_API_TOKEN"),
+    reason="MARIADB_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MARIADB_COMMENT_API_TOKEN"), reason="MARIADB_COMMENT_API_TOKEN not set")

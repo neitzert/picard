@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.labmatrix_note_adapter import LabmatrixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LABMATRIX_TOKEN"),
+    reason="LABMATRIX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LABMATRIX_TOKEN"), reason="LABMATRIX_TOKEN not set")
 

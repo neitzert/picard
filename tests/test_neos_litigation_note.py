@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.neos_litigation_note_adapter import NeosLitigationNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEOS_LITIGATION_TOKEN"),
+    reason="NEOS_LITIGATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NEOS_LITIGATION_TOKEN"), reason="NEOS_LITIGATION_TOKEN not set")

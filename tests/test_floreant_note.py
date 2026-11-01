@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.floreant_note_adapter import FloreantNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLOREANT_TOKEN"),
+    reason="FLOREANT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLOREANT_TOKEN"), reason="FLOREANT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vxfs_note_adapter import VxfsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VXFS_TOKEN"),
+    reason="VXFS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VXFS_TOKEN"), reason="VXFS_TOKEN not set")
 

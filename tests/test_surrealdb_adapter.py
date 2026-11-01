@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SURREALDB_URL"),
+    reason="SURREALDB_URL not set",
+)
+
 from picard.adapters.surrealdb_adapter import SurrealDBAdapter
 
 

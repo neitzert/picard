@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.graylog_note_adapter import GraylogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAYLOG_TOKEN"),
+    reason="GRAYLOG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GRAYLOG_TOKEN"), reason="GRAYLOG_TOKEN not set")
 

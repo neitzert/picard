@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.initrd_note_adapter import InitrdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INITRD_TOKEN"),
+    reason="INITRD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INITRD_TOKEN"), reason="INITRD_TOKEN not set")
 

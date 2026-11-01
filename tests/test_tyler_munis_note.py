@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tyler_munis_note_adapter import TylerMunisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TYLER_MUNIS_TOKEN"),
+    reason="TYLER_MUNIS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TYLER_MUNIS_TOKEN"), reason="TYLER_MUNIS_TOKEN not set")
 

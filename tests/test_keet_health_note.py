@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.keet_health_note_adapter import KeetHealthNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KEET_HEALTH_TOKEN"),
+    reason="KEET_HEALTH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KEET_HEALTH_TOKEN"), reason="KEET_HEALTH_TOKEN not set")

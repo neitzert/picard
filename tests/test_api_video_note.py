@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.api_video_note_adapter import ApiVideoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("API_VIDEO_TOKEN"),
+    reason="API_VIDEO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("API_VIDEO_TOKEN"), reason="API_VIDEO_TOKEN not set")

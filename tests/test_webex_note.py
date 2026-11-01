@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.webex_note_adapter import WebexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBEX_TOKEN"),
+    reason="WEBEX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WEBEX_TOKEN"), reason="WEBEX_TOKEN not set")
 

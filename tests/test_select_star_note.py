@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.select_star_note_adapter import SelectStarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SELECT_STAR_TOKEN"),
+    reason="SELECT_STAR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SELECT_STAR_TOKEN"), reason="SELECT_STAR_TOKEN not set")
 

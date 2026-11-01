@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.contentserv_note_adapter import ContentservNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTENTSERV_TOKEN"),
+    reason="CONTENTSERV_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CONTENTSERV_TOKEN"), reason="CONTENTSERV_TOKEN not set")
 

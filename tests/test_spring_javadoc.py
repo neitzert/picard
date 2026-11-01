@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spring_javadoc_adapter import SpringJavadocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPRING_JAVADOC_TOKEN"),
+    reason="SPRING_JAVADOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPRING_JAVADOC_TOKEN"), reason="SPRING_JAVADOC_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.modula2_comment_adapter_adapter import Modula2CommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MODULA2_COMMENT_ADAPTER_API_TOKEN"),
+    reason="MODULA2_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

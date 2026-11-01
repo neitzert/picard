@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.puppet_comment_adapter import PuppetCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUPPET_COMMENT_API_TOKEN"),
+    reason="PUPPET_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PUPPET_COMMENT_API_TOKEN"), reason="PUPPET_COMMENT_API_TOKEN not set")

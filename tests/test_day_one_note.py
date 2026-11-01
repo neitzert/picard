@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.day_one_note_adapter import DayOneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DAY_ONE_TOKEN"),
+    reason="DAY_ONE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DAY_ONE_TOKEN"), reason="DAY_ONE_TOKEN not set")

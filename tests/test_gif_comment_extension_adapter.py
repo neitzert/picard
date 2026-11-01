@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.gif_comment_extension_adapter import GifCommentExtensionAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GIF_COMMENT_EXTENSION_API_TOKEN"),
+    reason="GIF_COMMENT_EXTENSION_API_TOKEN not set",
+)
+
+
 def _enc(mid="m1"):
     from picard.chunker import Chunk
     return Chunk(version=1, manifest_id=mid, block_index=0, chunk_index=0, total_chunks=1, payload=b"test").encode()

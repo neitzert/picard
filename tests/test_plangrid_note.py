@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.plangrid_note_adapter import PlangridNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PLANGRID_TOKEN"),
+    reason="PLANGRID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PLANGRID_TOKEN"), reason="PLANGRID_TOKEN not set")

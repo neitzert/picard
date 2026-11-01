@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apiant_note_adapter import ApiantNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APIANT_TOKEN"),
+    reason="APIANT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APIANT_TOKEN"), reason="APIANT_TOKEN not set")

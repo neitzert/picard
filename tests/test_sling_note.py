@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sling_note_adapter import SlingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SLING_TOKEN"),
+    reason="SLING_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SLING_TOKEN"), reason="SLING_TOKEN not set")
 

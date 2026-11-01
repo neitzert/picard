@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gpx_note_adapter import GpxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GPX_TOKEN"),
+    reason="GPX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GPX_TOKEN"), reason="GPX_TOKEN not set")

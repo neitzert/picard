@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.n64_note_adapter import N64NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("N64_TOKEN"),
+    reason="N64_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("N64_TOKEN"), reason="N64_TOKEN not set")

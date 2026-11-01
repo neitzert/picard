@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_stream_analytics_note_adapter import AzureStreamAnalyticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_STREAM_ANALYTICS_TOKEN"),
+    reason="AZURE_STREAM_ANALYTICS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_STREAM_ANALYTICS_TOKEN"), reason="AZURE_STREAM_ANALYTICS_TOKEN not set")
 

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.redis_adapter import RedisAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REDIS_URL"),
+    reason="REDIS_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.solarwinds_service_note_adapter import SolarwindsServiceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOLARWINDS_SERVICE_TOKEN"),
+    reason="SOLARWINDS_SERVICE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOLARWINDS_SERVICE_TOKEN"), reason="SOLARWINDS_SERVICE_TOKEN not set")

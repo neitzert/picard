@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.famly_note_adapter import FamlyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FAMLY_TOKEN"),
+    reason="FAMLY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FAMLY_TOKEN"), reason="FAMLY_TOKEN not set")

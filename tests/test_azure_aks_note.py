@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_aks_note_adapter import AzureAksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_AKS_TOKEN"),
+    reason="AZURE_AKS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_AKS_TOKEN"), reason="AZURE_AKS_TOKEN not set")
 

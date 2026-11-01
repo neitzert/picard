@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aide_note_adapter import AideNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIDE_TOKEN"),
+    reason="AIDE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AIDE_TOKEN"), reason="AIDE_TOKEN not set")
 

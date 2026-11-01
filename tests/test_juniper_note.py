@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.juniper_note_adapter import JuniperNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JUNIPER_TOKEN"),
+    reason="JUNIPER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JUNIPER_TOKEN"), reason="JUNIPER_TOKEN not set")

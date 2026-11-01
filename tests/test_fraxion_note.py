@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fraxion_note_adapter import FraxionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRAXION_TOKEN"),
+    reason="FRAXION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FRAXION_TOKEN"), reason="FRAXION_TOKEN not set")

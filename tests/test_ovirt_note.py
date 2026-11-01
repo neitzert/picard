@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ovirt_note_adapter import OvirtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OVIRT_TOKEN"),
+    reason="OVIRT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OVIRT_TOKEN"), reason="OVIRT_TOKEN not set")
 

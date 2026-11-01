@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pak_description_adapter import PakDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAK_TOKEN"),
+    reason="PAK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAK_TOKEN"), reason="PAK_TOKEN not set")

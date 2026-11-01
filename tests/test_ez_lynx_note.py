@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ez_lynx_note_adapter import EzLynxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EZ_LYNX_TOKEN"),
+    reason="EZ_LYNX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EZ_LYNX_TOKEN"), reason="EZ_LYNX_TOKEN not set")

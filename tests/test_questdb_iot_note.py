@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.questdb_iot_note_adapter import QuestdbIotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QUESTDB_IOT_TOKEN"),
+    reason="QUESTDB_IOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QUESTDB_IOT_TOKEN"), reason="QUESTDB_IOT_TOKEN not set")

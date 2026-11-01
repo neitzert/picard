@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wav_cue_note_adapter import WavCueNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAV_CUE_NOTE_API_TOKEN"),
+    reason="WAV_CUE_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WAV_CUE_NOTE_API_TOKEN"), reason="WAV_CUE_NOTE_API_TOKEN not set")

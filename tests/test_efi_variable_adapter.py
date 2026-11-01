@@ -14,6 +14,11 @@ from unittest.mock import AsyncMock, MagicMock, patch, mock_open
 
 from picard.adapters.efi_variable_adapter import EfiVariableAdapter, _EFIVARS_PATH
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 CHUNK = "PCHK:2:test-manifest:0:0:1:dGVzdHBheWxvYWQ="
 

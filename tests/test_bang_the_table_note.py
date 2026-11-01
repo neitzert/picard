@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bang_the_table_note_adapter import BangTheTableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BANG_THE_TABLE_TOKEN"),
+    reason="BANG_THE_TABLE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BANG_THE_TABLE_TOKEN"), reason="BANG_THE_TABLE_TOKEN not set")
 

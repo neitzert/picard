@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.adapt_n_note_adapter import AdaptNNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADAPT_N_TOKEN"),
+    reason="ADAPT_N_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ADAPT_N_TOKEN"), reason="ADAPT_N_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_erp_cloud_note_adapter import OracleErpCloudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_ERP_CLOUD_TOKEN"),
+    reason="ORACLE_ERP_CLOUD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORACLE_ERP_CLOUD_TOKEN"), reason="ORACLE_ERP_CLOUD_TOKEN not set")

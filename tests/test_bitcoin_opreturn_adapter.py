@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.bitcoin_opreturn_adapter import BitcoinOpReturnAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BITCOIN_RPC_URL"),
+    reason="BITCOIN_RPC_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

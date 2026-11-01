@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.coupa_note_adapter import CoupaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COUPA_TOKEN"),
+    reason="COUPA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COUPA_TOKEN"), reason="COUPA_TOKEN not set")

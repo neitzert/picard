@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.nfc_ndef import NfcNdefAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NFC_READER"),
+    reason="NFC_READER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

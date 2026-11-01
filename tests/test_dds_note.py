@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dds_note_adapter import DdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DDS_TOKEN"),
+    reason="DDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DDS_TOKEN"), reason="DDS_TOKEN not set")

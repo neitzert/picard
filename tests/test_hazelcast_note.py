@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hazelcast_note_adapter import HazelcastNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HAZELCAST_TOKEN"),
+    reason="HAZELCAST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HAZELCAST_TOKEN"), reason="HAZELCAST_TOKEN not set")

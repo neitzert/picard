@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jda_software_note_adapter import JdaSoftwareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JDA_SOFTWARE_TOKEN"),
+    reason="JDA_SOFTWARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JDA_SOFTWARE_TOKEN"), reason="JDA_SOFTWARE_TOKEN not set")

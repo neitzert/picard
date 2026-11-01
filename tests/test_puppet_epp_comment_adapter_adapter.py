@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.puppet_epp_comment_adapter_adapter import PuppetEppCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUPPET_EPP_COMMENT_ADAPTER_API_TOKEN"),
+    reason="PUPPET_EPP_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

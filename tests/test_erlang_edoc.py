@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.erlang_edoc_adapter import ErlangEdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ERLANG_EDOC_TOKEN"),
+    reason="ERLANG_EDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ERLANG_EDOC_TOKEN"), reason="ERLANG_EDOC_TOKEN not set")

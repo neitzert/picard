@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.nuttx_comment_adapter_adapter import NuttxCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NUTTX_COMMENT_ADAPTER_API_TOKEN"),
+    reason="NUTTX_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.source_vmt_adapter import SourceVmtAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOURCE_VMT_TOKEN"),
+    reason="SOURCE_VMT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOURCE_VMT_TOKEN"), reason="SOURCE_VMT_TOKEN not set")

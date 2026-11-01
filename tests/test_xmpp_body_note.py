@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xmpp_body_note_adapter import XmppBodyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XMPP_BODY_TOKEN"),
+    reason="XMPP_BODY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XMPP_BODY_TOKEN"), reason="XMPP_BODY_TOKEN not set")

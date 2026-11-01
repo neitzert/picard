@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.reltio_note_adapter import ReltioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RELTIO_TOKEN"),
+    reason="RELTIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RELTIO_TOKEN"), reason="RELTIO_TOKEN not set")
 

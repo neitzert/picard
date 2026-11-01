@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kfserving_note_adapter import KfservingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KFSERVING_TOKEN"),
+    reason="KFSERVING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KFSERVING_TOKEN"), reason="KFSERVING_TOKEN not set")

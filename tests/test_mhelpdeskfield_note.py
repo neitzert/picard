@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mhelpdeskfield_note_adapter import MhelpdeskfieldNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MHELPDESKFIELD_TOKEN"),
+    reason="MHELPDESKFIELD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MHELPDESKFIELD_TOKEN"), reason="MHELPDESKFIELD_TOKEN not set")

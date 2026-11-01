@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pie_insurance_note_adapter import PieInsuranceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIE_INSURANCE_TOKEN"),
+    reason="PIE_INSURANCE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PIE_INSURANCE_TOKEN"), reason="PIE_INSURANCE_TOKEN not set")
 

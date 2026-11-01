@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pem_comment_adapter import PemCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PEM_COMMENT_API_TOKEN"),
+    reason="PEM_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PEM_COMMENT_API_TOKEN"), reason="PEM_COMMENT_API_TOKEN not set")

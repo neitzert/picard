@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hashicorp_vault_note_adapter import HashicorpVaultNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VAULT_ADDR"),
+    reason="VAULT_ADDR not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HASHICORP_VAULT_TOKEN"), reason="HASHICORP_VAULT_TOKEN not set")

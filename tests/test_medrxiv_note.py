@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.medrxiv_note_adapter import MedrxivNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDRXIV_TOKEN"),
+    reason="MEDRXIV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEDRXIV_TOKEN"), reason="MEDRXIV_TOKEN not set")

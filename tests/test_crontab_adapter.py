@@ -1,8 +1,11 @@
 """Tests for crontab adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
 from picard.adapters.crontab_adapter import CrontabAdapter
+
+_linux = pytest.mark.skipif(sys.platform != "linux", reason="requires Linux crontab command")
 
 
 def _enc(mid="m1"):
@@ -34,6 +37,7 @@ class TestCrontabAdapter:
         chunks = await a.list_chunks("tgt")
         assert len(chunks) >= 0
 
+    @_linux
     async def test_health(self, tmp_path):
         a = CrontabAdapter()
         assert await a.health_check() is True

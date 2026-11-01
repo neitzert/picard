@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tadpoles_note_adapter import TadpolesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TADPOLES_TOKEN"),
+    reason="TADPOLES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TADPOLES_TOKEN"), reason="TADPOLES_TOKEN not set")

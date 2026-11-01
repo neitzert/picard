@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.old_dominion_note_adapter import OldDominionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MINIO_ENDPOINT"),
+    reason="MINIO_ENDPOINT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OLD_DOMINION_TOKEN"), reason="OLD_DOMINION_TOKEN not set")

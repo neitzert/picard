@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.synxis_note_adapter import SynxisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYNXIS_TOKEN"),
+    reason="SYNXIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SYNXIS_TOKEN"), reason="SYNXIS_TOKEN not set")

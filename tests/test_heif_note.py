@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.heif_note_adapter import HeifNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEIF_TOKEN"),
+    reason="HEIF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HEIF_TOKEN"), reason="HEIF_TOKEN not set")

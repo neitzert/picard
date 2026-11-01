@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.total_management_note_adapter import TotalManagementNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOTAL_MANAGEMENT_TOKEN"),
+    reason="TOTAL_MANAGEMENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOTAL_MANAGEMENT_TOKEN"), reason="TOTAL_MANAGEMENT_TOKEN not set")

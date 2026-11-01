@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.heroku_config_note_adapter import HerokuConfigNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEROKU_CONFIG_TOKEN"),
+    reason="HEROKU_CONFIG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HEROKU_CONFIG_TOKEN"), reason="HEROKU_CONFIG_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_scm_note_adapter import OracleScmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_SCM_TOKEN"),
+    reason="ORACLE_SCM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORACLE_SCM_TOKEN"), reason="ORACLE_SCM_TOKEN not set")

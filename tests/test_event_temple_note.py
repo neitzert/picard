@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.event_temple_note_adapter import EventTempleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EVENT_TEMPLE_TOKEN"),
+    reason="EVENT_TEMPLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EVENT_TEMPLE_TOKEN"), reason="EVENT_TEMPLE_TOKEN not set")

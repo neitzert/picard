@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.optima_therapy_note_adapter import OptimaTherapyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPTIMA_THERAPY_TOKEN"),
+    reason="OPTIMA_THERAPY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPTIMA_THERAPY_TOKEN"), reason="OPTIMA_THERAPY_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.castor_note_adapter import CastorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CASTOR_TOKEN"), reason="CASTOR_TOKEN not set")
 

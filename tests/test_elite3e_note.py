@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.elite3e_note_adapter import Elite3eNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELITE3E_TOKEN"),
+    reason="ELITE3E_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ELITE3E_TOKEN"), reason="ELITE3E_TOKEN not set")

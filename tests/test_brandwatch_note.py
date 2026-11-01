@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.brandwatch_note_adapter import BrandwatchNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BRANDWATCH_TOKEN"),
+    reason="BRANDWATCH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BRANDWATCH_TOKEN"), reason="BRANDWATCH_TOKEN not set")
 

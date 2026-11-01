@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.madi_note_adapter import MadiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MADI_TOKEN"),
+    reason="MADI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MADI_TOKEN"), reason="MADI_TOKEN not set")

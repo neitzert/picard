@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zhihu_note_adapter import ZhihuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZHIHU_TOKEN"),
+    reason="ZHIHU_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZHIHU_TOKEN"), reason="ZHIHU_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.productsup_note_adapter import ProductsupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRODUCTSUP_TOKEN"),
+    reason="PRODUCTSUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRODUCTSUP_TOKEN"), reason="PRODUCTSUP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cvent_note_adapter import CventNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CVENT_TOKEN"),
+    reason="CVENT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CVENT_TOKEN"), reason="CVENT_TOKEN not set")
 

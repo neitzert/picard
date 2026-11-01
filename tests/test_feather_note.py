@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.feather_note_adapter import FeatherNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FEATHER_TOKEN"),
+    reason="FEATHER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FEATHER_TOKEN"), reason="FEATHER_TOKEN not set")

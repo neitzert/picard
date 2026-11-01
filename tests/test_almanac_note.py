@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.almanac_note_adapter import AlmanacNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALMANAC_TOKEN"),
+    reason="ALMANAC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALMANAC_TOKEN"), reason="ALMANAC_TOKEN not set")

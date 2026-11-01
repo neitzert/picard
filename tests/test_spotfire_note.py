@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spotfire_note_adapter import SpotfireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPOTFIRE_TOKEN"),
+    reason="SPOTFIRE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPOTFIRE_TOKEN"), reason="SPOTFIRE_TOKEN not set")

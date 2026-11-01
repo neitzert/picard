@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.melio_note_adapter import MelioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MELIO_TOKEN"),
+    reason="MELIO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MELIO_TOKEN"), reason="MELIO_TOKEN not set")

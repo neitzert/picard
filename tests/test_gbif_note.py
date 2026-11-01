@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gbif_note_adapter import GbifNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GBIF_TOKEN"),
+    reason="GBIF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GBIF_TOKEN"), reason="GBIF_TOKEN not set")

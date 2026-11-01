@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.contract_room_note_adapter import ContractRoomNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONTRACT_ROOM_TOKEN"),
+    reason="CONTRACT_ROOM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONTRACT_ROOM_TOKEN"), reason="CONTRACT_ROOM_TOKEN not set")

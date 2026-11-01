@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fsharp_xmldoc_adapter import FsharpXmldocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FSHARP_XMLDOC_TOKEN"),
+    reason="FSHARP_XMLDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FSHARP_XMLDOC_TOKEN"), reason="FSHARP_XMLDOC_TOKEN not set")

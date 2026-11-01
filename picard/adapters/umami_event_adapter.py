@@ -36,7 +36,7 @@ class UmamiEventAdapter(Adapter):
         token = str(uuid.uuid4()).replace("-", "")[:16]
         manifest_id = ""
         try:
-            from picard.chunk import Chunk
+            from picard.chunker import Chunk
             manifest_id = Chunk.decode(encoded_chunk).manifest_id
         except Exception:
             pass

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gtp_note_adapter import GtpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GTP_TOKEN"),
+    reason="GTP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GTP_TOKEN"), reason="GTP_TOKEN not set")

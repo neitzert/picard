@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.netlify_edge_note_adapter import NetlifyEdgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETLIFY_EDGE_TOKEN"),
+    reason="NETLIFY_EDGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NETLIFY_EDGE_TOKEN"), reason="NETLIFY_EDGE_TOKEN not set")

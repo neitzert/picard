@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.osmand_note_adapter import OsmandNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OSMAND_TOKEN"),
+    reason="OSMAND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OSMAND_TOKEN"), reason="OSMAND_TOKEN not set")

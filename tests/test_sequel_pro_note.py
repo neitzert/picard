@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sequel_pro_note_adapter import SequelProNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEQUEL_PRO_TOKEN"),
+    reason="SEQUEL_PRO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SEQUEL_PRO_TOKEN"), reason="SEQUEL_PRO_TOKEN not set")
 

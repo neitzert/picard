@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ehopper_note_adapter import EhopperNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EHOPPER_TOKEN"),
+    reason="EHOPPER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EHOPPER_TOKEN"), reason="EHOPPER_TOKEN not set")

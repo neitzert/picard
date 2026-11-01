@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.safetyculture_note_adapter import SafetycultureNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAFETYCULTURE_TOKEN"),
+    reason="SAFETYCULTURE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAFETYCULTURE_TOKEN"), reason="SAFETYCULTURE_TOKEN not set")

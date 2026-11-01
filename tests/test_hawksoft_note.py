@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hawksoft_note_adapter import HawksoftNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HAWKSOFT_TOKEN"),
+    reason="HAWKSOFT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HAWKSOFT_TOKEN"), reason="HAWKSOFT_TOKEN not set")

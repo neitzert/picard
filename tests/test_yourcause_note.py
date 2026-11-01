@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.yourcause_note_adapter import YourcauseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YOURCAUSE_TOKEN"),
+    reason="YOURCAUSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("YOURCAUSE_TOKEN"), reason="YOURCAUSE_TOKEN not set")

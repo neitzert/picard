@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flatbuffers_note_adapter import FlatbuffersNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLATBUFFERS_TOKEN"),
+    reason="FLATBUFFERS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FLATBUFFERS_TOKEN"), reason="FLATBUFFERS_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.officemate_note_adapter import OfficemateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OFFICEMATE_TOKEN"),
+    reason="OFFICEMATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OFFICEMATE_TOKEN"), reason="OFFICEMATE_TOKEN not set")

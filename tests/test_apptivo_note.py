@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apptivo_note_adapter import ApptivoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPTIVO_TOKEN"),
+    reason="APPTIVO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APPTIVO_TOKEN"), reason="APPTIVO_TOKEN not set")
 

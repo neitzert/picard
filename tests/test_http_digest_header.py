@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.http_digest_header_adapter import HttpDigestHeaderAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HTTP_DIGEST_HEADER_TOKEN"),
+    reason="HTTP_DIGEST_HEADER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HTTP_DIGEST_HEADER_TOKEN"), reason="HTTP_DIGEST_HEADER_TOKEN not set")

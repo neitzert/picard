@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eartharxiv_note_adapter import EartharxivNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EARTHARXIV_TOKEN"),
+    reason="EARTHARXIV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EARTHARXIV_TOKEN"), reason="EARTHARXIV_TOKEN not set")

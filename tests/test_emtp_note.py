@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.emtp_note_adapter import EmtpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMTP_TOKEN"),
+    reason="EMTP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMTP_TOKEN"), reason="EMTP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.acctivate_note_adapter import AcctivateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACCTIVATE_TOKEN"),
+    reason="ACCTIVATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACCTIVATE_TOKEN"), reason="ACCTIVATE_TOKEN not set")

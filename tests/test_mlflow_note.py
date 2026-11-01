@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mlflow_note_adapter import MlflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MLFLOW_HOST"),
+    reason="MLFLOW_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MLFLOW_TOKEN"), reason="MLFLOW_TOKEN not set")
 

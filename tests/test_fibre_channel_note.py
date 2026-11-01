@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fibre_channel_note_adapter import FibreChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIBRE_CHANNEL_TOKEN"),
+    reason="FIBRE_CHANNEL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FIBRE_CHANNEL_TOKEN"), reason="FIBRE_CHANNEL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.paradox_note_adapter import ParadoxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PARADOX_TOKEN"),
+    reason="PARADOX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PARADOX_TOKEN"), reason="PARADOX_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.netsuite_mfg_note_adapter import NetsuiteMfgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NETSUITE_MFG_TOKEN"),
+    reason="NETSUITE_MFG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NETSUITE_MFG_TOKEN"), reason="NETSUITE_MFG_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.baidu_tieba_note_adapter import BaiduTiebaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BAIDU_TIEBA_TOKEN"),
+    reason="BAIDU_TIEBA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BAIDU_TIEBA_TOKEN"), reason="BAIDU_TIEBA_TOKEN not set")

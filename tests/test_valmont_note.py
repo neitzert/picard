@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.valmont_note_adapter import ValmontNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VALMONT_TOKEN"),
+    reason="VALMONT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VALMONT_TOKEN"), reason="VALMONT_TOKEN not set")
 

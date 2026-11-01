@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.channable_note_adapter import ChannableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHANNABLE_TOKEN"),
+    reason="CHANNABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHANNABLE_TOKEN"), reason="CHANNABLE_TOKEN not set")

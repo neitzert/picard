@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.seventeen_hats_note_adapter import SeventeenHatsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SEVENTEEN_HATS_TOKEN"),
+    reason="SEVENTEEN_HATS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SEVENTEEN_HATS_TOKEN"), reason="SEVENTEEN_HATS_TOKEN not set")

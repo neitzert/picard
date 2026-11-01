@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.cloudflare_r2_adapter import CloudflareR2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDFLARE_R2_TOKEN"),
+    reason="CLOUDFLARE_R2_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

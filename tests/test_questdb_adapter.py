@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QUESTDB_HOST"),
+    reason="QUESTDB_HOST not set",
+)
+
 from picard.adapters.questdb_adapter import QuestDBAdapter
 
 

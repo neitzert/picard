@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.whereby_note_adapter import WherebyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WHEREBY_TOKEN"),
+    reason="WHEREBY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WHEREBY_TOKEN"), reason="WHEREBY_TOKEN not set")
 

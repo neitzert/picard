@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.tripleseat_note_adapter import TripleseatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRIPLESEAT_TOKEN"),
+    reason="TRIPLESEAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRIPLESEAT_TOKEN"), reason="TRIPLESEAT_TOKEN not set")

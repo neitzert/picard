@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bokun_note_adapter import BokunNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOKUN_TOKEN"),
+    reason="BOKUN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BOKUN_TOKEN"), reason="BOKUN_TOKEN not set")

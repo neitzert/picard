@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lin_note_adapter import LinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIN_TOKEN"),
+    reason="LIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LIN_TOKEN"), reason="LIN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ipfix_note_adapter import IpfixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPFIX_TOKEN"),
+    reason="IPFIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IPFIX_TOKEN"), reason="IPFIX_TOKEN not set")

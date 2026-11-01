@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.srv6_note_adapter import Srv6NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SRV6_TOKEN"),
+    reason="SRV6_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SRV6_TOKEN"), reason="SRV6_TOKEN not set")

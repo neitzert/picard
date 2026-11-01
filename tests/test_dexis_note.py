@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dexis_note_adapter import DexisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEXIS_TOKEN"),
+    reason="DEXIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEXIS_TOKEN"), reason="DEXIS_TOKEN not set")

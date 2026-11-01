@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.craftybase_note_adapter import CraftybaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRAFTYBASE_TOKEN"),
+    reason="CRAFTYBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRAFTYBASE_TOKEN"), reason="CRAFTYBASE_TOKEN not set")

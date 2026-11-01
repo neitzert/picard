@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.timeeq_note_adapter import TimeeqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIMEEQ_TOKEN"),
+    reason="TIMEEQ_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TIMEEQ_TOKEN"), reason="TIMEEQ_TOKEN not set")
 

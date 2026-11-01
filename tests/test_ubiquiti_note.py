@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ubiquiti_note_adapter import UbiquitiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UBIQUITI_TOKEN"),
+    reason="UBIQUITI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UBIQUITI_TOKEN"), reason="UBIQUITI_TOKEN not set")

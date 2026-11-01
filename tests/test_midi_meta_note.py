@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.midi_meta_note_adapter import MidiMetaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MIDI_META_TOKEN"),
+    reason="MIDI_META_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MIDI_META_TOKEN"), reason="MIDI_META_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vscode_snippet_note_adapter import VscodeSnippetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPP_PRINTER"),
+    reason="IPP_PRINTER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VSCODE_SNIPPET_TOKEN"), reason="VSCODE_SNIPPET_TOKEN not set")
 

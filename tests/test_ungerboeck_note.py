@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.ungerboeck_note_adapter import UngerboeckNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNGERBOECK_TOKEN"),
+    reason="UNGERBOECK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNGERBOECK_TOKEN"), reason="UNGERBOECK_TOKEN not set")

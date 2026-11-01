@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qcelp_note_adapter import QcelpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QCELP_TOKEN"),
+    reason="QCELP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QCELP_TOKEN"), reason="QCELP_TOKEN not set")

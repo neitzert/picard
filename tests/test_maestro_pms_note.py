@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.maestro_pms_note_adapter import MaestroPmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAESTRO_PMS_TOKEN"),
+    reason="MAESTRO_PMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAESTRO_PMS_TOKEN"), reason="MAESTRO_PMS_TOKEN not set")

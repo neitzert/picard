@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.publuu_note_adapter import PubluuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUBLUU_TOKEN"),
+    reason="PUBLUU_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PUBLUU_TOKEN"), reason="PUBLUU_TOKEN not set")
 

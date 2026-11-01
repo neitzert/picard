@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.msp_manager_note_adapter import MspManagerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MSP_MANAGER_TOKEN"),
+    reason="MSP_MANAGER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MSP_MANAGER_TOKEN"), reason="MSP_MANAGER_TOKEN not set")
 

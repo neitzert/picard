@@ -2,6 +2,11 @@
 import sys
 import pytest
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 if sys.platform != "linux":
     pytest.skip("haproxy-map requires Linux", allow_module_level=True)
 

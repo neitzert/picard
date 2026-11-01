@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.procreate_note_adapter import ProcreateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROCREATE_TOKEN"),
+    reason="PROCREATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROCREATE_TOKEN"), reason="PROCREATE_TOKEN not set")

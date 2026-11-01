@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.guix_note_adapter import GuixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GUIX_TOKEN"),
+    reason="GUIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GUIX_TOKEN"), reason="GUIX_TOKEN not set")

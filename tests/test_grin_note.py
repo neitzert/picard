@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.grin_note_adapter import GrinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRIN_TOKEN"),
+    reason="GRIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GRIN_TOKEN"), reason="GRIN_TOKEN not set")
 

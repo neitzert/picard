@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sidexis_note_adapter import SidexisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIDEXIS_TOKEN"),
+    reason="SIDEXIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIDEXIS_TOKEN"), reason="SIDEXIS_TOKEN not set")

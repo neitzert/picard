@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sword_health_note_adapter import SwordHealthNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SWORD_HEALTH_TOKEN"),
+    reason="SWORD_HEALTH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SWORD_HEALTH_TOKEN"), reason="SWORD_HEALTH_TOKEN not set")

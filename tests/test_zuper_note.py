@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zuper_note_adapter import ZuperNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZUPER_TOKEN"),
+    reason="ZUPER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZUPER_TOKEN"), reason="ZUPER_TOKEN not set")

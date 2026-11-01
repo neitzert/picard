@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.timescaledb_note_adapter import TimescaledbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIMESCALEDB_TOKEN"),
+    reason="TIMESCALEDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TIMESCALEDB_TOKEN"), reason="TIMESCALEDB_TOKEN not set")

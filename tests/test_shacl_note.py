@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shacl_note_adapter import ShaclNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHACL_TOKEN"),
+    reason="SHACL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SHACL_TOKEN"), reason="SHACL_TOKEN not set")

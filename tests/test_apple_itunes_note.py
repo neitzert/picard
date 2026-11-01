@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apple_itunes_note_adapter import AppleItunesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPLE_ITUNES_TOKEN"),
+    reason="APPLE_ITUNES_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APPLE_ITUNES_TOKEN"), reason="APPLE_ITUNES_TOKEN not set")
 

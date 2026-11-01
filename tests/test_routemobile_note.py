@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.routemobile_note_adapter import RoutemobileNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROUTEMOBILE_TOKEN"),
+    reason="ROUTEMOBILE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ROUTEMOBILE_TOKEN"), reason="ROUTEMOBILE_TOKEN not set")
 

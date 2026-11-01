@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.liquid_comment_adapter import LiquidCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIQUID_COMMENT_API_TOKEN"),
+    reason="LIQUID_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIQUID_COMMENT_API_TOKEN"), reason="LIQUID_COMMENT_API_TOKEN not set")
 

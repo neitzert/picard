@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openlab_note_adapter import OpenlabNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENLAB_TOKEN"),
+    reason="OPENLAB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENLAB_TOKEN"), reason="OPENLAB_TOKEN not set")

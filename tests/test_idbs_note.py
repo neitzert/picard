@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.idbs_note_adapter import IdbsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IDBS_TOKEN"),
+    reason="IDBS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IDBS_TOKEN"), reason="IDBS_TOKEN not set")

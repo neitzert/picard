@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bmc_helix_note_adapter import BmcHelixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BMC_HELIX_TOKEN"),
+    reason="BMC_HELIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BMC_HELIX_TOKEN"), reason="BMC_HELIX_TOKEN not set")

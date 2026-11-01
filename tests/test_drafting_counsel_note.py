@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.drafting_counsel_note_adapter import DraftingCounselNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DRAFTING_COUNSEL_TOKEN"),
+    reason="DRAFTING_COUNSEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DRAFTING_COUNSEL_TOKEN"), reason="DRAFTING_COUNSEL_TOKEN not set")

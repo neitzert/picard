@@ -10,6 +10,14 @@ from unittest.mock import patch, AsyncMock, MagicMock
 from picard.adapters.keyring_adapter import KeyringAdapter
 from picard.adapters.base import StoredChunkRef
 
+import sys
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="requires Linux",
+)
+
+
 FAKE_CHUNK = "PCHK:1:keymid:0:0:1:aGVsbG8="
 
 

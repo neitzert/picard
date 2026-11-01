@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lightspeed_retail_note_adapter import LightspeedRetailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIGHTSPEED_RETAIL_TOKEN"),
+    reason="LIGHTSPEED_RETAIL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LIGHTSPEED_RETAIL_TOKEN"), reason="LIGHTSPEED_RETAIL_TOKEN not set")

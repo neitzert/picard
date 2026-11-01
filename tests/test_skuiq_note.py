@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.skuiq_note_adapter import SkuiqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SKUIQ_TOKEN"),
+    reason="SKUIQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SKUIQ_TOKEN"), reason="SKUIQ_TOKEN not set")

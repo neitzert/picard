@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.softdent_note_adapter import SoftdentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOFTDENT_TOKEN"),
+    reason="SOFTDENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOFTDENT_TOKEN"), reason="SOFTDENT_TOKEN not set")

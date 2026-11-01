@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sav_note_adapter import SavNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAV_TOKEN"),
+    reason="SAV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAV_TOKEN"), reason="SAV_TOKEN not set")

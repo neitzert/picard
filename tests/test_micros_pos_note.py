@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.micros_pos_note_adapter import MicrosPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MICROS_POS_TOKEN"),
+    reason="MICROS_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MICROS_POS_TOKEN"), reason="MICROS_POS_TOKEN not set")

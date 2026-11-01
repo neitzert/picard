@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kestrel_note_adapter import KestrelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KESTREL_TOKEN"),
+    reason="KESTREL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KESTREL_TOKEN"), reason="KESTREL_TOKEN not set")
 

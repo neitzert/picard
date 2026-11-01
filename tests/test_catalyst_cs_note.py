@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.catalyst_cs_note_adapter import CatalystCsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CATALYST_CS_TOKEN"),
+    reason="CATALYST_CS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CATALYST_CS_TOKEN"), reason="CATALYST_CS_TOKEN not set")
 

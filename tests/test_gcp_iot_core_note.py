@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_iot_core_note_adapter import GcpIotCoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_IOT_CORE_TOKEN"),
+    reason="GCP_IOT_CORE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GCP_IOT_CORE_TOKEN"), reason="GCP_IOT_CORE_TOKEN not set")

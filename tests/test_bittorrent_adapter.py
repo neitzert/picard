@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.bittorrent import BitTorrentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BITTORRENT_TRACKER"),
+    reason="BITTORRENT_TRACKER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

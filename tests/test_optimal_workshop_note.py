@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.optimal_workshop_note_adapter import OptimalWorkshopNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPTIMAL_WORKSHOP_TOKEN"),
+    reason="OPTIMAL_WORKSHOP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPTIMAL_WORKSHOP_TOKEN"), reason="OPTIMAL_WORKSHOP_TOKEN not set")
 

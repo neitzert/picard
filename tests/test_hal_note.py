@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hal_note_adapter import HalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HAL_TOKEN"),
+    reason="HAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HAL_TOKEN"), reason="HAL_TOKEN not set")

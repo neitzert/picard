@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.profisee_note_adapter import ProfiseeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROFISEE_TOKEN"),
+    reason="PROFISEE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PROFISEE_TOKEN"), reason="PROFISEE_TOKEN not set")
 

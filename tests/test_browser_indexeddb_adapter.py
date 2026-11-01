@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.browser_indexeddb_adapter import BrowserIndexedDBAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BROWSER_INDEXEDDB"),
+    reason="BROWSER_INDEXEDDB not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

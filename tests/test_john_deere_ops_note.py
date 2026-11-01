@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.john_deere_ops_note_adapter import JohnDeereOpsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JOHN_DEERE_OPS_TOKEN"),
+    reason="JOHN_DEERE_OPS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JOHN_DEERE_OPS_TOKEN"), reason="JOHN_DEERE_OPS_TOKEN not set")

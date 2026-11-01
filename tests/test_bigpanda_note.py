@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.bigpanda_note_adapter import BigpandaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIGPANDA_TOKEN"),
+    reason="BIGPANDA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BIGPANDA_TOKEN"), reason="BIGPANDA_TOKEN not set")

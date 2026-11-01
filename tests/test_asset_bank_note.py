@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asset_bank_note_adapter import AssetBankNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSE_URL"),
+    reason="SSE_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASSET_BANK_TOKEN"), reason="ASSET_BANK_TOKEN not set")

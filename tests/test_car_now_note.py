@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.car_now_note_adapter import CarNowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAR_NOW_TOKEN"),
+    reason="CAR_NOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAR_NOW_TOKEN"), reason="CAR_NOW_TOKEN not set")

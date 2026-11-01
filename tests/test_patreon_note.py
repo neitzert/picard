@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.patreon_note_adapter import PatreonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PATREON_TOKEN"),
+    reason="PATREON_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PATREON_TOKEN"), reason="PATREON_TOKEN not set")
 

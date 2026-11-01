@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.schema_org_note_adapter import SchemaOrgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCHEMA_ORG_TOKEN"),
+    reason="SCHEMA_ORG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCHEMA_ORG_TOKEN"), reason="SCHEMA_ORG_TOKEN not set")

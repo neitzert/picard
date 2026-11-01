@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.firebase_note_adapter import FirebaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIREBASE_TOKEN"),
+    reason="FIREBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIREBASE_TOKEN"), reason="FIREBASE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.s3_bucket_tag_adapter import S3BucketTagAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("S3_BUCKET_TAG_TOKEN"),
+    reason="S3_BUCKET_TAG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("S3_BUCKET_TAG_TOKEN"), reason="S3_BUCKET_TAG_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.avail_note_adapter import AvailNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVAIL_TOKEN"),
+    reason="AVAIL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AVAIL_TOKEN"), reason="AVAIL_TOKEN not set")

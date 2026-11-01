@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mie_trak_note_adapter import MieTrakNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MIE_TRAK_TOKEN"),
+    reason="MIE_TRAK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MIE_TRAK_TOKEN"), reason="MIE_TRAK_TOKEN not set")

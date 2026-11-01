@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.formidable_note_adapter import FormidableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORMIDABLE_TOKEN"),
+    reason="FORMIDABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORMIDABLE_TOKEN"), reason="FORMIDABLE_TOKEN not set")

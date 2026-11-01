@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEAVIATE_URL"),
+    reason="WEAVIATE_URL not set",
+)
+
 from picard.adapters.weaviate_adapter import WeaviateAdapter
 
 

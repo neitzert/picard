@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bayer_crop_note_adapter import BayerCropNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BAYER_CROP_TOKEN"),
+    reason="BAYER_CROP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BAYER_CROP_TOKEN"), reason="BAYER_CROP_TOKEN not set")
 

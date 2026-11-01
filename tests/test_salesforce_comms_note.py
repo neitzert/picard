@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salesforce_comms_note_adapter import SalesforceCommsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_COMMS_TOKEN"),
+    reason="SALESFORCE_COMMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALESFORCE_COMMS_TOKEN"), reason="SALESFORCE_COMMS_TOKEN not set")

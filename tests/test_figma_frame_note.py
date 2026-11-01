@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.figma_frame_note_adapter import FigmaFrameNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIGMA_FRAME_TOKEN"),
+    reason="FIGMA_FRAME_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FIGMA_FRAME_TOKEN"), reason="FIGMA_FRAME_TOKEN not set")
 

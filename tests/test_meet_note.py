@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.meet_note_adapter import MeetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEET_TOKEN"),
+    reason="MEET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MEET_TOKEN"), reason="MEET_TOKEN not set")
 

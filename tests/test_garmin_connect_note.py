@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.garmin_connect_note_adapter import GarminConnectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GARMIN_CONNECT_TOKEN"),
+    reason="GARMIN_CONNECT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GARMIN_CONNECT_TOKEN"), reason="GARMIN_CONNECT_TOKEN not set")
 

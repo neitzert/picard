@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.grass_note_adapter import GrassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRASS_TOKEN"),
+    reason="GRASS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GRASS_TOKEN"), reason="GRASS_TOKEN not set")

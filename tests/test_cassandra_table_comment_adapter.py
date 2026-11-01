@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.cassandra_table_comment_adapter import CassandraTableCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CASSANDRA_HOST"),
+    reason="CASSANDRA_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

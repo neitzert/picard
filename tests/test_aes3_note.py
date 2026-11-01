@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aes3_note_adapter import Aes3NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AES3_TOKEN"),
+    reason="AES3_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AES3_TOKEN"), reason="AES3_TOKEN not set")

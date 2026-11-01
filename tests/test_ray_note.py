@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ray_note_adapter import RayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAY_TOKEN"),
+    reason="RAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RAY_TOKEN"), reason="RAY_TOKEN not set")
 

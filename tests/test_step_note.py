@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.step_note_adapter import StepNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STEP_TOKEN"),
+    reason="STEP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STEP_TOKEN"), reason="STEP_TOKEN not set")

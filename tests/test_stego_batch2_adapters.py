@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.tiff_ifd_adapter import TiffIfdAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIFF_IFD_TOKEN"),
+    reason="TIFF_IFD_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

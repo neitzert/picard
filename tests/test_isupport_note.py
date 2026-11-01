@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.isupport_note_adapter import IsupportNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISUPPORT_TOKEN"),
+    reason="ISUPPORT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISUPPORT_TOKEN"), reason="ISUPPORT_TOKEN not set")

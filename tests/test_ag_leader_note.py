@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ag_leader_note_adapter import AgLeaderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AG_LEADER_TOKEN"),
+    reason="AG_LEADER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AG_LEADER_TOKEN"), reason="AG_LEADER_TOKEN not set")
 

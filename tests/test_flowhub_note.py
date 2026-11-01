@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flowhub_note_adapter import FlowhubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLOWHUB_TOKEN"),
+    reason="FLOWHUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLOWHUB_TOKEN"), reason="FLOWHUB_TOKEN not set")

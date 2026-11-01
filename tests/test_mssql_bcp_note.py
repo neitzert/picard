@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mssql_bcp_note_adapter import MssqlBcpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MSSQL_BCP_TOKEN"),
+    reason="MSSQL_BCP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MSSQL_BCP_TOKEN"), reason="MSSQL_BCP_TOKEN not set")

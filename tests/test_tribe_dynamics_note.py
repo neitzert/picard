@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tribe_dynamics_note_adapter import TribeDynamicsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRIBE_DYNAMICS_TOKEN"),
+    reason="TRIBE_DYNAMICS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRIBE_DYNAMICS_TOKEN"), reason="TRIBE_DYNAMICS_TOKEN not set")
 

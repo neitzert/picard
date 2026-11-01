@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.things_note_adapter import ThingsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THINGS_TOKEN"),
+    reason="THINGS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THINGS_TOKEN"), reason="THINGS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.codeberg_note_adapter import CodebergNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CODEBERG_TOKEN"),
+    reason="CODEBERG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CODEBERG_TOKEN"), reason="CODEBERG_TOKEN not set")

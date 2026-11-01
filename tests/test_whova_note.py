@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.whova_note_adapter import WhovaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WHOVA_TOKEN"),
+    reason="WHOVA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WHOVA_TOKEN"), reason="WHOVA_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.baserow_note_adapter import BaserowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BASEROW_TOKEN"),
+    reason="BASEROW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BASEROW_TOKEN"), reason="BASEROW_TOKEN not set")

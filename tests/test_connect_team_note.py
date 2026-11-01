@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.connect_team_note_adapter import ConnectTeamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONNECT_TEAM_TOKEN"),
+    reason="CONNECT_TEAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONNECT_TEAM_TOKEN"), reason="CONNECT_TEAM_TOKEN not set")

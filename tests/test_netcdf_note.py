@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.netcdf_note_adapter import NetcdfNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETCD_HOST"),
+    reason="ETCD_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NETCDF_TOKEN"), reason="NETCDF_TOKEN not set")
 

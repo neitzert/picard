@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.domo_note_adapter import DomoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOMO_CLIENT_ID"),
+    reason="DOMO_CLIENT_ID not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DOMO_CLIENT_ID"), reason="DOMO_CLIENT_ID not set")

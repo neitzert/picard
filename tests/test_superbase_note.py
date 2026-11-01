@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.superbase_note_adapter import SuperbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SUPERBASE_TOKEN"),
+    reason="SUPERBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SUPERBASE_TOKEN"), reason="SUPERBASE_TOKEN not set")

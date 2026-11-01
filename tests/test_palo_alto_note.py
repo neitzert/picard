@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.palo_alto_note_adapter import PaloAltoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PALO_ALTO_TOKEN"),
+    reason="PALO_ALTO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PALO_ALTO_TOKEN"), reason="PALO_ALTO_TOKEN not set")

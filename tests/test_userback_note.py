@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.userback_note_adapter import UserbackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USERBACK_TOKEN"),
+    reason="USERBACK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("USERBACK_TOKEN"), reason="USERBACK_TOKEN not set")
 

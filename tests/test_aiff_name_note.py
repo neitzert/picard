@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aiff_name_note_adapter import AiffNameNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIFF_NAME_NOTE_API_TOKEN"),
+    reason="AIFF_NAME_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AIFF_NAME_NOTE_API_TOKEN"), reason="AIFF_NAME_NOTE_API_TOKEN not set")

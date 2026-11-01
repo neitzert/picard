@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hinge_health_note_adapter import HingeHealthNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HINGE_HEALTH_TOKEN"),
+    reason="HINGE_HEALTH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HINGE_HEALTH_TOKEN"), reason="HINGE_HEALTH_TOKEN not set")

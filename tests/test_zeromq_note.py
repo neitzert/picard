@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zeromq_note_adapter import ZeromqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZMQ_HOST"),
+    reason="ZMQ_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ZEROMQ_TOKEN"), reason="ZEROMQ_TOKEN not set")
 

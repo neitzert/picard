@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.blend_note_adapter import BlendNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLEND_TOKEN"),
+    reason="BLEND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLEND_TOKEN"), reason="BLEND_TOKEN not set")

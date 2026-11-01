@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.corelogic_note_adapter import CorelogicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORELOGIC_TOKEN"),
+    reason="CORELOGIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CORELOGIC_TOKEN"), reason="CORELOGIC_TOKEN not set")

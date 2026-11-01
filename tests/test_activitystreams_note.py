@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.activitystreams_note_adapter import ActivitystreamsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACTIVITYSTREAMS_TOKEN"),
+    reason="ACTIVITYSTREAMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACTIVITYSTREAMS_TOKEN"), reason="ACTIVITYSTREAMS_TOKEN not set")

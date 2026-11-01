@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.rex_comment_adapter_adapter import RexCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REX_COMMENT_ADAPTER_API_TOKEN"),
+    reason="REX_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

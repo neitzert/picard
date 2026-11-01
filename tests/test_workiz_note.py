@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.workiz_note_adapter import WorkizNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WORKIZ_TOKEN"),
+    reason="WORKIZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WORKIZ_TOKEN"), reason="WORKIZ_TOKEN not set")

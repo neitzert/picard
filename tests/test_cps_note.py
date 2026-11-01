@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cps_note_adapter import CpsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CPS_TOKEN"),
+    reason="CPS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CPS_TOKEN"), reason="CPS_TOKEN not set")

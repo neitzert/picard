@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hdf4_note_adapter import Hdf4NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HDF4_TOKEN"),
+    reason="HDF4_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HDF4_TOKEN"), reason="HDF4_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pivotal_tracker_note_adapter import PivotalTrackerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIVOTAL_TRACKER_TOKEN"),
+    reason="PIVOTAL_TRACKER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PIVOTAL_TRACKER_TOKEN"), reason="PIVOTAL_TRACKER_TOKEN not set")
 

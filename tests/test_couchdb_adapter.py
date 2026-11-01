@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.couchdb import CouchDbAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COUCHDB_URL"),
+    reason="COUCHDB_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

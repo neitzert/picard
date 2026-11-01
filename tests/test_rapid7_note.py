@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rapid7_note_adapter import Rapid7NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RAPID7_TOKEN"),
+    reason="RAPID7_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RAPID7_TOKEN"), reason="RAPID7_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.processunity_note_adapter import ProcessunityNoteAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROCESSUNITY_NOTE_API_TOKEN"),
+    reason="PROCESSUNITY_NOTE_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

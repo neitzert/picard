@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.deutsche_post_note_adapter import DeutschePostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEUTSCHE_POST_TOKEN"),
+    reason="DEUTSCHE_POST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DEUTSCHE_POST_TOKEN"), reason="DEUTSCHE_POST_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pam_note_adapter import PamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAM_TOKEN"),
+    reason="PAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAM_TOKEN"), reason="PAM_TOKEN not set")

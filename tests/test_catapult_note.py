@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.catapult_note_adapter import CatapultNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CATAPULT_TOKEN"),
+    reason="CATAPULT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CATAPULT_TOKEN"), reason="CATAPULT_TOKEN not set")
 

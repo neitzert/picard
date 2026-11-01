@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.widen_note_adapter import WidenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WIDEN_TOKEN"),
+    reason="WIDEN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WIDEN_TOKEN"), reason="WIDEN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sqs_note_adapter import SqsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQS_TOKEN"),
+    reason="SQS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SQS_TOKEN"), reason="SQS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.asyncapi_description_adapter import AsyncapiDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ASYNCAPI_TOKEN"),
+    reason="ASYNCAPI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASYNCAPI_TOKEN"), reason="ASYNCAPI_TOKEN not set")

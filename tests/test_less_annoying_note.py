@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.less_annoying_note_adapter import LessAnnoyingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LESS_ANNOYING_TOKEN"),
+    reason="LESS_ANNOYING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LESS_ANNOYING_TOKEN"), reason="LESS_ANNOYING_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hubspot_marketing_note_adapter import HubspotMarketingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HUBSPOT_MARKETING_TOKEN"),
+    reason="HUBSPOT_MARKETING_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HUBSPOT_MARKETING_TOKEN"), reason="HUBSPOT_MARKETING_TOKEN not set")
 

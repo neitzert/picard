@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shipwire_note_adapter import ShipwireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHIPWIRE_TOKEN"),
+    reason="SHIPWIRE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SHIPWIRE_TOKEN"), reason="SHIPWIRE_TOKEN not set")
 

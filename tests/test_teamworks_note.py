@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.teamworks_note_adapter import TeamworksNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TEAMWORKS_TOKEN"),
+    reason="TEAMWORKS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TEAMWORKS_TOKEN"), reason="TEAMWORKS_TOKEN not set")
 

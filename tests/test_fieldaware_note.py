@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fieldaware_note_adapter import FieldawareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELDAWARE_TOKEN"),
+    reason="FIELDAWARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELDAWARE_TOKEN"), reason="FIELDAWARE_TOKEN not set")

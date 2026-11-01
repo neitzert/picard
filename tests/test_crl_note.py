@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crl_note_adapter import CrlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRL_TOKEN"),
+    reason="CRL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRL_TOKEN"), reason="CRL_TOKEN not set")

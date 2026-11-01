@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.businessglossary_note_adapter import BusinessglossaryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUSINESSGLOSSARY_TOKEN"),
+    reason="BUSINESSGLOSSARY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUSINESSGLOSSARY_TOKEN"), reason="BUSINESSGLOSSARY_TOKEN not set")
 

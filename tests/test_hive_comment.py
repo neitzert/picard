@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hive_comment_adapter import HiveCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIVE_HOST"),
+    reason="HIVE_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HIVE_COMMENT_API_TOKEN"), reason="HIVE_COMMENT_API_TOKEN not set")
 

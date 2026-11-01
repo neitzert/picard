@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.lotlinx_note_adapter import LotlinxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOTLINX_TOKEN"),
+    reason="LOTLINX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOTLINX_TOKEN"), reason="LOTLINX_TOKEN not set")

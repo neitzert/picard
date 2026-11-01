@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.drip_broadcast_adapter import DripBroadcastAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADC_CHANNEL"),
+    reason="ADC_CHANNEL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mapserver_note_adapter import MapserverNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAPSERVER_TOKEN"),
+    reason="MAPSERVER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAPSERVER_TOKEN"), reason="MAPSERVER_TOKEN not set")

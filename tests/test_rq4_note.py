@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rq4_note_adapter import Rq4NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RQ4_TOKEN"),
+    reason="RQ4_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RQ4_TOKEN"), reason="RQ4_TOKEN not set")
 

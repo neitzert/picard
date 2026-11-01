@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nds_note_adapter import NdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NDS_TOKEN"),
+    reason="NDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NDS_TOKEN"), reason="NDS_TOKEN not set")

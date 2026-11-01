@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.knock_crm_note_adapter import KnockCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KNOCK_CRM_TOKEN"),
+    reason="KNOCK_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KNOCK_CRM_TOKEN"), reason="KNOCK_CRM_TOKEN not set")

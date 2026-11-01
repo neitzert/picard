@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zero_mq_note_adapter import ZeroMqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZERO_MQ_TOKEN"),
+    reason="ZERO_MQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZERO_MQ_TOKEN"), reason="ZERO_MQ_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cinelerra_note_adapter import CinelerraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CINELERRA_TOKEN"),
+    reason="CINELERRA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CINELERRA_TOKEN"), reason="CINELERRA_TOKEN not set")

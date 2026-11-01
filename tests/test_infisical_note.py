@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.infisical_note_adapter import InfisicalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INFISICAL_TOKEN"),
+    reason="INFISICAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INFISICAL_TOKEN"), reason="INFISICAL_TOKEN not set")

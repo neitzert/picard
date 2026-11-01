@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.barracuda_backup_note_adapter import BarracudaBackupNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BARRACUDA_BACKUP_TOKEN"),
+    reason="BARRACUDA_BACKUP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BARRACUDA_BACKUP_TOKEN"), reason="BARRACUDA_BACKUP_TOKEN not set")

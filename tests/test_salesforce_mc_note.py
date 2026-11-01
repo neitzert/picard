@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salesforce_mc_note_adapter import SalesforceMcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_MC_TOKEN"),
+    reason="SALESFORCE_MC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SALESFORCE_MC_TOKEN"), reason="SALESFORCE_MC_TOKEN not set")
 

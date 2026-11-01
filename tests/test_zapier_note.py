@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zapier_note_adapter import ZapierNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZAPIER_TOKEN"),
+    reason="ZAPIER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZAPIER_TOKEN"), reason="ZAPIER_TOKEN not set")

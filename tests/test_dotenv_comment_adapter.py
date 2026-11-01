@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.dotenv_comment_adapter import DotenvCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOTENV_COMMENT_API_TOKEN"),
+    reason="DOTENV_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

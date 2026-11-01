@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.brightwheel_note_adapter import BrightwheelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BRIGHTWHEEL_TOKEN"),
+    reason="BRIGHTWHEEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BRIGHTWHEEL_TOKEN"), reason="BRIGHTWHEEL_TOKEN not set")

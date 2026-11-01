@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.busuu_note_adapter import BusuuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUSUU_TOKEN"),
+    reason="BUSUU_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BUSUU_TOKEN"), reason="BUSUU_TOKEN not set")
 

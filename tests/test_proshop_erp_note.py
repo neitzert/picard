@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.proshop_erp_note_adapter import ProshopErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROSHOP_ERP_TOKEN"),
+    reason="PROSHOP_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROSHOP_ERP_TOKEN"), reason="PROSHOP_ERP_TOKEN not set")

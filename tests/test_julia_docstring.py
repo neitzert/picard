@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.julia_docstring_adapter import JuliaDocstringAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JULIA_DOCSTRING_TOKEN"),
+    reason="JULIA_DOCSTRING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JULIA_DOCSTRING_TOKEN"), reason="JULIA_DOCSTRING_TOKEN not set")

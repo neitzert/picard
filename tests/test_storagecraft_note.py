@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.storagecraft_note_adapter import StoragecraftNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STORAGECRAFT_TOKEN"), reason="STORAGECRAFT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smileback_note_adapter import SmilebackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMILEBACK_TOKEN"),
+    reason="SMILEBACK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMILEBACK_TOKEN"), reason="SMILEBACK_TOKEN not set")

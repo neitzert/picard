@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mailchimp_note_adapter import MailchimpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MAILCHIMP_KEY"),
+    reason="MAILCHIMP_KEY not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MAILCHIMP_KEY"), reason="MAILCHIMP_KEY not set")

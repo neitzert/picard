@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.oberon_comment_adapter_adapter import OberonCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OBERON_COMMENT_ADAPTER_API_TOKEN"),
+    reason="OBERON_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

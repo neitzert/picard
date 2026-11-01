@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qgis_note_adapter import QgisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QGIS_TOKEN"),
+    reason="QGIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QGIS_TOKEN"), reason="QGIS_TOKEN not set")

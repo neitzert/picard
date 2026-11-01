@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ls_central_note_adapter import LsCentralNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LS_CENTRAL_TOKEN"),
+    reason="LS_CENTRAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LS_CENTRAL_TOKEN"), reason="LS_CENTRAL_TOKEN not set")

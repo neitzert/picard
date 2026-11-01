@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rover_pet_note_adapter import RoverPetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROVER_PET_TOKEN"),
+    reason="ROVER_PET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ROVER_PET_TOKEN"), reason="ROVER_PET_TOKEN not set")

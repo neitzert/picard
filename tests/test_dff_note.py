@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dff_note_adapter import DffNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DFF_TOKEN"),
+    reason="DFF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DFF_TOKEN"), reason="DFF_TOKEN not set")

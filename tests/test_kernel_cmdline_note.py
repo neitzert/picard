@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kernel_cmdline_note_adapter import KernelCmdlineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KERNEL_CMDLINE_TOKEN"),
+    reason="KERNEL_CMDLINE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KERNEL_CMDLINE_TOKEN"), reason="KERNEL_CMDLINE_TOKEN not set")
 

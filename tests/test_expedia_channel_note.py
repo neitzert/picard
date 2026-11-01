@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.expedia_channel_note_adapter import ExpediaChannelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXPEDIA_CHANNEL_TOKEN"),
+    reason="EXPEDIA_CHANNEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXPEDIA_CHANNEL_TOKEN"), reason="EXPEDIA_CHANNEL_TOKEN not set")

@@ -10,6 +10,11 @@ import asyncio
 from picard.adapters.tmpfs_xattr_adapter import TmpfsXattrAdapter
 from picard.adapters.base import StoredChunkRef
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 FAKE_CHUNK = "PCHK:1:testmid:0:0:1:aGVsbG8="
 

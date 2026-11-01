@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.isolved_note_adapter import IsolvedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISOLVED_TOKEN"),
+    reason="ISOLVED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ISOLVED_TOKEN"), reason="ISOLVED_TOKEN not set")

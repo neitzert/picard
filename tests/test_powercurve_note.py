@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.powercurve_note_adapter import PowercurveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POWERCURVE_TOKEN"),
+    reason="POWERCURVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POWERCURVE_TOKEN"), reason="POWERCURVE_TOKEN not set")

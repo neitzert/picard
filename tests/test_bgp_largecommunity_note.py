@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bgp_largecommunity_note_adapter import BgpLargecommunityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BGP_NEIGHBOR"),
+    reason="BGP_NEIGHBOR not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BGP_LARGECOMMUNITY_NOTE_TOKEN"), reason="BGP_LARGECOMMUNITY_NOTE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.beekeeper_studio_note_adapter import BeekeeperStudioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BEEKEEPER_STUDIO_TOKEN"),
+    reason="BEEKEEPER_STUDIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BEEKEEPER_STUDIO_TOKEN"), reason="BEEKEEPER_STUDIO_TOKEN not set")
 

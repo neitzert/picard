@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ma_note_adapter import MaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MA_TOKEN"),
+    reason="MA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MA_TOKEN"), reason="MA_TOKEN not set")

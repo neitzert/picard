@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.serviceminder_note_adapter import ServiceminderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SERVICEMINDER_TOKEN"),
+    reason="SERVICEMINDER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SERVICEMINDER_TOKEN"), reason="SERVICEMINDER_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nano_work_note_adapter import NanoWorkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NANO_WORK_TOKEN"),
+    reason="NANO_WORK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NANO_WORK_TOKEN"), reason="NANO_WORK_TOKEN not set")

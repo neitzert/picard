@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.capacities_note_adapter import CapacitiesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAPACITIES_TOKEN"),
+    reason="CAPACITIES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAPACITIES_TOKEN"), reason="CAPACITIES_TOKEN not set")

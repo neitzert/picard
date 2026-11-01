@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.typora_note_adapter import TyporaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TYPORA_TOKEN"),
+    reason="TYPORA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TYPORA_TOKEN"), reason="TYPORA_TOKEN not set")
 

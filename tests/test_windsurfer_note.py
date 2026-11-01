@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.windsurfer_note_adapter import WindsurferNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WINDSURFER_TOKEN"),
+    reason="WINDSURFER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WINDSURFER_TOKEN"), reason="WINDSURFER_TOKEN not set")

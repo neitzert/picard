@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pcx_note_adapter import PcxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PCX_TOKEN"),
+    reason="PCX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PCX_TOKEN"), reason="PCX_TOKEN not set")

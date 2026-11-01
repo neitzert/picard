@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.tibco_spotfire_note_adapter import TibcoSpotfireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIBCO_SPOTFIRE_TOKEN"),
+    reason="TIBCO_SPOTFIRE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TIBCO_SPOTFIRE_TOKEN"), reason="TIBCO_SPOTFIRE_TOKEN not set")

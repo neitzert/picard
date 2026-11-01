@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kisi_note_adapter import KisiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KISI_TOKEN"),
+    reason="KISI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KISI_TOKEN"), reason="KISI_TOKEN not set")

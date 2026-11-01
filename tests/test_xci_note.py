@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xci_note_adapter import XciNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XCI_TOKEN"),
+    reason="XCI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XCI_TOKEN"), reason="XCI_TOKEN not set")

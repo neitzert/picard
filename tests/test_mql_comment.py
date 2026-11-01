@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mql_comment_adapter import MqlCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MQL_COMMENT_API_TOKEN"),
+    reason="MQL_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MQL_COMMENT_API_TOKEN"), reason="MQL_COMMENT_API_TOKEN not set")
 

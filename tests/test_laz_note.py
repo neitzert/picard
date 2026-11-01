@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.laz_note_adapter import LazNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAZ_TOKEN"),
+    reason="LAZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAZ_TOKEN"), reason="LAZ_TOKEN not set")

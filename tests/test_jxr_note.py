@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jxr_note_adapter import JxrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JXR_TOKEN"),
+    reason="JXR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JXR_TOKEN"), reason="JXR_TOKEN not set")

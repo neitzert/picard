@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dgraph_note_adapter import DgraphNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DGRAPH_TOKEN"),
+    reason="DGRAPH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DGRAPH_TOKEN"), reason="DGRAPH_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cdbaby_note_adapter import CdbabyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CDBABY_TOKEN"),
+    reason="CDBABY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CDBABY_TOKEN"), reason="CDBABY_TOKEN not set")

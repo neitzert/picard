@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_securityhub_note_adapter import AwsSecurityhubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_SECURITYHUB_TOKEN"),
+    reason="AWS_SECURITYHUB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_SECURITYHUB_TOKEN"), reason="AWS_SECURITYHUB_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.viventium_note_adapter import ViventiumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIVENTIUM_TOKEN"),
+    reason="VIVENTIUM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VIVENTIUM_TOKEN"), reason="VIVENTIUM_TOKEN not set")
 

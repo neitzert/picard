@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.chkrootkit_note_adapter import ChkrootkitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHKROOTKIT_TOKEN"),
+    reason="CHKROOTKIT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CHKROOTKIT_TOKEN"), reason="CHKROOTKIT_TOKEN not set")
 

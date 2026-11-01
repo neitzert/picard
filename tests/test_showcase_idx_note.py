@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.showcase_idx_note_adapter import ShowcaseIdxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHOWCASE_IDX_TOKEN"),
+    reason="SHOWCASE_IDX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SHOWCASE_IDX_TOKEN"), reason="SHOWCASE_IDX_TOKEN not set")
 

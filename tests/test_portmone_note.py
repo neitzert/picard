@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.portmone_note_adapter import PortmoneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PORTMONE_TOKEN"),
+    reason="PORTMONE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PORTMONE_TOKEN"), reason="PORTMONE_TOKEN not set")
 

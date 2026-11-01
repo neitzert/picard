@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ezee_absolute_note_adapter import EzeeAbsoluteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EZEE_ABSOLUTE_TOKEN"),
+    reason="EZEE_ABSOLUTE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EZEE_ABSOLUTE_TOKEN"), reason="EZEE_ABSOLUTE_TOKEN not set")
 

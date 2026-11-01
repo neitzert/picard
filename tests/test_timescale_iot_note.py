@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.timescale_iot_note_adapter import TimescaleIotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TIMESCALE_IOT_TOKEN"),
+    reason="TIMESCALE_IOT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TIMESCALE_IOT_TOKEN"), reason="TIMESCALE_IOT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hydra_note_adapter import HydraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HYDRA_TOKEN"),
+    reason="HYDRA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HYDRA_TOKEN"), reason="HYDRA_TOKEN not set")

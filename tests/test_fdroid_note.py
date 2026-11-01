@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fdroid_note_adapter import FdroidNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FDROID_TOKEN"),
+    reason="FDROID_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FDROID_TOKEN"), reason="FDROID_TOKEN not set")
 

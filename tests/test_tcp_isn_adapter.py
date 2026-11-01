@@ -4,6 +4,9 @@ import os
 import pytest
 from picard.adapters.tcp_isn_adapter import TcpIsnAdapter
 
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

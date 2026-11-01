@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spice_note_adapter import SpiceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPI_BUS_NUMBER"),
+    reason="SPI_BUS_NUMBER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPICE_TOKEN"), reason="SPICE_TOKEN not set")
 

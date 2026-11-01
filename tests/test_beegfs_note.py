@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.beegfs_note_adapter import BeegfsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BEEGFS_TOKEN"),
+    reason="BEEGFS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BEEGFS_TOKEN"), reason="BEEGFS_TOKEN not set")
 

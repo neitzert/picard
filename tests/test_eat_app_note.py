@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eat_app_note_adapter import EatAppNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EAT_APP_TOKEN"),
+    reason="EAT_APP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EAT_APP_TOKEN"), reason="EAT_APP_TOKEN not set")
 

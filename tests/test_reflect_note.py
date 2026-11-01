@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.reflect_note_adapter import ReflectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REFLECT_TOKEN"),
+    reason="REFLECT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REFLECT_TOKEN"), reason="REFLECT_TOKEN not set")

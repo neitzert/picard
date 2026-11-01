@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.chronicle_note_adapter import ChronicleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHRONICLE_TOKEN"),
+    reason="CHRONICLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CHRONICLE_TOKEN"), reason="CHRONICLE_TOKEN not set")

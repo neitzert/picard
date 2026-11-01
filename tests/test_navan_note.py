@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.navan_note_adapter import NavanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NAVAN_TOKEN"),
+    reason="NAVAN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NAVAN_TOKEN"), reason="NAVAN_TOKEN not set")
 

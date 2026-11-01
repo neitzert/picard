@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sacn_note_adapter import SacnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SACN_TOKEN"),
+    reason="SACN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SACN_TOKEN"), reason="SACN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ms_project_note_adapter import MsProjectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MS_PROJECT_TOKEN"),
+    reason="MS_PROJECT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MS_PROJECT_TOKEN"), reason="MS_PROJECT_TOKEN not set")

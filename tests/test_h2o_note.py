@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.h2o_note_adapter import H2oNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("H2O_TOKEN"),
+    reason="H2O_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("H2O_TOKEN"), reason="H2O_TOKEN not set")

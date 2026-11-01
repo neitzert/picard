@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sia_note_adapter import SiaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIA_TOKEN"),
+    reason="SIA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIA_TOKEN"), reason="SIA_TOKEN not set")

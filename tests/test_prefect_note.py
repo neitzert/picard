@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.prefect_note_adapter import PrefectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREFECT_TOKEN"),
+    reason="PREFECT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PREFECT_TOKEN"), reason="PREFECT_TOKEN not set")

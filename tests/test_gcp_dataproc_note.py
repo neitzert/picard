@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_dataproc_note_adapter import GcpDataprocNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_DATAPROC_TOKEN"),
+    reason="GCP_DATAPROC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_DATAPROC_TOKEN"), reason="GCP_DATAPROC_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opower_note_adapter import OpowerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPOWER_TOKEN"),
+    reason="OPOWER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPOWER_TOKEN"), reason="OPOWER_TOKEN not set")

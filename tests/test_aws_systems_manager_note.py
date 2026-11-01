@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_systems_manager_note_adapter import AwsSystemsManagerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_SYSTEMS_MANAGER_TOKEN"),
+    reason="AWS_SYSTEMS_MANAGER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_SYSTEMS_MANAGER_TOKEN"), reason="AWS_SYSTEMS_MANAGER_TOKEN not set")
 

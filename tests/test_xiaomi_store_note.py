@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xiaomi_store_note_adapter import XiaomiStoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("XIAOMI_STORE_TOKEN"), reason="XIAOMI_STORE_TOKEN not set")
 

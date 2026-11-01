@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ntfy_note_adapter import NtfyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NTFY_TOKEN"),
+    reason="NTFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NTFY_TOKEN"), reason="NTFY_TOKEN not set")

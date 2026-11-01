@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flightgear_note_adapter import FlightgearNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLIGHTGEAR_TOKEN"),
+    reason="FLIGHTGEAR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FLIGHTGEAR_TOKEN"), reason="FLIGHTGEAR_TOKEN not set")
 

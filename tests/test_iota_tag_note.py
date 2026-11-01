@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iota_tag_note_adapter import IotaTagNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IOTA_TAG_TOKEN"),
+    reason="IOTA_TAG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IOTA_TAG_TOKEN"), reason="IOTA_TAG_TOKEN not set")

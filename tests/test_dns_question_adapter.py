@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.dns_question_adapter import DnsQuestionAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

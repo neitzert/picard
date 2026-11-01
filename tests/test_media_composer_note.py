@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.media_composer_note_adapter import MediaComposerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDIA_COMPOSER_TOKEN"),
+    reason="MEDIA_COMPOSER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MEDIA_COMPOSER_TOKEN"), reason="MEDIA_COMPOSER_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kaa_note_adapter import KaaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KAA_TOKEN"),
+    reason="KAA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KAA_TOKEN"), reason="KAA_TOKEN not set")

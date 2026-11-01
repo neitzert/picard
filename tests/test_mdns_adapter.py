@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MDNS_ENABLED"),
+    reason="MDNS_ENABLED not set",
+)
+
 from picard.adapters.mdns import MdnsAdapter
 
 

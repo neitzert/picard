@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sma_note_adapter import SmaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMA_TOKEN"),
+    reason="SMA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMA_TOKEN"), reason="SMA_TOKEN not set")

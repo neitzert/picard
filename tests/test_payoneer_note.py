@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.payoneer_note_adapter import PayoneerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAYONEER_TOKEN"),
+    reason="PAYONEER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAYONEER_TOKEN"), reason="PAYONEER_TOKEN not set")

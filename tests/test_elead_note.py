@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.elead_note_adapter import EleadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELEAD_TOKEN"),
+    reason="ELEAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ELEAD_TOKEN"), reason="ELEAD_TOKEN not set")

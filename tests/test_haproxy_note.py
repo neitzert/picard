@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.haproxy_note_adapter import HaproxyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HAPROXY_TOKEN"),
+    reason="HAPROXY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HAPROXY_TOKEN"), reason="HAPROXY_TOKEN not set")

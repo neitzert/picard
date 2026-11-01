@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arrow_meta_note_adapter import ArrowMetaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARROW_META_TOKEN"),
+    reason="ARROW_META_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ARROW_META_TOKEN"), reason="ARROW_META_TOKEN not set")
 

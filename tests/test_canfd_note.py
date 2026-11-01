@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.canfd_note_adapter import CanfdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CANFD_TOKEN"),
+    reason="CANFD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CANFD_TOKEN"), reason="CANFD_TOKEN not set")

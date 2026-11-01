@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.edsby_note_adapter import EdsbyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EDSBY_TOKEN"),
+    reason="EDSBY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EDSBY_TOKEN"), reason="EDSBY_TOKEN not set")

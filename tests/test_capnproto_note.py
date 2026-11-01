@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.capnproto_note_adapter import CapnprotoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAPNPROTO_TOKEN"),
+    reason="CAPNPROTO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAPNPROTO_TOKEN"), reason="CAPNPROTO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.premiere_sequence_note_adapter import PremiereSequenceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREMIERE_SEQUENCE_TOKEN"),
+    reason="PREMIERE_SEQUENCE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PREMIERE_SEQUENCE_TOKEN"), reason="PREMIERE_SEQUENCE_TOKEN not set")
 

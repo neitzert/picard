@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openmetadata_note_adapter import OpenmetadataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENMETADATA_TOKEN"),
+    reason="OPENMETADATA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENMETADATA_TOKEN"), reason="OPENMETADATA_TOKEN not set")
 

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.snmp_trap_adapter import SnmpTrapAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SNMP_HOST"),
+    reason="SNMP_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

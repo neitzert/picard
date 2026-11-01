@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sybase_note_adapter import SybaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYBASE_TOKEN"),
+    reason="SYBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SYBASE_TOKEN"), reason="SYBASE_TOKEN not set")

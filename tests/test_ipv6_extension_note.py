@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ipv6_extension_note_adapter import Ipv6ExtensionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPV6_EXTENSION_TOKEN"),
+    reason="IPV6_EXTENSION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IPV6_EXTENSION_TOKEN"), reason="IPV6_EXTENSION_TOKEN not set")

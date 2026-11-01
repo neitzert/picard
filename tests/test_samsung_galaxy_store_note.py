@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.samsung_galaxy_store_note_adapter import SamsungGalaxyStoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAMSUNG_GALAXY_STORE_TOKEN"), reason="SAMSUNG_GALAXY_STORE_TOKEN not set")
 

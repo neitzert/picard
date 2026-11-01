@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wireshark_note_adapter import WiresharkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WIRESHARK_TOKEN"),
+    reason="WIRESHARK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WIRESHARK_TOKEN"), reason="WIRESHARK_TOKEN not set")
 

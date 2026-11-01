@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unleashed_note_adapter import UnleashedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNLEASHED_TOKEN"),
+    reason="UNLEASHED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNLEASHED_TOKEN"), reason="UNLEASHED_TOKEN not set")

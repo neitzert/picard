@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.x509_cn_note_adapter import X509CnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("X509_CN_TOKEN"),
+    reason="X509_CN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("X509_CN_TOKEN"), reason="X509_CN_TOKEN not set")

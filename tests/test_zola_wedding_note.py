@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zola_wedding_note_adapter import ZolaWeddingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZOLA_WEDDING_TOKEN"),
+    reason="ZOLA_WEDDING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZOLA_WEDDING_TOKEN"), reason="ZOLA_WEDDING_TOKEN not set")

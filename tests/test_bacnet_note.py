@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bacnet_note_adapter import BacnetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BACNET_HOST"),
+    reason="BACNET_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BACNET_TOKEN"), reason="BACNET_TOKEN not set")

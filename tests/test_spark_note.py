@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.spark_note_adapter import SparkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPARK_HOST"),
+    reason="SPARK_HOST not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SPARK_TOKEN"), reason="SPARK_TOKEN not set")
 

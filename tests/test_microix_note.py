@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.microix_note_adapter import MicroixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MICROIX_TOKEN"),
+    reason="MICROIX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MICROIX_TOKEN"), reason="MICROIX_TOKEN not set")
 

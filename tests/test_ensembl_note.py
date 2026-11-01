@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ensembl_note_adapter import EnsemblNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENSEMBL_TOKEN"),
+    reason="ENSEMBL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENSEMBL_TOKEN"), reason="ENSEMBL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.todoist_note_adapter import TodoistNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TODOIST_TOKEN"),
+    reason="TODOIST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TODOIST_TOKEN"), reason="TODOIST_TOKEN not set")

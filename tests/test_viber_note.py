@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.viber_note_adapter import ViberNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIBER_TOKEN"),
+    reason="VIBER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VIBER_TOKEN"), reason="VIBER_TOKEN not set")
 

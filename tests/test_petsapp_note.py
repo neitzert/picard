@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.petsapp_note_adapter import PetsappNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PETSAPP_TOKEN"),
+    reason="PETSAPP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PETSAPP_TOKEN"), reason="PETSAPP_TOKEN not set")

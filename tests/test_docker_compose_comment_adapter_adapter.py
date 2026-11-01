@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.docker_compose_comment_adapter_adapter import DockerComposeCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOCKER_HOST"),
+    reason="DOCKER_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

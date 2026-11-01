@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.diameter_avp_note_adapter import DiameterAvpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIAMETER_AVP_TOKEN"),
+    reason="DIAMETER_AVP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DIAMETER_AVP_TOKEN"), reason="DIAMETER_AVP_TOKEN not set")
 

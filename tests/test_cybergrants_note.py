@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cybergrants_note_adapter import CybergrantsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CYBERGRANTS_TOKEN"),
+    reason="CYBERGRANTS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CYBERGRANTS_TOKEN"), reason="CYBERGRANTS_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.secoda_note_adapter import SecodaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SECODA_TOKEN"),
+    reason="SECODA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SECODA_TOKEN"), reason="SECODA_TOKEN not set")
 

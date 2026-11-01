@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.preply_note_adapter import PreplyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREPLY_TOKEN"),
+    reason="PREPLY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PREPLY_TOKEN"), reason="PREPLY_TOKEN not set")
 

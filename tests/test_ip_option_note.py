@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ip_option_note_adapter import IpOptionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IP_OPTION_TOKEN"),
+    reason="IP_OPTION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IP_OPTION_TOKEN"), reason="IP_OPTION_TOKEN not set")

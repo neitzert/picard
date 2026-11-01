@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scala_sbt_note_adapter import ScalaSbtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCALA_SBT_TOKEN"),
+    reason="SCALA_SBT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SCALA_SBT_TOKEN"), reason="SCALA_SBT_TOKEN not set")
 

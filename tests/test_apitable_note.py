@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apitable_note_adapter import ApitableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APITABLE_TOKEN"),
+    reason="APITABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APITABLE_TOKEN"), reason="APITABLE_TOKEN not set")

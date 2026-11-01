@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.node_flag_note_adapter import NodeFlagNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NODE_FLAG_TOKEN"),
+    reason="NODE_FLAG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NODE_FLAG_TOKEN"), reason="NODE_FLAG_TOKEN not set")
 

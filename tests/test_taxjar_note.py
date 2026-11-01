@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.taxjar_note_adapter import TaxjarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TAXJAR_TOKEN"),
+    reason="TAXJAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TAXJAR_TOKEN"), reason="TAXJAR_TOKEN not set")

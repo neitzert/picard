@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zywave_note_adapter import ZywaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZYWAVE_TOKEN"),
+    reason="ZYWAVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZYWAVE_TOKEN"), reason="ZYWAVE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vuelio_note_adapter import VuelioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VUELIO_TOKEN"),
+    reason="VUELIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VUELIO_TOKEN"), reason="VUELIO_TOKEN not set")
 

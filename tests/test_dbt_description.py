@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dbt_description_adapter import DbtDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DBT_TOKEN"),
+    reason="DBT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DBT_TOKEN"), reason="DBT_TOKEN not set")

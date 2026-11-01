@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salonbiz_note_adapter import SalonbizNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALONBIZ_TOKEN"),
+    reason="SALONBIZ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALONBIZ_TOKEN"), reason="SALONBIZ_TOKEN not set")

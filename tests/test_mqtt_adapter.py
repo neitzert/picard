@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MQTT_BROKER"),
+    reason="MQTT_BROKER not set",
+)
+
 from picard.adapters.mqtt import MqttAdapter
 
 

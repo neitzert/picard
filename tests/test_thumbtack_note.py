@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.thumbtack_note_adapter import ThumbtackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THUMBTACK_TOKEN"),
+    reason="THUMBTACK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THUMBTACK_TOKEN"), reason="THUMBTACK_TOKEN not set")

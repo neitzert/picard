@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.boulevard_note_adapter import BoulevardNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOULEVARD_TOKEN"),
+    reason="BOULEVARD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BOULEVARD_TOKEN"), reason="BOULEVARD_TOKEN not set")

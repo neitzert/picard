@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MODBUS_HOST"),
+    reason="MODBUS_HOST not set",
+)
+
 from picard.adapters.modbus_adapter import ModbusAdapter
 
 

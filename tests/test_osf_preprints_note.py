@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.osf_preprints_note_adapter import OsfPreprintsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OSF_PREPRINTS_TOKEN"),
+    reason="OSF_PREPRINTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OSF_PREPRINTS_TOKEN"), reason="OSF_PREPRINTS_TOKEN not set")

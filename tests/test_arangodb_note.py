@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arangodb_note_adapter import ArangodbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARANGODB_TOKEN"),
+    reason="ARANGODB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARANGODB_TOKEN"), reason="ARANGODB_TOKEN not set")

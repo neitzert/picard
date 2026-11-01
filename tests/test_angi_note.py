@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.angi_note_adapter import AngiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANGI_TOKEN"),
+    reason="ANGI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ANGI_TOKEN"), reason="ANGI_TOKEN not set")

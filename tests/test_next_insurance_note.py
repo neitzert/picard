@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.next_insurance_note_adapter import NextInsuranceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEXT_INSURANCE_TOKEN"),
+    reason="NEXT_INSURANCE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NEXT_INSURANCE_TOKEN"), reason="NEXT_INSURANCE_TOKEN not set")
 

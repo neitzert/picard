@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.installr_note_adapter import InstallrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INSTALLR_TOKEN"),
+    reason="INSTALLR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("INSTALLR_TOKEN"), reason="INSTALLR_TOKEN not set")
 

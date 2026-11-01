@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.near_note_field_note_adapter import NearNoteFieldNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEAR_FIELD_TOKEN"),
+    reason="NEAR_FIELD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NEAR_FIELD_TOKEN"), reason="NEAR_FIELD_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nvgre_note_adapter import NvgreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NVGRE_TOKEN"),
+    reason="NVGRE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NVGRE_TOKEN"), reason="NVGRE_TOKEN not set")

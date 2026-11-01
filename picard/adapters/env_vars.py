@@ -31,7 +31,7 @@ class EnvVarsAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="env_vars",
+            name="env-vars",
             max_chunk_bytes=self._max,
             persistent=False,
             ordered=False,
@@ -44,7 +44,7 @@ class EnvVarsAdapter(Adapter):
         os.environ[var_name] = encoded_chunk
         location = f"env://{var_name}"
         self._cache[location] = encoded_chunk
-        return StoredChunkRef(adapter_name="env_vars", location=location)
+        return StoredChunkRef(adapter_name="env-vars", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         var_name = ref.location.replace("env://", "")
@@ -69,7 +69,7 @@ class EnvVarsAdapter(Adapter):
             if key.startswith(_PREFIX):
                 refs.append(
                     StoredChunkRef(
-                        adapter_name="env_vars",
+                        adapter_name="env-vars",
                         location=f"env://{key}",
                     )
                 )

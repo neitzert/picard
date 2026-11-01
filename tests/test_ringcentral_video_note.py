@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ringcentral_video_note_adapter import RingcentralVideoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RINGCENTRAL_VIDEO_TOKEN"),
+    reason="RINGCENTRAL_VIDEO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RINGCENTRAL_VIDEO_TOKEN"), reason="RINGCENTRAL_VIDEO_TOKEN not set")
 

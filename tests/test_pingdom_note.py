@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pingdom_note_adapter import PingdomNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PINGDOM_TOKEN"),
+    reason="PINGDOM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PINGDOM_TOKEN"), reason="PINGDOM_TOKEN not set")
 

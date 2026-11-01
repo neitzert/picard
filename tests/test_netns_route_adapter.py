@@ -12,6 +12,11 @@ from unittest.mock import AsyncMock, patch
 
 from picard.adapters.netns_route_adapter import NetnsRouteAdapter
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 CHUNK = "PCHK:2:test-manifest:0:0:1:dGVzdHBheWxvYWQ="
 

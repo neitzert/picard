@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.civo_note_adapter import CivoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CIVO_TOKEN"),
+    reason="CIVO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CIVO_TOKEN"), reason="CIVO_TOKEN not set")

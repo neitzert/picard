@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.cosmolex_note_adapter import CosmolexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COSMOLEX_TOKEN"),
+    reason="COSMOLEX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COSMOLEX_TOKEN"), reason="COSMOLEX_TOKEN not set")

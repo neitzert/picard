@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.g729_note_adapter import G729NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("G729_TOKEN"),
+    reason="G729_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("G729_TOKEN"), reason="G729_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.leaf_note_adapter import LeafNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LEAF_TOKEN"),
+    reason="LEAF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LEAF_TOKEN"), reason="LEAF_TOKEN not set")

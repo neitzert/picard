@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.spi_adapter import SpiAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPI_BUS_NUMBER"),
+    reason="SPI_BUS_NUMBER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

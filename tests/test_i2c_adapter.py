@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.i2c_adapter import I2cAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("I2C_BUS_NUMBER"),
+    reason="I2C_BUS_NUMBER not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

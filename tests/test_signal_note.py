@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.signal_note_adapter import SignalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIGNAL_TOKEN"),
+    reason="SIGNAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIGNAL_TOKEN"), reason="SIGNAL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dotnet_note_adapter import DotnetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOTNET_TOKEN"),
+    reason="DOTNET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DOTNET_TOKEN"), reason="DOTNET_TOKEN not set")
 

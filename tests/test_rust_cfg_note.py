@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rust_cfg_note_adapter import RustCfgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RUST_CFG_TOKEN"),
+    reason="RUST_CFG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RUST_CFG_TOKEN"), reason="RUST_CFG_TOKEN not set")
 

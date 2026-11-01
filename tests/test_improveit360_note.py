@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.improveit360_note_adapter import Improveit360NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IMPROVEIT360_TOKEN"),
+    reason="IMPROVEIT360_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IMPROVEIT360_TOKEN"), reason="IMPROVEIT360_TOKEN not set")
 

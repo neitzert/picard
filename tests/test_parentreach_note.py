@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.parentreach_note_adapter import ParentreachNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PARENTREACH_TOKEN"),
+    reason="PARENTREACH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PARENTREACH_TOKEN"), reason="PARENTREACH_TOKEN not set")

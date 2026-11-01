@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stemma_note_adapter import StemmaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STEMMA_TOKEN"),
+    reason="STEMMA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STEMMA_TOKEN"), reason="STEMMA_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.icalendar_comment_adapter import IcalendarCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ICALENDAR_COMMENT_API_TOKEN"),
+    reason="ICALENDAR_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ICALENDAR_COMMENT_API_TOKEN"), reason="ICALENDAR_COMMENT_API_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.json_ld_label_adapter import JsonLdLabelAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JSON_LD_LABEL_TOKEN"),
+    reason="JSON_LD_LABEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JSON_LD_LABEL_TOKEN"), reason="JSON_LD_LABEL_TOKEN not set")

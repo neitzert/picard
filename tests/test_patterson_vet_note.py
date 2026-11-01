@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.patterson_vet_note_adapter import PattersonVetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PATTERSON_VET_TOKEN"),
+    reason="PATTERSON_VET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PATTERSON_VET_TOKEN"), reason="PATTERSON_VET_TOKEN not set")
 

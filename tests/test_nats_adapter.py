@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.nats_adapter import NatsAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NATS_URL"),
+    reason="NATS_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

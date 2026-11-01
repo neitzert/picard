@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.triib_note_adapter import TriibNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRIIB_TOKEN"),
+    reason="TRIIB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRIIB_TOKEN"), reason="TRIIB_TOKEN not set")

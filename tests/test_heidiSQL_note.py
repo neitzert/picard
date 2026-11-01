@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.heidiSQL_note_adapter import HeidisqlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEIDISQL_TOKEN"),
+    reason="HEIDISQL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HEIDISQL_TOKEN"), reason="HEIDISQL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vmware_srm_note_adapter import VmwareSrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VMWARE_SRM_TOKEN"),
+    reason="VMWARE_SRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VMWARE_SRM_TOKEN"), reason="VMWARE_SRM_TOKEN not set")

@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZIGBEE_SERIAL_PORT"),
+    reason="ZIGBEE_SERIAL_PORT not set",
+)
+
 from picard.adapters.zigbee_adapter import ZigbeeAdapter
 
 

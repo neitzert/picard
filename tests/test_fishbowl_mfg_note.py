@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fishbowl_mfg_note_adapter import FishbowlMfgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FISHBOWL_MFG_TOKEN"),
+    reason="FISHBOWL_MFG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FISHBOWL_MFG_TOKEN"), reason="FISHBOWL_MFG_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.echo_global_note_adapter import EchoGlobalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ECHO_GLOBAL_TOKEN"),
+    reason="ECHO_GLOBAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ECHO_GLOBAL_TOKEN"), reason="ECHO_GLOBAL_TOKEN not set")

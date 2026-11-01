@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sugar_wod_note_adapter import SugarWodNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SUGAR_WOD_TOKEN"),
+    reason="SUGAR_WOD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SUGAR_WOD_TOKEN"), reason="SUGAR_WOD_TOKEN not set")

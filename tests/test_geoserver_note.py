@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.geoserver_note_adapter import GeoserverNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GEOSERVER_TOKEN"),
+    reason="GEOSERVER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GEOSERVER_TOKEN"), reason="GEOSERVER_TOKEN not set")

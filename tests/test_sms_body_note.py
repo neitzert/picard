@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sms_body_note_adapter import SmsBodyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMS_BODY_TOKEN"),
+    reason="SMS_BODY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMS_BODY_TOKEN"), reason="SMS_BODY_TOKEN not set")

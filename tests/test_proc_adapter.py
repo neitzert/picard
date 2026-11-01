@@ -14,7 +14,7 @@ def _enc(mid="m1"):
 class TestProcAdapter:
     async def test_profile(self, tmp_path):
         a = ProcAdapter()
-        assert a.profile().name == "proc"
+        assert a.profile().name == "procfs"
         assert a.profile().max_chunk_bytes > 0
 
     async def test_write_read(self, tmp_path):

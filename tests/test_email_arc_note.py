@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_arc_note_adapter import EmailArcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_ARC_TOKEN"),
+    reason="EMAIL_ARC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_ARC_TOKEN"), reason="EMAIL_ARC_TOKEN not set")

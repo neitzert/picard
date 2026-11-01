@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cran_description_adapter import CranDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRAN_TOKEN"),
+    reason="CRAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRAN_TOKEN"), reason="CRAN_TOKEN not set")

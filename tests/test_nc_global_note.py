@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nc_global_note_adapter import NcGlobalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NC_GLOBAL_TOKEN"),
+    reason="NC_GLOBAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NC_GLOBAL_TOKEN"), reason="NC_GLOBAL_TOKEN not set")

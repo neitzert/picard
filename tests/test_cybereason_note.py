@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cybereason_note_adapter import CybereasonNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CYBEREASON_TOKEN"),
+    reason="CYBEREASON_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CYBEREASON_TOKEN"), reason="CYBEREASON_TOKEN not set")

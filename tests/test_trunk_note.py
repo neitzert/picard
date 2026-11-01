@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trunk_note_adapter import TrunkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRUNK_TOKEN"),
+    reason="TRUNK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRUNK_TOKEN"), reason="TRUNK_TOKEN not set")

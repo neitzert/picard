@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.matrix_content_note_adapter import MatrixContentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MATRIX_CONTENT_TOKEN"),
+    reason="MATRIX_CONTENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MATRIX_CONTENT_TOKEN"), reason="MATRIX_CONTENT_TOKEN not set")

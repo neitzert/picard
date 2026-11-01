@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.theranest_note_adapter import TheranestNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THERANEST_TOKEN"),
+    reason="THERANEST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THERANEST_TOKEN"), reason="THERANEST_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.katana_mrp_note_adapter import KatanaMrpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KATANA_MRP_TOKEN"),
+    reason="KATANA_MRP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KATANA_MRP_TOKEN"), reason="KATANA_MRP_TOKEN not set")

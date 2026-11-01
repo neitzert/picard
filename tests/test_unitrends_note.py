@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unitrends_note_adapter import UnitrendsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNITRENDS_TOKEN"),
+    reason="UNITRENDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNITRENDS_TOKEN"), reason="UNITRENDS_TOKEN not set")

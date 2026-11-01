@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opus_silk_note_adapter import OpusSilkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPUS_SILK_NOTE_API_TOKEN"),
+    reason="OPUS_SILK_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPUS_SILK_NOTE_API_TOKEN"), reason="OPUS_SILK_NOTE_API_TOKEN not set")

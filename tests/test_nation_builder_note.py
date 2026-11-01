@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nation_builder_note_adapter import NationBuilderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NATION_BUILDER_TOKEN"),
+    reason="NATION_BUILDER_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("NATION_BUILDER_TOKEN"), reason="NATION_BUILDER_TOKEN not set")
 

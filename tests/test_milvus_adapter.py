@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MILVUS_HOST"),
+    reason="MILVUS_HOST not set",
+)
+
 from picard.adapters.milvus_adapter import MilvusAdapter
 
 

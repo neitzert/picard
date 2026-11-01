@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dns_sshfp_note_adapter import DnsSshfpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DNS_SSHFP_TOKEN"), reason="DNS_SSHFP_TOKEN not set")

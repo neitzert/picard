@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pivot_bio_note_adapter import PivotBioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIVOT_BIO_TOKEN"),
+    reason="PIVOT_BIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PIVOT_BIO_TOKEN"), reason="PIVOT_BIO_TOKEN not set")
 

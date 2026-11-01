@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mpulse_note_adapter import MpulseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MPULSE_TOKEN"),
+    reason="MPULSE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MPULSE_TOKEN"), reason="MPULSE_TOKEN not set")
 

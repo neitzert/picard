@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wax_memo_note_adapter import WaxMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAX_MEMO_TOKEN"),
+    reason="WAX_MEMO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WAX_MEMO_TOKEN"), reason="WAX_MEMO_TOKEN not set")
 

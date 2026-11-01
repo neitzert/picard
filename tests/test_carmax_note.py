@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carmax_note_adapter import CarmaxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARMAX_TOKEN"),
+    reason="CARMAX_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CARMAX_TOKEN"), reason="CARMAX_TOKEN not set")
 

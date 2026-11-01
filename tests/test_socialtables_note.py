@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.socialtables_note_adapter import SocialtablesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOCIALTABLES_TOKEN"),
+    reason="SOCIALTABLES_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SOCIALTABLES_TOKEN"), reason="SOCIALTABLES_TOKEN not set")
 

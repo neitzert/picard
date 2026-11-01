@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trullia_note_adapter import TrulliaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRULLIA_TOKEN"),
+    reason="TRULLIA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRULLIA_TOKEN"), reason="TRULLIA_TOKEN not set")
 

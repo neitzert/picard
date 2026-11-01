@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.snowflake_note_adapter import SnowflakeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SNOWFLAKE_TOKEN"),
+    reason="SNOWFLAKE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SNOWFLAKE_TOKEN"), reason="SNOWFLAKE_TOKEN not set")

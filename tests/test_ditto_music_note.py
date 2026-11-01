@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ditto_music_note_adapter import DittoMusicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DITTO_MUSIC_TOKEN"),
+    reason="DITTO_MUSIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DITTO_MUSIC_TOKEN"), reason="DITTO_MUSIC_TOKEN not set")

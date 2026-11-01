@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.knowify_note_adapter import KnowifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KNOWIFY_TOKEN"),
+    reason="KNOWIFY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KNOWIFY_TOKEN"), reason="KNOWIFY_TOKEN not set")

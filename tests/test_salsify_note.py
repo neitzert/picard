@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salsify_note_adapter import SalsifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALSIFY_TOKEN"),
+    reason="SALSIFY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SALSIFY_TOKEN"), reason="SALSIFY_TOKEN not set")
 

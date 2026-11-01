@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hedera_memo_note_adapter import HederaMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HEDERA_MEMO_TOKEN"),
+    reason="HEDERA_MEMO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HEDERA_MEMO_TOKEN"), reason="HEDERA_MEMO_TOKEN not set")
 

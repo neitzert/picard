@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.my_pt_hub_note_adapter import MyPtHubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MY_PT_HUB_TOKEN"),
+    reason="MY_PT_HUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MY_PT_HUB_TOKEN"), reason="MY_PT_HUB_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lexbe_note_adapter import LexbeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LEXBE_TOKEN"),
+    reason="LEXBE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LEXBE_TOKEN"), reason="LEXBE_TOKEN not set")

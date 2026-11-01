@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stack_ct_note_adapter import StackCtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STACK_CT_TOKEN"),
+    reason="STACK_CT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STACK_CT_TOKEN"), reason="STACK_CT_TOKEN not set")
 

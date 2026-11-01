@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.blackbaud_note_adapter import BlackbaudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLACKBAUD_TOKEN"),
+    reason="BLACKBAUD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLACKBAUD_TOKEN"), reason="BLACKBAUD_TOKEN not set")

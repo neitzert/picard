@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.solana_memo_note_adapter import SolanaMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SOLANA_RPC_URL"),
+    reason="SOLANA_RPC_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SOLANA_MEMO_TOKEN"), reason="SOLANA_MEMO_TOKEN not set")

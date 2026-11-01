@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.conference_compass_note_adapter import ConferenceCompassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONFERENCE_COMPASS_TOKEN"),
+    reason="CONFERENCE_COMPASS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CONFERENCE_COMPASS_TOKEN"), reason="CONFERENCE_COMPASS_TOKEN not set")
 

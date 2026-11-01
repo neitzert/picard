@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hrc_note_adapter import HrcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HRC_TOKEN"),
+    reason="HRC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HRC_TOKEN"), reason="HRC_TOKEN not set")

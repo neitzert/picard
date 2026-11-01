@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.celum_note_adapter import CelumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CELUM_TOKEN"),
+    reason="CELUM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CELUM_TOKEN"), reason="CELUM_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.opengl_note_adapter import OpenglNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENGL_TOKEN"),
+    reason="OPENGL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENGL_TOKEN"), reason="OPENGL_TOKEN not set")
 

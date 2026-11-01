@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.recurpost_note_adapter import RecurpostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RECURPOST_TOKEN"),
+    reason="RECURPOST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RECURPOST_TOKEN"), reason="RECURPOST_TOKEN not set")

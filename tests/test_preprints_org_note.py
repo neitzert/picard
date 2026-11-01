@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.preprints_org_note_adapter import PreprintsOrgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PREPRINTS_ORG_TOKEN"),
+    reason="PREPRINTS_ORG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PREPRINTS_ORG_TOKEN"), reason="PREPRINTS_ORG_TOKEN not set")

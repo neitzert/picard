@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vidchops_note_adapter import VidchopsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIDCHOPS_TOKEN"),
+    reason="VIDCHOPS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VIDCHOPS_TOKEN"), reason="VIDCHOPS_TOKEN not set")
 

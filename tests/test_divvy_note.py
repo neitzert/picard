@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.divvy_note_adapter import DivvyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIVVY_TOKEN"),
+    reason="DIVVY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DIVVY_TOKEN"), reason="DIVVY_TOKEN not set")

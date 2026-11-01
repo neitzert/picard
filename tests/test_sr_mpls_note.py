@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sr_mpls_note_adapter import SrMplsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SR_MPLS_TOKEN"),
+    reason="SR_MPLS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SR_MPLS_TOKEN"), reason="SR_MPLS_TOKEN not set")

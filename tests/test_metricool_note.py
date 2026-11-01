@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.metricool_note_adapter import MetricoolNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("METRICOOL_TOKEN"),
+    reason="METRICOOL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("METRICOOL_TOKEN"), reason="METRICOOL_TOKEN not set")

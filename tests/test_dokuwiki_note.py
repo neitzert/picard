@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dokuwiki_note_adapter import DokuwikiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DOKUWIKI_TOKEN"),
+    reason="DOKUWIKI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DOKUWIKI_TOKEN"), reason="DOKUWIKI_TOKEN not set")
 

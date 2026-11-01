@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.macos_plist_note_adapter import MacosPlistNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MACOS_PLIST_TOKEN"),
+    reason="MACOS_PLIST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MACOS_PLIST_TOKEN"), reason="MACOS_PLIST_TOKEN not set")
 

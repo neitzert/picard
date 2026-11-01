@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cin7_note_adapter import Cin7NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CIN7_TOKEN"),
+    reason="CIN7_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CIN7_TOKEN"), reason="CIN7_TOKEN not set")

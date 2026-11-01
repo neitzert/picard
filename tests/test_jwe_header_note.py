@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jwe_header_note_adapter import JweHeaderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JWE_HEADER_TOKEN"),
+    reason="JWE_HEADER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JWE_HEADER_TOKEN"), reason="JWE_HEADER_TOKEN not set")

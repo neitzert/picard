@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nginx_note_adapter import NginxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NGINX_TOKEN"),
+    reason="NGINX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NGINX_TOKEN"), reason="NGINX_TOKEN not set")

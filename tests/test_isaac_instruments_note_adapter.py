@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.isaac_instruments_note_adapter import IsaacInstrumentsNoteAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ISAAC_INSTRUMENTS_NOTE_API_TOKEN"),
+    reason="ISAAC_INSTRUMENTS_NOTE_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

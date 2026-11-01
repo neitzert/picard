@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.githooks_comment_adapter import GithooksCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITHOOKS_COMMENT_API_TOKEN"),
+    reason="GITHOOKS_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

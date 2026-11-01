@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fare_harbor_note_adapter import FareHarborNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FARE_HARBOR_TOKEN"),
+    reason="FARE_HARBOR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FARE_HARBOR_TOKEN"), reason="FARE_HARBOR_TOKEN not set")

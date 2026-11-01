@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wechat_mini_note_adapter import WechatMiniNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WECHAT_MINI_TOKEN"),
+    reason="WECHAT_MINI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WECHAT_MINI_TOKEN"), reason="WECHAT_MINI_TOKEN not set")

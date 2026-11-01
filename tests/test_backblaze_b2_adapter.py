@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.backblaze_b2_adapter import BackblazeB2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("B2_KEY_ID"),
+    reason="B2_KEY_ID not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

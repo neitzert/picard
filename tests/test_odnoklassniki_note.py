@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.odnoklassniki_note_adapter import OdnoklassnikiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ODNOKLASSNIKI_TOKEN"),
+    reason="ODNOKLASSNIKI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ODNOKLASSNIKI_TOKEN"), reason="ODNOKLASSNIKI_TOKEN not set")

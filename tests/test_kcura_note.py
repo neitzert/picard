@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kcura_note_adapter import KcuraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KCURA_TOKEN"),
+    reason="KCURA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KCURA_TOKEN"), reason="KCURA_TOKEN not set")

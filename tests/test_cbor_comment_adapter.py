@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.cbor_comment_adapter import CborCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CBOR2_AVAILABLE"),
+    reason="CBOR2_AVAILABLE not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.fauna_adapter import FaunaAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FAUNA_SECRET"),
+    reason="FAUNA_SECRET not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

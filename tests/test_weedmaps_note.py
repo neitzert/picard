@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.weedmaps_note_adapter import WeedmapsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEEDMAPS_TOKEN"),
+    reason="WEEDMAPS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WEEDMAPS_TOKEN"), reason="WEEDMAPS_TOKEN not set")

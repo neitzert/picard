@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cosign_note_adapter import CosignNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COSIGN_TOKEN"),
+    reason="COSIGN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COSIGN_TOKEN"), reason="COSIGN_TOKEN not set")

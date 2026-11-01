@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.obd2_note_adapter import Obd2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OBD2_TOKEN"),
+    reason="OBD2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OBD2_TOKEN"), reason="OBD2_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.stackhawk_note_adapter import StackhawkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STACKHAWK_TOKEN"),
+    reason="STACKHAWK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STACKHAWK_TOKEN"), reason="STACKHAWK_TOKEN not set")
 

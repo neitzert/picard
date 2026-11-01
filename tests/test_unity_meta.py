@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unity_meta_adapter import UnityMetaAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNITY_META_API_TOKEN"),
+    reason="UNITY_META_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNITY_META_API_TOKEN"), reason="UNITY_META_API_TOKEN not set")

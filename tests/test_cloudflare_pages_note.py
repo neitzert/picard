@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cloudflare_pages_note_adapter import CloudflarePagesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDFLARE_PAGES_TOKEN"),
+    reason="CLOUDFLARE_PAGES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOUDFLARE_PAGES_TOKEN"), reason="CLOUDFLARE_PAGES_TOKEN not set")

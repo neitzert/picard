@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shake_note_adapter import ShakeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHAKE_TOKEN"),
+    reason="SHAKE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SHAKE_TOKEN"), reason="SHAKE_TOKEN not set")
 

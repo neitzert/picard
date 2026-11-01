@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wandb_note_adapter import WandbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WANDB_TOKEN"),
+    reason="WANDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WANDB_TOKEN"), reason="WANDB_TOKEN not set")

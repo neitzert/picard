@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.symfony_note_adapter import SymfonyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYMFONY_TOKEN"),
+    reason="SYMFONY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SYMFONY_TOKEN"), reason="SYMFONY_TOKEN not set")

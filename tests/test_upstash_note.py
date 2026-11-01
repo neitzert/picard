@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.upstash_note_adapter import UpstashNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UPSTASH_TOKEN"),
+    reason="UPSTASH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UPSTASH_TOKEN"), reason="UPSTASH_TOKEN not set")

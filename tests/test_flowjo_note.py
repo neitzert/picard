@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flowjo_note_adapter import FlowjoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLOWJO_TOKEN"),
+    reason="FLOWJO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLOWJO_TOKEN"), reason="FLOWJO_TOKEN not set")

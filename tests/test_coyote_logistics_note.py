@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.coyote_logistics_note_adapter import CoyoteLogisticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COYOTE_LOGISTICS_TOKEN"),
+    reason="COYOTE_LOGISTICS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COYOTE_LOGISTICS_TOKEN"), reason="COYOTE_LOGISTICS_TOKEN not set")

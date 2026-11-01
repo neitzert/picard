@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.richpanel_note_adapter import RichpanelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RICHPANEL_TOKEN"),
+    reason="RICHPANEL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RICHPANEL_TOKEN"), reason="RICHPANEL_TOKEN not set")

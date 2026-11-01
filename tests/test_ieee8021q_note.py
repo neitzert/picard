@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ieee8021q_note_adapter import Ieee8021qNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IEEE8021Q_TOKEN"),
+    reason="IEEE8021Q_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IEEE8021Q_TOKEN"), reason="IEEE8021Q_TOKEN not set")

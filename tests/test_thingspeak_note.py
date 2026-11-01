@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.thingspeak_note_adapter import ThingspeakNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THINGSPEAK_TOKEN"),
+    reason="THINGSPEAK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THINGSPEAK_TOKEN"), reason="THINGSPEAK_TOKEN not set")

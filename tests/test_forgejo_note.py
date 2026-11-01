@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.forgejo_note_adapter import ForgejoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FORGEJO_TOKEN"),
+    reason="FORGEJO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FORGEJO_TOKEN"), reason="FORGEJO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mimir_note_adapter import MimirNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MIMIR_TOKEN"),
+    reason="MIMIR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MIMIR_TOKEN"), reason="MIMIR_TOKEN not set")

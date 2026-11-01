@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.guesty_note_adapter import GuestyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GUESTY_TOKEN"),
+    reason="GUESTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GUESTY_TOKEN"), reason="GUESTY_TOKEN not set")
 

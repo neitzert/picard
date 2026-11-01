@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zarr_note_adapter import ZarrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZARR_TOKEN"),
+    reason="ZARR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ZARR_TOKEN"), reason="ZARR_TOKEN not set")

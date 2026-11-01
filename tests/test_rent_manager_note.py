@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.rent_manager_note_adapter import RentManagerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RENT_MANAGER_TOKEN"),
+    reason="RENT_MANAGER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RENT_MANAGER_TOKEN"), reason="RENT_MANAGER_TOKEN not set")

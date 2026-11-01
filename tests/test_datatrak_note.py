@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.datatrak_note_adapter import DatatrakNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATATRAK_TOKEN"),
+    reason="DATATRAK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DATATRAK_TOKEN"), reason="DATATRAK_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kotlin_kdoc_adapter import KotlinKdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KOTLIN_KDOC_TOKEN"),
+    reason="KOTLIN_KDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KOTLIN_KDOC_TOKEN"), reason="KOTLIN_KDOC_TOKEN not set")

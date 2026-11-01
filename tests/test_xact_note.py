@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xact_note_adapter import XactNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XACT_TOKEN"),
+    reason="XACT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("XACT_TOKEN"), reason="XACT_TOKEN not set")

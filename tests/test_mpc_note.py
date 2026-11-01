@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mpc_note_adapter import MpcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MPC_TOKEN"),
+    reason="MPC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MPC_TOKEN"), reason="MPC_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airsim_note_adapter import AirsimNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRSIM_TOKEN"),
+    reason="AIRSIM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AIRSIM_TOKEN"), reason="AIRSIM_TOKEN not set")
 

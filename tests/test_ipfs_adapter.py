@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.ipfs import IpfsAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPFS_API_URL"),
+    reason="IPFS_API_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

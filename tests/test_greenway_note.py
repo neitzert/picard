@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.greenway_note_adapter import GreenwayNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GREENWAY_TOKEN"),
+    reason="GREENWAY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GREENWAY_TOKEN"), reason="GREENWAY_TOKEN not set")
 

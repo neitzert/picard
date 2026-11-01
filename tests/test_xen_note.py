@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xen_note_adapter import XenNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XEN_TOKEN"),
+    reason="XEN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("XEN_TOKEN"), reason="XEN_TOKEN not set")
 

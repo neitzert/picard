@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.deposco_note_adapter import DeposcoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEPOSCO_TOKEN"),
+    reason="DEPOSCO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEPOSCO_TOKEN"), reason="DEPOSCO_TOKEN not set")

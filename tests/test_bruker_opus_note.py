@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bruker_opus_note_adapter import BrukerOpusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BRUKER_OPUS_NOTE_API_TOKEN"),
+    reason="BRUKER_OPUS_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BRUKER_OPUS_NOTE_API_TOKEN"), reason="BRUKER_OPUS_NOTE_API_TOKEN not set")

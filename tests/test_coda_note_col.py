@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.coda_note_col_adapter import CodaNoteColAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CODA_COL_TOKEN"),
+    reason="CODA_COL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CODA_COL_TOKEN"), reason="CODA_COL_TOKEN not set")

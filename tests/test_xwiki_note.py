@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xwiki_note_adapter import XwikiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XWIKI_TOKEN"),
+    reason="XWIKI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("XWIKI_TOKEN"), reason="XWIKI_TOKEN not set")
 

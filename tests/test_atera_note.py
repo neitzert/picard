@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.atera_note_adapter import AteraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATERA_TOKEN"),
+    reason="ATERA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ATERA_TOKEN"), reason="ATERA_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.etouch_crm_note_adapter import EtouchCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETOUCH_CRM_TOKEN"),
+    reason="ETOUCH_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ETOUCH_CRM_TOKEN"), reason="ETOUCH_CRM_TOKEN not set")

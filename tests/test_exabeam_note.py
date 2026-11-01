@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exabeam_note_adapter import ExabeamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXABEAM_TOKEN"),
+    reason="EXABEAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXABEAM_TOKEN"), reason="EXABEAM_TOKEN not set")

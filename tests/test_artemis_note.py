@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.artemis_note_adapter import ArtemisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARTEMIS_TOKEN"),
+    reason="ARTEMIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARTEMIS_TOKEN"), reason="ARTEMIS_TOKEN not set")

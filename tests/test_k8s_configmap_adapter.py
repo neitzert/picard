@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.k8s_configmap import K8sConfigMapAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

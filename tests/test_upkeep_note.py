@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.upkeep_note_adapter import UpkeepNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UPKEEP_TOKEN"),
+    reason="UPKEEP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("UPKEEP_TOKEN"), reason="UPKEEP_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.vetsuccess_note_adapter import VetsuccessNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VETSUCCESS_TOKEN"),
+    reason="VETSUCCESS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VETSUCCESS_TOKEN"), reason="VETSUCCESS_TOKEN not set")

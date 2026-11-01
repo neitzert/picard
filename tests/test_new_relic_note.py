@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.new_relic_note_adapter import NewRelicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEW_RELIC_TOKEN"),
+    reason="NEW_RELIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NEW_RELIC_TOKEN"), reason="NEW_RELIC_TOKEN not set")

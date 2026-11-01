@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.italki_note_adapter import ItalkiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ITALKI_TOKEN"),
+    reason="ITALKI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ITALKI_TOKEN"), reason="ITALKI_TOKEN not set")
 

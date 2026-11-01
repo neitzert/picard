@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dynamics_nav_note_adapter import DynamicsNavNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DYNAMICS_NAV_TOKEN"),
+    reason="DYNAMICS_NAV_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DYNAMICS_NAV_TOKEN"), reason="DYNAMICS_NAV_TOKEN not set")
 

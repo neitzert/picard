@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.avid_media_composer_note_adapter import AvidMediaComposerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVID_MEDIA_COMPOSER_TOKEN"),
+    reason="AVID_MEDIA_COMPOSER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AVID_MEDIA_COMPOSER_TOKEN"), reason="AVID_MEDIA_COMPOSER_TOKEN not set")

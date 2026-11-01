@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oembed_note_adapter import OembedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OEMBED_TOKEN"),
+    reason="OEMBED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OEMBED_TOKEN"), reason="OEMBED_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cisco_meraki_note_adapter import CiscoMerakiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CISCO_MERAKI_TOKEN"),
+    reason="CISCO_MERAKI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CISCO_MERAKI_TOKEN"), reason="CISCO_MERAKI_TOKEN not set")

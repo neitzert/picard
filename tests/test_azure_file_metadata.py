@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_file_metadata_adapter import AzureFileMetadataAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_FILE_METADATA_TOKEN"),
+    reason="AZURE_FILE_METADATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AZURE_FILE_METADATA_TOKEN"), reason="AZURE_FILE_METADATA_TOKEN not set")

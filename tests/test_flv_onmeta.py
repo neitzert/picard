@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flv_onmeta_adapter import FlvOnmetaAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLV_ONMETA_TOKEN"),
+    reason="FLV_ONMETA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLV_ONMETA_TOKEN"), reason="FLV_ONMETA_TOKEN not set")

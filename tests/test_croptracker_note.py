@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.croptracker_note_adapter import CroptrackerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CROPTRACKER_TOKEN"),
+    reason="CROPTRACKER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CROPTRACKER_TOKEN"), reason="CROPTRACKER_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.capi_note_adapter import CapiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAPI_TOKEN"),
+    reason="CAPI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAPI_TOKEN"), reason="CAPI_TOKEN not set")

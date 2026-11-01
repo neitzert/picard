@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ifs_applications_note_adapter import IfsApplicationsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IFS_APPLICATIONS_TOKEN"),
+    reason="IFS_APPLICATIONS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IFS_APPLICATIONS_TOKEN"), reason="IFS_APPLICATIONS_TOKEN not set")

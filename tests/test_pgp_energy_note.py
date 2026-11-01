@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pgp_energy_note_adapter import PgpEnergyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PGP_ENERGY_TOKEN"),
+    reason="PGP_ENERGY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PGP_ENERGY_TOKEN"), reason="PGP_ENERGY_TOKEN not set")

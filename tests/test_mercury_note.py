@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mercury_note_adapter import MercuryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MERCURY_TOKEN"),
+    reason="MERCURY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MERCURY_TOKEN"), reason="MERCURY_TOKEN not set")

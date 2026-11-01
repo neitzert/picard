@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iwave_note_adapter import IwaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IWAVE_TOKEN"),
+    reason="IWAVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IWAVE_TOKEN"), reason="IWAVE_TOKEN not set")
 

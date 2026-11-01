@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clio_note_adapter import ClioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLIO_TOKEN"),
+    reason="CLIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CLIO_TOKEN"), reason="CLIO_TOKEN not set")
 

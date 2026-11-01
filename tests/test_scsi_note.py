@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.scsi_note_adapter import ScsiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SCSI_TOKEN"),
+    reason="SCSI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SCSI_TOKEN"), reason="SCSI_TOKEN not set")
 

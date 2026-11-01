@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.yelp_waitlist_note_adapter import YelpWaitlistNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("YELP_WAITLIST_TOKEN"),
+    reason="YELP_WAITLIST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("YELP_WAITLIST_TOKEN"), reason="YELP_WAITLIST_TOKEN not set")
 

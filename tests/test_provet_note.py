@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.provet_note_adapter import ProvetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROVET_TOKEN"),
+    reason="PROVET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PROVET_TOKEN"), reason="PROVET_TOKEN not set")
 

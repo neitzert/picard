@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trendmicro_note_adapter import TrendmicroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRENDMICRO_TOKEN"),
+    reason="TRENDMICRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRENDMICRO_TOKEN"), reason="TRENDMICRO_TOKEN not set")

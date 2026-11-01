@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.feishu_note_adapter import FeishuNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FEISHU_TOKEN"),
+    reason="FEISHU_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FEISHU_TOKEN"), reason="FEISHU_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_appsync_note_adapter import AwsAppsyncNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_APPSYNC_TOKEN"),
+    reason="AWS_APPSYNC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_APPSYNC_TOKEN"), reason="AWS_APPSYNC_TOKEN not set")
 

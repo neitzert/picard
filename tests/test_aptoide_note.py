@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aptoide_note_adapter import AptoideNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APTOIDE_TOKEN"),
+    reason="APTOIDE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APTOIDE_TOKEN"), reason="APTOIDE_TOKEN not set")
 

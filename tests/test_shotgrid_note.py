@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.shotgrid_note_adapter import ShotgridNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SHOTGRID_TOKEN"),
+    reason="SHOTGRID_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SHOTGRID_TOKEN"), reason="SHOTGRID_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.macola_erp_note_adapter import MacolaErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MACOLA_ERP_TOKEN"),
+    reason="MACOLA_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MACOLA_ERP_TOKEN"), reason="MACOLA_ERP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.thread_note_adapter import ThreadNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THREAD_TOKEN"),
+    reason="THREAD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THREAD_TOKEN"), reason="THREAD_TOKEN not set")

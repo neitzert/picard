@@ -36,7 +36,7 @@ class SQLiteLocalAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="sqlite_local",
+            name="sqlite-local",
             max_chunk_bytes=self._max,
             persistent=self._db_path != ":memory:",
             ordered=True,
@@ -56,7 +56,7 @@ class SQLiteLocalAdapter(Adapter):
             (chunk_id, manifest_id, encoded_chunk),
         )
         self._conn.commit()
-        return StoredChunkRef(adapter_name="sqlite_local", location=location)
+        return StoredChunkRef(adapter_name="sqlite-local", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         chunk_id = ref.location.rsplit("/", 1)[-1]
@@ -81,7 +81,7 @@ class SQLiteLocalAdapter(Adapter):
         ).fetchall()
         return [
             StoredChunkRef(
-                adapter_name="sqlite_local",
+                adapter_name="sqlite-local",
                 location=f"sqlite://{self._db_path}/{row[0]}",
             )
             for row in rows

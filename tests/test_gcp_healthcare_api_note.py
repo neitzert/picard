@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_healthcare_api_note_adapter import GcpHealthcareApiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_HEALTHCARE_API_TOKEN"),
+    reason="GCP_HEALTHCARE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_HEALTHCARE_API_TOKEN"), reason="GCP_HEALTHCARE_API_TOKEN not set")
 

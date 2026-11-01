@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.topcon_ag_note_adapter import TopconAgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOPCON_AG_TOKEN"),
+    reason="TOPCON_AG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TOPCON_AG_TOKEN"), reason="TOPCON_AG_TOKEN not set")
 

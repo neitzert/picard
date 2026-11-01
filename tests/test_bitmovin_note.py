@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bitmovin_note_adapter import BitmovinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BITMOVIN_TOKEN"),
+    reason="BITMOVIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BITMOVIN_TOKEN"), reason="BITMOVIN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.amazon_appstore_note_adapter import AmazonAppstoreNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AMAZON_APPSTORE_TOKEN"), reason="AMAZON_APPSTORE_TOKEN not set")
 

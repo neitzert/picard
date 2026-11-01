@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gcp_automl_note_adapter import GcpAutomlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GCP_AUTOML_TOKEN"),
+    reason="GCP_AUTOML_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GCP_AUTOML_TOKEN"), reason="GCP_AUTOML_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.synchroteam_note_adapter import SynchroteamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYNCHROTEAM_TOKEN"),
+    reason="SYNCHROTEAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SYNCHROTEAM_TOKEN"), reason="SYNCHROTEAM_TOKEN not set")

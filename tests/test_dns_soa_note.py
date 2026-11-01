@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dns_soa_note_adapter import DnsSoaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DNS_SOA_TOKEN"), reason="DNS_SOA_TOKEN not set")
 

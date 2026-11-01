@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.metaphor_note_adapter import MetaphorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("METAPHOR_TOKEN"),
+    reason="METAPHOR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("METAPHOR_TOKEN"), reason="METAPHOR_TOKEN not set")
 

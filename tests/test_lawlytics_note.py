@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lawlytics_note_adapter import LawlyticsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LAWLYTICS_TOKEN"),
+    reason="LAWLYTICS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LAWLYTICS_TOKEN"), reason="LAWLYTICS_TOKEN not set")

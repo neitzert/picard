@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dash_note_adapter import DashNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DASH_TOKEN"),
+    reason="DASH_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DASH_TOKEN"), reason="DASH_TOKEN not set")

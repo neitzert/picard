@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.j1939_note_adapter import J1939NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("J1939_TOKEN"),
+    reason="J1939_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("J1939_TOKEN"), reason="J1939_TOKEN not set")

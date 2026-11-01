@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sagemaker_note_adapter import SagemakerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAGEMAKER_TOKEN"),
+    reason="SAGEMAKER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAGEMAKER_TOKEN"), reason="SAGEMAKER_TOKEN not set")

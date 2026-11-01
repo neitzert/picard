@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.knx_note_adapter import KnxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KNX_HOST"),
+    reason="KNX_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KNX_TOKEN"), reason="KNX_TOKEN not set")

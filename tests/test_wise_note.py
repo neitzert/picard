@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wise_note_adapter import WiseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WISE_TOKEN"),
+    reason="WISE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WISE_TOKEN"), reason="WISE_TOKEN not set")

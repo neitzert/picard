@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.centerbase_note_adapter import CenterbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CENTERBASE_TOKEN"),
+    reason="CENTERBASE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CENTERBASE_TOKEN"), reason="CENTERBASE_TOKEN not set")

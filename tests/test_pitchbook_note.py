@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pitchbook_note_adapter import PitchbookNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PITCHBOOK_TOKEN"),
+    reason="PITCHBOOK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PITCHBOOK_TOKEN"), reason="PITCHBOOK_TOKEN not set")
 

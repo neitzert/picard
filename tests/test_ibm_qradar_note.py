@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ibm_qradar_note_adapter import IbmQradarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IBM_QRADAR_TOKEN"),
+    reason="IBM_QRADAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IBM_QRADAR_TOKEN"), reason="IBM_QRADAR_TOKEN not set")

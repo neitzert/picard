@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.thermo_xcalibur_note_adapter import ThermoXcaliburNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THERMO_XCALIBUR_TOKEN"),
+    reason="THERMO_XCALIBUR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THERMO_XCALIBUR_TOKEN"), reason="THERMO_XCALIBUR_TOKEN not set")

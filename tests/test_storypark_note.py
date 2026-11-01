@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.storypark_note_adapter import StoryparkNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STORYPARK_TOKEN"), reason="STORYPARK_TOKEN not set")

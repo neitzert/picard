@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.styleseat_note_adapter import StyleseatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STYLESEAT_TOKEN"),
+    reason="STYLESEAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STYLESEAT_TOKEN"), reason="STYLESEAT_TOKEN not set")

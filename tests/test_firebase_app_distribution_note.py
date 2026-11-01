@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.firebase_app_distribution_note_adapter import FirebaseAppDistributionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIREBASE_APP_DISTRIBUTION_TOKEN"),
+    reason="FIREBASE_APP_DISTRIBUTION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FIREBASE_APP_DISTRIBUTION_TOKEN"), reason="FIREBASE_APP_DISTRIBUTION_TOKEN not set")
 

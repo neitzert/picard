@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.telegraf_tag_adapter import TelegrafTagAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TELEGRAF_TAG_TOKEN"),
+    reason="TELEGRAF_TAG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TELEGRAF_TAG_TOKEN"), reason="TELEGRAF_TAG_TOKEN not set")

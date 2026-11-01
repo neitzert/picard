@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.uxpin_note_adapter import UxpinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UXPIN_TOKEN"),
+    reason="UXPIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("UXPIN_TOKEN"), reason="UXPIN_TOKEN not set")
 

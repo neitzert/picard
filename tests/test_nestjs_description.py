@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.nestjs_description_adapter import NestjsDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NESTJS_TOKEN"),
+    reason="NESTJS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NESTJS_TOKEN"), reason="NESTJS_TOKEN not set")

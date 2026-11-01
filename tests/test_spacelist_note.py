@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.spacelist_note_adapter import SpacelistNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPACELIST_TOKEN"),
+    reason="SPACELIST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SPACELIST_TOKEN"), reason="SPACELIST_TOKEN not set")

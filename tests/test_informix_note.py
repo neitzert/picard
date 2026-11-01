@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.informix_note_adapter import InformixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INFORMIX_TOKEN"),
+    reason="INFORMIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INFORMIX_TOKEN"), reason="INFORMIX_TOKEN not set")

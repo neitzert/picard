@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.peachjar_note_adapter import PeachjarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PEACHJAR_TOKEN"),
+    reason="PEACHJAR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PEACHJAR_TOKEN"), reason="PEACHJAR_TOKEN not set")

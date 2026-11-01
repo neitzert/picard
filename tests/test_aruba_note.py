@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aruba_note_adapter import ArubaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARUBA_TOKEN"),
+    reason="ARUBA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARUBA_TOKEN"), reason="ARUBA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.abila_note_adapter import AbilaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ABILA_TOKEN"),
+    reason="ABILA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ABILA_TOKEN"), reason="ABILA_TOKEN not set")

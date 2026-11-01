@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qgiv_note_adapter import QgivNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QGIV_TOKEN"),
+    reason="QGIV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QGIV_TOKEN"), reason="QGIV_TOKEN not set")

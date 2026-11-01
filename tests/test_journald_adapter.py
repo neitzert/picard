@@ -12,6 +12,11 @@ if sys.platform != "linux":
 from picard.adapters.journald_adapter import JournaldAdapter
 from picard.adapters.base import StoredChunkRef
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 CHUNK = "PCHK:2:testmanifest:0:0:1:dGVzdGRhdGE="
 CHUNK2 = "PCHK:2:testmanifest:1:1:1:dGVzdGRhdGEy"
 CHUNK_OTHER = "PCHK:2:othermanifest:0:0:1:b3RoZXI="

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.cozy_note_adapter import CozyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COZY_TOKEN"),
+    reason="COZY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COZY_TOKEN"), reason="COZY_TOKEN not set")

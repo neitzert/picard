@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.medallia_note_adapter import MedalliaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEDALLIA_TOKEN"),
+    reason="MEDALLIA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEDALLIA_TOKEN"), reason="MEDALLIA_TOKEN not set")

@@ -120,7 +120,7 @@ class _SelfStore:
     def list_tokens(self) -> list[str]:
         return list(self._store.keys())
 
-    def close(self) -> None:
+    async def close(self) -> None:
         for m in self._store.values():
             m.close()
         self._store.clear()
@@ -198,7 +198,7 @@ class _CompanionClient:
         resp = self._rpc({"op": "list", "manifest_id": manifest_id})
         return resp.get("tokens", [])
 
-    def close(self) -> None:
+    async def close(self) -> None:
         if self._sock is not None:
             try:
                 self._sock.close()

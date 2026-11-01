@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.remix_note_adapter import RemixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REMIX_TOKEN"),
+    reason="REMIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REMIX_TOKEN"), reason="REMIX_TOKEN not set")

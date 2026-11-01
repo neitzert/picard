@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.filevine_note_adapter import FilevineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FILEVINE_TOKEN"),
+    reason="FILEVINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FILEVINE_TOKEN"), reason="FILEVINE_TOKEN not set")

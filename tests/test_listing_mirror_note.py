@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.listing_mirror_note_adapter import ListingMirrorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LISTING_MIRROR_TOKEN"),
+    reason="LISTING_MIRROR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LISTING_MIRROR_TOKEN"), reason="LISTING_MIRROR_TOKEN not set")

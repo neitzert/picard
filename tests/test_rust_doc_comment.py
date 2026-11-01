@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rust_doc_comment_adapter import RustDocCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RUST_DOC_COMMENT_API_TOKEN"),
+    reason="RUST_DOC_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RUST_DOC_COMMENT_API_TOKEN"), reason="RUST_DOC_COMMENT_API_TOKEN not set")

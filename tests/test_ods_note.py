@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ods_note_adapter import OdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ODS_TOKEN"),
+    reason="ODS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ODS_TOKEN"), reason="ODS_TOKEN not set")

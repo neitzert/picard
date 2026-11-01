@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.etapestry_note_adapter import EtapestryNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETAPESTRY_TOKEN"),
+    reason="ETAPESTRY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ETAPESTRY_TOKEN"), reason="ETAPESTRY_TOKEN not set")
 

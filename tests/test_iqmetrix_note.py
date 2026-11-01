@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iqmetrix_note_adapter import IqmetrixNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IQMETRIX_TOKEN"),
+    reason="IQMETRIX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IQMETRIX_TOKEN"), reason="IQMETRIX_TOKEN not set")

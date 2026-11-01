@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.revolution_ehr_note_adapter import RevolutionEhrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REVOLUTION_EHR_TOKEN"),
+    reason="REVOLUTION_EHR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REVOLUTION_EHR_TOKEN"), reason="REVOLUTION_EHR_TOKEN not set")

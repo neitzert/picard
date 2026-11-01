@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_forecast_note_adapter import AwsForecastNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_FORECAST_TOKEN"),
+    reason="AWS_FORECAST_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_FORECAST_TOKEN"), reason="AWS_FORECAST_TOKEN not set")
 

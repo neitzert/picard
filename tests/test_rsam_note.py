@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.rsam_note_adapter import RsamNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RSAM_TOKEN"),
+    reason="RSAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RSAM_TOKEN"), reason="RSAM_TOKEN not set")

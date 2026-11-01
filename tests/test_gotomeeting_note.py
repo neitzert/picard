@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gotomeeting_note_adapter import GotomeetingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GOTOMEETING_TOKEN"),
+    reason="GOTOMEETING_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GOTOMEETING_TOKEN"), reason="GOTOMEETING_TOKEN not set")
 

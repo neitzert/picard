@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.captivate_fm_note_adapter import CaptivateFmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CAPTIVATE_FM_TOKEN"),
+    reason="CAPTIVATE_FM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CAPTIVATE_FM_TOKEN"), reason="CAPTIVATE_FM_TOKEN not set")

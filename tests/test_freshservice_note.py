@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.freshservice_note_adapter import FreshserviceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FRESHSERVICE_KEY"),
+    reason="FRESHSERVICE_KEY not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FRESHSERVICE_KEY"), reason="FRESHSERVICE_KEY not set")

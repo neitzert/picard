@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.enel_x_note_adapter import EnelXNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ENEL_X_TOKEN"),
+    reason="ENEL_X_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ENEL_X_TOKEN"), reason="ENEL_X_TOKEN not set")

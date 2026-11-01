@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.loomly_note_adapter import LoomlyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOOMLY_TOKEN"),
+    reason="LOOMLY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LOOMLY_TOKEN"), reason="LOOMLY_TOKEN not set")
 

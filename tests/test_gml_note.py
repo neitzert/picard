@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gml_note_adapter import GmlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GML_TOKEN"),
+    reason="GML_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GML_TOKEN"), reason="GML_TOKEN not set")

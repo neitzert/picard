@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.neoncrm_note_adapter import NeoncrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEONCRM_TOKEN"),
+    reason="NEONCRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NEONCRM_TOKEN"), reason="NEONCRM_TOKEN not set")

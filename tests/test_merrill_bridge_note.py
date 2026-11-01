@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.merrill_bridge_note_adapter import MerrillBridgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MERRILL_BRIDGE_TOKEN"),
+    reason="MERRILL_BRIDGE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MERRILL_BRIDGE_TOKEN"), reason="MERRILL_BRIDGE_TOKEN not set")
 

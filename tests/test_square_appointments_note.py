@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.square_appointments_note_adapter import SquareAppointmentsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SQUARE_APPOINTMENTS_TOKEN"),
+    reason="SQUARE_APPOINTMENTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SQUARE_APPOINTMENTS_TOKEN"), reason="SQUARE_APPOINTMENTS_TOKEN not set")

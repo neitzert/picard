@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.simula_comment_adapter_adapter import SimulaCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIMULA_COMMENT_ADAPTER_API_TOKEN"),
+    reason="SIMULA_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.care_com_note_adapter import CareComNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARE_COM_TOKEN"),
+    reason="CARE_COM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CARE_COM_TOKEN"), reason="CARE_COM_TOKEN not set")

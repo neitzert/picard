@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trillium_note_adapter import TrilliumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRILLIUM_TOKEN"),
+    reason="TRILLIUM_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRILLIUM_TOKEN"), reason="TRILLIUM_TOKEN not set")
 

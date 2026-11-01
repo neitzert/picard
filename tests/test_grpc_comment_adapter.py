@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.grpc_comment_adapter import GrpcCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RPC_HOST"),
+    reason="RPC_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

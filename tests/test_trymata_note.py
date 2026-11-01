@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.trymata_note_adapter import TrymataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRYMATA_TOKEN"),
+    reason="TRYMATA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TRYMATA_TOKEN"), reason="TRYMATA_TOKEN not set")
 

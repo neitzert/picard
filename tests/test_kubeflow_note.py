@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kubeflow_note_adapter import KubeflowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KUBECONFIG"),
+    reason="KUBECONFIG not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KUBEFLOW_TOKEN"), reason="KUBEFLOW_TOKEN not set")
 

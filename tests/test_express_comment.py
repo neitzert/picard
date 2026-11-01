@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.express_comment_adapter import ExpressCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXPRESS_COMMENT_API_TOKEN"),
+    reason="EXPRESS_COMMENT_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXPRESS_COMMENT_API_TOKEN"), reason="EXPRESS_COMMENT_API_TOKEN not set")

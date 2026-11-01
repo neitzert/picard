@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.buildertrend_service_note_adapter import BuildertrendServiceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BUILDERTREND_SERVICE_TOKEN"),
+    reason="BUILDERTREND_SERVICE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BUILDERTREND_SERVICE_TOKEN"), reason="BUILDERTREND_SERVICE_TOKEN not set")

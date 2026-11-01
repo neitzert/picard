@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cloudflare_durable_note_adapter import CloudflareDurableNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLOUDFLARE_DURABLE_TOKEN"),
+    reason="CLOUDFLARE_DURABLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLOUDFLARE_DURABLE_TOKEN"), reason="CLOUDFLARE_DURABLE_TOKEN not set")

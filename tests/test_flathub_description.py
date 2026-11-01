@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flathub_description_adapter import FlathubDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLATHUB_TOKEN"),
+    reason="FLATHUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLATHUB_TOKEN"), reason="FLATHUB_TOKEN not set")

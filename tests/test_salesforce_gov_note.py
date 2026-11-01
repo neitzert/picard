@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.salesforce_gov_note_adapter import SalesforceGovNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_GOV_TOKEN"),
+    reason="SALESFORCE_GOV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALESFORCE_GOV_TOKEN"), reason="SALESFORCE_GOV_TOKEN not set")

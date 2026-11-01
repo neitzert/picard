@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.eventbrite_note_adapter import EventbriteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EVENTBRITE_TOKEN"),
+    reason="EVENTBRITE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("EVENTBRITE_TOKEN"), reason="EVENTBRITE_TOKEN not set")
 

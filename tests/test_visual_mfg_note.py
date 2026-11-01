@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.visual_mfg_note_adapter import VisualMfgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VISUAL_MFG_TOKEN"),
+    reason="VISUAL_MFG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VISUAL_MFG_TOKEN"), reason="VISUAL_MFG_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.simpro_note_adapter import SimproNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SIMPRO_TOKEN"),
+    reason="SIMPRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SIMPRO_TOKEN"), reason="SIMPRO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.adesa_note_adapter import AdesaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ADESA_TOKEN"),
+    reason="ADESA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ADESA_TOKEN"), reason="ADESA_TOKEN not set")
 

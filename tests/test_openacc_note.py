@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openacc_note_adapter import OpenaccNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENACC_TOKEN"),
+    reason="OPENACC_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("OPENACC_TOKEN"), reason="OPENACC_TOKEN not set")
 

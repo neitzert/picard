@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.final_cut_pro_note_adapter import FinalCutProNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FINAL_CUT_PRO_TOKEN"),
+    reason="FINAL_CUT_PRO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FINAL_CUT_PRO_TOKEN"), reason="FINAL_CUT_PRO_TOKEN not set")

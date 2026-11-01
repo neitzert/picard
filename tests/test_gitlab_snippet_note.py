@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gitlab_snippet_note_adapter import GitlabSnippetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IPP_PRINTER"),
+    reason="IPP_PRINTER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITLAB_SNIPPET_TOKEN"), reason="GITLAB_SNIPPET_TOKEN not set")

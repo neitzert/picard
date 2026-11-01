@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ktx2_note_adapter import Ktx2NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KTX2_TOKEN"),
+    reason="KTX2_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KTX2_TOKEN"), reason="KTX2_TOKEN not set")

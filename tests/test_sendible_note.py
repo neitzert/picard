@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sendible_note_adapter import SendibleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SENDIBLE_TOKEN"),
+    reason="SENDIBLE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SENDIBLE_TOKEN"), reason="SENDIBLE_TOKEN not set")

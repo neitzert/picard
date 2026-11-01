@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.terraform_comment_adapter_adapter import TerraformCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TERRAFORM_COMMENT_ADAPTER_API_TOKEN"),
+    reason="TERRAFORM_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

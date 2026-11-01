@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.statuscake_note_adapter import StatuscakeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("STATUSCAKE_TOKEN"),
+    reason="STATUSCAKE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("STATUSCAKE_TOKEN"), reason="STATUSCAKE_TOKEN not set")
 

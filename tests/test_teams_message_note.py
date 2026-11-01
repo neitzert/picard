@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.teams_message_note_adapter import TeamsMessageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TEAMS_MESSAGE_TOKEN"),
+    reason="TEAMS_MESSAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TEAMS_MESSAGE_TOKEN"), reason="TEAMS_MESSAGE_TOKEN not set")

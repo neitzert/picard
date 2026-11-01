@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.brosix_note_adapter import BrosixNoteAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BROSIX_TOKEN"),
+    reason="BROSIX_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.icns_note_adapter import IcnsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ICNS_TOKEN"),
+    reason="ICNS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ICNS_TOKEN"), reason="ICNS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.haskell_cabal_note_adapter import HaskellCabalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HASKELL_CABAL_TOKEN"),
+    reason="HASKELL_CABAL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HASKELL_CABAL_TOKEN"), reason="HASKELL_CABAL_TOKEN not set")
 

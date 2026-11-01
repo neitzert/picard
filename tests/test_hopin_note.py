@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hopin_note_adapter import HopinNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HOPIN_TOKEN"),
+    reason="HOPIN_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("HOPIN_TOKEN"), reason="HOPIN_TOKEN not set")
 

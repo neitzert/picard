@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.activitypub_note_adapter import ActivitypubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACTIVITYPUB_TOKEN"),
+    reason="ACTIVITYPUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACTIVITYPUB_TOKEN"), reason="ACTIVITYPUB_TOKEN not set")

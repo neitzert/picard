@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kickserv_note_adapter import KickservNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KICKSERV_TOKEN"),
+    reason="KICKSERV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KICKSERV_TOKEN"), reason="KICKSERV_TOKEN not set")

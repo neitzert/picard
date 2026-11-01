@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.datadog_note_adapter import DatadogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DD_API_KEY"),
+    reason="DD_API_KEY not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DD_API_KEY"), reason="DD_API_KEY not set")
 

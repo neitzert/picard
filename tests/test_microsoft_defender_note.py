@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.microsoft_defender_note_adapter import MicrosoftDefenderNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MICROSOFT_DEFENDER_TOKEN"),
+    reason="MICROSOFT_DEFENDER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MICROSOFT_DEFENDER_TOKEN"), reason="MICROSOFT_DEFENDER_TOKEN not set")

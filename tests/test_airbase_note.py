@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.airbase_note_adapter import AirbaseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AIRBASE_TOKEN"),
+    reason="AIRBASE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AIRBASE_TOKEN"), reason="AIRBASE_TOKEN not set")
 

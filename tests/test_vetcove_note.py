@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vetcove_note_adapter import VetcoveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VETCOVE_TOKEN"),
+    reason="VETCOVE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VETCOVE_TOKEN"), reason="VETCOVE_TOKEN not set")

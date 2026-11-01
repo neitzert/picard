@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tana_note_adapter import TanaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TANA_TOKEN"),
+    reason="TANA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TANA_TOKEN"), reason="TANA_TOKEN not set")

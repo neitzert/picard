@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.hivemq_note_adapter import HivemqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIVE_HOST"),
+    reason="HIVE_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HIVEMQ_TOKEN"), reason="HIVEMQ_TOKEN not set")

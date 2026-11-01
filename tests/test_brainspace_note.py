@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.brainspace_note_adapter import BrainspaceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BRAINSPACE_TOKEN"),
+    reason="BRAINSPACE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BRAINSPACE_TOKEN"), reason="BRAINSPACE_TOKEN not set")

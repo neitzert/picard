@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bacula_note_adapter import BaculaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BACULA_TOKEN"),
+    reason="BACULA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BACULA_TOKEN"), reason="BACULA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.precoro_note_adapter import PrecoroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRECORO_TOKEN"),
+    reason="PRECORO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PRECORO_TOKEN"), reason="PRECORO_TOKEN not set")

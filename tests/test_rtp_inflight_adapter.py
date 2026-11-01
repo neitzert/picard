@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RTP_REMOTE_HOST"),
+    reason="RTP_REMOTE_HOST not set",
+)
+
 from picard.adapters.rtp_inflight_adapter import RtpInflightAdapter
 
 

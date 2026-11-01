@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.most_note_adapter import MostNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MOST_TOKEN"),
+    reason="MOST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MOST_TOKEN"), reason="MOST_TOKEN not set")

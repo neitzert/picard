@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ocsp_note_adapter import OcspNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OCSP_TOKEN"),
+    reason="OCSP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OCSP_TOKEN"), reason="OCSP_TOKEN not set")

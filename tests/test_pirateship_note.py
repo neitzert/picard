@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pirateship_note_adapter import PirateshipNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIRATESHIP_TOKEN"),
+    reason="PIRATESHIP_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PIRATESHIP_TOKEN"), reason="PIRATESHIP_TOKEN not set")
 

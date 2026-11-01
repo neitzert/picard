@@ -49,7 +49,7 @@ class WifiBeaconAdapter(Adapter):
 
     def profile(self) -> AdapterProfile:
         return AdapterProfile(
-            name="wifi_beacon",
+            name="wifi-beacon",
             max_chunk_bytes=self._max,
             persistent=False,
             ordered=False,
@@ -83,7 +83,7 @@ class WifiBeaconAdapter(Adapter):
         }, separators=(",", ":"))
 
         self._registry[token] = location
-        return StoredChunkRef(adapter_name="wifi_beacon", location=location)
+        return StoredChunkRef(adapter_name="wifi-beacon", location=location)
 
     async def read_chunk(self, ref: StoredChunkRef) -> str:
         try:
@@ -116,7 +116,7 @@ class WifiBeaconAdapter(Adapter):
             try:
                 loc = json.loads(loc_str)
                 if loc.get("manifest_id") == manifest_id:
-                    refs.append(StoredChunkRef(adapter_name="wifi_beacon", location=loc_str))
+                    refs.append(StoredChunkRef(adapter_name="wifi-beacon", location=loc_str))
             except Exception:
                 continue
         return refs

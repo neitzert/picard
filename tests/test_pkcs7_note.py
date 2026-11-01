@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pkcs7_note_adapter import Pkcs7NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PKCS7_TOKEN"),
+    reason="PKCS7_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PKCS7_TOKEN"), reason="PKCS7_TOKEN not set")

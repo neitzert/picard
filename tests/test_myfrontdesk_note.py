@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.myfrontdesk_note_adapter import MyfrontdeskNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MYFRONTDESK_TOKEN"),
+    reason="MYFRONTDESK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MYFRONTDESK_TOKEN"), reason="MYFRONTDESK_TOKEN not set")
 

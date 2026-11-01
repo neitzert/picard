@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pool4tool_note_adapter import Pool4toolNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("POOL4TOOL_TOKEN"),
+    reason="POOL4TOOL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("POOL4TOOL_TOKEN"), reason="POOL4TOOL_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.accu_pos_note_adapter import AccuPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACCU_POS_TOKEN"),
+    reason="ACCU_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACCU_POS_TOKEN"), reason="ACCU_POS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.kotlin_gradle_note_adapter import KotlinGradleNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KOTLIN_GRADLE_TOKEN"),
+    reason="KOTLIN_GRADLE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KOTLIN_GRADLE_TOKEN"), reason="KOTLIN_GRADLE_TOKEN not set")
 

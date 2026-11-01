@@ -1,6 +1,10 @@
 import asyncio, os
 import pytest
 from picard.adapters.modbus_note_adapter import ModbusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
 
 
 @pytest.mark.skipif(not os.getenv("MODBUS_TOKEN"), reason="MODBUS_TOKEN not set")

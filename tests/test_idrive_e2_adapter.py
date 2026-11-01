@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.idrive_e2_adapter import IDriveE2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IDRIVE_E2_KEY_ID"),
+    reason="IDRIVE_E2_KEY_ID not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sycl_note_adapter import SyclNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYCL_TOKEN"),
+    reason="SYCL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SYCL_TOKEN"), reason="SYCL_TOKEN not set")
 

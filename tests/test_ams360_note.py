@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ams360_note_adapter import Ams360NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AMS360_TOKEN"),
+    reason="AMS360_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AMS360_TOKEN"), reason="AMS360_TOKEN not set")

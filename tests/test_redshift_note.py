@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.redshift_note_adapter import RedshiftNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REDSHIFT_TOKEN"),
+    reason="REDSHIFT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REDSHIFT_TOKEN"), reason="REDSHIFT_TOKEN not set")

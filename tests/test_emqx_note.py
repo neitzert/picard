@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.emqx_note_adapter import EmqxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMQX_TOKEN"),
+    reason="EMQX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMQX_TOKEN"), reason="EMQX_TOKEN not set")

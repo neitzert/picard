@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wavefront_note_adapter import WavefrontNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAVEFRONT_TOKEN"),
+    reason="WAVEFRONT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WAVEFRONT_TOKEN"), reason="WAVEFRONT_TOKEN not set")

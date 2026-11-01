@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.synergy_sis_note_adapter import SynergySisNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SYNERGY_SIS_TOKEN"),
+    reason="SYNERGY_SIS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SYNERGY_SIS_TOKEN"), reason="SYNERGY_SIS_TOKEN not set")

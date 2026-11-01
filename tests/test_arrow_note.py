@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.arrow_note_adapter import ArrowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ARROW_TOKEN"),
+    reason="ARROW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ARROW_TOKEN"), reason="ARROW_TOKEN not set")

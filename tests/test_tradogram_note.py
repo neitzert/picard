@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tradogram_note_adapter import TradogramNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TRADOGRAM_TOKEN"),
+    reason="TRADOGRAM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TRADOGRAM_TOKEN"), reason="TRADOGRAM_TOKEN not set")

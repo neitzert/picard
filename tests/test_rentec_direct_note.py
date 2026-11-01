@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.rentec_direct_note_adapter import RentecDirectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RENTEC_DIRECT_TOKEN"),
+    reason="RENTEC_DIRECT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RENTEC_DIRECT_TOKEN"), reason="RENTEC_DIRECT_TOKEN not set")

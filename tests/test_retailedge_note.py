@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.retailedge_note_adapter import RetailedgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RETAILEDGE_TOKEN"),
+    reason="RETAILEDGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("RETAILEDGE_TOKEN"), reason="RETAILEDGE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.avalanche_memo_note_adapter import AvalancheMemoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AVALANCHE_MEMO_TOKEN"),
+    reason="AVALANCHE_MEMO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AVALANCHE_MEMO_TOKEN"), reason="AVALANCHE_MEMO_TOKEN not set")
 

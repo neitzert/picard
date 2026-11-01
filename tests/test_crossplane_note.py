@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.crossplane_note_adapter import CrossplaneNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CROSSPLANE_TOKEN"),
+    reason="CROSSPLANE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CROSSPLANE_TOKEN"), reason="CROSSPLANE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.godatafeed_note_adapter import GodatafeedNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GODATAFEED_TOKEN"),
+    reason="GODATAFEED_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GODATAFEED_TOKEN"), reason="GODATAFEED_TOKEN not set")

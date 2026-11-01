@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cytoflex_note_adapter import CytoflexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CYTOFLEX_TOKEN"),
+    reason="CYTOFLEX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CYTOFLEX_TOKEN"), reason="CYTOFLEX_TOKEN not set")

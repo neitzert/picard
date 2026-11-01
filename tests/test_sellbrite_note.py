@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sellbrite_note_adapter import SellbriteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SELLBRITE_TOKEN"),
+    reason="SELLBRITE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SELLBRITE_TOKEN"), reason="SELLBRITE_TOKEN not set")

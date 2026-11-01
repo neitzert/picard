@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.uptime_robot_note_adapter import UptimeRobotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UPTIME_ROBOT_TOKEN"),
+    reason="UPTIME_ROBOT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("UPTIME_ROBOT_TOKEN"), reason="UPTIME_ROBOT_TOKEN not set")
 

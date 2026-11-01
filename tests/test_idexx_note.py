@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.idexx_note_adapter import IdexxNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IDEXX_TOKEN"),
+    reason="IDEXX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IDEXX_TOKEN"), reason="IDEXX_TOKEN not set")

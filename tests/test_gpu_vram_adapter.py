@@ -1,7 +1,14 @@
 """Tests for gpu-vram adapter."""
 from __future__ import annotations
 import os
+import sys
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="gpu-vram adapter requires Unix sockets",
+)
+
 from picard.adapters.gpu_vram_adapter import GpuVramAdapter
 
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sui_comment_note_adapter import SuiCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SUI_COMMENT_NOTE_API_TOKEN"),
+    reason="SUI_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SUI_COMMENT_NOTE_API_TOKEN"), reason="SUI_COMMENT_NOTE_API_TOKEN not set")
 

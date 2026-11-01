@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.farmbrite_note_adapter import FarmbriteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FARMBRITE_TOKEN"),
+    reason="FARMBRITE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FARMBRITE_TOKEN"), reason="FARMBRITE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vp8_description_adapter import Vp8DescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VP8_TOKEN"),
+    reason="VP8_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VP8_TOKEN"), reason="VP8_TOKEN not set")

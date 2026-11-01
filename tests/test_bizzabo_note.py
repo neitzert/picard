@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bizzabo_note_adapter import BizzaboNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIZZABO_TOKEN"),
+    reason="BIZZABO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BIZZABO_TOKEN"), reason="BIZZABO_TOKEN not set")
 

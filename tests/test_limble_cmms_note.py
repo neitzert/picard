@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.limble_cmms_note_adapter import LimbleCmmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LIMBLE_CMMS_TOKEN"),
+    reason="LIMBLE_CMMS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LIMBLE_CMMS_TOKEN"), reason="LIMBLE_CMMS_TOKEN not set")
 

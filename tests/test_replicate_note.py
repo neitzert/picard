@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.replicate_note_adapter import ReplicateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REPLICATE_TOKEN"),
+    reason="REPLICATE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("REPLICATE_TOKEN"), reason="REPLICATE_TOKEN not set")
 

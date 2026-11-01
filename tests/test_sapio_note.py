@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sapio_note_adapter import SapioNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAPIO_TOKEN"),
+    reason="SAPIO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("SAPIO_TOKEN"), reason="SAPIO_TOKEN not set")
 

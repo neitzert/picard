@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.leaflet_note_adapter import LeafletNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LEAFLET_TOKEN"),
+    reason="LEAFLET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LEAFLET_TOKEN"), reason="LEAFLET_TOKEN not set")

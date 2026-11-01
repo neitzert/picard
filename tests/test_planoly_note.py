@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.planoly_note_adapter import PlanolyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PLANOLY_TOKEN"),
+    reason="PLANOLY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PLANOLY_TOKEN"), reason="PLANOLY_TOKEN not set")

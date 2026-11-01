@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.totalchrom_note_adapter import TotalchromNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOTALCHROM_NOTE_API_TOKEN"),
+    reason="TOTALCHROM_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOTALCHROM_NOTE_API_TOKEN"), reason="TOTALCHROM_NOTE_API_TOKEN not set")

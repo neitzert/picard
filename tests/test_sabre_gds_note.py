@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sabre_gds_note_adapter import SabreGdsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SABRE_GDS_TOKEN"),
+    reason="SABRE_GDS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SABRE_GDS_TOKEN"), reason="SABRE_GDS_TOKEN not set")

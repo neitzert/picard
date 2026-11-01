@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.attendify_note_adapter import AttendifyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATTENDIFY_TOKEN"),
+    reason="ATTENDIFY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ATTENDIFY_TOKEN"), reason="ATTENDIFY_TOKEN not set")
 

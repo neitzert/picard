@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.terraform_comment_note_adapter import TerraformCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TERRAFORM_COMMENT_NOTE_API_TOKEN"),
+    reason="TERRAFORM_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TERRAFORM_COMMENT_NOTE_API_TOKEN"), reason="TERRAFORM_COMMENT_NOTE_API_TOKEN not set")
 

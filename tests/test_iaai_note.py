@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iaai_note_adapter import IaaiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IAAI_TOKEN"),
+    reason="IAAI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("IAAI_TOKEN"), reason="IAAI_TOKEN not set")
 

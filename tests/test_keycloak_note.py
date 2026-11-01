@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.keycloak_note_adapter import KeycloakNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KEYCLOAK_TOKEN"),
+    reason="KEYCLOAK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KEYCLOAK_TOKEN"), reason="KEYCLOAK_TOKEN not set")
 

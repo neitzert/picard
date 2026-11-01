@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.metal_note_adapter import MetalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("METAL_TOKEN"),
+    reason="METAL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("METAL_TOKEN"), reason="METAL_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.rocket_matter_note_adapter import RocketMatterNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ROCKET_MATTER_TOKEN"),
+    reason="ROCKET_MATTER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ROCKET_MATTER_TOKEN"), reason="ROCKET_MATTER_TOKEN not set")

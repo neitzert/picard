@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.knowlarity_note_adapter import KnowlarityNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KNOWLARITY_TOKEN"),
+    reason="KNOWLARITY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KNOWLARITY_TOKEN"), reason="KNOWLARITY_TOKEN not set")
 

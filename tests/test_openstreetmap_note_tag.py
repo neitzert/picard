@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.openstreetmap_note_tag_adapter import OpenstreetmapNoteTagAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENSTREETMAP_TAG_TOKEN"),
+    reason="OPENSTREETMAP_TAG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPENSTREETMAP_TAG_TOKEN"), reason="OPENSTREETMAP_TAG_TOKEN not set")

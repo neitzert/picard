@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.redis_stack_note_adapter import RedisStackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("REDIS_URL"),
+    reason="REDIS_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("REDIS_STACK_TOKEN"), reason="REDIS_STACK_TOKEN not set")

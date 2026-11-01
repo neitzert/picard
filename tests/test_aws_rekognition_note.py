@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_rekognition_note_adapter import AwsRekognitionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_REKOGNITION_TOKEN"),
+    reason="AWS_REKOGNITION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_REKOGNITION_TOKEN"), reason="AWS_REKOGNITION_TOKEN not set")
 

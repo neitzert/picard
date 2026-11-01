@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mri_note_adapter import MriNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MRI_TOKEN"),
+    reason="MRI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MRI_TOKEN"), reason="MRI_TOKEN not set")

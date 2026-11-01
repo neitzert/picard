@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.unreal_blueprint_comment_adapter_adapter import UnrealBlueprintCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNREAL_BLUEPRINT_COMMENT_ADAPTER_API_TOKEN"),
+    reason="UNREAL_BLUEPRINT_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

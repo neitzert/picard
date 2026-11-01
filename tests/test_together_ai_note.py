@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.together_ai_note_adapter import TogetherAiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOGETHER_AI_TOKEN"),
+    reason="TOGETHER_AI_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("TOGETHER_AI_TOKEN"), reason="TOGETHER_AI_TOKEN not set")
 

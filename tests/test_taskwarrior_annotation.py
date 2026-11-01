@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.taskwarrior_annotation_adapter import TaskwarriorAnnotationAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TASKWARRIOR_ANNOTATION_TOKEN"),
+    reason="TASKWARRIOR_ANNOTATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TASKWARRIOR_ANNOTATION_TOKEN"), reason="TASKWARRIOR_ANNOTATION_TOKEN not set")

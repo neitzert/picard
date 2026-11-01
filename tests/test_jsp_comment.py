@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jsp_comment_adapter import JspCommentAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JSP_COMMENT_API_TOKEN"),
+    reason="JSP_COMMENT_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("JSP_COMMENT_API_TOKEN"), reason="JSP_COMMENT_API_TOKEN not set")
 

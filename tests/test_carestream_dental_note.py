@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carestream_dental_note_adapter import CarestreamDentalNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARESTREAM_DENTAL_TOKEN"),
+    reason="CARESTREAM_DENTAL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CARESTREAM_DENTAL_TOKEN"), reason="CARESTREAM_DENTAL_TOKEN not set")

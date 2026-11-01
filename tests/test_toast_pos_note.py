@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.toast_pos_note_adapter import ToastPosNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOAST_POS_TOKEN"),
+    reason="TOAST_POS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TOAST_POS_TOKEN"), reason="TOAST_POS_TOKEN not set")

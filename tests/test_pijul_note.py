@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pijul_note_adapter import PijulNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PIJUL_TOKEN"),
+    reason="PIJUL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PIJUL_TOKEN"), reason="PIJUL_TOKEN not set")

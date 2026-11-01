@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.presto_table_comment_adapter import PrestoTableCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PRESTO_TABLE_COMMENT_API_TOKEN"),
+    reason="PRESTO_TABLE_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.stacks_memo_adapter import StacksMemoAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ETH_RPC_URL"),
+    reason="ETH_RPC_URL not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

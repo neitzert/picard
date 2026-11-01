@@ -4,6 +4,14 @@ import os
 import pytest
 from picard.adapters.proc_mem_adapter import ProcMemAdapter
 
+import sys
+
+pytestmark = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="requires Linux",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

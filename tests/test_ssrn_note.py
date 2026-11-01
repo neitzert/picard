@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ssrn_note_adapter import SsrnNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSRN_TOKEN"),
+    reason="SSRN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SSRN_TOKEN"), reason="SSRN_TOKEN not set")

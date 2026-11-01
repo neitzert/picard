@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.upfluence_note_adapter import UpfluenceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UPFLUENCE_TOKEN"),
+    reason="UPFLUENCE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("UPFLUENCE_TOKEN"), reason="UPFLUENCE_TOKEN not set")
 

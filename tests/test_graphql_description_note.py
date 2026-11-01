@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.graphql_description_note_adapter import GraphqlDescriptionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GRAPHQL_URL"),
+    reason="GRAPHQL_URL not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GRAPHQL_TOKEN"), reason="GRAPHQL_TOKEN not set")
 

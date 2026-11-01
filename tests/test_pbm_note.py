@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pbm_note_adapter import PbmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PBM_TOKEN"),
+    reason="PBM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PBM_TOKEN"), reason="PBM_TOKEN not set")

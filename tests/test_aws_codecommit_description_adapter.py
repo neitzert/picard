@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.aws_codecommit_description_adapter import AwsCodecommitDescriptionAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_CODECOMMIT_DESCRIPTION_API_TOKEN"),
+    reason="AWS_CODECOMMIT_DESCRIPTION_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

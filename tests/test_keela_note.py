@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.keela_note_adapter import KeelaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KEELA_TOKEN"),
+    reason="KEELA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KEELA_TOKEN"), reason="KEELA_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.greenplum_note_adapter import GreenplumNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GREENPLUM_TOKEN"),
+    reason="GREENPLUM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GREENPLUM_TOKEN"), reason="GREENPLUM_TOKEN not set")

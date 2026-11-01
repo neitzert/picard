@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clientsuccess_note_adapter import ClientsuccessNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLIENTSUCCESS_TOKEN"),
+    reason="CLIENTSUCCESS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CLIENTSUCCESS_TOKEN"), reason="CLIENTSUCCESS_TOKEN not set")
 

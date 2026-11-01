@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mqtt_user_property_note_adapter import MqttUserPropertyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MQTT_USER_PROPERTY_TOKEN"),
+    reason="MQTT_USER_PROPERTY_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MQTT_USER_PROPERTY_TOKEN"), reason="MQTT_USER_PROPERTY_TOKEN not set")
 

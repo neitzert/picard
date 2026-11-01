@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.unity_prefab_adapter import UnityPrefabAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UNITY_PREFAB_API_TOKEN"),
+    reason="UNITY_PREFAB_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UNITY_PREFAB_API_TOKEN"), reason="UNITY_PREFAB_API_TOKEN not set")

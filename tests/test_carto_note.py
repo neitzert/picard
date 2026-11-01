@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.carto_note_adapter import CartoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CARTO_TOKEN"),
+    reason="CARTO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CARTO_TOKEN"), reason="CARTO_TOKEN not set")

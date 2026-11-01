@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pcap_note_adapter import PcapNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PCAP_TOKEN"),
+    reason="PCAP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PCAP_TOKEN"), reason="PCAP_TOKEN not set")

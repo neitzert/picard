@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wellsite_note_adapter import WellsiteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WELLSITE_TOKEN"),
+    reason="WELLSITE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WELLSITE_TOKEN"), reason="WELLSITE_TOKEN not set")

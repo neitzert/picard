@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.on24_note_adapter import On24NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ON24_TOKEN"),
+    reason="ON24_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ON24_TOKEN"), reason="ON24_TOKEN not set")
 

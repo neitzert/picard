@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_sentinel_note_adapter import AzureSentinelNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_SENTINEL_TOKEN"),
+    reason="AZURE_SENTINEL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_SENTINEL_TOKEN"), reason="AZURE_SENTINEL_TOKEN not set")
 

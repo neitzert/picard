@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fossil_scm_note_adapter import FossilScmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FOSSIL_SCM_TOKEN"),
+    reason="FOSSIL_SCM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FOSSIL_SCM_TOKEN"), reason="FOSSIL_SCM_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.hive_table_comment_adapter import HiveTableCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIVE_HOST"),
+    reason="HIVE_HOST not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

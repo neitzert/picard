@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pcapng_note_adapter import PcapngNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PCAPNG_TOKEN"),
+    reason="PCAPNG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PCAPNG_TOKEN"), reason="PCAPNG_TOKEN not set")
 

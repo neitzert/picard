@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.notion_note_adapter import NotionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NOTION_TOKEN"),
+    reason="NOTION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NOTION_TOKEN"), reason="NOTION_TOKEN not set")

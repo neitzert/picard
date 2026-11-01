@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aspire_note_adapter import AspireNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SPI_BUS_NUMBER"),
+    reason="SPI_BUS_NUMBER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ASPIRE_TOKEN"), reason="ASPIRE_TOKEN not set")

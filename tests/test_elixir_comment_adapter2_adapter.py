@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.elixir_comment_adapter2_adapter import ElixirCommentAdapter2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELIXIR_COMMENT_ADAPTER2_API_TOKEN"),
+    reason="ELIXIR_COMMENT_ADAPTER2_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

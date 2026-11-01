@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.parallels_note_adapter import ParallelsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PARALLELS_TOKEN"),
+    reason="PARALLELS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PARALLELS_TOKEN"), reason="PARALLELS_TOKEN not set")
 

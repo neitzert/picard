@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sldprt_note_adapter import SldprtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SLDPRT_TOKEN"),
+    reason="SLDPRT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SLDPRT_TOKEN"), reason="SLDPRT_TOKEN not set")

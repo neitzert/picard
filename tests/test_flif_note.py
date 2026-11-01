@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flif_note_adapter import FlifNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLIF_TOKEN"),
+    reason="FLIF_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FLIF_TOKEN"), reason="FLIF_TOKEN not set")

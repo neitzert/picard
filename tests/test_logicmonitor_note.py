@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.logicmonitor_note_adapter import LogicmonitorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LOGICMONITOR_TOKEN"), reason="LOGICMONITOR_TOKEN not set")

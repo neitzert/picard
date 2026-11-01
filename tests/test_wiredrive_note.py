@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wiredrive_note_adapter import WiredriveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WIREDRIVE_TOKEN"),
+    reason="WIREDRIVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WIREDRIVE_TOKEN"), reason="WIREDRIVE_TOKEN not set")
 

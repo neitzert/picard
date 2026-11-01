@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pushbullet_note_adapter import PushbulletNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PUSHBULLET_TOKEN"),
+    reason="PUSHBULLET_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PUSHBULLET_TOKEN"), reason="PUSHBULLET_TOKEN not set")

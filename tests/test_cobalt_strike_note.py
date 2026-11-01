@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cobalt_strike_note_adapter import CobaltStrikeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COBALT_STRIKE_TOKEN"),
+    reason="COBALT_STRIKE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("COBALT_STRIKE_TOKEN"), reason="COBALT_STRIKE_TOKEN not set")
 

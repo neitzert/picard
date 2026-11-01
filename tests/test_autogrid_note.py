@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.autogrid_note_adapter import AutogridNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AUTOGRID_TOKEN"),
+    reason="AUTOGRID_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AUTOGRID_TOKEN"), reason="AUTOGRID_TOKEN not set")

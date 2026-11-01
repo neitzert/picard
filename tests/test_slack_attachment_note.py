@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.slack_attachment_note_adapter import SlackAttachmentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SLACK_ATTACHMENT_TOKEN"),
+    reason="SLACK_ATTACHMENT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SLACK_ATTACHMENT_TOKEN"), reason="SLACK_ATTACHMENT_TOKEN not set")

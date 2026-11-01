@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tecsys_wms_note_adapter import TecsysWmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TECSYS_WMS_TOKEN"),
+    reason="TECSYS_WMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TECSYS_WMS_TOKEN"), reason="TECSYS_WMS_TOKEN not set")

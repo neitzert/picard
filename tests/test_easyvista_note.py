@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.easyvista_note_adapter import EasyvistaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EASYVISTA_TOKEN"),
+    reason="EASYVISTA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EASYVISTA_TOKEN"), reason="EASYVISTA_TOKEN not set")

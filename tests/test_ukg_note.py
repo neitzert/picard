@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ukg_note_adapter import UkgNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("UKG_TOKEN"),
+    reason="UKG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("UKG_TOKEN"), reason="UKG_TOKEN not set")

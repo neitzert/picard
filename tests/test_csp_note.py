@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.csp_note_adapter import CspNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CSP_TOKEN"),
+    reason="CSP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CSP_TOKEN"), reason="CSP_TOKEN not set")

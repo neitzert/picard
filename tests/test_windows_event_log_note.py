@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.windows_event_log_note_adapter import WindowsEventLogNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WINDOWS_EVENT_LOG_TOKEN"),
+    reason="WINDOWS_EVENT_LOG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WINDOWS_EVENT_LOG_TOKEN"), reason="WINDOWS_EVENT_LOG_TOKEN not set")
 

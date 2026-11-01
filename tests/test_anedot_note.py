@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.anedot_note_adapter import AnedotNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANEDOT_TOKEN"),
+    reason="ANEDOT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ANEDOT_TOKEN"), reason="ANEDOT_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.covetrus_note_adapter import CovetrusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COVETRUS_TOKEN"),
+    reason="COVETRUS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COVETRUS_TOKEN"), reason="COVETRUS_TOKEN not set")

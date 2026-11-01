@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.oracle_primavera_note_adapter import OraclePrimaveraNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ORACLE_PRIMAVERA_TOKEN"),
+    reason="ORACLE_PRIMAVERA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ORACLE_PRIMAVERA_TOKEN"), reason="ORACLE_PRIMAVERA_TOKEN not set")

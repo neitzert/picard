@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.x509_policy_note_adapter import X509PolicyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("X509_POLICY_TOKEN"),
+    reason="X509_POLICY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("X509_POLICY_TOKEN"), reason="X509_POLICY_TOKEN not set")

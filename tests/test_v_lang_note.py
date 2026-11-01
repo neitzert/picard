@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.v_lang_note_adapter import VLangNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("V_LANG_TOKEN"),
+    reason="V_LANG_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("V_LANG_TOKEN"), reason="V_LANG_TOKEN not set")
 

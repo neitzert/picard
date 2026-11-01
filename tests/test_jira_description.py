@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.jira_description_adapter import JiraDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JIRA_TOKEN"),
+    reason="JIRA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("JIRA_TOKEN"), reason="JIRA_TOKEN not set")

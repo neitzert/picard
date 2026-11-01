@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.chef_knife_comment_adapter_adapter import ChefKnifeCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHEF_KNIFE_COMMENT_ADAPTER_API_TOKEN"),
+    reason="CHEF_KNIFE_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

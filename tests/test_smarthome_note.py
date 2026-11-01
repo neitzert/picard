@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.smarthome_note_adapter import SmarthomeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SMARTHOME_TOKEN"),
+    reason="SMARTHOME_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SMARTHOME_TOKEN"), reason="SMARTHOME_TOKEN not set")

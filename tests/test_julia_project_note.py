@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.julia_project_note_adapter import JuliaProjectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("JULIA_PROJECT_TOKEN"),
+    reason="JULIA_PROJECT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("JULIA_PROJECT_TOKEN"), reason="JULIA_PROJECT_TOKEN not set")
 

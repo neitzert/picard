@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.bestow_note_adapter import BestowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BESTOW_TOKEN"),
+    reason="BESTOW_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BESTOW_TOKEN"), reason="BESTOW_TOKEN not set")
 

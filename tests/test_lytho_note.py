@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lytho_note_adapter import LythoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LYTHO_TOKEN"),
+    reason="LYTHO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LYTHO_TOKEN"), reason="LYTHO_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.knative_note_adapter import KnativeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KNATIVE_TOKEN"),
+    reason="KNATIVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("KNATIVE_TOKEN"), reason="KNATIVE_TOKEN not set")
 

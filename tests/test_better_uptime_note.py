@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.better_uptime_note_adapter import BetterUptimeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BETTER_UPTIME_TOKEN"),
+    reason="BETTER_UPTIME_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BETTER_UPTIME_TOKEN"), reason="BETTER_UPTIME_TOKEN not set")
 

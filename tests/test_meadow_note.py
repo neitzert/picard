@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.meadow_note_adapter import MeadowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MEADOW_TOKEN"),
+    reason="MEADOW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MEADOW_TOKEN"), reason="MEADOW_TOKEN not set")

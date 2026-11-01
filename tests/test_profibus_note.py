@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.profibus_note_adapter import ProfibusNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROFIBUS_INTERFACE"),
+    reason="PROFIBUS_INTERFACE not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROFIBUS_TOKEN"), reason="PROFIBUS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dhl_note_adapter import DhlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DHL_TOKEN"),
+    reason="DHL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("DHL_TOKEN"), reason="DHL_TOKEN not set")
 

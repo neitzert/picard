@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iconosquare_note_adapter import IconosquareNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ICONOSQUARE_TOKEN"),
+    reason="ICONOSQUARE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ICONOSQUARE_TOKEN"), reason="ICONOSQUARE_TOKEN not set")

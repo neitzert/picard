@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pinpoint_ats_note_adapter import PinpointAtsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PINPOINT_ATS_TOKEN"),
+    reason="PINPOINT_ATS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PINPOINT_ATS_TOKEN"), reason="PINPOINT_ATS_TOKEN not set")
 

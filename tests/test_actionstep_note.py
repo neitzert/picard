@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.actionstep_note_adapter import ActionstepNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ACTIONSTEP_TOKEN"),
+    reason="ACTIONSTEP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ACTIONSTEP_TOKEN"), reason="ACTIONSTEP_TOKEN not set")

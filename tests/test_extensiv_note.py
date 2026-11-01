@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.extensiv_note_adapter import ExtensivNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXTENSIV_TOKEN"),
+    reason="EXTENSIV_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXTENSIV_TOKEN"), reason="EXTENSIV_TOKEN not set")

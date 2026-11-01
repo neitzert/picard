@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pacman_description_adapter import PacmanDescriptionAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PACMAN_TOKEN"),
+    reason="PACMAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PACMAN_TOKEN"), reason="PACMAN_TOKEN not set")

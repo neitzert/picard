@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.au_annotation_adapter import AuAnnotationAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AU_ANNOTATION_TOKEN"),
+    reason="AU_ANNOTATION_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AU_ANNOTATION_TOKEN"), reason="AU_ANNOTATION_TOKEN not set")

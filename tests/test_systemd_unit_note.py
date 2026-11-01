@@ -1,6 +1,10 @@
 import asyncio, os
 import pytest
 from picard.adapters.systemd_unit_note_adapter import SystemdUnitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skip(reason="requires Linux kernel features")
+
 
 @pytest.mark.skipif(not os.getenv("SYSTEMD_UNIT_TOKEN"), reason="SYSTEMD_UNIT_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aes67_note_adapter import Aes67NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AES67_TOKEN"),
+    reason="AES67_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AES67_TOKEN"), reason="AES67_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.flutterwave_note_adapter import FlutterwaveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FLUTTERWAVE_TOKEN"),
+    reason="FLUTTERWAVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FLUTTERWAVE_TOKEN"), reason="FLUTTERWAVE_TOKEN not set")
 

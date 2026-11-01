@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.clio_grow_note_adapter import ClioGrowNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLIO_GROW_TOKEN"),
+    reason="CLIO_GROW_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLIO_GROW_TOKEN"), reason="CLIO_GROW_TOKEN not set")

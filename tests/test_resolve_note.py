@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.resolve_note_adapter import ResolveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RESOLVE_TOKEN"),
+    reason="RESOLVE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RESOLVE_TOKEN"), reason="RESOLVE_TOKEN not set")
 

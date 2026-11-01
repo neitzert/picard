@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fcp7_note_adapter import Fcp7NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FCP7_TOKEN"),
+    reason="FCP7_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FCP7_TOKEN"), reason="FCP7_TOKEN not set")

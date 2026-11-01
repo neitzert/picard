@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dvc_note_adapter import DvcNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DVC_TOKEN"),
+    reason="DVC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DVC_TOKEN"), reason="DVC_TOKEN not set")

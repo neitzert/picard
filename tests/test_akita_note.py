@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.akita_note_adapter import AkitaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AKITA_TOKEN"),
+    reason="AKITA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AKITA_TOKEN"), reason="AKITA_TOKEN not set")
 

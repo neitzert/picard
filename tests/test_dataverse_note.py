@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dataverse_note_adapter import DataverseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DATAVERSE_TOKEN"),
+    reason="DATAVERSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DATAVERSE_TOKEN"), reason="DATAVERSE_TOKEN not set")

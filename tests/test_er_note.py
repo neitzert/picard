@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.er_note_adapter import ErNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ER_TOKEN"),
+    reason="ER_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ER_TOKEN"), reason="ER_TOKEN not set")

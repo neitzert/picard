@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.csr_note_adapter import CsrNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CSR_TOKEN"),
+    reason="CSR_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CSR_TOKEN"), reason="CSR_TOKEN not set")

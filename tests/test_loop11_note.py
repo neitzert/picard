@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.loop11_note_adapter import Loop11NoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LOOP11_TOKEN"),
+    reason="LOOP11_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("LOOP11_TOKEN"), reason="LOOP11_TOKEN not set")
 

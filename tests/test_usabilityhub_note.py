@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.usabilityhub_note_adapter import UsabilityhubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USABILITYHUB_TOKEN"),
+    reason="USABILITYHUB_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("USABILITYHUB_TOKEN"), reason="USABILITYHUB_TOKEN not set")
 

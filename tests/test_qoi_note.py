@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.qoi_note_adapter import QoiNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("QOI_TOKEN"),
+    reason="QOI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("QOI_TOKEN"), reason="QOI_TOKEN not set")

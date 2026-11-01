@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.exari_note_adapter import ExariNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EXARI_TOKEN"),
+    reason="EXARI_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EXARI_TOKEN"), reason="EXARI_TOKEN not set")

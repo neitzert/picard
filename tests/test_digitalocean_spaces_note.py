@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.digitalocean_spaces_note_adapter import DigitaloceanSpacesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DIGITALOCEAN_SPACES_TOKEN"),
+    reason="DIGITALOCEAN_SPACES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DIGITALOCEAN_SPACES_TOKEN"), reason="DIGITALOCEAN_SPACES_TOKEN not set")

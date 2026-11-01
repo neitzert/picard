@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.samanage_note_adapter import SamanageNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAMANAGE_TOKEN"),
+    reason="SAMANAGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAMANAGE_TOKEN"), reason="SAMANAGE_TOKEN not set")

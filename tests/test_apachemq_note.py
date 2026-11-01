@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apachemq_note_adapter import ApachemqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APACHEMQ_TOKEN"),
+    reason="APACHEMQ_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APACHEMQ_TOKEN"), reason="APACHEMQ_TOKEN not set")
 

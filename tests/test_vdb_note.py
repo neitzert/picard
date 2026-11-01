@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vdb_note_adapter import VdbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VDB_TOKEN"),
+    reason="VDB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VDB_TOKEN"), reason="VDB_TOKEN not set")

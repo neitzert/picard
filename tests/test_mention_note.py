@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.mention_note_adapter import MentionNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MENTION_TOKEN"),
+    reason="MENTION_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MENTION_TOKEN"), reason="MENTION_TOKEN not set")
 

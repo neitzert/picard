@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.elanco_note_adapter import ElancoNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ELANCO_TOKEN"),
+    reason="ELANCO_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ELANCO_TOKEN"), reason="ELANCO_TOKEN not set")
 

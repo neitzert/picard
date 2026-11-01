@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.mongodb_document_comment_adapter import MongodbDocumentCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MONGODB_URI"),
+    reason="MONGODB_URI not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

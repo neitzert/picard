@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wav_bext_note_adapter import WavBextNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAV_BEXT_NOTE_API_TOKEN"),
+    reason="WAV_BEXT_NOTE_API_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WAV_BEXT_NOTE_API_TOKEN"), reason="WAV_BEXT_NOTE_API_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.iges_note_adapter import IgesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("IGES_TOKEN"),
+    reason="IGES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("IGES_TOKEN"), reason="IGES_TOKEN not set")

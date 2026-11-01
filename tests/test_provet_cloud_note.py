@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.provet_cloud_note_adapter import ProvetCloudNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROVET_CLOUD_TOKEN"),
+    reason="PROVET_CLOUD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROVET_CLOUD_TOKEN"), reason="PROVET_CLOUD_TOKEN not set")

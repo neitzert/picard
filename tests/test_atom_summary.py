@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.atom_summary_adapter import AtomSummaryAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ATOM_SUMMARY_TOKEN"),
+    reason="ATOM_SUMMARY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ATOM_SUMMARY_TOKEN"), reason="ATOM_SUMMARY_TOKEN not set")

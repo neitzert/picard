@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sumologic_note_adapter import SumologicNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SUMOLOGIC_TOKEN"),
+    reason="SUMOLOGIC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SUMOLOGIC_TOKEN"), reason="SUMOLOGIC_TOKEN not set")

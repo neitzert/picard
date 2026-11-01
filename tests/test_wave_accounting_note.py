@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.wave_accounting_note_adapter import WaveAccountingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WAVE_ACCOUNTING_TOKEN"),
+    reason="WAVE_ACCOUNTING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("WAVE_ACCOUNTING_TOKEN"), reason="WAVE_ACCOUNTING_TOKEN not set")

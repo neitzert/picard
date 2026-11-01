@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dnxhd_note_adapter import DnxhdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNXHD_TOKEN"),
+    reason="DNXHD_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DNXHD_TOKEN"), reason="DNXHD_TOKEN not set")

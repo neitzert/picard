@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.pledgemine_note_adapter import PledgemineNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PLEDGEMINE_TOKEN"),
+    reason="PLEDGEMINE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PLEDGEMINE_TOKEN"), reason="PLEDGEMINE_TOKEN not set")

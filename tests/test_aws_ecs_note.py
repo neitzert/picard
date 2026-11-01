@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aws_ecs_note_adapter import AwsEcsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AWS_ECS_TOKEN"),
+    reason="AWS_ECS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AWS_ECS_TOKEN"), reason="AWS_ECS_TOKEN not set")
 

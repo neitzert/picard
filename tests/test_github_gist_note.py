@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.github_gist_note_adapter import GithubGistNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITHUB_GIST_TOKEN"),
+    reason="GITHUB_GIST_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("GITHUB_GIST_TOKEN"), reason="GITHUB_GIST_TOKEN not set")

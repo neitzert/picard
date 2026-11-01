@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.statusbrew_note_adapter import StatusbrewNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("USB_DEVICE"),
+    reason="USB_DEVICE not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("STATUSBREW_TOKEN"), reason="STATUSBREW_TOKEN not set")

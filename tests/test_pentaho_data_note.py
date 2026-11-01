@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.pentaho_data_note_adapter import PentahoDataNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PENTAHO_DATA_TOKEN"),
+    reason="PENTAHO_DATA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PENTAHO_DATA_TOKEN"), reason="PENTAHO_DATA_TOKEN not set")

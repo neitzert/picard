@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.automate_note_adapter import AutomateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AUTOMATE_TOKEN"),
+    reason="AUTOMATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AUTOMATE_TOKEN"), reason="AUTOMATE_TOKEN not set")

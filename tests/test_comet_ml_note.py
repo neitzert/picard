@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.comet_ml_note_adapter import CometMlNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COMET_ML_TOKEN"),
+    reason="COMET_ML_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("COMET_ML_TOKEN"), reason="COMET_ML_TOKEN not set")

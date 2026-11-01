@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.deta_note_adapter import DetaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DETA_TOKEN"),
+    reason="DETA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DETA_TOKEN"), reason="DETA_TOKEN not set")

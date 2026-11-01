@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dns_caa_note_adapter import DnsCaaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DNS_NAMESERVER"),
+    reason="DNS_NAMESERVER not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DNS_CAA_TOKEN"), reason="DNS_CAA_TOKEN not set")

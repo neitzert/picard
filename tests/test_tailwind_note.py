@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.tailwind_note_adapter import TailwindNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TAILWIND_TOKEN"),
+    reason="TAILWIND_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("TAILWIND_TOKEN"), reason="TAILWIND_TOKEN not set")

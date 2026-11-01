@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.dem_note_adapter import DemNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DEM_TOKEN"),
+    reason="DEM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DEM_TOKEN"), reason="DEM_TOKEN not set")

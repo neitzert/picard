@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.gbt_note_adapter import GbtNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GBT_TOKEN"),
+    reason="GBT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("GBT_TOKEN"), reason="GBT_TOKEN not set")
 

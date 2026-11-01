@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.antech_note_adapter import AntechNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANTECH_TOKEN"),
+    reason="ANTECH_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ANTECH_TOKEN"), reason="ANTECH_TOKEN not set")
 

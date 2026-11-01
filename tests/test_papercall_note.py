@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.papercall_note_adapter import PapercallNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAPERCALL_TOKEN"),
+    reason="PAPERCALL_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("PAPERCALL_TOKEN"), reason="PAPERCALL_TOKEN not set")
 

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.chef_recipe_comment_adapter import ChefRecipeCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CHEF_RECIPE_COMMENT_API_TOKEN"),
+    reason="CHEF_RECIPE_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

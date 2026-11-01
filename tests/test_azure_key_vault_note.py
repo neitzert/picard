@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_key_vault_note_adapter import AzureKeyVaultNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VAULT_ADDR"),
+    reason="VAULT_ADDR not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("AZURE_KEY_VAULT_TOKEN"), reason="AZURE_KEY_VAULT_TOKEN not set")
 

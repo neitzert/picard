@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.biobankit_note_adapter import BiobankitNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BIOBANKIT_TOKEN"),
+    reason="BIOBANKIT_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BIOBANKIT_TOKEN"), reason="BIOBANKIT_TOKEN not set")
 

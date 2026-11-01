@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.salesforce_npsp_note_adapter import SalesforceNpspNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SALESFORCE_NPSP_TOKEN"),
+    reason="SALESFORCE_NPSP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SALESFORCE_NPSP_TOKEN"), reason="SALESFORCE_NPSP_TOKEN not set")

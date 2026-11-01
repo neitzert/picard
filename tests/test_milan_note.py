@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.milan_note_adapter import MilanNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MILAN_TOKEN"),
+    reason="MILAN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MILAN_TOKEN"), reason="MILAN_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ftrack_note_adapter import FtrackNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FTRACK_TOKEN"),
+    reason="FTRACK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("FTRACK_TOKEN"), reason="FTRACK_TOKEN not set")
 

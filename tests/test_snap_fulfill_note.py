@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.snap_fulfill_note_adapter import SnapFulfillNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SNAP_FULFILL_TOKEN"),
+    reason="SNAP_FULFILL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SNAP_FULFILL_TOKEN"), reason="SNAP_FULFILL_TOKEN not set")

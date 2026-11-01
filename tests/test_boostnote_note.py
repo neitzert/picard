@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.boostnote_note_adapter import BoostnoteNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BOOSTNOTE_TOKEN"),
+    reason="BOOSTNOTE_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("BOOSTNOTE_TOKEN"), reason="BOOSTNOTE_TOKEN not set")
 

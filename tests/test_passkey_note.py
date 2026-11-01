@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.passkey_note_adapter import PasskeyNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PASSKEY_TOKEN"),
+    reason="PASSKEY_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PASSKEY_TOKEN"), reason="PASSKEY_TOKEN not set")

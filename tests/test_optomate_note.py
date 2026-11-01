@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.optomate_note_adapter import OptomateNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPTOMATE_TOKEN"),
+    reason="OPTOMATE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("OPTOMATE_TOKEN"), reason="OPTOMATE_TOKEN not set")

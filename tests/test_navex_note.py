@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.navex_note_adapter import NavexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NAVEX_TOKEN"),
+    reason="NAVEX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NAVEX_TOKEN"), reason="NAVEX_TOKEN not set")

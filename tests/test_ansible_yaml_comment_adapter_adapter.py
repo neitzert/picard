@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.ansible_yaml_comment_adapter_adapter import AnsibleYamlCommentAdapterAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANSIBLE_YAML_COMMENT_ADAPTER_API_TOKEN"),
+    reason="ANSIBLE_YAML_COMMENT_ADAPTER_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.hirebridge_note_adapter import HirebridgeNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIREBRIDGE_TOKEN"),
+    reason="HIREBRIDGE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HIREBRIDGE_TOKEN"), reason="HIREBRIDGE_TOKEN not set")

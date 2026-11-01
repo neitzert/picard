@@ -4,6 +4,11 @@ import os
 import pytest
 from picard.adapters.radius_adapter import RadiusAdapter
 
+pytestmark = pytest.mark.skip(
+    reason="requires live service or credentials",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

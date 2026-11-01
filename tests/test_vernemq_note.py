@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vernemq_note_adapter import VernemqNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VERNEMQ_TOKEN"),
+    reason="VERNEMQ_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("VERNEMQ_TOKEN"), reason="VERNEMQ_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.fieldroutes_note_adapter import FieldroutesNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("FIELDROUTES_TOKEN"),
+    reason="FIELDROUTES_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("FIELDROUTES_TOKEN"), reason="FIELDROUTES_TOKEN not set")

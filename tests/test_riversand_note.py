@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.riversand_note_adapter import RiversandNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("RIVERSAND_TOKEN"),
+    reason="RIVERSAND_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("RIVERSAND_TOKEN"), reason="RIVERSAND_TOKEN not set")
 

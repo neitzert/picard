@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.conservice_note_adapter import ConserviceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CONSERVICE_TOKEN"),
+    reason="CONSERVICE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CONSERVICE_TOKEN"), reason="CONSERVICE_TOKEN not set")

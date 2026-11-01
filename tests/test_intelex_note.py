@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.intelex_note_adapter import IntelexNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("INTELEX_TOKEN"),
+    reason="INTELEX_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("INTELEX_TOKEN"), reason="INTELEX_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.therabill_note_adapter import TherabillNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("THERABILL_TOKEN"),
+    reason="THERABILL_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("THERABILL_TOKEN"), reason="THERABILL_TOKEN not set")

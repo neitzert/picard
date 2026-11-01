@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.koerber_wms_note_adapter import KoerberWmsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("KOERBER_WMS_TOKEN"),
+    reason="KOERBER_WMS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("KOERBER_WMS_TOKEN"), reason="KOERBER_WMS_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.aptean_erp_note_adapter import ApteanErpNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APTEAN_ERP_TOKEN"),
+    reason="APTEAN_ERP_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("APTEAN_ERP_TOKEN"), reason="APTEAN_ERP_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.munin_note_adapter import MuninNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MUNIN_TOKEN"),
+    reason="MUNIN_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("MUNIN_TOKEN"), reason="MUNIN_TOKEN not set")

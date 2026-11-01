@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.zeek_note_adapter import ZeekNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ZEEK_TOKEN"),
+    reason="ZEEK_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ZEEK_TOKEN"), reason="ZEEK_TOKEN not set")
 

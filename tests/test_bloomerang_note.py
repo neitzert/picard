@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.bloomerang_note_adapter import BloomerangNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("BLOOMERANG_TOKEN"),
+    reason="BLOOMERANG_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("BLOOMERANG_TOKEN"), reason="BLOOMERANG_TOKEN not set")

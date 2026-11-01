@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.craft_docs_note_adapter import CraftDocsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRAFT_DOCS_TOKEN"),
+    reason="CRAFT_DOCS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRAFT_DOCS_TOKEN"), reason="CRAFT_DOCS_TOKEN not set")

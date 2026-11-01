@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.linode_object_note_adapter import LinodeObjectNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LINODE_OBJ_ACCESS_KEY"),
+    reason="LINODE_OBJ_ACCESS_KEY not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LINODE_OBJECT_TOKEN"), reason="LINODE_OBJECT_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cryengine_cryxml_adapter import CryengineCryxmlAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CRYENGINE_CRYXML_TOKEN"),
+    reason="CRYENGINE_CRYXML_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CRYENGINE_CRYXML_TOKEN"), reason="CRYENGINE_CRYXML_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.sat_note_adapter import SatNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SAT_TOKEN"),
+    reason="SAT_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SAT_TOKEN"), reason="SAT_TOKEN not set")

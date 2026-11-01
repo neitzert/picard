@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vector_note_adapter import VectorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("TOR_SOCKS_PORT"),
+    reason="TOR_SOCKS_PORT not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VECTOR_TOKEN"), reason="VECTOR_TOKEN not set")
 

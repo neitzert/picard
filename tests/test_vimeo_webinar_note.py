@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.vimeo_webinar_note_adapter import VimeoWebinarNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("VIMEO_WEBINAR_TOKEN"),
+    reason="VIMEO_WEBINAR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("VIMEO_WEBINAR_TOKEN"), reason="VIMEO_WEBINAR_TOKEN not set")
 

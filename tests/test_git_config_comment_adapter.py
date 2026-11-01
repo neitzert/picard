@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.git_config_comment_adapter import GitConfigCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GIT_CONFIG_COMMENT_API_TOKEN"),
+    reason="GIT_CONFIG_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.corecon_note_adapter import CoreconNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CORECON_TOKEN"),
+    reason="CORECON_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CORECON_TOKEN"), reason="CORECON_TOKEN not set")
 

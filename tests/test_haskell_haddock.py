@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.haskell_haddock_adapter import HaskellHaddockAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HASKELL_HADDOCK_TOKEN"),
+    reason="HASKELL_HADDOCK_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("HASKELL_HADDOCK_TOKEN"), reason="HASKELL_HADDOCK_TOKEN not set")

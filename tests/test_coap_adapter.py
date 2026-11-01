@@ -2,6 +2,12 @@
 from __future__ import annotations
 import os
 import pytest
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("COAP_HOST"),
+    reason="COAP_HOST not set",
+)
+
 from picard.adapters.coap import CoapAdapter
 
 

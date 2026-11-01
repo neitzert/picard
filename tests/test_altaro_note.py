@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.altaro_note_adapter import AltaroNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ALTARO_TOKEN"),
+    reason="ALTARO_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("ALTARO_TOKEN"), reason="ALTARO_TOKEN not set")

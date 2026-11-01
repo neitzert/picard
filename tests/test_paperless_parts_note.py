@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.paperless_parts_note_adapter import PaperlessPartsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PAPERLESS_PARTS_TOKEN"),
+    reason="PAPERLESS_PARTS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PAPERLESS_PARTS_TOKEN"), reason="PAPERLESS_PARTS_TOKEN not set")

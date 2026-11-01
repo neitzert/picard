@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.ansarada_note_adapter import AnsaradaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ANSARADA_TOKEN"),
+    reason="ANSARADA_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("ANSARADA_TOKEN"), reason="ANSARADA_TOKEN not set")
 

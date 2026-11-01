@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.merck_vet_note_adapter import MerckVetNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("MERCK_VET_TOKEN"),
+    reason="MERCK_VET_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("MERCK_VET_TOKEN"), reason="MERCK_VET_TOKEN not set")
 

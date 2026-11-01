@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.skywalking_note_adapter import SkywalkingNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SKYWALKING_TOKEN"),
+    reason="SKYWALKING_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SKYWALKING_TOKEN"), reason="SKYWALKING_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.azure_iot_hub_note_adapter import AzureIotHubNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("AZURE_IOT_HUB_TOKEN"),
+    reason="AZURE_IOT_HUB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("AZURE_IOT_HUB_TOKEN"), reason="AZURE_IOT_HUB_TOKEN not set")

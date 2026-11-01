@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.apparmor_note_adapter import ApparmorNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("APPARMOR_TOKEN"),
+    reason="APPARMOR_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("APPARMOR_TOKEN"), reason="APPARMOR_TOKEN not set")
 

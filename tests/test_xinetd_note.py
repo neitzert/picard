@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.xinetd_note_adapter import XinetdNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("XINETD_TOKEN"),
+    reason="XINETD_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("XINETD_TOKEN"), reason="XINETD_TOKEN not set")
 

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.epic_insurance_note_adapter import EpicInsuranceNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EPIC_INSURANCE_TOKEN"),
+    reason="EPIC_INSURANCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EPIC_INSURANCE_TOKEN"), reason="EPIC_INSURANCE_TOKEN not set")

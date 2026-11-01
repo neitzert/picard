@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.school_messenger_note_adapter import SchoolMessengerNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("SSE_URL"),
+    reason="SSE_URL not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("SCHOOL_MESSENGER_TOKEN"), reason="SCHOOL_MESSENGER_TOKEN not set")

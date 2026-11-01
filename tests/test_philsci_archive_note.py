@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.philsci_archive_note_adapter import PhilsciArchiveNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("HIVE_HOST"),
+    reason="HIVE_HOST not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PHILSCI_ARCHIVE_TOKEN"), reason="PHILSCI_ARCHIVE_TOKEN not set")

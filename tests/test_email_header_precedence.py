@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.email_header_precedence_adapter import EmailHeaderPrecedenceAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("EMAIL_HEADER_PRECEDENCE_TOKEN"),
+    reason="EMAIL_HEADER_PRECEDENCE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("EMAIL_HEADER_PRECEDENCE_TOKEN"), reason="EMAIL_HEADER_PRECEDENCE_TOKEN not set")

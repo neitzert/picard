@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.lastpass_note_adapter import LastpassNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("LASTPASS_TOKEN"),
+    reason="LASTPASS_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("LASTPASS_TOKEN"), reason="LASTPASS_TOKEN not set")

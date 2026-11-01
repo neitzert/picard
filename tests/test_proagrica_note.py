@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.proagrica_note_adapter import ProagricaNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("PROAGRICA_TOKEN"),
+    reason="PROAGRICA_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("PROAGRICA_TOKEN"), reason="PROAGRICA_TOKEN not set")

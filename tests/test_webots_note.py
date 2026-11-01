@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.webots_note_adapter import WebotsNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("WEBOTS_TOKEN"),
+    reason="WEBOTS_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("WEBOTS_TOKEN"), reason="WEBOTS_TOKEN not set")
 

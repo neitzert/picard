@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest, pytest
 from picard.adapters.dynamics_crm_note_adapter import DynamicsCrmNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("DYNAMICS_CRM_TOKEN"),
+    reason="DYNAMICS_CRM_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("DYNAMICS_CRM_TOKEN"), reason="DYNAMICS_CRM_TOKEN not set")

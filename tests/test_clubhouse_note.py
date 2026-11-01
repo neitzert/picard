@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.clubhouse_note_adapter import ClubhouseNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CLUBHOUSE_TOKEN"),
+    reason="CLUBHOUSE_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("CLUBHOUSE_TOKEN"), reason="CLUBHOUSE_TOKEN not set")

@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.cuda_comment_note_adapter import CudaCommentNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("CUDA_COMMENT_NOTE_API_TOKEN"),
+    reason="CUDA_COMMENT_NOTE_API_TOKEN not set",
+)
+
 
 @pytest.mark.skipif(not os.getenv("CUDA_COMMENT_NOTE_API_TOKEN"), reason="CUDA_COMMENT_NOTE_API_TOKEN not set")
 

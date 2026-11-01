@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.d_ddoc_adapter import DDdocAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("D_DDOC_TOKEN"),
+    reason="D_DDOC_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("D_DDOC_TOKEN"), reason="D_DDOC_TOKEN not set")

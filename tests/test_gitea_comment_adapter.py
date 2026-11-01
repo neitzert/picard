@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.gitea_comment_adapter import GiteaCommentAdapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("GITEA_COMMENT_API_TOKEN"),
+    reason="GITEA_COMMENT_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk

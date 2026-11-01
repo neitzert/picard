@@ -1,6 +1,13 @@
 import asyncio, os
 import pytest
 from picard.adapters.neon_db_note_adapter import NeonDbNoteAdapter
+import os
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("NEON_DB_TOKEN"),
+    reason="NEON_DB_TOKEN not set",
+)
+
 
 
 @pytest.mark.skipif(not os.getenv("NEON_DB_TOKEN"), reason="NEON_DB_TOKEN not set")

@@ -4,6 +4,12 @@ import os
 import pytest
 from picard.adapters.erlang_comment_adapter2_adapter import ErlangCommentAdapter2Adapter
 
+pytestmark = pytest.mark.skipif(
+    not os.getenv("ERLANG_COMMENT_ADAPTER2_API_TOKEN"),
+    reason="ERLANG_COMMENT_ADAPTER2_API_TOKEN not set",
+)
+
+
 
 def _enc(mid="m1"):
     from picard.chunker import Chunk
