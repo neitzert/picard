@@ -238,6 +238,54 @@ TOOLS = [
             "required": ["path"],
         },
     ),
+    Tool(
+        name="picard_wizard",
+        description=(
+            "Generate a new PICARD storage adapter from an API spec URL or docs page. "
+            "Accepts OpenAPI/Swagger JSON or YAML (no LLM needed), REST docs pages, or RFC URLs "
+            "(requires PICARD_LLM_KEY or a local endpoint via PICARD_LLM_URL). "
+            "Returns the generated Python source code and, unless dry_run=true, writes it to "
+            "picard/adapters/. Always review the output before committing."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "description": "API spec URL (OpenAPI JSON/YAML), REST docs page, or RFC URL",
+                },
+                "dry_run": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "If true, validate and return code without writing the file",
+                },
+                "filename": {
+                    "type": "string",
+                    "description": "Output filename override (default: derived from _NAME constant)",
+                },
+            },
+            "required": ["url"],
+        },
+    ),
+    Tool(
+        name="picard_adapter_docs_status",
+        description=(
+            "Return a summary of how many adapters are missing API docs metadata "
+            "(_API_DOCS_URL, _API_VERSION, _LAST_VERIFIED, _AUTH_TYPE). "
+            "Groups by provider family and returns the top families by count, "
+            "so you can prioritize verification waves with the update-adapter skill."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "top_n": {
+                    "type": "integer",
+                    "default": 20,
+                    "description": "Number of top families to return",
+                },
+            },
+        },
+    ),
 ]
 
 server = Server("picard-store")
@@ -394,6 +442,49 @@ async def call_tool(name: str, arguments: dict):
                 "verified_chunks": report.get("verified_chunks", 0),
                 "missing_chunks": report.get("missing_chunks", 0),
                 "corrupt_blocks": report.get("corrupt_blocks", 0),
+            }))]
+
+        elif name == "picard_wizard":
+            from picard.wizard import run_wizard
+            from pathlib import Path as _Path
+            url = arguments.get("url", "")
+            if not url:
+                return [TextContent(type="text", text="error: url is required")]
+            dry_run = bool(arguments.get("dry_run", False))
+            filename = arguments.get("filename") or None
+            out_path, problems, code = await run_wizard(
+                url, dry_run=dry_run, filename=filename
+            )
+            if problems:
+                return [TextContent(type="text", text=json.dumps({
+                    "status": "validation_failed",
+                    "problems": problems,
+                    "code": code,
+                }))]
+            result: dict = {"status": "ok", "code": code}
+            if out_path:
+                result["path"] = str(out_path)
+                result["filename"] = out_path.name
+            return [TextContent(type="text", text=json.dumps(result))]
+
+        elif name == "picard_adapter_docs_status":
+            import os as _os
+            from collections import defaultdict as _dd
+            top_n = int(arguments.get("top_n", 20))
+            adapters_dir = _Path(__file__).parent / "adapters"
+            needs_work: list[str] = []
+            families: dict = _dd(list)
+            for f in sorted(_os.listdir(adapters_dir)):
+                if not f.endswith(".py") or f.startswith("__") or f == "base.py":
+                    continue
+                src = open(adapters_dir / f, encoding="utf-8", errors="ignore").read()
+                if "_API_DOCS_URL" not in src:
+                    needs_work.append(f)
+                    families[f.split("_")[0]].append(f)
+            top = sorted(families.items(), key=lambda x: -len(x[1]))[:top_n]
+            return [TextContent(type="text", text=json.dumps({
+                "total_missing": len(needs_work),
+                "top_families": [{"family": k, "count": len(v), "example": v[0]} for k, v in top],
             }))]
 
         else:

@@ -237,24 +237,45 @@ No AI attribution. No "Co-Authored-By" lines.
 ## Using the CLI wizard (automated path)
 
 ```bash
-# OpenAPI spec (no API key needed)
+# OpenAPI spec -- no LLM needed, parses the spec directly
 picard wizard https://api.example.com/openapi.json
 
-# HTML docs or RFC (requires ANTHROPIC_API_KEY)
-ANTHROPIC_API_KEY=sk-... picard wizard https://docs.example.com/api-reference
+# HTML docs or RFC -- requires an LLM endpoint
+# Default: OpenAI (set PICARD_LLM_KEY or OPENAI_API_KEY)
+PICARD_LLM_KEY=sk-... picard wizard https://docs.example.com/api-reference
+
+# Ollama (local, no key required)
+PICARD_LLM_URL=http://localhost:11434/v1 PICARD_LLM_MODEL=llama3.2 picard wizard https://...
+
+# LM Studio (local, no key required)
+PICARD_LLM_URL=http://localhost:1234/v1 PICARD_LLM_MODEL=qwen2.5-coder-7b picard wizard https://...
+
+# Any OpenAI-compatible cloud (Groq, Together, Fireworks, etc.)
+PICARD_LLM_URL=https://api.groq.com/openai/v1 PICARD_LLM_KEY=gsk_... PICARD_LLM_MODEL=llama-3.1-70b-versatile picard wizard https://...
 
 # Dry run -- validate but do not write the file
 picard wizard https://... --dry-run
 
-# Specify output directory
-picard wizard https://... --output-dir picard/adapters/
+# Specify output directory or filename
+picard wizard https://... --output-dir picard/adapters/ --name my_adapter.py
 
 # Check what type of spec was detected
 picard wizard https://... --info
 ```
 
+### LLM environment variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PICARD_LLM_URL` | `https://api.openai.com/v1` | Base URL of any OpenAI-compatible endpoint |
+| `PICARD_LLM_KEY` | (falls back to `OPENAI_API_KEY`) | API key; leave unset for local/keyless endpoints |
+| `PICARD_LLM_MODEL` | `gpt-4o` | Model name passed to the endpoint |
+
+The wizard and MCP server (`picard_wizard` tool) both use these same variables.
+The web UI reads them via `/api/wizard/llm-config` and shows the current config in the Wizard panel.
+
 The wizard writes the adapter to `picard/adapters/`, validates it, and prints a summary.
-You still need to review the output and commit it.
+Review the output and commit it.
 
 ---
 

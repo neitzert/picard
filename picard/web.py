@@ -634,6 +634,79 @@ async def run_recover():
     return result
 
 
+# ── wizard ────────────────────────────────────────────────────────────────
+
+class WizardRequest(BaseModel):
+    url: str
+    dry_run: bool = False
+    filename: str = ""
+
+
+@app.post("/api/wizard")
+async def api_wizard(req: WizardRequest):
+    """Generate a PICARD adapter from an API spec URL or docs page."""
+    try:
+        from picard.wizard import run_wizard
+        from pathlib import Path as _Path
+        out_path, problems, code = await run_wizard(
+            req.url,
+            dry_run=req.dry_run,
+            filename=req.filename or None,
+        )
+    except RuntimeError as e:
+        raise HTTPException(422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(500, detail=str(e))
+    if problems:
+        raise HTTPException(422, detail={"problems": problems, "code": code})
+    result: dict = {"code": code}
+    if out_path:
+        result["path"] = str(out_path)
+        result["filename"] = out_path.name
+    return result
+
+
+@app.get("/api/adapters/docs-status")
+async def adapter_docs_status(top_n: int = 20):
+    """Return count and top families of adapters missing _API_DOCS_URL."""
+    import os as _os
+    from collections import defaultdict as _dd
+    from pathlib import Path as _Path
+    adapters_dir = _Path(__file__).parent / "adapters"
+    needs_work: list[str] = []
+    families: dict = _dd(list)
+    for f in sorted(_os.listdir(adapters_dir)):
+        if not f.endswith(".py") or f.startswith("__") or f == "base.py":
+            continue
+        try:
+            src = open(adapters_dir / f, encoding="utf-8", errors="ignore").read()
+        except Exception:
+            continue
+        if "_API_DOCS_URL" not in src:
+            needs_work.append(f)
+            families[f.split("_")[0]].append(f)
+    top = sorted(families.items(), key=lambda x: -len(x[1]))[:top_n]
+    return {
+        "total_missing": len(needs_work),
+        "top_families": [{"family": k, "count": len(v), "example": v[0]} for k, v in top],
+    }
+
+
+@app.get("/api/wizard/llm-config")
+async def wizard_llm_config():
+    """Return current LLM config (URL and model; key presence only, never the value)."""
+    from picard.wizard import llm_config, _DEFAULT_LLM_URL, _DEFAULT_LLM_MODEL
+    url, key, model = llm_config()
+    return {
+        "url": url,
+        "model": model,
+        "key_set": bool(key),
+        "is_local": not url.startswith("https://api.openai.com") and not url.startswith("https://api.anthropic.com"),
+        "default_url": _DEFAULT_LLM_URL,
+        "default_model": _DEFAULT_LLM_MODEL,
+    }
+
+
 # ── helpers ───────────────────────────────────────────────────────────────
 
 def _is_credential_param(name: str) -> bool:

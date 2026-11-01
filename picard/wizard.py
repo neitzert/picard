@@ -1,12 +1,20 @@
 """Adapter wizard -- generate a PICARD storage adapter from an API spec or docs URL.
 
 For OpenAPI/Swagger specs: parses the spec directly, no LLM required.
-For HTML docs pages and RFC documents: calls the Anthropic API (ANTHROPIC_API_KEY).
+For HTML docs pages and RFC documents: calls an OpenAI-compatible LLM API.
+
+LLM configuration (env vars):
+    PICARD_LLM_URL    Base URL of an OpenAI-compatible endpoint.
+                      Default: https://api.openai.com/v1
+                      Ollama:  http://localhost:11434/v1
+                      LM Studio: http://localhost:1234/v1
+    PICARD_LLM_KEY    API key (leave empty or unset for local/keyless endpoints).
+    PICARD_LLM_MODEL  Model name. Default: gpt-4o
 
 Usage via CLI:
     picard wizard https://api.example.com/openapi.json
     picard wizard https://docs.example.com/api-reference
-    picard wizard https://www.rfc-editor.org/rfc/rfc9110
+    PICARD_LLM_URL=http://localhost:11434/v1 PICARD_LLM_MODEL=llama3.2 picard wizard https://...
 """
 from __future__ import annotations
 
@@ -22,9 +30,22 @@ from typing import Any
 import httpx
 
 _ADAPTERS_DIR = Path(__file__).parent / "adapters"
-_ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
-_CLAUDE_MODEL = "claude-sonnet-4-6"
 _TODAY = date.today().isoformat()
+
+# --------------------------------------------------------------------------- #
+# LLM configuration -- OpenAI-compatible                                      #
+# --------------------------------------------------------------------------- #
+
+_DEFAULT_LLM_URL = "https://api.openai.com/v1"
+_DEFAULT_LLM_MODEL = "gpt-4o"
+
+
+def llm_config() -> tuple[str, str, str]:
+    """Return (base_url, api_key, model) from environment, with defaults."""
+    url = os.getenv("PICARD_LLM_URL", _DEFAULT_LLM_URL).rstrip("/")
+    key = os.getenv("PICARD_LLM_KEY", os.getenv("OPENAI_API_KEY", ""))
+    model = os.getenv("PICARD_LLM_MODEL", _DEFAULT_LLM_MODEL)
+    return url, key, model
 
 # --------------------------------------------------------------------------- #
 # System prompt used when calling Claude for non-OpenAPI specs                #
@@ -500,13 +521,17 @@ def generate_from_openapi(url: str, text: str) -> str:
 # Claude-assisted generation (HTML / RFC)                                     #
 # --------------------------------------------------------------------------- #
 
-async def generate_via_claude(url: str, text: str, spec_type: str) -> str:
-    """Call the Anthropic API to generate an adapter from HTML docs or RFC text."""
-    api_key = os.getenv("ANTHROPIC_API_KEY", "")
-    if not api_key:
+async def generate_via_llm(url: str, text: str, spec_type: str) -> str:
+    """Call an OpenAI-compatible LLM to generate an adapter from HTML docs or RFC text."""
+    llm_url, api_key, model = llm_config()
+
+    # Local/keyless endpoints (Ollama, LM Studio) work without a key
+    if not api_key and llm_url == _DEFAULT_LLM_URL:
         raise RuntimeError(
-            "ANTHROPIC_API_KEY not set. Export it to generate adapters from HTML docs or RFCs.\n"
-            "For OpenAPI/Swagger specs, no API key is required."
+            "No LLM API key configured. Set PICARD_LLM_KEY (or OPENAI_API_KEY) for cloud "
+            "endpoints, or set PICARD_LLM_URL to a local endpoint (e.g. Ollama at "
+            "http://localhost:11434/v1) which does not need a key.\n"
+            "For OpenAPI/Swagger specs, no LLM is required at all."
         )
 
     # Truncate to ~40k chars to stay within context budget
@@ -522,24 +547,26 @@ async def generate_via_claude(url: str, text: str, spec_type: str) -> str:
     )
 
     payload = {
-        "model": _CLAUDE_MODEL,
+        "model": model,
         "max_tokens": 4096,
-        "system": _SYSTEM_PROMPT,
-        "messages": [{"role": "user", "content": user_message}],
+        "messages": [
+            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "user", "content": user_message},
+        ],
     }
 
-    headers = {
-        "x-api-key": api_key,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json",
-    }
+    headers: dict[str, str] = {"content-type": "application/json"}
+    if api_key:
+        headers["authorization"] = f"Bearer {api_key}"
+
+    endpoint = f"{llm_url}/chat/completions"
 
     async with httpx.AsyncClient(timeout=120) as client:
-        resp = await client.post(_ANTHROPIC_URL, json=payload, headers=headers)
+        resp = await client.post(endpoint, json=payload, headers=headers)
         resp.raise_for_status()
         data = resp.json()
 
-    raw = data["content"][0]["text"]
+    raw = data["choices"][0]["message"]["content"]
     return _extract_code_block(raw)
 
 
@@ -653,12 +680,14 @@ async def run_wizard(
     output_dir: Path = _ADAPTERS_DIR,
     filename: str | None = None,
     dry_run: bool = False,
-) -> tuple[Path | None, list[str]]:
+) -> tuple[Path | None, list[str], str]:
     """
     Fetch an API spec or docs page and generate a PICARD adapter.
 
-    Returns (output_path, problems). If dry_run=True, the file is not written.
-    problems is an empty list on success.
+    Returns (output_path, problems, code).
+    output_path is None for dry_run or on validation failure.
+    problems is empty on success.
+    code is always the generated source (empty string on generation failure).
     """
     # 1. Fetch
     content_type, text = await fetch_content(url)
@@ -670,19 +699,19 @@ async def run_wizard(
     if spec_type == "openapi":
         code = generate_from_openapi(url, text)
     else:
-        code = await generate_via_claude(url, text, spec_type)
+        code = await generate_via_llm(url, text, spec_type)
 
     # 4. Validate
     problems = validate_adapter_code(code)
     if problems:
-        return None, problems
+        return None, problems, code
 
     # 5. Write
     if not dry_run:
         out_path = write_adapter_file(code, output_dir, filename)
-        return out_path, []
+        return out_path, [], code
     else:
-        return None, []
+        return None, [], code
 
 
 def wizard_info(url: str, content_type: str, text: str) -> dict:

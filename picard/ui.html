@@ -649,6 +649,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         Peers
       </button>
+      <button class="nav-item" data-panel="wizard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4V2m0 14v-2M8 9H6m12 0h-2M13.8 6.2l1.4-1.4M8.2 11.8l-1.4 1.4M13.8 11.8l1.4 1.4M8.2 6.2L6.8 4.8"/><path d="M3 20l9-9"/><path d="M12 11l6 6-1.5 1.5"/></svg>
+        Wizard
+      </button>
       <div class="nav-sep"></div>
       <button class="nav-item" data-panel="config">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -744,6 +748,15 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="search-bar">
           <input type="text" id="adapter-search" placeholder="Search adapters...">
           <div class="filter-pills" id="category-filters"></div>
+        </div>
+        <div class="card" id="docs-coverage-card" style="margin-bottom:12px">
+          <div class="card-header">
+            <h3>API Docs Coverage</h3>
+            <button class="btn btn-sm" onclick="loadDocsCoverage()" style="margin-left:auto">Refresh</button>
+          </div>
+          <div class="card-body" id="docs-coverage-body" style="padding:12px 16px">
+            <span style="color:var(--text3);font-size:12px">Loading...</span>
+          </div>
         </div>
         <div class="card">
           <div class="card-header">
@@ -967,6 +980,50 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <div id="journal-status" style="color:var(--text2);font-size:12px">Loading...</div>
               <button class="btn btn-sm" onclick="runRecover()" style="margin-top:12px">Run Recovery</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wizard -->
+      <div class="panel" id="panel-wizard">
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-header">
+            <h3>Adapter Wizard</h3>
+            <span style="color:var(--text3);font-size:11px;margin-left:auto">Generate a storage adapter from any API spec or docs URL</span>
+          </div>
+          <div class="card-body" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:8px;align-items:flex-end">
+              <div style="flex:1">
+                <label style="font-size:11px;color:var(--text3);display:block;margin-bottom:4px">API Spec or Docs URL</label>
+                <input type="text" id="wizard-url" placeholder="https://api.example.com/openapi.json  or  https://docs.example.com/api  or  RFC URL"
+                  style="width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12px"
+                  onkeydown="if(event.key==='Enter')runWizard()">
+              </div>
+              <button class="btn btn-primary" id="wizard-run-btn" onclick="runWizard()" style="white-space:nowrap">Generate</button>
+              <button class="btn" onclick="runWizard(true)" style="white-space:nowrap" title="Validate only, do not write file">Dry Run</button>
+            </div>
+            <div id="wizard-llm-bar" style="font-size:11px;color:var(--text3);display:flex;gap:16px;align-items:center">
+              <span>LLM: <span id="wizard-llm-label" style="font-family:var(--mono)">loading...</span></span>
+              <span style="color:var(--text3)">Set <code>PICARD_LLM_URL</code> / <code>PICARD_LLM_KEY</code> / <code>PICARD_LLM_MODEL</code> to use a different endpoint (Ollama, OpenAI, etc.)</span>
+            </div>
+          </div>
+        </div>
+        <div id="wizard-result-card" class="card" style="display:none">
+          <div class="card-header">
+            <h3 id="wizard-result-title">Generated Adapter</h3>
+            <div style="display:flex;gap:8px;margin-left:auto">
+              <button class="btn btn-sm" id="wizard-save-btn" onclick="saveWizardAdapter()" style="display:none">Save to adapters/</button>
+              <button class="btn btn-sm" onclick="copyWizardCode()">Copy</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0">
+            <pre id="wizard-output" style="margin:0;padding:12px 16px;overflow-x:auto;font-size:11px;line-height:1.5;max-height:500px;overflow-y:auto"></pre>
+          </div>
+        </div>
+        <div id="wizard-error-card" class="card" style="display:none;border-color:var(--red,#e55)">
+          <div class="card-header"><h3 style="color:var(--red,#e55)">Validation Errors</h3></div>
+          <div class="card-body" style="padding:12px 16px">
+            <ul id="wizard-errors" style="margin:0;padding-left:20px;font-size:12px;color:var(--red,#e55)"></ul>
           </div>
         </div>
       </div>
@@ -1203,6 +1260,7 @@ const panelTitles = {
   files: 'Files',
   filesystem: 'Filesystem',
   peers: 'Peers',
+  wizard: 'Adapter Wizard',
   config: 'Settings',
 };
 
@@ -2173,6 +2231,149 @@ async function loadHealth() {
 
 // load health on startup
 document.addEventListener('DOMContentLoaded', () => { setTimeout(loadHealth, 500); });
+
+// ── Adapter Docs Coverage ────────────────────────────────────────────────
+async function loadDocsCoverage() {
+  const body = document.getElementById('docs-coverage-body');
+  if (!body) return;
+  body.innerHTML = '<span style="color:var(--text3);font-size:12px">Loading...</span>';
+  try {
+    const r = await fetch('/api/adapters/docs-status?top_n=8');
+    const d = await r.json();
+    const pct = Math.round(100 * (1 - d.total_missing / Math.max(1, d.total_missing + 200)));
+    const families = (d.top_families || []).slice(0, 6).map(f =>
+      `<span style="font-family:var(--mono);font-size:11px;background:var(--bg2);padding:2px 6px;border-radius:4px">${f.family} <strong>${f.count}</strong></span>`
+    ).join(' ');
+    body.innerHTML = `
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <div>
+          <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:var(--accent)">${d.total_missing.toLocaleString()}</div>
+          <div style="font-size:11px;color:var(--text3)">adapters missing <code>_API_DOCS_URL</code></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Top families to verify:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${families}</div>
+        </div>
+        <div style="font-size:11px;color:var(--text3)">
+          Use <code>picard wizard &lt;url&gt;</code> or the<br>
+          <code>update-adapter</code> skill to fix in waves.
+        </div>
+      </div>`;
+  } catch(e) {
+    body.innerHTML = `<span style="color:var(--text3);font-size:12px">Could not load coverage data</span>`;
+  }
+}
+
+// ── Adapter Wizard ────────────────────────────────────────────────────────
+let _wizardLastCode = '';
+let _wizardLastUrl = '';
+
+async function loadWizardLlmConfig() {
+  try {
+    const r = await fetch('/api/wizard/llm-config');
+    const d = await r.json();
+    const label = document.getElementById('wizard-llm-label');
+    if (!label) return;
+    const keyStatus = d.key_set ? '🔑' : (d.is_local ? 'keyless' : 'no key');
+    label.textContent = `${d.url} · ${d.model} · ${keyStatus}`;
+  } catch(e) { /* non-fatal */ }
+}
+
+async function runWizard(dryRun = false) {
+  const url = document.getElementById('wizard-url').value.trim();
+  if (!url) { alert('Enter a URL first.'); return; }
+  _wizardLastUrl = url;
+
+  const btn = document.getElementById('wizard-run-btn');
+  const resultCard = document.getElementById('wizard-result-card');
+  const errorCard = document.getElementById('wizard-error-card');
+  const output = document.getElementById('wizard-output');
+  const saveBtn = document.getElementById('wizard-save-btn');
+  const title = document.getElementById('wizard-result-title');
+
+  btn.disabled = true;
+  btn.textContent = 'Generating...';
+  resultCard.style.display = 'none';
+  errorCard.style.display = 'none';
+
+  try {
+    const r = await fetch('/api/wizard', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ url, dry_run: dryRun }),
+    });
+    const d = await r.json();
+
+    if (!r.ok) {
+      errorCard.style.display = '';
+      const errs = document.getElementById('wizard-errors');
+      const problems = d.detail?.problems || [d.detail || 'Unknown error'];
+      errs.innerHTML = problems.map(p => `<li>${p}</li>`).join('');
+      if (d.detail?.code) {
+        _wizardLastCode = d.detail.code;
+        output.textContent = d.detail.code;
+        title.textContent = 'Generated Code (has errors)';
+        resultCard.style.display = '';
+        saveBtn.style.display = 'none';
+      }
+    } else {
+      _wizardLastCode = d.code || '';
+      output.textContent = d.code || '';
+      title.textContent = d.filename ? `Generated: ${d.filename}` : 'Generated Adapter (dry run)';
+      resultCard.style.display = '';
+      saveBtn.style.display = dryRun ? '' : 'none';
+      if (dryRun) saveBtn.textContent = 'Save to adapters/';
+    }
+  } catch(e) {
+    errorCard.style.display = '';
+    document.getElementById('wizard-errors').innerHTML = `<li>${e.message}</li>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate';
+  }
+}
+
+async function saveWizardAdapter() {
+  if (!_wizardLastUrl) return;
+  const btn = document.getElementById('wizard-save-btn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try {
+    const r = await fetch('/api/wizard', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ url: _wizardLastUrl, dry_run: false }),
+    });
+    const d = await r.json();
+    if (r.ok) {
+      btn.textContent = `Saved: ${d.filename}`;
+      document.getElementById('wizard-result-title').textContent = `Saved: ${d.filename}`;
+      setTimeout(() => loadDocsCoverage(), 500);
+    } else {
+      btn.textContent = 'Save failed';
+    }
+  } catch(e) {
+    btn.textContent = 'Save failed';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function copyWizardCode() {
+  if (_wizardLastCode) navigator.clipboard.writeText(_wizardLastCode).catch(() => {});
+}
+
+// Load wizard config and docs coverage when those panels become active
+document.addEventListener('DOMContentLoaded', () => {
+  const orig = window.switchTab;
+  window.switchTab = function(panel) {
+    orig(panel);
+    if (panel === 'wizard') loadWizardLlmConfig();
+    if (panel === 'adapters') loadDocsCoverage();
+  };
+  // Also load docs coverage on initial load of adapters panel (it's the second tab)
+  loadDocsCoverage();
+});
 </script>
 </body>
 </html>

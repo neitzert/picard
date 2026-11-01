@@ -1326,7 +1326,7 @@ def wizard(
 
         label = "Validating" if dry_run else "Generating adapter"
         with console.status(f"[bold cyan]{label}..."):
-            out_path, problems = await run_wizard(
+            out_path, problems, _code = await run_wizard(
                 url,
                 output_dir=output_dir,
                 filename=filename or None,
