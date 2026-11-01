@@ -902,8 +902,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <div style="margin-top:6px;line-height:1.8;color:var(--text2)">
                 <code style="font-size:11px">apt install tor</code> &nbsp;·&nbsp;
                 <code style="font-size:11px">brew install tor</code> &nbsp;·&nbsp;
-                <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser (Windows)</a>
-                <span style="display:block;margin-top:4px;font-size:11px;color:var(--text3)">Windows: Tor Browser installs tor.exe at <code>C:\Users\&lt;you&gt;\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code></span>
+                <code style="font-size:11px">pip install tor</code> &nbsp;·&nbsp;
+                <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser</a>
+                <span style="display:block;margin-top:4px;font-size:11px;color:var(--text3)">Tor Browser: point to <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</span>
+                <span style="display:block;font-size:11px;color:var(--text3)">pip install tor: binary lands in <code>…\site-packages\tor\bin\tor.exe</code></span>
               </div>
             </div>
             <div class="form-group" style="margin-bottom:12px">
@@ -1180,7 +1182,8 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   <div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text)">Tor Binary</div>
                   <div id="tor-settings-warning" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:#ef4444">
                     Binary not found. Install Tor or set the full path below.
-                    <div style="margin-top:4px;color:var(--text2)"><code>apt install tor</code> &nbsp;·&nbsp; <code>brew install tor</code> &nbsp;·&nbsp; <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">torproject.org</a></div>
+                    <div style="margin-top:4px;color:var(--text2)"><code>apt install tor</code> &nbsp;·&nbsp; <code>brew install tor</code> &nbsp;·&nbsp; <code>pip install tor</code> &nbsp;·&nbsp; <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser</a></div>
+                    <div style="margin-top:4px;font-size:11px;color:var(--text3)">Tor Browser path: <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:flex-end">
                     <div style="flex:1">

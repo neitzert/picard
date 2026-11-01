@@ -948,14 +948,17 @@ async def tor_config_get():
 async def tor_config_save(request: Request):
     import re, tomllib
     data = await request.json()
-    binary = str(data.get("binary", "tor")).strip() or "tor"
+    binary = str(data.get("binary", "tor")).strip().strip('"').strip("'") or "tor"
     socks_port = int(data.get("socks_port", 9050))
     socks_host = str(data.get("socks_host", "127.0.0.1")).strip() or "127.0.0.1"
+    # TOML uses \ as escape char -- double backslashes for Windows paths
+    binary_toml = binary.replace("\\", "\\\\")
+    socks_host_toml = socks_host.replace("\\", "\\\\")
     cfg_path = Path.home() / ".picard" / "picard.toml"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
     text = cfg_path.read_text(encoding="utf-8") if cfg_path.exists() else ""
     text = re.sub(r'\[tor\][^\[]*', '', text, flags=re.S).strip()
-    text += f'\n\n[tor]\nbinary = "{binary}"\nsocks_port = {socks_port}\nsocks_host = "{socks_host}"\n'
+    text += f'\n\n[tor]\nbinary = "{binary_toml}"\nsocks_port = {socks_port}\nsocks_host = "{socks_host_toml}"\n'
     cfg_path.write_text(text, encoding="utf-8")
     return JSONResponse({"status": "saved"})
 
