@@ -52,7 +52,24 @@ class CassandraAdapter(Adapter):
             self._cluster = Cluster(
                 self._contact_points, port=self._port, auth_provider=auth
             )
-            self._session = self._cluster.connect(self._keyspace)
+            bootstrap = self._cluster.connect()
+            bootstrap.execute(
+                f"CREATE KEYSPACE IF NOT EXISTS {self._keyspace} "
+                f"WITH replication = {{'class': 'SimpleStrategy', 'replication_factor': 1}}"
+            )
+            session = self._cluster.connect(self._keyspace)
+            session.execute(
+                f"CREATE TABLE IF NOT EXISTS {self._table} ("
+                f"key text PRIMARY KEY, "
+                f"data text, "
+                f"manifest_id text, "
+                f"created_at timestamp"
+                f")"
+            )
+            session.execute(
+                f"CREATE INDEX IF NOT EXISTS ON {self._table} (manifest_id)"
+            )
+            self._session = session
         return self._session
 
     async def close(self) -> None:

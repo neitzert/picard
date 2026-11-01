@@ -69,7 +69,14 @@ class CloudflareR2Adapter(Adapter):
         except ValueError:
             return f"{self._prefix}{uuid.uuid4().hex}.pchk"
 
-    def _sign_v4(self, method: str, path: str, headers: dict, payload: bytes) -> dict:
+    def _sign_v4(
+        self,
+        method: str,
+        path: str,
+        headers: dict,
+        payload: bytes,
+        query_string: str = "",
+    ) -> dict:
         now = datetime.now(timezone.utc)
         datestamp = now.strftime("%Y%m%d")
         amz_date = now.strftime("%Y%m%dT%H%M%SZ")
@@ -83,9 +90,14 @@ class CloudflareR2Adapter(Adapter):
         canonical_headers = "".join(
             f"{k}:{v}\n" for k, v in sorted(headers.items())
         )
+        # Sort query params for canonical form (each k=v pair URL-encoded)
+        canonical_qs = "&".join(
+            sorted(query_string.split("&"))
+        ) if query_string else ""
         canonical_request = (
-            f"{method}\n{quote(path, safe='/')}\n\n{canonical_headers}\n"
-            f"{signed_headers}\n{headers['x-amz-content-sha256']}"
+            f"{method}\n{quote(path, safe='/')}\n{canonical_qs}\n"
+            f"{canonical_headers}\n{signed_headers}\n"
+            f"{headers['x-amz-content-sha256']}"
         )
         scope = f"{datestamp}/{region}/{service}/aws4_request"
         string_to_sign = (
@@ -149,9 +161,10 @@ class CloudflareR2Adapter(Adapter):
 
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         prefix = f"{self._prefix}{manifest_id}/"
-        url = f"{self._endpoint}/{self._bucket}?list-type=2&prefix={quote(prefix, safe='')}"
+        qs = f"list-type=2&prefix={quote(prefix, safe='')}"
+        url = f"{self._endpoint}/{self._bucket}?{qs}"
         headers = {"host": f"{self._account_id}.r2.cloudflarestorage.com"}
-        headers = self._sign_v4("GET", f"/{self._bucket}", headers, b"")
+        headers = self._sign_v4("GET", f"/{self._bucket}", headers, b"", qs)
 
         session = await self._get_session()
         async with session.get(url, headers=headers) as resp:

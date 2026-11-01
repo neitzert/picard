@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from typing import Sequence
+from urllib.parse import quote
 
 import aiohttp
 
@@ -96,7 +97,7 @@ class GcsAdapter(Adapter):
         headers = await asyncio.to_thread(self._get_headers)
         url = (
             f"https://storage.googleapis.com/storage/v1/b/"
-            f"{self._bucket}/o/{ref.location}?alt=media"
+            f"{self._bucket}/o/{quote(ref.location, safe='')}?alt=media"
         )
 
         session = await self._get_session()
@@ -108,7 +109,7 @@ class GcsAdapter(Adapter):
         headers = await asyncio.to_thread(self._get_headers)
         url = (
             f"https://storage.googleapis.com/storage/v1/b/"
-            f"{self._bucket}/o/{ref.location}"
+            f"{self._bucket}/o/{quote(ref.location, safe='')}"
         )
 
         try:
