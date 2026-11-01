@@ -25,7 +25,8 @@ env/
 *~
 
 # Claude Code -- ignore personal settings, track project config and skills
-.claude/
+# Use .claude/* (not .claude/) so negation exceptions can re-include files
+.claude/*
 !.claude/CLAUDE.md
 !.claude/skills/
 !.claude/skills/*.md
