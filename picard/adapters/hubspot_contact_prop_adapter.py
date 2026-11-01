@@ -15,6 +15,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "hubspot-contact-prop"
 _BASE_URL = "https://api.hubapi.com"
+_API_DOCS_URL = "https://developers.hubspot.com/docs/api/crm/contacts"
+_API_VERSION = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE = "bearer"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

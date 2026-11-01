@@ -8,7 +8,11 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.registry import register_adapter
 
 _NAME = "hubspot-ticket-note"
-_BASE = "https://api.hubspotticket.com/v1"
+_BASE = "https://api.hubapi.com"
+_API_DOCS_URL = "https://developers.hubspot.com/docs/api/crm/notes"
+_API_VERSION = "v3"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE = "bearer"
 _TOKEN_ENV = "HUBSPOT_TICKET_TOKEN"
 
 
@@ -33,7 +37,7 @@ class HubspotTicketNoteAdapter(Adapter):
         chunk_id = uuid.uuid4().hex
         async with aiohttp.ClientSession() as s:
             async with s.post(
-                f"{_BASE}/notes",
+                f"{_BASE}/crm/v3/objects/notes",
                 headers=self._headers(),
                 json={"content": encoded_chunk, "id": chunk_id},
             ) as r:
@@ -46,7 +50,7 @@ class HubspotTicketNoteAdapter(Adapter):
         loc = json.loads(ref.location)
         async with aiohttp.ClientSession() as s:
             async with s.get(
-                f"{_BASE}/notes/{loc['id']}",
+                f"{_BASE}/crm/v3/objects/notes/{loc['id']}",
                 headers=self._headers(),
             ) as r:
                 r.raise_for_status()
@@ -57,7 +61,7 @@ class HubspotTicketNoteAdapter(Adapter):
         loc = json.loads(ref.location)
         async with aiohttp.ClientSession() as s:
             async with s.delete(
-                f"{_BASE}/notes/{loc['id']}",
+                f"{_BASE}/crm/v3/objects/notes/{loc['id']}",
                 headers=self._headers(),
             ) as r:
                 return r.status < 400
@@ -65,7 +69,7 @@ class HubspotTicketNoteAdapter(Adapter):
     async def list_chunks(self, manifest_id: str) -> Sequence[StoredChunkRef]:
         async with aiohttp.ClientSession() as s:
             async with s.get(
-                f"{_BASE}/notes",
+                f"{_BASE}/crm/v3/objects/notes",
                 headers=self._headers(),
                 params={"limit": 200},
             ) as r:
@@ -88,7 +92,7 @@ class HubspotTicketNoteAdapter(Adapter):
         try:
             async with aiohttp.ClientSession() as s:
                 async with s.get(
-                    f"{_BASE}/notes",
+                    f"{_BASE}/crm/v3/objects/notes",
                     headers=self._headers(),
                     params={"limit": 1},
                     timeout=aiohttp.ClientTimeout(total=5),
