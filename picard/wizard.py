@@ -191,7 +191,9 @@ def _parse_openapi_spec(text: str) -> dict[str, Any]:
     # Base URL
     base_url = ""
     if "servers" in spec and spec["servers"]:
-        base_url = spec["servers"][0].get("url", "").rstrip("/")
+        raw = spec["servers"][0].get("url", "").rstrip("/")
+        # Relative server URL -- store as-is; caller should prefix with origin if needed
+        base_url = raw
     elif "host" in spec:
         scheme = (spec.get("schemes") or ["https"])[0]
         base_path = spec.get("basePath", "")
@@ -361,6 +363,7 @@ def _adapter_name_from_url(url: str, title: str) -> tuple[str, str]:
 
 def generate_from_openapi(url: str, text: str) -> str:
     """Generate adapter Python code from a parsed OpenAPI spec."""
+    from urllib.parse import urlparse
     info = _parse_openapi_spec(text)
     res = info.get("resource", {})
     registry_name, class_name = _adapter_name_from_url(url, info["title"])
@@ -372,6 +375,20 @@ def generate_from_openapi(url: str, text: str) -> str:
     write_field = res.get("write_body_field", "body")
     id_field = res.get("id_field", "id")
     list_field = res.get("list_items_field", "items")
+
+    # Fix relative server URLs by prepending origin from the spec URL
+    base_url = info["base_url"]
+    if base_url and not base_url.startswith("http"):
+        parsed = urlparse(url)
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        base_url = origin + (base_url if base_url.startswith("/") else "/" + base_url)
+        info = {**info, "base_url": base_url}
+
+    # Derive the static prefix of item_path up to the {param} placeholder
+    # e.g. "/pet/{petId}" -> "/pet/"  so generated code does _BASE + "/pet/" + str(loc["id"])
+    item_path_prefix = re.sub(r"\{[^}]+\}.*$", "", item_path)  # "/pet/{petId}" -> "/pet/"
+    if not item_path_prefix.endswith("/"):
+        item_path_prefix += "/"
 
     # Build health check path (use /me, /user, or /version if available -- else collection)
     health_path = collection_path + "?limit=1"
@@ -412,7 +429,7 @@ def generate_from_openapi(url: str, text: str) -> str:
         from picard.registry import register_adapter
 
         _NAME          = "{registry_name}"
-        _BASE          = "{info["base_url"]}"
+        _BASE          = "{base_url}"
         _TOKEN_ENV     = "{token_env}"
         _API_DOCS_URL  = "{info["docs_url"] or url}"
         _API_VERSION   = "{info["version"]}"
@@ -459,7 +476,7 @@ def generate_from_openapi(url: str, text: str) -> str:
                 loc = json.loads(ref.location)
                 async with aiohttp.ClientSession() as s:
                     async with s.get(
-                        f"{{_BASE}}{collection_path}/{{loc['id']}}",
+                        _BASE + "{item_path_prefix}" + str(loc["id"]),
                         headers=self._headers(),
                     ) as r:
                         r.raise_for_status()
@@ -470,7 +487,7 @@ def generate_from_openapi(url: str, text: str) -> str:
                 loc = json.loads(ref.location)
                 async with aiohttp.ClientSession() as s:
                     async with s.delete(
-                        f"{{_BASE}}{collection_path}/{{loc['id']}}",
+                        _BASE + "{item_path_prefix}" + str(loc["id"]),
                         headers=self._headers(),
                     ) as r:
                         return r.status < 400
