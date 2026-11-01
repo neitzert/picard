@@ -106,6 +106,7 @@ err_console = Console(stderr=True)
 
 _DEFAULT_STORE = Path.home() / ".picard" / "chunks"
 _DEFAULT_DB = Path.home() / ".picard" / "index.db"
+_ADAPTERS_DIR = Path(__file__).parent / "adapters"
 
 
 @contextmanager
@@ -1271,6 +1272,80 @@ def tor_mount(
             shutil.rmtree(tmp_dir, ignore_errors=True)
         except Exception:
             pass
+
+
+@app.command()
+def wizard(
+    url: str = typer.Argument(..., help="API spec URL (OpenAPI/Swagger JSON or YAML), REST docs page, or RFC URL."),
+    output_dir: Path = typer.Option(_ADAPTERS_DIR, "--output-dir", "-o", help="Directory to write the adapter."),
+    filename: str = typer.Option("", "--name", "-n", help="Output filename (default: derived from _NAME)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Validate but do not write the file."),
+    info_only: bool = typer.Option(False, "--info", help="Print detected spec info and exit."),
+) -> None:
+    """Generate a PICARD storage adapter from an API spec or docs page.
+
+    Accepts OpenAPI/Swagger specs (JSON or YAML), REST API documentation pages,
+    or RFC URLs. For OpenAPI specs, no API key is needed. For HTML docs and RFCs,
+    set ANTHROPIC_API_KEY.
+
+    Examples:
+
+      picard wizard https://api.example.com/openapi.json
+
+      ANTHROPIC_API_KEY=sk-... picard wizard https://docs.example.com/api
+    """
+    from picard.wizard import fetch_content, wizard_info, run_wizard, detect_spec_type
+
+    async def _run() -> None:
+        with console.status(f"[bold cyan]Fetching {url}..."):
+            content_type, text = await fetch_content(url)
+
+        spec_type = detect_spec_type(url, content_type, text)
+        type_label = {"openapi": "OpenAPI spec", "rfc": "RFC document", "html": "HTML docs page"}[spec_type]
+        console.print(f"  [dim]Detected:[/] {type_label}")
+
+        if info_only:
+            details = wizard_info(url, content_type, text)
+            table = Table(box=box.SIMPLE, show_header=False)
+            table.add_column("key", style="dim")
+            table.add_column("value")
+            for k, v in details.items():
+                table.add_row(k, str(v))
+            console.print(table)
+            return
+
+        if spec_type in ("html", "rfc"):
+            api_key = os.getenv("ANTHROPIC_API_KEY", "")
+            if not api_key:
+                console.print(
+                    "[yellow]ANTHROPIC_API_KEY not set.[/] "
+                    "Set it to generate adapters from HTML docs and RFCs.\n"
+                    "For OpenAPI/Swagger specs, no key is required."
+                )
+                raise typer.Exit(1)
+
+        label = "Validating" if dry_run else "Generating adapter"
+        with console.status(f"[bold cyan]{label}..."):
+            out_path, problems = await run_wizard(
+                url,
+                output_dir=output_dir,
+                filename=filename or None,
+                dry_run=dry_run,
+            )
+
+        if problems:
+            console.print("[bold red]Validation errors:[/]")
+            for p in problems:
+                console.print(f"  [red]✗[/] {p}")
+            raise typer.Exit(1)
+
+        if dry_run:
+            console.print("[bold green]✓[/] Adapter validated (dry run -- file not written).")
+        else:
+            console.print(f"[bold green]✓[/] Adapter written: [bold]{out_path}[/]")
+            console.print(f"  Review the file, then: [dim]git add {out_path} && git commit[/]")
+
+    asyncio.run(_run())
 
 
 if __name__ == "__main__":

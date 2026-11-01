@@ -39,6 +39,7 @@ Or with Python directly:
 
 - `picard-store` — scattered encrypted storage for agents (see `.claude/skills/picard-store.md`)
 - `update-adapter` — verify and fix adapter API endpoints, add `_API_DOCS_URL`/`_API_VERSION`/`_LAST_VERIFIED`/`_AUTH_TYPE` metadata (see `.claude/skills/update-adapter.md`)
+- `adapter-from-spec` — generate a new adapter from an OpenAPI spec, REST docs page, or RFC URL (see `.claude/skills/adapter-from-spec.md`)
 
 ## Running Tests
 
