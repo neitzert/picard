@@ -888,9 +888,26 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <span id="tor-ip-display" style="color:var(--text2);font-size:12px;font-family:monospace"></span>
             </div>
             <div id="tor-log" style="font-size:11px;color:var(--text3);font-family:monospace;min-height:18px;margin-bottom:8px"></div>
+            <div id="tor-binary-warning" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#ef4444">
+              <strong>tor binary not found.</strong> Set the path below or install Tor:
+              <div style="margin-top:6px;line-height:1.8;color:var(--text2)">
+                <code style="font-size:11px">apt install tor</code> &nbsp;·&nbsp;
+                <code style="font-size:11px">brew install tor</code> &nbsp;·&nbsp;
+                <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser (Windows)</a>
+                <span style="display:block;margin-top:4px;font-size:11px;color:var(--text3)">Windows: Tor Browser installs tor.exe at <code>C:\Users\&lt;you&gt;\Desktop\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code></span>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px">
+              <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)">Tor binary path</label>
+              <div style="display:flex;gap:8px">
+                <input type="text" id="tor-binary-input" placeholder="tor  (or full path)" style="flex:1;font-family:var(--mono);font-size:12px">
+                <input type="number" id="tor-socks-port" placeholder="9050" value="9050" min="1" max="65535" style="width:80px;font-size:12px" title="SOCKS5 port">
+                <button class="btn" onclick="torSaveConfig()">Save</button>
+              </div>
+              <div id="tor-binary-resolved" style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono)"></div>
+            </div>
             <p style="color:var(--text2);font-size:12px;margin:0">
-              Routes adapter traffic marked "Via Tor" through SOCKS5 on 127.0.0.1:9050.
-              Requires the <code>tor</code> binary (<a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">torproject.org</a>).
+              Routes adapter traffic marked "Via Tor" through SOCKS5. SOCKS5 port default is 9050.
             </p>
           </div>
         </div>
@@ -1133,7 +1150,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   </label>
                 </div>
                 <div style="font-size:12px;color:var(--text2);margin-bottom:16px">Every adapter connection routes through SOCKS5 proxy. Hides your IP from all storage services.</div>
-                <div class="grid-3" style="gap:16px">
+                <div class="grid-3" style="gap:16px;margin-bottom:16px">
                   <div>
                     <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Status</div>
                     <div style="display:flex;align-items:center;gap:6px">
@@ -1143,12 +1160,31 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   </div>
                   <div>
                     <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">SOCKS5 Proxy</div>
-                    <div style="font-size:12px;font-family:var(--mono);color:var(--text)">127.0.0.1:9050</div>
+                    <div id="tor-settings-socks" style="font-size:12px;font-family:var(--mono);color:var(--text)">127.0.0.1:9050</div>
                   </div>
                   <div>
-                    <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Hidden Service</div>
-                    <div id="tor-onion-addr" style="font-size:11px;font-family:var(--mono);color:var(--purple);word-break:break-all">Not configured</div>
+                    <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Binary</div>
+                    <div id="tor-settings-binary" style="font-size:11px;font-family:var(--mono);color:var(--text2)">tor</div>
                   </div>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:14px">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text)">Tor Binary</div>
+                  <div id="tor-settings-warning" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:#ef4444">
+                    Binary not found. Install Tor or set the full path below.
+                    <div style="margin-top:4px;color:var(--text2)"><code>apt install tor</code> &nbsp;·&nbsp; <code>brew install tor</code> &nbsp;·&nbsp; <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">torproject.org</a></div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:flex-end">
+                    <div style="flex:1">
+                      <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">Path or command</label>
+                      <input type="text" id="tor-settings-binary-input" placeholder="tor" style="width:100%;font-family:var(--mono);font-size:12px">
+                    </div>
+                    <div>
+                      <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">SOCKS port</label>
+                      <input type="number" id="tor-settings-port-input" value="9050" min="1" max="65535" style="width:80px;font-size:12px">
+                    </div>
+                    <button class="btn btn-primary" onclick="torSaveConfigFromSettings()">Save</button>
+                  </div>
+                  <div id="tor-settings-resolved" style="font-size:11px;color:var(--text3);margin-top:5px;font-family:var(--mono)"></div>
                 </div>
               </div>
             </div>
@@ -2675,23 +2711,84 @@ async function torCheckStatus() {
     const badge = document.getElementById('tor-status-badge');
     const btn = document.getElementById('tor-toggle-btn');
     const ip = document.getElementById('tor-ip-display');
-    if (!badge) return;
-    if (d.running) {
-      badge.textContent = 'Running';
-      badge.style.background = 'rgba(76,175,80,0.15)';
-      badge.style.color = '#4caf50';
-      btn.textContent = 'Stop Tor';
-      ip.textContent = d.ip ? 'Exit IP: ' + d.ip : '';
-    } else {
-      badge.textContent = 'Stopped';
-      badge.style.background = 'var(--bg2)';
-      badge.style.color = 'var(--text2)';
-      btn.textContent = 'Start Tor';
-      ip.textContent = '';
+
+    // Credentials card
+    if (badge) {
+      if (d.running) {
+        badge.textContent = 'Running';
+        badge.style.background = 'rgba(76,175,80,0.15)';
+        badge.style.color = '#4caf50';
+        if (btn) btn.textContent = 'Stop Tor';
+        if (ip) ip.textContent = d.ip ? 'Exit IP: ' + d.ip : '';
+      } else {
+        badge.textContent = 'Stopped';
+        badge.style.background = 'var(--bg2)';
+        badge.style.color = 'var(--text2)';
+        if (btn) btn.textContent = 'Start Tor';
+        if (ip) ip.textContent = '';
+      }
     }
+
+    // Binary path field in credentials card
+    const binInput = document.getElementById('tor-binary-input');
+    const portInput = document.getElementById('tor-socks-port');
+    const binWarning = document.getElementById('tor-binary-warning');
+    const binResolved = document.getElementById('tor-binary-resolved');
+    if (binInput && !binInput.dataset.userEdited) binInput.value = d.binary || 'tor';
+    if (portInput && !portInput.dataset.userEdited) {
+      const port = d.socks_proxy ? d.socks_proxy.split(':').pop() : '9050';
+      portInput.value = port;
+    }
+    if (binWarning) binWarning.style.display = d.binary_found ? 'none' : 'block';
+    if (binResolved) binResolved.textContent = d.binary_found ? ('Found: ' + d.binary_resolved) : '';
+
+    // Settings panel Tor section
+    const settingsBinary = document.getElementById('tor-settings-binary');
+    const settingsSocks = document.getElementById('tor-settings-socks');
+    const settingsDot = document.getElementById('tor-settings-dot');
+    const settingsLabel = document.getElementById('tor-settings-label');
+    const settingsBinInput = document.getElementById('tor-settings-binary-input');
+    const settingsPortInput = document.getElementById('tor-settings-port-input');
+    const settingsWarning = document.getElementById('tor-settings-warning');
+    const settingsResolved = document.getElementById('tor-settings-resolved');
+    if (settingsBinary) settingsBinary.textContent = d.binary || 'tor';
+    if (settingsSocks) settingsSocks.textContent = (d.socks_proxy || 'socks5://127.0.0.1:9050').replace('socks5://', '');
+    if (settingsDot) settingsDot.style.background = d.running ? '#4caf50' : 'var(--text3)';
+    if (settingsLabel) settingsLabel.textContent = d.running ? 'Running' : (d.binary_found ? 'Stopped' : 'Binary not found');
+    if (settingsBinInput && !settingsBinInput.dataset.userEdited) settingsBinInput.value = d.binary || 'tor';
+    if (settingsPortInput && !settingsPortInput.dataset.userEdited) {
+      const port = d.socks_proxy ? d.socks_proxy.split(':').pop() : '9050';
+      settingsPortInput.value = port;
+    }
+    if (settingsWarning) settingsWarning.style.display = d.binary_found ? 'none' : 'block';
+    if (settingsResolved) settingsResolved.textContent = d.binary_found ? ('Found: ' + d.binary_resolved) : '';
   } catch (e) {
     const log = document.getElementById('tor-log');
     if (log) log.textContent = 'Status check failed: ' + e.message;
+  }
+}
+
+async function torSaveConfig() {
+  const binary = (document.getElementById('tor-binary-input').value || 'tor').trim();
+  const port = parseInt(document.getElementById('tor-socks-port').value) || 9050;
+  try {
+    await api('/tor/config', { method: 'POST', body: JSON.stringify({ binary, socks_port: port }) });
+    await torCheckStatus();
+  } catch (e) {
+    const log = document.getElementById('tor-log');
+    if (log) log.textContent = 'Save failed: ' + e.message;
+  }
+}
+
+async function torSaveConfigFromSettings() {
+  const binary = (document.getElementById('tor-settings-binary-input').value || 'tor').trim();
+  const port = parseInt(document.getElementById('tor-settings-port-input').value) || 9050;
+  try {
+    await api('/tor/config', { method: 'POST', body: JSON.stringify({ binary, socks_port: port }) });
+    await torCheckStatus();
+  } catch (e) {
+    const resolved = document.getElementById('tor-settings-resolved');
+    if (resolved) resolved.textContent = 'Save failed: ' + e.message;
   }
 }
 

@@ -920,11 +920,69 @@ async def adapter_env_vars():
 _tor_manager = None
 
 
+@app.get("/api/tor/config")
+async def tor_config_get():
+    import shutil, tomllib
+    cfg_path = Path.home() / ".picard" / "picard.toml"
+    saved: dict = {}
+    if cfg_path.exists():
+        try:
+            with open(cfg_path, "rb") as fh:
+                saved = tomllib.load(fh).get("tor", {})
+        except Exception:
+            pass
+    binary = saved.get("binary", "tor")
+    socks_port = int(saved.get("socks_port", 9050))
+    socks_host = saved.get("socks_host", "127.0.0.1")
+    found = shutil.which(binary)
+    return JSONResponse({
+        "binary": binary,
+        "socks_port": socks_port,
+        "socks_host": socks_host,
+        "binary_found": found is not None,
+        "binary_resolved": found or "",
+    })
+
+
+@app.post("/api/tor/config")
+async def tor_config_save(request: Request):
+    import re, tomllib
+    data = await request.json()
+    binary = str(data.get("binary", "tor")).strip() or "tor"
+    socks_port = int(data.get("socks_port", 9050))
+    socks_host = str(data.get("socks_host", "127.0.0.1")).strip() or "127.0.0.1"
+    cfg_path = Path.home() / ".picard" / "picard.toml"
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    text = cfg_path.read_text(encoding="utf-8") if cfg_path.exists() else ""
+    text = re.sub(r'\[tor\][^\[]*', '', text, flags=re.S).strip()
+    text += f'\n\n[tor]\nbinary = "{binary}"\nsocks_port = {socks_port}\nsocks_host = "{socks_host}"\n'
+    cfg_path.write_text(text, encoding="utf-8")
+    return JSONResponse({"status": "saved"})
+
+
 @app.get("/api/tor/status")
 async def tor_status():
+    import shutil, tomllib
     global _tor_manager
     running = _tor_manager is not None and _tor_manager._process is not None
-    result: dict = {"running": running, "socks_proxy": "socks5://127.0.0.1:9050"}
+    cfg_path = Path.home() / ".picard" / "picard.toml"
+    tor_cfg: dict = {}
+    if cfg_path.exists():
+        try:
+            with open(cfg_path, "rb") as fh:
+                tor_cfg = tomllib.load(fh).get("tor", {})
+        except Exception:
+            pass
+    binary = tor_cfg.get("binary", "tor")
+    socks_port = int(tor_cfg.get("socks_port", 9050))
+    found = shutil.which(binary)
+    result: dict = {
+        "running": running,
+        "socks_proxy": f"socks5://127.0.0.1:{socks_port}",
+        "binary": binary,
+        "binary_found": found is not None,
+        "binary_resolved": found or "",
+    }
     if running:
         try:
             from picard.tor_proxy import check_tor
@@ -941,8 +999,21 @@ async def tor_start():
     if _tor_manager is not None:
         return JSONResponse({"status": "already_running", "socks_proxy": _tor_manager.socks_proxy})
     try:
+        import tomllib
         from picard.tor import TorConfig, TorManager
-        mgr = TorManager(TorConfig())
+        cfg_path = Path.home() / ".picard" / "picard.toml"
+        tor_cfg: dict = {}
+        if cfg_path.exists():
+            try:
+                with open(cfg_path, "rb") as fh:
+                    tor_cfg = tomllib.load(fh).get("tor", {})
+            except Exception:
+                pass
+        tc = TorConfig(
+            tor_binary=tor_cfg.get("binary", "tor"),
+            socks_port=int(tor_cfg.get("socks_port", 9050)),
+        )
+        mgr = TorManager(tc)
         loop = asyncio.get_event_loop()
         await loop.run_in_executor(None, mgr.start)
         _tor_manager = mgr
