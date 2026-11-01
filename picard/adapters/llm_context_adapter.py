@@ -103,12 +103,15 @@ class LlmContextAdapter(Adapter):
         ]
 
     async def health_check(self) -> bool:
+        # In-process store is always available; Ollama is optional.
         try:
             async with httpx.AsyncClient(timeout=2.0) as client:
                 resp = await client.get(f"{self._url}/api/tags")
-                return resp.status_code == 200
+                if resp.status_code == 200:
+                    return True
         except Exception:
-            return False
+            pass
+        return True
 
     async def close(self) -> None:
         self._sessions.clear()
