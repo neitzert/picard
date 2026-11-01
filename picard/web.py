@@ -915,6 +915,57 @@ async def adapter_env_vars():
     return JSONResponse({"families": result})
 
 
+# ── Tor lifecycle ─────────────────────────────────────────────────────────
+
+_tor_manager = None
+
+
+@app.get("/api/tor/status")
+async def tor_status():
+    global _tor_manager
+    running = _tor_manager is not None and _tor_manager._process is not None
+    result: dict = {"running": running, "socks_proxy": "socks5://127.0.0.1:9050"}
+    if running:
+        try:
+            from picard.tor_proxy import check_tor
+            check = await check_tor()
+            result.update(check)
+        except Exception as exc:
+            result["check_error"] = str(exc)
+    return JSONResponse(result)
+
+
+@app.post("/api/tor/start")
+async def tor_start():
+    global _tor_manager
+    if _tor_manager is not None:
+        return JSONResponse({"status": "already_running", "socks_proxy": _tor_manager.socks_proxy})
+    try:
+        from picard.tor import TorConfig, TorManager
+        mgr = TorManager(TorConfig())
+        loop = asyncio.get_event_loop()
+        await loop.run_in_executor(None, mgr.start)
+        _tor_manager = mgr
+        return JSONResponse({"status": "started", "socks_proxy": mgr.socks_proxy})
+    except Exception as exc:
+        return JSONResponse({"status": "error", "error": str(exc)}, status_code=500)
+
+
+@app.post("/api/tor/stop")
+async def tor_stop():
+    global _tor_manager
+    if _tor_manager is None:
+        return JSONResponse({"status": "not_running"})
+    try:
+        loop = asyncio.get_event_loop()
+        await loop.run_in_executor(None, _tor_manager.stop)
+    except Exception as exc:
+        _tor_manager = None
+        return JSONResponse({"status": "error", "error": str(exc)}, status_code=500)
+    _tor_manager = None
+    return JSONResponse({"status": "stopped"})
+
+
 # ── helpers ───────────────────────────────────────────────────────────────
 
 def _is_credential_param(name: str) -> bool:

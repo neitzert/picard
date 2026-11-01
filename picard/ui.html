@@ -876,6 +876,25 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
           </div>
         </div>
 
+        <!-- Tor Control -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Tor</h3>
+            <span id="tor-status-badge" style="margin-left:auto;font-size:11px;padding:2px 10px;border-radius:10px;background:var(--bg2);color:var(--text2)">checking...</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <button id="tor-toggle-btn" class="btn" onclick="torToggle()">Start Tor</button>
+              <span id="tor-ip-display" style="color:var(--text2);font-size:12px;font-family:monospace"></span>
+            </div>
+            <div id="tor-log" style="font-size:11px;color:var(--text3);font-family:monospace;min-height:18px;margin-bottom:8px"></div>
+            <p style="color:var(--text2);font-size:12px;margin:0">
+              Routes adapter traffic marked "Via Tor" through SOCKS5 on 127.0.0.1:9050.
+              Requires the <code>tor</code> binary (<a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">torproject.org</a>).
+            </p>
+          </div>
+        </div>
+
       </div>
 
       <!-- RAID -->
@@ -2638,10 +2657,72 @@ document.addEventListener('DOMContentLoaded', () => {
     orig(panel);
     if (panel === 'wizard') loadWizardLlmConfig();
     if (panel === 'adapters') loadDocsCoverage();
+    if (panel === 'credentials') torCheckStatus();
   };
   // Also load docs coverage on initial load of adapters panel (it's the second tab)
   loadDocsCoverage();
+  torCheckStatus();
 });
+
+// ── Tor control ────────────────────────────────────────────────────────────
+
+let _torRunning = false;
+
+async function torCheckStatus() {
+  try {
+    const d = await api('/tor/status');
+    _torRunning = d.running;
+    const badge = document.getElementById('tor-status-badge');
+    const btn = document.getElementById('tor-toggle-btn');
+    const ip = document.getElementById('tor-ip-display');
+    if (!badge) return;
+    if (d.running) {
+      badge.textContent = 'Running';
+      badge.style.background = 'rgba(76,175,80,0.15)';
+      badge.style.color = '#4caf50';
+      btn.textContent = 'Stop Tor';
+      ip.textContent = d.ip ? 'Exit IP: ' + d.ip : '';
+    } else {
+      badge.textContent = 'Stopped';
+      badge.style.background = 'var(--bg2)';
+      badge.style.color = 'var(--text2)';
+      btn.textContent = 'Start Tor';
+      ip.textContent = '';
+    }
+  } catch (e) {
+    const log = document.getElementById('tor-log');
+    if (log) log.textContent = 'Status check failed: ' + e.message;
+  }
+}
+
+async function torToggle() {
+  const btn = document.getElementById('tor-toggle-btn');
+  const log = document.getElementById('tor-log');
+  btn.disabled = true;
+  if (_torRunning) {
+    log.textContent = 'Stopping Tor...';
+    try {
+      await api('/tor/stop', { method: 'POST' });
+      log.textContent = 'Tor stopped.';
+    } catch (e) {
+      log.textContent = 'Error: ' + (e.message || e);
+    }
+  } else {
+    log.textContent = 'Starting Tor -- this may take 30-60 seconds while bootstrapping...';
+    try {
+      const r = await api('/tor/start', { method: 'POST' });
+      if (r.status === 'started') {
+        log.textContent = 'Tor started. SOCKS5 on ' + r.socks_proxy;
+      } else {
+        log.textContent = r.error || r.status;
+      }
+    } catch (e) {
+      log.textContent = 'Error: ' + (e.message || e);
+    }
+  }
+  btn.disabled = false;
+  await torCheckStatus();
+}
 </script>
 </body>
 </html>
