@@ -1168,13 +1168,18 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                     <span class="toggle-thumb"></span>
                   </label>
                 </div>
-                <div style="font-size:12px;color:var(--text2);margin-bottom:16px">Every adapter connection routes through SOCKS5 proxy. Hides your IP from all storage services.</div>
+                <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Every adapter connection routes through SOCKS5 proxy. Hides your IP from all storage services.</div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+                  <span id="tor-settings-dot" class="status-dot" style="background:var(--text3)"></span>
+                  <span id="tor-settings-label" style="font-size:13px;color:var(--text2)">Stopped</span>
+                  <button id="tor-settings-btn" class="btn btn-primary" style="margin-left:8px;min-width:90px" onclick="torToggle()">Start Tor</button>
+                </div>
                 <div class="grid-3" style="gap:16px;margin-bottom:16px">
                   <div>
                     <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Status</div>
                     <div style="display:flex;align-items:center;gap:6px">
-                      <span id="tor-settings-dot" class="status-dot" style="background:var(--text3)"></span>
-                      <span id="tor-settings-label" style="font-size:12px;color:var(--text2)">Unknown</span>
+                      <span class="status-dot" style="background:var(--text3)"></span>
+                      <span style="font-size:12px;color:var(--text2)">see above</span>
                     </div>
                   </div>
                   <div>
@@ -2789,8 +2794,10 @@ function _torApply(running, phase) {
   // Settings panel
   const setDot   = document.getElementById('tor-settings-dot');
   const setLabel = document.getElementById('tor-settings-label');
+  const setBtn   = document.getElementById('tor-settings-btn');
   if (setDot)   setDot.style.background = color;
   if (setLabel) { setLabel.textContent = label; setLabel.style.color = color; }
+  if (setBtn)   setBtn.textContent = running ? 'Stop Tor' : 'Start Tor';
 
   // Credentials card badge + button
   const badge = document.getElementById('tor-status-badge');
