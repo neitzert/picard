@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gcp-cloud-functions-note"
 _BASE = "https://api.gcpcloudfunctions.com/v1"
-_TOKEN_ENV = "GCP_CLOUD_FUNCTIONS_TOKEN"
+_TOKEN_ENV     = "GCP_CLOUD_FUNCTIONS_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

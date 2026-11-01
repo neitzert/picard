@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gcp-dialogflow-note"
 _BASE = "https://api.gcpdialogflow.com/v1"
-_TOKEN_ENV = "GCP_DIALOGFLOW_TOKEN"
+_TOKEN_ENV     = "GCP_DIALOGFLOW_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

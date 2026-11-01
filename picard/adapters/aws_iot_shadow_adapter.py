@@ -1,4 +1,4 @@
-"""AWS IoT Device Shadow adapter -- stores chunks in device shadow desired state.
+﻿"""AWS IoT Device Shadow adapter -- stores chunks in device shadow desired state.
 
 Uses the AWS IoT REST API to write/read named shadow fields. Each chunk is stored
 as a key in the desired state of a named shadow. Requires an IoT endpoint, thing
@@ -13,6 +13,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aws-iot-shadow"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

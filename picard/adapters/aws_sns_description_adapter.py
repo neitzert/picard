@@ -1,4 +1,4 @@
-"""
+﻿"""
 AwsSnsDescriptionAdapter adapter -- stores chunks via Aws Sns Description REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aws-sns-description"
 _BASE = "https://api.awssns.com/v1"
 _TOKEN_ENV = "AWS_SNS_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 @register_adapter

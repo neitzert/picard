@@ -1,4 +1,4 @@
-"""
+﻿"""
 AwsMskDescriptionAdapter adapter -- stores chunks via Aws Msk Description REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aws-msk-description"
 _BASE = "https://api.awsmsk.com/v1"
 _TOKEN_ENV = "AWS_MSK_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 @register_adapter

@@ -1,4 +1,4 @@
-"""AWS Secrets Manager adapter -- stores chunks as secret values.
+﻿"""AWS Secrets Manager adapter -- stores chunks as secret values.
 
 Each write_chunk creates a secret named picard/{manifest}/{token}
 in AWS Secrets Manager via the REST API with SigV4 signing.
@@ -18,6 +18,10 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aws-secretsmanager"
 _SERVICE = "secretsmanager"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 def _manifest_id_from_chunk(encoded_chunk: str) -> str:

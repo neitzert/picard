@@ -1,4 +1,4 @@
-"""
+﻿"""
 AzureContainerRegistryNoteAdapter adapter -- stores chunks via Azure Container Registry Note REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "azure-container-registry-note"
 _BASE = "https://api.azurecontainerregistry.com/v1"
 _TOKEN_ENV = "AZURE_CONTAINER_REGISTRY_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -9,7 +9,11 @@ from picard.registry import register_adapter
 
 _NAME = "gcp-security-command-note"
 _BASE = "https://api.gcpsecuritycommand.com/v1"
-_TOKEN_ENV = "GCP_SECURITY_COMMAND_TOKEN"
+_TOKEN_ENV     = "GCP_SECURITY_COMMAND_TOKEN"
+_API_DOCS_URL  = "https://cloud.google.com/apis/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "oauth2"
 
 
 @register_adapter

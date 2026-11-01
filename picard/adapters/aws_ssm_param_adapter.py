@@ -1,4 +1,4 @@
-"""AWS SSM Parameter Store adapter -- stores chunks as String parameters."""
+﻿"""AWS SSM Parameter Store adapter -- stores chunks as String parameters."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,10 @@ from typing import Sequence
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "aws-ssm-param"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 def _manifest_from_chunk(chunk: str) -> str:

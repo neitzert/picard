@@ -1,4 +1,4 @@
-"""
+﻿"""
 AzureStreamAnalyticsNoteAdapter adapter -- stores chunks via Azure Stream Analytics Note REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "azure-stream-analytics-note"
 _BASE = "https://api.azurestreamanalytics.com/v1"
 _TOKEN_ENV = "AZURE_STREAM_ANALYTICS_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

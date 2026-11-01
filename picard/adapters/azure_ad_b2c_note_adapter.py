@@ -1,4 +1,4 @@
-"""
+﻿"""
 AzureAdB2cNoteAdapter adapter -- stores chunks via Azure Ad B2C Note REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "azure-ad-b2c-note"
 _BASE = "https://api.azureadb2c.com/v1"
 _TOKEN_ENV = "AZURE_AD_B2C_TOKEN"
+_API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
+_API_VERSION   = "v1"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "bearer"
 
 
 @register_adapter

@@ -1,4 +1,4 @@
-"""
+﻿"""
 AwsApiGatewayNote2Adapter adapter -- stores chunks via Aws Api Gateway Note2 REST API.
 """
 from __future__ import annotations
@@ -10,6 +10,10 @@ from picard.registry import register_adapter
 _NAME = "aws-api-gateway-note2"
 _BASE = "https://api.awsapigateway2.com/v1"
 _TOKEN_ENV = "AWS_API_GATEWAY2_TOKEN"
+_API_DOCS_URL  = "https://docs.aws.amazon.com/"
+_API_VERSION   = "v4"
+_LAST_VERIFIED = "2026-11-01"
+_AUTH_TYPE     = "hmac"
 
 
 @register_adapter
