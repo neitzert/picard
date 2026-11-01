@@ -1475,21 +1475,55 @@ async function loadFiles() {
 
 // ── Global Tor Toggle ──
 
-function toggleGlobalTor() {
-  globalTorEnabled = !globalTorEnabled;
-  document.getElementById('global-tor-toggle').checked = globalTorEnabled;
-  document.getElementById('settings-tor-toggle').checked = globalTorEnabled;
-  if (globalTorEnabled) {
-    document.getElementById('tor-sidebar-dot').style.background = 'var(--green)';
-    document.getElementById('tor-settings-dot').style.background = 'var(--green)';
-    document.getElementById('tor-settings-label').textContent = 'Active';
-    document.getElementById('tor-settings-label').style.color = 'var(--green)';
+async function toggleGlobalTor() {
+  const turningOn = !globalTorEnabled;
+  // Immediately reflect in UI
+  globalTorEnabled = turningOn;
+  document.getElementById('global-tor-toggle').checked = turningOn;
+  document.getElementById('settings-tor-toggle').checked = turningOn;
+
+  if (turningOn) {
+    document.getElementById('tor-sidebar-status').textContent = 'Starting...';
+    document.getElementById('tor-settings-label').textContent = 'Starting...';
+    document.getElementById('tor-settings-label').style.color = 'var(--text3)';
+    try {
+      const r = await api('/tor/start', { method: 'POST' });
+      if (r.status === 'started' || r.status === 'already_running') {
+        document.getElementById('tor-sidebar-dot').style.background = 'var(--green)';
+        document.getElementById('tor-settings-dot').style.background = 'var(--green)';
+        document.getElementById('tor-settings-label').textContent = 'Running';
+        document.getElementById('tor-settings-label').style.color = 'var(--green)';
+        document.getElementById('tor-sidebar-status').textContent = 'SOCKS5 :' + (r.socks_proxy || '').split(':').pop();
+        toast('Tor started');
+      } else {
+        throw new Error(r.error || r.status);
+      }
+    } catch (e) {
+      // Revert toggle on failure
+      globalTorEnabled = false;
+      document.getElementById('global-tor-toggle').checked = false;
+      document.getElementById('settings-tor-toggle').checked = false;
+      document.getElementById('tor-sidebar-dot').style.background = 'var(--red, #ef4444)';
+      document.getElementById('tor-settings-dot').style.background = 'var(--red, #ef4444)';
+      document.getElementById('tor-settings-label').textContent = 'Failed';
+      document.getElementById('tor-settings-label').style.color = 'var(--red, #ef4444)';
+      document.getElementById('tor-sidebar-status').textContent = 'failed';
+      toast('Tor failed to start: ' + e.message, true);
+    }
   } else {
+    document.getElementById('tor-sidebar-status').textContent = 'Stopping...';
+    try {
+      await api('/tor/stop', { method: 'POST' });
+    } catch (e) { /* ignore */ }
     document.getElementById('tor-sidebar-dot').style.background = 'var(--text3)';
     document.getElementById('tor-settings-dot').style.background = 'var(--text3)';
-    document.getElementById('tor-settings-label').textContent = 'Inactive';
+    document.getElementById('tor-settings-label').textContent = 'Stopped';
     document.getElementById('tor-settings-label').style.color = 'var(--text2)';
+    document.getElementById('tor-sidebar-status').textContent = 'SOCKS5 :9050';
+    toast('Tor stopped');
   }
+
+  await torCheckStatus();
 }
 
 // ── VPN ──
