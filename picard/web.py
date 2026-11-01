@@ -735,6 +735,186 @@ async def wizard_llm_config():
     }
 
 
+# ── LLM config persistence ─────────────────────────────────────────────────
+
+_LLM_CONFIG_PATH = Path.home() / ".picard" / "picard.toml"
+
+
+def _read_llm_from_toml() -> dict:
+    """Read [llm] section from ~/.picard/picard.toml if it exists."""
+    import tomllib
+    if not _LLM_CONFIG_PATH.exists():
+        return {}
+    try:
+        with open(_LLM_CONFIG_PATH, "rb") as f:
+            data = tomllib.load(f)
+        return data.get("llm", {})
+    except Exception:
+        return {}
+
+
+def _write_llm_to_toml(url: str, key: str, model: str) -> None:
+    """Write [llm] section to ~/.picard/picard.toml, preserving other sections."""
+    import re as _re
+    _LLM_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    text = _LLM_CONFIG_PATH.read_text(encoding="utf-8") if _LLM_CONFIG_PATH.exists() else ""
+    # Remove existing [llm] section (everything from [llm] to the next section or EOF)
+    text = _re.sub(r'\[llm\][^\[]*', '', text, flags=_re.S).strip()
+    escaped_url = url.replace('"', '\\"')
+    escaped_key = key.replace('"', '\\"')
+    escaped_model = model.replace('"', '\\"')
+    llm_block = f'\n\n[llm]\nurl = "{escaped_url}"\nkey = "{escaped_key}"\nmodel = "{escaped_model}"\n'
+    _LLM_CONFIG_PATH.write_text(text + llm_block, encoding="utf-8")
+
+
+@app.get("/api/llm/config")
+async def get_llm_config():
+    """Return current LLM config with masked key and config source."""
+    from picard.wizard import _DEFAULT_LLM_URL, _DEFAULT_LLM_MODEL
+    toml_llm = _read_llm_from_toml()
+
+    if toml_llm:
+        url = toml_llm.get("url", _DEFAULT_LLM_URL)
+        key = toml_llm.get("key", "")
+        model = toml_llm.get("model", _DEFAULT_LLM_MODEL)
+        source = "config"
+    elif os.environ.get("PICARD_LLM_URL") or os.environ.get("PICARD_LLM_KEY"):
+        url = os.environ.get("PICARD_LLM_URL", _DEFAULT_LLM_URL)
+        key = os.environ.get("PICARD_LLM_KEY", os.environ.get("OPENAI_API_KEY", ""))
+        model = os.environ.get("PICARD_LLM_MODEL", _DEFAULT_LLM_MODEL)
+        source = "env"
+    else:
+        url = _DEFAULT_LLM_URL
+        key = ""
+        model = _DEFAULT_LLM_MODEL
+        source = "default"
+
+    masked_key = ""
+    if key:
+        if len(key) > 8:
+            masked_key = key[:4] + "..." + key[-4:]
+        else:
+            masked_key = "***"
+
+    return JSONResponse({
+        "url": url,
+        "key_masked": masked_key,
+        "key_set": bool(key),
+        "model": model,
+        "source": source,
+    })
+
+
+@app.post("/api/llm/config")
+async def save_llm_config(request: Request):
+    """Save LLM configuration to ~/.picard/picard.toml [llm] section."""
+    data = await request.json()
+    url = str(data.get("url", "")).strip()
+    key = str(data.get("key", "")).strip()
+    model = str(data.get("model", "")).strip()
+    if not url:
+        raise HTTPException(status_code=400, detail="url is required")
+    if not model:
+        from picard.wizard import _DEFAULT_LLM_MODEL
+        model = _DEFAULT_LLM_MODEL
+    # If key is masked placeholder, preserve existing key
+    if key in ("***",) or (key.endswith("...") and len(key) < 20):
+        existing = _read_llm_from_toml()
+        if not existing:
+            existing_key = os.environ.get("PICARD_LLM_KEY", os.environ.get("OPENAI_API_KEY", ""))
+        else:
+            existing_key = existing.get("key", "")
+        key = existing_key
+    _write_llm_to_toml(url, key, model)
+    # Reload env vars so current process picks up changes immediately
+    os.environ["PICARD_LLM_URL"] = url
+    if key:
+        os.environ["PICARD_LLM_KEY"] = key
+    os.environ["PICARD_LLM_MODEL"] = model
+    return JSONResponse({"status": "saved"})
+
+
+@app.post("/api/credentials/env")
+async def save_env_credential(request: Request):
+    """Save an adapter env var to ~/.picard/picard.toml [env] section and current process env."""
+    import re as _re
+    data = await request.json()
+    name = str(data.get("name", "")).strip()
+    value = str(data.get("value", "")).strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="name is required")
+    if not value:
+        raise HTTPException(status_code=400, detail="value is required")
+    _LLM_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    text = _LLM_CONFIG_PATH.read_text(encoding="utf-8") if _LLM_CONFIG_PATH.exists() else ""
+    # Remove existing entry for this key in [env] section
+    # Strategy: parse simply -- replace key line if [env] exists, else append block
+    esc_val = value.replace('"', '\\"')
+    if '[env]' in text:
+        # Replace existing key if present
+        pattern = _re.compile(r'^' + _re.escape(name) + r'\s*=.*$', _re.M)
+        if pattern.search(text):
+            text = pattern.sub(f'{name} = "{esc_val}"', text)
+        else:
+            # Insert after [env] line
+            text = text.replace('[env]\n', f'[env]\n{name} = "{esc_val}"\n', 1)
+    else:
+        text = text.rstrip() + f'\n\n[env]\n{name} = "{esc_val}"\n'
+    _LLM_CONFIG_PATH.write_text(text, encoding="utf-8")
+    os.environ[name] = value
+    return JSONResponse({"status": "saved"})
+
+
+@app.get("/api/adapters/env-vars")
+async def adapter_env_vars():
+    """Return adapter families with their credential env vars and auth types."""
+    import re as _re
+    from collections import defaultdict as _dd
+    adapters_dir = Path(__file__).parent / "adapters"
+    families: dict = _dd(lambda: {"count": 0, "token_env": "", "auth_type": "none", "docs_url": "", "adapters": []})
+
+    for fname in sorted(adapters_dir.iterdir()):
+        if not fname.name.endswith(".py") or fname.name.startswith("__") or fname.name == "base.py":
+            continue
+        src = fname.read_text(encoding="utf-8", errors="ignore")
+        family = fname.stem.split("_")[0]
+        adapter_name = fname.stem.replace("_adapter", "").replace("_note", "")
+
+        token_m = _re.search(r'_TOKEN_ENV\s*=\s*"([^"]*)"', src)
+        auth_m = _re.search(r'_AUTH_TYPE\s*=\s*"([^"]*)"', src)
+        docs_m = _re.search(r'_API_DOCS_URL\s*=\s*"([^"]*)"', src)
+
+        token_env = token_m.group(1) if token_m else ""
+        auth_type = auth_m.group(1) if auth_m else "none"
+        docs_url = docs_m.group(1) if docs_m else ""
+
+        entry = families[family]
+        entry["count"] += 1
+        if token_env and not entry["token_env"]:
+            entry["token_env"] = token_env
+        if auth_type and auth_type != "none" and entry["auth_type"] == "none":
+            entry["auth_type"] = auth_type
+        if docs_url and not entry["docs_url"]:
+            entry["docs_url"] = docs_url
+        if len(entry["adapters"]) < 5:
+            entry["adapters"].append(adapter_name)
+
+    result = []
+    for family, data in sorted(families.items()):
+        result.append({
+            "family": family,
+            "count": data["count"],
+            "token_env": data["token_env"],
+            "auth_type": data["auth_type"],
+            "docs_url": data["docs_url"],
+            "adapters": data["adapters"],
+        })
+
+    # Sort: families with credentials first, then alphabetical
+    result.sort(key=lambda x: (x["token_env"] == "", x["family"]))
+    return JSONResponse({"families": result})
+
+
 # ── helpers ───────────────────────────────────────────────────────────────
 
 def _is_credential_param(name: str) -> bool:

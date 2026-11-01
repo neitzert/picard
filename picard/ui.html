@@ -791,20 +791,77 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
 
       <!-- Credentials -->
       <div class="panel" id="panel-credentials">
+
+        <!-- LLM Config -->
         <div class="card">
           <div class="card-header">
-            <h3>Credential Manager</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">
-              Credentials are stored in the OS keyring, referenced by config.toml
-            </span>
+            <h3>LLM Configuration</h3>
+            <span style="color:var(--text3);font-size:11px;margin-left:auto">Used by the adapter wizard and update-adapter skill</span>
           </div>
-          <div class="card-body" id="credentials-body">
-            <p style="color:var(--text2)">Select a configured adapter to manage its credentials.</p>
+          <div class="card-body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+              <button class="btn btn-sm" onclick="llmQuickFill('https://api.openai.com/v1','gpt-4o')">OpenAI</button>
+              <button class="btn btn-sm" onclick="llmQuickFill('http://localhost:11434/v1','llama3.2')">Ollama (local)</button>
+              <button class="btn btn-sm" onclick="llmQuickFill('http://localhost:1234/v1','local-model')">LM Studio</button>
+              <button class="btn btn-sm" onclick="llmQuickFill('https://api.anthropic.com/v1','claude-sonnet-4-5')">Anthropic</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 180px;gap:12px;align-items:end">
+              <div class="form-group" style="margin:0">
+                <label>Base URL</label>
+                <input type="text" id="llm-url" placeholder="https://api.openai.com/v1">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label>API Key</label>
+                <input type="password" id="llm-key" placeholder="sk-... (leave blank for local)">
+              </div>
+              <div class="form-group" style="margin:0">
+                <label>Model</label>
+                <input type="text" id="llm-model" placeholder="gpt-4o">
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+              <button class="btn btn-primary" onclick="saveLlmConfig()">Save LLM Config</button>
+              <span id="llm-source" style="font-size:11px;color:var(--text3)"></span>
+            </div>
           </div>
         </div>
+
+        <!-- Adapter Credentials -->
         <div class="card">
-          <div class="card-header"><h3>Configured Adapters with Credential Fields</h3></div>
-          <div class="card-body" style="padding:0">
+          <div class="card-header">
+            <h3>Adapter Credentials</h3>
+            <span id="cred-family-count" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
+          </div>
+          <div class="card-body" style="padding-bottom:0">
+            <input type="search" id="cred-search" placeholder="Search adapters, env vars, auth types..."
+              oninput="filterCredFamilies()"
+              style="width:100%;box-sizing:border-box;margin-bottom:12px">
+          </div>
+          <div style="max-height:420px;overflow-y:auto;border-top:1px solid var(--border)">
+            <table id="cred-families-table">
+              <thead style="position:sticky;top:0;background:var(--surface)">
+                <tr>
+                  <th>Family</th>
+                  <th>Adapters</th>
+                  <th>Env Var</th>
+                  <th>Auth</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cred-families-body">
+                <tr><td colspan="5" style="color:var(--text2);text-align:center;padding:20px">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Active Adapter Credentials (collapsible) -->
+        <div class="card">
+          <div class="card-header" style="cursor:pointer" onclick="toggleCredTable()">
+            <h3>Active Adapter Credentials</h3>
+            <span id="cred-table-toggle" style="color:var(--text3);font-size:11px;margin-left:auto">&#9660; show</span>
+          </div>
+          <div id="cred-table-body" style="display:none;padding:0">
             <table>
               <thead>
                 <tr>
@@ -818,6 +875,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
             </table>
           </div>
         </div>
+
       </div>
 
       <!-- RAID -->
@@ -1280,6 +1338,7 @@ function switchTab(panel) {
   if (navBtn) navBtn.classList.add('active');
   document.getElementById(`panel-${panel}`).classList.add('active');
   document.getElementById('topbar-title').textContent = panelTitles[panel] || panel;
+  if (panel === 'credentials') loadCredPanel();
 }
 
 async function loadAll() {
@@ -1600,6 +1659,137 @@ async function saveAdapter() {
 
 // ── Credentials ──
 
+let credFamiliesAll = [];
+
+const AUTH_BADGE = {
+  bearer:   { bg: '#1a237e', fg: '#64b5f6', label: 'bearer' },
+  'api-key':{ bg: '#1b5e20', fg: '#81c784', label: 'api-key' },
+  hmac:     { bg: '#e65100', fg: '#ffb74d', label: 'hmac' },
+  basic:    { bg: '#37474f', fg: '#b0bec5', label: 'basic' },
+  oauth2:   { bg: '#311b92', fg: '#b388ff', label: 'oauth2' },
+  none:     { bg: 'transparent', fg: 'var(--text3)', label: 'none' },
+};
+
+function authBadge(auth) {
+  const s = AUTH_BADGE[auth] || AUTH_BADGE.none;
+  return `<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;background:${s.bg};color:${s.fg}">${s.label}</span>`;
+}
+
+async function loadCredPanel() {
+  try {
+    const [llmData, envData] = await Promise.all([
+      api('/llm/config'),
+      api('/adapters/env-vars'),
+    ]);
+    document.getElementById('llm-url').value = llmData.url || '';
+    document.getElementById('llm-key').value = llmData.key_masked || '';
+    document.getElementById('llm-model').value = llmData.model || '';
+    const srcMap = { config: 'saved in config file', env: 'from environment variables', default: 'using defaults' };
+    document.getElementById('llm-source').textContent = srcMap[llmData.source] || '';
+
+    credFamiliesAll = envData.families || [];
+    filterCredFamilies();
+  } catch (e) {
+    console.error('loadCredPanel', e);
+  }
+}
+
+function filterCredFamilies() {
+  const q = (document.getElementById('cred-search')?.value || '').toLowerCase();
+  const filtered = q
+    ? credFamiliesAll.filter(f =>
+        f.family.includes(q) ||
+        (f.token_env || '').toLowerCase().includes(q) ||
+        (f.auth_type || '').toLowerCase().includes(q) ||
+        f.adapters.some(a => a.toLowerCase().includes(q))
+      )
+    : credFamiliesAll;
+
+  const tbody = document.getElementById('cred-families-body');
+  const countEl = document.getElementById('cred-family-count');
+  const withCreds = filtered.filter(f => f.token_env);
+  const withoutCreds = filtered.filter(f => !f.token_env);
+
+  if (countEl) {
+    const total = credFamiliesAll.length;
+    countEl.textContent = filtered.length < total
+      ? `${filtered.length} of ${total} families`
+      : `${total} families`;
+  }
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text2);text-align:center;padding:20px">No results</td></tr>';
+    return;
+  }
+
+  function familyRow(f) {
+    const envCell = f.token_env
+      ? `<code style="font-size:11px;color:var(--accent)">${escapeHtml(f.token_env)}</code>`
+      : `<span style="color:var(--text3);font-size:11px">none</span>`;
+    const setBtn = f.token_env
+      ? `<button class="btn btn-sm" onclick="openEnvVarModal('${escapeAttr(f.family)}','${escapeAttr(f.token_env)}')">Set</button>`
+      : '';
+    return `<tr>
+      <td style="font-weight:600">${escapeHtml(f.family)}</td>
+      <td style="color:var(--text2);font-size:12px">${f.count}</td>
+      <td>${envCell}</td>
+      <td>${authBadge(f.auth_type)}</td>
+      <td style="text-align:right">${setBtn}</td>
+    </tr>`;
+  }
+
+  let html = '';
+  if (withCreds.length) html += withCreds.map(familyRow).join('');
+  if (withoutCreds.length && !q) {
+    html += `<tr><td colspan="5" style="color:var(--text3);font-size:11px;padding:6px 12px;background:var(--bg)">Protocols and file formats (no credentials needed)</td></tr>`;
+    html += withoutCreds.map(familyRow).join('');
+  } else if (withoutCreds.length) {
+    html += withoutCreds.map(familyRow).join('');
+  }
+  tbody.innerHTML = html;
+}
+
+function openEnvVarModal(family, envVar) {
+  _credIsEnvVar = true;
+  document.getElementById('cred-adapter').value = family;
+  document.getElementById('cred-param').value = envVar;
+  document.getElementById('cred-value').value = '';
+  document.getElementById('cred-modal-title').textContent = `Set ${envVar}`;
+  document.getElementById('modal-credential').classList.add('active');
+}
+
+function toggleCredTable() {
+  const body = document.getElementById('cred-table-body');
+  const tog = document.getElementById('cred-table-toggle');
+  if (body.style.display === 'none') {
+    body.style.display = '';
+    tog.textContent = '▲ hide';
+  } else {
+    body.style.display = 'none';
+    tog.textContent = '▼ show';
+  }
+}
+
+function llmQuickFill(url, model) {
+  document.getElementById('llm-url').value = url;
+  document.getElementById('llm-model').value = model;
+  document.getElementById('llm-key').focus();
+}
+
+async function saveLlmConfig() {
+  const url = document.getElementById('llm-url').value.trim();
+  const key = document.getElementById('llm-key').value.trim();
+  const model = document.getElementById('llm-model').value.trim();
+  if (!url) { toast('Base URL is required', true); return; }
+  try {
+    await api('/llm/config', { method: 'POST', body: { url, key, model } });
+    toast('LLM config saved');
+    document.getElementById('llm-source').textContent = 'saved in config file';
+  } catch (e) {
+    toast(e.message || 'Save failed', true);
+  }
+}
+
 function renderCredentials() {
   const rows = [];
   for (const cfg of configuredData) {
@@ -1639,6 +1829,8 @@ function openCredential(adapterName, paramName) {
   document.getElementById('modal-credential').classList.add('active');
 }
 
+let _credIsEnvVar = false;
+
 async function saveCredential() {
   const adapterName = document.getElementById('cred-adapter').value;
   const paramName = document.getElementById('cred-param').value;
@@ -1646,14 +1838,25 @@ async function saveCredential() {
   if (!value) { toast('Value is required', true); return; }
 
   try {
-    await api('/credentials', {
-      method: 'POST',
-      body: { adapter_name: adapterName, param_name: paramName, value },
-    });
-    closeModal('modal-credential');
-    toast('Credential saved to keyring');
-    await loadConfigured();
-    renderCredentials();
+    if (_credIsEnvVar) {
+      // Save env var to picard.toml [env] section
+      await api('/credentials/env', {
+        method: 'POST',
+        body: { name: paramName, value },
+      });
+      closeModal('modal-credential');
+      toast(`${paramName} saved to config`);
+      _credIsEnvVar = false;
+    } else {
+      await api('/credentials', {
+        method: 'POST',
+        body: { adapter_name: adapterName, param_name: paramName, value },
+      });
+      closeModal('modal-credential');
+      toast('Credential saved to keyring');
+      await loadConfigured();
+      renderCredentials();
+    }
   } catch (e) {
     toast(e.message, true);
   }

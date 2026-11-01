@@ -41,10 +41,23 @@ _DEFAULT_LLM_MODEL = "gpt-4o"
 
 
 def llm_config() -> tuple[str, str, str]:
-    """Return (base_url, api_key, model) from environment, with defaults."""
-    url = os.getenv("PICARD_LLM_URL", _DEFAULT_LLM_URL).rstrip("/")
-    key = os.getenv("PICARD_LLM_KEY", os.getenv("OPENAI_API_KEY", ""))
-    model = os.getenv("PICARD_LLM_MODEL", _DEFAULT_LLM_MODEL)
+    """Return (base_url, api_key, model).
+
+    Priority: ~/.picard/picard.toml [llm] > env vars > defaults.
+    """
+    toml_llm: dict = {}
+    try:
+        import tomllib
+        _cfg_path = Path.home() / ".picard" / "picard.toml"
+        if _cfg_path.exists():
+            with open(_cfg_path, "rb") as _f:
+                toml_llm = tomllib.load(_f).get("llm", {})
+    except Exception:
+        pass
+
+    url = (toml_llm.get("url") or os.getenv("PICARD_LLM_URL", _DEFAULT_LLM_URL)).rstrip("/")
+    key = toml_llm.get("key") or os.getenv("PICARD_LLM_KEY", os.getenv("OPENAI_API_KEY", ""))
+    model = toml_llm.get("model") or os.getenv("PICARD_LLM_MODEL", _DEFAULT_LLM_MODEL)
     return url, key, model
 
 # --------------------------------------------------------------------------- #
