@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BROWSERSTACK_TOKEN"
 _API_DOCS_URL  = "https://www.browserstack.com/docs/automate/api-reference/selenium/introduction"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:345ff717970f707a"
 _AUTH_TYPE     = "bearer"
 
 

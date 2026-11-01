@@ -13,6 +13,7 @@ _TOKEN_ENV     = "THOUSANDEYES_TOKEN"
 _API_DOCS_URL  = "https://developer.cisco.com/docs/thousandeyes/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:91e2216dec136132"
 _AUTH_TYPE     = "bearer"
 
 

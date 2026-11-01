@@ -11,6 +11,7 @@ _ADAPTER_NAME = 'expensify-comment'
 _API_DOCS_URL  = "https://integrations.expensify.com/Integration-Server/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7fd615a1b6d3057e"
 _AUTH_TYPE     = "basic"
 
 

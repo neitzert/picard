@@ -13,6 +13,7 @@ _TOKEN_ENV = "NOWCERTS_TOKEN"
 _API_DOCS_URL  = "https://api.nowcerts.com/Help"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:132f2108e8b50918"
 _AUTH_TYPE     = "bearer"
 
 

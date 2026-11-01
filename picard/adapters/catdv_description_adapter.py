@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CATDV_TOKEN"
 _API_DOCS_URL  = "https://catdv.com/support/catdv-rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c7fd76e3d21f5c26"
 _AUTH_TYPE     = "bearer"
 
 

@@ -8,6 +8,7 @@ _ADAPTER_NAME = "calendly-event-desc"
 _API_DOCS_URL  = "https://developer.calendly.com/api-docs/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:24cad4d5231241ca"
 _AUTH_TYPE     = "none"
 
 

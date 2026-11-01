@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QUICKBASE2_TOKEN"
 _API_DOCS_URL  = "https://developer.quickbase.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7839b69c0abba986"
 _AUTH_TYPE     = "bearer"
 
 

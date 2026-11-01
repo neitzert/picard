@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PICOLISP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://picolisp.com/wiki/?home"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6562d4a8bf24b0b9"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.picolisp.com/v1"
 

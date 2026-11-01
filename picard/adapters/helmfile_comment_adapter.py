@@ -14,6 +14,7 @@ _TOKEN_ENV     = "HELMFILE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://helmfile.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a5bd093fa0c743f"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.helmfile.com/v1"
 

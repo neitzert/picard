@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RSPACE_TOKEN"
 _API_DOCS_URL  = "https://community.researchspace.com/public/apiDocs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:710f053cddebc86f"
 _AUTH_TYPE     = "bearer"
 
 

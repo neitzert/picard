@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LOGIC_PRO_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d55831e46c3bd3a2"
 _AUTH_TYPE     = "bearer"
 
 

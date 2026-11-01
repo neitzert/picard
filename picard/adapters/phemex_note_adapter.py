@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PHEMEX_TOKEN"
 _API_DOCS_URL  = "https://phemex-docs.github.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a0e727544828c5f"
 _AUTH_TYPE     = "bearer"
 
 

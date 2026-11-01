@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHAPEFILE_DBF_TOKEN"
 _API_DOCS_URL  = "https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b6ba1ccd97b06b0c"
 _AUTH_TYPE     = "bearer"
 
 

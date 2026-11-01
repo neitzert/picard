@@ -21,6 +21,7 @@ _INDEX_TTL     = 86_400 * 30  # 30 days
 _API_DOCS_URL  = "https://docs.momentohq.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:608475e037e30bf0"
 _AUTH_TYPE     = "api-key"
 
 

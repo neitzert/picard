@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AVIF_XMP_TOKEN"
 _API_DOCS_URL  = "https://aomediacodec.github.io/av1-avif/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1c4ba3c20e8993e8"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SPEC_SHARP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.microsoft.com/en-us/research/project/spec/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ea89327212a9b85e"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.spec.com/v1"
 

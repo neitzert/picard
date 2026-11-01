@@ -14,6 +14,7 @@ _NAME          = "patent-xml-comment"
 _API_DOCS_URL  = "https://www.uspto.gov/learning-and-resources/xml-resources"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1fd2a595f8d41c2d"
 _AUTH_TYPE     = "none"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "LUA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.lua.org/manual/5.4/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:86bb89485dbe5b02"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lua.com/v1"
 

@@ -14,6 +14,7 @@ _NAME = "aprs-status"
 _API_DOCS_URL  = "http://www.aprs-is.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5b12a61ead066dac"
 _AUTH_TYPE     = "none"
 
 

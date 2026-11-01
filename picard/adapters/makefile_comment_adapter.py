@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MAKEFILE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.gnu.org/software/make/manual/make.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ed6939229c2b007a"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.makefile.com/v1"
 

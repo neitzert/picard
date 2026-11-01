@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHECKOV_TOKEN"
 _API_DOCS_URL  = "https://www.checkov.io/1.Welcome/Quick%20Start.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7b5df5cf609124ac"
 _AUTH_TYPE     = "bearer"
 
 

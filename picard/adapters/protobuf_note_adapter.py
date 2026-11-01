@@ -13,6 +13,7 @@ _TOKEN_ENV = "PROTOBUF_TOKEN"
 _API_DOCS_URL  = "https://protobuf.dev/reference/protobuf/proto3-spec/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:379a42cd91daf54e"
 _AUTH_TYPE     = "bearer"
 
 

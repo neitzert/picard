@@ -13,6 +13,7 @@ _TOKEN_ENV = "SMARTSUPP_TOKEN"
 _API_DOCS_URL  = "https://docs.smartsupp.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06bd3596370a992e"
 _AUTH_TYPE     = "bearer"
 
 

@@ -20,6 +20,7 @@ _BASE          = "https://apis.roblox.com/datastores/v1/universes"
 _API_DOCS_URL  = "https://create.roblox.com/docs/reference/cloud"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:529e97076b22c652"
 _AUTH_TYPE     = "api-key"
 
 

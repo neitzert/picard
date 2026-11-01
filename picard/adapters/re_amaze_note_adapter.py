@@ -12,6 +12,7 @@ _API_BASE = 'https://www.reamaze.com/api/v1'
 _API_DOCS_URL  = "https://www.reamaze.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5a653a3efca43322"
 _AUTH_TYPE     = "basic"
 
 

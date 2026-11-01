@@ -14,6 +14,7 @@ _TOKEN_ENV = "VBSCRIPT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/scripting-articles/t0aew7h6(v=vs.84)"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f6dfc9a29d5386c2"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vbscript.com/v1"
 

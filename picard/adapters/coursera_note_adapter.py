@@ -13,6 +13,7 @@ _TOKEN_ENV = "COURSERA_TOKEN"
 _API_DOCS_URL  = "https://building.coursera.org/app-platform/catalog/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4291e2616eecf365"
 _AUTH_TYPE     = "bearer"
 
 

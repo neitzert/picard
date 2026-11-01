@@ -14,6 +14,7 @@ _TOKEN_ENV = "HEX_DUMP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://hexdocs.pm/hex/api-reference.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eb7368e4199af356"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hex.com/v1"
 

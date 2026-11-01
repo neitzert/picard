@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PERL6_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.raku.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0b2c6cbd19f78dad"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.perl6.com/v1"
 

@@ -27,6 +27,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://docs.kernel.org/admin-guide/cgroup-v2.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:64d32bc5cfe655d2"
 _AUTH_TYPE     = "none"
 
 _CG_ROOT = "/sys/fs/cgroup"

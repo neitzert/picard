@@ -13,6 +13,7 @@ _TOKEN_ENV = "SMS_BODY_TOKEN"
 _API_DOCS_URL  = "https://www.twilio.com/docs/sms/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6ce56412981cac3a"
 _AUTH_TYPE     = "bearer"
 
 

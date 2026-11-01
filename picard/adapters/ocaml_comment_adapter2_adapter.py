@@ -14,6 +14,7 @@ _TOKEN_ENV     = "OCAML_COMMENT_ADAPTER2_API_TOKEN"
 _API_DOCS_URL  = "https://v2.ocaml.org/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:927b85a75efda885"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ocaml.com/v1"
 

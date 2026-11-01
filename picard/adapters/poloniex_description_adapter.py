@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POLONIEX_TOKEN"
 _API_DOCS_URL  = "https://docs.poloniex.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:64d3d8c827b760e4"
 _AUTH_TYPE     = "bearer"
 
 

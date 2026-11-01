@@ -14,6 +14,7 @@ _NAME          = "gps-nmea-comment"
 _API_DOCS_URL  = "https://www.nmea.org/nmea-0183.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62e2c60c4c0b1946"
 _AUTH_TYPE     = "none"
 
 

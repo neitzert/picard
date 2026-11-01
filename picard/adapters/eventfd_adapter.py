@@ -26,6 +26,7 @@ _NAME          = "eventfd"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man2/eventfd.2.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a4ca89c600cfa7e"
 _AUTH_TYPE     = "none"
 _EFD_CLOEXEC = 0o2000000
 

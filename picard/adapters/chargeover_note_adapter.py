@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHARGEOVER_TOKEN"
 _API_DOCS_URL  = "https://developer.chargeover.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d5d61cf50525edfc"
 _AUTH_TYPE     = "bearer"
 
 

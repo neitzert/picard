@@ -14,6 +14,7 @@ _TOKEN_ENV     = "LISP_DIALECT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.lispworks.com/documentation/HyperSpec/Front/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:025d342ac2d560b6"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lisp.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "HIPPO_MANAGER_TOKEN"
 _API_DOCS_URL  = "https://developer.hippovideo.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:01c3046d0c72df73"
 _AUTH_TYPE     = "bearer"
 
 

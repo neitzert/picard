@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PLPGSQL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/plpgsql.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3a7f18f55cc226f6"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.plpgsql.com/v1"
 

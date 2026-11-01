@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BOOKSTACK_TOKEN"
 _API_DOCS_URL  = "https://demo.bookstackapp.com/api/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:65a3c84258507e79"
 _AUTH_TYPE     = "bearer"
 
 

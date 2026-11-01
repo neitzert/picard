@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MICHELSON_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://tezos.gitlab.io/michelson-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6e4aa329879908dd"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.michelson.com/v1"
 

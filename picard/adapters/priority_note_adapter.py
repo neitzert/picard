@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PRIORITY_TOKEN"
 _API_DOCS_URL  = "https://prioritysoftware.github.io/restapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:42f0429b8983e2a1"
 _AUTH_TYPE     = "bearer"
 
 

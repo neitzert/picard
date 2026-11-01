@@ -23,6 +23,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://git-scm.com/docs/git-notes"
 _API_VERSION   = "git-2.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6473987bc8a885d8"
 _AUTH_TYPE     = "none"
 
 

@@ -28,6 +28,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://www.freedesktop.org/software/systemd/man/sd_journal_send.html"
 _API_VERSION   = "systemd-250+"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31b6fe22a209c644"
 _AUTH_TYPE     = "none"
 
 try:

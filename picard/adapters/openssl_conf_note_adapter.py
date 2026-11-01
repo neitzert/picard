@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENSSL_CONF_TOKEN"
 _API_DOCS_URL  = "https://www.openssl.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:08ed89afff9e2f1f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "ITCH_IO_TOKEN"
 _API_DOCS_URL  = "https://itch.io/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f99bae6577e30f21"
 _AUTH_TYPE     = "bearer"
 
 

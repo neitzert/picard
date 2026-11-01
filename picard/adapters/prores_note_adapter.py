@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PRORES_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/avfoundation/media_reading_and_writing"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ec3cc1e9b106b5b2"
 _AUTH_TYPE     = "bearer"
 
 

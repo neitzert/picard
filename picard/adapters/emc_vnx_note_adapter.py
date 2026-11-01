@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EMC_VNX_TOKEN"
 _API_DOCS_URL  = "https://developer.dell.com/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06df82b067676ea1"
 _AUTH_TYPE     = "bearer"
 
 

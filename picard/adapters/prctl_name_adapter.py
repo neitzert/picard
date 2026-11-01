@@ -29,6 +29,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man2/prctl.2.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5024380b1152b90d"
 _AUTH_TYPE     = "none"
 
 _PR_SET_NAME = 15

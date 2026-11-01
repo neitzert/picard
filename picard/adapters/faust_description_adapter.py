@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FAUST_TOKEN"
 _API_DOCS_URL  = "https://faust-streaming.github.io/faust/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1ab683f7e7b10d42"
 _AUTH_TYPE     = "bearer"
 
 

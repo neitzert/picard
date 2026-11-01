@@ -21,6 +21,7 @@ _NAME = "webp-xmp"
 _API_DOCS_URL  = "https://developers.google.com/speed/webp/docs/riff_container"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d6281500a38f2749"
 _AUTH_TYPE     = "none"
 
 _VP8L_1X1_WHITE = bytes([

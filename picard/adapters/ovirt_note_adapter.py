@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OVIRT_TOKEN"
 _API_DOCS_URL  = "https://ovirt.github.io/ovirt-engine-api-model/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9ec9c9ff5d83791d"
 _AUTH_TYPE     = "bearer"
 
 

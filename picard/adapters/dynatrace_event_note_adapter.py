@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "dynatrace-event-note"
 _API_DOCS_URL  = "https://docs.dynatrace.com/docs/dynatrace-api"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a32e8db0ab70144c"
 _AUTH_TYPE     = "bearer"
 
 

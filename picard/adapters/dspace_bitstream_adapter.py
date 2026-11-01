@@ -12,6 +12,7 @@ _ADAPTER_NAME  = "dspace-bitstream"
 _API_DOCS_URL  = "https://wiki.lyrasis.org/display/DSDOC7x/REST+API"
 _API_VERSION   = "v7"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6277931d077f54f2"
 _AUTH_TYPE     = "basic"
 
 

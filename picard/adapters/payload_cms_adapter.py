@@ -17,6 +17,7 @@ _NAME = "payload-cms"
 _API_DOCS_URL  = "https://payloadcms.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2d1c3e70bb094c79"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FUND_E_Z_TOKEN"
 _API_DOCS_URL  = "https://www.fundez.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:03f4dff958246721"
 _AUTH_TYPE     = "bearer"
 
 

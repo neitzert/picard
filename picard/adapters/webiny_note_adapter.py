@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WEBINY_TOKEN"
 _API_DOCS_URL  = "https://www.webiny.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cc551aa30f808f1e"
 _AUTH_TYPE     = "bearer"
 
 

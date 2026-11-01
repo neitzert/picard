@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BLAST_PRO_TOKEN"
 _API_DOCS_URL  = "https://docs.blast.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:49f8eb829e5c5668"
 _AUTH_TYPE     = "bearer"
 
 

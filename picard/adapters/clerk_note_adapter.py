@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CLERK_TOKEN"
 _API_DOCS_URL  = "https://clerk.com/docs/reference/backend-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7adab8dbe2d6b27f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SIGMA_RULE_TOKEN"
 _API_DOCS_URL  = "https://sigmahq.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c28761823338c13b"
 _AUTH_TYPE     = "bearer"
 
 

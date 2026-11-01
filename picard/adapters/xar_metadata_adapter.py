@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XAR_METADATA_TOKEN"
 _API_DOCS_URL  = "https://mackyle.github.io/xar/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2d0ee39d1298406b"
 _AUTH_TYPE     = "bearer"
 
 

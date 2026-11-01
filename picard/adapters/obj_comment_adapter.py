@@ -14,6 +14,7 @@ _TOKEN_ENV     = "OBJ_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://paulbourke.net/dataformats/obj/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c28c3222629306a6"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.obj.com/v1"
 

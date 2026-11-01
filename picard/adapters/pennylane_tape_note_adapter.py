@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PENNYLANE_TAPE_TOKEN"
 _API_DOCS_URL  = "https://docs.pennylane.ai/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:35e272aec95fbfa5"
 _AUTH_TYPE     = "bearer"
 
 

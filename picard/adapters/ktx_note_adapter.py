@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KTX_TOKEN"
 _API_DOCS_URL  = "https://www.khronos.org/ktx/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:37ee7354406c1fc9"
 _AUTH_TYPE     = "bearer"
 
 

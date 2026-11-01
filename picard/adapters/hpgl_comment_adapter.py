@@ -14,6 +14,7 @@ _TOKEN_ENV     = "HPGL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.hp.com/ctg/Manual/bpl13210.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d9e9d56c1a60504c"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hpgl.com/v1"
 

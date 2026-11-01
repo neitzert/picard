@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ZED_TOKEN"
 _API_DOCS_URL  = "https://zed.dev/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:03485de4bbc9c461"
 _AUTH_TYPE     = "bearer"
 
 

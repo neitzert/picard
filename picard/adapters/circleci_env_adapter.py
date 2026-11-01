@@ -20,6 +20,7 @@ _NAME          = "circleci-env"
 _API_DOCS_URL  = "https://circleci.com/docs/api/v2/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:329d86db84418b3b"
 _AUTH_TYPE     = "api-key"
 
 

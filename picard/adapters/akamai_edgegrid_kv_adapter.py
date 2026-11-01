@@ -24,6 +24,7 @@ _GROUP = "chunks"
 _API_DOCS_URL  = "https://techdocs.akamai.com/edgekv/reference/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:51da87c0295760d0"
 _AUTH_TYPE     = "hmac"
 
 

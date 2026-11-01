@@ -13,6 +13,7 @@ _TOKEN_ENV = "CISCO_SECUREX_TOKEN"
 _API_DOCS_URL  = "https://developer.cisco.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4aa8531e6fafb9a3"
 _AUTH_TYPE     = "bearer"
 
 

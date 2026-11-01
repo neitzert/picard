@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "esp8266-rtc-mem"
 _API_DOCS_URL  = "https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31e509aefd799d67"
 _AUTH_TYPE     = "none"
 
 

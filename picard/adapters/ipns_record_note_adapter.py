@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IPNS_RECORD_TOKEN"
 _API_DOCS_URL  = "https://specs.ipfs.tech/ipns/ipns-record/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:17cbd111ce4838a4"
 _AUTH_TYPE     = "bearer"
 
 

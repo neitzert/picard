@@ -13,6 +13,7 @@ _TOKEN_ENV = "PROXMOX_TOKEN"
 _API_DOCS_URL  = "https://pve.proxmox.com/pve-docs/api-viewer/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:518109442d3d3e32"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GEOHASH_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "http://geohash.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:48289c73023d8304"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.geohash.com/v1"
 

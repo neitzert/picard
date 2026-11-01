@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZENEFITS_TOKEN"
 _API_DOCS_URL  = "https://developers.zenefits.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2d9ce1e120b1f27d"
 _AUTH_TYPE     = "bearer"
 
 

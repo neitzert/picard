@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BETHESDA_TOKEN"
 _API_DOCS_URL  = "https://api.bethesda.net/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7fcad327fc4d84e7"
 _AUTH_TYPE     = "bearer"
 
 

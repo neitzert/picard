@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsCaaNoteAdapter adapter -- stores chunks via Dns Caa Note REST API.
 """
 from __future__ import annotations

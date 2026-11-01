@@ -14,6 +14,7 @@ _TOKEN_ENV     = "QBASIC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/previous-versions/windows/desktop/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62ed96edd8244156"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.qbasic.com/v1"
 

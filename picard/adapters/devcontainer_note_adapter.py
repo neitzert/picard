@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "devcontainer-note"
 _API_DOCS_URL  = "https://containers.dev/implementors/json_reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0218324906fdecd7"
 _AUTH_TYPE     = "none"
 
 

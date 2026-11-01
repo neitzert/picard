@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROFIT_CO_TOKEN"
 _API_DOCS_URL  = "https://www.profit.co/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:660f610bef4b603f"
 _AUTH_TYPE     = "bearer"
 
 

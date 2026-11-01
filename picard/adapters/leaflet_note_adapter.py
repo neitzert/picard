@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LEAFLET_TOKEN"
 _API_DOCS_URL  = "https://leafletjs.com/reference.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26d8d64c2f8547c6"
 _AUTH_TYPE     = "bearer"
 
 

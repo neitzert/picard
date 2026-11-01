@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROFIBUS_DIAGNOSTICS_TOKEN"
 _API_DOCS_URL  = "https://www.profibus.com/technology/profibus/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:51b72907355f1ad5"
 _AUTH_TYPE     = "bearer"
 
 

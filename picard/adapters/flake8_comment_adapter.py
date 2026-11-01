@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FLAKE8_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://flake8.pycqa.org/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7da96a3fe5c34d7e"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.flake8.com/v1"
 

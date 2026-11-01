@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TALABAT_DESC_TOKEN"
 _API_DOCS_URL  = "https://developer.talabat.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58c2960b6d04dc6a"
 _AUTH_TYPE     = "bearer"
 
 

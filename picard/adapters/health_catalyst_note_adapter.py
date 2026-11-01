@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HEALTH_CATALYST_TOKEN"
 _API_DOCS_URL  = "https://docs.healthcatalyst.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4fd6e657f0be3915"
 _AUTH_TYPE     = "bearer"
 
 

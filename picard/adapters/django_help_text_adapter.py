@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DJANGO_HELP_TEXT_TOKEN"
 _API_DOCS_URL  = "https://docs.djangoproject.com/en/stable/ref/models/fields/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d1db83d3e2df59dc"
 _AUTH_TYPE     = "bearer"
 
 

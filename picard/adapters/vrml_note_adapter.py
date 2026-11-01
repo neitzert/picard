@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VRML_TOKEN"
 _API_DOCS_URL  = "https://www.web3d.org/documents/specifications/14772/V2.0/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f009e34fc176859c"
 _AUTH_TYPE     = "bearer"
 
 

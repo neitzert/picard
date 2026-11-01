@@ -13,6 +13,7 @@ _TOKEN_ENV = "J1939_TOKEN"
 _API_DOCS_URL  = "https://www.sae.org/standards/content/j1939/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cee36daa4aeecf89"
 _AUTH_TYPE     = "bearer"
 
 

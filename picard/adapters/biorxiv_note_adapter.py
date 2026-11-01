@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BIORXIV_TOKEN"
 _API_DOCS_URL  = "https://api.biorxiv.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58f1000f83c18db8"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GRAPHQL_SCHEMA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://spec.graphql.org/"
 _API_VERSION   = "2021"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e46fc5661283c622"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.graphql.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VORBIS_COMMENT_EXTRA_API_TOKEN"
 _API_DOCS_URL  = "https://xiph.org/vorbis/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6ce49ace43dc8739"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vorbis.com/v1"
 

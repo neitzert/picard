@@ -22,6 +22,7 @@ _NAME          = "flac_metadata"
 _API_DOCS_URL  = "https://xiph.org/flac/format.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a83bcf334212f3f"
 _AUTH_TYPE     = "none"
 
 # Minimal valid FLAC file: fLaC marker + STREAMINFO block (34 bytes)

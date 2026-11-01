@@ -13,6 +13,7 @@ _TOKEN_ENV = "RECURLY2_TOKEN"
 _API_DOCS_URL  = "https://developers.recurly.com/api/v2021-02-25/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31babc46a6febf84"
 _AUTH_TYPE     = "bearer"
 
 

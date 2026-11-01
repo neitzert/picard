@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ROSTERFY_TOKEN"
 _API_DOCS_URL  = "https://developer.rosterfy.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:08e8b77f82cf6521"
 _AUTH_TYPE     = "bearer"
 
 

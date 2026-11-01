@@ -13,6 +13,7 @@ _TOKEN_ENV = "THRIFT_FIELD_TOKEN"
 _API_DOCS_URL  = "https://thrift.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cac42c31bc704b3e"
 _AUTH_TYPE     = "bearer"
 
 

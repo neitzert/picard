@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NUKE_TOKEN"
 _API_DOCS_URL  = "https://learn.foundry.com/nuke"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:75709ebb9a1737d9"
 _AUTH_TYPE     = "bearer"
 
 

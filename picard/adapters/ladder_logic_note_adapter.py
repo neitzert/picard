@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LADDER_LOGIC_TOKEN"
 _API_DOCS_URL  = "https://plcopen.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f4c7943822bb0609"
 _AUTH_TYPE     = "bearer"
 
 

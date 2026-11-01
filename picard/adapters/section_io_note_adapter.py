@@ -13,6 +13,7 @@ _TOKEN_ENV = "SECTION_IO_TOKEN"
 _API_DOCS_URL  = "https://docs.section.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:92ad73929b8cf0a8"
 _AUTH_TYPE     = "bearer"
 
 

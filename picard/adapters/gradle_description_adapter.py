@@ -13,6 +13,7 @@ _TOKEN_ENV = "GRADLE_TOKEN"
 _API_DOCS_URL  = "https://docs.gradle.com/enterprise/api-manual/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d13f8a8fb91a9722"
 _AUTH_TYPE     = "bearer"
 
 

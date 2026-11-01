@@ -14,6 +14,7 @@ _TOKEN_ENV     = "HY_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.hylang.org/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f4c7883bcb3ae3e8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hy.com/v1"
 

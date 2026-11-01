@@ -19,6 +19,7 @@ _API = "https://api.travis-ci.com"
 _API_DOCS_URL  = "https://developer.travis-ci.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8b2ea58edf9b9473"
 _AUTH_TYPE     = "none"
 _NAME = "travis-env"
 

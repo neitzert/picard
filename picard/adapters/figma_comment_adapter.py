@@ -18,6 +18,7 @@ _API           = "https://api.figma.com/v1"
 _API_DOCS_URL  = "https://www.figma.com/developers/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e52adfcdea8965c0"
 _AUTH_TYPE     = "bearer"
 
 

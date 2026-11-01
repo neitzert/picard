@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ANSYS_TOKEN"
 _API_DOCS_URL  = "https://developer.ansys.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5ffc2d026f6d5e0c"
 _AUTH_TYPE     = "bearer"
 
 

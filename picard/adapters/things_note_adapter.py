@@ -13,6 +13,7 @@ _TOKEN_ENV     = "THINGS_TOKEN"
 _API_DOCS_URL  = "https://culturedcode.com/things/support/articles/2803573/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2d985f59195a78b8"
 _AUTH_TYPE     = "bearer"
 
 

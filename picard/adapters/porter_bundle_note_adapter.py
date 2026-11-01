@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PORTER_BUNDLE_TOKEN"
 _API_DOCS_URL  = "https://docs.porter.run/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0afde76da8976e49"
 _AUTH_TYPE     = "bearer"
 
 

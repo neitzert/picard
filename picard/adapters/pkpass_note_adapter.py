@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PKPASS_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/walletpasses"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a5c011378e51b400"
 _AUTH_TYPE     = "bearer"
 
 

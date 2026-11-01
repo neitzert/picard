@@ -14,6 +14,7 @@ _NAME = "ax25-packet"
 _API_DOCS_URL  = "https://www.ax25.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3699acac0d58b13b"
 _AUTH_TYPE     = "none"
 
 

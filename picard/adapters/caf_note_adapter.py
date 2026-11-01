@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CAF_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/MusicAudio/Reference/CAFSpec/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ab27e37af40204e1"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PL_SQL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e18e0d9ff7a43174"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.pl.com/v1"
 

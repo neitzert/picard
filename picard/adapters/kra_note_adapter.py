@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KRA_TOKEN"
 _API_DOCS_URL  = "https://krita.org/en/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f1c4733c031b2442"
 _AUTH_TYPE     = "bearer"
 
 

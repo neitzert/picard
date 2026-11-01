@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHIPWIRE_TOKEN"
 _API_DOCS_URL  = "https://www.shipwire.com/w/developers/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:56d05f21e3983b65"
 _AUTH_TYPE     = "bearer"
 
 

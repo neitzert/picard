@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOVERFLY_TOKEN"
 _API_DOCS_URL  = "https://hoverfly.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a688991e5e91e840"
 _AUTH_TYPE     = "bearer"
 
 

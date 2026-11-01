@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WEEKDONE_TOKEN"
 _API_DOCS_URL  = "https://weekdone.com/developer"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:076318bdfe271c52"
 _AUTH_TYPE     = "bearer"
 
 

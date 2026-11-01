@@ -13,6 +13,7 @@ _API_BASE = "https://api.figshare.com/v2"
 _API_DOCS_URL  = "https://docs.figshare.com/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5221eada074f284c"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EVENTBRITE_TOKEN"
 _API_DOCS_URL  = "https://www.eventbrite.com/platform/api"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:367b81980990d2a5"
 _AUTH_TYPE     = "bearer"
 
 

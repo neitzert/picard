@@ -14,6 +14,7 @@ _TOKEN_ENV     = "HFS_FINDER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.rejetto.com/hfs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0a10ea81b9268e58"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hfs.com/v1"
 

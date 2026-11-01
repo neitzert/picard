@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SHAKESPEARE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://shakespearelang.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bcf21be7427446d8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.shakespeare.com/v1"
 

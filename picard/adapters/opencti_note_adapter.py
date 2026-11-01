@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENCTI_TOKEN"
 _API_DOCS_URL  = "https://docs.opencti.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bcf21be7427446d8"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "DYNAMICS_NAV_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/dynamics365/"
 _API_VERSION   = "v9.2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ed7953f056608428"
 _AUTH_TYPE     = "bearer"
 
 

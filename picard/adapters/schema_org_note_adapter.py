@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SCHEMA_ORG_TOKEN"
 _API_DOCS_URL  = "https://schema.org/docs/developers.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:88dd1da7cbd2b745"
 _AUTH_TYPE     = "bearer"
 
 

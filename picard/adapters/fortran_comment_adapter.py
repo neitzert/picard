@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FORTRAN_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://fortran-lang.org/learn/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:48e1364a3b337da8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fortran.com/v1"
 

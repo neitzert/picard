@@ -13,6 +13,7 @@ _TOKEN_ENV = "FLODESK_TOKEN"
 _API_DOCS_URL  = "https://developers.flodesk.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d2dbf7ac00a0ba9"
 _AUTH_TYPE     = "bearer"
 
 

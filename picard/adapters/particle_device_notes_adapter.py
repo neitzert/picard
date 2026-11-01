@@ -10,6 +10,7 @@ _ADAPTER_NAME = "particle-device-notes"
 _API_DOCS_URL  = "https://docs.particle.io/reference/cloud-apis/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8f66862631b79c1e"
 _AUTH_TYPE     = "none"
 
 

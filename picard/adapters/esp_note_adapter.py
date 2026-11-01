@@ -13,6 +13,7 @@ _TOKEN_ENV = "ESP_TOKEN"
 _API_DOCS_URL  = "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8033303ee8cb365b"
 _AUTH_TYPE     = "bearer"
 
 

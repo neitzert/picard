@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AMUNDSEN_TOKEN"
 _API_DOCS_URL  = "https://www.amundsen.io/amundsen/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:605511404abe33f7"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "CRAFT_CMS_TOKEN"
 _API_DOCS_URL  = "https://craftcms.com/docs/5.x/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b1518c11ef12a2f"
 _AUTH_TYPE     = "bearer"
 
 

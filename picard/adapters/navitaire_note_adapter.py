@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NAVITAIRE_TOKEN"
 _API_DOCS_URL  = "https://developer.navitaire.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ccd510631a35c04c"
 _AUTH_TYPE     = "bearer"
 
 

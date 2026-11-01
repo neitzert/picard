@@ -13,6 +13,7 @@ _TOKEN_ENV = "LOFTY_TOKEN"
 _API_DOCS_URL  = "https://lofty.com"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ad4a07b22926681f"
 _AUTH_TYPE     = "bearer"
 
 

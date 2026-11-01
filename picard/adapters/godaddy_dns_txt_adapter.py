@@ -12,6 +12,7 @@ _API_BASE      = 'https://api.godaddy.com/v1'
 _API_DOCS_URL  = "https://developer.godaddy.com/doc"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:21c71398647a787f"
 _AUTH_TYPE     = "api-key"
 
 

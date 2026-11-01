@@ -13,6 +13,7 @@ _TOKEN_ENV = "SERCOS_IDENT_TOKEN"
 _API_DOCS_URL  = "https://www.sercos.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f17d7d76125260ca"
 _AUTH_TYPE     = "bearer"
 
 

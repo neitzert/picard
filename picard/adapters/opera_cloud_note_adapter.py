@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPERA_CLOUD_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/industries/hospitality/opera-cloud/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5d8f0c5caf3d0a12"
 _AUTH_TYPE     = "bearer"
 
 

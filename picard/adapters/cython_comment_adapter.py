@@ -14,6 +14,7 @@ _TOKEN_ENV = "CYTHON_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://cython.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5cde43e706d8f584"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.cython.com/v1"
 

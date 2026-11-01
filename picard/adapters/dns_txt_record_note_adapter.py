@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsTxtRecordNoteAdapter adapter -- stores chunks via Dns Txt Record Note REST API.
 """
 from __future__ import annotations

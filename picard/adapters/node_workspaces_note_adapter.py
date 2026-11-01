@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NODE_WORKSPACES_TOKEN"
 _API_DOCS_URL  = "https://docs.npmjs.com/cli/v10/using-npm/workspaces"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8d37048f274ee42b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KEDRO_TOKEN"
 _API_DOCS_URL  = "https://docs.kedro.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5e479f1f73fc997c"
 _AUTH_TYPE     = "bearer"
 
 

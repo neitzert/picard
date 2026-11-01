@@ -14,6 +14,7 @@ _TOKEN_ENV     = "REBOL3_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "http://www.rebol.com/r3/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:57c0553d817451f1"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.rebol3.com/v1"
 

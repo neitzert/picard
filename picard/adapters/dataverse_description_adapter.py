@@ -8,6 +8,7 @@ _ADAPTER_NAME = "dataverse-description"
 _API_DOCS_URL  = "https://guides.dataverse.org/en/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62168ba7175ffbf3"
 _AUTH_TYPE     = "bearer"
 
 

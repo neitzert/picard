@@ -14,6 +14,7 @@ _NAME = "ft8-free-text"
 _API_DOCS_URL  = "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.1.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:70e3172560a76004"
 _AUTH_TYPE     = "none"
 
 

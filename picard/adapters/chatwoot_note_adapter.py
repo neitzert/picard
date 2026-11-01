@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHATWOOT_TOKEN"
 _API_DOCS_URL  = "https://www.chatwoot.com/developers/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5767bd6b181b8ba5"
 _AUTH_TYPE     = "bearer"
 
 

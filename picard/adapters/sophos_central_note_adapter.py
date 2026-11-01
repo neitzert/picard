@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SOPHOS_CENTRAL_TOKEN"
 _API_DOCS_URL  = "https://developer.sophos.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:250d03eec9fcd138"
 _AUTH_TYPE     = "bearer"
 
 

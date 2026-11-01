@@ -13,6 +13,7 @@ _NAME          = "nacha-description"
 _API_DOCS_URL  = "https://www.nacha.org/rules"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38526f9f0bd376dd"
 _AUTH_TYPE     = "none"
 
 class NachaDescriptionAdapter(Adapter):

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BEARSSL_TOKEN"
 _API_DOCS_URL  = "https://bearssl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a48bcf4713d149e9"
 _AUTH_TYPE     = "bearer"
 
 

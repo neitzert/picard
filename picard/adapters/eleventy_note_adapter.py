@@ -13,6 +13,7 @@ _TOKEN_ENV = "ELEVENTY_TOKEN"
 _API_DOCS_URL  = "https://www.11ty.dev/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:320ba9b3cd24912e"
 _AUTH_TYPE     = "bearer"
 
 

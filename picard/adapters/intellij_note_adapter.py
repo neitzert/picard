@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INTELLIJ_TOKEN"
 _API_DOCS_URL  = "https://plugins.jetbrains.com/docs/intellij/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:94f376a459fc4b23"
 _AUTH_TYPE     = "bearer"
 
 

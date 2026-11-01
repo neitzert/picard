@@ -26,6 +26,7 @@ _REST_URL = "https://api.flickr.com/services/rest/"
 _API_DOCS_URL  = "https://www.flickr.com/services/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5de6230c46718462"
 _AUTH_TYPE     = "none"
 
 

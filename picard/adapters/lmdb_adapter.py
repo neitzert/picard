@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LMDB_TOKEN"
 _API_DOCS_URL  = "https://lmdb.readthedocs.io/en/release/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7dc2ced4124e6f32"
 _AUTH_TYPE     = "bearer"
 
 

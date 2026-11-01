@@ -13,6 +13,7 @@ _TOKEN_ENV = "BENCHMARK_EMAIL_TOKEN"
 _API_DOCS_URL  = "https://developer.benchmarkemail.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:992f970059f0e7f8"
 _AUTH_TYPE     = "bearer"
 
 

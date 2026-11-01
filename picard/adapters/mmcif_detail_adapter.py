@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MMCIF_DETAIL_TOKEN"
 _API_DOCS_URL  = "https://mmcif.wwpdb.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:32c75f04799a047b"
 _AUTH_TYPE     = "bearer"
 
 

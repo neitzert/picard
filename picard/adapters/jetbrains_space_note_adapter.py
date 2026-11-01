@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JETBRAINS_SPACE_TOKEN"
 _API_DOCS_URL  = "https://www.jetbrains.com/help/space/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:050592a46c58ed07"
 _AUTH_TYPE     = "bearer"
 
 

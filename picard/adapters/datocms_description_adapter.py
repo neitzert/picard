@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DATOCMS_TOKEN"
 _API_DOCS_URL  = "https://www.datocms.com/docs/content-management-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3133fc9482ddb6f4"
 _AUTH_TYPE     = "bearer"
 
 

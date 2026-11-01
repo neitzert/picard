@@ -13,6 +13,7 @@ _TOKEN_ENV = "CRISP_CHAT_TOKEN"
 _API_DOCS_URL  = "https://docs.crisp.chat/api/v1/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bae2ec8bbce4c559"
 _AUTH_TYPE     = "bearer"
 
 

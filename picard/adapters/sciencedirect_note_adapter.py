@@ -13,6 +13,7 @@ _TOKEN_ENV = "SCIENCEDIRECT_TOKEN"
 _API_DOCS_URL  = "https://dev.elsevier.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d89d35b9cfdd1e8e"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VIDYARD_TOKEN"
 _API_DOCS_URL  = "https://developer.vidyard.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b7a6450945187c5e"
 _AUTH_TYPE     = "bearer"
 
 

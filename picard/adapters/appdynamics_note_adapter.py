@@ -13,6 +13,7 @@ _TOKEN_ENV = "APPDYNAMICS_TOKEN"
 _API_DOCS_URL  = "https://docs.appdynamics.com/appd/latest/en/appdynamics-apis"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f114bed298ebabea"
 _AUTH_TYPE     = "bearer"
 
 

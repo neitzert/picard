@@ -13,6 +13,7 @@ _TOKEN_ENV = "CEPH_TOKEN"
 _API_DOCS_URL  = "https://docs.ceph.com/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:880045e382b638ee"
 _AUTH_TYPE     = "bearer"
 
 

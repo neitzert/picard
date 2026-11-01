@@ -19,6 +19,7 @@ _NAME = "dvc-artifact"
 _API_DOCS_URL  = "https://dvc.org/doc"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:df34ad6cc39eb6e1"
 _AUTH_TYPE     = "none"
 
 

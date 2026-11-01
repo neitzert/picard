@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BEYOND_THE_WHITEBOARD_TOKEN"
 _API_DOCS_URL  = "https://www.beyondthewhiteboard.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9776e27bd45856d2"
 _AUTH_TYPE     = "bearer"
 
 

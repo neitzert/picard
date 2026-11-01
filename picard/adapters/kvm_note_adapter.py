@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KVM_TOKEN"
 _API_DOCS_URL  = "https://linux-kvm.org/page/Main_Page"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e9e7bc270e7db36d"
 _AUTH_TYPE     = "bearer"
 
 

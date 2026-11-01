@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KISSFLOW_PROCUREMENT_TOKEN"
 _API_DOCS_URL  = "https://api.kissflow.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7d92a682dfa08194"
 _AUTH_TYPE     = "bearer"
 
 

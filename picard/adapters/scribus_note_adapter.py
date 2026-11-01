@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SCRIBUS_TOKEN"
 _API_DOCS_URL  = "https://wiki.scribus.net/canvas/Scripter_API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ae326d999188fa34"
 _AUTH_TYPE     = "bearer"
 
 

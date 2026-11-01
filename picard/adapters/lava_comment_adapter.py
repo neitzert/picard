@@ -14,6 +14,7 @@ _TOKEN_ENV     = "LAVA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.lavanet.xyz/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:73d00d5157b42742"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lava.com/v1"
 

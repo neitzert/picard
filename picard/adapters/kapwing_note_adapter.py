@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KAPWING_TOKEN"
 _API_DOCS_URL  = "https://www.kapwing.com/developers"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:34065b49074b1ed8"
 _AUTH_TYPE     = "bearer"
 
 

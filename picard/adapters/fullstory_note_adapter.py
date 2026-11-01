@@ -11,6 +11,7 @@ _ADAPTER_NAME = 'fullstory-note'
 _API_DOCS_URL  = "https://developer.fullstory.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e3086a3782afaaa5"
 _AUTH_TYPE     = "api-key"
 
 

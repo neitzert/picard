@@ -9,6 +9,7 @@ _NAME          = "cohost-post"
 _API_DOCS_URL  = "https://cohost.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5fcd8f2dba2020c6"
 _AUTH_TYPE     = "none"
 
 def _manifest_from(chunk: str) -> str:

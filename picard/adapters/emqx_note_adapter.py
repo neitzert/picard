@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EMQX_TOKEN"
 _API_DOCS_URL  = "https://docs.emqx.com/en/emqx/latest/admin/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:199f2ed19a09a58c"
 _AUTH_TYPE     = "bearer"
 
 

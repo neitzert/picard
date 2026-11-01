@@ -14,6 +14,7 @@ _TOKEN_ENV     = "TLA_PLUS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://lamport.azurewebsites.net/tla/tla.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:93a1a1854c8d7e52"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.tla.com/v1"
 

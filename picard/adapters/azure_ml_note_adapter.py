@@ -1,4 +1,4 @@
-﻿"""
+"""
 AzureMlNoteAdapter adapter -- stores chunks via Azure Ml Note REST API.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ _TOKEN_ENV = "AZURE_ML_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bac6baa47df14539"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MAPKIT_ANNOTATION_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/mapkitjs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:882f4bcf7614c7c1"
 _AUTH_TYPE     = "bearer"
 
 

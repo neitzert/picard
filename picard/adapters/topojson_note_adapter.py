@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TOPOJSON_TOKEN"
 _API_DOCS_URL  = "https://github.com/topojson/topojson-specification"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e9819e715894ca56"
 _AUTH_TYPE     = "bearer"
 
 

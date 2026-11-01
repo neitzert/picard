@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CORELOGIC_TOKEN"
 _API_DOCS_URL  = "https://developer.corelogic.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0fee29e2b0f3cc58"
 _AUTH_TYPE     = "bearer"
 
 

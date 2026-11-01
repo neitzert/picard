@@ -27,6 +27,7 @@ _NAME = "sqlite_schema"
 _API_DOCS_URL  = "https://www.sqlite.org/docs.html"
 _API_VERSION   = "3.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2605016e5f4b4dcf"
 _AUTH_TYPE     = "none"
 _PREFIX = "pc_"  # column name prefix to identify PICARD data
 

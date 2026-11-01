@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MOBI_EXTH_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://wiki.mobileread.com/wiki/MOBI"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c90d53d4c6156433"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mobi.com/v1"
 

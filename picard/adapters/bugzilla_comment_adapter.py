@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "bugzilla-comment"
 _API_DOCS_URL  = "https://bmo.readthedocs.io/en/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fb0dc0df6a252554"
 _AUTH_TYPE     = "api-key"
 
 

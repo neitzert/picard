@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SENSU_TOKEN"
 _API_DOCS_URL  = "https://docs.sensu.io/sensu-go/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:241165e5504622f6"
 _AUTH_TYPE     = "bearer"
 
 

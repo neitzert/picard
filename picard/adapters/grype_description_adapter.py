@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GRYPE_TOKEN"
 _API_DOCS_URL  = "https://github.com/anchore/grype"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5e5dd525cf353eae"
 _AUTH_TYPE     = "bearer"
 
 

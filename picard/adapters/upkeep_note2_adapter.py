@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UPKEEP2_TOKEN"
 _API_DOCS_URL  = "https://developers.onupkeep.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9956443b11748d4f"
 _AUTH_TYPE     = "bearer"
 
 

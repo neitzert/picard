@@ -13,6 +13,7 @@ _TOKEN_ENV = "EXIM_TOKEN"
 _API_DOCS_URL  = "https://www.exim.org/exim-html-current/doc/html/spec_html/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0e18a4b4c96f573a"
 _AUTH_TYPE     = "bearer"
 
 

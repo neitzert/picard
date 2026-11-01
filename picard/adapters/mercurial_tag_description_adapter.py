@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MERCURIAL_TAG_TOKEN"
 _API_DOCS_URL  = "https://www.mercurial-scm.org/wiki/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dcb4fed2cf4ce9c6"
 _AUTH_TYPE     = "bearer"
 
 

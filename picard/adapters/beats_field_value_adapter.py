@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BEATS_FIELD_VALUE_TOKEN"
 _API_DOCS_URL  = "https://www.elastic.co/guide/en/beats/libbeat/current/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7f70b7261667bb96"
 _AUTH_TYPE     = "bearer"
 
 

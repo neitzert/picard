@@ -13,6 +13,7 @@ _TOKEN_ENV = "ASTROPY_TOKEN"
 _API_DOCS_URL  = "https://docs.astropy.org/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1f98d55f8c85dc02"
 _AUTH_TYPE     = "bearer"
 
 

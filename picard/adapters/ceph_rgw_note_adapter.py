@@ -13,6 +13,7 @@ _TOKEN_ENV = "CEPH_RGW_TOKEN"
 _API_DOCS_URL  = "https://docs.ceph.com/en/latest/radosgw/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eb3fb9ce11294fd4"
 _AUTH_TYPE     = "bearer"
 
 

@@ -9,6 +9,7 @@ _NAME          = "spacehey-profile"
 _API_DOCS_URL  = "https://spacehey.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0865aa1f4a6e004e"
 _AUTH_TYPE     = "none"
 
 def _manifest_from(chunk: str) -> str:

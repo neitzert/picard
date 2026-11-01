@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JACKRABBIT_TOKEN"
 _API_DOCS_URL  = "https://jackrabbit.apache.org/jcr/jcr-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b4b745300495f6e"
 _AUTH_TYPE     = "bearer"
 
 

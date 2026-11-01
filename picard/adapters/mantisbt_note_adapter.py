@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "mantisbt-note"
 _API_DOCS_URL  = "https://www.mantisbt.org/docs/master/en-US/Developers_Guide/html/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0259d20a5bebb6ce"
 _AUTH_TYPE     = "none"
 
 

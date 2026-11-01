@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VIRTUOSO_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.openlinksw.com/virtuoso/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7f9240f26cefc0ea"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.virtuoso.com/v1"
 

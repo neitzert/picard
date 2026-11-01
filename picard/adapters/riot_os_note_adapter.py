@@ -13,6 +13,7 @@ _TOKEN_ENV = "RIOT_OS_TOKEN"
 _API_DOCS_URL  = "https://doc.riot-os.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c0498530d2bce8d9"
 _AUTH_TYPE     = "bearer"
 
 

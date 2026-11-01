@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WOLT_TOKEN"
 _API_DOCS_URL  = "https://developer.wolt.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:61dd1b65ad82ede5"
 _AUTH_TYPE     = "bearer"
 
 

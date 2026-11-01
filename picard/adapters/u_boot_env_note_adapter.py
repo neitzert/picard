@@ -13,6 +13,7 @@ _TOKEN_ENV     = "U_BOOT_ENV_TOKEN"
 _API_DOCS_URL  = "https://u-boot.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:82465ed1b99a0d4b"
 _AUTH_TYPE     = "bearer"
 
 

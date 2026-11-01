@@ -13,6 +13,7 @@ _TOKEN_ENV = "ETHERCAT_TOKEN"
 _API_DOCS_URL  = "https://www.ethercat.org/en/technology.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d5a436b60548d0cc"
 _AUTH_TYPE     = "bearer"
 
 

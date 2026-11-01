@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TIME_DOCTOR_TOKEN"
 _API_DOCS_URL  = "https://webapi.timedoctor.com/doc"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8ad3b351c9730ae0"
 _AUTH_TYPE     = "bearer"
 
 

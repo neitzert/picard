@@ -13,6 +13,7 @@ _TOKEN_ENV = "ID3V22_TOKEN"
 _API_DOCS_URL  = "https://id3.org/id3v2-00"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fdb871b5aecafc31"
 _AUTH_TYPE     = "bearer"
 
 

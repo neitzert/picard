@@ -13,6 +13,7 @@ _TOKEN_ENV = "DOVECOT_TOKEN"
 _API_DOCS_URL  = "https://doc.dovecot.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:648d387e432bc401"
 _AUTH_TYPE     = "bearer"
 
 

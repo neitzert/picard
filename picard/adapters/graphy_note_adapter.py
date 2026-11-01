@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GRAPHY_TOKEN"
 _API_DOCS_URL  = "https://developers.graphy.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:edff62f8e3d72911"
 _AUTH_TYPE     = "bearer"
 
 

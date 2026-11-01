@@ -14,6 +14,7 @@ _TOKEN_ENV = "EMACS_LISP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.gnu.org/software/emacs/manual/html_node/emacs/Specifying-File-Variables.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dfc704eed6ab0645"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.emacs.com/v1"
 

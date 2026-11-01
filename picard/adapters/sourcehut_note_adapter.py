@@ -13,6 +13,7 @@ _TOKEN_ENV = "SOURCEHUT_TOKEN"
 _API_DOCS_URL  = "https://man.sr.ht/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c5f7bda76f60e2a"
 _AUTH_TYPE     = "bearer"
 
 

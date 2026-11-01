@@ -29,6 +29,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/shm_overview.7.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4fc6aba850fac93d"
 _AUTH_TYPE     = "none"
 
 _SHM_DIR  = "/dev/shm"

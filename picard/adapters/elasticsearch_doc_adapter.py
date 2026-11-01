@@ -18,6 +18,7 @@ _NAME          = "elasticsearch-doc"
 _API_DOCS_URL  = "https://www.elastic.co/docs/api/doc/elasticsearch"
 _API_VERSION   = "v8"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0572b5e6041f648b"
 _AUTH_TYPE     = "api-key"
 
 

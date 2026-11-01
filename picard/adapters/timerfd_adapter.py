@@ -26,6 +26,7 @@ _NAME = "timerfd"
 _API_DOCS_URL  = "https://www.man7.org/linux/man-pages/man2/timerfd_create.2.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:36fc0ec9b1e96fce"
 _AUTH_TYPE     = "none"
 _CLOCK_MONOTONIC = 1
 _TFD_CLOEXEC     = 0o2000000

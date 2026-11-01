@@ -14,6 +14,7 @@ from typing import Sequence
 _API_DOCS_URL  = "https://docs.polygon.technology/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:50b9d2d1228c5719"
 _AUTH_TYPE     = "none"
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef

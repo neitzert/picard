@@ -12,6 +12,7 @@ _BASE = "https://api.telegram.org"
 _API_DOCS_URL  = "https://core.telegram.org/bots/api"
 _API_VERSION   = "7.10"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a60fe87165de02a3"
 _AUTH_TYPE     = "api-key"
 
 

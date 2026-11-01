@@ -8,6 +8,7 @@ _ADAPTER_NAME = "amundsen-description"
 _API_DOCS_URL  = "https://www.amundsen.io/amundsen/api/"
 _API_VERSION   = "v0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:605511404abe33f7"
 _AUTH_TYPE     = "bearer"
 
 

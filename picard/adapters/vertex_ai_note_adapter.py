@@ -13,6 +13,7 @@ _TOKEN_ENV = "VERTEX_AI_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/vertex-ai/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b14bd93dc64eeed1"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "GIT_CONFIG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://git-scm.com/docs/"
 _API_VERSION   = "2.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97ba3575c11a5039"
 _AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.git.com/v1"
 

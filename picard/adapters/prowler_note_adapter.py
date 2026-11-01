@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROWLER_TOKEN"
 _API_DOCS_URL  = "https://docs.prowler.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:78d06ed43122570a"
 _AUTH_TYPE     = "bearer"
 
 

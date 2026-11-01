@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VIRTUALBOX_TOKEN"
 _API_DOCS_URL  = "https://www.virtualbox.org/sdkref/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:368689fef2513c81"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELITE3E_TOKEN"
 _API_DOCS_URL  = "https://developers.thomsonreuters.com/legal/elite3e"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:545e991d2906568a"
 _AUTH_TYPE     = "bearer"
 
 

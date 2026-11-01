@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZEPHYR_TOKEN"
 _API_DOCS_URL  = "https://docs.zephyrproject.org/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:50bf7c94a34426de"
 _AUTH_TYPE     = "bearer"
 
 

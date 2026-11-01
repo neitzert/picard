@@ -14,6 +14,7 @@ _TOKEN_ENV = "DOCKER_COMPOSE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.docker.com/engine/api/"
 _API_VERSION   = "v1.47"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:77e490d69eb473dd"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.docker.com/v1"
 

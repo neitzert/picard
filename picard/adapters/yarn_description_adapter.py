@@ -13,6 +13,7 @@ _TOKEN_ENV = "YARN_TOKEN"
 _API_DOCS_URL  = "https://yarnpkg.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a2c3743bfc9fffd"
 _AUTH_TYPE     = "bearer"
 
 

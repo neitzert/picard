@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ONNX_MODEL_DOC_TOKEN"
 _API_DOCS_URL  = "https://onnx.ai/onnx/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:44aa9d46fc7a2783"
 _AUTH_TYPE     = "bearer"
 
 

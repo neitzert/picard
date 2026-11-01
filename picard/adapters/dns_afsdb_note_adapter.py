@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsAfsdbNoteAdapter adapter -- stores chunks via Dns Afsdb Note REST API.
 """
 from __future__ import annotations

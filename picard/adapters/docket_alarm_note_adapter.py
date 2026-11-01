@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DOCKET_ALARM_TOKEN"
 _API_DOCS_URL  = "https://www.docketalarm.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a0f8b53cf6419a00"
 _AUTH_TYPE     = "bearer"
 
 

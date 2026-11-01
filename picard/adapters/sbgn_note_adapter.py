@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SBGN_TOKEN"
 _API_DOCS_URL  = "https://sbgn.github.io/specifications"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e3b77969afd4ebc1"
 _AUTH_TYPE     = "bearer"
 
 

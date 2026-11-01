@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PAPERTRAIL_TOKEN"
 _API_DOCS_URL  = "https://help.papertrailapp.com/kb/how-it-works/http-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c1d222b6def47bf1"
 _AUTH_TYPE     = "bearer"
 
 

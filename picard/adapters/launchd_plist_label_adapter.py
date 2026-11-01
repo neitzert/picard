@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LAUNCHD_PLIST_LABEL_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7020624aa6404753"
 _AUTH_TYPE     = "bearer"
 
 

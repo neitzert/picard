@@ -13,6 +13,7 @@ _TOKEN_ENV     = "REBILLY_TOKEN"
 _API_DOCS_URL  = "https://user-api-docs.rebilly.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f105ef32727bafc4"
 _AUTH_TYPE     = "bearer"
 
 

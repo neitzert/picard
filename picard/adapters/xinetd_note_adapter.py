@@ -13,6 +13,7 @@ _TOKEN_ENV = "XINETD_TOKEN"
 _API_DOCS_URL  = "https://github.com/xinetd-org/xinetd"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ce9fd1835ace04ef"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HUYA_TOKEN"
 _API_DOCS_URL  = "https://dev.huya.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:775b85d9d2cc78fd"
 _AUTH_TYPE     = "bearer"
 
 

@@ -18,6 +18,7 @@ _NAME          = "mysql_routine"
 _API_DOCS_URL  = "https://dev.mysql.com/doc/refman/8.0/en/"
 _API_VERSION   = "8.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5b2f2c91912b16dc"
 _AUTH_TYPE     = "basic"
 _PROC_RE = re.compile(r"^picard_[0-9a-f]{16}$")
 

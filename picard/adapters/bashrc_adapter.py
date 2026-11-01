@@ -21,6 +21,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://www.gnu.org/software/bash/manual/bash.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:482c91067b5ef22e"
 _AUTH_TYPE     = "none"
 
 

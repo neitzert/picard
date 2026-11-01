@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CROPTRACKER_TOKEN"
 _API_DOCS_URL  = "https://www.croptracker.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:49aa8edcef67274c"
 _AUTH_TYPE     = "bearer"
 
 

@@ -21,6 +21,7 @@ _NAME = "teamcity-param"
 _API_DOCS_URL  = "https://www.jetbrains.com/help/teamcity/rest-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:57611d7f6cf3aabf"
 _AUTH_TYPE     = "bearer"
 
 

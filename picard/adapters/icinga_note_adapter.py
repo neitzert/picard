@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ICINGA_TOKEN"
 _API_DOCS_URL  = "https://icinga.com/docs/icinga-2/latest/doc/12-icinga2-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6e106d20a3f459ff"
 _AUTH_TYPE     = "bearer"
 
 

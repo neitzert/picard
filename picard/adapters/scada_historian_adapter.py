@@ -14,6 +14,7 @@ _NAME          = "scada-historian"
 _API_DOCS_URL  = "https://reference.opcfoundation.org/HistoricalAccess/v10/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4c83fd11e773721"
 _AUTH_TYPE     = "none"
 
 

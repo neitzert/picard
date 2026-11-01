@@ -16,6 +16,7 @@ _NAME = "ubjson"
 _API_DOCS_URL  = "https://ubjson.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38f4d2f91b0b5a5f"
 _AUTH_TYPE     = "none"
 
 

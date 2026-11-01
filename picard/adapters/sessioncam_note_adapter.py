@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SESSIONCAM_TOKEN"
 _API_DOCS_URL  = "https://sessioncam.com/developers/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bf604b730cfbc7e6"
 _AUTH_TYPE     = "bearer"
 
 

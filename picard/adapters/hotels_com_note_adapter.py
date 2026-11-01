@@ -13,6 +13,7 @@ _TOKEN_ENV = "HOTELS_COM_TOKEN"
 _API_DOCS_URL  = "https://developers.expediagroup.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c6190f5a9e8e1d45"
 _AUTH_TYPE     = "bearer"
 
 

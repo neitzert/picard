@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRIPLESEAT_TOKEN"
 _API_DOCS_URL  = "https://developer.tripleseat.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ba8c099e0ec92147"
 _AUTH_TYPE     = "bearer"
 
 

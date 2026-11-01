@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENGRAPH_TOKEN"
 _API_DOCS_URL  = "https://ogp.me/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:acf3b31ee5301258"
 _AUTH_TYPE     = "bearer"
 
 

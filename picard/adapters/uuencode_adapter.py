@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UUENCODE_TOKEN"
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/uuencode.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d9bc8520389b298"
 _AUTH_TYPE     = "bearer"
 
 

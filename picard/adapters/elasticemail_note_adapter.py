@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELASTICEMAIL_TOKEN"
 _API_DOCS_URL  = "https://elasticemail.com/developers/api-documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:af05d71ec430bff1"
 _AUTH_TYPE     = "bearer"
 
 

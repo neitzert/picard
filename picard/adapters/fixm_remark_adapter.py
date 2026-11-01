@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FIXM_REMARK_TOKEN"
 _API_DOCS_URL  = "https://fixm.aero/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b49ffe608a06453e"
 _AUTH_TYPE     = "bearer"
 
 

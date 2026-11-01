@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MINIO_TOKEN"
 _API_DOCS_URL  = "https://min.io/docs/minio/linux/developers/minio-drivers.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38ac78d9efc02668"
 _AUTH_TYPE     = "bearer"
 
 

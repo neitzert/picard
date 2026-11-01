@@ -14,6 +14,7 @@ _TOKEN_ENV = "CURRY_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://curry-lang.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8e2aa12a7cee13f8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.curry.com/v1"
 

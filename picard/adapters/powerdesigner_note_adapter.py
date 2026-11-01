@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POWERDESIGNER_TOKEN"
 _API_DOCS_URL  = "https://help.sap.com/docs/SAP_POWERDESIGNER"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cb911e375e3af276"
 _AUTH_TYPE     = "bearer"
 
 

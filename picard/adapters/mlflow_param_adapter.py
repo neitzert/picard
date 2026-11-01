@@ -16,6 +16,7 @@ _NAME = "mlflow-param"
 _API_DOCS_URL  = "https://mlflow.org/docs/latest/rest-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b7c287697af643bb"
 _AUTH_TYPE     = "none"
 
 

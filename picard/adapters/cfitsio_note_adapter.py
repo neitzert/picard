@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CFITSIO_TOKEN"
 _API_DOCS_URL  = "https://heasarc.gsfc.nasa.gov/fitsio/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d612a293e2f90d30"
 _AUTH_TYPE     = "bearer"
 
 

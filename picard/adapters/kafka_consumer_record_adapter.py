@@ -18,6 +18,7 @@ _NAME = "kafka-consumer-record"
 _API_DOCS_URL  = "https://kafka.apache.org/documentation/"
 _API_VERSION   = "3.7"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2828218c699307d9"
 _AUTH_TYPE     = "none"
 
 

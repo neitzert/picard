@@ -13,6 +13,7 @@ _TOKEN_ENV = "UPLOADCARE_TOKEN"
 _API_DOCS_URL  = "https://uploadcare.com/api-refs/rest-api/v0.7.0/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5f06505a4f4d7c21"
 _AUTH_TYPE     = "bearer"
 
 

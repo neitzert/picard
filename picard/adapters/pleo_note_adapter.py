@@ -13,6 +13,7 @@ _TOKEN_ENV = "PLEO_TOKEN"
 _API_DOCS_URL  = "https://developers.pleo.io/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:25e9f1733581e73d"
 _AUTH_TYPE     = "bearer"
 
 

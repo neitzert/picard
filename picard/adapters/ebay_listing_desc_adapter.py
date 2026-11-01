@@ -13,6 +13,7 @@ _API_BASE      = "https://api.ebay.com/sell/inventory/v1"
 _API_DOCS_URL  = "https://developer.ebay.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31d8c28d15a26281"
 _AUTH_TYPE     = "bearer"
 
 

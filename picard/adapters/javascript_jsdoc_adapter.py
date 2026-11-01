@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JAVASCRIPT_JSDOC_TOKEN"
 _API_DOCS_URL  = "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e5f30b8e0c2909fc"
 _AUTH_TYPE     = "bearer"
 
 

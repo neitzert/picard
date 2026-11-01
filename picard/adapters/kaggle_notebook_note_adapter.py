@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "kaggle-notebook-note"
 _API_DOCS_URL  = "https://www.kaggle.com/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e1ca2f2cf1ae9836"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POWERCURVE_TOKEN"
 _API_DOCS_URL  = "https://developer.experian.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ebfb59f9e8bf24f9"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EIKON_TOKEN"
 _API_DOCS_URL  = "https://developers.refinitiv.com/en/api-catalog/eikon/eikon-data-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:49197c747f73d569"
 _AUTH_TYPE     = "bearer"
 
 

@@ -8,6 +8,7 @@ _ADAPTER_NAME = "freshdesk-ticket"
 _API_DOCS_URL  = "https://developers.freshdesk.com/api/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c053c691f5a0ea9f"
 _AUTH_TYPE     = "api-key"
 
 

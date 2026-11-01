@@ -13,6 +13,7 @@ _TOKEN_ENV = "TEMPO_TOKEN"
 _API_DOCS_URL  = "https://apidocs.tempo.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0ca6870aaead25d9"
 _AUTH_TYPE     = "bearer"
 
 

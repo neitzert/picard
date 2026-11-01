@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AWS_ACCESS_KEY_ID"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/cloudfront/latest/APIReference/"
 _API_VERSION   = "2020-05-31"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:46912f227865dc9d"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MITRE_ATTACK_TOKEN"
 _API_DOCS_URL  = "https://attack.mitre.org/resources/attack-data-and-tools/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62bbb9e5cb057815"
 _AUTH_TYPE     = "bearer"
 
 

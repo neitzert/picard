@@ -13,6 +13,7 @@ _TOKEN_ENV = "FRESHSALES_TOKEN"
 _API_DOCS_URL  = "https://developer.freshsales.io/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4fd28d7994ed6dac"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PLIVO_TOKEN"
 _API_DOCS_URL  = "https://www.plivo.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cbcd4cd854d8777e"
 _AUTH_TYPE     = "bearer"
 
 

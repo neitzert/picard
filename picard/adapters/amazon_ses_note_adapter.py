@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AMAZON_SES_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/ses/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:be8ca54bc89a76b3"
 _AUTH_TYPE     = "bearer"
 
 

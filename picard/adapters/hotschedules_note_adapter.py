@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOTSCHEDULES_TOKEN"
 _API_DOCS_URL  = "https://developers.fourth.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b050e5f4a47ee303"
 _AUTH_TYPE     = "bearer"
 
 

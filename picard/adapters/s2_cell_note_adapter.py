@@ -13,6 +13,7 @@ _TOKEN_ENV     = "S2_CELL_TOKEN"
 _API_DOCS_URL  = "https://s2geometry.io/about/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f0f30379a7d93835"
 _AUTH_TYPE     = "bearer"
 
 

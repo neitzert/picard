@@ -20,6 +20,7 @@ _API           = "https://api.freshping.io/v1"
 _API_DOCS_URL  = "https://apidocs.freshping.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5bb94652d47d25e"
 _AUTH_TYPE     = "none"
 _DUMMY_URL = "https://httpbin.org/status/200"
 

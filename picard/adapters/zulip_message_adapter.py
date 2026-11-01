@@ -12,6 +12,7 @@ _ADAPTER_NAME  = "zulip-message"
 _API_DOCS_URL  = "https://zulip.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7e5343e24a3f359c"
 _AUTH_TYPE     = "basic"
 
 

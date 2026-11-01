@@ -13,6 +13,7 @@ _TOKEN_ENV = "COREDUMP_TOKEN"
 _API_DOCS_URL  = "https://coredump.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:20fbef4c0217e245"
 _AUTH_TYPE     = "bearer"
 
 

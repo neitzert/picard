@@ -15,6 +15,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://docs.ntfy.sh/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:32b228ef4438d88e"
 _AUTH_TYPE     = "none"
 
 

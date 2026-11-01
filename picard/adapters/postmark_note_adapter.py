@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POSTMARK_TOKEN"
 _API_DOCS_URL  = "https://postmarkapp.com/developer/api/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f54daf4a2dc26e94"
 _AUTH_TYPE     = "bearer"
 
 

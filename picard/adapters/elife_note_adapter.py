@@ -13,6 +13,7 @@ _TOKEN_ENV = "ELIFE_TOKEN"
 _API_DOCS_URL  = "https://api.elifesciences.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d700838215f63b12"
 _AUTH_TYPE     = "bearer"
 
 

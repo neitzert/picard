@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "flatpak-description"
 _API_DOCS_URL  = "https://www.freedesktop.org/software/appstream/docs/"
 _API_VERSION   = "1.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:90061644d0851c8f"
 _AUTH_TYPE     = "none"
 
 

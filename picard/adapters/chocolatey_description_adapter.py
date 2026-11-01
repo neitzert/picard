@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHOCOLATEY_TOKEN"
 _API_DOCS_URL  = "https://docs.chocolatey.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c7874ce55c5dd57"
 _AUTH_TYPE     = "bearer"
 
 

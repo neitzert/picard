@@ -13,6 +13,7 @@ _TOKEN_ENV     = "YUAN_TOKEN"
 _API_DOCS_URL  = "https://www.yuan.video/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c1004c24ec6a05c4"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SMUGMUG_TOKEN"
 _API_DOCS_URL  = "https://api.smugmug.com/api/v2/doc"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8cb0e6bbbf220dbe"
 _AUTH_TYPE     = "bearer"
 
 

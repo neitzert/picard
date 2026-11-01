@@ -21,6 +21,7 @@ _NAME          = "scsi-inquiry-vendor"
 _API_DOCS_URL  = "https://www.t10.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:45e337ec114fcfa2"
 _AUTH_TYPE     = "none"
 _STORE: dict[str, str] = {}
 

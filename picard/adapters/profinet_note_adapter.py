@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROFINET_TOKEN"
 _API_DOCS_URL  = "https://www.profibus.com/technology/profinet/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7ec7acb52ed23064"
 _AUTH_TYPE     = "bearer"
 
 

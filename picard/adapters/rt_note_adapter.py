@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "rt-note"
 _API_DOCS_URL  = "https://rt-wiki.bestpractical.com/wiki/REST"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:50c7a36091ec44f6"
 _AUTH_TYPE     = "none"
 
 

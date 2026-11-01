@@ -14,6 +14,7 @@ _TOKEN_ENV = "GROFF_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.gnu.org/software/groff/manual/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9b5495c9d8c85ca2"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.groff.com/v1"
 

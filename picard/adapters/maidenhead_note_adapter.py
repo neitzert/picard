@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MAIDENHEAD_TOKEN"
 _API_DOCS_URL  = "https://www.qrz.com/page/maidenhead.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a83864a173f2b7d5"
 _AUTH_TYPE     = "bearer"
 
 

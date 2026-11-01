@@ -13,6 +13,7 @@ _TOKEN_ENV = "WAHOO_SYSTM_TOKEN"
 _API_DOCS_URL  = "https://developers.wahooligan.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:55a57d0435ede81a"
 _AUTH_TYPE     = "bearer"
 
 

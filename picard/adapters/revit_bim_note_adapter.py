@@ -13,6 +13,7 @@ _TOKEN_ENV     = "REVIT_BIM_TOKEN"
 _API_DOCS_URL  = "https://aps.autodesk.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:173800da9a467cfd"
 _AUTH_TYPE     = "bearer"
 
 

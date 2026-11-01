@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ZENDESK_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developer.zendesk.com/api-reference/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fdc5fa416d1d23d3"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.zendesk.com/v1"
 

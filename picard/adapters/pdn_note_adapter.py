@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PDN_TOKEN"
 _API_DOCS_URL  = "https://www.getpaint.net/doc/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:de7b9dc8ded89dcb"
 _AUTH_TYPE     = "bearer"
 
 

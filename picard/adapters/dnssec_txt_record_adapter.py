@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnssecTxtRecordAdapter adapter -- stores chunks via Dnssec Txt Record REST API.
 """
 from __future__ import annotations

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ROS2_TOKEN"
 _API_DOCS_URL  = "https://docs.ros.org/en/rolling/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:83c774966868f36e"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "KQL_SENTINEL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fc819e907e444f4f"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.kql.com/v1"
 

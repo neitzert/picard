@@ -8,6 +8,7 @@ _ADAPTER_NAME = "zenodo-keywords"
 _API_DOCS_URL  = "https://developers.zenodo.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f55400784416ed7"
 _AUTH_TYPE     = "none"
 
 

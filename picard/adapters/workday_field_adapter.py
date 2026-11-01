@@ -15,6 +15,7 @@ _NAME          = "workday-field"
 _API_DOCS_URL  = "https://community.workday.com/sites/default/files/file-hosting/restapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8727e6c618d56603"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FREEMARKER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://freemarker.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:18007054310b6145"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.freemarker.com/v1"
 

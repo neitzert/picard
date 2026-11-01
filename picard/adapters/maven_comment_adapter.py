@@ -14,6 +14,7 @@ _TOKEN_ENV = "MAVEN_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://maven.apache.org/ref/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:80e35327dcb47fdb"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.maven.com/v1"
 

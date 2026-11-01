@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HIGHRISE_TOKEN"
 _API_DOCS_URL  = "https://github.com/basecamp/highrise-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f42d55a62d10911b"
 _AUTH_TYPE     = "bearer"
 
 

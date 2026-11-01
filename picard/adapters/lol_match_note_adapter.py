@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LOL_MATCH_TOKEN"
 _API_DOCS_URL  = "https://developer.riotgames.com/apis"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:798a81859556eacf"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROCURIFY_TOKEN"
 _API_DOCS_URL  = "https://apidocs.procurify.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:963a0a2a2af39b9f"
 _AUTH_TYPE     = "bearer"
 
 

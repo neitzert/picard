@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WMTS_TOKEN"
 _API_DOCS_URL  = "https://www.ogc.org/standards/wmts"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0416103e0a3a697a"
 _AUTH_TYPE     = "bearer"
 
 

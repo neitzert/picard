@@ -13,6 +13,7 @@ _TOKEN_ENV     = "M17_TOKEN"
 _API_DOCS_URL  = "https://spec.m17project.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d24ac1e8e280ed9a"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EMLX_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/NetworkingOverview/Introduction/Introduction.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3743b9ddbc1e7d32"
 _AUTH_TYPE     = "bearer"
 
 

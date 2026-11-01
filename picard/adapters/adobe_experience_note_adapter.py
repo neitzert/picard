@@ -13,6 +13,7 @@ _TOKEN_ENV = "ADOBE_EXPERIENCE_TOKEN"
 _API_DOCS_URL  = "https://developer.adobe.com/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4b0e7bfa2c81a886"
 _AUTH_TYPE     = "bearer"
 
 

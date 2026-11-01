@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JAR_MANIFEST_ATTRIBUTE_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b4aa88f8f03a55ec"
 _AUTH_TYPE     = "bearer"
 
 

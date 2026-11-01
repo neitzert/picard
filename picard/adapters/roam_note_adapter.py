@@ -13,6 +13,7 @@ _TOKEN_ENV = "ROAM_TOKEN"
 _API_DOCS_URL  = "https://roamresearch.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e75d852423cebb02"
 _AUTH_TYPE     = "bearer"
 
 

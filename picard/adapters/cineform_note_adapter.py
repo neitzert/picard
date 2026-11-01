@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CINEFORM_TOKEN"
 _API_DOCS_URL  = "https://gopro.github.io/cineform-sdk/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:55915c6ba6641e4d"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "PALO_ALTO_TOKEN"
 _API_DOCS_URL  = "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-panorama-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bd1591da4949bbcc"
 _AUTH_TYPE     = "bearer"
 
 

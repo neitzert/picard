@@ -16,6 +16,7 @@ _NAME = "zigbee2mqtt-device-desc"
 _API_DOCS_URL  = "https://www.zigbee2mqtt.io/guide/configuration/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ff2e3811132f68ff"
 _AUTH_TYPE     = "none"
 _TOPIC_PREFIX = "zigbee2mqtt/bridge/config/device_options"
 

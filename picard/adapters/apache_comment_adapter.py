@@ -14,6 +14,7 @@ _TOKEN_ENV = "APACHE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://httpd.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8673913845519bfa"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.apache.com/v1"
 

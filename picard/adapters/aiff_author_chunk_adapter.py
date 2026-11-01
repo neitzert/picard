@@ -14,6 +14,7 @@ _TOKEN_ENV = "AIFF_AUTHOR_CHUNK_API_TOKEN"
 _API_DOCS_URL  = "https://www.loc.gov/preservation/digital/formats/fdd/fdd000005.shtml"
 _API_VERSION   = "1.3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7cb6fe028ea69c0a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.aiff.com/v1"
 

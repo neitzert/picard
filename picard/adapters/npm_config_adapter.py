@@ -20,6 +20,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e11eb86f55483714"
 _AUTH_TYPE     = "bearer"
 
 

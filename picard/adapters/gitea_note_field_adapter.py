@@ -13,6 +13,7 @@ _TOKEN_ENV = "GITEA_FIELD_TOKEN"
 _API_DOCS_URL  = "https://gitea.io/api/swagger"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d3bbe2215fb4607b"
 _AUTH_TYPE     = "bearer"
 
 

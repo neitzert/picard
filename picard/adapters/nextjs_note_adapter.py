@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NEXTJS_TOKEN"
 _API_DOCS_URL  = "https://nextjs.org/docs/api-reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:754ce0125e419587"
 _AUTH_TYPE     = "bearer"
 
 

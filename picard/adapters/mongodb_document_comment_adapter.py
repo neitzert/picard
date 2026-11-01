@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MONGODB_DOCUMENT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.mongodb.com/docs/manual/reference/command/"
 _API_VERSION   = "v7.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c755657dca6e26ac"
 _AUTH_TYPE     = "basic"
 _BASE_DEFAULT = "https://api.mongodb.com/v1"
 

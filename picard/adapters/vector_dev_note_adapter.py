@@ -13,6 +13,7 @@ _TOKEN_ENV = "VECTOR_DEV_TOKEN"
 _API_DOCS_URL  = "https://vector.dev/docs/reference/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06034a942d913902"
 _AUTH_TYPE     = "bearer"
 
 

@@ -10,6 +10,7 @@ _ADAPTER_NAME = "azure-dns-txt"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/dns/record-sets"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:82eb473666dd3d2e"
 _AUTH_TYPE     = "bearer"
 
 

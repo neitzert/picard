@@ -14,6 +14,7 @@ _TOKEN_ENV     = "QNX_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://www.qnx.com/developers/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9accf05bf9eafadf"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.qnx.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "METAPHOR_TOKEN"
 _API_DOCS_URL  = "https://docs.exa.ai/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6ece84d3f52c05ab"
 _AUTH_TYPE     = "bearer"
 
 

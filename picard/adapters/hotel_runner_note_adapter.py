@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOTEL_RUNNER_TOKEN"
 _API_DOCS_URL  = "https://developer.hotelrunner.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:80e9fb1e60dbe4e7"
 _AUTH_TYPE     = "bearer"
 
 

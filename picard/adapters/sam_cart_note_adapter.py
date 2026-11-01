@@ -13,6 +13,7 @@ _TOKEN_ENV = "SAM_CART_TOKEN"
 _API_DOCS_URL  = "https://developer.samcart.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0de7ea14495f557a"
 _AUTH_TYPE     = "bearer"
 
 

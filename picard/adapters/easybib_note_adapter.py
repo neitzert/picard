@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EASYBIB_TOKEN"
 _API_DOCS_URL  = "https://www.easybib.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a821bd8a7defe92b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VERTICA_TOKEN"
 _API_DOCS_URL  = "https://docs.vertica.com/23.4.x/en/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f3d68a1d2c249e9d"
 _AUTH_TYPE     = "bearer"
 
 

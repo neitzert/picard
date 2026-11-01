@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsCertNoteAdapter adapter -- stores chunks via Dns Cert Note REST API.
 """
 from __future__ import annotations

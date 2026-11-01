@@ -13,6 +13,7 @@ _TOKEN_ENV = "SPROUT_STUDIO_TOKEN"
 _API_DOCS_URL  = "https://docs.sproutstudio.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fbd388ae41a149e9"
 _AUTH_TYPE     = "bearer"
 
 

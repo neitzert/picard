@@ -8,6 +8,7 @@ _ADAPTER_NAME = "open-metadata-desc"
 _API_DOCS_URL  = "https://docs.open-metadata.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f28a311a69f58367"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _NAME          = "cc-link-manufacturer"
 _API_DOCS_URL  = "https://www.cc-link.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a37e9c78e6360f20"
 _AUTH_TYPE     = "none"
 
 class CcLinkManufacturerAdapter(Adapter):

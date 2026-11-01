@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GITHOOKS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://git-scm.com/docs/githooks"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c968a663745ac6d"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.githooks.com/v1"
 

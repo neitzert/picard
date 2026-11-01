@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPAM_TOKEN"
 _API_DOCS_URL  = "https://opam.ocaml.org/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:79fd6794e079c3c7"
 _AUTH_TYPE     = "bearer"
 
 

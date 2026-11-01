@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ZOTERO_TOKEN"
 _API_DOCS_URL  = "https://www.zotero.org/support/dev/web_api/v3/start"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:16cf35531e69d99f"
 _AUTH_TYPE     = "bearer"
 
 

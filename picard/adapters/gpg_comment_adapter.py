@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GPG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.gnupg.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:67bd61356763de5a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.gpg.com/v1"
 

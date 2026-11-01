@@ -15,6 +15,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://docs.taiko.xyz/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3fe3e3ccf24288b1"
 _AUTH_TYPE     = "none"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "DOCUTILS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docutils.sourceforge.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:59974a21a263c712"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.docutils.com/v1"
 

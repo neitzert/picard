@@ -14,6 +14,7 @@ _TOKEN_ENV = "AV1_METADATA_API_TOKEN"
 _API_DOCS_URL  = "https://aomediacodec.github.io/av1-spec/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:69adc327922bb213"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.av1.com/v1"
 

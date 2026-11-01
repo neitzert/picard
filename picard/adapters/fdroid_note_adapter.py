@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FDROID_TOKEN"
 _API_DOCS_URL  = "https://f-droid.org/en/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d1e84728a6d38a4b"
 _AUTH_TYPE     = "bearer"
 
 

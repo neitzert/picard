@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HYDRA_TOKEN"
 _API_DOCS_URL  = "https://www.ory.sh/docs/hydra/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a74f3ab2cee0861d"
 _AUTH_TYPE     = "bearer"
 
 

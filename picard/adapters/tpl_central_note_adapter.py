@@ -13,6 +13,7 @@ _TOKEN_ENV = "TPL_CENTRAL_TOKEN"
 _API_DOCS_URL  = "https://api.3plcentral.com/rels/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d3c171d614af2819"
 _AUTH_TYPE     = "bearer"
 
 

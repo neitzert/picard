@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRENDMICRO_TOKEN"
 _API_DOCS_URL  = "https://automation.trendmicro.com/xdr/api-v3"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:75ffcaa8166050e9"
 _AUTH_TYPE     = "bearer"
 
 

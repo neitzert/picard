@@ -13,6 +13,7 @@ _TOKEN_ENV = "DILIGENT_TOKEN"
 _API_DOCS_URL  = "https://developers.diligent.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e22c393e2793d587"
 _AUTH_TYPE     = "bearer"
 
 

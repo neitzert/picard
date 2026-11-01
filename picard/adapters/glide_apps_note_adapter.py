@@ -13,6 +13,7 @@ _TOKEN_ENV = "GLIDE_APPS_TOKEN"
 _API_DOCS_URL  = "https://docs.glideapps.com/reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e1c3f12e42c99517"
 _AUTH_TYPE     = "bearer"
 
 

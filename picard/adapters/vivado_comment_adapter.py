@@ -14,6 +14,7 @@ _TOKEN_ENV = "VIVADO_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.amd.com/r/en-US/ug835-vivado-tcl-commands"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4bbf6dd2400c391d"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vivado.com/v1"
 

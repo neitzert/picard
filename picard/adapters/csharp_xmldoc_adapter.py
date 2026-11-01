@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CSHARP_XMLDOC_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0070aa26c848af42"
 _AUTH_TYPE     = "bearer"
 
 

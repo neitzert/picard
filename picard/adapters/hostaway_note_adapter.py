@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOSTAWAY_TOKEN"
 _API_DOCS_URL  = "https://api.hostaway.com/documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:08816329415821da"
 _AUTH_TYPE     = "bearer"
 
 

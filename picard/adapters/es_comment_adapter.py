@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ES_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.elastic.co/docs/api/doc/elasticsearch"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0572b5e6041f648b"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.es.com/v1"
 

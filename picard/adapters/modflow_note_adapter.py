@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MODFLOW_TOKEN"
 _API_DOCS_URL  = "https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9670a94e6af04de7"
 _AUTH_TYPE     = "bearer"
 
 

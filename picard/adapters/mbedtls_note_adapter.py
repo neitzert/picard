@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MBEDTLS_TOKEN"
 _API_DOCS_URL  = "https://mbed-tls.readthedocs.io/projects/api/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bfddcb137551d4c5"
 _AUTH_TYPE     = "bearer"
 
 

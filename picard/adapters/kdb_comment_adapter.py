@@ -14,6 +14,7 @@ _TOKEN_ENV     = "KDB_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://code.kx.com/q/ref/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e2a946f409c5f3ee"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.kdb.com/v1"
 

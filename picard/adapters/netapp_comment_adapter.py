@@ -14,6 +14,7 @@ _TOKEN_ENV     = "NETAPP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.netapp.com/us-en/ontap-restapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9aab543564475a4a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.netapp.com/v1"
 

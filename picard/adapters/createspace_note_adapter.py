@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CREATESPACE_TOKEN"
 _API_DOCS_URL  = "https://kdp.amazon.com/en_US/help/topic/G200635650"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2c2dc7ede5486836"
 _AUTH_TYPE     = "bearer"
 
 

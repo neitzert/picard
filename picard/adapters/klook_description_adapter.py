@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KLOOK_TOKEN"
 _API_DOCS_URL  = "https://partner.klook.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e7592b5fd98dd10c"
 _AUTH_TYPE     = "bearer"
 
 

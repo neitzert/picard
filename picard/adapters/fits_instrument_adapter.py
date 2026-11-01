@@ -13,6 +13,7 @@ _TOKEN_ENV = "FITS_INSTRUMENT_TOKEN"
 _API_DOCS_URL  = "https://fits.gsfc.nasa.gov/fits_standard.html"
 _API_VERSION   = "4.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:910729a85fc208a9"
 _AUTH_TYPE     = "none"
 
 

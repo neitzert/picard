@@ -11,6 +11,7 @@ _ADAPTER_NAME  = 'getresponse-note'
 _API_DOCS_URL  = "https://apidocs.getresponse.com/v3/"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b6ed8c0976965a7a"
 _AUTH_TYPE     = "api-key"
 
 

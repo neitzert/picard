@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ENSEMBL_TOKEN"
 _API_DOCS_URL  = "https://rest.ensembl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76bf3930703d2554"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "DARCS_PATCH_TOKEN"
 _API_DOCS_URL  = "https://darcs.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e2b0572630504acd"
 _AUTH_TYPE     = "bearer"
 
 

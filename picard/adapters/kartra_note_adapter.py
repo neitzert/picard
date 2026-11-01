@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KARTRA_TOKEN"
 _API_DOCS_URL  = "https://app.kartra.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b80b3640c3c7b066"
 _AUTH_TYPE     = "bearer"
 
 

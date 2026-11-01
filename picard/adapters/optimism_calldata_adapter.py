@@ -14,6 +14,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://docs.optimism.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:03b4d85f00df2bde"
 _AUTH_TYPE     = "none"
 
 

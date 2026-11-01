@@ -20,6 +20,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://docs.influxdata.com/influxdb/v2/api/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b237321858e0fb5a"
 _AUTH_TYPE     = "api-key"
 
 

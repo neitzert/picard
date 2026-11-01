@@ -14,6 +14,7 @@ _TOKEN_ENV = "VAGRANTFILE_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://developer.hashicorp.com/vagrant/docs/vagrantfile"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5bf7929f08832510"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vagrantfile.com/v1"
 

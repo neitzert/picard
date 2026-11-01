@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MAILRU_POST_TOKEN"
 _API_DOCS_URL  = "https://api.mail.ru/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c80fcbaad263f9a"
 _AUTH_TYPE     = "bearer"
 
 

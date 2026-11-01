@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ZCASH2_TOKEN"
 _API_DOCS_URL  = "https://zcash.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fe6974be270e227e"
 _AUTH_TYPE     = "bearer"
 
 

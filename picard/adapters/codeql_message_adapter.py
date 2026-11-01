@@ -13,6 +13,7 @@ _TOKEN_ENV = "CODEQL_MESSAGE_TOKEN"
 _API_DOCS_URL  = "https://docs.github.com/en/rest/code-scanning"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:17f9293559755e97"
 _AUTH_TYPE     = "bearer"
 
 

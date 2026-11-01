@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MACAROON_TOKEN"
 _API_DOCS_URL  = "https://github.com/rescrv/libmacaroons"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a08d5531c5bfc509"
 _AUTH_TYPE     = "bearer"
 
 

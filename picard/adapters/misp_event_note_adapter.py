@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MISP_EVENT_TOKEN"
 _API_DOCS_URL  = "https://www.misp-project.org/openapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0adce542217e0043"
 _AUTH_TYPE     = "bearer"
 
 

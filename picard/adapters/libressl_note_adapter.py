@@ -13,6 +13,7 @@ _TOKEN_ENV = "LIBRESSL_TOKEN"
 _API_DOCS_URL  = "https://www.libressl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:59f98048e9e9623d"
 _AUTH_TYPE     = "bearer"
 
 

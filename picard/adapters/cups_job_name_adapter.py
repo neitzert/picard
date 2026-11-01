@@ -13,6 +13,7 @@ _TOKEN_ENV = "CUPS_JOB_NAME_TOKEN"
 _API_DOCS_URL  = "https://www.cups.org/documentation.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6343584aa84876ec"
 _AUTH_TYPE     = "bearer"
 
 

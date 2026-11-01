@@ -13,6 +13,7 @@ _TOKEN_ENV = "CHAOS_MONKEY_TOKEN"
 _API_DOCS_URL  = "https://netflix.github.io/chaosmonkey/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b00c86a797e65bb2"
 _AUTH_TYPE     = "bearer"
 
 

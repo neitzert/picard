@@ -13,6 +13,7 @@ _TOKEN_ENV = "OPENTRIPPLANNER_TOKEN"
 _API_DOCS_URL  = "https://docs.opentripplanner.org/en/v2.5.0/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26502d283037d24b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -9,6 +9,7 @@ _API_BASE      = "https://api.sendgrid.com/v3"
 _API_DOCS_URL  = "https://docs.sendgrid.com/api-reference"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3169fa28719d9700"
 _AUTH_TYPE     = "api-key"
 
 

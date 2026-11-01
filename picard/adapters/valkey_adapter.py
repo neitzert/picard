@@ -13,6 +13,7 @@ _KEY_PREFIX = "picard:"
 _API_DOCS_URL  = "https://valkey.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7762eaf969658497"
 _AUTH_TYPE     = "none"
 
 

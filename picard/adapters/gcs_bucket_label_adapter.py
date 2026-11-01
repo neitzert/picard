@@ -13,6 +13,7 @@ _TOKEN_ENV = "GCS_BUCKET_LABEL_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/storage/docs/json_api/v1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:557b4a5c10db5f59"
 _AUTH_TYPE     = "bearer"
 
 

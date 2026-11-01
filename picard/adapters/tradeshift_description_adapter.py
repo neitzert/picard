@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRADESHIFT_TOKEN"
 _API_DOCS_URL  = "https://developers.tradeshift.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a4f0cf23d7364a3"
 _AUTH_TYPE     = "bearer"
 
 

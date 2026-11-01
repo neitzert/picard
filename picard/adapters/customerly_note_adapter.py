@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CUSTOMERLY_TOKEN"
 _API_DOCS_URL  = "https://docs.customerly.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2fc0e9ccd30dd795"
 _AUTH_TYPE     = "bearer"
 
 

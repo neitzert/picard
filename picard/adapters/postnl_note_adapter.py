@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POSTNL_TOKEN"
 _API_DOCS_URL  = "https://developer.postnl.nl/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0fa445ebfc96b051"
 _AUTH_TYPE     = "bearer"
 
 

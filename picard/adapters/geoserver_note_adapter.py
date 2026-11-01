@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GEOSERVER_TOKEN"
 _API_DOCS_URL  = "https://docs.geoserver.org/stable/en/user/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:926f1337d45724b7"
 _AUTH_TYPE     = "bearer"
 
 

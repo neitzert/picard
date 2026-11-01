@@ -13,6 +13,7 @@ _TOKEN_ENV     = "COSMOSDB_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/cosmos-db/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b4e2eeb6ecc69264"
 _AUTH_TYPE     = "bearer"
 
 

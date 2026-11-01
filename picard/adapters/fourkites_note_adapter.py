@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FOURKITES_TOKEN"
 _API_DOCS_URL  = "https://developer.fourkites.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d25edffb149189b5"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "MIMIR_TOKEN"
 _API_DOCS_URL  = "https://grafana.com/docs/mimir/latest/references/http-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a57bfc29e2b4537c"
 _AUTH_TYPE     = "bearer"
 
 

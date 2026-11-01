@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DOVETAIL_TOKEN"
 _API_DOCS_URL  = "https://developers.dovetailapp.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e7f9562e5612bdf0"
 _AUTH_TYPE     = "bearer"
 
 

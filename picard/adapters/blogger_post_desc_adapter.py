@@ -13,6 +13,7 @@ _TOKEN_ENV = "BLOGGER_POST_DESC_TOKEN"
 _API_DOCS_URL  = "https://developers.google.com/blogger/docs/3.0/reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5ddf529ec56325da"
 _AUTH_TYPE     = "bearer"
 
 

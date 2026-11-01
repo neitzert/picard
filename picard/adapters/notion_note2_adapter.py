@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NOTION2_TOKEN"
 _API_DOCS_URL  = "https://developers.notion.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:23d9fb5aed7bd97b"
 _AUTH_TYPE     = "bearer"
 
 

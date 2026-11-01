@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CARLSON_TOKEN"
 _API_DOCS_URL  = "https://www.carlsonsw.com/support/manuals/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:55fd476ea30166c1"
 _AUTH_TYPE     = "bearer"
 
 

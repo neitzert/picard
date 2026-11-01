@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RIGETTI_JOB_TOKEN"
 _API_DOCS_URL  = "https://docs.rigetti.com/qcs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97154ad4b120621c"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FLIPKART_DESC_TOKEN"
 _API_DOCS_URL  = "https://seller.flipkart.com/api-docs/FMSAPI.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:490ade1fba58f91e"
 _AUTH_TYPE     = "bearer"
 
 

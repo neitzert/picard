@@ -13,6 +13,7 @@ _TOKEN_ENV = "STORYBLOK2_TOKEN"
 _API_DOCS_URL  = "https://www.storyblok.com/docs/api/content-delivery/v2"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e66fd5c0ac2da717"
 _AUTH_TYPE     = "bearer"
 
 

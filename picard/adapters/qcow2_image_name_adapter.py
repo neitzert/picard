@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QCOW2_IMAGE_NAME_TOKEN"
 _API_DOCS_URL  = "https://www.qemu.org/docs/master/interop/qcow2.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5c7d3260b59fdb8"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NOMINATIM_TOKEN"
 _API_DOCS_URL  = "https://nominatim.org/release-docs/latest/api/Overview/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d0eff9fc12a25b70"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "Z3_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://microsoft.github.io/z3guide/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:67a5983dfb6d1ff3"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.z3.com/v1"
 

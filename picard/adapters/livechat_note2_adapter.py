@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LIVECHAT2_TOKEN"
 _API_DOCS_URL  = "https://developers.livechat.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eb58a32e690a6d9a"
 _AUTH_TYPE     = "bearer"
 
 

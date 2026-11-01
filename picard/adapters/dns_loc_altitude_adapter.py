@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsLocAltitudeAdapter adapter -- stores chunks via Dns Loc Altitude REST API.
 """
 from __future__ import annotations

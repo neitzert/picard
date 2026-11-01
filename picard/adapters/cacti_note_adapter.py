@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CACTI_TOKEN"
 _API_DOCS_URL  = "https://docs.cacti.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6541ed710ba4c31b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "COZY_TOKEN"
 _API_DOCS_URL  = "https://docs.cozy.io/en/cozy-stack/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5ce8b3b4dd406c7d"
 _AUTH_TYPE     = "bearer"
 
 

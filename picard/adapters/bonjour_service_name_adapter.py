@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BONJOUR_SERVICE_NAME_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/bonjour/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:346061f3425da251"
 _AUTH_TYPE     = "bearer"
 
 

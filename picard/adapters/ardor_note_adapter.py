@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ARDOR_TOKEN"
 _API_DOCS_URL  = "https://ardordocs.jelurida.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1ba56f5c76f03318"
 _AUTH_TYPE     = "bearer"
 
 

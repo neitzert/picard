@@ -12,6 +12,7 @@ _API_BASE      = 'https://desec.io/api/v1'
 _API_DOCS_URL  = "https://desec.readthedocs.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:73e11c523ef34bcd"
 _AUTH_TYPE     = "bearer"
 
 

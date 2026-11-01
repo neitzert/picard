@@ -12,6 +12,7 @@ _API_BASE      = 'https://api.gandi.net/v5'
 _API_DOCS_URL  = "https://api.gandi.net/docs/"
 _API_VERSION   = "v5"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e0bf00be7ab65047"
 _AUTH_TYPE     = "api-key"
 
 

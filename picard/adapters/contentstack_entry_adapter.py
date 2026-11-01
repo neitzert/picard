@@ -16,6 +16,7 @@ _BASE = "https://api.contentstack.io/v3"
 _API_DOCS_URL  = "https://www.contentstack.com/docs/developers/"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f8fc009351c572b1"
 _AUTH_TYPE     = "api-key"
 
 

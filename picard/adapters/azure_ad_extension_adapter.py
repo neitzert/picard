@@ -15,6 +15,7 @@ _NAME = "azure-ad-extension"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/graph/api/resources/user"
 _API_VERSION   = "v1.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:23423512c3bcae04"
 _AUTH_TYPE     = "bearer"
 
 

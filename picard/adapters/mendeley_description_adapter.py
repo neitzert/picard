@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "mendeley-description"
 _API_DOCS_URL  = "https://dev.mendeley.com/methods/#datasets"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5f4f0e3f4be9760d"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SAUCELABS_TOKEN"
 _API_DOCS_URL  = "https://docs.saucelabs.com/dev/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6341af3731cbd698"
 _AUTH_TYPE     = "bearer"
 
 

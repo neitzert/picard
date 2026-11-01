@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HYPERPROOF_TOKEN"
 _API_DOCS_URL  = "https://docs.hyperproof.io/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:197e5faa7c469a95"
 _AUTH_TYPE     = "bearer"
 
 

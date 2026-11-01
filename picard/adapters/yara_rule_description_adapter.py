@@ -13,6 +13,7 @@ _TOKEN_ENV = "YARA_RULE_TOKEN"
 _API_DOCS_URL  = "https://yara.readthedocs.io/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:73e4fce4f96502ef"
 _AUTH_TYPE     = "bearer"
 
 

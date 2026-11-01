@@ -13,6 +13,7 @@ _TOKEN_ENV = "HL7_V2_OBSERVATION_TOKEN"
 _API_DOCS_URL  = "https://www.hl7.org/fhir/http.html"
 _API_VERSION   = "R4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7e2ba74c7b90cae4"
 _AUTH_TYPE     = "bearer"
 
 

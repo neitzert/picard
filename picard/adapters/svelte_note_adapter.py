@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SVELTE_TOKEN"
 _API_DOCS_URL  = "https://svelte.dev/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b49c9e7908df3539"
 _AUTH_TYPE     = "bearer"
 
 

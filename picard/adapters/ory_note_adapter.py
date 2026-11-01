@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ORY_TOKEN"
 _API_DOCS_URL  = "https://www.ory.sh/docs/reference/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:32e0717139b3f9cb"
 _AUTH_TYPE     = "bearer"
 
 

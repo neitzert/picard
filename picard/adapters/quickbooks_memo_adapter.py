@@ -11,6 +11,7 @@ _ADAPTER_NAME  = 'quickbooks-memo'
 _API_DOCS_URL  = "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/journalentry"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:751fc5f71f36d939"
 _AUTH_TYPE     = "bearer"
 
 

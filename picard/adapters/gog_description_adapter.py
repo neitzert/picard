@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GOG_TOKEN"
 _API_DOCS_URL  = "https://gogapidocs.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:674dc10f323d0c2d"
 _AUTH_TYPE     = "bearer"
 
 

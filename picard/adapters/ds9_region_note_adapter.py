@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DS9_REGION_TOKEN"
 _API_DOCS_URL  = "https://ds9.si.edu/doc/ref/region.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06f0f145b3d46578"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "CLAIR_TOKEN"
 _API_DOCS_URL  = "https://quay.github.io/clair/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:761f57e4f24d83ca"
 _AUTH_TYPE     = "bearer"
 
 

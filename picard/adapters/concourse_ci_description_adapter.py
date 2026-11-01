@@ -13,6 +13,7 @@ _TOKEN_ENV = "CONCOURSE_CI_TOKEN"
 _API_DOCS_URL  = "https://concourse-ci.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3f10acd233285d29"
 _AUTH_TYPE     = "bearer"
 
 

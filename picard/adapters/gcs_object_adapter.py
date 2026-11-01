@@ -19,6 +19,7 @@ _DOWNLOAD_URL = "https://storage.googleapis.com/storage/v1/b"
 _API_DOCS_URL  = "https://cloud.google.com/storage/docs/json_api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:da82aa5d49ba35ad"
 _AUTH_TYPE     = "bearer"
 
 

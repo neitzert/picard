@@ -1,4 +1,4 @@
-﻿"""
+"""
 aws-codecommit-description adapter -- stores chunks in Aws via REST API.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ _TOKEN_ENV = "AWS_CODECOMMIT_DESCRIPTION_API_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/"
 _API_VERSION   = "v4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:98e61f2e73e5c621"
 _AUTH_TYPE     = "hmac"
 _BASE_DEFAULT = "https://api.aws.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IONQ_JOB_TOKEN"
 _API_DOCS_URL  = "https://docs.ionq.com/api-reference/v0.3/introduction"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:399e861a89a18977"
 _AUTH_TYPE     = "bearer"
 
 

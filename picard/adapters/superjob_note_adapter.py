@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SUPERJOB_TOKEN"
 _API_DOCS_URL  = "https://api.superjob.ru/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:772b788224a35414"
 _AUTH_TYPE     = "bearer"
 
 

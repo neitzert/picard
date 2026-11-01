@@ -13,6 +13,7 @@ _TOKEN_ENV = "ORACLE_JD_EDWARDS_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/cloud/saas/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0772a50699757360"
 _AUTH_TYPE     = "bearer"
 
 

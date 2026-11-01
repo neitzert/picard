@@ -22,6 +22,7 @@ _NAME          = "epub-meta"
 _API_DOCS_URL  = "https://idpf.org/epub/201"
 _API_VERSION   = "EPUB-2.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ea4a665dfc21bb6c"
 _AUTH_TYPE     = "none"
 
 _CONTAINER = """\

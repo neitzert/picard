@@ -11,6 +11,7 @@ _ADAPTER_NAME  = 'keap-note'
 _API_DOCS_URL  = "https://developer.keap.com/docs/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5fb9fda8215c910c"
 _AUTH_TYPE     = "none"
 
 

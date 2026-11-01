@@ -14,6 +14,7 @@ _TOKEN_ENV = "CEYLON_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://ceylon-lang.org/documentation/1.3/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0d5e44019745fc57"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ceylon.com/v1"
 

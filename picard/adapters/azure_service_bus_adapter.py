@@ -11,6 +11,7 @@ _NAME = "azure-service-bus"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/servicebus"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a45b885aa0517c25"
 _AUTH_TYPE     = "bearer"
 
 

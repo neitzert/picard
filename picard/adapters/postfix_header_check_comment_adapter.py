@@ -14,6 +14,7 @@ _TOKEN_ENV = "POSTFIX_HEADER_CHECK_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.postfix.org/documentation.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a3b1369cd526eb3"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.postfix.com/v1"
 

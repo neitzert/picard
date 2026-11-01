@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHATGLM_TOKEN"
 _API_DOCS_URL  = "https://open.bigmodel.cn/dev/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ad2ac5108ed02f9a"
 _AUTH_TYPE     = "bearer"
 
 

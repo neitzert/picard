@@ -13,6 +13,7 @@ _TOKEN_ENV = "EMBL_TOKEN"
 _API_DOCS_URL  = "https://www.ebi.ac.uk/proteins/api/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a99b9d982d1c73f5"
 _AUTH_TYPE     = "bearer"
 
 

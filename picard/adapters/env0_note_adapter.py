@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ENV0_TOKEN"
 _API_DOCS_URL  = "https://docs.env0.com/reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:88e8635af44eef6c"
 _AUTH_TYPE     = "bearer"
 
 

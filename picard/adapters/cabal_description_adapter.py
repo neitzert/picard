@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CABAL_TOKEN"
 _API_DOCS_URL  = "https://cabal.readthedocs.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5f2d171c6dc86c7a"
 _AUTH_TYPE     = "bearer"
 
 

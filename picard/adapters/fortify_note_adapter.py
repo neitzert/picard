@@ -13,6 +13,7 @@ _TOKEN_ENV = "FORTIFY_TOKEN"
 _API_DOCS_URL  = "https://www.microfocus.com/documentation/fortify-software-security-center/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d0f46ae59ce80cf2"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "FILECAMP_TOKEN"
 _API_DOCS_URL  = "https://filecamp.com/support/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:74858dfc02e3b440"
 _AUTH_TYPE     = "bearer"
 
 

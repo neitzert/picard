@@ -13,6 +13,7 @@ _TOKEN_ENV = "ANTHROPIC_SYSTEM_TOKEN"
 _API_DOCS_URL  = "https://docs.anthropic.com/en/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:742ca644d49fe4b8"
 _AUTH_TYPE     = "bearer"
 
 

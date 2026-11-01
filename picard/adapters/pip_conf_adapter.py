@@ -19,6 +19,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://pip.pypa.io/en/stable/topics/configuration/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:89f0bc52eb4d16ed"
 _AUTH_TYPE     = "none"
 
 

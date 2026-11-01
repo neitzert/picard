@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VERILATOR_TOKEN"
 _API_DOCS_URL  = "https://verilator.org/guide/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9006e5892ef50175"
 _AUTH_TYPE     = "bearer"
 
 

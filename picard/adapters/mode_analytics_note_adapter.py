@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MODE_ANALYTICS_TOKEN"
 _API_DOCS_URL  = "https://mode.com/developer/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:415ad7f9564d3fd4"
 _AUTH_TYPE     = "bearer"
 
 

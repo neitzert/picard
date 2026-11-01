@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CARGO_TOML_DESC_TOKEN"
 _API_DOCS_URL  = "https://doc.rust-lang.org/cargo/reference/manifest.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a8df66070de0d5ef"
 _AUTH_TYPE     = "bearer"
 
 

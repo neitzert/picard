@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TINA_CMS_TOKEN"
 _API_DOCS_URL  = "https://tina.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d949ca24b973a9c3"
 _AUTH_TYPE     = "bearer"
 
 

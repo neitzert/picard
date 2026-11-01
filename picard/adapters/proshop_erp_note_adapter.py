@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROSHOP_ERP_TOKEN"
 _API_DOCS_URL  = "https://www.proshoperp.com/integrations/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6dc8a8779581867b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PYTEST_TOKEN"
 _API_DOCS_URL  = "https://docs.pytest.org/en/stable/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c2fbbf2ce2ad8fe5"
 _AUTH_TYPE     = "bearer"
 
 

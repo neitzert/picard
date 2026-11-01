@@ -13,6 +13,7 @@ _TOKEN_ENV = "SUPABASE_AUTH_TOKEN"
 _API_DOCS_URL  = "https://supabase.com/docs/reference/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:188ac15db3ad8d75"
 _AUTH_TYPE     = "bearer"
 
 

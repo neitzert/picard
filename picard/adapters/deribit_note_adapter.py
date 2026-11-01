@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DERIBIT_TOKEN"
 _API_DOCS_URL  = "https://docs.deribit.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:47ac07992165dd54"
 _AUTH_TYPE     = "bearer"
 
 

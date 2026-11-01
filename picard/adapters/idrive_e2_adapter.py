@@ -12,6 +12,7 @@ _ADAPTER_NAME  = "idrive-e2"
 _API_DOCS_URL  = "https://www.idrivee2.com/api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2829baad923372af"
 _AUTH_TYPE     = "none"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ACSL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.acsl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a16ef2c0d52fddfd"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.acsl.com/v1"
 

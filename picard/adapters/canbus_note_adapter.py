@@ -13,6 +13,7 @@ _TOKEN_ENV = "CANBUS_TOKEN"
 _API_DOCS_URL  = "https://www.can-cia.org/can-knowledge/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f239571effc687a"
 _AUTH_TYPE     = "bearer"
 
 

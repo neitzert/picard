@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JSONAPI_META_TOKEN"
 _API_DOCS_URL  = "https://jsonapi.org/format/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a003cd79ad6a140"
 _AUTH_TYPE     = "bearer"
 
 

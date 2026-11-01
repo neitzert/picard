@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FRONTEND_MASTERS_TOKEN"
 _API_DOCS_URL  = "https://frontendmasters.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4ec1d2a7510d05cd"
 _AUTH_TYPE     = "bearer"
 
 

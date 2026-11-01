@@ -14,6 +14,7 @@ _TOKEN_ENV     = "XZ_COMMENT_BLOCK_API_TOKEN"
 _API_DOCS_URL  = "https://tukaani.org/xz/format.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e727cdba78c6a981"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.xz.com/v1"
 

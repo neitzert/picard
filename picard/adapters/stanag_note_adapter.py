@@ -13,6 +13,7 @@ _TOKEN_ENV     = "STANAG_TOKEN"
 _API_DOCS_URL  = "https://www.nato.int/cps/en/natohq/topics_69269.htm"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:160dcad06c2cb926"
 _AUTH_TYPE     = "bearer"
 
 

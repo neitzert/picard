@@ -13,6 +13,7 @@ _TOKEN_ENV     = "USDZ_METADATA_TOKEN"
 _API_DOCS_URL  = "https://openusd.org/release/spec.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62db75a4aa8a38d2"
 _AUTH_TYPE     = "bearer"
 
 

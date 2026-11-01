@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRAINERIZE_TOKEN"
 _API_DOCS_URL  = "https://developer.trainerize.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6325388363b6d91d"
 _AUTH_TYPE     = "bearer"
 
 

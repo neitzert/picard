@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MYPYC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://mypyc.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:98f1854930928bb3"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.mypyc.com/v1"
 

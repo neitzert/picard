@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsSoaNoteAdapter adapter -- stores chunks via Dns Soa Note REST API.
 """
 from __future__ import annotations

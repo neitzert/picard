@@ -13,6 +13,7 @@ _TOKEN_ENV = "CRAFTYBASE_TOKEN"
 _API_DOCS_URL  = "https://developer.craftybase.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97ba3575c11a5039"
 _AUTH_TYPE     = "bearer"
 
 

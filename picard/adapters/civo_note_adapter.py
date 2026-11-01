@@ -13,6 +13,7 @@ _TOKEN_ENV = "CIVO_TOKEN"
 _API_DOCS_URL  = "https://www.civo.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:96d04ad44f750f27"
 _AUTH_TYPE     = "bearer"
 
 

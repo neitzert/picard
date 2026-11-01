@@ -13,6 +13,7 @@ _NAME          = "xbrl-footnote"
 _API_DOCS_URL  = "https://www.xbrl.org/specification/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b78a9b85df65c0d"
 _AUTH_TYPE     = "none"
 
 class XbrlFootnoteAdapter(Adapter):

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JD_TOKEN"
 _API_DOCS_URL  = "https://open.jd.com/home/home#/doc/common?listId=2"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f3cdd249662643ba"
 _AUTH_TYPE     = "bearer"
 
 

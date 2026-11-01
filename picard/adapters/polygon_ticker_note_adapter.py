@@ -13,6 +13,7 @@ _API_BASE = "https://api.polygon.io"
 _API_DOCS_URL  = "https://polygon.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9f95fe76a2170cd0"
 _AUTH_TYPE     = "api-key"
 
 

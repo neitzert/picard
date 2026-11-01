@@ -13,6 +13,7 @@ _TOKEN_ENV = "LASERFICHE_FORMS_TOKEN"
 _API_DOCS_URL  = "https://developer.laserfiche.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7791227e7a99fa27"
 _AUTH_TYPE     = "bearer"
 
 

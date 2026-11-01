@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FIREBOLT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.firebolt.io/godocs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cced9c1ee49fa6c8"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.firebolt.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MORNINGSTAR_TOKEN"
 _API_DOCS_URL  = "https://developer.morningstar.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fb4c500203856c6d"
 _AUTH_TYPE     = "bearer"
 
 

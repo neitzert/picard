@@ -13,6 +13,7 @@ _TOKEN_ENV = "CHAOS_TOOLKIT_TOKEN"
 _API_DOCS_URL  = "https://chaostoolkit.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2fe3996540d640ea"
 _AUTH_TYPE     = "bearer"
 
 

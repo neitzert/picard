@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FITBIT_TOKEN"
 _API_DOCS_URL  = "https://dev.fitbit.com/build/reference/web-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38cc5d18f2c243cb"
 _AUTH_TYPE     = "bearer"
 
 

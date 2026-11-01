@@ -13,6 +13,7 @@ _TOKEN_ENV = "PODCAST_INDEX_TOKEN"
 _API_DOCS_URL  = "https://podcastindex-org.github.io/docs-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06a48b2a202d30b2"
 _AUTH_TYPE     = "bearer"
 
 

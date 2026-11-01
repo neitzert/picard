@@ -13,6 +13,7 @@ _TOKEN_ENV = "THEHIVE_TOKEN"
 _API_DOCS_URL  = "https://docs.strangebee.com/thehive/api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a08f01f770cd29a3"
 _AUTH_TYPE     = "bearer"
 
 

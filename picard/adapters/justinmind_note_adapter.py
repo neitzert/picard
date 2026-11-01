@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JUSTINMIND_TOKEN"
 _API_DOCS_URL  = "https://www.justinmind.com/support/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0e9727e036ca1896"
 _AUTH_TYPE     = "bearer"
 
 

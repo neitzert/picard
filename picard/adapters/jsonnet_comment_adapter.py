@@ -14,6 +14,7 @@ _TOKEN_ENV     = "JSONNET_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://jsonnet.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:540bd2dd99396d87"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jsonnet.com/v1"
 

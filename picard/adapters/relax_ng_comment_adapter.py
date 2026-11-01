@@ -14,6 +14,7 @@ _TOKEN_ENV     = "RELAX_NG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://relaxng.org/spec-20011203.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9d8bc288f0dc9a0f"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.relax.com/v1"
 

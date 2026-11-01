@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHECK_MK_TOKEN"
 _API_DOCS_URL  = "https://docs.checkmk.com/latest/en/rest_api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:482d9989d35d5d49"
 _AUTH_TYPE     = "bearer"
 
 

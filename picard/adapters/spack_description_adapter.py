@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SPACK_TOKEN"
 _API_DOCS_URL  = "https://spack.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c9fa0c547b8bce99"
 _AUTH_TYPE     = "bearer"
 
 

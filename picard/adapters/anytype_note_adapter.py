@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ANYTYPE_TOKEN"
 _API_DOCS_URL  = "https://developers.anytype.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d440ecefb6fbf52b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UDEV_RULE_TOKEN"
 _API_DOCS_URL  = "https://www.freedesktop.org/software/systemd/man/udev_new.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d838abb8c0bfc358"
 _AUTH_TYPE     = "bearer"
 
 

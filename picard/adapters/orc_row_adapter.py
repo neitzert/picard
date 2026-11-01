@@ -17,6 +17,7 @@ _NAME = "orc-row"
 _API_DOCS_URL  = "https://orc.apache.org/specification/ORCv1/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7eb96702a70ff516"
 _AUTH_TYPE     = "none"
 
 

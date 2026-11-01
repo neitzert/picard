@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UPTIME_COM_TOKEN"
 _API_DOCS_URL  = "https://uptime.com/api/v1/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:91870c42aa0f7ea9"
 _AUTH_TYPE     = "bearer"
 
 

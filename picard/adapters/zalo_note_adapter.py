@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "zalo-note"
 _API_DOCS_URL  = "https://developers.zalo.me/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:85bebb0d0524e14b"
 _AUTH_TYPE     = "none"
 
 

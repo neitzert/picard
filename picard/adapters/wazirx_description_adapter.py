@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WAZIRX_TOKEN"
 _API_DOCS_URL  = "https://docs.wazirx.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:346ee466cc670273"
 _AUTH_TYPE     = "bearer"
 
 

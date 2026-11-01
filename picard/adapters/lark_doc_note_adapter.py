@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "lark-doc-note"
 _API_DOCS_URL  = "https://open.larksuite.com/document/server-docs/docs/docs/docx-v1/document-comment/create"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:756fb79ccfe29bf9"
 _AUTH_TYPE     = "bearer"
 
 

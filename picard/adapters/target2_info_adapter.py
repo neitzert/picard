@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TARGET2_INFO_TOKEN"
 _API_DOCS_URL  = "https://www.ecb.europa.eu/paym/target/target2/html/index.en.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a9f9a3796c9404c5"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "B_METHOD_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.atelierb.eu/en/atelier-b-tools/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b33eb6182475dfe7"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.b.com/v1"
 

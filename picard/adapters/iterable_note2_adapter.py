@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ITERABLE2_TOKEN"
 _API_DOCS_URL  = "https://api.iterable.com/api/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1eae4b7250999b60"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RELATIVITY_TOKEN"
 _API_DOCS_URL  = "https://platform.relativity.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b12b1994f0dccd5a"
 _AUTH_TYPE     = "bearer"
 
 

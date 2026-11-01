@@ -13,6 +13,7 @@ _TOKEN_ENV = "WIGGLE_TRACK_TOKEN"
 _API_DOCS_URL  = "https://genome.ucsc.edu/goldenPath/help/wiggle.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:303e05c993eed293"
 _AUTH_TYPE     = "bearer"
 
 

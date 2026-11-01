@@ -14,6 +14,7 @@ _TOKEN_ENV = "SPARK_SQL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://spark.apache.org/docs/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1e1e24fa032d94a0"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.spark.com/v1"
 

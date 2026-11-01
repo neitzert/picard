@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TABLEAU_DESKTOP_TOKEN"
 _API_DOCS_URL  = "https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9fa0119fe698523e"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BOUNCYCASTLE_TOKEN"
 _API_DOCS_URL  = "https://www.bouncycastle.org/documentation.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b1ab4c2975a2803"
 _AUTH_TYPE     = "bearer"
 
 

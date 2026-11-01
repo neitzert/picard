@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NANO_WORK_TOKEN"
 _API_DOCS_URL  = "https://docs.nano.org/integration-guides/the-basics/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c48b5c6ea2370d8b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CMIC_TOKEN"
 _API_DOCS_URL  = "https://www.cmic.ca/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7257dbbc9d6dd572"
 _AUTH_TYPE     = "bearer"
 
 

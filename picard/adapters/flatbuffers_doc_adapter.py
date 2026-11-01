@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FLATBUFFERS_DOC_TOKEN"
 _API_DOCS_URL  = "https://flatbuffers.dev/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dde8ad3a5cba55e9"
 _AUTH_TYPE     = "bearer"
 
 

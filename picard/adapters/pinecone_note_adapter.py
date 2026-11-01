@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PINECONE_TOKEN"
 _API_DOCS_URL  = "https://docs.pinecone.io/reference/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7adb4e4939fc5f2f"
 _AUTH_TYPE     = "bearer"
 
 

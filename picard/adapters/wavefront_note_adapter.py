@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WAVEFRONT_TOKEN"
 _API_DOCS_URL  = "https://docs.wavefront.com/wavefront_api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d35d42a2fbb4aba4"
 _AUTH_TYPE     = "bearer"
 
 

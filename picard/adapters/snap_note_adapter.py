@@ -13,6 +13,7 @@ _TOKEN_ENV = "SNAP_TOKEN"
 _API_DOCS_URL  = "https://developers.snap.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:21608b6589b6f27b"
 _AUTH_TYPE     = "bearer"
 
 

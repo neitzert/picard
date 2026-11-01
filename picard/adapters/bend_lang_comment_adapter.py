@@ -14,6 +14,7 @@ _TOKEN_ENV     = "BEND_LANG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://github.com/HigherOrderCO/Bend"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:953bef798d8f3f26"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.bend.com/v1"
 

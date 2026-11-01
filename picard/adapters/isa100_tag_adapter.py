@@ -13,6 +13,7 @@ _NAME          = "isa100-tag"
 _API_DOCS_URL  = "https://www.isa.org/standards-and-publications/isa-standards/isa-standards-committees/isa100"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8fbbde023314910b"
 _AUTH_TYPE     = "none"
 
 class Isa100TagAdapter(Adapter):

@@ -9,6 +9,7 @@ _NAME = "weibo-post"
 _API_DOCS_URL  = "https://open.weibo.com/wiki/API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2545450b430cbb52"
 _AUTH_TYPE     = "none"
 
 def _manifest_from(chunk: str) -> str:

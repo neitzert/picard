@@ -14,6 +14,7 @@ _TOKEN_ENV = "HCL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://help.hcl-software.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f67d117ce032eca"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hcl.com/v1"
 

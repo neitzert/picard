@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HORUS_MUSIC_TOKEN"
 _API_DOCS_URL  = "https://www.horusmusic.global/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b8d59bf2f442c78"
 _AUTH_TYPE     = "bearer"
 
 

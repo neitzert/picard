@@ -14,6 +14,7 @@ _TOKEN_ENV     = "BRAINSCRIPT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/cognitive-toolkit/brainscript-network-builder"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4975e2fada4ed7cd"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.brainscript.com/v1"
 

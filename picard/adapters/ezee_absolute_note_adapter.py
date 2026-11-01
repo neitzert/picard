@@ -13,6 +13,7 @@ _TOKEN_ENV = "EZEE_ABSOLUTE_TOKEN"
 _API_DOCS_URL  = "https://www.ezeeabsolute.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7643b16f7602b15e"
 _AUTH_TYPE     = "bearer"
 
 

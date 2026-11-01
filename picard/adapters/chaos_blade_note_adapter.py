@@ -13,6 +13,7 @@ _TOKEN_ENV = "CHAOS_BLADE_TOKEN"
 _API_DOCS_URL  = "https://chaosblade.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f8a15601d877f4d3"
 _AUTH_TYPE     = "bearer"
 
 

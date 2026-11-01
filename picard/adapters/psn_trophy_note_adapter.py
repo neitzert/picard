@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PSN_TROPHY_TOKEN"
 _API_DOCS_URL  = "https://andshrew.github.io/PlayStation-Trophies/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d8ae64eb63898ad"
 _AUTH_TYPE     = "bearer"
 
 

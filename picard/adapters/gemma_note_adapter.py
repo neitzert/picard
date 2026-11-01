@@ -13,6 +13,7 @@ _TOKEN_ENV = "GEMMA_TOKEN"
 _API_DOCS_URL  = "https://ai.google.dev/gemma"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:98fd84559d6b7af0"
 _AUTH_TYPE     = "bearer"
 
 

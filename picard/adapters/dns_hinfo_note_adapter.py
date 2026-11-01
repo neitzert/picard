@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsHinfoNoteAdapter adapter -- stores chunks via Dns Hinfo Note REST API.
 """
 from __future__ import annotations

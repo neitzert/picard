@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TOKOPEDIA_DESC_TOKEN"
 _API_DOCS_URL  = "https://developer.tokopedia.com/openapi"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:67a90e6065e91fa6"
 _AUTH_TYPE     = "bearer"
 
 

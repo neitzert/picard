@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BACKENDLESS_TOKEN"
 _API_DOCS_URL  = "https://backendless.com/docs/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f70802f75a091a12"
 _AUTH_TYPE     = "bearer"
 
 

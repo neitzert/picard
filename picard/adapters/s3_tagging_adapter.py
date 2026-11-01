@@ -13,6 +13,7 @@ _TOKEN_ENV = "S3_TAGGING_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/AmazonS3/latest/API/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a4f63529d272ecf5"
 _AUTH_TYPE     = "bearer"
 
 

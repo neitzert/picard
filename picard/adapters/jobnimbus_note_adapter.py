@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JOBNIMBUS_TOKEN"
 _API_DOCS_URL  = "https://app.jobnimbus.com/apidocs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c2ded3d95c8fa21"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NIFTY_TASK_TOKEN"
 _API_DOCS_URL  = "https://docs.niftypm.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3ea4b0563e5eea50"
 _AUTH_TYPE     = "bearer"
 
 

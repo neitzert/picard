@@ -29,6 +29,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
 _API_VERSION   = "nft-1.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7c471cadcd477658"
 _AUTH_TYPE     = "none"
 
 _TABLE  = "picard"

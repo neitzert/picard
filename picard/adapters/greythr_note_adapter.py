@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GREYTHR_TOKEN"
 _API_DOCS_URL  = "https://developer.greythr.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6b9a5691041dba4e"
 _AUTH_TYPE     = "bearer"
 
 

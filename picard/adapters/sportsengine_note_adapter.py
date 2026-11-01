@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SPORTSENGINE_TOKEN"
 _API_DOCS_URL  = "https://developer.sportsengine.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b63d4c86be266f7c"
 _AUTH_TYPE     = "bearer"
 
 

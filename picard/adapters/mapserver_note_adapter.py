@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MAPSERVER_TOKEN"
 _API_DOCS_URL  = "https://mapserver.org/documentation.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:254b7c124d00dbdd"
 _AUTH_TYPE     = "bearer"
 
 

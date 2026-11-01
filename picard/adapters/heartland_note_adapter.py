@@ -13,6 +13,7 @@ _TOKEN_ENV = "HEARTLAND_TOKEN"
 _API_DOCS_URL  = "https://developer.heartlandpaymentsystems.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4ebc5590cdecaf15"
 _AUTH_TYPE     = "bearer"
 
 

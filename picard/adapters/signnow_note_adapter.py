@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SIGNNOW_TOKEN"
 _API_DOCS_URL  = "https://docs.signnow.com/docs/signnow/welcome"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:452889c15624db56"
 _AUTH_TYPE     = "bearer"
 
 

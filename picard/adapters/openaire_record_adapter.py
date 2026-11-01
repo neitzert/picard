@@ -13,6 +13,7 @@ _API_BASE      = "https://api.openaire.eu"
 _API_DOCS_URL  = "https://graph.openaire.eu/docs/apis/home/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e1be74f82de60cef"
 _AUTH_TYPE     = "none"
 
 

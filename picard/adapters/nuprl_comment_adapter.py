@@ -14,6 +14,7 @@ _TOKEN_ENV     = "NUPRL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.nuprl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7b0b4e45adce133c"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.nuprl.com/v1"
 

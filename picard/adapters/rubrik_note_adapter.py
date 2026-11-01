@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RUBRIK_TOKEN"
 _API_DOCS_URL  = "https://developer.rubrik.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8e285b0a8ee706a1"
 _AUTH_TYPE     = "bearer"
 
 

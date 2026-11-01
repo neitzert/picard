@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VETSPIRE_TOKEN"
 _API_DOCS_URL  = "https://docs.vetspire.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e9dc0459aa2489c3"
 _AUTH_TYPE     = "bearer"
 
 

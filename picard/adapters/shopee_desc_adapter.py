@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHOPEE_DESC_TOKEN"
 _API_DOCS_URL  = "https://open.shopee.com/documents/v2/OpenAPI"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4eaae370c96467b7"
 _AUTH_TYPE     = "bearer"
 
 

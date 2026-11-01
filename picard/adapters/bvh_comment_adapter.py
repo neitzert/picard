@@ -14,6 +14,7 @@ _TOKEN_ENV     = "BVH_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://research.cs.wisc.edu/graphics/Courses/cs-838-1999/Jeff/BVH.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:669744f27a80ea6a"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.bvh.com/v1"
 

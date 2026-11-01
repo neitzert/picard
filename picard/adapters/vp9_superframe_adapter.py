@@ -14,6 +14,7 @@ _TOKEN_ENV = "VP9_SUPERFRAME_API_TOKEN"
 _API_DOCS_URL  = "https://www.webmproject.org/vp9/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:86199c729aa7d5d4"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.vp9.com/v1"
 

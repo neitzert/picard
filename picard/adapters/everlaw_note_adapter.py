@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EVERLAW_TOKEN"
 _API_DOCS_URL  = "https://api.everlaw.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:695c82b9176a71d6"
 _AUTH_TYPE     = "bearer"
 
 

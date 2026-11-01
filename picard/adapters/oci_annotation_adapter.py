@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OCI_ANNOTATION_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en-us/iaas/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eb6e195b3dc68818"
 _AUTH_TYPE     = "bearer"
 
 

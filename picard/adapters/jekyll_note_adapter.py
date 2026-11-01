@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JEKYLL_TOKEN"
 _API_DOCS_URL  = "https://jekyllrb.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:83b4d312d0323998"
 _AUTH_TYPE     = "bearer"
 
 

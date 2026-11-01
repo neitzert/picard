@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POWERWORLD_TOKEN"
 _API_DOCS_URL  = "https://www.powerworld.com/WebHelp/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:66e9967934d1517b"
 _AUTH_TYPE     = "bearer"
 
 

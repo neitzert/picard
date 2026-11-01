@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CAS_SERVICE_DESC_TOKEN"
 _API_DOCS_URL  = "https://apereo.github.io/cas/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62adf927b1aebf02"
 _AUTH_TYPE     = "bearer"
 
 

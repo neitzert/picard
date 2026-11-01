@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENVAS_TOKEN"
 _API_DOCS_URL  = "https://greenbone.github.io/docs/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8516f441262b4e86"
 _AUTH_TYPE     = "bearer"
 
 

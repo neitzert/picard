@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RUSH_TOKEN"
 _API_DOCS_URL  = "https://rushjs.io/pages/intro/welcome/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0a65bd4239ffa575"
 _AUTH_TYPE     = "bearer"
 
 

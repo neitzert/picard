@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TFS_WORK_ITEM_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/azure/devops/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4f6cacaf66862d23"
 _AUTH_TYPE     = "bearer"
 
 

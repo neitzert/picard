@@ -13,6 +13,7 @@ _TOKEN_ENV = "TEAMWORK_DESK_TOKEN"
 _API_DOCS_URL  = "https://apidocs.teamwork.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fc49889a5c58e925"
 _AUTH_TYPE     = "bearer"
 
 

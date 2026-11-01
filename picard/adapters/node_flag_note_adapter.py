@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NODE_FLAG_TOKEN"
 _API_DOCS_URL  = "https://nodered.org/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:342d1c7e32c678a7"
 _AUTH_TYPE     = "bearer"
 
 

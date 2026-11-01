@@ -13,6 +13,7 @@ _TOKEN_ENV = "DOMINION_TOKEN"
 _API_DOCS_URL  = "https://www.dominionvoting.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0469a9281e7f7203"
 _AUTH_TYPE     = "bearer"
 
 

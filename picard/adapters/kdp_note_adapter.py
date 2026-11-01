@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KDP_TOKEN"
 _API_DOCS_URL  = "https://kdp.amazon.com/en_US/help/topic/G200634540"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b92adc3fc3f8cd48"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OLD_DOMINION_TOKEN"
 _API_DOCS_URL  = "https://developer.odfl.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38745a56325c2d72"
 _AUTH_TYPE     = "bearer"
 
 

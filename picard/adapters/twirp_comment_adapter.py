@@ -14,6 +14,7 @@ _TOKEN_ENV     = "TWIRP_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://twitchtv.github.io/twirp/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:999fd17607ed45e2"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.twirp.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "METABASE_TOKEN"
 _API_DOCS_URL  = "https://www.metabase.com/docs/latest/api-documentation.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7134355c68f124af"
 _AUTH_TYPE     = "bearer"
 
 

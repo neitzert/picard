@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GENEBANK_TOKEN"
 _API_DOCS_URL  = "https://www.ncbi.nlm.nih.gov/home/develop/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6b95b4d9540e9d46"
 _AUTH_TYPE     = "bearer"
 
 

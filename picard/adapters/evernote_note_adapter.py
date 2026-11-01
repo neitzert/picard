@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EVERNOTE_TOKEN"
 _API_DOCS_URL  = "https://dev.evernote.com/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b80b4e1545156bf5"
 _AUTH_TYPE     = "bearer"
 
 

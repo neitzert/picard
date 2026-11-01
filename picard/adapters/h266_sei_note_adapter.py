@@ -13,6 +13,7 @@ _TOKEN_ENV     = "H266_SEI_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.266/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:519f6947c97c439b"
 _AUTH_TYPE     = "bearer"
 
 

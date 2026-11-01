@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PYTHON_SITECUSTOMIZE_TOKEN"
 _API_DOCS_URL  = "https://docs.python.org/3/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ebdaf97357109075"
 _AUTH_TYPE     = "bearer"
 
 

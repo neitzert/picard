@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsTlsaNoteAdapter adapter -- stores chunks via Dns Tlsa Note REST API.
 """
 from __future__ import annotations

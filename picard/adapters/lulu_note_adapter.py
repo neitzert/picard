@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LULU_TOKEN"
 _API_DOCS_URL  = "https://developers.lulu.com/api-reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:81e98b95b47aa58e"
 _AUTH_TYPE     = "bearer"
 
 

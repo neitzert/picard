@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BZIP2_TOKEN"
 _API_DOCS_URL  = "https://sourceware.org/bzip2/manual/manual.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7e8ce78a5b22a962"
 _AUTH_TYPE     = "bearer"
 
 

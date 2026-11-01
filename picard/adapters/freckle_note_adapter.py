@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FRECKLE_TOKEN"
 _API_DOCS_URL  = "https://developer.nokotime.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ca7ac89cb67f5f5f"
 _AUTH_TYPE     = "bearer"
 
 

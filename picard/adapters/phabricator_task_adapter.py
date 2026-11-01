@@ -12,6 +12,7 @@ _API_BASE = 'https://phabricator.example.com/api'
 _API_DOCS_URL  = "https://secure.phabricator.com/book/phabdev/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a9598080e4f96ce2"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PCI_DSS_TOKEN"
 _API_DOCS_URL  = "https://www.pcisecuritystandards.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:aea978968af9bdce"
 _AUTH_TYPE     = "bearer"
 
 

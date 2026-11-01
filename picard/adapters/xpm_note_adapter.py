@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XPM_TOKEN"
 _API_DOCS_URL  = "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/xpm-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:33d909ac0a576a78"
 _AUTH_TYPE     = "bearer"
 
 

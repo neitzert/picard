@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UMBRACO_TOKEN"
 _API_DOCS_URL  = "https://docs.umbraco.com/umbraco-cms/reference/management-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:850b5eddd2bd8efb"
 _AUTH_TYPE     = "bearer"
 
 

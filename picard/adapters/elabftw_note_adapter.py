@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELABFTW_TOKEN"
 _API_DOCS_URL  = "https://doc.elabftw.net/api/v2/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d841a6545e7f784b"
 _AUTH_TYPE     = "bearer"
 
 

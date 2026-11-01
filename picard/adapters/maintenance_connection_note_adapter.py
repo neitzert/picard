@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MAINTENANCE_CONNECTION_TOKEN"
 _API_DOCS_URL  = "https://www.maintenanceconnection.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:023b11eaa87487f2"
 _AUTH_TYPE     = "bearer"
 
 

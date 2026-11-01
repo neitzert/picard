@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RAPID7_TOKEN"
 _API_DOCS_URL  = "https://docs.rapid7.com/insight/api-overview/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c2c4bc573ff0db51"
 _AUTH_TYPE     = "bearer"
 
 

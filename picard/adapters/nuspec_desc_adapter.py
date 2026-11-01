@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NUSPEC_DESC_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/nuget/reference/nuspec"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5facf26e5804534"
 _AUTH_TYPE     = "bearer"
 
 

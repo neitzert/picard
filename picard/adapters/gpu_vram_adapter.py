@@ -21,6 +21,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://github.com/neitzert/picard"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a3832d795d4ac366"
 _AUTH_TYPE     = "none"
 
 

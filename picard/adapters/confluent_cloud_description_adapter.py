@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CONFLUENT_CLOUD_TOKEN"
 _API_DOCS_URL  = "https://docs.confluent.io/cloud/current/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:325a9e3582cd7cbe"
 _AUTH_TYPE     = "bearer"
 
 

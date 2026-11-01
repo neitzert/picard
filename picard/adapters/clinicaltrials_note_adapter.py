@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CLINICALTRIALS_TOKEN"
 _API_DOCS_URL  = "https://clinicaltrials.gov/data-api/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:622456f8d3711160"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MUX_VIDEO_TOKEN"
 _API_DOCS_URL  = "https://docs.mux.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:473080979175a972"
 _AUTH_TYPE     = "bearer"
 
 

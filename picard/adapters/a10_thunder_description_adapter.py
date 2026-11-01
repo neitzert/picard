@@ -13,6 +13,7 @@ _TOKEN_ENV     = "A10_THUNDER_TOKEN"
 _API_DOCS_URL  = "https://documentation.a10networks.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dbf0b769c121dc22"
 _AUTH_TYPE     = "bearer"
 
 

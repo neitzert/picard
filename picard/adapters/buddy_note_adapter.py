@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BUDDY_TOKEN"
 _API_DOCS_URL  = "https://buddy.works/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c71d28efd815e4bd"
 _AUTH_TYPE     = "bearer"
 
 

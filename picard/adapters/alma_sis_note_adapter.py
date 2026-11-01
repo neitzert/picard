@@ -13,6 +13,7 @@ _TOKEN_ENV = "ALMA_SIS_TOKEN"
 _API_DOCS_URL  = "https://developer.getalma.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:99878ad06c29610b"
 _AUTH_TYPE     = "bearer"
 
 

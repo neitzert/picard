@@ -13,6 +13,7 @@ _NAME          = "ss7-map-extension"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-Q.700/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97422942ab6a6116"
 _AUTH_TYPE     = "none"
 
 class Ss7MapExtensionAdapter(Adapter):

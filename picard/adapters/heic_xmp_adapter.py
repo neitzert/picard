@@ -13,6 +13,7 @@ _TOKEN_ENV = "HEIC_XMP_TOKEN"
 _API_DOCS_URL  = "https://nokiatech.github.io/heif/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:10617e749aa0e1da"
 _AUTH_TYPE     = "bearer"
 
 

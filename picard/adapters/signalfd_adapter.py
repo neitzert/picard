@@ -26,6 +26,7 @@ _NAME          = "signalfd"
 _API_DOCS_URL  = "https://www.man7.org/linux/man-pages/man2/signalfd.2.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:55cb18391f40f65e"
 _AUTH_TYPE     = "none"
 _SFD_CLOEXEC = 0o2000000
 _SIGRTMIN = signal.SIGRTMIN

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ETSY_LISTING_TOKEN"
 _API_DOCS_URL  = "https://developers.etsy.com/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:658aa6d6df671cc2"
 _AUTH_TYPE     = "bearer"
 
 

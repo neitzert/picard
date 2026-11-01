@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELEMENTAL_TECHNOLOGIES_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/elemental-live/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ac33e03c9fad0961"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OMNIFOCUS_TOKEN"
 _API_DOCS_URL  = "https://omni-automation.com/omnifocus/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:47208abcb91cec16"
 _AUTH_TYPE     = "bearer"
 
 

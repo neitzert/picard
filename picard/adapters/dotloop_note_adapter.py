@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DOTLOOP_TOKEN"
 _API_DOCS_URL  = "https://dotloop.github.io/public-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c300da24a0b544a9"
 _AUTH_TYPE     = "bearer"
 
 

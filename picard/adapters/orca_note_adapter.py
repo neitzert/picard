@@ -13,6 +13,7 @@ _TOKEN_ENV = "ORCA_TOKEN"
 _API_DOCS_URL  = "https://docs.orcasecurity.io/reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fcac6700279a3022"
 _AUTH_TYPE     = "bearer"
 
 

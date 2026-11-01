@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsRrsigNoteAdapter adapter -- stores chunks via Dns Rrsig Note REST API.
 """
 from __future__ import annotations

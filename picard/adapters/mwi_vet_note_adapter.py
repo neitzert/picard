@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MWI_VET_TOKEN"
 _API_DOCS_URL  = "https://www.mwivet.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cfaf2840b51a8385"
 _AUTH_TYPE     = "bearer"
 
 

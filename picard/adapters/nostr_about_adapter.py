@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NOSTR_ABOUT_TOKEN"
 _API_DOCS_URL  = "https://github.com/nostr-protocol/nips/blob/master/01.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c58e14997a6e3a9d"
 _AUTH_TYPE     = "bearer"
 
 

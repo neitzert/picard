@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TENSORFLOW_MODEL_TAG_TOKEN"
 _API_DOCS_URL  = "https://www.tensorflow.org/api_docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b3f8bdc1ac6d0b3b"
 _AUTH_TYPE     = "bearer"
 
 

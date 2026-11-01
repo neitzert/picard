@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INKLE_TOKEN"
 _API_DOCS_URL  = "https://www.inkle.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4a753785f8469bb8"
 _AUTH_TYPE     = "bearer"
 
 

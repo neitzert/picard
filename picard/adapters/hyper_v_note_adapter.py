@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HYPER_V_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26714ccc64dbf266"
 _AUTH_TYPE     = "bearer"
 
 

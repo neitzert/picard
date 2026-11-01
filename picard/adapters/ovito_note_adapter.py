@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OVITO_TOKEN"
 _API_DOCS_URL  = "https://www.ovito.org/docs/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:75968b99a5245ca6"
 _AUTH_TYPE     = "bearer"
 
 

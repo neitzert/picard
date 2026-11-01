@@ -28,6 +28,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/netlink.7.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:131befca08c93a8c"
 _AUTH_TYPE     = "none"
 
 NETLINK_USERSOCK = 2

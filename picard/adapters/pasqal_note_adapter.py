@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PASQAL_TOKEN"
 _API_DOCS_URL  = "https://docs.pasqal.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:79c09888bad07b7b"
 _AUTH_TYPE     = "bearer"
 
 

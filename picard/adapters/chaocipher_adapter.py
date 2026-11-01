@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "chaocipher"
 _API_DOCS_URL  = "https://www.mountainvistasoft.com/chaocipher/ActualChaocipher/Chaocipher-Revealed-Algorithm.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:05cc4a6e4ffe8c10"
 _AUTH_TYPE     = "none"
 
 

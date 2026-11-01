@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LOOKML_TOKEN"
 _API_DOCS_URL  = "https://developers.looker.com/api/explorer/4.0/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2c4c1fbf1874567b"
 _AUTH_TYPE     = "bearer"
 
 

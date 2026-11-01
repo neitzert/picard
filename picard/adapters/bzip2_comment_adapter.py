@@ -15,6 +15,7 @@ _DIR_ENV       = "BZIP2_COMMENT_DIR"
 _API_DOCS_URL  = "https://sourceware.org/bzip2/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:66b38fc48cda420c"
 _AUTH_TYPE     = "none"
 
 

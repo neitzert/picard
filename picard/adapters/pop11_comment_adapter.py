@@ -14,6 +14,7 @@ _TOKEN_ENV     = "POP11_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.cs.bham.ac.uk/research/projects/poplog/freepoplog.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a2b9db7933ae24fe"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.pop11.com/v1"
 

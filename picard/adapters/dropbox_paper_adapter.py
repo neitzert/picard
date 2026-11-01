@@ -12,6 +12,7 @@ _API_BASE = 'https://api.dropboxapi.com/2'
 _API_DOCS_URL  = "https://www.dropbox.com/developers/documentation/http/documentation"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:19a70aaffc4f5477"
 _AUTH_TYPE     = "bearer"
 
 

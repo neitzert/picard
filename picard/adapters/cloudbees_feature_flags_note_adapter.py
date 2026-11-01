@@ -13,6 +13,7 @@ _TOKEN_ENV = "CLOUDBEES_FEATURE_FLAGS_TOKEN"
 _API_DOCS_URL  = "https://docs.cloudbees.com/docs/cloudbees-feature-flags/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2bd4368ccc871a37"
 _AUTH_TYPE     = "bearer"
 
 

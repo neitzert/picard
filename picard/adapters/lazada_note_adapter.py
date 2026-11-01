@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LAZADA_TOKEN"
 _API_DOCS_URL  = "https://open.lazada.com/apps/doc/api.htm"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9a34da3f69789f2c"
 _AUTH_TYPE     = "bearer"
 
 

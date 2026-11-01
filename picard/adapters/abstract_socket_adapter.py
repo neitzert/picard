@@ -29,6 +29,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/unix.7.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:74b4900f92ee0d4f"
 _AUTH_TYPE     = "none"
 
 _store: dict[str, tuple[socket.socket, str]] = {}

@@ -13,6 +13,7 @@ _TOKEN_ENV = "AKAMAI_PROPERTY_TOKEN"
 _API_DOCS_URL  = "https://techdocs.akamai.com/developer/docs/set-up-authentication-credentials"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bbe593e3dae95dba"
 _AUTH_TYPE     = "bearer"
 
 

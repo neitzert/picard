@@ -14,6 +14,7 @@ _TOKEN_ENV     = "S3M_MODULE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://wiki.openmpt.org/Development:_Formats/S3M"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:30bda3c0947ff76b"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.s3m.com/v1"
 

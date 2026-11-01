@@ -13,6 +13,7 @@ _TOKEN_ENV = "MPC_TOKEN"
 _API_DOCS_URL  = "https://mpcalliance.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4ac9e1d8a3f3d77f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -22,6 +22,7 @@ _NAME          = "docx-custom-xml"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f7bf105b8e0a61c4"
 _AUTH_TYPE     = "none"
 
 _CONTENT_TYPES = """\

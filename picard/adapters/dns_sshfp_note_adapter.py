@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsSshfpNoteAdapter adapter -- stores chunks via Dns Sshfp Note REST API.
 """
 from __future__ import annotations

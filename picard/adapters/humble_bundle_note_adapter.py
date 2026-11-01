@@ -13,6 +13,7 @@ _TOKEN_ENV = "HUMBLE_BUNDLE_TOKEN"
 _API_DOCS_URL  = "https://www.humblebundle.com/developer"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ff066be1b29b28e3"
 _AUTH_TYPE     = "bearer"
 
 

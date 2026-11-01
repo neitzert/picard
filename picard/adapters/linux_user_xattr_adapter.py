@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LINUX_USER_XATTR_TOKEN"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/xattr.7.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e270b4b563cd4630"
 _AUTH_TYPE     = "bearer"
 
 

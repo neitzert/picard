@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROCORE_RFP_TOKEN"
 _API_DOCS_URL  = "https://developers.procore.com/reference/rest/v1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d5b8994ef618c978"
 _AUTH_TYPE     = "bearer"
 
 

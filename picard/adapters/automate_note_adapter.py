@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AUTOMATE_TOKEN"
 _API_DOCS_URL  = "https://docs.connectwise.com/ConnectWise_Automate_Documentation/ConnectWise_Automate_API_Documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:54a0e8c17ebb21a1"
 _AUTH_TYPE     = "bearer"
 
 

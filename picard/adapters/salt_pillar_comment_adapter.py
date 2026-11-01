@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "salt-pillar-comment"
 _API_DOCS_URL  = "https://docs.saltproject.io/en/latest/ref/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7788c0b7083ab603"
 _AUTH_TYPE     = "none"
 
 

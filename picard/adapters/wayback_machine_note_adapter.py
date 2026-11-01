@@ -13,6 +13,7 @@ _TOKEN_ENV = "WAYBACK_MACHINE_TOKEN"
 _API_DOCS_URL  = "https://archive.org/help/wayback_api.php"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:089166448a0e13da"
 _AUTH_TYPE     = "bearer"
 
 

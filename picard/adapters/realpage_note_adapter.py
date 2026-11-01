@@ -13,6 +13,7 @@ _TOKEN_ENV = "REALPAGE_TOKEN"
 _API_DOCS_URL  = "https://developer.realpage.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:19fdea4072bbcb88"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "SUI_COMMENT_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://docs.sui.io/sui-api-ref"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9d4bc6ab94254060"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sui.com/v1"
 

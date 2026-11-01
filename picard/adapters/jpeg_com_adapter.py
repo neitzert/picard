@@ -37,6 +37,7 @@ _NAME = "jpeg-com"
 _API_DOCS_URL  = "https://jpeg.org/jpeg/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:778d16dc5fcc426e"
 _AUTH_TYPE     = "none"
 
 

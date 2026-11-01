@@ -14,6 +14,7 @@ _TOKEN_ENV     = "LAMMPS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.lammps.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cb0d720e61c19919"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.lammps.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INDIEGALA_TOKEN"
 _API_DOCS_URL  = "https://www.indiegala.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2c3244f4f631e88a"
 _AUTH_TYPE     = "bearer"
 
 

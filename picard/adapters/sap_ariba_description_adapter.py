@@ -13,6 +13,7 @@ _TOKEN_ENV = "SAP_ARIBA_TOKEN"
 _API_DOCS_URL  = "https://api.sap.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ac5b0f849fd4b787"
 _AUTH_TYPE     = "bearer"
 
 

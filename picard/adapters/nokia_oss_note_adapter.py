@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NOKIA_OSS_TOKEN"
 _API_DOCS_URL  = "https://developer.nokia.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:93cab945d8d28374"
 _AUTH_TYPE     = "bearer"
 
 

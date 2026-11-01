@@ -14,6 +14,7 @@ _NAME          = "amateur-beacon"
 _API_DOCS_URL  = "https://www.itu.int/rec/R-REC-M.1677/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0108a29cfa00dff8"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAYGUN_TOKEN"
 _API_DOCS_URL  = "https://raygun.com/documentation/product-guides/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:22dbe537ef109a2b"
 _AUTH_TYPE     = "bearer"
 
 

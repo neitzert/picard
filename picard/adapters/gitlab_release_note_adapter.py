@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GITLAB_RELEASE_TOKEN"
 _API_DOCS_URL  = "https://docs.gitlab.com/ee/api/rest/"
 _API_VERSION   = "v4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a89de69a8c48abca"
 _AUTH_TYPE     = "bearer"
 
 

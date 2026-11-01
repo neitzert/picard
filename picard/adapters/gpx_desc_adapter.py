@@ -13,6 +13,7 @@ _TOKEN_ENV = "GPX_DESC_TOKEN"
 _API_DOCS_URL  = "https://www.topografix.com/gpx.asp"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0ca696bb40244e12"
 _AUTH_TYPE     = "bearer"
 
 

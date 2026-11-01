@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NMAP_TOKEN"
 _API_DOCS_URL  = "https://nmap.org/docs.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:413ab24d9146f6e1"
 _AUTH_TYPE     = "bearer"
 
 

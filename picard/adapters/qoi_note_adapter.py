@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QOI_TOKEN"
 _API_DOCS_URL  = "https://qoiformat.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4fe786fa336718b9"
 _AUTH_TYPE     = "bearer"
 
 

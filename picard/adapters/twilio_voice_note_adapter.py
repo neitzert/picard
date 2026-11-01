@@ -13,6 +13,7 @@ _TOKEN_ENV = "TWILIO_VOICE_TOKEN"
 _API_DOCS_URL  = "https://www.twilio.com/docs/usage/api"
 _API_VERSION   = "2010-04-01"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b60bb631217b6bd9"
 _AUTH_TYPE     = "basic"
 
 

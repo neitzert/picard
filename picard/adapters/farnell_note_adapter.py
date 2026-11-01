@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FARNELL_TOKEN"
 _API_DOCS_URL  = "https://partner.element14.com/docs/Product_Search_API_REST__Description"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d075e5bedf898cb0"
 _AUTH_TYPE     = "bearer"
 
 

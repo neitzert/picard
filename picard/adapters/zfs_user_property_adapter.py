@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZFS_USER_PROPERTY_TOKEN"
 _API_DOCS_URL  = "https://openzfs.github.io/openzfs-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76df2922075a04af"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TEALIUM_TOKEN"
 _API_DOCS_URL  = "https://docs.tealium.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:19602107e1c1d8f7"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "NATDOC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.naturaldocs.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:307346f52ba23c5e"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.natdoc.com/v1"
 

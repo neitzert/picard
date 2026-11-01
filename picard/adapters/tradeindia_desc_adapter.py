@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRADEINDIA_DESC_TOKEN"
 _API_DOCS_URL  = "https://www.tradeindia.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5239aa3d5778fd64"
 _AUTH_TYPE     = "bearer"
 
 

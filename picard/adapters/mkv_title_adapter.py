@@ -14,6 +14,7 @@ _TOKEN_ENV = "MKV_TITLE_API_TOKEN"
 _API_DOCS_URL  = "https://www.matroska.org/technical/specs/index.html"
 _API_VERSION   = "v4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6046f6c2bb262509"
 _AUTH_TYPE     = "none"
 _BASE_DEFAULT = "https://api.mkv.com/v1"
 

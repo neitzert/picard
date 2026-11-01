@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MYOB_TOKEN"
 _API_DOCS_URL  = "https://developer.myob.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:410c5e6f1b024db0"
 _AUTH_TYPE     = "bearer"
 
 

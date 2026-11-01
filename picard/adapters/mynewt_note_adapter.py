@@ -13,6 +13,7 @@ _TOKEN_ENV = "MYNEWT_TOKEN"
 _API_DOCS_URL  = "https://mynewt.apache.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e141751084115fb0"
 _AUTH_TYPE     = "bearer"
 
 

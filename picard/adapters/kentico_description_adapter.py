@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KENTICO_TOKEN"
 _API_DOCS_URL  = "https://docs.kentico.com/developers-and-admins/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:aabf59b44396e224"
 _AUTH_TYPE     = "bearer"
 
 

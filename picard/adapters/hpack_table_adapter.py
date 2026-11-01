@@ -22,6 +22,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://httpwg.org/specs/rfc7541.html"
 _API_VERSION   = "RFC-7541"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:afb3ed5e491212a0"
 _AUTH_TYPE     = "none"
 
 _table: list[tuple[str, str]] = []  # (name, value) pairs -- the dynamic table

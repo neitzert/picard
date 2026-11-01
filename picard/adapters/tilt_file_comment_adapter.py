@@ -11,6 +11,7 @@ _ADAPTER_NAME = "tiltfile-comment"
 _API_DOCS_URL  = "https://docs.tilt.dev/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58325fd925923cff"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CROWDSTRIKE_TOKEN"
 _API_DOCS_URL  = "https://falcon.crowdstrike.com/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6ce2c903b40abf21"
 _AUTH_TYPE     = "bearer"
 
 

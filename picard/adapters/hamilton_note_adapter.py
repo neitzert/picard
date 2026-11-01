@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HAMILTON_TOKEN"
 _API_DOCS_URL  = "https://hamilton.dagworks.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:616ec9c31392893a"
 _AUTH_TYPE     = "bearer"
 
 

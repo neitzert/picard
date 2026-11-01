@@ -12,6 +12,7 @@ _API_BASE      = 'https://route53.amazonaws.com'
 _API_DOCS_URL  = "https://docs.aws.amazon.com/Route53/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d581e66d57b8369c"
 _AUTH_TYPE     = "none"
 
 

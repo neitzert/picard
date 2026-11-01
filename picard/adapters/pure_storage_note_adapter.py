@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PURE_STORAGE_TOKEN"
 _API_DOCS_URL  = "https://purity-fb.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e50cfb10477574c6"
 _AUTH_TYPE     = "bearer"
 
 

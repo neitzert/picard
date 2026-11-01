@@ -13,6 +13,7 @@ _TOKEN_ENV = "POSTGRES_EXTENSION_TOKEN"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/"
 _API_VERSION   = "16"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9adbd49a78aef35c"
 _AUTH_TYPE     = "basic"
 
 

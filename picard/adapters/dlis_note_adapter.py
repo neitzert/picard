@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DLIS_TOKEN"
 _API_DOCS_URL  = "https://dlisio.readthedocs.io/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9b618639dac22efe"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ISAAC_SIM_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://developer.nvidia.com/isaac-sim"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8aece26a7a90b9a5"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.isaac.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SSIS_TOKEN"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/sql/integration-services/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bca998808f924217"
 _AUTH_TYPE     = "bearer"
 
 

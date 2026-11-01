@@ -8,6 +8,7 @@ _ADAPTER_NAME = "archive-org-description"
 _API_DOCS_URL  = "https://archive.org/services/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40a07c5896af62ac"
 _AUTH_TYPE     = "basic"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VAGRANT_TOKEN"
 _API_DOCS_URL  = "https://developer.hashicorp.com/vagrant/vagrant-cloud/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eab1060b15e68beb"
 _AUTH_TYPE     = "bearer"
 
 

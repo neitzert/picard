@@ -14,6 +14,7 @@ _NAME = "brainvision-comment"
 _API_DOCS_URL  = "https://www.brainproducts.com/support-resources/brainvision-core-data-format-1-0/"
 _API_VERSION   = "1.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76cc6d08dd22d715"
 _AUTH_TYPE     = "none"
 
 

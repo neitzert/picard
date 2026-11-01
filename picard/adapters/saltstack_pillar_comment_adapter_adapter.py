@@ -14,6 +14,7 @@ _TOKEN_ENV = "SALTSTACK_PILLAR_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://docs.saltproject.io/en/latest/ref/netapi/all/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:37168ae27503bbeb"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.saltstack.com/v1"
 

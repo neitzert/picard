@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AWIN_TOKEN"
 _API_DOCS_URL  = "https://wiki.awin.com/index.php/Publisher_API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d68a86f3a65016c"
 _AUTH_TYPE     = "bearer"
 
 

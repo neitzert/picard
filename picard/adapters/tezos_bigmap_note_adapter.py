@@ -10,6 +10,7 @@ _ADAPTER_NAME = "tezos-bigmap-note"
 _API_DOCS_URL  = "https://tezos.gitlab.io/active/rpc.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:02bddaebca9dfb3f"
 _AUTH_TYPE     = "none"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "NEXUS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://help.sonatype.com/en/nexus-repository-rest-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:64458ad88612d81b"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.nexus.com/v1"
 

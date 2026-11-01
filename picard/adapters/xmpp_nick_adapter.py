@@ -13,6 +13,7 @@ _TOKEN_ENV = "XMPP_NICK_TOKEN"
 _API_DOCS_URL  = "https://xmpp.org/rfcs/"
 _API_VERSION   = "rfc-6120"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d590b5cd5acebd77"
 _AUTH_TYPE     = "basic"
 
 

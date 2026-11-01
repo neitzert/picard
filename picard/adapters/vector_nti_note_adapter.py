@@ -13,6 +13,7 @@ _TOKEN_ENV = "VECTOR_NTI_TOKEN"
 _API_DOCS_URL  = "https://www.thermofisher.com/us/en/home/life-science/cloning/vector-nti-software.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:71b5c747b959e510"
 _AUTH_TYPE     = "bearer"
 
 

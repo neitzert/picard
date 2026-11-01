@@ -25,6 +25,7 @@ _NAME = "j1939-pgn"
 _API_DOCS_URL  = "https://www.sae.org/standards/content/j1939_202304/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cee36daa4aeecf89"
 _AUTH_TYPE     = "none"
 _PGN_PICARD = 0xFECA
 _MAX_BYTES = 1785

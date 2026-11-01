@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GAMEBATTLES_TOKEN"
 _API_DOCS_URL  = "https://gamebattles.majorleaguegaming.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b3122f6a002d5e33"
 _AUTH_TYPE     = "bearer"
 
 

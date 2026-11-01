@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRANSISTOR_TOKEN"
 _API_DOCS_URL  = "https://developers.transistor.fm/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d05a78d1b754f9e"
 _AUTH_TYPE     = "bearer"
 
 

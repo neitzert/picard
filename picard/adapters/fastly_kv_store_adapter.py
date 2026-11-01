@@ -16,6 +16,7 @@ _BASE = "https://api.fastly.com"
 _API_DOCS_URL  = "https://developer.fastly.com/reference/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c1e356a840c4fb0d"
 _AUTH_TYPE     = "none"
 
 

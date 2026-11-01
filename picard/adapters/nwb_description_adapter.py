@@ -14,6 +14,7 @@ _NAME          = "nwb-description"
 _API_DOCS_URL  = "https://nwb-schema.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3f49394fec1504d1"
 _AUTH_TYPE     = "none"
 
 

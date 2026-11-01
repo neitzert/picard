@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ONESIGNAL2_TOKEN"
 _API_DOCS_URL  = "https://documentation.onesignal.com/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:66a97321fb8e9a94"
 _AUTH_TYPE     = "bearer"
 
 

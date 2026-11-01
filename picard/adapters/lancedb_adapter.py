@@ -20,6 +20,7 @@ _VECTOR_DIM    = 4  # minimal dummy vector
 _API_DOCS_URL  = "https://lancedb.github.io/lancedb/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2fcdb7857b83d76a"
 _AUTH_TYPE     = "none"
 
 

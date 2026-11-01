@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SEVENZIP_METADATA_TOKEN"
 _API_DOCS_URL  = "https://www.7-zip.org/sdk.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:adda2aecb51f86f6"
 _AUTH_TYPE     = "bearer"
 
 

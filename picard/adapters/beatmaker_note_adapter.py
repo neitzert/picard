@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BEATMAKER_TOKEN"
 _API_DOCS_URL  = "https://intua.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f241ef38cd527c2e"
 _AUTH_TYPE     = "bearer"
 
 

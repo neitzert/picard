@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MICROK8S_TOKEN"
 _API_DOCS_URL  = "https://microk8s.io/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:637a62064c74d46b"
 _AUTH_TYPE     = "bearer"
 
 

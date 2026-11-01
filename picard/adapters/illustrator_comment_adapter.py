@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ILLUSTRATOR_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developer.adobe.com/illustrator/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7e9935b3541484a0"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.illustrator.com/v1"
 

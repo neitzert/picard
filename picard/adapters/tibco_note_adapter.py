@@ -13,6 +13,7 @@ _TOKEN_ENV = "TIBCO_TOKEN"
 _API_DOCS_URL  = "https://docs.tibco.com/products/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d41e68c50a11b5fb"
 _AUTH_TYPE     = "bearer"
 
 

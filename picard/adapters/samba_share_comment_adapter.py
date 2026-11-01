@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SAMBA_SHARE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.samba.org/samba/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:07208a13e6694eb1"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.samba.com/v1"
 

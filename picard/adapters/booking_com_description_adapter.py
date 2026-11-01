@@ -13,6 +13,7 @@ _TOKEN_ENV = "BOOKING_COM_TOKEN"
 _API_DOCS_URL  = "https://developers.booking.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9cf0c98149f7e934"
 _AUTH_TYPE     = "bearer"
 
 

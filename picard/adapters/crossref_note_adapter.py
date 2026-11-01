@@ -13,6 +13,7 @@ _API_BASE      = "https://api.crossref.org"
 _API_DOCS_URL  = "https://api.crossref.org/swagger-ui/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d841a6545e7f784b"
 _AUTH_TYPE     = "none"
 
 

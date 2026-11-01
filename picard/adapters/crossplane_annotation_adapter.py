@@ -13,6 +13,7 @@ _TOKEN_ENV = "CROSSPLANE_ANNOTATION_TOKEN"
 _API_DOCS_URL  = "https://docs.crossplane.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4c88ad626d25ac8"
 _AUTH_TYPE     = "bearer"
 
 

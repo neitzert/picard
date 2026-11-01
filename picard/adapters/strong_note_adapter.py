@@ -13,6 +13,7 @@ _TOKEN_ENV     = "STRONG_TOKEN"
 _API_DOCS_URL  = "https://help.strongapp.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58cce921208002c3"
 _AUTH_TYPE     = "bearer"
 
 

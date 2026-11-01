@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GRAPHVIZ_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://graphviz.org/doc/info/lang.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3f519e5df92c2040"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.graphviz.com/v1"
 

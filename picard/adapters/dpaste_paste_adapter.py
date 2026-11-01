@@ -13,6 +13,7 @@ _API_BASE      = "https://dpaste.com/api/v2"
 _API_DOCS_URL  = "https://dpaste.com/api/v2"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1662c0e2ed7dd61c"
 _AUTH_TYPE     = "none"
 
 

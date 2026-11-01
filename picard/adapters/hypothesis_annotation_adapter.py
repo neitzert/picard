@@ -8,6 +8,7 @@ _ADAPTER_NAME = "hypothesis-annotation"
 _API_DOCS_URL  = "https://h.readthedocs.io/en/latest/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d50497bcb1c36adc"
 _AUTH_TYPE     = "bearer"
 
 

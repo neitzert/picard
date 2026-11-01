@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LYRA_HEALTH_TOKEN"
 _API_DOCS_URL  = "https://api.lyrahealth.com/v1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b0207c33f3bb4768"
 _AUTH_TYPE     = "bearer"
 
 

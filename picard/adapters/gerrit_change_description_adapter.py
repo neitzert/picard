@@ -13,6 +13,7 @@ _TOKEN_ENV = "GERRIT_CHANGE_TOKEN"
 _API_DOCS_URL  = "https://gerrit-review.googlesource.com/Documentation/rest-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31ad9592bb219200"
 _AUTH_TYPE     = "bearer"
 
 

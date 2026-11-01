@@ -14,6 +14,7 @@ _TOKEN_ENV = "R_SCRIPT_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://cran.r-project.org/doc/manuals/R-lang.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bfa87682a82e7976"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.r.com/v1"
 

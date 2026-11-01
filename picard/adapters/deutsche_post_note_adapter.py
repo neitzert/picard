@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DEUTSCHE_POST_TOKEN"
 _API_DOCS_URL  = "https://developer.dhl.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:622f5d028c45201e"
 _AUTH_TYPE     = "bearer"
 
 

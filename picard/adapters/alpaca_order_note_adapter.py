@@ -13,6 +13,7 @@ _API_BASE = "https://paper-api.alpaca.markets/v2"
 _API_DOCS_URL  = "https://docs.alpaca.markets/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2dcf97a42154a59a"
 _AUTH_TYPE     = "api-key"
 
 

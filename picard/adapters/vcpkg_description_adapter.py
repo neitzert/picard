@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VCPKG_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/vcpkg/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4feb9806739061d2"
 _AUTH_TYPE     = "bearer"
 
 

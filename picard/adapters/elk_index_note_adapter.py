@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELK_INDEX_TOKEN"
 _API_DOCS_URL  = "https://www.elastic.co/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b0f260a11f80ac7c"
 _AUTH_TYPE     = "bearer"
 
 

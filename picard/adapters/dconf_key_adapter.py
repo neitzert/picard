@@ -23,6 +23,7 @@ _BASE_PATH     = "/org/picard/"
 _API_DOCS_URL  = "https://wiki.gnome.org/Projects/dconf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f2b7067043c2811b"
 _AUTH_TYPE     = "none"
 
 

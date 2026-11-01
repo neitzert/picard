@@ -21,6 +21,7 @@ _API_BASE      = "https://api.steampowered.com"
 _API_DOCS_URL  = "https://partner.steamgames.com/doc/webapi"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1524b6673992145b"
 _AUTH_TYPE     = "api-key"
 
 

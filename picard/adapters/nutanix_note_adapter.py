@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NUTANIX_TOKEN"
 _API_DOCS_URL  = "https://developers.nutanix.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:836413f1dc76bcd0"
 _AUTH_TYPE     = "bearer"
 
 

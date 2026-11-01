@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ACUMATICA_ERP_TOKEN"
 _API_DOCS_URL  = "https://help.acumatica.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c060e0612a04d181"
 _AUTH_TYPE     = "bearer"
 
 

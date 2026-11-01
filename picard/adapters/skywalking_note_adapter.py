@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SKYWALKING_TOKEN"
 _API_DOCS_URL  = "https://skywalking.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cdf43b174fb02d1b"
 _AUTH_TYPE     = "bearer"
 
 

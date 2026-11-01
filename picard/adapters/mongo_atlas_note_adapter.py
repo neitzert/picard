@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MONGO_ATLAS_TOKEN"
 _API_DOCS_URL  = "https://www.mongodb.com/docs/atlas/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:914d4bc1a3aee176"
 _AUTH_TYPE     = "bearer"
 
 

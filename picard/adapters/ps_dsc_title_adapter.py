@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PS_DSC_TITLE_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/powershell/dsc/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8f1dc38b74c3801d"
 _AUTH_TYPE     = "bearer"
 
 

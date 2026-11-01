@@ -12,6 +12,7 @@ _ADAPTER_NAME  = "uniswap-pool-note"
 _API_DOCS_URL  = "https://docs.uniswap.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ac3399afedae62b4"
 _AUTH_TYPE     = "none"
 
 

@@ -21,6 +21,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://stomp.github.io/stomp-specification-1.2.html"
 _API_VERSION   = "v1.2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e4873e1319a401d4"
 _AUTH_TYPE     = "basic"
 
 

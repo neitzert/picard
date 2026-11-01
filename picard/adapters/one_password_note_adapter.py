@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ONE_PASSWORD_TOKEN"
 _API_DOCS_URL  = "https://developer.1password.com/docs/connect/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a85bc6f04510193"
 _AUTH_TYPE     = "bearer"
 
 

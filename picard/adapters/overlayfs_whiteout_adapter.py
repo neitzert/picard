@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OVERLAYFS_WHITEOUT_TOKEN"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/filesystems/overlayfs.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:105a90badfaec7b2"
 _AUTH_TYPE     = "bearer"
 
 

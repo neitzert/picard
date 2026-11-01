@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GOCD_TOKEN"
 _API_DOCS_URL  = "https://api.gocd.org/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:721e6a08a678e704"
 _AUTH_TYPE     = "bearer"
 
 

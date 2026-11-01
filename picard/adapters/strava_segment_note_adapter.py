@@ -13,6 +13,7 @@ _TOKEN_ENV     = "STRAVA_SEGMENT_TOKEN"
 _API_DOCS_URL  = "https://developers.strava.com/docs/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0d5af7c318c69130"
 _AUTH_TYPE     = "bearer"
 
 

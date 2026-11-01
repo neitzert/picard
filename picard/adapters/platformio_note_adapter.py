@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PLATFORMIO_TOKEN"
 _API_DOCS_URL  = "https://api.registry.platformio.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9400afde65d00a6b"
 _AUTH_TYPE     = "bearer"
 
 

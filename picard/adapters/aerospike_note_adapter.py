@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AEROSPIKE_TOKEN"
 _API_DOCS_URL  = "https://docs.aerospike.com/server/guide/operations"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c37a35a08323b03"
 _AUTH_TYPE     = "bearer"
 
 

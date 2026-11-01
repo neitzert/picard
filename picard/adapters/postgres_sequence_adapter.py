@@ -19,6 +19,7 @@ _NAME = "postgres_sequence"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/"
 _API_VERSION   = "16"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9adbd49a78aef35c"
 _AUTH_TYPE     = "basic"
 _SEQ_RE = re.compile(r"^picard_[0-9a-f]{16}$")
 _SCHEMA = "picard_seq"

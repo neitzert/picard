@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CACHEFLY_TOKEN"
 _API_DOCS_URL  = "https://api.cachefly.com/api/2.5/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:33788b5424359b00"
 _AUTH_TYPE     = "bearer"
 
 

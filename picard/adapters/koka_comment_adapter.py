@@ -14,6 +14,7 @@ _TOKEN_ENV     = "KOKA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://koka-lang.github.io/koka/doc/book.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1d15df5ea4c0cec5"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.koka.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ICONIK_TOKEN"
 _API_DOCS_URL  = "https://app.iconik.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d6bba5f325508871"
 _AUTH_TYPE     = "bearer"
 
 

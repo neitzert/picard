@@ -18,6 +18,7 @@ _BASE_URL      = "https://api.hackmd.io/v1"
 _API_DOCS_URL  = "https://hackmd.io/@hackmd-api/developer-portal"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3581b799ae727f6b"
 _AUTH_TYPE     = "bearer"
 
 

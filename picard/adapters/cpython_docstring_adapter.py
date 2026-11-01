@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CPYTHON_DOCSTRING_TOKEN"
 _API_DOCS_URL  = "https://devguide.python.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9367121cb8cbe2d0"
 _AUTH_TYPE     = "bearer"
 
 

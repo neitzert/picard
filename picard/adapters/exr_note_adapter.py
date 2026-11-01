@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EXR_TOKEN"
 _API_DOCS_URL  = "https://openexr.com/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:28c2de9c4b0cb1d3"
 _AUTH_TYPE     = "bearer"
 
 

@@ -11,6 +11,7 @@ _ADAPTER_NAME = 'xero-description'
 _API_DOCS_URL  = "https://developer.xero.com/documentation/api/accounting/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c51eeb945c44aea4"
 _AUTH_TYPE     = "bearer"
 
 

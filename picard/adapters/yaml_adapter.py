@@ -16,6 +16,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://yaml.org/spec/1.2.2/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a8cd6a638c4157d4"
 _AUTH_TYPE     = "none"
 
 

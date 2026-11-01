@@ -12,6 +12,7 @@ _ADAPTER_NAME  = "tasmota-rule"
 _API_DOCS_URL  = "https://tasmota.github.io/docs/Commands/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e1d2d27dab3064af"
 _AUTH_TYPE     = "none"
 
 

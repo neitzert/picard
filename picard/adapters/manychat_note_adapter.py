@@ -13,6 +13,7 @@ _TOKEN_ENV = "MANYCHAT_TOKEN"
 _API_DOCS_URL  = "https://api.manychat.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e72d7a8652e7b4af"
 _AUTH_TYPE     = "bearer"
 
 

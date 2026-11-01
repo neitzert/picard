@@ -13,6 +13,7 @@ _TOKEN_ENV     = "F1000_TOKEN"
 _API_DOCS_URL  = "https://f1000research.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:694f88cc5ee8b51b"
 _AUTH_TYPE     = "bearer"
 
 

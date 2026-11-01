@@ -11,6 +11,7 @@ _ADAPTER_NAME = 'medusa-desc'
 _API_DOCS_URL  = "https://docs.medusajs.com/api/store"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8571de3b74cb9b4e"
 _AUTH_TYPE     = "bearer"
 
 

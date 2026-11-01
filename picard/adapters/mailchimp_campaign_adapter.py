@@ -8,6 +8,7 @@ _ADAPTER_NAME = "mailchimp-campaign"
 _API_DOCS_URL  = "https://mailchimp.com/developer/marketing/api/"
 _API_VERSION   = "3.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dfcd8e97e200293b"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DGN_TOKEN"
 _API_DOCS_URL  = "https://docs.bentley.com/LiveContent/web/Bentley%20DGN%20-%20PowerDraft%20Help-v1/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9b0c595a27e692f0"
 _AUTH_TYPE     = "bearer"
 
 

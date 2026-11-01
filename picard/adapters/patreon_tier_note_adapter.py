@@ -13,6 +13,7 @@ _TOKEN_ENV = "PATREON_TIER_TOKEN"
 _API_DOCS_URL  = "https://docs.patreon.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:197d6595f7b7b964"
 _AUTH_TYPE     = "bearer"
 
 

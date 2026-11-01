@@ -14,6 +14,7 @@ _TOKEN_ENV     = "EIFFEL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://eiffel-community.github.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9dc38d6165e19f86"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.eiffel.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "TYPESENSE_FIELD_TOKEN"
 _API_DOCS_URL  = "https://typesense.org/docs/27.1/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ad522a28b18f2f8f"
 _AUTH_TYPE     = "bearer"
 
 

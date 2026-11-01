@@ -13,6 +13,7 @@ _TOKEN_ENV = "MAGIC_LAYOUT_TOKEN"
 _API_DOCS_URL  = "https://magic.link/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:13cbdbf5f7b15c5e"
 _AUTH_TYPE     = "bearer"
 
 

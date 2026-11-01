@@ -13,6 +13,7 @@ _TOKEN_ENV = "WWVB_TOKEN"
 _API_DOCS_URL  = "https://www.nist.gov/pml/time-and-frequency-division/radio-stations/wwvb"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:608858fc77508758"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "NGINX_TOKEN"
 _API_DOCS_URL  = "https://nginx.org/en/docs/"
 _API_VERSION   = "1.26"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5fe7c76144b90291"
 _AUTH_TYPE     = "bearer"
 
 

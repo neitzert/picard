@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MPEG2_USER_DATA_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.222.0/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c7fae4f48fd71212"
 _AUTH_TYPE     = "bearer"
 
 

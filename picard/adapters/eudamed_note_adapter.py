@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EUDAMED_TOKEN"
 _API_DOCS_URL  = "https://ec.europa.eu/tools/eudamed/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b537545c08f5347d"
 _AUTH_TYPE     = "bearer"
 
 

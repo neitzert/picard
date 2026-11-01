@@ -11,6 +11,7 @@ _ADAPTER_NAME  = 'sharpspring-note'
 _API_DOCS_URL  = "https://help.sharpspring.com/hc/en-us/articles/115001065687-API-Overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:42b5c783d3b86126"
 _AUTH_TYPE     = "api-key"
 
 

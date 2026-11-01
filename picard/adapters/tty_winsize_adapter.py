@@ -24,6 +24,7 @@ _NAME          = "tty_winsize"
 _API_DOCS_URL  = "https://www.man7.org/linux/man-pages/man4/tty_ioctl.4.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c5943e992c0348c2"
 _AUTH_TYPE     = "none"
 
 try:

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VYOS_TOKEN"
 _API_DOCS_URL  = "https://docs.vyos.io/en/latest/automation/vyos-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d5a5f99c9f1a976"
 _AUTH_TYPE     = "bearer"
 
 

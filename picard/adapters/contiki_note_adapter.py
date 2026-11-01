@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CONTIKI_TOKEN"
 _API_DOCS_URL  = "https://docs.contiki-ng.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76a26092ad902d10"
 _AUTH_TYPE     = "bearer"
 
 

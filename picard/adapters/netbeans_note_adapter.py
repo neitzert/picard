@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NETBEANS_TOKEN"
 _API_DOCS_URL  = "https://netbeans.apache.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2f00b0905a334e76"
 _AUTH_TYPE     = "bearer"
 
 

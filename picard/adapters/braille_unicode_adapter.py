@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BRAILLE_UNICODE_TOKEN"
 _API_DOCS_URL  = "https://www.unicode.org/charts/PDF/U2800.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7f21d656c15db33e"
 _AUTH_TYPE     = "bearer"
 
 

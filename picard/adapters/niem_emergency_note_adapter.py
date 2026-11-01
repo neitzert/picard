@@ -13,6 +13,7 @@ _TOKEN_ENV = "NIEM_EMERGENCY_TOKEN"
 _API_DOCS_URL  = "https://niem.github.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2f938bc3d6e4da62"
 _AUTH_TYPE     = "bearer"
 
 

@@ -15,6 +15,7 @@ _BASE_URL = "https://harvest.greenhouse.io/v1"
 _API_DOCS_URL  = "https://developers.greenhouse.io/harvest.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c99b7762a57449f7"
 _AUTH_TYPE     = "none"
 
 

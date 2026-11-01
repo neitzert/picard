@@ -13,6 +13,7 @@ _TOKEN_ENV = "SQUARE_APPOINTMENTS_TOKEN"
 _API_DOCS_URL  = "https://developer.squareup.com/reference/square"
 _API_VERSION   = "2024-11-20"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cfa63b689fbe1177"
 _AUTH_TYPE     = "bearer"
 
 

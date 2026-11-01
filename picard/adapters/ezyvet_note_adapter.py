@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EZYVET_TOKEN"
 _API_DOCS_URL  = "https://apisandbox.ezyvet.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bc973e2bfbaaf33e"
 _AUTH_TYPE     = "bearer"
 
 

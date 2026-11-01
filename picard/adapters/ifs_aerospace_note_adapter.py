@@ -13,6 +13,7 @@ _TOKEN_ENV = "IFS_AEROSPACE_TOKEN"
 _API_DOCS_URL  = "https://docs.ifs.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5386dae03fc4180d"
 _AUTH_TYPE     = "bearer"
 
 

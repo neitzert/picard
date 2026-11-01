@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FRICAS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://fricas.github.io/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c67aaedd7445c03b"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fricas.com/v1"
 

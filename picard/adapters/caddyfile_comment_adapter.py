@@ -14,6 +14,7 @@ _TOKEN_ENV = "CADDYFILE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://caddyserver.com/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9ac1c96ab591c93e"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.caddyfile.com/v1"
 

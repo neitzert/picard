@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "appengine-description"
 _API_DOCS_URL  = "https://cloud.google.com/appengine/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5954ef090ed06b5c"
 _AUTH_TYPE     = "none"
 
 

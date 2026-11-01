@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SPEEX_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.speex.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8476c09d43fd5320"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.speex.com/v1"
 

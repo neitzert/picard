@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WORKIVA_TOKEN"
 _API_DOCS_URL  = "https://developers.workiva.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:df479a247fb842dc"
 _AUTH_TYPE     = "bearer"
 
 

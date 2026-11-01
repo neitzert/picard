@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CIS_BENCHMARK_TOKEN"
 _API_DOCS_URL  = "https://www.cisecurity.org/cis-benchmarks/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e6affd121e13193c"
 _AUTH_TYPE     = "bearer"
 
 

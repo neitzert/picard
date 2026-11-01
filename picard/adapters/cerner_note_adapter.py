@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CERNER_TOKEN"
 _API_DOCS_URL  = "https://fhir.cerner.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:699aa605146a27d4"
 _AUTH_TYPE     = "bearer"
 
 

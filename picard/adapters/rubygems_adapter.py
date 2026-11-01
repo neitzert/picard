@@ -20,6 +20,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://guides.rubygems.org/rubygems-org-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ee1ed4d6d439a03e"
 _AUTH_TYPE     = "api-key"
 
 

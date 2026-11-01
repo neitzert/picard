@@ -13,6 +13,7 @@ _TOKEN_ENV     = "K3S_TOKEN"
 _API_DOCS_URL  = "https://docs.k3s.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1def622bfbf09569"
 _AUTH_TYPE     = "bearer"
 
 

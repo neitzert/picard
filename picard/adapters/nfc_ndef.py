@@ -17,6 +17,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://nfc-forum.org/our-work/specifications-and-application-documents/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:70401a9ef9ea751a"
 _AUTH_TYPE     = "none"
 
 

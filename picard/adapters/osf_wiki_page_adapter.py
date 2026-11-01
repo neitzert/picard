@@ -8,6 +8,7 @@ _ADAPTER_NAME = "osf-wiki-page"
 _API_DOCS_URL  = "https://developer.osf.io/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5dcad8472059de09"
 _AUTH_TYPE     = "bearer"
 
 

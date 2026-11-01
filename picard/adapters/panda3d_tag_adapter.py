@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PANDA3D_TAG_TOKEN"
 _API_DOCS_URL  = "https://docs.panda3d.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:20d67e4f1660b5c5"
 _AUTH_TYPE     = "bearer"
 
 

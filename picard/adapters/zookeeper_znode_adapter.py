@@ -18,6 +18,7 @@ _NAME = "zookeeper_znode"
 _API_DOCS_URL  = "https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d8152fca8c37266c"
 _AUTH_TYPE     = "none"
 _ROOT = "/picard"
 

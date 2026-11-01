@@ -13,6 +13,7 @@ _TOKEN_ENV = "SURVEYMONKEY2_TOKEN"
 _API_DOCS_URL  = "https://developer.surveymonkey.com/api/v3/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:996bcd2d2b4ead51"
 _AUTH_TYPE     = "bearer"
 
 

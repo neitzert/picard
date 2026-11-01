@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TAGO_IO_TOKEN"
 _API_DOCS_URL  = "https://docs.tago.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:efe6673c82e89d79"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GROUNDSWELL_TOKEN"
 _API_DOCS_URL  = "https://groundswell.io"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dc9c95a8f7d2331f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SLIM_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://slim-template.github.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:28b45fe24592015d"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.slim.com/v1"
 

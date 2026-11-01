@@ -13,6 +13,7 @@ _TOKEN_ENV = "SNORT_RULE_TOKEN"
 _API_DOCS_URL  = "https://www.snort.org/documents"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:89e2516c8508ab61"
 _AUTH_TYPE     = "bearer"
 
 

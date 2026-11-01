@@ -1,4 +1,4 @@
-﻿"""
+"""
 AzureAdB2cNoteAdapter adapter -- stores chunks via Azure Ad B2C Note REST API.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ _TOKEN_ENV = "AZURE_AD_B2C_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/azure/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bac6baa47df14539"
 _AUTH_TYPE     = "bearer"
 
 

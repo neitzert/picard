@@ -19,6 +19,7 @@ _HF_API = "https://huggingface.co/api"
 _API_DOCS_URL  = "https://huggingface.co/docs/hub/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4b99635a0fcce213"
 _AUTH_TYPE     = "bearer"
 
 

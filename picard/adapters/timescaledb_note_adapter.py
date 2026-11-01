@@ -13,6 +13,7 @@ _TOKEN_ENV = "TIMESCALEDB_TOKEN"
 _API_DOCS_URL  = "https://docs.timescale.com/api/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a4d2b62d7a005bea"
 _AUTH_TYPE     = "bearer"
 
 

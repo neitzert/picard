@@ -13,6 +13,7 @@ _TOKEN_ENV = "TALENTLMS_TOKEN"
 _API_DOCS_URL  = "https://developers.talentlms.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26f372b03e8d48b3"
 _AUTH_TYPE     = "bearer"
 
 

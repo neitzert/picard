@@ -17,6 +17,7 @@ _NAME = "mastodon-status"
 _API_DOCS_URL  = "https://docs.joinmastodon.org/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e4e88b6cb9cdd62f"
 _AUTH_TYPE     = "bearer"
 
 

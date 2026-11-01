@@ -13,6 +13,7 @@ _TOKEN_ENV = "APPIMAGE_TOKEN"
 _API_DOCS_URL  = "https://docs.appimage.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:89f20dba300c1845"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IP_OPTION_TOKEN"
 _API_DOCS_URL  = "https://api.ipoption.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7519d19b4f3e109e"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "VELOCIRAPTOR_TOKEN"
 _API_DOCS_URL  = "https://docs.velociraptor.app/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:572210c3272b5dc0"
 _AUTH_TYPE     = "bearer"
 
 

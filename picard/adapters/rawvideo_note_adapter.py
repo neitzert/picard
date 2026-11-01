@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RAWVIDEO_TOKEN"
 _API_DOCS_URL  = "https://ffmpeg.org/ffmpeg-formats.html#rawvideo"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:532917cf91fd6a78"
 _AUTH_TYPE     = "bearer"
 
 

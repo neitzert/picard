@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENTEXT_TOKEN"
 _API_DOCS_URL  = "https://developer.opentext.com/apis"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f018bc41b5b89b7"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "SCHOOLMINT_TOKEN"
 _API_DOCS_URL  = "https://developer.schoolmint.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:47d2a515ef2f05b8"
 _AUTH_TYPE     = "bearer"
 
 

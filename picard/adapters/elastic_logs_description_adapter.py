@@ -13,6 +13,7 @@ _TOKEN_ENV = "ELASTIC_LOGS_TOKEN"
 _API_DOCS_URL  = "https://www.elastic.co/guide/en/elasticsearch/reference/current/rest-apis.html"
 _API_VERSION   = "8.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:56bd863e7a173477"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DRATA_TOKEN"
 _API_DOCS_URL  = "https://developer.drata.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a1ecd521048f4ee7"
 _AUTH_TYPE     = "bearer"
 
 

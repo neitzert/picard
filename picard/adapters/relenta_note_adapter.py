@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RELENTA_TOKEN"
 _API_DOCS_URL  = "https://api.relenta.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5bf4b03da56485ed"
 _AUTH_TYPE     = "bearer"
 
 

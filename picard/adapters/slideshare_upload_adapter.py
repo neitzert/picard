@@ -12,6 +12,7 @@ _ADAPTER_NAME = "slideshare-upload"
 _API_DOCS_URL  = "https://www.slideshare.net/developers"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1734eb0b4aa01ff3"
 _AUTH_TYPE     = "none"
 
 

@@ -21,6 +21,7 @@ _NAME          = "smart-attribute"
 _API_DOCS_URL  = "https://www.smartmontools.org/wiki/TocDoc"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cb3c13721ad956b8"
 _AUTH_TYPE     = "none"
 _STORE: dict[str, str] = {}
 

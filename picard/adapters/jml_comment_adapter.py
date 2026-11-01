@@ -14,6 +14,7 @@ _TOKEN_ENV     = "JML_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.jmlspecs.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c9f53a017824728"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jml.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "HUAWEI_APPGALLERY_TOKEN"
 _API_DOCS_URL  = "https://developer.huawei.com/consumer/en/doc/AppGallery-connect-References/agcapi-getstarted"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d6bd8c0aeee80fed"
 _AUTH_TYPE     = "bearer"
 
 

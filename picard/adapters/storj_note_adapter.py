@@ -13,6 +13,7 @@ _TOKEN_ENV = "STORJ_TOKEN"
 _API_DOCS_URL  = "https://docs.storj.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8dfd56de5a93d57c"
 _AUTH_TYPE     = "bearer"
 
 

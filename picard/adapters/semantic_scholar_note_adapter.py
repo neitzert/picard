@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "semantic-scholar-note"
 _API_DOCS_URL  = "https://api.semanticscholar.org/api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ade3421121733b34"
 _AUTH_TYPE     = "api-key"
 
 

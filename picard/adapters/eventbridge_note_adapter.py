@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EVENTBRIDGE_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/eventbridge/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a29a863cb8d9367f"
 _AUTH_TYPE     = "bearer"
 
 

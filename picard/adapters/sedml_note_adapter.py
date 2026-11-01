@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SEDML_TOKEN"
 _API_DOCS_URL  = "https://sed-ml.org/specifications.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:100faa0c6b99e8ca"
 _AUTH_TYPE     = "bearer"
 
 

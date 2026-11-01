@@ -21,6 +21,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://ai.google.dev/api/generate-content"
 _API_VERSION   = "v1beta"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:43a8c6c85d8dab5d"
 _AUTH_TYPE     = "api-key"
 
 

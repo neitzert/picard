@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CLIQ_TOKEN"
 _API_DOCS_URL  = "https://www.zoho.com/cliq/help/restapi/v2/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d82c7aa84db9cc1b"
 _AUTH_TYPE     = "bearer"
 
 

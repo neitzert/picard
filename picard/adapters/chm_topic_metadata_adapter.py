@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHM_TOPIC_METADATA_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/microsoft-html-help-1-4-sdk"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fd1620895e73cda4"
 _AUTH_TYPE     = "bearer"
 
 

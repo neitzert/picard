@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XPS_CORE_PROPERTIES_TOKEN"
 _API_DOCS_URL  = "https://ecma-international.org/publications-and-standards/standards/ecma-388/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dbbc4d7ad8a41c78"
 _AUTH_TYPE     = "bearer"
 
 

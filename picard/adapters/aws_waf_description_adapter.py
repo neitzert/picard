@@ -1,4 +1,4 @@
-﻿"""
+"""
 AwsWafDescriptionAdapter adapter -- stores chunks via Aws Waf Description REST API.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ _TOKEN_ENV = "AWS_WAF_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/"
 _API_VERSION   = "v4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:98e61f2e73e5c621"
 _AUTH_TYPE     = "hmac"
 
 

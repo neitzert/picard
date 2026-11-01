@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PANDA_SECURITY_TOKEN"
 _API_DOCS_URL  = "https://www.pandasecurity.com/en/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f7057ec6a71faf05"
 _AUTH_TYPE     = "bearer"
 
 

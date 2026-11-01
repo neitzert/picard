@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SYSPRO_TOKEN"
 _API_DOCS_URL  = "https://help.syspro.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6b23760ace942a7f"
 _AUTH_TYPE     = "bearer"
 
 

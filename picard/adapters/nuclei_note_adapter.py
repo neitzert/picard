@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NUCLEI_TOKEN"
 _API_DOCS_URL  = "https://docs.projectdiscovery.io/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:be3607ec0fd1e6ef"
 _AUTH_TYPE     = "bearer"
 
 

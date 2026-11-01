@@ -13,6 +13,7 @@ _TOKEN_ENV = "STITCH_LABS_TOKEN"
 _API_DOCS_URL  = "https://developer.stitchlabs.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f79af6d499dee504"
 _AUTH_TYPE     = "bearer"
 
 

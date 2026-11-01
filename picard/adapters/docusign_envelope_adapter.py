@@ -12,6 +12,7 @@ _NAME = "docusign-envelope"
 _API_DOCS_URL  = "https://developers.docusign.com/docs/esign-rest-api/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:efb58a7ae999c1af"
 _AUTH_TYPE     = "none"
 _DEMO_BASE = "https://demo.docusign.net/restapi/v2.1"
 

@@ -18,6 +18,7 @@ _NAME          = "consul-kv"
 _API_DOCS_URL  = "https://developer.hashicorp.com/consul/api-docs/kv"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:af1b2935a2732003"
 _AUTH_TYPE     = "bearer"
 _PREFIX = "picard/"
 

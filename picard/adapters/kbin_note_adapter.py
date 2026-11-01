@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KBIN_TOKEN"
 _API_DOCS_URL  = "https://kbin.pub/api/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d6f9e92f6a356328"
 _AUTH_TYPE     = "bearer"
 
 

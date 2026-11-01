@@ -13,6 +13,7 @@ _API_BASE = "https://api.hellosign.com/v3"
 _API_DOCS_URL  = "https://developers.hellosign.com/"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f6f9728c3463cc60"
 _AUTH_TYPE     = "api-key"
 
 

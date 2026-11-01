@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZOHO_CRM_LEAD_TOKEN"
 _API_DOCS_URL  = "https://www.zoho.com/crm/developer/docs/api/v7/"
 _API_VERSION   = "v7"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9d51ec64e52857ec"
 _AUTH_TYPE     = "bearer"
 
 

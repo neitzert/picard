@@ -9,6 +9,7 @@ _NAME          = "hackernews-comment"
 _API_DOCS_URL  = "https://github.com/HackerNews/API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40cc7c3769dff749"
 _AUTH_TYPE     = "none"
 
 def _manifest_from(chunk: str) -> str:

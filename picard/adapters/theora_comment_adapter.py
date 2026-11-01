@@ -14,6 +14,7 @@ _TOKEN_ENV     = "THEORA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.theora.org/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d70937b26dbaf669"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.theora.com/v1"
 

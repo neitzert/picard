@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JOTFORM2_TOKEN"
 _API_DOCS_URL  = "https://api.jotform.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:41322a699afd3d79"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "CAIRO_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.cairographics.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9b6a12f5724f2c52"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.cairo.com/v1"
 

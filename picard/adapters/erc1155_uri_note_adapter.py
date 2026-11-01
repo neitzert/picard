@@ -13,6 +13,7 @@ _TOKEN_ENV = "ERC1155_URI_TOKEN"
 _API_DOCS_URL  = "https://eips.ethereum.org/EIPS/eip-1155"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:333b54756e56699d"
 _AUTH_TYPE     = "bearer"
 
 

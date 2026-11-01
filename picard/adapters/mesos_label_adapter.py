@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MESOS_LABEL_TOKEN"
 _API_DOCS_URL  = "https://mesos.apache.org/documentation/latest/scheduler-http-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c23f8ba2dc2514fa"
 _AUTH_TYPE     = "bearer"
 
 

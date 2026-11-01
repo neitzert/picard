@@ -14,6 +14,7 @@ _NAME          = "sstv-header"
 _API_DOCS_URL  = "https://www.sstv-handbook.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4af011652c52df10"
 _AUTH_TYPE     = "none"
 
 

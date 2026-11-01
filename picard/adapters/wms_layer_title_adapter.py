@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WMS_LAYER_TITLE_TOKEN"
 _API_DOCS_URL  = "https://www.ogc.org/standard/wms/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:16181c76cac2a0db"
 _AUTH_TYPE     = "bearer"
 
 

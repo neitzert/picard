@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ESRI_SMARTMAPPING_TOKEN"
 _API_DOCS_URL  = "https://developers.arcgis.com/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:364591ff84e97c6a"
 _AUTH_TYPE     = "bearer"
 
 

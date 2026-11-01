@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AMS_ASSET_TOKEN"
 _API_DOCS_URL  = "https://www.amsasset.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5240f8a50062fdaa"
 _AUTH_TYPE     = "bearer"
 
 

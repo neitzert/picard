@@ -21,6 +21,7 @@ _API           = "https://api.stackexchange.com/2.3"
 _API_DOCS_URL  = "https://api.stackexchange.com/docs"
 _API_VERSION   = "2.3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:012a9b5e1db57852"
 _AUTH_TYPE     = "bearer"
 _MARKER = "<!-- PCHK -->"
 

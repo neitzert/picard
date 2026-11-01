@@ -13,6 +13,7 @@ _TOKEN_ENV = "ASTRO_TOKEN"
 _API_DOCS_URL  = "https://docs.astro.build/en/reference/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ad2145e08a1c1211"
 _AUTH_TYPE     = "bearer"
 
 

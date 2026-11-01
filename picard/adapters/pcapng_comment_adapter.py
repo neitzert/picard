@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PCAPNG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.tcpdump.org/manpages/pcap-savefile.5.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cb9eacd43acd512a"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.pcapng.com/v1"
 

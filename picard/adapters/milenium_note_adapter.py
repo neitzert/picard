@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MILENIUM_TOKEN"
 _API_DOCS_URL  = "https://www.milenium.es/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bd8b427cc9735e4b"
 _AUTH_TYPE     = "bearer"
 
 

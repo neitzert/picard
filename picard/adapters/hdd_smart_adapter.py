@@ -57,6 +57,7 @@ _ADAPTER_NAME  = "hdd-smart"
 _API_DOCS_URL  = "https://www.smartmontools.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bf8e4b932f22c5e5"
 _AUTH_TYPE     = "none"
 
 # SMART attribute IDs most likely to reflect seek history

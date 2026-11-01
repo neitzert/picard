@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHINA_POST_TOKEN"
 _API_DOCS_URL  = "https://www.chinapost.com.cn/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:07108c57bd2a0830"
 _AUTH_TYPE     = "bearer"
 
 

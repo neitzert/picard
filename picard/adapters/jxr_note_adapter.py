@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JXR_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-T.832/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f1c5ce86f7e6a2f3"
 _AUTH_TYPE     = "bearer"
 
 

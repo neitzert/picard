@@ -17,6 +17,7 @@ _BASE          = "https://api.deno.com/databases"
 _API_DOCS_URL  = "https://docs.deno.com/deploy/api/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e2557c940ad5a2cb"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MBTILES_TOKEN"
 _API_DOCS_URL  = "https://github.com/mapbox/mbtiles-spec"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5bb973360256d037"
 _AUTH_TYPE     = "bearer"
 
 

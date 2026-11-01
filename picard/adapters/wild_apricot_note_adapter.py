@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WILD_APRICOT_TOKEN"
 _API_DOCS_URL  = "https://gethelp.wildapricot.com/en/articles/182"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b40266e74b2e3961"
 _AUTH_TYPE     = "bearer"
 
 

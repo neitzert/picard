@@ -13,6 +13,7 @@ _TOKEN_ENV = "TAXII_TOKEN"
 _API_DOCS_URL  = "https://oasis-open.github.io/cti-documentation/taxii/intro"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c81cf4e04121ceed"
 _AUTH_TYPE     = "bearer"
 
 

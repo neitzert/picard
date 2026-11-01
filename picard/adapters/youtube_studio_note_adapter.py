@@ -13,6 +13,7 @@ _TOKEN_ENV = "YOUTUBE_STUDIO_TOKEN"
 _API_DOCS_URL  = "https://developers.google.com/youtube/v3/docs"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a514e7e1376dce0d"
 _AUTH_TYPE     = "oauth2"
 
 

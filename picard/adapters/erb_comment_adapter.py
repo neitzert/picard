@@ -14,6 +14,7 @@ _TOKEN_ENV = "ERB_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.ruby-lang.org/en/master/ERB.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5ac2cf17e28867b"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.erb.com/v1"
 

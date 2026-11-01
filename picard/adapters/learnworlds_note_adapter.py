@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LEARNWORLDS_TOKEN"
 _API_DOCS_URL  = "https://dev.learnworlds.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4c58e4b68f528f26"
 _AUTH_TYPE     = "bearer"
 
 

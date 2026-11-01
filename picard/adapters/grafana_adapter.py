@@ -19,6 +19,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://grafana.com/docs/grafana/latest/developers/http_api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cc9e8abc8333f49c"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DRUID_DIMENSION_TOKEN"
 _API_DOCS_URL  = "https://druid.apache.org/docs/latest/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:77dcdbd33a897abe"
 _AUTH_TYPE     = "bearer"
 
 

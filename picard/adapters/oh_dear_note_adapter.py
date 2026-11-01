@@ -13,6 +13,7 @@ _TOKEN_ENV = "OH_DEAR_TOKEN"
 _API_DOCS_URL  = "https://ohdear.app/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2e6fff2eaa7fe52a"
 _AUTH_TYPE     = "bearer"
 
 

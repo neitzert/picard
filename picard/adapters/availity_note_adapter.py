@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AVAILITY_TOKEN"
 _API_DOCS_URL  = "https://developer.availity.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8408917e1b3fedac"
 _AUTH_TYPE     = "bearer"
 
 

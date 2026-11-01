@@ -13,6 +13,7 @@ _TOKEN_ENV = "FBX_CUSTOM_PROP_TOKEN"
 _API_DOCS_URL  = "https://help.autodesk.com/view/FBX/2020/ENU/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b79cac926e0b2e34"
 _AUTH_TYPE     = "bearer"
 
 

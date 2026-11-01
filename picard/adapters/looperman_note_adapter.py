@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LOOPERMAN_TOKEN"
 _API_DOCS_URL  = "https://www.looperman.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:603e18c8e72a8b3b"
 _AUTH_TYPE     = "bearer"
 
 

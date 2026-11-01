@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PYPROJECT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://packaging.python.org/en/latest/specifications/pyproject-toml/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b6eb5af2225deb2a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.pyproject.com/v1"
 

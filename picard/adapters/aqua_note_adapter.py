@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AQUA_TOKEN"
 _API_DOCS_URL  = "https://docs.aquasec.com/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:45b4b8db5ca9dab0"
 _AUTH_TYPE     = "bearer"
 
 

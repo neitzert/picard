@@ -14,6 +14,7 @@ _TOKEN_ENV = "CIVET_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://github.com/civetweb/civetweb/blob/master/docs/UserManual.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5da63f29c077467"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.civet.com/v1"
 

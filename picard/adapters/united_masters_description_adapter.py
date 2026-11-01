@@ -13,6 +13,7 @@ _TOKEN_ENV     = "UNITED_MASTERS_TOKEN"
 _API_DOCS_URL  = "https://unitedmasters.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:92eaa86780b41424"
 _AUTH_TYPE     = "bearer"
 
 

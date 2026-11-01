@@ -14,6 +14,7 @@ _TOKEN_ENV = "ID3V1_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://id3.org/ID3v1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5ddd02ffc8f3b262"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.id3v1.com/v1"
 

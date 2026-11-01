@@ -17,6 +17,7 @@ _NAME = "hygraph-content"
 _API_DOCS_URL  = "https://hygraph.com/docs/api-reference"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b5bd71b54370b8ce"
 _AUTH_TYPE     = "bearer"
 
 

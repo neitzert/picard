@@ -13,6 +13,7 @@ _TOKEN_ENV = "UPNP_FRIENDLY_NAME_TOKEN"
 _API_DOCS_URL  = "https://openconnectivity.org/developer/specifications/upnp-resources/upnp/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f7b071e4dfce0606"
 _AUTH_TYPE     = "bearer"
 
 

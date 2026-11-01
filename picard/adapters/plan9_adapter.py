@@ -19,6 +19,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://9p.io/sys/man/5/INDEX.html"
 _API_VERSION   = "9P2000"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c18e92577f31f466"
 _AUTH_TYPE     = "none"
 
 # 9P2000 message types

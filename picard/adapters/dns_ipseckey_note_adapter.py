@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsIpseckeyNoteAdapter adapter -- stores chunks via Dns Ipseckey Note REST API.
 """
 from __future__ import annotations

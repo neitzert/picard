@@ -8,6 +8,7 @@ _ADAPTER_NAME = "giphy-description"
 _API_DOCS_URL  = "https://developers.giphy.com/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8fe151f66dd4ab3e"
 _AUTH_TYPE     = "api-key"
 
 

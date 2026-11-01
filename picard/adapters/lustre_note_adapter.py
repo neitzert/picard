@@ -13,6 +13,7 @@ _TOKEN_ENV = "LUSTRE_TOKEN"
 _API_DOCS_URL  = "https://doc.lustre.org/lustre_manual.xhtml"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4cf96ebacec3bd2a"
 _AUTH_TYPE     = "bearer"
 
 

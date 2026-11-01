@@ -13,6 +13,7 @@ _TOKEN_ENV = "PRINCIPLE_TOKEN"
 _API_DOCS_URL  = "https://principleformac.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d6197dce766d1ab3"
 _AUTH_TYPE     = "bearer"
 
 

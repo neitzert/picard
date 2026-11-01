@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ALLPCB_TOKEN"
 _API_DOCS_URL  = "https://www.allpcb.com/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a0036eee24817897"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "IMPALA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://impala.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7f767e860ad16814"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.impala.com/v1"
 

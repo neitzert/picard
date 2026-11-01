@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BAICHUAN_TOKEN"
 _API_DOCS_URL  = "https://platform.baichuan-ai.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:44e58352dfb381cb"
 _AUTH_TYPE     = "bearer"
 
 

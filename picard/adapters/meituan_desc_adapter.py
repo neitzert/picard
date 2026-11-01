@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MEITUAN_DESC_TOKEN"
 _API_DOCS_URL  = "https://developer.meituan.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fbfb3e2dc6fbeb93"
 _AUTH_TYPE     = "bearer"
 
 

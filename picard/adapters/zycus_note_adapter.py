@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ZYCUS_TOKEN"
 _API_DOCS_URL  = "https://developer.zycus.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0716d5f714e0af96"
 _AUTH_TYPE     = "bearer"
 
 

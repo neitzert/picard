@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HUBILO_TOKEN"
 _API_DOCS_URL  = "https://developer.hubilo.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4ee98c90200acde5"
 _AUTH_TYPE     = "bearer"
 
 

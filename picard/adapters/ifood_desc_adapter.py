@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IFOOD_DESC_TOKEN"
 _API_DOCS_URL  = "https://developer.ifood.com.br/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:439f1b6500827e7d"
 _AUTH_TYPE     = "bearer"
 
 

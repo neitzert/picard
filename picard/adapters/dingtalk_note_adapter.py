@@ -10,6 +10,7 @@ _ADAPTER_NAME = "dingtalk-note"
 _API_DOCS_URL  = "https://open.dingtalk.com/document/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4dcb32a6cda6e9f9"
 _AUTH_TYPE     = "bearer"
 
 

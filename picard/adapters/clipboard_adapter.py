@@ -18,6 +18,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58841119a1dccfc0"
 _AUTH_TYPE     = "none"
 
 

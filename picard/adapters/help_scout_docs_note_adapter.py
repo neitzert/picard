@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HELP_SCOUT_DOCS_TOKEN"
 _API_DOCS_URL  = "https://developer.helpscout.com/docs-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d428ce23ae7ea839"
 _AUTH_TYPE     = "bearer"
 
 

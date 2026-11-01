@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "hatena-bookmark-note"
 _API_DOCS_URL  = "https://developer.hatena.ne.jp/en/documents/bookmark/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:24c3ef70379578bc"
 _AUTH_TYPE     = "none"
 
 

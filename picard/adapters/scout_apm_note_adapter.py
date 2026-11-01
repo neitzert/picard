@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SCOUT_APM_TOKEN"
 _API_DOCS_URL  = "https://scoutapm.com/docs/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bac0b4894b5741af"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "NUTTX_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://nuttx.apache.org/docs/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4f92bd6cd5449843"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.nuttx.com/v1"
 

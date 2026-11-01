@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZIP_EXTRA_FIELD_TOKEN"
 _API_DOCS_URL  = "https://www.pkware.com/documents/casestudies/APPNOTE.TXT"
 _API_VERSION   = "6.3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b18c555450725993"
 _AUTH_TYPE     = "none"
 
 

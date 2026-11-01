@@ -13,6 +13,7 @@ _TOKEN_ENV = "USD_TOKEN"
 _API_DOCS_URL  = "https://openusd.org/release/api/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9df432749845b92e"
 _AUTH_TYPE     = "bearer"
 
 

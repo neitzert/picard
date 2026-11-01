@@ -13,6 +13,7 @@ _TOKEN_ENV = "SQUARESPACE_PRODUCT_TOKEN"
 _API_DOCS_URL  = "https://developers.squarespace.com/commerce-apis/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3f89c868feb5c8f4"
 _AUTH_TYPE     = "bearer"
 
 

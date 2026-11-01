@@ -13,6 +13,7 @@ _API_BASE      = "https://codeberg.org/api/v1"
 _API_DOCS_URL  = "https://codeberg.org/api/swagger"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:aca0d8a608a8f15e"
 _AUTH_TYPE     = "bearer"
 
 

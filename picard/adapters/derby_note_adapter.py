@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DERBY_TOKEN"
 _API_DOCS_URL  = "https://db.apache.org/derby/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7da70117fa9ccf03"
 _AUTH_TYPE     = "bearer"
 
 

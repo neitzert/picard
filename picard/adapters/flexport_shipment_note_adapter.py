@@ -13,6 +13,7 @@ _TOKEN_ENV = "FLEXPORT_SHIPMENT_TOKEN"
 _API_DOCS_URL  = "https://developers.flexport.com/s/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dd919db3597666ab"
 _AUTH_TYPE     = "bearer"
 
 

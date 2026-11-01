@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ATHENS_TOKEN"
 _API_DOCS_URL  = "https://github.com/athensresearch/athens"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e00242f40396d5d7"
 _AUTH_TYPE     = "bearer"
 
 

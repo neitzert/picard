@@ -13,6 +13,7 @@ _TOKEN_ENV     = "THOMSON_REUTERS_ONESOURCE_TOKEN"
 _API_DOCS_URL  = "https://developers.refinitiv.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:870d063974e195ca"
 _AUTH_TYPE     = "bearer"
 
 

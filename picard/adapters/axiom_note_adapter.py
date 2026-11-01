@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AXIOM_TOKEN"
 _API_DOCS_URL  = "https://axiom.co/docs/reference/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4a2e2ff9bb01a89"
 _AUTH_TYPE     = "bearer"
 
 

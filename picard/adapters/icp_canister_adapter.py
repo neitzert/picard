@@ -18,6 +18,7 @@ _NAME          = "icp-canister"
 _API_DOCS_URL  = "https://internetcomputer.org/docs/current/developer-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:766f96d77bedaf94"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LVM_TOKEN"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man8/lvm.8.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7c04aaaa54fdfdfc"
 _AUTH_TYPE     = "bearer"
 
 

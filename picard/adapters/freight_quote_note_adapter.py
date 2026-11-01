@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FREIGHT_QUOTE_TOKEN"
 _API_DOCS_URL  = "https://www.freightquote.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7dcc0ed3fd469a08"
 _AUTH_TYPE     = "bearer"
 
 

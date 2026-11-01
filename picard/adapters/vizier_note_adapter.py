@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VIZIER_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/vertex-ai/docs/reference/rest/v1/projects.locations.studies"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a3a2b22c5185ed33"
 _AUTH_TYPE     = "bearer"
 
 

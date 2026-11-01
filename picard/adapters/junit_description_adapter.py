@@ -13,6 +13,7 @@ _TOKEN_ENV = "JUNIT_TOKEN"
 _API_DOCS_URL  = "https://junit.org/junit5/docs/current/user-guide/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b97c88d471575648"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QISKIT_CIRCUIT_NAME_TOKEN"
 _API_DOCS_URL  = "https://docs.quantum.ibm.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:213a24c5e5bbf829"
 _AUTH_TYPE     = "bearer"
 
 

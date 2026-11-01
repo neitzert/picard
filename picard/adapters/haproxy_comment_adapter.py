@@ -14,6 +14,7 @@ _TOKEN_ENV = "HAPROXY_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.haproxy.com/documentation/dataplaneapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6252561ed6072afe"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.haproxy.com/v1"
 

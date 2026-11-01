@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ARDOUR_TOKEN"
 _API_DOCS_URL  = "https://ardour.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1de30384967a407c"
 _AUTH_TYPE     = "bearer"
 
 

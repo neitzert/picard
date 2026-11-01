@@ -13,6 +13,7 @@ _TOKEN_ENV = "WOOCOMMERCE_PRODUCT_META_TOKEN"
 _API_DOCS_URL  = "https://woocommerce.github.io/woocommerce-rest-api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c2b9a215dbbb0002"
 _AUTH_TYPE     = "bearer"
 
 

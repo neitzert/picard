@@ -26,6 +26,7 @@ _NAME          = "keyboard-led"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/leds/leds-class.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f9f88f7752955f3d"
 _AUTH_TYPE     = "none"
 _LED_NAMES = ("input*::capslock", "input*::numlock", "input*::scrolllock")
 

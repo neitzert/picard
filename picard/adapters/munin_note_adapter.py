@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MUNIN_TOKEN"
 _API_DOCS_URL  = "https://guide.munin-monitoring.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26f7ffc63d52d795"
 _AUTH_TYPE     = "bearer"
 
 

@@ -16,6 +16,7 @@ _NAME = "parquet-row"
 _API_DOCS_URL  = "https://parquet.apache.org/docs/file-format/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4e8a6a7b810e974e"
 _AUTH_TYPE     = "none"
 
 

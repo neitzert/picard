@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OKX_TOKEN"
 _API_DOCS_URL  = "https://www.okx.com/docs-v5/en/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:457bda4a6816d803"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DARWINBOX_TOKEN"
 _API_DOCS_URL  = "https://developers.darwinbox.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a3257f1681921940"
 _AUTH_TYPE     = "bearer"
 
 

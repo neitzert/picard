@@ -25,6 +25,7 @@ _NAME = "ethereum-calldata"
 _API_DOCS_URL  = "https://ethereum.org/en/developers/docs/apis/json-rpc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:159dc0fbb958fe0c"
 _AUTH_TYPE     = "none"
 
 

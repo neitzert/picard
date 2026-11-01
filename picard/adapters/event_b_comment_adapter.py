@@ -14,6 +14,7 @@ _TOKEN_ENV = "EVENT_B_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.eventbrite.com/platform/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:367b81980990d2a5"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.event.com/v1"
 

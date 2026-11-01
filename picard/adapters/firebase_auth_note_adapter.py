@@ -13,6 +13,7 @@ _TOKEN_ENV = "FIREBASE_AUTH_TOKEN"
 _API_DOCS_URL  = "https://firebase.google.com/docs/reference/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2b8175f0e7a040d3"
 _AUTH_TYPE     = "bearer"
 
 

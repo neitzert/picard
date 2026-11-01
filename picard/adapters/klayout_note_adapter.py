@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KLAYOUT_TOKEN"
 _API_DOCS_URL  = "https://www.klayout.de/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:01593ee8a0fe3798"
 _AUTH_TYPE     = "bearer"
 
 

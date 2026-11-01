@@ -13,6 +13,7 @@ _TOKEN_ENV     = "REVERBNATION_TOKEN"
 _API_DOCS_URL  = "https://developers.reverbnation.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7b6bb36743b2baca"
 _AUTH_TYPE     = "bearer"
 
 

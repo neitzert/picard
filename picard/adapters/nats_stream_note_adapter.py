@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NATS_STREAM_TOKEN"
 _API_DOCS_URL  = "https://docs.nats.io/"
 _API_VERSION   = "2.10"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8e80f7e9ffa2ba67"
 _AUTH_TYPE     = "bearer"
 
 

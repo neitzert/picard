@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FACEBOOK_PAGE_DESC_TOKEN"
 _API_DOCS_URL  = "https://developers.facebook.com/docs/graph-api"
 _API_VERSION   = "v21.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fbba1480d88cea7b"
 _AUTH_TYPE     = "bearer"
 
 

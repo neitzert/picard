@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GCODE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.nist.gov/publications/nist-rs274ngc-interpreter-version-3"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:92ce996c0c2e6018"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.gcode.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "TSX_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.typescriptlang.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d018d688a5afd359"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.tsx.com/v1"
 

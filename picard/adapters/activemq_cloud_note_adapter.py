@@ -13,6 +13,7 @@ _TOKEN_ENV = "ACTIVEMQ_CLOUD_TOKEN"
 _API_DOCS_URL  = "https://activemq.apache.org/rest"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4b0e16e70c428db8"
 _AUTH_TYPE     = "bearer"
 
 

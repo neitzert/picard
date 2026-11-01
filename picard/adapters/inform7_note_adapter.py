@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INFORM7_TOKEN"
 _API_DOCS_URL  = "https://ganelson.github.io/inform-website/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f644be15c9c9a17"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "LOBSTER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://lobste.rs/about#features"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:39a15e1ecfc62bf8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lobster.com/v1"
 

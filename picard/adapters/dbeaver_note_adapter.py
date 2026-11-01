@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DBEAVER_TOKEN"
 _API_DOCS_URL  = "https://cloudbeaver.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:878bf0fd0f1892e6"
 _AUTH_TYPE     = "bearer"
 
 

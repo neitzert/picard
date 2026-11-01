@@ -13,6 +13,7 @@ _TOKEN_ENV = "SMARTTHINGS_DEVICE_TOKEN"
 _API_DOCS_URL  = "https://developer.smartthings.com/docs/api/public/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:df0c97017c4808e1"
 _AUTH_TYPE     = "bearer"
 
 

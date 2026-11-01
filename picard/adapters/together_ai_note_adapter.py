@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TOGETHER_AI_TOKEN"
 _API_DOCS_URL  = "https://docs.together.ai/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c2e683f9b94f0add"
 _AUTH_TYPE     = "bearer"
 
 

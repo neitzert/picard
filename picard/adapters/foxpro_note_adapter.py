@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FOXPRO_TOKEN"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/previous-versions/visualstudio/foxpro/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a1d4aa6070716ffc"
 _AUTH_TYPE     = "bearer"
 
 

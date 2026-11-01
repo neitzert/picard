@@ -13,6 +13,7 @@ _TOKEN_ENV = "SOUNDCLOUD_TOKEN"
 _API_DOCS_URL  = "https://developers.soundcloud.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b67b5ba3230b01dd"
 _AUTH_TYPE     = "bearer"
 
 

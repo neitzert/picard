@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BEEGFS_TOKEN"
 _API_DOCS_URL  = "https://doc.beegfs.io/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c8c011dd4d784c0a"
 _AUTH_TYPE     = "bearer"
 
 

@@ -20,6 +20,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://www.ieee802.org/1/pages/802.1ab.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2269d70e6769bebc"
 _AUTH_TYPE     = "none"
 
 

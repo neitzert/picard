@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DALI_TOKEN"
 _API_DOCS_URL  = "https://www.dali-alliance.org/dali/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:decb3dd42bd5ddf5"
 _AUTH_TYPE     = "bearer"
 
 

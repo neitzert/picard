@@ -13,6 +13,7 @@ _TOKEN_ENV     = "STAGEMONITOR_TOKEN"
 _API_DOCS_URL  = "https://www.stagemonitor.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d5b21dad2b1f0750"
 _AUTH_TYPE     = "bearer"
 
 

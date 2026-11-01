@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MPING_REPORT_TOKEN"
 _API_DOCS_URL  = "https://mping.ou.edu/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:50c42e5871ff9ba7"
 _AUTH_TYPE     = "bearer"
 
 

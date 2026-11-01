@@ -13,6 +13,7 @@ _TOKEN_ENV = "NOMAD_JOB_TOKEN"
 _API_DOCS_URL  = "https://developer.hashicorp.com/nomad/api-docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:526ca5ab620c1a7e"
 _AUTH_TYPE     = "bearer"
 
 

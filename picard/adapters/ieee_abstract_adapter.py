@@ -13,6 +13,7 @@ _TOKEN_ENV = "IEEE_ABSTRACT_TOKEN"
 _API_DOCS_URL  = "https://developer.ieee.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1f2a16e0f6eaec7e"
 _AUTH_TYPE     = "bearer"
 
 

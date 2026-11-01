@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IMAGEN_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/vertex-ai/generative-ai/docs/image/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:61f1211658b110b9"
 _AUTH_TYPE     = "bearer"
 
 

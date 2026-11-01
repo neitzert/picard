@@ -13,6 +13,7 @@ _TOKEN_ENV = "MATTER_TOKEN"
 _API_DOCS_URL  = "https://project-chip.github.io/connectedhomeip-doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d24450f008447e4d"
 _AUTH_TYPE     = "bearer"
 
 

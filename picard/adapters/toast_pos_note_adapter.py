@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TOAST_POS_TOKEN"
 _API_DOCS_URL  = "https://developer.toasttab.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76bd7d2c0d303225"
 _AUTH_TYPE     = "bearer"
 
 

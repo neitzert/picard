@@ -13,6 +13,7 @@ _TOKEN_ENV = "HARNESS_TOKEN"
 _API_DOCS_URL  = "https://apidocs.harness.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:52627e9a89f2542f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SNS_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/sns/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:67b8c6f58d0d85a2"
 _AUTH_TYPE     = "hmac"
 
 

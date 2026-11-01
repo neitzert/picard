@@ -16,6 +16,7 @@ _NAME = "gitbucket-issue"
 _API_DOCS_URL  = "https://github.com/gitbucket/gitbucket/wiki/API-compatibility"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:68f81f79c9bc387a"
 _AUTH_TYPE     = "bearer"
 
 

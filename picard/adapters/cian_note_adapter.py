@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CIAN_TOKEN"
 _API_DOCS_URL  = "https://developers.cian.ru/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97c46851c0f50237"
 _AUTH_TYPE     = "bearer"
 
 

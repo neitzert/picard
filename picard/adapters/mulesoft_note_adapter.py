@@ -13,6 +13,7 @@ _TOKEN_ENV = "MULESOFT_TOKEN"
 _API_DOCS_URL  = "https://docs.mulesoft.com/mule-runtime/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:96974f79e4ce2085"
 _AUTH_TYPE     = "bearer"
 
 

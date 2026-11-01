@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WSD_TOKEN"
 _API_DOCS_URL  = "https://specs.xmlsoap.org/ws/2006/02/devprof/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:76d457afb4351725"
 _AUTH_TYPE     = "bearer"
 
 

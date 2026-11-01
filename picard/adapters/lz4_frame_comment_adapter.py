@@ -14,6 +14,7 @@ _TOKEN_ENV     = "LZ4_FRAME_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fcd03d9abb4df32d"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.lz4.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "SECCOMP_TOKEN"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:32217b5925e00366"
 _AUTH_TYPE     = "bearer"
 
 

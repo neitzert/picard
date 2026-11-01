@@ -14,6 +14,7 @@ _TOKEN_ENV     = "CYPHER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://neo4j.com/docs/cypher-manual/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6cd07f928c112deb"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.cypher.com/v1"
 

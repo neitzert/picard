@@ -12,6 +12,7 @@ _API_BASE      = 'https://api.helpscout.net/v2'
 _API_DOCS_URL  = "https://developer.helpscout.com/mailbox-api/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:857e25415015fe46"
 _AUTH_TYPE     = "bearer"
 
 

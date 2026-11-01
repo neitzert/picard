@@ -14,6 +14,7 @@ _TOKEN_ENV     = "WAF_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/waf/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c802392ca07c0187"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.waf.com/v1"
 

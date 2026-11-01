@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KALEYRA_TOKEN"
 _API_DOCS_URL  = "https://developers.kaleyra.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e8b4072524266680"
 _AUTH_TYPE     = "bearer"
 
 

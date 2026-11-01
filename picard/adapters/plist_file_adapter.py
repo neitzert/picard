@@ -19,6 +19,7 @@ from typing import Sequence
 _API_DOCS_URL  = "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dccd6fa00b126e2a"
 _AUTH_TYPE     = "none"
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef

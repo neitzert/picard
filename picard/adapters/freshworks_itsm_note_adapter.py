@@ -13,6 +13,7 @@ _TOKEN_ENV = "FRESHWORKS_ITSM_TOKEN"
 _API_DOCS_URL  = "https://api.freshservice.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1b10b71e90bf011b"
 _AUTH_TYPE     = "bearer"
 
 

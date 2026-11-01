@@ -16,6 +16,7 @@ _ADAPTER_NAME = "bear-note"
 _API_DOCS_URL  = "https://bear.app/faq/x-callback-url-scheme-documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8de282a76fb28e46"
 _AUTH_TYPE     = "api-key"
 
 if sys.platform != "darwin":

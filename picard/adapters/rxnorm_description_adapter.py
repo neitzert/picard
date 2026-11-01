@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RXNORM_TOKEN"
 _API_DOCS_URL  = "https://lhncbc.nlm.nih.gov/RxNav/APIs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:78892ce651828d0a"
 _AUTH_TYPE     = "bearer"
 
 

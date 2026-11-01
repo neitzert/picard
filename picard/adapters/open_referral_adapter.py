@@ -14,6 +14,7 @@ _NAME = "open-referral"
 _API_DOCS_URL  = "https://docs.openreferral.org/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eea33dc1e2da415c"
 _AUTH_TYPE     = "none"
 
 

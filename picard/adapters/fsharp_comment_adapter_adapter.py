@@ -14,6 +14,7 @@ _TOKEN_ENV = "FSHARP_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://fsharp.github.io/fsharp-core-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cf60a83695b446f4"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.fsharp.com/v1"
 

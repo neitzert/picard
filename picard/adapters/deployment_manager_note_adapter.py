@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DEPLOYMENT_MANAGER_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/deployment-manager/docs/reference/latest"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:228b9eb78e47d0fb"
 _AUTH_TYPE     = "bearer"
 
 

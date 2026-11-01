@@ -13,6 +13,7 @@ _TOKEN_ENV = "OSISOFT_PI_TOKEN"
 _API_DOCS_URL  = "https://docs.aveva.com/bundle/pi-web-api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:421c81e5309f72de"
 _AUTH_TYPE     = "bearer"
 
 

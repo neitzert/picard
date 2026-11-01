@@ -8,6 +8,7 @@ _ADAPTER_NAME = "ok-group-post"
 _API_DOCS_URL  = "https://apiok.ru/en/dev/methods/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d49eaa8cb9e715c3"
 _AUTH_TYPE     = "bearer"
 
 

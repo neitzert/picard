@@ -14,6 +14,7 @@ _TOKEN_ENV = "LUALATEX_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.luatex.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c51772e87ae3b0c"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.lualatex.com/v1"
 

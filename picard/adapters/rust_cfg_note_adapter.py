@@ -13,6 +13,7 @@ _TOKEN_ENV = "RUST_CFG_TOKEN"
 _API_DOCS_URL  = "https://doc.rust-lang.org/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5efd2fae0af1dbda"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "WINDOWS_REGISTRY_SV_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/api/"
 _API_VERSION   = "win32"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8a4de215ea6a031d"
 _AUTH_TYPE     = "none"
 
 

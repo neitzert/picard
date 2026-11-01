@@ -13,6 +13,7 @@ _TOKEN_ENV = "GRIB2_SECTION_TOKEN"
 _API_DOCS_URL  = "https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:abb3fa1995a97dc4"
 _AUTH_TYPE     = "bearer"
 
 

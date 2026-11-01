@@ -13,6 +13,7 @@ _TOKEN_ENV = "CFSSL_TOKEN"
 _API_DOCS_URL  = "https://github.com/cloudflare/cfssl"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5bc2afd86f5b63b7"
 _AUTH_TYPE     = "bearer"
 
 

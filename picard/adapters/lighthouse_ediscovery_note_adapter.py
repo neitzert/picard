@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LIGHTHOUSE_EDISCOVERY_TOKEN"
 _API_DOCS_URL  = "https://www.lighthouseglobal.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0df53af19aefd93f"
 _AUTH_TYPE     = "bearer"
 
 

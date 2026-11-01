@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SIMPLECAST_TOKEN"
 _API_DOCS_URL  = "https://apidocs.simplecast.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:700f1071db0e6384"
 _AUTH_TYPE     = "bearer"
 
 

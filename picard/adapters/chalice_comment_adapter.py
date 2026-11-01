@@ -14,6 +14,7 @@ _TOKEN_ENV     = "CHALICE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://aws.github.io/chalice/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2e5a267c7e84f8f4"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.chalice.com/v1"
 

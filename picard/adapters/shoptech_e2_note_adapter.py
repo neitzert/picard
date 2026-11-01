@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHOPTECH_E2_TOKEN"
 _API_DOCS_URL  = "https://www.shoptech.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8646ffd76053a428"
 _AUTH_TYPE     = "bearer"
 
 

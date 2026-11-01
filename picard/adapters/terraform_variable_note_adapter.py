@@ -13,6 +13,7 @@ _TOKEN_ENV = "TERRAFORM_VARIABLE_TOKEN"
 _API_DOCS_URL  = "https://developer.hashicorp.com/terraform/cloud-docs/api-docs"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:832165a524e7b8bb"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PST_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pst/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5c09fdee4f55c1d1"
 _AUTH_TYPE     = "bearer"
 
 

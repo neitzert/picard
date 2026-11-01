@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SQL_COMMENT_LINE_API_TOKEN"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:389475aae8eb295f"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sql.com/v1"
 

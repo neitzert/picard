@@ -14,6 +14,7 @@ _TOKEN_ENV = "STL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.loc.gov/preservation/digital/formats/fdd/fdd000507.shtml"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ee9a9f8288a521b8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.stl.com/v1"
 

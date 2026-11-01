@@ -25,6 +25,7 @@ _NAME = "fan-speed"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/hwmon/sysfs-interface.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8fd8b0e55f27c57d"
 _AUTH_TYPE     = "none"
 
 

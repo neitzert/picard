@@ -13,6 +13,7 @@ _TOKEN_ENV = "LA_POSTE_TOKEN"
 _API_DOCS_URL  = "https://developer.laposte.fr/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:07598460b2e7ba50"
 _AUTH_TYPE     = "bearer"
 
 

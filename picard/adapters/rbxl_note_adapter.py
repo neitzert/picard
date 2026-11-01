@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RBXL_TOKEN"
 _API_DOCS_URL  = "https://dom.rojo.space/binary"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:12aaab488e37b85c"
 _AUTH_TYPE     = "bearer"
 
 

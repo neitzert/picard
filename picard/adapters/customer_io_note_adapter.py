@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CUSTOMER_IO_TOKEN"
 _API_DOCS_URL  = "https://customer.io/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:31fe9a3d40a6fe0d"
 _AUTH_TYPE     = "bearer"
 
 

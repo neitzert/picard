@@ -14,6 +14,7 @@ _TOKEN_ENV = "NETCDF_CF_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.unidata.ucar.edu/netcdf-c/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:319adb4891f63186"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.netcdf.com/v1"
 

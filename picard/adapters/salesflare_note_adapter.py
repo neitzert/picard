@@ -13,6 +13,7 @@ _TOKEN_ENV = "SALESFLARE_TOKEN"
 _API_DOCS_URL  = "https://api.salesflare.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d06d6b36d0e434b5"
 _AUTH_TYPE     = "bearer"
 
 

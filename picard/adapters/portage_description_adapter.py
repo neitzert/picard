@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PORTAGE_TOKEN"
 _API_DOCS_URL  = "https://wiki.gentoo.org/wiki/Portage"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:78a7ddd6243da0a5"
 _AUTH_TYPE     = "bearer"
 
 

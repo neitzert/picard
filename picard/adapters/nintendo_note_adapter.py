@@ -13,6 +13,7 @@ _TOKEN_ENV = "NINTENDO_TOKEN"
 _API_DOCS_URL  = "https://developer.nintendo.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9d7544120d26e12b"
 _AUTH_TYPE     = "bearer"
 
 

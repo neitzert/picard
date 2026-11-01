@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VSFTPD_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://security.appspot.com/vsftpd.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c56c4494959e06b2"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.vsftpd.com/v1"
 

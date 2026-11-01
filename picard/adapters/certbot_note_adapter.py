@@ -13,6 +13,7 @@ _TOKEN_ENV = "CERTBOT_TOKEN"
 _API_DOCS_URL  = "https://eff-certbot.readthedocs.io/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:53c0e167ff5584f7"
 _AUTH_TYPE     = "bearer"
 
 

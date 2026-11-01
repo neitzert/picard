@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FREEZERWORKS_TOKEN"
 _API_DOCS_URL  = "https://www.freezerworks.com/resources/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b7ace99ed6a55f33"
 _AUTH_TYPE     = "bearer"
 
 

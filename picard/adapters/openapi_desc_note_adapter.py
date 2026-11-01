@@ -13,6 +13,7 @@ _TOKEN_ENV = "OPENAPI_DESC_TOKEN"
 _API_DOCS_URL  = "https://spec.openapis.org/oas/latest.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0659eb9f601fab9f"
 _AUTH_TYPE     = "bearer"
 
 

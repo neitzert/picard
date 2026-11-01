@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHILI_PIPER_TOKEN"
 _API_DOCS_URL  = "https://developers.chilipiper.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:701baca29b0612e5"
 _AUTH_TYPE     = "bearer"
 
 

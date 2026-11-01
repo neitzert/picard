@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POWERFUL_SEAL_TOKEN"
 _API_DOCS_URL  = "https://powerfulseal.github.io/powerfulseal/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:26d3ac682a588f98"
 _AUTH_TYPE     = "bearer"
 
 

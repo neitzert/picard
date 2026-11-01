@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PUMBA_TOKEN"
 _API_DOCS_URL  = "https://github.com/alexei-led/pumba"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:733beb8eb9a82508"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "X3D_METADATA_TOKEN"
 _API_DOCS_URL  = "https://www.web3d.org/standards/number/19775-1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7c264751d3529a31"
 _AUTH_TYPE     = "bearer"
 
 

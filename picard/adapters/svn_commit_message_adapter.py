@@ -13,6 +13,7 @@ _TOKEN_ENV = "SVN_COMMIT_MESSAGE_TOKEN"
 _API_DOCS_URL  = "https://subversion.apache.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0f85ec86b4eee998"
 _AUTH_TYPE     = "bearer"
 
 

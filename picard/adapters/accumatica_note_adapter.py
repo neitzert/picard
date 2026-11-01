@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ACCUMATICA_TOKEN"
 _API_DOCS_URL  = "https://help.acumatica.com/Help?ScreenId=ShowWiki&pageid=developer_guide_intro"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c060e0612a04d181"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HEVC_SEI_USER_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.265/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b61c969a48935e57"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CRITTERCISM_TOKEN"
 _API_DOCS_URL  = "https://docs.crittercism.com/rest_api/rest_api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d40164b0a8ab6651"
 _AUTH_TYPE     = "bearer"
 
 

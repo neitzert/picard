@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SYNCTERA_TOKEN"
 _API_DOCS_URL  = "https://docs.synctera.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3fc9f62503a567bd"
 _AUTH_TYPE     = "bearer"
 
 

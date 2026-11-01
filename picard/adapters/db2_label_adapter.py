@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DB2_LABEL_TOKEN"
 _API_DOCS_URL  = "https://cloud.ibm.com/apidocs/db2-on-cloud"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4d8c922f7ad03ae7"
 _AUTH_TYPE     = "bearer"
 
 

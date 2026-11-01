@@ -17,6 +17,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://developers.google.com/calendar/api/v3/reference"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1656abb326ad9420"
 _AUTH_TYPE     = "bearer"
 
 

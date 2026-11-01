@@ -14,6 +14,7 @@ _TOKEN_ENV     = "FISH_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://fishshell.com/docs/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62ffe6b7103c4be9"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fish.com/v1"
 

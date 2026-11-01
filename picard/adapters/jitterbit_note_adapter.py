@@ -13,6 +13,7 @@ _TOKEN_ENV     = "JITTERBIT_TOKEN"
 _API_DOCS_URL  = "https://developer.jitterbit.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:64d23027ea93ee37"
 _AUTH_TYPE     = "bearer"
 
 

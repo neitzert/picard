@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FINRA_BROKER_TOKEN"
 _API_DOCS_URL  = "https://developer.finra.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:df34518de5615895"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _NAME = "ads-b-squawk"
 _API_DOCS_URL  = "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fed0f7023fbc91e4"
 _AUTH_TYPE     = "none"
 
 

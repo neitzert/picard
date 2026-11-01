@@ -13,6 +13,7 @@ _TOKEN_ENV = "STEP_TOKEN"
 _API_DOCS_URL  = "https://smallstep.com/docs/step-ca/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ae9b39f135c7f6f1"
 _AUTH_TYPE     = "bearer"
 
 

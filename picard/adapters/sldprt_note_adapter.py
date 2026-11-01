@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SLDPRT_TOKEN"
 _API_DOCS_URL  = "https://help.solidworks.com/2023/english/SolidWorks/sldworks/c_file_types.htm"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:70088252036a7afb"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "MS_DYNAMICS365_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4f22d085dd5e315f"
 _AUTH_TYPE     = "bearer"
 
 

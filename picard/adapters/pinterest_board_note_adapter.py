@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PINTEREST_BOARD_TOKEN"
 _API_DOCS_URL  = "https://developers.pinterest.com/docs/api/v5/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0778a29a997435f9"
 _AUTH_TYPE     = "bearer"
 
 

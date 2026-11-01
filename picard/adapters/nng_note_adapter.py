@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NNG_TOKEN"
 _API_DOCS_URL  = "https://nng.nanomsg.org/man/tip/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:41e9cbe231d2746f"
 _AUTH_TYPE     = "bearer"
 
 

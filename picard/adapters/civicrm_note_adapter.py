@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CIVICRM_TOKEN"
 _API_DOCS_URL  = "https://docs.civicrm.org/dev/en/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:03e67dc308b71e4a"
 _AUTH_TYPE     = "bearer"
 
 

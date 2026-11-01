@@ -14,6 +14,7 @@ _TOKEN_ENV     = "OFF_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://wiki.openfoodfacts.org/API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:72c734cd5046b6a9"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.off.com/v1"
 

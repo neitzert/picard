@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LESS_ANNOYING_CRM_TOKEN"
 _API_DOCS_URL  = "https://www.lessannoyingcrm.com/help/topic/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:48eae8b5da1493d9"
 _AUTH_TYPE     = "bearer"
 
 

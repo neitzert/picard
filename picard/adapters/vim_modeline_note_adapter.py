@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VIM_MODELINE_TOKEN"
 _API_DOCS_URL  = "https://vimhelp.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a6e9a02ac0c61687"
 _AUTH_TYPE     = "bearer"
 
 

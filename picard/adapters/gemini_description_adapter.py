@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GEMINI_TOKEN"
 _API_DOCS_URL  = "https://docs.gemini.com/rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8cc34152360df53d"
 _AUTH_TYPE     = "bearer"
 
 

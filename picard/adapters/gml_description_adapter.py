@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GML_TOKEN"
 _API_DOCS_URL  = "https://www.ogc.org/standard/gml/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f3113683b7b6e638"
 _AUTH_TYPE     = "bearer"
 
 

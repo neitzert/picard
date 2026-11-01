@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AVENTRI_TOKEN"
 _API_DOCS_URL  = "https://developer.aventri.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f05f177f406e7bbe"
 _AUTH_TYPE     = "bearer"
 
 

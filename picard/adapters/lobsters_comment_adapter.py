@@ -9,6 +9,7 @@ _NAME          = "lobsters-comment"
 _API_DOCS_URL  = "https://lobste.rs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1b267d931cb11aec"
 _AUTH_TYPE     = "bearer"
 
 def _manifest_from(chunk: str) -> str:

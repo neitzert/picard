@@ -13,6 +13,7 @@ _TOKEN_ENV = "DYNAMODB_ATTR_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:52477a55c2a984ca"
 _AUTH_TYPE     = "bearer"
 
 

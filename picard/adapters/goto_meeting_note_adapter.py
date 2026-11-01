@@ -11,6 +11,7 @@ _ADAPTER_NAME  = 'goto-meeting-note'
 _API_DOCS_URL  = "https://developer.goto.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:274850960e6b97f4"
 _AUTH_TYPE     = "bearer"
 
 

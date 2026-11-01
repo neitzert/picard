@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PARAVIEW_TOKEN"
 _API_DOCS_URL  = "https://www.paraview.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5605ab8fd31b36f1"
 _AUTH_TYPE     = "bearer"
 
 

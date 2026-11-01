@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DOTNET_ASSEMBLY_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/dotnet/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a6291d163d053c9b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "AFFINITY_TOKEN"
 _API_DOCS_URL  = "https://api-docs.affinity.co/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:353357aec33b2ed8"
 _AUTH_TYPE     = "bearer"
 
 

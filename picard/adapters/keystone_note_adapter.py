@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KEYSTONE_TOKEN"
 _API_DOCS_URL  = "https://keystonejs.com/docs/graphql/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06ce9b9f1f11476b"
 _AUTH_TYPE     = "bearer"
 
 

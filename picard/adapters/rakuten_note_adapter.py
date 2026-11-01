@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAKUTEN_TOKEN"
 _API_DOCS_URL  = "https://webservice.rakuten.co.jp/documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c30c57cacbb6c6f3"
 _AUTH_TYPE     = "bearer"
 
 

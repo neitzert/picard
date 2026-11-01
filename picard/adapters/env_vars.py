@@ -18,6 +18,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html"
 _API_VERSION   = "posix"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a8d46f90210fa310"
 _AUTH_TYPE     = "none"
 
 _PREFIX = "PICARD_CHUNK_"

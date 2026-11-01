@@ -14,6 +14,7 @@ _TOKEN_ENV     = "JQ_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://jqlang.github.io/jq/manual/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d079bdb50a3be451"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jq.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FILESTACK_TOKEN"
 _API_DOCS_URL  = "https://www.filestack.com/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:326e33739a43f30f"
 _AUTH_TYPE     = "bearer"
 
 

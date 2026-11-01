@@ -13,6 +13,7 @@ _TOKEN_ENV = "JITSI_TOKEN"
 _API_DOCS_URL  = "https://developer.8x8.com/jaas/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3c61390ed7669885"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "WHY3_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.why3.org/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:454961adeebf0b22"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.why3.com/v1"
 

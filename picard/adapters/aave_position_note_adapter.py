@@ -12,6 +12,7 @@ _ADAPTER_NAME = "aave-position-note"
 _API_DOCS_URL  = "https://docs.aave.com/developers/"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0ffcfaad49916a4b"
 _AUTH_TYPE     = "none"
 
 

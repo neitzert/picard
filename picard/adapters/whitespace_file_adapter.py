@@ -13,6 +13,7 @@ _TOKEN_ENV = "WHITESPACE_FILE_TOKEN"
 _API_DOCS_URL  = "https://web.archive.org/web/20150623025348/http://compsoc.dur.ac.uk/whitespace/tutorial.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:483fc71075f3bd66"
 _AUTH_TYPE     = "bearer"
 
 

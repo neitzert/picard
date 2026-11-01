@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ENERCARE_TOKEN"
 _API_DOCS_URL  = "https://www.enercare.ca/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0bea5d1c40594b1c"
 _AUTH_TYPE     = "bearer"
 
 

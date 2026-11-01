@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WKTCRS_TOKEN"
 _API_DOCS_URL  = "https://www.ogc.org/standards/wkt-crs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4aa7f7d6e5a9282"
 _AUTH_TYPE     = "bearer"
 
 

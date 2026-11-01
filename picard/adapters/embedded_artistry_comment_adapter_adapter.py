@@ -14,6 +14,7 @@ _TOKEN_ENV     = "EMBEDDED_ARTISTRY_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://embeddedartistry.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:624b33a23f4c1a25"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.embedded.com/v1"
 

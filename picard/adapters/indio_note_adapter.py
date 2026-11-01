@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INDIO_TOKEN"
 _API_DOCS_URL  = "https://developer.useindio.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5d67417d252b2741"
 _AUTH_TYPE     = "bearer"
 
 

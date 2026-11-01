@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VIDA_HEALTH_TOKEN"
 _API_DOCS_URL  = "https://vida.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0735f6d82750dbbe"
 _AUTH_TYPE     = "bearer"
 
 

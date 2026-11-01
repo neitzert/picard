@@ -20,6 +20,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://www.wireguard.com/protocol/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:be2dc9639b81e605"
 _AUTH_TYPE     = "none"
 
 

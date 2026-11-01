@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LTI_TOKEN"
 _API_DOCS_URL  = "https://www.imsglobal.org/spec/lti/v1p3/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:49bfb4a0a50930d2"
 _AUTH_TYPE     = "bearer"
 
 

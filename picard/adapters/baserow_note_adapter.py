@@ -13,6 +13,7 @@ _TOKEN_ENV = "BASEROW_TOKEN"
 _API_DOCS_URL  = "https://baserow.io/docs/apis/rest-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2ecb5b8b53a048c0"
 _AUTH_TYPE     = "bearer"
 
 

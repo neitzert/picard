@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TALEO_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/cloud/saas/taleo-enterprise/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:33a1f9221cd69bb3"
 _AUTH_TYPE     = "bearer"
 
 

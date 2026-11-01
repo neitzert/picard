@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GODATAFEED_TOKEN"
 _API_DOCS_URL  = "https://developer.godatafeed.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:08260ab7a252086e"
 _AUTH_TYPE     = "bearer"
 
 

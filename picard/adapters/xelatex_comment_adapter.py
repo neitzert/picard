@@ -14,6 +14,7 @@ _TOKEN_ENV     = "XELATEX_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://tug.org/xetex/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:14bd78fe9ed832a0"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.xelatex.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ORG_ROAM_TOKEN"
 _API_DOCS_URL  = "https://www.orgroam.com/manual.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:59fea9c27fb199ac"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "BRIGHTCOVE2_TOKEN"
 _API_DOCS_URL  = "https://apis.support.brightcove.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fe73091d87943451"
 _AUTH_TYPE     = "bearer"
 
 

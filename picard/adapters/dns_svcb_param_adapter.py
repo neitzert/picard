@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsSvcbParamAdapter adapter -- stores chunks via Dns Svcb Param REST API.
 """
 from __future__ import annotations

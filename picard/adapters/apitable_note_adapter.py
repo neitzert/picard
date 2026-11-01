@@ -13,6 +13,7 @@ _TOKEN_ENV     = "APITABLE_TOKEN"
 _API_DOCS_URL  = "https://developers.apitable.com/api/introduction/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ea9a1d7235b5c3b1"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "F5_TOKEN"
 _API_DOCS_URL  = "https://clouddocs.f5.com/api/icontrol-rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:795edd204d7a0355"
 _AUTH_TYPE     = "bearer"
 
 

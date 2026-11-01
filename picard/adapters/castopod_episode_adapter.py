@@ -15,6 +15,7 @@ _NAME          = "castopod-episode"
 _API_DOCS_URL  = "https://docs.castopod.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2c9574dfffb2dbef"
 _AUTH_TYPE     = "basic"
 
 

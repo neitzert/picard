@@ -13,6 +13,7 @@ _TOKEN_ENV = "NUGET_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/nuget/api/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d74f51d6bf216020"
 _AUTH_TYPE     = "bearer"
 
 

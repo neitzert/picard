@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MONKEY_AUDIO_TAG_TOKEN"
 _API_DOCS_URL  = "https://www.monkeysaudio.com/developers.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5fcb3eaa9c30239f"
 _AUTH_TYPE     = "bearer"
 
 

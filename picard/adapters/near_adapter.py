@@ -87,6 +87,7 @@ def _sign_near_tx(tx_bytes: bytes, privkey_hex: str) -> bytes:
 _API_DOCS_URL  = "https://docs.near.org/api/rpc/introduction"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3f601485eba44241"
 _AUTH_TYPE     = "none"
 
 class NearAdapter(Adapter):

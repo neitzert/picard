@@ -14,6 +14,7 @@ _TOKEN_ENV     = "TCL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.tcl.tk/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:144e9e6c452567a7"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.tcl.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "HTA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/previous-versions/ms536509(v=vs.85)"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a9fc5ab68d20d974"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.hta.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DETERMINE_TOKEN"
 _API_DOCS_URL  = "https://compass.coupa.com/en-US/products/product-documentation/technical-documentation/determine-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:965a711f48c2a0f0"
 _AUTH_TYPE     = "bearer"
 
 

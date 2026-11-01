@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GREMLIN_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.gremlin.com/docs/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:830d8b23219a28c9"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.gremlin.com/v1"
 

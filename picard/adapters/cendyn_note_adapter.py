@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CENDYN_TOKEN"
 _API_DOCS_URL  = "https://developer.cendyn.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4f043d69fd4d66dc"
 _AUTH_TYPE     = "bearer"
 
 

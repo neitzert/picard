@@ -13,6 +13,7 @@ _TOKEN_ENV     = "READTHEDOCS_TOKEN"
 _API_DOCS_URL  = "https://docs.readthedocs.io/en/stable/api/v3.html"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e7fdff071e726b21"
 _AUTH_TYPE     = "bearer"
 
 

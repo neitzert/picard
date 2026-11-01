@@ -13,6 +13,7 @@ _TOKEN_ENV = "PIPELINER_CRM_TOKEN"
 _API_DOCS_URL  = "https://pipelinercrm.com/api-doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bf190c4491f9671c"
 _AUTH_TYPE     = "bearer"
 
 

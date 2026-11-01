@@ -14,6 +14,7 @@ _TOKEN_ENV = "KML_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developers.google.com/kml/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:beaa4a2ee3e1595d"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.kml.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NOCRM_TOKEN"
 _API_DOCS_URL  = "https://developer.nocrm.io/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6ee85f5862148d54"
 _AUTH_TYPE     = "bearer"
 
 

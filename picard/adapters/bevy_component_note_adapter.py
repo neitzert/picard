@@ -13,6 +13,7 @@ _TOKEN_ENV = "BEVY_COMPONENT_TOKEN"
 _API_DOCS_URL  = "https://docs.rs/bevy/latest/bevy/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e618d0868d76fc0e"
 _AUTH_TYPE     = "bearer"
 
 

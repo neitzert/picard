@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ZURMO_TOKEN"
 _API_DOCS_URL  = "https://zurmo.org/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:efc8be434f3afb7f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -15,6 +15,7 @@ class AsyncArtNoteAdapter(Adapter):
     _API_DOCS_URL  = "https://async.art/"
     _API_VERSION   = "v1"
     _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:46d5cfb81150e338"
     _AUTH_TYPE     = "bearer"
 
     def __init__(self, async_art_token: str = "") -> None:

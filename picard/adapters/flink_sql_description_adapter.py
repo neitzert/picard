@@ -13,6 +13,7 @@ _TOKEN_ENV = "FLINK_SQL_TOKEN"
 _API_DOCS_URL  = "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3c568fa5fab1da26"
 _AUTH_TYPE     = "bearer"
 
 

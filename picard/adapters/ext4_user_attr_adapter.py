@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EXT4_USER_ATTR_TOKEN"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/filesystems/ext4/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5fed464b4bb7613f"
 _AUTH_TYPE     = "bearer"
 
 

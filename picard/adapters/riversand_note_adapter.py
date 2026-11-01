@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RIVERSAND_TOKEN"
 _API_DOCS_URL  = "https://docs.riversand.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f1945cd6c19e56b3"
 _AUTH_TYPE     = "bearer"
 
 

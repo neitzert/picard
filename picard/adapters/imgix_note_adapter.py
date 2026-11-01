@@ -13,6 +13,7 @@ _TOKEN_ENV     = "IMGIX_TOKEN"
 _API_DOCS_URL  = "https://docs.imgix.com/apis/rendering"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8f59c676e91bad8c"
 _AUTH_TYPE     = "bearer"
 
 

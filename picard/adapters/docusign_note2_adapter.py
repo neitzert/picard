@@ -13,6 +13,7 @@ _TOKEN_ENV = "DOCUSIGN2_TOKEN"
 _API_DOCS_URL  = "https://developers.docusign.com/docs/esign-rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:efb58a7ae999c1af"
 _AUTH_TYPE     = "bearer"
 
 

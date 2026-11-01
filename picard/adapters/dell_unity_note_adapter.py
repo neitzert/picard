@@ -14,6 +14,7 @@ _TOKEN_ENV     = "DELL_UNITY_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://developer.dell.com/apis/3.0/openapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:78330ed8eb55769f"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.dell.com/v1"
 

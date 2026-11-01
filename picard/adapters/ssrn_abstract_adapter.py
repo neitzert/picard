@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SSRN_ABSTRACT_TOKEN"
 _API_DOCS_URL  = "https://api.elsevier.com/documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:de7a8419f70f2cd4"
 _AUTH_TYPE     = "bearer"
 
 

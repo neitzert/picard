@@ -14,6 +14,7 @@ _TOKEN_ENV     = "RUSTDOC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://doc.rust-lang.org/rustdoc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:67fe5a55c6b0ab65"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.rustdoc.com/v1"
 

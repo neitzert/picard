@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VLEX_TOKEN"
 _API_DOCS_URL  = "https://developer.vlex.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a96913611d242a62"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "TILTFILE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.tilt.dev/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8067277a829a1927"
 _AUTH_TYPE     = "bearer"
 
 _BASE_DEFAULT = "https://api.tiltfile.com/v1"

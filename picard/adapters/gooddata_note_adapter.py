@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GOODDATA_TOKEN"
 _API_DOCS_URL  = "https://www.gooddata.com/developers/cloud-native/doc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:990ef0b2a36ea91a"
 _AUTH_TYPE     = "bearer"
 
 

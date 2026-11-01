@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PAYPAL_TOKEN"
 _API_DOCS_URL  = "https://developer.paypal.com/api/rest/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1434fe8d341fb069"
 _AUTH_TYPE     = "bearer"
 
 

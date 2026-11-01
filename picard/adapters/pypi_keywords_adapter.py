@@ -13,6 +13,7 @@ _TOKEN_ENV = "PYPI_KEYWORDS_TOKEN"
 _API_DOCS_URL  = "https://warehouse.pypa.io/api-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a814817879911bc6"
 _AUTH_TYPE     = "bearer"
 
 

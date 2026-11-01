@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HANDSHAKE_FIELD_TOKEN"
 _API_DOCS_URL  = "https://docs.joinhandshake.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c1704d911ae5ba3f"
 _AUTH_TYPE     = "bearer"
 
 

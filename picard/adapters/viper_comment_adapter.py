@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VIPER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://github.com/spf13/viper"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ed68811cb2076fef"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.viper.com/v1"
 

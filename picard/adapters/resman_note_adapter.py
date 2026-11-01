@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RESMAN_TOKEN"
 _API_DOCS_URL  = "https://developer.resman.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b086a14efdf47638"
 _AUTH_TYPE     = "bearer"
 
 

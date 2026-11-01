@@ -18,6 +18,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://github.com/memcached/memcached/wiki/BinaryProtocolRevamped"
 _API_VERSION   = "1.6"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:27dc8f16112339f1"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BINANCE_US_TOKEN"
 _API_DOCS_URL  = "https://docs.binance.us/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e974145346111f99"
 _AUTH_TYPE     = "bearer"
 
 

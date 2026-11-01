@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AGILOFT_TOKEN"
 _API_DOCS_URL  = "https://wiki.agiloft.com/display/HELP/REST+API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7c502a5c10c0751b"
 _AUTH_TYPE     = "bearer"
 
 

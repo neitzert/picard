@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TEXTRON_TOKEN"
 _API_DOCS_URL  = "https://www.textron.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1ce3c92cf9c7c09d"
 _AUTH_TYPE     = "bearer"
 
 

@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsRpNoteAdapter adapter -- stores chunks via Dns Rp Note REST API.
 """
 from __future__ import annotations

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "APPC_TOKEN"
 _API_DOCS_URL  = "https://docs.axway.com/bundle/AMPLIFY_Appcelerator_Services_allOS_en/page/axway_amplify_appcelerator_services.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2235baa5d76525e9"
 _AUTH_TYPE     = "bearer"
 
 

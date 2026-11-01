@@ -13,6 +13,7 @@ _TOKEN_ENV     = "H323_ALIAS_NAME_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.323"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a2c28058b96f046a"
 _AUTH_TYPE     = "bearer"
 
 

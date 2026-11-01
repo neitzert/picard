@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DWG_SUMMARY_TITLE_TOKEN"
 _API_DOCS_URL  = "https://aps.autodesk.com/developer/overview/autocad"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8f124ef451b7f0cc"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "XYZ_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://xyz.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40b89c198dc035de"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.xyz.com/v1"
 

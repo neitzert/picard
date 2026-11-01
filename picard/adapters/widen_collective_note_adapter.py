@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WIDEN_COLLECTIVE_TOKEN"
 _API_DOCS_URL  = "https://widenv2.docs.apiary.io/#"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3d5c1af2fede9b9b"
 _AUTH_TYPE     = "bearer"
 
 

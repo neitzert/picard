@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SCILAB_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://help.scilab.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c58e17ca073252da"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.scilab.com/v1"
 

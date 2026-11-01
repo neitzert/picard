@@ -14,6 +14,7 @@ _TOKEN_ENV = "VB6_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-basic-6/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:93c159a6a4af5364"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.vb6.com/v1"
 

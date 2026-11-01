@@ -13,6 +13,7 @@ _TOKEN_ENV     = "G726_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-G.726/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e65d64871f24283b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MINDBODY2_TOKEN"
 _API_DOCS_URL  = "https://developers.mindbodyonline.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3b1be3c9e6086fc9"
 _AUTH_TYPE     = "bearer"
 
 

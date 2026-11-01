@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ROCKSDB_TOKEN"
 _API_DOCS_URL  = "https://rocksdb.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f39a48148cf659d8"
 _AUTH_TYPE     = "bearer"
 
 

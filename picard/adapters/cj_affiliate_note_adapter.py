@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CJ_AFFILIATE_TOKEN"
 _API_DOCS_URL  = "https://developers.cj.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7e04c64b1723f4ee"
 _AUTH_TYPE     = "bearer"
 
 

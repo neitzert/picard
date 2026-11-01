@@ -8,6 +8,7 @@ _ADAPTER_NAME = "bilibili-danmaku"
 _API_DOCS_URL  = "https://github.com/SocialSisterYi/bilibili-API-collect"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2f2091a367997369"
 _AUTH_TYPE     = "api-key"
 
 

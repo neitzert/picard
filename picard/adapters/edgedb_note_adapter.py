@@ -13,6 +13,7 @@ _TOKEN_ENV = "EDGEDB_TOKEN"
 _API_DOCS_URL  = "https://docs.edgedb.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0c1d181f8953e409"
 _AUTH_TYPE     = "bearer"
 
 

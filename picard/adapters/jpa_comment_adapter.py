@@ -14,6 +14,7 @@ _TOKEN_ENV     = "JPA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://jakarta.ee/specifications/persistence/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:75e5175c667539b7"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.jpa.com/v1"
 

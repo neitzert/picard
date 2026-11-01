@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DXBC_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e1a37e99bbd03591"
 _AUTH_TYPE     = "bearer"
 
 

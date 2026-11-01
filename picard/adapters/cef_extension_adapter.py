@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CEF_EXTENSION_TOKEN"
 _API_DOCS_URL  = "https://www.microfocus.com/documentation/arcsight/arcsight-smartconnectors-8.4/cef-implementation-standard/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1c1c359fc821a228"
 _AUTH_TYPE     = "bearer"
 
 

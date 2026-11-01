@@ -14,6 +14,7 @@ _NAME          = "seatalk"
 _API_DOCS_URL  = "https://www.raymarine.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:daeb6c92887d9bf0"
 _AUTH_TYPE     = "none"
 
 

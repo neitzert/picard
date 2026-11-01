@@ -11,6 +11,7 @@ _PINATA_API = "https://api.pinata.cloud"
 _API_DOCS_URL  = "https://docs.ipfs.tech/reference/kubo/rpc/"
 _API_VERSION   = "v0.29"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bfa027706e5c6475"
 _AUTH_TYPE     = "none"
 
 

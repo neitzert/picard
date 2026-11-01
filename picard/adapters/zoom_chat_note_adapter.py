@@ -13,6 +13,7 @@ _TOKEN_ENV = "ZOOM_CHAT_TOKEN"
 _API_DOCS_URL  = "https://developers.zoom.us/docs/api/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:effadb0c0b1c5079"
 _AUTH_TYPE     = "bearer"
 
 

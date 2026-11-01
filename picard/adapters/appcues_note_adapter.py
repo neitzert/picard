@@ -13,6 +13,7 @@ _TOKEN_ENV     = "APPCUES_TOKEN"
 _API_DOCS_URL  = "https://docs.appcues.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:286b2269f3bd61b2"
 _AUTH_TYPE     = "bearer"
 
 

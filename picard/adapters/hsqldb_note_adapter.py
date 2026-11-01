@@ -13,6 +13,7 @@ _TOKEN_ENV = "HSQLDB_TOKEN"
 _API_DOCS_URL  = "http://hsqldb.org/doc/guide/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1c106abe9adb9fdf"
 _AUTH_TYPE     = "bearer"
 
 

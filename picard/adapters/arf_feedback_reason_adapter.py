@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ARF_FEEDBACK_REASON_TOKEN"
 _API_DOCS_URL  = "https://csrc.nist.gov/publications/detail/sp/800-126/rev-3/final"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:42ef3b717edcd73c"
 _AUTH_TYPE     = "bearer"
 
 

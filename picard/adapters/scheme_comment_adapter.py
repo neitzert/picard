@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SCHEME_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://small.r7rs.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:910309373a3f2c12"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.scheme.com/v1"
 

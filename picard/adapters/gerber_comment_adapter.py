@@ -14,6 +14,7 @@ _TOKEN_ENV     = "GERBER_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.ucamco.com/en/gerber"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1772d09d54eb929b"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.gerber.com/v1"
 

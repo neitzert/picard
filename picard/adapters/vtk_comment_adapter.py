@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VTK_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://vtk.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3e133b16b1198198"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.vtk.com/v1"
 

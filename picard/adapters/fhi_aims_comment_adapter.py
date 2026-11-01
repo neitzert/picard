@@ -14,6 +14,7 @@ _TOKEN_ENV = "FHI_AIMS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://fhi-aims.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6bbc9c56987d8fb4"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.fhi.com/v1"
 

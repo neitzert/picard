@@ -13,6 +13,7 @@ _TOKEN_ENV = "MAGENTO_PRODUCT_DESC_TOKEN"
 _API_DOCS_URL  = "https://developer.adobe.com/commerce/webapi/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b49db4a2373de154"
 _AUTH_TYPE     = "bearer"
 
 

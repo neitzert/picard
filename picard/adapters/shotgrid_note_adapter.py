@@ -13,6 +13,7 @@ _TOKEN_ENV = "SHOTGRID_TOKEN"
 _API_DOCS_URL  = "https://developers.shotgridsoftware.com/rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fc0abbb3c6ef932f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "RESTRUCTUREDTEXT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6554bcbe49479cc4"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.restructuredtext.com/v1"
 

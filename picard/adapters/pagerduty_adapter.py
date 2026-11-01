@@ -16,6 +16,7 @@ _API_URL = "https://api.pagerduty.com"
 _API_DOCS_URL  = "https://developer.pagerduty.com/api-reference/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9aa8f4b39ede4dbe"
 _AUTH_TYPE     = "api-key"
 
 

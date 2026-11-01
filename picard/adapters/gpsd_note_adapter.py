@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GPSD_TOKEN"
 _API_DOCS_URL  = "https://gpsd.gitlab.io/gpsd/gpsd_json.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a5fd2f317675dee3"
 _AUTH_TYPE     = "bearer"
 
 

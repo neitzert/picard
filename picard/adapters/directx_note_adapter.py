@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DIRECTX_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/directx"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:50930bdacb6390c8"
 _AUTH_TYPE     = "bearer"
 
 

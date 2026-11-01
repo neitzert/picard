@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MONZO_BUSINESS_TOKEN"
 _API_DOCS_URL  = "https://docs.monzo.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a206003519a5b4d4"
 _AUTH_TYPE     = "bearer"
 
 

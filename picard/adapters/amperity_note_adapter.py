@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AMPERITY_TOKEN"
 _API_DOCS_URL  = "https://docs.amperity.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d00c7e3ccc0e2cd"
 _AUTH_TYPE     = "bearer"
 
 

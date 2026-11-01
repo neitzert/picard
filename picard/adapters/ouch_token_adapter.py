@@ -13,6 +13,7 @@ _NAME          = "ouch-token"
 _API_DOCS_URL  = "https://www.nasdaqtrader.com/content/technicalsupport/specifications/TradingProducts/OUCH5.0.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9789483df85c89ba"
 _AUTH_TYPE     = "none"
 
 class OuchTokenAdapter(Adapter):

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ANDROID_STUDIO_TOKEN"
 _API_DOCS_URL  = "https://developer.android.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:afe33655fbef8fc6"
 _AUTH_TYPE     = "bearer"
 
 

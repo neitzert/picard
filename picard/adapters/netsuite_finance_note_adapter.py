@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NETSUITE_FINANCE_TOKEN"
 _API_DOCS_URL  = "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/"
 _API_VERSION   = "2024.1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ccf80535bd71de08"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "COSMIC_TOKEN"
 _API_DOCS_URL  = "https://www.cosmicjs.com/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f3c9794c3fea393e"
 _AUTH_TYPE     = "bearer"
 
 

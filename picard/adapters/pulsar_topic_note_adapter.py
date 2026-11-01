@@ -13,6 +13,7 @@ _TOKEN_ENV = "PULSAR_TOPIC_TOKEN"
 _API_DOCS_URL  = "https://pulsar.apache.org/docs/admin-api-overview/"
 _API_VERSION   = "3.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d2ea21deb9c143d3"
 _AUTH_TYPE     = "bearer"
 
 

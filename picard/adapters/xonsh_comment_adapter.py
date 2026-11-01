@@ -14,6 +14,7 @@ _TOKEN_ENV     = "XONSH_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://xon.sh/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a341d5272d667cd7"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.xonsh.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "H264_SEI_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-H.264"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:071d94e034bbbc6e"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.h264.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "BITDEFENDER_TOKEN"
 _API_DOCS_URL  = "https://www.bitdefender.com/business/support/en/77211-77231-gravityzone-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:66e3f34d23302e7d"
 _AUTH_TYPE     = "bearer"
 
 

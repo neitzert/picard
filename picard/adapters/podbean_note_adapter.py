@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PODBEAN_TOKEN"
 _API_DOCS_URL  = "https://developers.podbean.com/podbean-api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5da26c6a265fe109"
 _AUTH_TYPE     = "bearer"
 
 

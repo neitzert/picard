@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CARBON_BLACK_TOKEN"
 _API_DOCS_URL  = "https://developer.carbonblack.com/reference/carbon-black-cloud/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2dee1b077d88184b"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FOSSA_TOKEN"
 _API_DOCS_URL  = "https://docs.fossa.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0d241dacace20fb2"
 _AUTH_TYPE     = "bearer"
 
 

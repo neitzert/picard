@@ -13,6 +13,7 @@ _TOKEN_ENV = "IDEAMAKER_TOKEN"
 _API_DOCS_URL  = "https://www.raise3d.com/ideamaker/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8db295a2a6e3530e"
 _AUTH_TYPE     = "bearer"
 
 

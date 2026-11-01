@@ -13,6 +13,7 @@ _TOKEN_ENV = "TAR_EXTENDED_HEADER_TOKEN"
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:11be47452804e51a"
 _AUTH_TYPE     = "bearer"
 
 

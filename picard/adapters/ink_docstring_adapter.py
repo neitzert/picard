@@ -13,6 +13,7 @@ _TOKEN_ENV = "INK_DOCSTRING_TOKEN"
 _API_DOCS_URL  = "https://use.ink/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e843d9ac57f57fde"
 _AUTH_TYPE     = "bearer"
 
 

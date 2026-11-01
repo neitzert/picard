@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "instapaper-highlight"
 _API_DOCS_URL  = "https://www.instapaper.com/api/1"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c89981c64457d228"
 _AUTH_TYPE     = "none"
 
 

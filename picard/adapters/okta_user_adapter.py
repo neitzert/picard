@@ -17,6 +17,7 @@ _NAME = "okta-user"
 _API_DOCS_URL  = "https://developer.okta.com/docs/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7426d62a1d91c484"
 _AUTH_TYPE     = "bearer"
 
 

@@ -20,6 +20,7 @@ _DEFAULT_BASE = "https://cloud.langfuse.com"
 _API_DOCS_URL  = "https://api.reference.langfuse.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bb7553eb1c93891e"
 _AUTH_TYPE     = "basic"
 
 

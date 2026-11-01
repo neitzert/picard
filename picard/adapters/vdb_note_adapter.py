@@ -13,6 +13,7 @@ _TOKEN_ENV = "VDB_TOKEN"
 _API_DOCS_URL  = "https://www.openvdb.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f9eeb3efd52cc96f"
 _AUTH_TYPE     = "bearer"
 
 

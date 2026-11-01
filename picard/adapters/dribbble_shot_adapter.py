@@ -9,6 +9,7 @@ _API_BASE      = "https://api.dribbble.com/v2"
 _API_DOCS_URL  = "https://developer.dribbble.com/v2/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ef55eccf633c6160"
 _AUTH_TYPE     = "bearer"
 
 

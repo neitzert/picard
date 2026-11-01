@@ -13,6 +13,7 @@ _TOKEN_ENV = "METAFLOW_TOKEN"
 _API_DOCS_URL  = "https://docs.metaflow.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7551d33c0e60b34f"
 _AUTH_TYPE     = "bearer"
 
 

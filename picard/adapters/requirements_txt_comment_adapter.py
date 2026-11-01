@@ -14,6 +14,7 @@ _TOKEN_ENV = "REQUIREMENTS_TXT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://pip.pypa.io/en/stable/reference/requirements-file-format/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b98855dd3454e1af"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.requirements.com/v1"
 

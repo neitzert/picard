@@ -13,6 +13,7 @@ _TOKEN_ENV = "INFOR_CLOUDSUITE_TOKEN"
 _API_DOCS_URL  = "https://docs.infor.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8aa25c791ccedcfe"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "LAMBDA_EDGE_TOKEN"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/lambda/latest/dg/API_Reference.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1e47b671e87b29b0"
 _AUTH_TYPE     = "hmac"
 
 

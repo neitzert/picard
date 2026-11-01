@@ -13,6 +13,7 @@ _TOKEN_ENV = "CLIMATE_FIELDVIEW_TOKEN"
 _API_DOCS_URL  = "https://developer.climate.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bdc01166be302fd0"
 _AUTH_TYPE     = "bearer"
 
 

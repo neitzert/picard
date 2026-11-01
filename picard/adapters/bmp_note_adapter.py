@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BMP_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-storage"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:becec400c8d870dc"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NUXTJS_TOKEN"
 _API_DOCS_URL  = "https://nuxt.com/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a3abb122efa6ae3"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "FEATHER_TOKEN"
 _API_DOCS_URL  = "https://arrow.apache.org/docs/python/feather.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6078e21eb41fff59"
 _AUTH_TYPE     = "bearer"
 
 

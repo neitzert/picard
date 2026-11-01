@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NARVAR_TOKEN"
 _API_DOCS_URL  = "https://developer.narvar.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:90936b4b89efac79"
 _AUTH_TYPE     = "bearer"
 
 

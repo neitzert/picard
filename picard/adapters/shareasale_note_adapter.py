@@ -13,6 +13,7 @@ _TOKEN_ENV = "SHAREASALE_TOKEN"
 _API_DOCS_URL  = "https://www.shareasale.com/tech-center/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e225002f2158ba36"
 _AUTH_TYPE     = "bearer"
 
 

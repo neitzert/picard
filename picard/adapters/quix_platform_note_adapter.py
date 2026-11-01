@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QUIX_PLATFORM_TOKEN"
 _API_DOCS_URL  = "https://quix.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1e4b3cf203c36b6b"
 _AUTH_TYPE     = "bearer"
 
 

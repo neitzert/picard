@@ -19,6 +19,7 @@ _NAME = "avro-schema-registry"
 _API_DOCS_URL  = "https://avro.apache.org/docs/current/specification/"
 _API_VERSION   = "1.11"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8b8b8644ced8fc0e"
 _AUTH_TYPE     = "none"
 
 

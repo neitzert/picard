@@ -13,6 +13,7 @@ _TOKEN_ENV     = "QWEN_TOKEN"
 _API_DOCS_URL  = "https://help.aliyun.com/zh/model-studio/developer-reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:54066b60075291b4"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "COLLEGE_GREENLIGHT_TOKEN"
 _API_DOCS_URL  = "https://www.collegegreenlight.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ef74e9520d7be7bf"
 _AUTH_TYPE     = "bearer"
 
 

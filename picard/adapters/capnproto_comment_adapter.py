@@ -14,6 +14,7 @@ _NAME = "capnproto-comment"
 _API_DOCS_URL  = "https://capnproto.org/encoding.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:54a93e0c0da25edb"
 _AUTH_TYPE     = "none"
 _DIR_ENV = "CAPNPROTO_COMMENT_DIR"
 

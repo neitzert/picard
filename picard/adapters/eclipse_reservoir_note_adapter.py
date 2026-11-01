@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ECLIPSE_RESERVOIR_TOKEN"
 _API_DOCS_URL  = "https://api.eclipse.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3244faebbdd6daf4"
 _AUTH_TYPE     = "bearer"
 
 

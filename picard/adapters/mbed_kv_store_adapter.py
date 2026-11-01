@@ -10,6 +10,7 @@ _ADAPTER_NAME = "mbed-kv-store"
 _API_DOCS_URL  = "https://os.mbed.com/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d64478deac5600cd"
 _AUTH_TYPE     = "none"
 
 

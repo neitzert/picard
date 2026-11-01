@@ -14,6 +14,7 @@ _TOKEN_ENV     = "EBPF_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.kernel.org/bpf/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:00b89d632cd3a10a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ebpf.com/v1"
 

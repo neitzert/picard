@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAML_TOKEN"
 _API_DOCS_URL  = "https://github.com/raml-org/raml-spec"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9a1604c6fadce3ec"
 _AUTH_TYPE     = "bearer"
 
 

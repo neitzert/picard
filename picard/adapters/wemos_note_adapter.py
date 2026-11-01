@@ -13,6 +13,7 @@ _TOKEN_ENV = "WEMOS_TOKEN"
 _API_DOCS_URL  = "https://www.wemos.cc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3ecd80e8e80fbc4b"
 _AUTH_TYPE     = "bearer"
 
 

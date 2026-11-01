@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TELNYX_TOKEN"
 _API_DOCS_URL  = "https://developers.telnyx.com/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:acfdddf48653fb9c"
 _AUTH_TYPE     = "bearer"
 
 

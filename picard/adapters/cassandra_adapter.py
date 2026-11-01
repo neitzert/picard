@@ -20,6 +20,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://cassandra.apache.org/doc/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4fe1b4c8fe58d54"
 _AUTH_TYPE     = "basic"
 
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "NERC_ODV_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://vocab.nerc.ac.uk/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cd6a0c9eb5bfa7e3"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.nerc.com/v1"
 

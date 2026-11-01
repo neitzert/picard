@@ -22,6 +22,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/at.html"
 _API_VERSION   = "POSIX.1-2017"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1e0589610e293f88"
 _AUTH_TYPE     = "none"
 
 class AtJobsAdapter(Adapter):

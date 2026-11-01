@@ -48,6 +48,7 @@ _ADAPTER_NAME  = "thermal"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/driver-api/thermal/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:aac41edc68206b84"
 _AUTH_TYPE     = "none"
 
 

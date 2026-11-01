@@ -22,6 +22,7 @@ _NAME = "unity-playerprefs"
 _API_DOCS_URL  = "https://services.docs.unity.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:38686102e24227da"
 _AUTH_TYPE     = "bearer"
 
 

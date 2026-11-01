@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CITETHISFORME_TOKEN"
 _API_DOCS_URL  = "https://www.citethisforme.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3a1f0606f8f3425b"
 _AUTH_TYPE     = "bearer"
 
 

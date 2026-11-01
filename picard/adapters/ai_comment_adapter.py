@@ -14,6 +14,7 @@ _TOKEN_ENV = "AI_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://api.ai.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fa6d78ffac937984"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ai.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV     = "RDOC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://ruby.github.io/rdoc/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4ce78a8a02587f3e"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.rdoc.com/v1"
 

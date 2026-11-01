@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CENTERBASE_TOKEN"
 _API_DOCS_URL  = "https://developer.centerbase.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7f2c1949e70e5f53"
 _AUTH_TYPE     = "bearer"
 
 

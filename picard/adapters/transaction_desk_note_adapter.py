@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRANSACTION_DESK_TOKEN"
 _API_DOCS_URL  = "https://developer.transactiondesk.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5a3d716ea7304686"
 _AUTH_TYPE     = "bearer"
 
 

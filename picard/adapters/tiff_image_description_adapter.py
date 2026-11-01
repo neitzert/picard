@@ -13,6 +13,7 @@ _TOKEN_ENV = "TIFF_IMAGE_TOKEN"
 _API_DOCS_URL  = "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fc4f4d122fcc88fb"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WHEN_I_WORK_TOKEN"
 _API_DOCS_URL  = "https://apidocs.wheniwork.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cd23991b4e02a17e"
 _AUTH_TYPE     = "bearer"
 
 

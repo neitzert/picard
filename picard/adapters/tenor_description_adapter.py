@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "tenor-description"
 _API_DOCS_URL  = "https://developers.google.com/tenor/guides/quickstart"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b24a1b098a859cf5"
 _AUTH_TYPE     = "api-key"
 
 

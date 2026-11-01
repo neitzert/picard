@@ -14,6 +14,7 @@ _TOKEN_ENV = "SAS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developer.sas.com/apis/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:01708c5b57726fcc"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sas.com/v1"
 

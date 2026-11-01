@@ -14,6 +14,7 @@ _TOKEN_ENV = "SQLITE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.sqlite.org/docs.html"
 _API_VERSION   = "3.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2605016e5f4b4dcf"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.sqlite.com/v1"
 

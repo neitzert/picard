@@ -14,6 +14,7 @@ _TOKEN_ENV = "M4A_COMMENT_ATOM_API_TOKEN"
 _API_DOCS_URL  = "https://wiki.multimedia.cx/index.php/MPEG-4_Audio"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:41f3d9b684199615"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.m4a.com/v1"
 

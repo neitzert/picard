@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ELBIT_SYSTEMS_TOKEN"
 _API_DOCS_URL  = "https://www.elbitsystems.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e948525634a753e1"
 _AUTH_TYPE     = "bearer"
 
 

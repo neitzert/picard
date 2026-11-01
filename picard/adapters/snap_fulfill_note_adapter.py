@@ -13,6 +13,7 @@ _TOKEN_ENV = "SNAP_FULFILL_TOKEN"
 _API_DOCS_URL  = "https://snapcraft.io/docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:808ff117ed1b4a29"
 _AUTH_TYPE     = "bearer"
 
 

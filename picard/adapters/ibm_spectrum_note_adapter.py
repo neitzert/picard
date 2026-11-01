@@ -13,6 +13,7 @@ _TOKEN_ENV = "IBM_SPECTRUM_TOKEN"
 _API_DOCS_URL  = "https://cloud.ibm.com/apidocs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7124d7203e801d99"
 _AUTH_TYPE     = "api-key"
 
 

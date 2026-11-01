@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DCF77_TOKEN"
 _API_DOCS_URL  = "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5023ea1675a969fc"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "SONIC_TOKEN"
 _API_DOCS_URL  = "https://docs.progress.com/category/sonic"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ce4f6c5afbb27454"
 _AUTH_TYPE     = "bearer"
 
 

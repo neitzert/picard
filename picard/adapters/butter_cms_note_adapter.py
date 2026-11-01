@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BUTTER_CMS_TOKEN"
 _API_DOCS_URL  = "https://buttercms.com/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9025dd0c34e9bf7b"
 _AUTH_TYPE     = "bearer"
 
 

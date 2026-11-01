@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BRENDA_TOKEN"
 _API_DOCS_URL  = "https://www.brenda-enzymes.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:443ebe496f1969b6"
 _AUTH_TYPE     = "bearer"
 
 

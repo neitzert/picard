@@ -14,6 +14,7 @@ _TOKEN_ENV = "MOV_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/quicktime-file-format"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fe7a4d3f17f8134d"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mov.com/v1"
 

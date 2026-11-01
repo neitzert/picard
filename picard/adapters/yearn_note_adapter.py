@@ -13,6 +13,7 @@ _TOKEN_ENV     = "YEARN_TOKEN"
 _API_DOCS_URL  = "https://docs.yearn.fi/developers/v3/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ffd335389df230fb"
 _AUTH_TYPE     = "bearer"
 
 

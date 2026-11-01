@@ -13,6 +13,7 @@ _TOKEN_ENV = "CINEMA4D_TOKEN"
 _API_DOCS_URL  = "https://developers.maxon.net/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9d1190fcc6595868"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "DATADOG_TAG_TOKEN"
 _API_DOCS_URL  = "https://docs.datadoghq.com/api/latest/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4021b00df5e14f53"
 _AUTH_TYPE     = "api-key"
 
 

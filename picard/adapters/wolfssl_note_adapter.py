@@ -13,6 +13,7 @@ _TOKEN_ENV     = "WOLFSSL_TOKEN"
 _API_DOCS_URL  = "https://www.wolfssl.com/documentation/manuals/wolfssl/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2d7b3fbc8a02a7dd"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SKYCOORD_TOKEN"
 _API_DOCS_URL  = "https://docs.astropy.org/en/stable/api/astropy.coordinates.SkyCoord.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4389b2904c8fe689"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NETSKOPE_TOKEN"
 _API_DOCS_URL  = "https://docs.netskope.com/en/netskope-help/data-security/netskope-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c90b96925d710a02"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MICROSTATION_TOKEN"
 _API_DOCS_URL  = "https://docs.bentley.com/LiveContent/web/MicroStation%20Help-v23/en/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cd23991b4e02a17e"
 _AUTH_TYPE     = "bearer"
 
 

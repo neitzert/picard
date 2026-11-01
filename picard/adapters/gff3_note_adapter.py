@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GFF3_TOKEN"
 _API_DOCS_URL  = "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40d7652f197d03b5"
 _AUTH_TYPE     = "bearer"
 
 

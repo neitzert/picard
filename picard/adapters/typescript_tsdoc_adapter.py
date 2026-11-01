@@ -13,6 +13,7 @@ _TOKEN_ENV = "TYPESCRIPT_TSDOC_TOKEN"
 _API_DOCS_URL  = "https://www.typescriptlang.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b8b3c4c938cf5e8c"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NAVISWORKS_TOKEN"
 _API_DOCS_URL  = "https://aps.autodesk.com/en/docs/navisworks/v1/developers_guide/overview/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:743ca96555fb4ffc"
 _AUTH_TYPE     = "bearer"
 
 

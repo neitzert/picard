@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XCP_TOKEN"
 _API_DOCS_URL  = "https://xcp-ng.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f8df936b51c6dbb"
 _AUTH_TYPE     = "bearer"
 
 

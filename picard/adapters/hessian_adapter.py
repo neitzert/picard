@@ -21,6 +21,7 @@ _NAME = "hessian"
 _API_DOCS_URL  = "http://hessian.caucho.com/doc/hessian-serialization.html"
 _API_VERSION   = "2.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4fe87466a3e4cdc4"
 _AUTH_TYPE     = "none"
 
 # Hessian 2.0 type codes

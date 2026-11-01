@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "redmine-note"
 _API_DOCS_URL  = "https://www.redmine.org/projects/redmine/wiki/Rest_api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c236361b19f0b09f"
 _AUTH_TYPE     = "none"
 
 

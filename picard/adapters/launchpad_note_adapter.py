@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LAUNCHPAD_TOKEN"
 _API_DOCS_URL  = "https://api.launchpad.net/1.0/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ff5e57836614a342"
 _AUTH_TYPE     = "bearer"
 
 

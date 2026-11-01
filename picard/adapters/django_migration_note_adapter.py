@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DJANGO_MIGRATION_TOKEN"
 _API_DOCS_URL  = "https://docs.djangoproject.com/en/stable/ref/migration-operations/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:62d28d4aff8f7347"
 _AUTH_TYPE     = "bearer"
 
 

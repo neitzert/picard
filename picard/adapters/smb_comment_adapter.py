@@ -17,6 +17,7 @@ _ADAPTER_NAME  = "smb-comment"
 _API_DOCS_URL  = "https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1c15580566bd83fe"
 _AUTH_TYPE     = "basic"
 
 

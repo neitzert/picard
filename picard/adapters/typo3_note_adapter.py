@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TYPO3_TOKEN"
 _API_DOCS_URL  = "https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b77e965153b4485c"
 _AUTH_TYPE     = "bearer"
 
 

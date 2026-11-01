@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAILWAY_TOKEN"
 _API_DOCS_URL  = "https://docs.railway.com/reference/public-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3d51e8fb9cf568b5"
 _AUTH_TYPE     = "bearer"
 
 

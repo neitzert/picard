@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAY_SERVE_TOKEN"
 _API_DOCS_URL  = "https://docs.ray.io/en/latest/serve/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:213b36889a4ba16d"
 _AUTH_TYPE     = "bearer"
 
 

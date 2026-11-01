@@ -13,6 +13,7 @@ _TOKEN_ENV = "SERVICE_CHANNEL_TOKEN"
 _API_DOCS_URL  = "https://developer.servicechannel.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3bf3bf9fc1850a83"
 _AUTH_TYPE     = "bearer"
 
 

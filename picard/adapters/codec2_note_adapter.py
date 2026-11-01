@@ -13,6 +13,7 @@ _TOKEN_ENV = "CODEC2_TOKEN"
 _API_DOCS_URL  = "https://github.com/drowe67/codec2"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:aaaca78d03c9cbd9"
 _AUTH_TYPE     = "bearer"
 
 

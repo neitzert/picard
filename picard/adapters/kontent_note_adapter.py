@@ -13,6 +13,7 @@ _TOKEN_ENV = "KONTENT_TOKEN"
 _API_DOCS_URL  = "https://kontent.ai/learn/reference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0d83b98bebfb5add"
 _AUTH_TYPE     = "bearer"
 
 

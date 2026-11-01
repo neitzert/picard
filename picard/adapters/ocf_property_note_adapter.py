@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OCF_PROPERTY_TOKEN"
 _API_DOCS_URL  = "https://openconnectivity.org/developer/specifications/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d344ec5fc85033f0"
 _AUTH_TYPE     = "bearer"
 
 

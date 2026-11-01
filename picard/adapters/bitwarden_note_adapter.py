@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BITWARDEN_TOKEN"
 _API_DOCS_URL  = "https://bitwarden.com/help/public-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ca8abf11f7c88fad"
 _AUTH_TYPE     = "bearer"
 
 

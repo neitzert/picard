@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENSC_TOKEN"
 _API_DOCS_URL  = "https://github.com/OpenSC/OpenSC/wiki"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5454c09e82d9595e"
 _AUTH_TYPE     = "bearer"
 
 

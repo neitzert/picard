@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PG_DUMP_TOKEN"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/app-pgdump.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:841f393c09831a6b"
 _AUTH_TYPE     = "bearer"
 
 

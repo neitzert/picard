@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MOMONDO_TOKEN"
 _API_DOCS_URL  = "https://developers.kayak.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:db80f04271594c3e"
 _AUTH_TYPE     = "bearer"
 
 

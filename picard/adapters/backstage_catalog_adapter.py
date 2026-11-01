@@ -17,6 +17,7 @@ _NAME          = "backstage-catalog"
 _API_DOCS_URL  = "https://backstage.io/docs/features/software-catalog/software-catalog-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5e85f3e5b6cfcd63"
 _AUTH_TYPE     = "bearer"
 
 

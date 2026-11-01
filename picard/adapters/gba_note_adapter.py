@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GBA_TOKEN"
 _API_DOCS_URL  = "https://mgba-emu.github.io/gbatek/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ba8120351372320d"
 _AUTH_TYPE     = "bearer"
 
 

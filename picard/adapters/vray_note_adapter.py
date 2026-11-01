@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VRAY_TOKEN"
 _API_DOCS_URL  = "https://docs.chaos.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cc4a4a485d4a847d"
 _AUTH_TYPE     = "bearer"
 
 

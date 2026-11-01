@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CONDENS_TOKEN"
 _API_DOCS_URL  = "https://condens.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ab2e4f75e65ac3da"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VARSITY_TUTORS_TOKEN"
 _API_DOCS_URL  = "https://www.varsitytutors.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2b3ae7b09b5d047f"
 _AUTH_TYPE     = "bearer"
 
 

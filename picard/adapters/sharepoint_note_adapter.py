@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHAREPOINT_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/sharepoint/dev/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0d376f6b3f084c41"
 _AUTH_TYPE     = "bearer"
 
 

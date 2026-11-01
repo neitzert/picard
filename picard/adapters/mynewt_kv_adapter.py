@@ -10,6 +10,7 @@ _ADAPTER_NAME = "mynewt-kv"
 _API_DOCS_URL  = "https://mynewt.apache.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e141751084115fb0"
 _AUTH_TYPE     = "none"
 
 

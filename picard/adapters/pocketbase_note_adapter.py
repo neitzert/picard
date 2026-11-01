@@ -13,6 +13,7 @@ _TOKEN_ENV     = "POCKETBASE_TOKEN"
 _API_DOCS_URL  = "https://pocketbase.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3088a5f8335f2e57"
 _AUTH_TYPE     = "bearer"
 
 

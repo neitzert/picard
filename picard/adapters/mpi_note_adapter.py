@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MPI_TOKEN"
 _API_DOCS_URL  = "https://www.mpi-forum.org/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:253b4f2478d45354"
 _AUTH_TYPE     = "bearer"
 
 

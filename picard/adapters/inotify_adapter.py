@@ -27,6 +27,7 @@ _NAME = "inotify"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/inotify.7.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ed3451bb73a8caf6"
 _AUTH_TYPE     = "none"
 _IN_ACCESS = 0x00000001
 _IN_MODIFY  = 0x00000002

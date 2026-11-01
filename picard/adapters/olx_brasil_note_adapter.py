@@ -13,6 +13,7 @@ _TOKEN_ENV = "OLX_BRASIL_TOKEN"
 _API_DOCS_URL  = "https://developer.olx.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:820b14432186e756"
 _AUTH_TYPE     = "bearer"
 
 

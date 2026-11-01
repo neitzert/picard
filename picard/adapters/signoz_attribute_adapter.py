@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SIGNOZ_ATTRIBUTE_TOKEN"
 _API_DOCS_URL  = "https://signoz.io/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fbda691550c7cf5c"
 _AUTH_TYPE     = "bearer"
 
 

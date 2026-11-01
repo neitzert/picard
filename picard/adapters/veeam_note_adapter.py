@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VEEAM_TOKEN"
 _API_DOCS_URL  = "https://helpcenter.veeam.com/docs/backup/vbr_rest/overview.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:27f131f56e76602f"
 _AUTH_TYPE     = "bearer"
 
 

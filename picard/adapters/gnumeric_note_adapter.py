@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GNUMERIC_TOKEN"
 _API_DOCS_URL  = "https://www.gnumeric.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1ed0de9d2e7c1a11"
 _AUTH_TYPE     = "bearer"
 
 

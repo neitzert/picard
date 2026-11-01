@@ -13,6 +13,7 @@ _TOKEN_ENV = "MENTION2_TOKEN"
 _API_DOCS_URL  = "https://dev.mention.com/current/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5df487fe8dd16e98"
 _AUTH_TYPE     = "bearer"
 
 

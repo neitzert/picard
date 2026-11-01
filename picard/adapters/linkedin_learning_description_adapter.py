@@ -13,6 +13,7 @@ _TOKEN_ENV = "LINKEDIN_LEARNING_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/linkedin/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7d70dad542af83f5"
 _AUTH_TYPE     = "bearer"
 
 

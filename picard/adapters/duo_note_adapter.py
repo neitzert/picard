@@ -13,6 +13,7 @@ _TOKEN_ENV = "DUO_TOKEN"
 _API_DOCS_URL  = "https://duo.com/docs/adminapi"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:46c2cab8e2d39c89"
 _AUTH_TYPE     = "bearer"
 
 

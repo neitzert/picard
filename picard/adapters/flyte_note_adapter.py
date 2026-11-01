@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FLYTE_TOKEN"
 _API_DOCS_URL  = "https://docs.flyte.org/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2dfb2d38fcfeea0e"
 _AUTH_TYPE     = "bearer"
 
 

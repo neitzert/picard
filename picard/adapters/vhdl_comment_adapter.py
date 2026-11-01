@@ -14,6 +14,7 @@ _TOKEN_ENV     = "VHDL_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.vhdl.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a9f6b409c5b9ad18"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.vhdl.com/v1"
 

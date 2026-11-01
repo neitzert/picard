@@ -22,6 +22,7 @@ _NAME          = "smile-format"
 _API_DOCS_URL  = "https://github.com/FasterXML/smile-format-specification"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a4772031062fda5"
 _AUTH_TYPE     = "none"
 
 # Smile magic header: 3 bytes + features byte

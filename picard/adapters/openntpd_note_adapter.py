@@ -13,6 +13,7 @@ _TOKEN_ENV = "OPENNTPD_TOKEN"
 _API_DOCS_URL  = "https://www.openntpd.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bd48f4ac0fc78574"
 _AUTH_TYPE     = "bearer"
 
 

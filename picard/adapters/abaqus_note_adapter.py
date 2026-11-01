@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ABAQUS_TOKEN"
 _API_DOCS_URL  = "https://help.3ds.com/2022/english/dssimulia_established/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dedbc2fe56e61614"
 _AUTH_TYPE     = "bearer"
 
 

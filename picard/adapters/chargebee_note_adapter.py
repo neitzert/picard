@@ -12,6 +12,7 @@ _NAME          = "chargebee-note"
 _API_DOCS_URL  = "https://apidocs.chargebee.com/docs/api"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1b2c9e71ddd0accc"
 _AUTH_TYPE     = "basic"
 
 

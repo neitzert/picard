@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PYROSCOPE_TOKEN"
 _API_DOCS_URL  = "https://grafana.com/docs/pyroscope/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:58ae464bbcf09231"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENLANE_TOKEN"
 _API_DOCS_URL  = "https://developer.openlane.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:903506fe3a913679"
 _AUTH_TYPE     = "bearer"
 
 

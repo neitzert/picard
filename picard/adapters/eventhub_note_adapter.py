@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EVENTHUB_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/rest/api/eventhub/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:47df0dc0a39c3b99"
 _AUTH_TYPE     = "bearer"
 
 

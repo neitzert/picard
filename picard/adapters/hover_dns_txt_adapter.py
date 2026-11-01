@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "hover-dns-txt"
 _API_DOCS_URL  = "https://help.hover.com/hc/en-us/articles/217282477"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2ddf752d5ae73c70"
 _AUTH_TYPE     = "none"
 
 

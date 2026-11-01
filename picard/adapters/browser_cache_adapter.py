@@ -62,6 +62,7 @@ _HTML_STUB = "<html><head></head><body>PICARD</body></html>"
 _API_DOCS_URL  = "https://w3c.github.io/ServiceWorker/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:48b05440d1e2f914"
 _AUTH_TYPE     = "none"
 
 

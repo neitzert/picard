@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RAISER_EDGE_TOKEN"
 _API_DOCS_URL  = "https://developer.blackbaud.com/skyapi/apis/constituent/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4dad73bd31f85569"
 _AUTH_TYPE     = "bearer"
 
 

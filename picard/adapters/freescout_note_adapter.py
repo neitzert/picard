@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FREESCOUT_TOKEN"
 _API_DOCS_URL  = "https://github.com/freescout-helpdesk/freescout/wiki/REST-API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f5589aef5d462468"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NASTRAN_TOKEN"
 _API_DOCS_URL  = "https://help.hexagonmi.com/bundle/MSC_Nastran_2022.4/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1485639f1674719e"
 _AUTH_TYPE     = "bearer"
 
 

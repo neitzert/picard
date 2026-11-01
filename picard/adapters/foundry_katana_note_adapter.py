@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FOUNDRY_KATANA_TOKEN"
 _API_DOCS_URL  = "https://learn.foundry.com/katana/dev-guide/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5f534a222e37f0a6"
 _AUTH_TYPE     = "bearer"
 
 

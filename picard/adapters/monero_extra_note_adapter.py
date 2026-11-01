@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MONERO_EXTRA_TOKEN"
 _API_DOCS_URL  = "https://www.getmonero.org/resources/developer-guides/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d66041f9d2f286eb"
 _AUTH_TYPE     = "bearer"
 
 

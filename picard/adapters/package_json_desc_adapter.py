@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PACKAGE_JSON_DESC_TOKEN"
 _API_DOCS_URL  = "https://docs.npmjs.com/cli/v10/configuring-npm/package-json"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d681c3277880e508"
 _AUTH_TYPE     = "bearer"
 
 

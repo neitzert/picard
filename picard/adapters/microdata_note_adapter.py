@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MICRODATA_TOKEN"
 _API_DOCS_URL  = "https://html.spec.whatwg.org/multipage/microdata.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1b1440250d2e73fd"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CLOUDMQTT_TOKEN"
 _API_DOCS_URL  = "https://www.cloudmqtt.com/docs.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b4b7c4bb5dc2d05f"
 _AUTH_TYPE     = "bearer"
 
 

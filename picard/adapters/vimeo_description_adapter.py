@@ -9,6 +9,7 @@ _API_BASE = "https://api.vimeo.com"
 _API_DOCS_URL  = "https://developer.vimeo.com/api/reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a7a93fd1930a610f"
 _AUTH_TYPE     = "none"
 
 

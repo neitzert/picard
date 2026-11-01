@@ -13,6 +13,7 @@ _TOKEN_ENV = "CONSTANTCONTACT_TOKEN"
 _API_DOCS_URL  = "https://v3.developer.constantcontact.com/api_guide/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:443520b5ddb98c06"
 _AUTH_TYPE     = "bearer"
 
 

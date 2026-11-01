@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHEMAXON_TOKEN"
 _API_DOCS_URL  = "https://docs.chemaxon.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:65e2818eda2a2a92"
 _AUTH_TYPE     = "bearer"
 
 

@@ -23,6 +23,7 @@ _HAS_MKFIFO = hasattr(os, "mkfifo")
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/functions/mkfifo.html"
 _API_VERSION   = "POSIX.1-2017"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:134c47dd5d204caa"
 _AUTH_TYPE     = "none"
 
 

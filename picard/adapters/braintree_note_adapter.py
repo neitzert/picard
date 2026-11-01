@@ -13,6 +13,7 @@ _TOKEN_ENV = "BRAINTREE_TOKEN"
 _API_DOCS_URL  = "https://developer.paypal.com/braintree/docs/reference/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:10f29427b52ce25a"
 _AUTH_TYPE     = "bearer"
 
 

@@ -18,6 +18,7 @@ _COLL          = "idx"
 _API_DOCS_URL  = "https://www.mongodb.com/docs/manual/indexes/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dc67b2ce54781cdb"
 _AUTH_TYPE     = "basic"
 
 

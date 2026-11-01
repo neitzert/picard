@@ -13,6 +13,7 @@ _TOKEN_ENV = "MANHATTAN_WMS_TOKEN"
 _API_DOCS_URL  = "https://developer.manh.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e7e2ca1306e09bd2"
 _AUTH_TYPE     = "bearer"
 
 

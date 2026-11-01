@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DRCHRONO_TOKEN"
 _API_DOCS_URL  = "https://app.drchrono.com/api-docs-old/v4"
 _API_VERSION   = "v4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:da6ca2e2e1341d3d"
 _AUTH_TYPE     = "bearer"
 
 

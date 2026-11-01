@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CARGO_TOKEN"
 _API_DOCS_URL  = "https://support.cargo.site/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2c4d4274ea4e8c3d"
 _AUTH_TYPE     = "bearer"
 
 

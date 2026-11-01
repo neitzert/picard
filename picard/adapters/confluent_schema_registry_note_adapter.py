@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CONFLUENT_SCHEMA_REGISTRY_TOKEN"
 _API_DOCS_URL  = "https://docs.confluent.io/platform/current/schema-registry/develop/api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8383b696c19961ad"
 _AUTH_TYPE     = "bearer"
 
 

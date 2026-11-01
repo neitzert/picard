@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DYN4_TOKEN"
 _API_DOCS_URL  = "https://dyn4.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:963de7ddce4166ca"
 _AUTH_TYPE     = "bearer"
 
 

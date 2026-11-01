@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FUNNEL_LEASING_TOKEN"
 _API_DOCS_URL  = "https://developer.funnelleasing.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a490e5667cd7dbd"
 _AUTH_TYPE     = "bearer"
 
 

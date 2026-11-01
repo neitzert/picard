@@ -14,6 +14,7 @@ _NAME          = "oscal-remark"
 _API_DOCS_URL  = "https://pages.nist.gov/OSCAL/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:da323a378638b0b7"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "QUANTUM_ESPRESSO_TOKEN"
 _API_DOCS_URL  = "https://www.quantum-espresso.org/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:84788972df51fea0"
 _AUTH_TYPE     = "bearer"
 
 

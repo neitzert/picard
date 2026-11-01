@@ -13,6 +13,7 @@ _TOKEN_ENV = "DEVO_TOKEN"
 _API_DOCS_URL  = "https://docs.devo.com/space/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8a94678dc0210d7e"
 _AUTH_TYPE     = "bearer"
 
 

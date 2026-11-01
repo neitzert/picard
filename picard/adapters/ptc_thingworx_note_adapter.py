@@ -13,6 +13,7 @@ _TOKEN_ENV = "PTC_THINGWORX_TOKEN"
 _API_DOCS_URL  = "https://developer.thingworx.com/en/resources/api-reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d75585af992e45c4"
 _AUTH_TYPE     = "bearer"
 
 

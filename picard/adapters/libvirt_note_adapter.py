@@ -13,6 +13,7 @@ _TOKEN_ENV = "LIBVIRT_TOKEN"
 _API_DOCS_URL  = "https://libvirt.org/html/libvirt-libvirt-host.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8a4a21d5f073896c"
 _AUTH_TYPE     = "bearer"
 
 

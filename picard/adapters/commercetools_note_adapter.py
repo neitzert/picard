@@ -13,6 +13,7 @@ _TOKEN_ENV = "COMMERCETOOLS_TOKEN"
 _API_DOCS_URL  = "https://docs.commercetools.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0246a715c74a8064"
 _AUTH_TYPE     = "bearer"
 
 

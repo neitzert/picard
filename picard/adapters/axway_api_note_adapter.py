@@ -13,6 +13,7 @@ _TOKEN_ENV = "AXWAY_API_TOKEN"
 _API_DOCS_URL  = "https://docs.axway.com/bundle/axway-open-docs/page/docs/api_management/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2235baa5d76525e9"
 _AUTH_TYPE     = "bearer"
 
 

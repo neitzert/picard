@@ -13,6 +13,7 @@ _TOKEN_ENV = "COGNITO_TOKEN"
 _API_DOCS_URL  = "https://www.cognitoforms.com/support/api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7d324e80c9df96fd"
 _AUTH_TYPE     = "bearer"
 
 

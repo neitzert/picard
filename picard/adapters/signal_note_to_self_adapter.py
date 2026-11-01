@@ -12,6 +12,7 @@ _NAME = "signal-note-to-self"
 _API_DOCS_URL  = "https://bbernhard.github.io/signal-cli-rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:138c425a920398ab"
 _AUTH_TYPE     = "none"
 
 

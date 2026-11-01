@@ -14,6 +14,7 @@ _TOKEN_ENV = "GIF_COMMENT_EXT_API_TOKEN"
 _API_DOCS_URL  = "https://www.w3.org/Graphics/GIF/spec-gif89a.txt"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c755d7a3b4ec3fda"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.gif.com/v1"
 

@@ -13,6 +13,7 @@ _API_BASE = "http://localhost:41184"
 _API_DOCS_URL  = "https://joplinapp.org/help/api/references/rest_api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9b3aa25fd0030774"
 _AUTH_TYPE     = "none"
 
 

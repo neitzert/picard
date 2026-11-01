@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RPM_CHANGELOG_TOKEN"
 _API_DOCS_URL  = "https://rpm-software-management.github.io/rpm/manual/spec.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:476bbd97d1ebcce7"
 _AUTH_TYPE     = "bearer"
 
 

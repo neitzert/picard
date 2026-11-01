@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SOCIALTABLES_TOKEN"
 _API_DOCS_URL  = "https://developer.socialtables.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:db39e5c1b9516243"
 _AUTH_TYPE     = "bearer"
 
 

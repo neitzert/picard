@@ -14,6 +14,7 @@ _TOKEN_ENV = "ZIG_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://ziglang.org/documentation/master/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:759c57bd0963fdb4"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.zig.com/v1"
 

@@ -14,6 +14,7 @@ _TOKEN_ENV = "MIX_EXS_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://hexdocs.pm/mix/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:619a862bb7b64ab8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mix.com/v1"
 

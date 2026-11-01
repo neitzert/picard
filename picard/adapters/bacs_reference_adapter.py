@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BACS_REFERENCE_TOKEN"
 _API_DOCS_URL  = "https://www.bacs.co.uk/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:527900c4f9ecfd5c"
 _AUTH_TYPE     = "bearer"
 
 

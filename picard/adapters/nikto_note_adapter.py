@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NIKTO_TOKEN"
 _API_DOCS_URL  = "https://github.com/sullo/nikto/wiki"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0dd211aaaa3e0161"
 _AUTH_TYPE     = "bearer"
 
 

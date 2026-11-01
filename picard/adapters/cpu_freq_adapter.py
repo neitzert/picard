@@ -28,6 +28,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/"
 _API_VERSION   = "kernel"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:06ec9022224774c9"
 _AUTH_TYPE     = "none"
 
 _CPUFREQ_BASE = Path("/sys/devices/system/cpu/cpu0/cpufreq")

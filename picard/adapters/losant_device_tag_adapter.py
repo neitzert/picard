@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "losant-device-tag"
 _API_DOCS_URL  = "https://docs.losant.com/rest-api/device/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a37f2da8b1c738f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -27,6 +27,7 @@ _RAPL_BASE = "/sys/class/powercap/intel-rapl"
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/power/powercap/powercap.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:42bb9ef585871586"
 _AUTH_TYPE     = "none"
 
 

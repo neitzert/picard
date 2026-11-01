@@ -13,6 +13,7 @@ _NAME          = "fpml-remark"
 _API_DOCS_URL  = "https://www.fpml.org/spec/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8e2d0c5004f13f69"
 _AUTH_TYPE     = "none"
 
 class FpmlRemarkAdapter(Adapter):

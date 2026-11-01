@@ -8,6 +8,7 @@ _ADAPTER_NAME = "kakao-story-note"
 _API_DOCS_URL  = "https://developers.kakao.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b5f37786109c08c0"
 _AUTH_TYPE     = "none"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV = "QUICKBOOKS_PAYROLL_TOKEN"
 _API_DOCS_URL  = "https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/account"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:751fc5f71f36d939"
 _AUTH_TYPE     = "bearer"
 
 

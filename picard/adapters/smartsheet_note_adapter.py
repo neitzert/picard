@@ -13,6 +13,7 @@ _TOKEN_ENV = "SMARTSHEET_TOKEN"
 _API_DOCS_URL  = "https://smartsheet.redoc.ly/"
 _API_VERSION   = "2.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f4f84c93b0340b2d"
 _AUTH_TYPE     = "bearer"
 
 

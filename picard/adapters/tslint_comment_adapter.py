@@ -14,6 +14,7 @@ _TOKEN_ENV = "TSLINT_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://palantir.github.io/tslint/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:22d01a352cd404da"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.tslint.com/v1"
 

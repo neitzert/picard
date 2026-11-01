@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BETTERHELP_B2B_TOKEN"
 _API_DOCS_URL  = "https://www.betterhelp.com/business/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c940393f791f5535"
 _AUTH_TYPE     = "bearer"
 
 

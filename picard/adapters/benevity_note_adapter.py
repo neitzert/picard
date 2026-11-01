@@ -13,6 +13,7 @@ _TOKEN_ENV = "BENEVITY_TOKEN"
 _API_DOCS_URL  = "https://developer.benevity.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3cf2ee2f6d61f1de"
 _AUTH_TYPE     = "bearer"
 
 

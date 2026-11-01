@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RANDOM_ORACLE_TOKEN"
 _API_DOCS_URL  = "https://csrc.nist.gov/projects/interoperable-randomness-beacons"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:312b2e30b0891ef3"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ERC20_MEMO_TOKEN"
 _API_DOCS_URL  = "https://eips.ethereum.org/EIPS/eip-20"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b2629965169ea00d"
 _AUTH_TYPE     = "bearer"
 
 

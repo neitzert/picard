@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GELF_FULL_MESSAGE_TOKEN"
 _API_DOCS_URL  = "https://docs.graylog.org/docs/gelf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:feb02ee8a48f0606"
 _AUTH_TYPE     = "bearer"
 
 

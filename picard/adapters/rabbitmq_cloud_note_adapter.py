@@ -13,6 +13,7 @@ _TOKEN_ENV = "RABBITMQ_CLOUD_TOKEN"
 _API_DOCS_URL  = "https://www.rabbitmq.com/docs/management"
 _API_VERSION   = "3.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a8806afa02a21fb6"
 _AUTH_TYPE     = "basic"
 
 

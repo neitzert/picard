@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROCONNECT_TAX_TOKEN"
 _API_DOCS_URL  = "https://proconnect.intuit.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f7f8a06ec1d62f56"
 _AUTH_TYPE     = "bearer"
 
 

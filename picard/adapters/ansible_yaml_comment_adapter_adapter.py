@@ -14,6 +14,7 @@ _TOKEN_ENV     = "ANSIBLE_YAML_COMMENT_ADAPTER_API_TOKEN"
 _API_DOCS_URL  = "https://docs.ansible.com/ansible/latest/collections/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fae72a6ac48e3e79"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.ansible.com/v1"
 

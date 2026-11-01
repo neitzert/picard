@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "shortcut-story-note"
 _API_DOCS_URL  = "https://developer.shortcut.com/api/rest/v3"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1529a80dfa7556b1"
 _AUTH_TYPE     = "api-key"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "EMTP_TOKEN"
 _API_DOCS_URL  = "https://www.emtp.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:673ac1e7af61f966"
 _AUTH_TYPE     = "bearer"
 
 

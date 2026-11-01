@@ -22,6 +22,7 @@ _MAX_BYTES = 200
 _API_DOCS_URL  = "https://python-snap7.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:de5fa92072380ddc"
 _AUTH_TYPE     = "none"
 
 

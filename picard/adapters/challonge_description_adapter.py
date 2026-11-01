@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHALLONGE_TOKEN"
 _API_DOCS_URL  = "https://api.challonge.com/v1/documents/general"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9e3b8f684959895a"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FDA_TOKEN"
 _API_DOCS_URL  = "https://open.fda.gov/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5e1afd6cfe44384f"
 _AUTH_TYPE     = "bearer"
 
 

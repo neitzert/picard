@@ -22,6 +22,7 @@ _NAME = "wav-smpl"
 _API_DOCS_URL  = "https://tech.ebu.ch/docs/tech/tech3285.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ee09832d7d04b86d"
 _AUTH_TYPE     = "none"
 
 

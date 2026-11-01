@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FRONTIERS_TOKEN"
 _API_DOCS_URL  = "https://www.frontiersin.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d074b4e842a5cbb4"
 _AUTH_TYPE     = "bearer"
 
 

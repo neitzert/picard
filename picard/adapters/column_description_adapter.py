@@ -13,6 +13,7 @@ _TOKEN_ENV     = "COLUMN_TOKEN"
 _API_DOCS_URL  = "https://column.com/docs/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:602dd5867d0a7a48"
 _AUTH_TYPE     = "bearer"
 
 

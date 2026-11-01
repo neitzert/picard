@@ -19,6 +19,7 @@ _DEFAULT_BASE = "http://localhost:11434"
 _API_DOCS_URL  = "https://github.com/ollama/ollama/blob/main/docs/api.md"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f3c4cf51e4ddd2e0"
 _AUTH_TYPE     = "none"
 _DEFAULT_MODEL = "llama3.2:3b"
 

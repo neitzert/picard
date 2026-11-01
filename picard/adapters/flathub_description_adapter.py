@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FLATHUB_TOKEN"
 _API_DOCS_URL  = "https://docs.flathub.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:525f8df87e600140"
 _AUTH_TYPE     = "bearer"
 
 

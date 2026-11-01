@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AMANDA_TOKEN"
 _API_DOCS_URL  = "https://www.amanda.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:5afb7c3f3f11f7ad"
 _AUTH_TYPE     = "bearer"
 
 

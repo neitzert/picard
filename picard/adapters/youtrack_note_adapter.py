@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "youtrack-note"
 _API_DOCS_URL  = "https://www.jetbrains.com/help/youtrack/devportal/youtrack-rest-api.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:70cc06f85194fa8b"
 _AUTH_TYPE     = "none"
 
 

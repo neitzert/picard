@@ -13,6 +13,7 @@ _TOKEN_ENV = "QLIK_CLOUD_TOKEN"
 _API_DOCS_URL  = "https://qlik.dev/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9971ed1eda7de06b"
 _AUTH_TYPE     = "bearer"
 
 

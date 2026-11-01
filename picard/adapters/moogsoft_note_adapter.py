@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MOOGSOFT_TOKEN"
 _API_DOCS_URL  = "https://docs.moogsoft.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ca78749b6c97a794"
 _AUTH_TYPE     = "bearer"
 
 

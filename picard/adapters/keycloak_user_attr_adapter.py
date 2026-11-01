@@ -14,6 +14,7 @@ _NAME = "keycloak-user-attr"
 _API_DOCS_URL  = "https://www.keycloak.org/docs-api/latest/rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2add7c439c2cf684"
 _AUTH_TYPE     = "bearer"
 
 

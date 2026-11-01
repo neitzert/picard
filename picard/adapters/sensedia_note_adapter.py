@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SENSEDIA_TOKEN"
 _API_DOCS_URL  = "https://docs.sensedia.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f065d6e7c8df18a7"
 _AUTH_TYPE     = "bearer"
 
 

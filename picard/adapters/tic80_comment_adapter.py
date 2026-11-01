@@ -14,6 +14,7 @@ _TOKEN_ENV     = "TIC80_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://github.com/nesbox/TIC-80/wiki"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0ecc52027802ed23"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.tic80.com/v1"
 

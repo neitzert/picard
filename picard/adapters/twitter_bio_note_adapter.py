@@ -13,6 +13,7 @@ _TOKEN_ENV = "TWITTER_BIO_TOKEN"
 _API_DOCS_URL  = "https://developer.x.com/en/docs/x-api"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4aa2d1fa4b098d79"
 _AUTH_TYPE     = "bearer"
 
 

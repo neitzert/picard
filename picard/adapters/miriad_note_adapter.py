@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MIRIAD_TOKEN"
 _API_DOCS_URL  = "https://www.atnf.csiro.au/computing/software/miriad/userguide/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dc444a07f02ce081"
 _AUTH_TYPE     = "bearer"
 
 

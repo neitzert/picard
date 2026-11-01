@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KICS_TOKEN"
 _API_DOCS_URL  = "https://docs.kics.io/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a3e05fc43e2d9d68"
 _AUTH_TYPE     = "bearer"
 
 

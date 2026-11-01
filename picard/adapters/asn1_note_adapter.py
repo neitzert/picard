@@ -13,6 +13,7 @@ _TOKEN_ENV = "ASN1_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-X.680/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6c952f9abf978f7a"
 _AUTH_TYPE     = "bearer"
 
 

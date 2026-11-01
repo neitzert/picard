@@ -8,6 +8,7 @@ _ADAPTER_NAME  = "kuaishou-desc"
 _API_DOCS_URL  = "https://open.kuaishou.com/platform/openApi"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:41fc05d2e48d7705"
 _AUTH_TYPE     = "bearer"
 
 

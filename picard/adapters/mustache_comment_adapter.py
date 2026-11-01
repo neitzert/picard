@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MUSTACHE_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://mustache.github.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7c5fe3f3e479284a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.mustache.com/v1"
 

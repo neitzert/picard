@@ -9,6 +9,7 @@ _API_BASE = "https://bandcamp.com"
 _API_DOCS_URL  = "https://bandcamp.com/developer"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cfa79a1961b6a4d2"
 _AUTH_TYPE     = "api-key"
 
 

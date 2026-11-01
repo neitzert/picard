@@ -13,6 +13,7 @@ _TOKEN_ENV = "SECURITI_TOKEN"
 _API_DOCS_URL  = "https://docs.securiti.ai/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c57ec0b45fc0e14"
 _AUTH_TYPE     = "bearer"
 
 

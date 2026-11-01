@@ -12,6 +12,7 @@ _BASE = "https://graph.facebook.com/v18.0"
 _API_DOCS_URL  = "https://developers.facebook.com/docs/whatsapp/"
 _API_VERSION   = "v18.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e4b02676291427c1"
 _AUTH_TYPE     = "none"
 
 

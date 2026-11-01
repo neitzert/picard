@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HENRY_SCHEIN_VET_TOKEN"
 _API_DOCS_URL  = "https://developer.henryschein.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:897b8f815a83bc56"
 _AUTH_TYPE     = "bearer"
 
 

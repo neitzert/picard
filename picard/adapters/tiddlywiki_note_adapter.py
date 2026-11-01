@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TIDDLYWIKI_TOKEN"
 _API_DOCS_URL  = "https://tiddlywiki.com/#WebServer%20API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3c58eaef023767e2"
 _AUTH_TYPE     = "bearer"
 
 

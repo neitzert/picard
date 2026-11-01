@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GALFIT_TOKEN"
 _API_DOCS_URL  = "https://users.obs.carnegiescience.edu/peng/work/galfit/galfit.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cb7b54f06a40b782"
 _AUTH_TYPE     = "bearer"
 
 

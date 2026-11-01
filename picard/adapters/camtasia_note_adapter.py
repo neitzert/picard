@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CAMTASIA_TOKEN"
 _API_DOCS_URL  = "https://www.techsmith.com/camtasia.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7bb5eee72fa0e74f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BIGWIG_TOKEN"
 _API_DOCS_URL  = "https://genome.ucsc.edu/goldenPath/help/bigWig.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9a944df5a0b2607b"
 _AUTH_TYPE     = "bearer"
 
 

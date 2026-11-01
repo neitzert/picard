@@ -16,6 +16,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/graph/api/overview"
 _API_VERSION   = "v1.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3aacbc0fc8769519"
 _AUTH_TYPE     = "bearer"
 
 class TeamsWebhookAdapter(Adapter):

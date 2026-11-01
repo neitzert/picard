@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CLOCKIFY_TOKEN"
 _API_DOCS_URL  = "https://docs.clockify.me/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c6b84850932a4f55"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PRODUCTIVE_IO_TOKEN"
 _API_DOCS_URL  = "https://developer.productive.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:3553fc4e4daeb366"
 _AUTH_TYPE     = "bearer"
 
 

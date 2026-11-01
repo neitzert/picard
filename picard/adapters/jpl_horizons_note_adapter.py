@@ -13,6 +13,7 @@ _TOKEN_ENV = "JPL_HORIZONS_TOKEN"
 _API_DOCS_URL  = "https://ssd-api.jpl.nasa.gov/doc/horizons.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c96dd2259243ab5"
 _AUTH_TYPE     = "bearer"
 
 

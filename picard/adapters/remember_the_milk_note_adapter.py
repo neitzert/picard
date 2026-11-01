@@ -13,6 +13,7 @@ _TOKEN_ENV     = "REMEMBER_THE_MILK_TOKEN"
 _API_DOCS_URL  = "https://www.rememberthemilk.com/services/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:84b43f4934e2643f"
 _AUTH_TYPE     = "bearer"
 
 

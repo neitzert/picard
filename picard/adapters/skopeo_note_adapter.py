@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SKOPEO_TOKEN"
 _API_DOCS_URL  = "https://github.com/containers/skopeo"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cdc8b5af829f3a2c"
 _AUTH_TYPE     = "bearer"
 
 

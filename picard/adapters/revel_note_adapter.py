@@ -13,6 +13,7 @@ _TOKEN_ENV = "REVEL_TOKEN"
 _API_DOCS_URL  = "https://developer.revelsystems.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:153ab88c87fed61c"
 _AUTH_TYPE     = "bearer"
 
 

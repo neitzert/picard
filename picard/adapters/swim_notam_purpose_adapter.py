@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SWIM_NOTAM_PURPOSE_TOKEN"
 _API_DOCS_URL  = "https://www.faa.gov/air_traffic/technology/swim/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e6514b760c17bd90"
 _AUTH_TYPE     = "bearer"
 
 

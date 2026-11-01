@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VICTOROPS_TOKEN"
 _API_DOCS_URL  = "https://help.victorops.com/knowledge-base/victorops-restendpoint-integration/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bb07654d3a8282b9"
 _AUTH_TYPE     = "bearer"
 
 

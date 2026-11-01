@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NVECTOR_TOKEN"
 _API_DOCS_URL  = "https://nvector.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:104dd75395b3cc87"
 _AUTH_TYPE     = "bearer"
 
 

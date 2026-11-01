@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ENDNOTES_TOKEN"
 _API_DOCS_URL  = "https://developer.clarivate.com/apis/endnote"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b4e77bd8b48be976"
 _AUTH_TYPE     = "bearer"
 
 

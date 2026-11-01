@@ -13,6 +13,7 @@ _TOKEN_ENV = "OPEN_SOUND_TOKEN"
 _API_DOCS_URL  = "https://opensoundcontrol.stanford.edu/spec-1_0.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40d369a3eedd8b4a"
 _AUTH_TYPE     = "bearer"
 
 

@@ -20,6 +20,7 @@ _BASE          = "https://pubsub.googleapis.com/v1"
 _API_DOCS_URL  = "https://cloud.google.com/apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:25fd38fadb2311d3"
 _AUTH_TYPE     = "oauth2"
 
 

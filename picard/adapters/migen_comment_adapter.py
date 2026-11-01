@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MIGEN_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://m-labs.hk/migen/manual/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b39c05663aed39b8"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.migen.com/v1"
 

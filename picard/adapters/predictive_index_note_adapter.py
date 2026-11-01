@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PREDICTIVE_INDEX_TOKEN"
 _API_DOCS_URL  = "https://developers.predictiveindex.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:732da8a094ddaede"
 _AUTH_TYPE     = "bearer"
 
 

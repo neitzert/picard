@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OVERLEAF_TOKEN"
 _API_DOCS_URL  = "https://www.overleaf.com/devs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:df0bb4fbcb75d65c"
 _AUTH_TYPE     = "bearer"
 
 

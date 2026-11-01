@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsHinfoOsAdapter adapter -- stores chunks via Dns Hinfo Os REST API.
 """
 from __future__ import annotations

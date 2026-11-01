@@ -17,6 +17,7 @@ _NAME          = "redis-string-ttl"
 _API_DOCS_URL  = "https://redis.io/docs/"
 _API_VERSION   = "7.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e94243b1ba56851b"
 _AUTH_TYPE     = "none"
 _KEY_PREFIX = "picard:str:"
 _TTL = 2_592_000

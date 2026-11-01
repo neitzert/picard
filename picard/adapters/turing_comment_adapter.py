@@ -14,6 +14,7 @@ _TOKEN_ENV     = "TURING_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developers.turing.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b1bb6df386510b21"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.turing.com/v1"
 

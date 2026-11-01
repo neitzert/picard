@@ -14,6 +14,7 @@ _TOKEN_ENV     = "OBJECTIVE_C_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/objectivec"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:ab49cae7c2ef2baf"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.objective.com/v1"
 

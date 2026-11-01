@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "farcaster-cast-embed"
 _API_DOCS_URL  = "https://docs.farcaster.xyz/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9c465d18349b9f39"
 _AUTH_TYPE     = "bearer"
 
 

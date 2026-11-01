@@ -27,6 +27,7 @@ _TOKEN_ENV     = ""
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/mq_overview.7.html"
 _API_VERSION   = "linux-6.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1718a1b2b9be9845"
 _AUTH_TYPE     = "none"
 
 _O_CREAT  = 0o100

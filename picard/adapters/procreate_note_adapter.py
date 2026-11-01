@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROCREATE_TOKEN"
 _API_DOCS_URL  = "https://procreate.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:238f0207a0171a0c"
 _AUTH_TYPE     = "bearer"
 
 

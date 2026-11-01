@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RTLSDR_TOKEN"
 _API_DOCS_URL  = "https://osmocom.org/projects/rtl-sdr/wiki"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f797c00fcf8f41d5"
 _AUTH_TYPE     = "bearer"
 
 

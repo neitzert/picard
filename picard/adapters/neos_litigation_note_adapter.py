@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NEOS_LITIGATION_TOKEN"
 _API_DOCS_URL  = "https://docs.neos.io/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2125ce3c633ff80c"
 _AUTH_TYPE     = "bearer"
 
 

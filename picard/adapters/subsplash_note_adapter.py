@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SUBSPLASH_TOKEN"
 _API_DOCS_URL  = "https://developers.subsplash.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0a411e0cc68da65a"
 _AUTH_TYPE     = "bearer"
 
 

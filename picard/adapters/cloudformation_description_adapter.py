@@ -10,6 +10,7 @@ _ADAPTER_NAME = "cloudformation-description"
 _API_DOCS_URL  = "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4d5250c5bf28a8ea"
 _AUTH_TYPE     = "bearer"
 
 

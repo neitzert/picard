@@ -13,6 +13,7 @@ _TOKEN_ENV = "NFC_NDEF_TEXT_TOKEN"
 _API_DOCS_URL  = "https://nfc-forum.org/our-work/specification-releases/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:70401a9ef9ea751a"
 _AUTH_TYPE     = "bearer"
 
 

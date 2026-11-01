@@ -13,6 +13,7 @@ _TOKEN_ENV     = "INSURITY_TOKEN"
 _API_DOCS_URL  = "https://www.insurity.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f21348fb70829d6b"
 _AUTH_TYPE     = "bearer"
 
 

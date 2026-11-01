@@ -13,6 +13,7 @@ _TOKEN_ENV = "SNOWFLAKE_TOKEN"
 _API_DOCS_URL  = "https://docs.snowflake.com/en/developer-guide/sql-api/reference"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4f3358c03f72a6fb"
 _AUTH_TYPE     = "bearer"
 
 

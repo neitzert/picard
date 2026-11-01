@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CHRONICLE_TOKEN"
 _API_DOCS_URL  = "https://cloud.google.com/chronicle/docs/reference/rest"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c685982953f4f097"
 _AUTH_TYPE     = "bearer"
 
 

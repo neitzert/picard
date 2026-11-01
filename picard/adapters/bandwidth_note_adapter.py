@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BANDWIDTH_TOKEN"
 _API_DOCS_URL  = "https://dev.bandwidth.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2e0d810bcbb7332f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -25,6 +25,7 @@ _HEADER_SIZE = 7  # company_id(2) + op(1) + msg_id(4)
 _API_DOCS_URL  = "https://www.bluetooth.com/specifications/specs/core-specification/"
 _API_VERSION   = "5.4"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a33a80daf33b22f1"
 _AUTH_TYPE     = "none"
 
 

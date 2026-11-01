@@ -13,6 +13,7 @@ _TOKEN_ENV = "ELF_SECTION_TOKEN"
 _API_DOCS_URL  = "https://refspecs.linuxfoundation.org/elf/elf.pdf"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fc0ab1227b99e49b"
 _AUTH_TYPE     = "bearer"
 
 

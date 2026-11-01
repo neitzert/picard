@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HABR_ARTICLE_DESC_TOKEN"
 _API_DOCS_URL  = "https://habr.com/en/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:74ee02df8a304ba3"
 _AUTH_TYPE     = "bearer"
 
 

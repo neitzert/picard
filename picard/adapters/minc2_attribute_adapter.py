@@ -14,6 +14,7 @@ _NAME = "minc2-attribute"
 _API_DOCS_URL  = "https://www.bic.mni.mcgill.ca/software/minc/"
 _API_VERSION   = "v2"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8faab86bdc23b837"
 _AUTH_TYPE     = "none"
 
 

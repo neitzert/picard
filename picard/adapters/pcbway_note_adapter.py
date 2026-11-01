@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PCBWAY_TOKEN"
 _API_DOCS_URL  = "https://www.pcbway.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9f86a27536c2190b"
 _AUTH_TYPE     = "bearer"
 
 

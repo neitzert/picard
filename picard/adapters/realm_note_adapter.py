@@ -13,6 +13,7 @@ _TOKEN_ENV = "REALM_TOKEN"
 _API_DOCS_URL  = "https://www.mongodb.com/docs/realm/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6a491d21aabd769c"
 _AUTH_TYPE     = "bearer"
 
 

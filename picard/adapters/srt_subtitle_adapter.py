@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SRT_SUBTITLE_TOKEN"
 _API_DOCS_URL  = "https://www.iana.org/assignments/media-types/text/vtt"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:331a5ad598e72445"
 _AUTH_TYPE     = "bearer"
 
 

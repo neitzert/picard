@@ -13,6 +13,7 @@ _TOKEN_ENV     = "DATABRICKS_SQL_TOKEN"
 _API_DOCS_URL  = "https://docs.databricks.com/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:10468c4df3ef7ef4"
 _AUTH_TYPE     = "bearer"
 
 

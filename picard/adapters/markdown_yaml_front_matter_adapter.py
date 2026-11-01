@@ -13,6 +13,7 @@ _TOKEN_ENV     = "MARKDOWN_YAML_FRONT_MATTER_TOKEN"
 _API_DOCS_URL  = "https://spec.commonmark.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7a82c4e5b34742ad"
 _AUTH_TYPE     = "bearer"
 
 

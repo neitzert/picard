@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NPI_TOKEN"
 _API_DOCS_URL  = "https://npiregistry.cms.hhs.gov/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:e73ae09ee9be7060"
 _AUTH_TYPE     = "bearer"
 
 

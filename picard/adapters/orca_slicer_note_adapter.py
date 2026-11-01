@@ -13,6 +13,7 @@ _TOKEN_ENV = "ORCA_SLICER_TOKEN"
 _API_DOCS_URL  = "https://github.com/SoftFever/OrcaSlicer/wiki"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c8e90be90dcd2906"
 _AUTH_TYPE     = "bearer"
 
 

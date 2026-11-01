@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BRILLIANT_TOKEN"
 _API_DOCS_URL  = "https://brilliant.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0a823c20454c60e8"
 _AUTH_TYPE     = "bearer"
 
 

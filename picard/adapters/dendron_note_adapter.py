@@ -13,6 +13,7 @@ _TOKEN_ENV = "DENDRON_TOKEN"
 _API_DOCS_URL  = "https://wiki.dendron.so/notes/development.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f7452d9d3aeb1de9"
 _AUTH_TYPE     = "bearer"
 
 

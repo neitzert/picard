@@ -13,6 +13,7 @@ _TOKEN_ENV     = "LYRICS3_TOKEN"
 _API_DOCS_URL  = "https://id3.org/Lyrics3v2"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1afe8ea53597d6f8"
 _AUTH_TYPE     = "bearer"
 
 

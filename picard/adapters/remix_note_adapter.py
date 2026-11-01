@@ -13,6 +13,7 @@ _TOKEN_ENV     = "REMIX_TOKEN"
 _API_DOCS_URL  = "https://remix.run/docs/en/main"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:66ae5634cf8dd639"
 _AUTH_TYPE     = "bearer"
 
 

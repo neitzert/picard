@@ -14,6 +14,7 @@ _TOKEN_ENV     = "SCILLA_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://scilla.readthedocs.io/en/latest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b2cffa2b0d06b5a7"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.scilla.com/v1"
 

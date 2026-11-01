@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsNsecNoteAdapter adapter -- stores chunks via Dns Nsec Note REST API.
 """
 from __future__ import annotations

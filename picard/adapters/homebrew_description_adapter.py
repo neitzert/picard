@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOMEBREW_TOKEN"
 _API_DOCS_URL  = "https://docs.brew.sh/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9577824f24b12501"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GATHER_IT_TOKEN"
 _API_DOCS_URL  = "https://gather.town/api-reference"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:28f7a66b2b4c2a9f"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NC_GLOBAL_TOKEN"
 _API_DOCS_URL  = "https://docs.nocodb.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fdd7cd7a513a2236"
 _AUTH_TYPE     = "bearer"
 
 

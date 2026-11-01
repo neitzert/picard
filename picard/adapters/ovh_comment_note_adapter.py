@@ -14,6 +14,7 @@ _TOKEN_ENV     = "OVH_COMMENT_NOTE_API_TOKEN"
 _API_DOCS_URL  = "https://api.ovh.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7ad1d6aa5c9b249a"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.ovh.com/v1"
 

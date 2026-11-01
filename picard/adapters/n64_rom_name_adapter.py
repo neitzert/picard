@@ -14,6 +14,7 @@ _TOKEN_ENV     = "N64_ROM_NAME_API_TOKEN"
 _API_DOCS_URL  = "https://n64brew.dev/wiki/ROM_Header"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:a48d177b0de40d95"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.n64.com/v1"
 

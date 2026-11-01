@@ -20,6 +20,7 @@ _NAME = "jsonrpc-id-field"
 _API_DOCS_URL  = "https://www.jsonrpc.org/specification"
 _API_VERSION   = "2.0"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2564f1ee5cdb0c2c"
 _AUTH_TYPE     = "none"
 
 

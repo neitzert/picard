@@ -14,6 +14,7 @@ _TOKEN_ENV     = "PYDOC_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.python.org/3/library/pydoc.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:eeeaaaae00683c70"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.pydoc.com/v1"
 

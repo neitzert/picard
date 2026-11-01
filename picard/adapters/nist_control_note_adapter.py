@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NIST_CONTROL_TOKEN"
 _API_DOCS_URL  = "https://csrc.nist.gov/projects/risk-management/sp800-53-controls/release-search"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:44381a7d7599ca18"
 _AUTH_TYPE     = "bearer"
 
 

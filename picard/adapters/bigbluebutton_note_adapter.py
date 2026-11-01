@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BIGBLUEBUTTON_TOKEN"
 _API_DOCS_URL  = "https://docs.bigbluebutton.org/development/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:27d30e33b8cf0eb5"
 _AUTH_TYPE     = "bearer"
 
 

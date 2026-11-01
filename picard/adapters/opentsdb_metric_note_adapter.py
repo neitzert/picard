@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPENTSDB_METRIC_TOKEN"
 _API_DOCS_URL  = "http://opentsdb.net/docs/build/html/api_http/index.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2201d52258d16229"
 _AUTH_TYPE     = "bearer"
 
 

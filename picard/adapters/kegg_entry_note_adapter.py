@@ -13,6 +13,7 @@ _TOKEN_ENV     = "KEGG_ENTRY_TOKEN"
 _API_DOCS_URL  = "https://www.kegg.jp/kegg/rest/keggapi.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:97e19889d34487bb"
 _AUTH_TYPE     = "bearer"
 
 

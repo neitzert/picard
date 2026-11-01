@@ -13,6 +13,7 @@ _TOKEN_ENV     = "TRANSFORM_TOKEN"
 _API_DOCS_URL  = "https://docs.transform.co/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40a53a63d8c3da04"
 _AUTH_TYPE     = "bearer"
 
 

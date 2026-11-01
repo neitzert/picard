@@ -13,6 +13,7 @@ _TOKEN_ENV = "RAY_TOKEN"
 _API_DOCS_URL  = "https://docs.ray.io/en/latest/cluster/running-applications/job-submission/rest.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b4133c3022a60e96"
 _AUTH_TYPE     = "bearer"
 
 

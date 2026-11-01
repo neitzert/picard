@@ -13,6 +13,7 @@ _TOKEN_ENV = "DXF_LAND_TOKEN"
 _API_DOCS_URL  = "https://help.autodesk.com/view/OARX/2024/ENU/?guid=GUID-235B22E0-A567-4CF6-92D3-38A2306D73F3"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b79cac926e0b2e34"
 _AUTH_TYPE     = "bearer"
 
 

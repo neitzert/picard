@@ -14,6 +14,7 @@ _TOKEN_ENV     = "MODEL204_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://docs.rocketsoftware.com/bundle/M204"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6d19b47d276d2b75"
 _AUTH_TYPE     = "bearer"
 _BASE_DEFAULT = "https://api.model204.com/v1"
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "OPEN311_TOKEN"
 _API_DOCS_URL  = "https://wiki.open311.org/GeoReport_v2/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:bb3bc6fc22e652a3"
 _AUTH_TYPE     = "bearer"
 
 

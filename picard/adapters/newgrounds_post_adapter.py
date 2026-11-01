@@ -16,6 +16,7 @@ _BASE          = "https://www.newgrounds.io/v3"
 _API_DOCS_URL  = "https://www.newgrounds.io/"
 _API_VERSION   = "v3"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8c58ec96ef362b63"
 _AUTH_TYPE     = "basic"
 
 

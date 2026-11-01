@@ -13,6 +13,7 @@ _TOKEN_ENV = "DASK_TOKEN"
 _API_DOCS_URL  = "https://docs.dask.org/en/stable/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:fd498be7914d507e"
 _AUTH_TYPE     = "bearer"
 
 

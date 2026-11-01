@@ -13,6 +13,7 @@ _TOKEN_ENV     = "HOMOMORPHIC_TOKEN"
 _API_DOCS_URL  = "https://homomorphicencryption.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:51f0394f757f6596"
 _AUTH_TYPE     = "bearer"
 
 

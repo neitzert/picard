@@ -13,6 +13,7 @@ _TOKEN_ENV = "MS_MATRIX_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/graph/overview"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2eccbfc34b122c6e"
 _AUTH_TYPE     = "bearer"
 
 

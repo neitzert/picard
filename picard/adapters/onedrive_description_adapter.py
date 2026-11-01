@@ -10,6 +10,7 @@ _ADAPTER_NAME = "onedrive-description"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/onedrive/developer/rest-api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6e0f0f7fcff809d7"
 _AUTH_TYPE     = "bearer"
 
 

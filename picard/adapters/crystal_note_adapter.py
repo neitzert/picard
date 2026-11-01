@@ -13,6 +13,7 @@ _TOKEN_ENV = "CRYSTAL_TOKEN"
 _API_DOCS_URL  = "https://crystal-lang.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:1c370ec400bd365c"
 _AUTH_TYPE     = "bearer"
 
 

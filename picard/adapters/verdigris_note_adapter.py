@@ -13,6 +13,7 @@ _TOKEN_ENV     = "VERDIGRIS_TOKEN"
 _API_DOCS_URL  = "https://verdigris.co/api-docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:40b32cedc2538f4a"
 _AUTH_TYPE     = "bearer"
 
 

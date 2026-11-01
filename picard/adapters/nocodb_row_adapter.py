@@ -16,6 +16,7 @@ _NAME          = "nocodb-row"
 _API_DOCS_URL  = "https://docs.nocodb.com/developer-resources/rest-apis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0634d86eca10251c"
 _AUTH_TYPE     = "api-key"
 
 

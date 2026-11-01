@@ -13,6 +13,7 @@ _TOKEN_ENV = "MS_DYNAMICS_FINANCE_TOKEN"
 _API_DOCS_URL  = "https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/odata"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4638be1f8f843dd"
 _AUTH_TYPE     = "bearer"
 
 

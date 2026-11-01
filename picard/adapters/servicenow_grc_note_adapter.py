@@ -13,6 +13,7 @@ _TOKEN_ENV = "SERVICENOW_GRC_TOKEN"
 _API_DOCS_URL  = "https://developer.servicenow.com/dev.do#!/reference/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0f062b2d0e1ff817"
 _AUTH_TYPE     = "bearer"
 
 

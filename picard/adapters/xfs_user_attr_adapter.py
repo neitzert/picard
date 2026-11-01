@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XFS_USER_ATTR_TOKEN"
 _API_DOCS_URL  = "https://xfs.wiki.kernel.org/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c51bc16f472583c5"
 _AUTH_TYPE     = "bearer"
 
 

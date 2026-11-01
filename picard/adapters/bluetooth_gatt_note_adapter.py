@@ -13,6 +13,7 @@ _TOKEN_ENV = "BLUETOOTH_GATT_TOKEN"
 _API_DOCS_URL  = "https://www.bluetooth.com/specifications/specs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c0987b88fe56218c"
 _AUTH_TYPE     = "bearer"
 
 

@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "wecom-message-note"
 _API_DOCS_URL  = "https://developer.work.weixin.qq.com/document/path/90664"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:0810049f28a470a9"
 _AUTH_TYPE     = "none"
 
 

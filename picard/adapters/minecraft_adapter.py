@@ -19,6 +19,7 @@ from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 _API_DOCS_URL  = "https://minecraft.wiki/w/Protocol"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b9d6185e0d5b2a0f"
 _AUTH_TYPE     = "none"
 
 

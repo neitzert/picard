@@ -13,6 +13,7 @@ _TOKEN_ENV     = "NAD83_TOKEN"
 _API_DOCS_URL  = "https://geodesy.noaa.gov/web_services/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f90a0088c1433497"
 _AUTH_TYPE     = "bearer"
 
 

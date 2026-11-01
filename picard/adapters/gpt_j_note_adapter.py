@@ -13,6 +13,7 @@ _TOKEN_ENV     = "GPT_J_TOKEN"
 _API_DOCS_URL  = "https://huggingface.co/EleutherAI/gpt-j-6b"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c42b1a2406e9a501"
 _AUTH_TYPE     = "bearer"
 
 

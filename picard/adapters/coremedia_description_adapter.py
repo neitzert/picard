@@ -13,6 +13,7 @@ _TOKEN_ENV = "COREMEDIA_TOKEN"
 _API_DOCS_URL  = "https://documentation.coremedia.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b74482c04a88c847"
 _AUTH_TYPE     = "bearer"
 
 

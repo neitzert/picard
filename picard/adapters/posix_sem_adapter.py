@@ -24,6 +24,7 @@ _NAME = "posix_sem"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man7/sem_overview.7.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c35262e7c5ce0378"
 _AUTH_TYPE     = "none"
 
 _O_CREAT = 0o100

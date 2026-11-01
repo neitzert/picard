@@ -11,6 +11,7 @@ from picard.chunker import Chunk
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/mm/"
 _API_VERSION   = "kernel"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:cec62daf84e6263f"
 _AUTH_TYPE     = "none"
 
 

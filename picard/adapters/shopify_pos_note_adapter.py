@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SHOPIFY_POS_TOKEN"
 _API_DOCS_URL  = "https://shopify.dev/docs/api/admin-rest"
 _API_VERSION   = "2024-10"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:486e04ace14f4822"
 _AUTH_TYPE     = "bearer"
 
 

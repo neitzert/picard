@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ADVENTURON_TOKEN"
 _API_DOCS_URL  = "https://adventuron.io/documentation/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9e4dd1fcad9c834b"
 _AUTH_TYPE     = "bearer"
 
 

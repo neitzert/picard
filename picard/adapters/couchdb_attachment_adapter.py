@@ -13,6 +13,7 @@ _TOKEN_ENV = "COUCHDB_ATTACHMENT_TOKEN"
 _API_DOCS_URL  = "https://docs.couchdb.org/en/stable/"
 _API_VERSION   = "3.x"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8becac53d0a264ec"
 _AUTH_TYPE     = "basic"
 
 

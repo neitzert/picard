@@ -14,6 +14,7 @@ _TOKEN_ENV     = "JINJA2_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://jinja.palletsprojects.com/en/stable/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:32cce4485d008926"
 _AUTH_TYPE     = "api-key"
 _BASE_DEFAULT = "https://api.jinja2.com/v1"
 

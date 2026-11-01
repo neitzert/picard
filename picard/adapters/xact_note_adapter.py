@@ -13,6 +13,7 @@ _TOKEN_ENV     = "XACT_TOKEN"
 _API_DOCS_URL  = "https://xactware.com/products/xactanalysis/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:153abe97cd29ba26"
 _AUTH_TYPE     = "bearer"
 
 

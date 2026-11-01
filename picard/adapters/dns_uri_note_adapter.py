@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsUriNoteAdapter adapter -- stores chunks via Dns Uri Note REST API.
 """
 from __future__ import annotations

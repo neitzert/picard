@@ -10,6 +10,7 @@ _ADAPTER_NAME = "formula-description"
 _API_DOCS_URL  = "https://docs.brew.sh/Formula-Cookbook"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:55ef81e74ef4f8fc"
 _AUTH_TYPE     = "none"
 
 

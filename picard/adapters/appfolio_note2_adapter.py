@@ -13,6 +13,7 @@ _TOKEN_ENV     = "APPFOLIO2_TOKEN"
 _API_DOCS_URL  = "https://developer.appfolio.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:d4a7e983ce617e2e"
 _AUTH_TYPE     = "bearer"
 
 

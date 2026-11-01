@@ -21,6 +21,7 @@ class LineaCalldataAdapter(Adapter):
     _API_DOCS_URL  = "https://docs.linea.build/"
     _API_VERSION   = "v1"
     _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:14728ac221566934"
     _AUTH_TYPE     = "none"
 
     def __init__(

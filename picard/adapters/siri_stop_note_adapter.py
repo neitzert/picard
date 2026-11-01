@@ -13,6 +13,7 @@ _TOKEN_ENV = "SIRI_STOP_TOKEN"
 _API_DOCS_URL  = "https://developer.apple.com/documentation/sirikit"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:8e15e5e980b4fc43"
 _AUTH_TYPE     = "bearer"
 
 

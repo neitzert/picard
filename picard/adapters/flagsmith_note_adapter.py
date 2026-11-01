@@ -13,6 +13,7 @@ _TOKEN_ENV     = "FLAGSMITH_TOKEN"
 _API_DOCS_URL  = "https://docs.flagsmith.com/clients/rest/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6c50a276646c5eb1"
 _AUTH_TYPE     = "bearer"
 
 

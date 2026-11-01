@@ -13,6 +13,7 @@ _TOKEN_ENV     = "BUGZILLA_TOKEN"
 _API_DOCS_URL  = "https://bugzilla.readthedocs.io/en/latest/api/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:18940d9c2e7a1ed2"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ARGO_WORKFLOW_ANNOTATION_TOKEN"
 _API_DOCS_URL  = "https://argo-cd.readthedocs.io/en/stable/developer-guide/api-docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:4e0855c4b2c3a724"
 _AUTH_TYPE     = "bearer"
 
 

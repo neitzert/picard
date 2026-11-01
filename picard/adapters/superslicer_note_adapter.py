@@ -13,6 +13,7 @@ _TOKEN_ENV     = "SUPERSLICER_TOKEN"
 _API_DOCS_URL  = "https://github.com/supermerill/SuperSlicer"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:6f12f9ea6d0c8f5c"
 _AUTH_TYPE     = "bearer"
 
 

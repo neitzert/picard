@@ -14,6 +14,7 @@ _TOKEN_ENV = "POSTGRESQL_COLUMN_COMMENT_API_TOKEN"
 _API_DOCS_URL  = "https://www.postgresql.org/docs/current/"
 _API_VERSION   = "16"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:9adbd49a78aef35c"
 _AUTH_TYPE     = "basic"
 _BASE_DEFAULT = "https://api.postgresql.com/v1"
 

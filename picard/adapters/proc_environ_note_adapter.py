@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PROC_ENVIRON_TOKEN"
 _API_DOCS_URL  = "https://man7.org/linux/man-pages/man5/proc.5.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:7bb4ad32ccaaffa2"
 _AUTH_TYPE     = "bearer"
 
 

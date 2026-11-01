@@ -13,6 +13,7 @@ _TOKEN_ENV     = "RUNSIGNUP_TOKEN"
 _API_DOCS_URL  = "https://runsignup.com/API"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:24500defaff61029"
 _AUTH_TYPE     = "bearer"
 
 

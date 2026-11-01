@@ -13,6 +13,7 @@ _TOKEN_ENV     = "CVE_TOKEN"
 _API_DOCS_URL  = "https://nvd.nist.gov/developers/vulnerabilities"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:292ad2c13ba05e94"
 _AUTH_TYPE     = "bearer"
 
 

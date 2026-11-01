@@ -13,6 +13,7 @@ _TOKEN_ENV = "ISLAND_PACIFIC_TOKEN"
 _API_DOCS_URL  = "https://www.islandpacific.com/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:b070f1e8f4aae661"
 _AUTH_TYPE     = "bearer"
 
 

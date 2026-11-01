@@ -13,6 +13,7 @@ _TOKEN_ENV     = "PINDUODUO_TOKEN"
 _API_DOCS_URL  = "https://open.pinduoduo.com/application/document"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:c624f8e05c082d5d"
 _AUTH_TYPE     = "bearer"
 
 

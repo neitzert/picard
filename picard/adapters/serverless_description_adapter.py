@@ -10,6 +10,7 @@ _ADAPTER_NAME  = "serverless-description"
 _API_DOCS_URL  = "https://www.serverless.com/framework/docs/"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:20062319fbcf6d48"
 _AUTH_TYPE     = "none"
 
 

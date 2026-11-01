@@ -13,6 +13,7 @@ _TOKEN_ENV = "BLOOMBERG_BLOOMBERG_FIELD_TOKEN"
 _API_DOCS_URL  = "https://developer.bloomberg.com/portal/documentation"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:f14149328eeeef4f"
 _AUTH_TYPE     = "bearer"
 
 

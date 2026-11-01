@@ -12,6 +12,7 @@ _API_BASE = 'https://dns.hetzner.com/api/v1'
 _API_DOCS_URL  = "https://dns.hetzner.com/api-docs"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:73f96da0cdc1e8f2"
 _AUTH_TYPE     = "bearer"
 
 

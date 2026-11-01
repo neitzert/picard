@@ -1,4 +1,4 @@
-﻿"""
+"""
 DnsNaptrReplacementAdapter adapter -- stores chunks via Dns Naptr Replacement REST API.
 """
 from __future__ import annotations

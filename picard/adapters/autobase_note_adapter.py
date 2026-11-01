@@ -13,6 +13,7 @@ _TOKEN_ENV     = "AUTOBASE_TOKEN"
 _API_DOCS_URL  = "https://github.com/holepunchto/autobase"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:2f882ea8e0877b20"
 _AUTH_TYPE     = "bearer"
 
 

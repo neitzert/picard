@@ -13,6 +13,7 @@ _TOKEN_ENV = "G722_TOKEN"
 _API_DOCS_URL  = "https://www.itu.int/rec/T-REC-G.722/en"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:be759dc0cb940467"
 _AUTH_TYPE     = "bearer"
 
 

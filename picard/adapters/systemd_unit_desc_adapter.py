@@ -13,6 +13,7 @@ _TOKEN_ENV = "SYSTEMD_UNIT_DESC_TOKEN"
 _API_DOCS_URL  = "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:dd99926804a2d030"
 _AUTH_TYPE     = "bearer"
 
 

@@ -13,6 +13,7 @@ _TOKEN_ENV     = "ECMWF_TOKEN"
 _API_DOCS_URL  = "https://www.ecmwf.int/en/computing/software/ecmwf-web-api"
 _API_VERSION   = "v1"
 _LAST_VERIFIED = "2026-11-01"
+_API_DOCS_HASH = "sha256:49da2b3e12de5329"
 _AUTH_TYPE     = "bearer"
 
 
