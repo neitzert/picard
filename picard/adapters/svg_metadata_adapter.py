@@ -3,7 +3,7 @@
 Each write_chunk creates an SVG file with a <metadata> element containing a
 <picard:chunk> element that holds the encoded chunk as text content.
 
-No external dependencies -- stdlib only (xml.etree.ElementTree, os, tempfile).
+Uses defusedxml for parsing (plus stdlib os, tempfile).
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import os
 import tempfile
 import uuid
 import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as DET
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
@@ -48,7 +49,7 @@ def _make_svg(encoded_chunk: str) -> str:
 
 def _parse_svg(raw: str) -> str:
     """Extract the first picard:chunk text from SVG."""
-    root = ET.fromstring(raw)
+    root = DET.fromstring(raw)
     for el in root.iter(f"{{{_PICARD_NS}}}chunk"):
         if el.text:
             return el.text

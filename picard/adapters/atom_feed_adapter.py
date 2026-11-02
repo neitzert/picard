@@ -12,6 +12,7 @@ import json
 import uuid
 from typing import Sequence
 from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as DET
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
@@ -75,7 +76,7 @@ class AtomFeedAdapter(Adapter):
             edit_url = resp.headers.get("Location", "")
             if not edit_url:
                 data = await resp.text()
-                root = ET.fromstring(data)
+                root = DET.fromstring(data)
                 for link in root.findall(f"{{{_NS}}}link"):
                     if link.get("rel") == "edit":
                         edit_url = link.get("href", "")
@@ -87,7 +88,7 @@ class AtomFeedAdapter(Adapter):
         async with session.get(loc["edit_url"]) as resp:
             resp.raise_for_status()
             data = await resp.text()
-        root = ET.fromstring(data)
+        root = DET.fromstring(data)
         content_el = root.find(f"{{{_NS}}}content")
         if content_el is not None:
             return content_el.text or ""
@@ -105,7 +106,7 @@ class AtomFeedAdapter(Adapter):
             if resp.status != 200:
                 return []
             data = await resp.text()
-        root = ET.fromstring(data)
+        root = DET.fromstring(data)
         refs = []
         for entry in root.findall(f"{{{_NS}}}entry"):
             summary_el = entry.find(f"{{{_NS}}}summary")

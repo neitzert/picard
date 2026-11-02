@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import uuid
 import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as DET
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
@@ -140,7 +141,7 @@ class CalDavAdapter(Adapter):
 
         refs: list[StoredChunkRef] = []
         try:
-            root = ET.fromstring(resp.text)
+            root = DET.fromstring(resp.text)
             ns = {"d": "DAV:"}
             for response_el in root.findall(".//d:response", ns):
                 href_el = response_el.find("d:href", ns)
