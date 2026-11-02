@@ -32,12 +32,15 @@ def _manifest_id(chunk: str) -> str:
 class RabbitmqExchangeAdapter(Adapter):
 
     def __init__(self, *, host: str = "127.0.0.1", port: int = 5672,
-                 user: str = "guest", password: str = "guest",
+                 user: str = "guest", password: str | None = None,
                  vhost: str = "/", mgmt_port: int = 15672) -> None:
         self._host = host
         self._port = port
         self._user = user
-        self._password = password
+        from picard.netsafe import resolve_password
+        self._password = resolve_password(
+            password, host, default="guest", env="PICARD_RABBITMQ_PASSWORD", what="rabbitmq",
+        )
         self._vhost = vhost
         self._mgmt_port = mgmt_port
         self._conn = None

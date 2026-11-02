@@ -34,14 +34,18 @@ class StompAdapter(Adapter):
         port: int = 61613,
         *,
         username: str = "guest",
-        password: str = "guest",
+        password: str | None = None,
         destination: str = "/queue/picard",
         max_chunk_bytes: int = 65536,
     ) -> None:
         self._host = host
         self._port = port
         self._username = username
-        self._password = password
+        from picard.netsafe import resolve_password
+        self._password = resolve_password(
+            password, host, default="guest",
+            env="PICARD_STOMP_PASSWORD", what="stomp",
+        )
         self._destination = destination
         self._max = max_chunk_bytes
         self._cache: dict[str, str] = {}

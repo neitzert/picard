@@ -36,7 +36,8 @@ class CosmosMemoAdapter(Adapter):
         max_chunk_bytes: int = 256,
     ) -> None:
         self._rpc_url = rpc_url
-        self._rest_url = rest_url
+        from picard.netsafe import require_http_url
+        self._rest_url = require_http_url(rest_url, "cosmos rest_url")
         self._chain_id = chain_id
         self._mnemonic = mnemonic
         self._denom = denom
@@ -110,7 +111,7 @@ class CosmosMemoAdapter(Adapter):
                 raise ImportError("httpx required")
             import urllib.request
             url = f"{self._rest_url}/cosmos/tx/v1beta1/txs/{tx_hash}"
-            with urllib.request.urlopen(url, timeout=15) as resp:
+            with urllib.request.urlopen(url, timeout=15) as resp:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 data = json.loads(resp.read())
             return data["tx"]["body"]["memo"]
 
@@ -140,7 +141,7 @@ class CosmosMemoAdapter(Adapter):
             try:
                 import urllib.request
                 url = f"{self._rest_url}/cosmos/base/tendermint/v1beta1/syncing"
-                with urllib.request.urlopen(url, timeout=5) as resp:
+                with urllib.request.urlopen(url, timeout=5) as resp:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                     return resp.status == 200
             except Exception:
                 return False

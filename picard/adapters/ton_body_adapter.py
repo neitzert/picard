@@ -40,8 +40,12 @@ class TONBodyAdapter(Adapter):
             self._mnemonics = mnemonics.split() if mnemonics else []
         else:
             self._mnemonics = list(mnemonics)
-        self._endpoint = endpoint or (
-            _TESTNET_ENDPOINT if network == "testnet" else _MAINNET_ENDPOINT
+        from picard.netsafe import require_http_url
+        self._endpoint = require_http_url(
+            endpoint or (
+                _TESTNET_ENDPOINT if network == "testnet" else _MAINNET_ENDPOINT
+            ),
+            "TON endpoint",
         )
         self._api_key = api_key
         self._network = network
@@ -90,7 +94,7 @@ class TONBodyAdapter(Adapter):
             address = wallet.address.to_string(True, True, False)
 
             seqno_url = f"{self._endpoint}/getWalletInformation?address={address}"
-            with urllib.request.urlopen(seqno_url, timeout=10) as r:
+            with urllib.request.urlopen(seqno_url, timeout=10) as r:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 seqno_data = json.loads(r.read())
             seqno = seqno_data.get("result", {}).get("seqno", 0)
 
@@ -109,7 +113,7 @@ class TONBodyAdapter(Adapter):
                 headers={"Content-Type": "application/json", **self._headers()},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=15) as r:
+            with urllib.request.urlopen(req, timeout=15) as r:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
                 result = json.loads(r.read())
             return result.get("result", {}).get("@extra", str(int(time.time())))
 
