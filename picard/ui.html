@@ -803,7 +803,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <button class="btn btn-sm" onclick="llmQuickFill('https://api.openai.com/v1','gpt-4o')">OpenAI</button>
               <button class="btn btn-sm" onclick="llmQuickFill('https://api.x.ai/v1','grok-3')">xAI Grok</button>
               <button class="btn btn-sm" onclick="llmQuickFill('https://generativelanguage.googleapis.com/v1beta/openai','gemini-2.0-flash')">Google Gemini</button>
-              <button class="btn btn-sm" onclick="llmQuickFill('https://api.anthropic.com/v1','claude-sonnet-4-5')">Anthropic</button>
+              <button class="btn btn-sm" onclick="llmQuickFill('https://api.anthropic.com/v1','claude-sonnet-4-6')">Anthropic</button>
               <button class="btn btn-sm" onclick="llmQuickFill('http://localhost:11434/v1','llama3.2')">Ollama</button>
               <button class="btn btn-sm" onclick="llmQuickFill('http://localhost:1234/v1','local-model')">LM Studio</button>
             </div>
@@ -1365,7 +1365,6 @@ let configuredData = [];
 let statsData = {};
 let currentFilter = 'all';
 let editingAdapter = null;
-let globalTorEnabled = false;
 
 // ── Theme ──
 
@@ -1425,13 +1424,20 @@ function switchTab(panel) {
 }
 
 async function loadAll() {
-  await Promise.all([loadStats(), loadRegistry(), loadConfigured(), loadConfig(), loadFiles()]);
-  renderOverview();
-  renderAdapters();
-  renderCredentials();
-  renderRaid();
-  renderRoutingTable();
-  renderBrowserSummary();
+  const tryLoad = async (fn, label) => { try { await fn(); } catch(e) { console.warn('loadAll/' + label, e); } };
+  await Promise.all([
+    tryLoad(loadStats, 'stats'),
+    tryLoad(loadRegistry, 'registry'),
+    tryLoad(loadConfigured, 'configured'),
+    tryLoad(loadConfig, 'config'),
+    tryLoad(loadFiles, 'files'),
+  ]);
+  try { renderOverview(); } catch(e) { console.warn('renderOverview', e); }
+  try { renderAdapters(); } catch(e) { console.warn('renderAdapters', e); }
+  try { renderCredentials(); } catch(e) { console.warn('renderCredentials', e); }
+  try { renderRaid(); } catch(e) { console.warn('renderRaid', e); }
+  try { renderRoutingTable(); } catch(e) { console.warn('renderRoutingTable', e); }
+  try { renderBrowserSummary(); } catch(e) { console.warn('renderBrowserSummary', e); }
   loadFsLs('/');
   loadPeers();
   loadJournal();
@@ -1561,7 +1567,7 @@ function renderAdapters() {
   const search = (document.getElementById('adapter-search').value || '').toLowerCase();
   let filtered = registryData;
   if (currentFilter !== 'all') filtered = filtered.filter(a => a.category === currentFilter);
-  if (search) filtered = filtered.filter(a => a.type.includes(search) || a.class.includes(search));
+  if (search) filtered = filtered.filter(a => (a.type || '').toLowerCase().includes(search) || (a.class || '').toLowerCase().includes(search));
 
   document.getElementById('adapter-count').textContent = `${filtered.length} / ${registryData.length}`;
 
@@ -1663,6 +1669,7 @@ function openConfigure(adapter) {
         <label>${escapeHtml(p.name)} ${p.required ? '<span style="color:var(--red)">*</span>' : ''} ${p.is_credential ? '<span class="lock">&#128274;</span>' : ''}</label>
         <input type="${p.is_credential ? 'password' : 'text'}"
                id="param-${escapeAttr(p.name)}"
+               data-param-name="${escapeAttr(p.name)}"
                value="${escapeAttr(params[p.name] || (p.default && !p.required ? p.default.replace(/^'|'$/g, '') : ''))}"
                placeholder="${escapeAttr(p.is_credential ? 'Stored in OS keyring' : (p.default || ''))}">
         ${p.annotation ? `<span style="color:var(--text2);font-size:10px">${escapeHtml(p.annotation)}</span>` : ''}
@@ -1689,9 +1696,22 @@ async function saveAdapter() {
   if (!name) { toast('Name is required', true); return; }
 
   const params = {};
+  const _existing = configuredData.find(c => c.name === name || c.type === editingAdapter.type);
+  const _existingParams = _existing ? (_existing.params || {}) : {};
   editingAdapter.params.forEach(p => {
-    const val = document.getElementById(`param-${p.name}`).value;
-    if (val) params[p.name] = val;
+    const el = document.querySelector(`[data-param-name="${CSS.escape(p.name)}"]`) ||
+               document.getElementById(`param-${p.name}`);
+    if (!el) return;
+    const val = el.value;
+    if (val === '***' || val.startsWith('keyring:')) {
+      // Preserve existing keyring reference
+      if (_existingParams[p.name]) params[p.name] = _existingParams[p.name];
+    } else if (val) {
+      params[p.name] = val;
+    } else if (_existingParams[p.name] && p.is_credential) {
+      // Blank credential field -- keep existing reference, don't clear it
+      params[p.name] = _existingParams[p.name];
+    }
   });
 
   try {
@@ -1748,7 +1768,11 @@ async function loadCredPanel() {
       api('/adapters/env-vars'),
     ]);
     document.getElementById('llm-url').value = llmData.url || '';
-    document.getElementById('llm-key').value = llmData.key_masked || '';
+    // Leave key input empty -- existing key is preserved on save via __UNCHANGED__ sentinel
+    const keyInput = document.getElementById('llm-key');
+    keyInput.value = '';
+    keyInput.placeholder = llmData.key_set ? '(key set -- leave blank to keep)' : 'API key or leave blank for keyless';
+    keyInput.dataset.keySet = llmData.key_set ? '1' : '';
     document.getElementById('llm-model').value = llmData.model || '';
     const srcMap = { config: 'saved in config file', env: 'from environment variables', default: 'using defaults' };
     document.getElementById('llm-source').textContent = srcMap[llmData.source] || '';
@@ -1757,6 +1781,9 @@ async function loadCredPanel() {
     filterCredFamilies();
   } catch (e) {
     console.error('loadCredPanel', e);
+    const tbody = document.getElementById('cred-families-body');
+    if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">Failed to load credentials: ${escapeHtml(e.message)}</td></tr>`;
+    toast('Failed to load credentials panel: ' + e.message, true);
   }
 }
 
@@ -1764,10 +1791,10 @@ function filterCredFamilies() {
   const q = (document.getElementById('cred-search')?.value || '').toLowerCase();
   const filtered = q
     ? credFamiliesAll.filter(f =>
-        f.family.includes(q) ||
+        (f.family || '').toLowerCase().includes(q) ||
         (f.token_env || '').toLowerCase().includes(q) ||
         (f.auth_type || '').toLowerCase().includes(q) ||
-        f.adapters.some(a => a.toLowerCase().includes(q))
+        (f.adapters || []).some(a => a.toLowerCase().includes(q))
       )
     : credFamiliesAll;
 
@@ -1880,7 +1907,14 @@ async function llmFetchModels() {
       if (b === current) return 1;
       return a.localeCompare(b);
     });
-    sel.innerHTML = models.map(m => `<option value="${m}"${m===current?' selected':''}>${m}</option>`).join('');
+    sel.innerHTML = '';
+    models.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = m;
+      if (m === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
     sel.style.display = 'block';
     modelInput.style.display = 'none';
     if (!current || !models.includes(current)) modelInput.value = models[0];
@@ -1896,7 +1930,10 @@ async function llmFetchModels() {
 
 async function saveLlmConfig() {
   const url = document.getElementById('llm-url').value.trim();
-  const key = document.getElementById('llm-key').value.trim();
+  const keyInput = document.getElementById('llm-key');
+  const rawKey = keyInput.value.trim();
+  // If field is empty and a key was previously set, send sentinel so server keeps existing key
+  const key = rawKey || (keyInput.dataset.keySet ? '__UNCHANGED__' : '');
   const sel = document.getElementById('llm-model-select');
   const model = (sel.style.display !== 'none' ? sel.value : document.getElementById('llm-model').value).trim();
   if (!url) { toast('Base URL is required', true); return; }
@@ -1904,6 +1941,7 @@ async function saveLlmConfig() {
     await api('/llm/config', { method: 'POST', body: { url, key, model } });
     toast('LLM config saved');
     document.getElementById('llm-source').textContent = 'saved in config file';
+    await loadCredPanel();
   } catch (e) {
     toast(e.message || 'Save failed', true);
   }
@@ -1941,6 +1979,7 @@ function renderCredentials() {
 }
 
 function openCredential(adapterName, paramName) {
+  _credIsEnvVar = false;
   document.getElementById('cred-adapter').value = adapterName;
   document.getElementById('cred-param').value = paramName;
   document.getElementById('cred-value').value = '';
@@ -1992,6 +2031,7 @@ const raidDescs = {
 
 function renderRaid() {
   const levelEl = document.getElementById('raid-level');
+  levelEl.removeEventListener('change', updateRaidVis);
   levelEl.addEventListener('change', updateRaidVis);
 
   const listEl = document.getElementById('raid-adapter-list');
@@ -2129,17 +2169,19 @@ async function updateAdapterBrowserMode(name, mode) {
     renderBrowserSummary();
   } catch (e) {
     toast(e.message, true);
+    await loadConfigured();
+    renderRoutingTable();
+    renderBrowserSummary();
   }
 }
 
 async function updateAdapterRouting(name, type, torProxy, enabled) {
   try {
     const existing = configuredData.find(c => c.name === name);
-    const params = existing ? existing.params : {};
-    const browserMode = existing ? (existing.browser_mode || 'api') : 'api';
+    if (!existing) { toast('Adapter not found: ' + name, true); return; }
     await api('/adapters/configure', {
       method: 'POST',
-      body: { name, type, enabled, params, tor_proxy: torProxy, browser_mode: browserMode },
+      body: { name, type, enabled, params: existing.params, tor_proxy: torProxy, browser_mode: existing.browser_mode || 'api' },
     });
     await Promise.all([loadConfigured(), loadStats()]);
     renderOverview();
@@ -2148,6 +2190,8 @@ async function updateAdapterRouting(name, type, torProxy, enabled) {
     renderBrowserSummary();
   } catch (e) {
     toast(e.message, true);
+    await loadConfigured();
+    renderRoutingTable();
   }
 }
 
@@ -2207,6 +2251,7 @@ async function saveConfig() {
       },
     });
     toast('Configuration saved');
+    await loadConfig();
   } catch (e) { toast(e.message, true); }
 }
 
@@ -2220,7 +2265,10 @@ async function initConfig() {
 
 // ── Helpers ──
 
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  if (id === 'modal-credential') _credIsEnvVar = false;
+}
 function formatBytes(b) {
   if (b == null) return '-';
   if (b < 1024) return b + ' B';
@@ -2570,8 +2618,8 @@ async function loadDocsCoverage() {
   body.innerHTML = '<span style="color:var(--text3);font-size:12px">Loading...</span>';
   try {
     const r = await fetch('/api/adapters/docs-status?top_n=8');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
-    const pct = Math.round(100 * (1 - d.total_missing / Math.max(1, d.total_missing + 200)));
     const families = (d.top_families || []).slice(0, 6).map(f =>
       `<span style="font-family:var(--mono);font-size:11px;background:var(--bg2);padding:2px 6px;border-radius:4px">${f.family} <strong>${f.count}</strong></span>`
     ).join(' ');
@@ -2609,6 +2657,7 @@ async function runCheckDocs(adapterName) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
     const changed = d.changed || [];
     const newHashes = d.new || [];
@@ -2629,9 +2678,9 @@ async function runCheckDocs(adapterName) {
       html += `<div style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto">`;
       for (const c of changed) {
         html += `<div style="background:var(--bg2);border-radius:6px;padding:8px 10px;font-size:11px">
-          <div style="font-family:var(--mono);font-weight:600">${c.adapter}</div>
-          <div style="color:var(--text3);margin:2px 0">${c.url || ''}</div>
-          <div style="color:var(--text3)"><span style="color:#ef4444">${c.old_hash || 'none'}</span> &rarr; <span style="color:#22c55e">${c.new_hash || '?'}</span></div>
+          <div style="font-family:var(--mono);font-weight:600">${escapeHtml(c.adapter || '')}</div>
+          <div style="color:var(--text3);margin:2px 0">${escapeHtml(c.url || '')}</div>
+          <div style="color:var(--text3)"><span style="color:#ef4444">${escapeHtml(c.old_hash || 'none')}</span> &rarr; <span style="color:#22c55e">${escapeHtml(c.new_hash || '?')}</span></div>
         </div>`;
       }
       html += `</div>`;
@@ -2683,11 +2732,14 @@ async function runWizard(dryRun = false) {
   resultCard.style.display = 'none';
   errorCard.style.display = 'none';
 
+  const _wizardAbort = new AbortController();
+  const _wizardTimeout = setTimeout(() => _wizardAbort.abort(), 120000);
   try {
     const r = await fetch('/api/wizard', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ url, dry_run: dryRun }),
+      signal: _wizardAbort.signal,
     });
     const d = await r.json();
 
@@ -2695,7 +2747,7 @@ async function runWizard(dryRun = false) {
       errorCard.style.display = '';
       const errs = document.getElementById('wizard-errors');
       const problems = d.detail?.problems || [d.detail || 'Unknown error'];
-      errs.innerHTML = problems.map(p => `<li>${p}</li>`).join('');
+      errs.innerHTML = problems.map(p => `<li>${escapeHtml(String(p))}</li>`).join('');
       if (d.detail?.code) {
         _wizardLastCode = d.detail.code;
         output.textContent = d.detail.code;
@@ -2711,25 +2763,32 @@ async function runWizard(dryRun = false) {
       saveBtn.style.display = dryRun ? '' : 'none';
       if (dryRun) saveBtn.textContent = 'Save to adapters/';
     }
-  } catch(e) {
+  } catch(err) {
     errorCard.style.display = '';
-    document.getElementById('wizard-errors').innerHTML = `<li>${e.message}</li>`;
+    document.getElementById('wizard-errors').innerHTML = `<li>${escapeHtml(err.message)}</li>`;
   } finally {
+    clearTimeout(_wizardTimeout);
     btn.disabled = false;
     btn.textContent = 'Generate';
   }
 }
 
 async function saveWizardAdapter() {
-  if (!_wizardLastUrl) return;
+  if (!_wizardLastCode) return;
   const btn = document.getElementById('wizard-save-btn');
+  if (btn.disabled) return;
   btn.disabled = true;
   btn.textContent = 'Saving...';
+  // Infer filename from the code's _NAME or class name
+  const nameMatch = _wizardLastCode.match(/_NAME\s*=\s*["']([^"']+)["']/);
+  const classMatch = _wizardLastCode.match(/class\s+(\w+)\s*\(/);
+  const rawName = nameMatch ? nameMatch[1] : (classMatch ? classMatch[1].toLowerCase() : 'generated_adapter');
+  const filename = rawName.replace(/[^a-zA-Z0-9_\-]/g, '_') + '_adapter.py';
   try {
-    const r = await fetch('/api/wizard', {
+    const r = await fetch('/api/wizard/save', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ url: _wizardLastUrl, dry_run: false }),
+      body: JSON.stringify({ code: _wizardLastCode, filename }),
     });
     const d = await r.json();
     if (r.ok) {
@@ -2738,9 +2797,11 @@ async function saveWizardAdapter() {
       setTimeout(() => loadDocsCoverage(), 500);
     } else {
       btn.textContent = 'Save failed';
+      toast(d.detail || 'Save failed', true);
     }
   } catch(e) {
     btn.textContent = 'Save failed';
+    toast(e.message, true);
   } finally {
     btn.disabled = false;
   }
@@ -2750,17 +2811,16 @@ function copyWizardCode() {
   if (_wizardLastCode) navigator.clipboard.writeText(_wizardLastCode).catch(() => {});
 }
 
-// Load wizard config and docs coverage when those panels become active
+// Extend switchTab to refresh panel-specific data when a panel becomes active
 document.addEventListener('DOMContentLoaded', () => {
   const orig = window.switchTab;
   window.switchTab = function(panel) {
     orig(panel);
     if (panel === 'wizard') loadWizardLlmConfig();
     if (panel === 'adapters') loadDocsCoverage();
-    if (panel === 'credentials') torCheckStatus();
+    if (panel === 'credentials') { torCheckStatus(); loadCredPanel(); }
+    if (panel === 'config') torCheckStatus();
   };
-  // Also load docs coverage on initial load of adapters panel (it's the second tab)
-  loadDocsCoverage();
   torCheckStatus();
 });
 
@@ -2768,6 +2828,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 let _torRunning = false;
 let _torBusy    = false;
+let _torSocksPort = '9050';
 
 // Update every Tor-related UI element from a single state descriptor.
 // Programmatic .checked = x does NOT fire onchange, so calling this from
@@ -2788,7 +2849,7 @@ function _torApply(running, phase) {
   const sdot  = document.getElementById('tor-sidebar-dot');
   const sstat = document.getElementById('tor-sidebar-status');
   if (sdot)  sdot.style.background = color;
-  if (sstat) sstat.textContent = (phase === 'starting' || phase === 'stopping') ? label : 'SOCKS5 :9050';
+  if (sstat) sstat.textContent = running ? ('SOCKS5 :' + (_torSocksPort || '9050')) : label;
 
   // Settings panel
   const setDot   = document.getElementById('tor-settings-dot');
@@ -2827,12 +2888,16 @@ async function _torStart() {
 async function _torStop() {
   _torApply(true, 'stopping');
   const log = document.getElementById('tor-log');
-  if (log) log.textContent = 'Stopping Tor…';
-  try { await api('/tor/stop', { method: 'POST' }); } catch(e) {}
-  _torRunning = false;
-  _torApply(false, 'stopped');
-  if (log) log.textContent = 'Tor stopped.';
-  toast('Tor stopped');
+  if (log) log.textContent = 'Stopping Tor...';
+  const r = await api('/tor/stop', { method: 'POST' });
+  if (r.status === 'stopped' || r.status === 'not_running') {
+    _torRunning = false;
+    _torApply(false, 'stopped');
+    if (log) log.textContent = 'Tor stopped.';
+    toast('Tor stopped');
+  } else {
+    throw new Error(r.error || r.status || 'Stop failed');
+  }
 }
 
 // Called by the global toggle div (onclick) AND both checkboxes (onchange).
@@ -2848,12 +2913,12 @@ async function toggleGlobalTor(e) {
   _torBusy = true;
   try {
     if (want) await _torStart(); else await _torStop();
-  } catch(e) {
+  } catch(err) {
     _torRunning = false;
     _torApply(false, 'error');
     const log = document.getElementById('tor-log');
-    if (log) log.textContent = 'Failed: ' + e.message;
-    toast('Tor error: ' + e.message, true);
+    if (log) log.textContent = 'Failed: ' + err.message;
+    toast('Tor error: ' + err.message, true);
   }
   _torBusy = false;
 }
@@ -2863,7 +2928,13 @@ async function torToggle() {
   if (_torBusy) return;
   _torBusy = true;
   try { if (_torRunning) await _torStop(); else await _torStart(); }
-  catch(e) { _torApply(false, 'error'); const log = document.getElementById('tor-log'); if (log) log.textContent = 'Failed: ' + e.message; }
+  catch(err) {
+    _torRunning = false;
+    _torApply(false, 'error');
+    const log = document.getElementById('tor-log');
+    if (log) log.textContent = 'Failed: ' + err.message;
+    toast('Tor error: ' + err.message, true);
+  }
   _torBusy = false;
 }
 
@@ -2871,8 +2942,10 @@ async function torToggle() {
 async function torCheckStatus() {
   try {
     const d = await api('/tor/status');
-    _torRunning = d.running;
-    if (!_torBusy) _torApply(d.running, d.running ? 'running' : 'stopped');
+    if (!_torBusy) {
+      _torRunning = d.running;
+      _torApply(d.running, d.running ? 'running' : 'stopped');
+    }
 
     const ip = document.getElementById('tor-ip-display');
     if (ip) ip.textContent = (d.running && d.ip) ? 'Exit IP: ' + d.ip : '';
@@ -2880,6 +2953,7 @@ async function torCheckStatus() {
     // Binary fields -- only overwrite if the user hasn't started editing
     const set = (id, val) => { const el = document.getElementById(id); if (el && !el.dataset.userEdited) el.value = val; };
     const port = (d.socks_proxy || '').split(':').pop() || '9050';
+    _torSocksPort = port;
     set('tor-binary-input',          d.binary || 'tor');
     set('tor-socks-port',            port);
     set('tor-settings-binary-input', d.binary || 'tor');
@@ -2906,7 +2980,7 @@ async function torBrowse(e, targetId) {
   const btn = e.currentTarget || e.target;
   btn.disabled = true; btn.textContent = 'Opening…';
   try {
-    const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe&initialdir=C%3A%5C', { headers: { Origin: location.origin } });
+    const r = await fetch('/api/browse-file?title=Select+Tor+binary&filter=exe', { headers: { Origin: location.origin } });
     const d = await r.json();
     if (d.path) {
       document.getElementById(targetId).value = d.path;
@@ -2914,8 +2988,8 @@ async function torBrowse(e, targetId) {
       const el = document.getElementById(other);
       if (el) el.value = d.path;
     } else if (d.error) toast('Browse failed: ' + d.error, true);
-  } catch(e) { toast('Browse failed: ' + e.message, true); }
-  btn.disabled = false; btn.textContent = 'Browse…';
+  } catch(err) { toast('Browse failed: ' + err.message, true); }
+  btn.disabled = false; btn.textContent = 'Browse...';
 }
 
 async function torSaveConfig() {
@@ -2928,7 +3002,9 @@ async function torSaveConfig() {
 async function torSaveConfigFromSettings() {
   const binary = (document.getElementById('tor-settings-binary-input').value || 'tor').trim();
   const port   = parseInt(document.getElementById('tor-settings-port-input').value) || 9050;
-  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } }); toast('Tor config saved'); await torCheckStatus(); }
+  const socksEl = document.getElementById('tor-settings-socks');
+  const socks_host = socksEl ? (socksEl.textContent.split(':')[0] || '127.0.0.1') : '127.0.0.1';
+  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port, socks_host } }); toast('Tor config saved'); await torCheckStatus(); }
   catch(e) { toast('Save failed: ' + e.message, true); }
 }
 </script>
