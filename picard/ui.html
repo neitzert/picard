@@ -1571,7 +1571,7 @@ function renderAdapters() {
   const categories = [...new Set(registryData.map(a => a.category))].sort();
   const filtersEl = document.getElementById('category-filters');
   filtersEl.innerHTML = `<span class="pill ${currentFilter === 'all' ? 'active' : ''}" onclick="filterAdapters('all')">all</span>` +
-    categories.map(c => `<span class="pill ${currentFilter === c ? 'active' : ''}" onclick="filterAdapters('${escapeAttr(c)}')">${escapeHtml(c)}</span>`).join('');
+    categories.map(c => `<span class="pill ${currentFilter === c ? 'active' : ''}" onclick="filterAdapters('${escapeJs(c)}')">${escapeHtml(c)}</span>`).join('');
 
   const search = (document.getElementById('adapter-search').value || '').toLowerCase();
   let filtered = registryData;
@@ -1596,8 +1596,9 @@ function renderAdapters() {
             ).join(', ')}
         </td>
         <td>${isConfigured ? '<span class="badge badge-enabled">configured</span>' : ''}${(a.category === 'hardware-vulnerability' || a.category === 'unconventional-substrate') ? ' <span class="badge badge-experimental">experimental</span>' : ''}${ce && ce.tor_proxy ? ' <span class="badge badge-tor">TOR</span>' : ''}${ce && ce.browser_mode === 'headless' ? ' <span class="badge badge-browser">HEADLESS</span>' : ''}${ce && ce.browser_mode === 'headed' ? ' <span class="badge badge-headed">HEADED</span>' : ''}</td>
-        <td style="text-align:right">
+        <td style="text-align:right;display:flex;gap:4px;justify-content:flex-end">
           <button class="btn btn-sm" onclick='openConfigure(${JSON.stringify(a).replace(/'/g, "&#39;").replace(/</g, "\\x3c").replace(/>/g, "\\x3e")})'>${isConfigured ? 'Edit' : 'Add'}</button>
+          ${ce ? `<button class="btn btn-sm btn-danger" onclick="removeAdapter('${escapeJs(ce.name)}')">Remove</button>` : ''}
         </td>
       </tr>
     `;
@@ -1753,6 +1754,21 @@ async function saveAdapter() {
   }
 }
 
+async function removeAdapter(name) {
+  if (!confirm('Remove adapter "' + name + '"? This cannot be undone.')) return;
+  try {
+    await api('/adapters/' + encodeURIComponent(name), { method: 'DELETE' });
+    toast('Removed adapter "' + name + '"');
+    await Promise.all([loadConfigured(), loadStats()]);
+    renderOverview();
+    renderAdapters();
+    renderCredentials();
+    renderRaid();
+    renderRoutingTable();
+    renderBrowserSummary();
+  } catch (e) { toast('Remove failed: ' + e.message, true); }
+}
+
 // ── Credentials ──
 
 let credFamiliesAll = [];
@@ -1830,7 +1846,7 @@ function filterCredFamilies() {
       ? `<code style="font-size:11px;color:var(--accent)">${escapeHtml(f.token_env)}</code>`
       : `<span style="color:var(--text3);font-size:11px">none</span>`;
     const setBtn = f.token_env
-      ? `<button class="btn btn-sm" onclick="openEnvVarModal('${escapeAttr(f.family)}','${escapeAttr(f.token_env)}')">Set</button>`
+      ? `<button class="btn btn-sm" onclick="openEnvVarModal('${escapeJs(f.family)}','${escapeJs(f.token_env)}')">Set</button>`
       : '';
     return `<tr>
       <td style="font-weight:600">${escapeHtml(f.family)}</td>
@@ -1982,7 +1998,7 @@ function renderCredentials() {
         return `<span style="color:${hasValue ? 'var(--green)' : 'var(--orange)'}">${hasValue ? '&#9679;' : '&#9675;'} ${escapeHtml(f.name)}</span>`;
       }).join('&nbsp;&nbsp;')}</td>
       <td style="text-align:right">
-        ${credFields.map(f => `<button class="btn btn-sm" onclick="openCredential('${escapeAttr(cfg.name)}','${escapeAttr(f.name)}')">Set ${escapeHtml(f.name)}</button>`).join(' ')}
+        ${credFields.map(f => `<button class="btn btn-sm" onclick="openCredential('${escapeJs(cfg.name)}','${escapeJs(f.name)}')">Set ${escapeHtml(f.name)}</button>`).join(' ')}
       </td>
     </tr>
   `).join('');
@@ -2173,21 +2189,21 @@ function renderRoutingTable() {
       <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${escapeHtml(a.type)}</td>
       <td>
         <div class="seg-control" style="transform:scale(0.85);transform-origin:left">
-          <button class="${bm === 'api' ? 'active' : ''}" onclick="updateAdapterBrowserMode('${escapeAttr(a.name)}', 'api')">API</button>
-          <button class="${bm === 'headless' ? 'active-orange' : ''}" onclick="updateAdapterBrowserMode('${escapeAttr(a.name)}', 'headless')">HL</button>
-          <button class="${bm === 'headed' ? 'active-orange' : ''}" onclick="updateAdapterBrowserMode('${escapeAttr(a.name)}', 'headed')">HD</button>
+          <button class="${bm === 'api' ? 'active' : ''}" onclick="updateAdapterBrowserMode('${escapeJs(a.name)}', 'api')">API</button>
+          <button class="${bm === 'headless' ? 'active-orange' : ''}" onclick="updateAdapterBrowserMode('${escapeJs(a.name)}', 'headless')">HL</button>
+          <button class="${bm === 'headed' ? 'active-orange' : ''}" onclick="updateAdapterBrowserMode('${escapeJs(a.name)}', 'headed')">HD</button>
         </div>
       </td>
       <td>
         <label class="toggle toggle-purple">
-          <input type="checkbox" ${a.tor_proxy ? 'checked' : ''} onchange="updateAdapterRouting('${escapeAttr(a.name)}', '${escapeAttr(a.type)}', this.checked, ${a.enabled})">
+          <input type="checkbox" ${a.tor_proxy ? 'checked' : ''} onchange="updateAdapterRouting('${escapeJs(a.name)}', '${escapeJs(a.type)}', this.checked, ${a.enabled})">
           <span class="toggle-track"></span>
           <span class="toggle-thumb"></span>
         </label>
       </td>
       <td>
         <label class="toggle">
-          <input type="checkbox" ${a.enabled ? 'checked' : ''} onchange="updateAdapterRouting('${escapeAttr(a.name)}', '${escapeAttr(a.type)}', ${a.tor_proxy}, this.checked)">
+          <input type="checkbox" ${a.enabled ? 'checked' : ''} onchange="updateAdapterRouting('${escapeJs(a.name)}', '${escapeJs(a.type)}', ${a.tor_proxy}, this.checked)">
           <span class="toggle-track"></span>
           <span class="toggle-thumb"></span>
         </label>
@@ -2361,6 +2377,15 @@ function escapeAttr(s) {
     .replace(/\r/g, '&#13;')
     .replace(/\\/g, '\\\\');
 }
+// For values embedded inside JS string literals in onclick="func('${escapeJs(x)}')" --
+// backslash-escape backslashes and single quotes so the HTML parser cannot break the JS syntax.
+function escapeJs(s) {
+  return String(s == null ? '' : s)
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/\r/g, '\\r')
+    .replace(/\n/g, '\\n');
+}
 
 // ── Filesystem ──
 
@@ -2373,7 +2398,7 @@ function fsBreadcrumb(path) {
   for (let i = 1; i < parts.length; i++) {
     accum += '/' + parts[i];
     const p = accum;
-    html += ` <span style="color:var(--text3)">/</span> <a href="#" onclick="loadFsLs('${escapeAttr(p)}');return false" style="color:var(--accent)">${escapeHtml(parts[i])}</a>`;
+    html += ` <span style="color:var(--text3)">/</span> <a href="#" onclick="loadFsLs('${escapeJs(p)}');return false" style="color:var(--accent)">${escapeHtml(parts[i])}</a>`;
   }
   return html;
 }
@@ -2415,7 +2440,7 @@ async function loadFsTree() {
     }
     document.getElementById('fs-tree').innerHTML = dirs.map(d => `
       <div style="padding:4px 8px;cursor:pointer;border-radius:6px;${d.path === fsCurrentPath ? 'background:var(--surface2)' : ''}"
-           onclick="loadFsLs('${escapeAttr(d.path)}')">
+           onclick="loadFsLs('${escapeJs(d.path)}')">
         <span style="color:var(--accent2)">&#128193;</span> ${escapeHtml(d.name)}
       </div>
     `).join('');
@@ -2432,15 +2457,15 @@ function renderFsTable(files) {
     const isDir = f.type === 'directory';
     const icon = isDir ? '&#128193;' : f.type === 'symlink' ? '&#128279;' : '&#128196;';
     const nameHtml = isDir
-      ? `<a href="#" onclick="loadFsLs('${escapeAttr(f.path)}');return false" style="color:var(--accent2)">${escapeHtml(f.name)}</a>`
-      : `<a href="#" onclick="showFsStat('${escapeAttr(f.path)}');return false" style="color:var(--accent)">${escapeHtml(f.name)}</a>`;
+      ? `<a href="#" onclick="loadFsLs('${escapeJs(f.path)}');return false" style="color:var(--accent2)">${escapeHtml(f.name)}</a>`
+      : `<a href="#" onclick="showFsStat('${escapeJs(f.path)}');return false" style="color:var(--accent)">${escapeHtml(f.name)}</a>`;
     return `<tr>
       <td>${icon} ${nameHtml}</td>
       <td>${escapeHtml(f.type || '-')}</td>
       <td>${f.size != null ? fmtSize(f.size) : '-'}</td>
       <td>${f.version ?? '-'}</td>
       <td>${escapeHtml(f.mtime || '-')}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="fsDelete('${escapeAttr(f.path)}')">Del</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="fsDelete('${escapeJs(f.path)}')">Del</button></td>
     </tr>`;
   }).join('');
 }
@@ -2552,7 +2577,9 @@ async function loadJournal() {
 async function runRecover() {
   try {
     const result = await api('/recover', { method: 'POST' });
-    toast('Recovery complete');
+    const recovered = result.recovered ?? result.entries ?? 0;
+    const errors = result.errors ?? 0;
+    toast(`Recovery complete: ${recovered} recovered, ${errors} errors`);
     loadJournal();
   } catch (e) { toast(e.message, true); }
 }
@@ -2720,7 +2747,7 @@ async function loadDocsCoverage() {
 }
 
 // ── Docs Change Detection ────────────────────────────────────────────────
-async function runCheckDocs(adapterName) {
+async function runCheckDocs() {
   const body = document.getElementById('check-docs-body');
   const btn = document.getElementById('check-docs-btn');
   if (!body) return;
