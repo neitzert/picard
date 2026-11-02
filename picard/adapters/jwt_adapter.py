@@ -29,7 +29,7 @@ class JwtAdapter(Adapter):
 
     def __init__(
         self,
-        secret: str = "picard-default-secret",
+        secret: str | None = None,
         algorithm: str = "HS256",
         issuer: str = "picard",
         audience: str = "picard-receiver",
@@ -37,6 +37,12 @@ class JwtAdapter(Adapter):
         *,
         max_chunk_bytes: int = 4096,
     ) -> None:
+        if secret is None:
+            # No shared default: anyone could forge tokens signed with a
+            # published secret. Use PICARD_JWT_SECRET, else a per-instance key.
+            import os
+            import secrets as _secrets
+            secret = os.environ.get("PICARD_JWT_SECRET") or _secrets.token_urlsafe(32)
         self._secret = secret
         self._algorithm = algorithm
         self._issuer = issuer

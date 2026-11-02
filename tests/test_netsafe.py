@@ -84,3 +84,29 @@ class TestAdaptersUseIt:
     def test_jwt_without_endpoint_still_fine(self):
         from picard.adapters.jwt_adapter import JwtAdapter
         assert JwtAdapter()._endpoint is None
+
+
+class TestMoreSecretDefaults:
+    def test_jwt_has_no_shared_default_secret(self, monkeypatch):
+        monkeypatch.delenv("PICARD_JWT_SECRET", raising=False)
+        from picard.adapters.jwt_adapter import JwtAdapter
+        a, b = JwtAdapter(), JwtAdapter()
+        assert a._secret != b._secret and len(a._secret) >= 32
+        assert "default" not in a._secret
+        monkeypatch.setenv("PICARD_JWT_SECRET", "from-env")
+        assert JwtAdapter()._secret == "from-env"
+        assert JwtAdapter(secret="given")._secret == "given"
+
+    def test_ldap_defaults_local_only(self, monkeypatch):
+        monkeypatch.delenv("PICARD_LDAP_PASSWORD", raising=False)
+        from picard.adapters.ldap_whoami_adapter import LdapWhoamiAdapter
+        assert LdapWhoamiAdapter()._pw == "picard"
+        with pytest.raises(ValueError):
+            LdapWhoamiAdapter(server_url="ldap://dir.example.com:389")
+
+    def test_bitcoin_defaults_local_only(self, monkeypatch):
+        monkeypatch.delenv("PICARD_BITCOIN_RPC_PASSWORD", raising=False)
+        from picard.adapters.bitcoin_opreturn_adapter import BitcoinOpReturnAdapter
+        assert BitcoinOpReturnAdapter()._rpc_password == "bitcoin"
+        with pytest.raises(ValueError):
+            BitcoinOpReturnAdapter(rpc_host="node.example.com")
