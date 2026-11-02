@@ -333,8 +333,12 @@ class TestCSRFProtection:
     @pytest.fixture()
     def real_client(self):
         import httpx
+        from picard.web import _AUTH_TOKEN
         transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 12345))
-        return httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8471")
+        return httpx.AsyncClient(
+            transport=transport, base_url="http://127.0.0.1:8471",
+            headers={"X-Picard-Token": _AUTH_TOKEN},
+        )
 
     async def test_post_with_valid_origin_passes(self, real_client):
         resp = await real_client.post(

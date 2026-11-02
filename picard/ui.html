@@ -1915,9 +1915,9 @@ async function llmFetchModels() {
   document.getElementById('llm-fetch-models-btn').disabled = true;
   try {
     // Proxy through the server (CSP blocks direct fetch to external URLs)
-    const params = new URLSearchParams({ url });
-    if (key) params.set('key', key);
-    const resp = await fetch('/api/llm/models?' + params);
+    const headers = {};
+    if (key) headers['X-LLM-Key'] = key;
+    const resp = await fetch('/api/llm/models?' + new URLSearchParams({ url }), { headers });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
     // OpenAI format: data.data[].id  OR  data.models[].name (Anthropic/Gemini variant)

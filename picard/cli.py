@@ -761,10 +761,14 @@ def init() -> None:
 def web(
     host: str = typer.Option("127.0.0.1", "--host", help="Bind address."),
     port: int = typer.Option(8471, "--port", "-p", help="Port."),
+    no_open: bool = typer.Option(False, "--no-open", help="Do not open a browser."),
 ) -> None:
-    """Launch the PICARD web dashboard."""
-    from picard.web import serve
-    typer.echo(f"PICARD dashboard → http://{host}:{port}")
+    """Launch the PICARD web dashboard (opens the one-time login URL)."""
+    import threading
+    import webbrowser
+    from picard.web import login_url, serve
+    if not no_open:
+        threading.Timer(1.5, webbrowser.open, args=(login_url(host, port),)).start()
     serve(host=host, port=port)
 
 

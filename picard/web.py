@@ -10,17 +10,22 @@ Serves a single-page app at http://localhost:8471 that provides:
 from __future__ import annotations
 
 import asyncio
+import hmac
 import importlib
 import inspect
+import json
 import logging
 import os
+import re
+import secrets
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Form
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from pydantic import BaseModel
 
 from picard.adapters.base import Adapter
@@ -52,40 +57,68 @@ async def _lifespan(application: FastAPI):
 
 app = FastAPI(title="PICARD", docs_url=None, redoc_url=None, lifespan=_lifespan)
 
-_SAFE_ORIGINS = ("http://127.0.0.1", "http://localhost", "http://[::1]")
+_LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def _origin_ok(value: str) -> bool:
+    """True for an http Origin/Referer whose host is exactly a loopback name.
+
+    A prefix test would accept http://localhost.evil.com.
+    """
+    try:
+        parsed = urlparse(value)
+    except ValueError:
+        return False
+    return parsed.scheme == "http" and (parsed.hostname or "") in _LOCAL_HOSTS
 
 
 _MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 
+# script-src still needs 'unsafe-inline' because ui.html uses inline handlers.
 _CSP = (
     "default-src 'self'; "
     "script-src 'unsafe-inline'; "
     "style-src 'unsafe-inline'; "
     "img-src 'self' data:; "
     "connect-src 'self'; "
+    "base-uri 'none'; "
+    "form-action 'self'; "
+    "object-src 'none'; "
     "frame-ancestors 'none'"
 )
 
+# --- Authentication ---------------------------------------------------------
+# The dashboard can write adapter code, launch a configured binary and set
+# credentials, so it must not trust "came from loopback". `picard web` prints
+# a URL carrying a random token; opening it sets an HttpOnly SameSite=Strict
+# cookie, and every other request needs that cookie (or the token as a header).
 
-@app.middleware("http")
-async def _security_middleware(request: Request, call_next):
-    client = request.client
-    if client is None or client.host not in ("127.0.0.1", "::1", "testclient"):
-        return JSONResponse(status_code=403, content={"error": "local access only"})
-    # Reject DNS-rebinding: a page on evil.example rebound to 127.0.0.1 arrives
-    # from a loopback client but carries its own Host header.
-    if client.host != "testclient":
-        raw_host = request.headers.get("host", "")
-        hostname = raw_host.rsplit(":", 1)[0] if not raw_host.endswith("]") else raw_host
-        if hostname.strip("[]") not in ("127.0.0.1", "localhost", "::1"):
-            return JSONResponse(status_code=403, content={"error": "invalid Host header"})
-    if request.method in ("POST", "PUT", "DELETE") and client.host != "testclient":
-        origin = request.headers.get("origin", "")
-        referer = request.headers.get("referer", "")
-        check_value = origin or referer
-        if not check_value or not any(check_value.startswith(o) for o in _SAFE_ORIGINS):
-            return JSONResponse(status_code=403, content={"error": "CSRF rejected"})
-    response = await call_next(request)
+_AUTH_COOKIE = "picard_session"
+_AUTH_TOKEN = os.environ.get("PICARD_WEB_TOKEN") or secrets.token_urlsafe(32)
+# Starlette's in-process TestClient reports the host "testclient"; it is exempt
+# from the network checks below so unit tests need no cookies or Host headers.
+
+
+def login_url(host: str = "127.0.0.1", port: int = 8471) -> str:
+    return f"http://{host}:{port}/?token={_AUTH_TOKEN}"
+
+
+def _token_ok(candidate: str) -> bool:
+    return bool(candidate) and hmac.compare_digest(
+        candidate.encode("utf-8"), _AUTH_TOKEN.encode("utf-8")
+    )
+
+
+def _authorized(request: Request) -> bool:
+    if _token_ok(request.cookies.get(_AUTH_COOKIE, "")):
+        return True
+    if _token_ok(request.headers.get("x-picard-token", "")):
+        return True
+    auth = request.headers.get("authorization", "")
+    return auth.lower().startswith("bearer ") and _token_ok(auth[7:].strip())
+
+
+def _add_security_headers(response):
     response.headers["Content-Security-Policy"] = _CSP
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -93,6 +126,46 @@ async def _security_middleware(request: Request, call_next):
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@app.middleware("http")
+async def _security_middleware(request: Request, call_next):
+    client = request.client
+    if client is None or client.host not in ("127.0.0.1", "::1", "testclient"):
+        return JSONResponse(status_code=403, content={"error": "local access only"})
+    enforce = client.host != "testclient"
+    if enforce:
+        # Reject DNS-rebinding: a page on evil.example rebound to 127.0.0.1
+        # arrives from a loopback client but carries its own Host header.
+        raw_host = request.headers.get("host", "")
+        hostname = raw_host.rsplit(":", 1)[0] if not raw_host.endswith("]") else raw_host
+        if hostname.strip("[]") not in _LOCAL_HOSTS:
+            return JSONResponse(status_code=403, content={"error": "invalid Host header"})
+        # Browsers label cross-site requests; refuse them for every method.
+        if request.headers.get("sec-fetch-site", "") == "cross-site":
+            return JSONResponse(status_code=403, content={"error": "cross-site request rejected"})
+        if request.method in ("POST", "PUT", "DELETE", "PATCH"):
+            check_value = request.headers.get("origin", "") or request.headers.get("referer", "")
+            if not check_value or not _origin_ok(check_value):
+                return JSONResponse(status_code=403, content={"error": "CSRF rejected"})
+        if (
+            request.method == "GET"
+            and request.url.path == "/"
+            and _token_ok(request.query_params.get("token", ""))
+        ):
+            resp = RedirectResponse("/", status_code=303)
+            resp.set_cookie(
+                _AUTH_COOKIE, _AUTH_TOKEN, httponly=True, samesite="strict", path="/",
+            )
+            return _add_security_headers(resp)
+        if not _authorized(request):
+            if request.url.path.startswith("/api/"):
+                return JSONResponse(status_code=401, content={"error": "authentication required"})
+            return PlainTextResponse(
+                "Authentication required. Open the URL printed by `picard web`.",
+                status_code=401,
+            )
+    return _add_security_headers(await call_next(request))
 
 
 _UI_HTML = (Path(__file__).parent / "ui.html").read_text(encoding="utf-8")
@@ -716,7 +789,21 @@ async def api_wizard_save(request: Request):
     from pathlib import Path as _Path
     if not _re.match(r'^[a-zA-Z0-9_\-]+\.py$', filename):
         raise HTTPException(status_code=400, detail="invalid filename")
+    if len(code) > 256 * 1024:
+        raise HTTPException(status_code=413, detail="code too large")
+    from picard.wizard import validate_adapter_code
+    problems = validate_adapter_code(code)
+    if problems:
+        raise HTTPException(status_code=422, detail={"problems": problems})
     adapters_dir = _Path(__file__).parent / "adapters"
+    # Never replace an existing module: that would let one request swap out
+    # base.py, __init__.py or a working adapter for arbitrary code.
+    taken = {p.name.lower() for p in adapters_dir.iterdir()}
+    if filename.lower() in taken or filename.startswith("__"):
+        raise HTTPException(
+            status_code=409,
+            detail=f"{filename} already exists; choose a new filename",
+        )
     out_path = adapters_dir / filename
     out_path.write_text(code, encoding="utf-8")
     return {"path": str(out_path), "filename": filename}
@@ -891,7 +978,7 @@ async def save_llm_config(request: Request):
 
 
 @app.get("/api/llm/models")
-async def llm_models_proxy(url: str, key: str = ""):
+async def llm_models_proxy(request: Request, url: str):
     """Proxy a /models request to any OpenAI-compatible LLM endpoint.
 
     The browser cannot call external URLs directly (CSP: connect-src 'self'),
@@ -899,20 +986,49 @@ async def llm_models_proxy(url: str, key: str = ""):
     """
     import httpx
 
+    # The key travels in a header, not the query string, so it stays out of
+    # access logs and browser history.
+    key = request.headers.get("x-llm-key", "")
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username:
+        raise HTTPException(status_code=400, detail="url must be http(s) without credentials")
     base = url.rstrip("/")
     models_url = base + "/models"
     headers: dict[str, str] = {}
     if key:
         headers["Authorization"] = f"Bearer {key}"
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
+        async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
             r = await client.get(models_url, headers=headers)
         r.raise_for_status()
+        if len(r.content) > 1024 * 1024:
+            raise HTTPException(status_code=502, detail="response too large")
         return JSONResponse(r.json())
     except httpx.HTTPStatusError as exc:
         raise HTTPException(status_code=exc.response.status_code, detail=str(exc))
+    except HTTPException:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc))
+
+
+_ENV_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{2,63}$")
+_env_names_cache: frozenset[str] | None = None
+
+
+def _known_env_names() -> frozenset[str]:
+    """Env vars the adapters declare (e.g. _TOKEN_ENV); the only ones settable."""
+    global _env_names_cache
+    if _env_names_cache is None:
+        pat = re.compile(r'^_[A-Z_]*ENV\s*=\s*"([A-Z][A-Z0-9_]+)"', re.M)
+        names: set[str] = set()
+        for f in (Path(__file__).parent / "adapters").glob("*.py"):
+            try:
+                names.update(pat.findall(f.read_text(encoding="utf-8", errors="ignore")))
+            except OSError:
+                continue
+        _env_names_cache = frozenset(names)
+    return _env_names_cache
 
 
 @app.post("/api/credentials/env")
@@ -926,11 +1042,17 @@ async def save_env_credential(request: Request):
         raise HTTPException(status_code=400, detail="name is required")
     if not value:
         raise HTTPException(status_code=400, detail="value is required")
+    # The name becomes a TOML key and an os.environ entry. Accept only the
+    # variables adapters declare, never PATH, PYTHONPATH, LD_PRELOAD and the like.
+    if not _ENV_NAME_RE.match(name) or name not in _known_env_names():
+        raise HTTPException(status_code=400, detail="unknown environment variable name")
+    if len(value) > 4096 or any(c in value for c in "\r\n\x00"):
+        raise HTTPException(status_code=400, detail="invalid value")
     _LLM_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
     text = _LLM_CONFIG_PATH.read_text(encoding="utf-8") if _LLM_CONFIG_PATH.exists() else ""
     # Remove existing entry for this key in [env] section
     # Strategy: parse simply -- replace key line if [env] exists, else append block
-    esc_val = value.replace('"', '\\"')
+    esc_val = json.dumps(value)[1:-1]  # JSON escaping is valid TOML
     if '[env]' in text:
         # Replace existing key if present
         pattern = _re.compile(r'^' + _re.escape(name) + r'\s*=.*$', _re.M)
@@ -1050,11 +1172,24 @@ async def tor_config_save(request: Request):
     import re, tomllib
     data = await request.json()
     binary = str(data.get("binary", "tor")).strip().strip('"').strip("'") or "tor"
-    socks_port = int(data.get("socks_port", 9050))
+    try:
+        socks_port = int(data.get("socks_port", 9050))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="socks_port must be an integer")
+    if not 1 <= socks_port <= 65535:
+        raise HTTPException(status_code=400, detail="socks_port out of range")
     socks_host = str(data.get("socks_host", "127.0.0.1")).strip() or "127.0.0.1"
-    # TOML uses \ as escape char -- double backslashes for Windows paths
-    binary_toml = binary.replace("\\", "\\\\")
-    socks_host_toml = socks_host.replace("\\", "\\\\")
+    if not re.fullmatch(r"[A-Za-z0-9.\-:\[\]]{1,253}", socks_host):
+        raise HTTPException(status_code=400, detail="invalid socks_host")
+    # This path is later executed by /api/tor/start, so it must be Tor itself.
+    if any(c in binary for c in '"\r\n\x00'):
+        raise HTTPException(status_code=400, detail="invalid binary path")
+    if Path(binary).name.lower() not in ("tor", "tor.exe"):
+        raise HTTPException(status_code=400, detail="binary must be the tor executable")
+    if (os.sep in binary or "/" in binary) and not Path(binary).is_file():
+        raise HTTPException(status_code=400, detail="tor binary not found at that path")
+    binary_toml = json.dumps(binary)[1:-1]  # JSON escaping is valid TOML
+    socks_host_toml = json.dumps(socks_host)[1:-1]
     cfg_path = Path.home() / ".picard" / "picard.toml"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
     text = cfg_path.read_text(encoding="utf-8") if cfg_path.exists() else ""
@@ -1423,4 +1558,5 @@ def serve(host: str = "127.0.0.1", port: int = 8471) -> None:
     orch = Orchestrator(adapters, index, journal=journal)
     _set_state(orch, index)
 
+    print(f"PICARD dashboard: {login_url(host, port)}", flush=True)
     uvicorn.run(app, host=host, port=port, log_level="info")

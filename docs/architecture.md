@@ -157,7 +157,7 @@ The `RaidPool` wraps multiple adapters and implements the `Adapter` interface:
 |-------|----------|-------------|----------|
 | RAID 0 | Stripe chunks round-robin | 2 | Sum of all |
 | RAID 1 | Mirror every chunk to N adapters | 2 | Smallest member |
-| RAID 5 | XOR parity across pool, one parity chunk per stripe | 3 | (N-1)/N of total |
+| RAID 5 | Each chunk split into N-1 data pieces plus one rotating XOR parity piece, one per adapter; survives losing or corrupting any one adapter, with no state kept between runs | 3 | (N-1)/N of total |
 | RAID 10 | Striped mirrors (mirror groups, striped across groups) | 4 | Half of total |
 
 RAID references are packed as JSON containing each member adapter's ref,
