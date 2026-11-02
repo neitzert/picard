@@ -72,6 +72,13 @@ async def _security_middleware(request: Request, call_next):
     client = request.client
     if client is None or client.host not in ("127.0.0.1", "::1", "testclient"):
         return JSONResponse(status_code=403, content={"error": "local access only"})
+    # Reject DNS-rebinding: a page on evil.example rebound to 127.0.0.1 arrives
+    # from a loopback client but carries its own Host header.
+    if client.host != "testclient":
+        raw_host = request.headers.get("host", "")
+        hostname = raw_host.rsplit(":", 1)[0] if not raw_host.endswith("]") else raw_host
+        if hostname.strip("[]") not in ("127.0.0.1", "localhost", "::1"):
+            return JSONResponse(status_code=403, content={"error": "invalid Host header"})
     if request.method in ("POST", "PUT", "DELETE") and client.host != "testclient":
         origin = request.headers.get("origin", "")
         referer = request.headers.get("referer", "")
