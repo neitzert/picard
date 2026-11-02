@@ -278,7 +278,8 @@ min_adapters = 4
 | `picard scatter-report` | Storage surface map across configured adapters |
 | `picard adapters` | List all registered adapters and their profiles |
 | `picard profiles` | List scatter profiles |
-| `picard recover` | Journal crash recovery |
+| `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
+| `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
 | `picard tor-check / tor-serve / tor-peer / tor-mount` | Tor operations |
 | `picard init` | Create default `picard.toml` |
 

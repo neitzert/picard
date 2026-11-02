@@ -1084,6 +1084,28 @@ def recover_cmd(
             )
 
 
+@app.command(name="rotate-key")
+def rotate_key_cmd(
+    adapter: str = typer.Argument(..., help="Adapter name whose sealing key to rotate."),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Seal new chunks for ADAPTER under a fresh sub-key.
+
+    Chunks already stored stay readable (each records the key version it used)
+    and are not rewritten. Only affects data stored with a key ring, that is
+    when a passphrase or keyfile was used to put it.
+    """
+    with _handle_errors():
+        idx_pp = os.environ.get("PICARD_INDEX_PASSPHRASE") or None
+        index = Index(db_path, passphrase=idx_pp)
+        try:
+            new = index.rotate_key_version(adapter)
+            index.flush()
+        finally:
+            index.close()
+        typer.echo(f"{adapter}: new chunks will use key version {new}")
+
+
 @app.command(name="mount")
 def mount_cmd(
     mountpoint: str = typer.Argument(..., help="Mount point (directory or drive letter)."),

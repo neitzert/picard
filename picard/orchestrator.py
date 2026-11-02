@@ -21,7 +21,7 @@ from picard.adapters.base import Adapter, StoredChunkRef
 from picard.cache import BlockCache
 from picard.chunker import Chunk, chunkify, reassemble
 from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
-from picard.envelope import ENVELOPE_OVERHEAD, seal, unseal
+from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
 from picard.index import Index
 from picard.journal import Journal
 from picard.keys import KeyRing
@@ -87,7 +87,33 @@ class Orchestrator:
         # format with a fresh derivation for every block (v2). Both are always
         # readable; this only chooses what new writes use.
         self._per_file_kdf = per_file_kdf
+        self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+
+    def _refresh_key_versions(self) -> None:
+        """Pick up key versions rotated by another process."""
+        if self._key_ring is not None:
+            self._key_ring.versions.update(self._index.get_key_versions())
+
+    def rotate_key(self, adapter_name: str) -> int:
+        """Seal new chunks for *adapter_name* under a fresh sub-key.
+
+        Chunks already stored keep working: each sealed chunk records the
+        key version it used. The new version is saved in the index.
+        Returns the new version.
+        """
+        if self._key_ring is None:
+            raise ValueError("no key ring: sealed chunks are not in use")
+        if adapter_name not in self._adapter_map:
+            raise LookupError(f"no adapter named {adapter_name!r}")
+        new = self._index.rotate_key_version(adapter_name)
+        self._key_ring.versions[adapter_name] = new
+        return new
+
+    def _unseal_wire(self, adapter_name: str, wire_str: str) -> str:
+        envelope = bytes.fromhex(wire_str)
+        sub_key = self._key_ring.get_sub_key(adapter_name, envelope_key_version(envelope))
+        return unseal(envelope, sub_key)
 
     def set_per_file_kdf(self, enabled: bool) -> None:
         """Choose the format for files written from now on."""
@@ -120,6 +146,7 @@ class Orchestrator:
         mode: int = 0o100644,
     ) -> Manifest:
         """Encrypt, chunk, scatter *data* and return its manifest."""
+        self._refresh_key_versions()
         total_blocks = math.ceil(len(data) / self._block_size) if data else 0
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
@@ -272,6 +299,7 @@ class Orchestrator:
         mode: int = 0o100644,
     ) -> Manifest:
         """Encrypt and scatter data from an async iterator, one block at a time."""
+        self._refresh_key_versions()
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
         version = self._index.get_next_version(path)
@@ -507,8 +535,7 @@ class Orchestrator:
                 )
                 wire_str = await adapter.read_chunk(ref)
                 if self._key_ring:
-                    sub_key = self._key_ring.get_sub_key(cr.adapter_name)
-                    encoded = unseal(bytes.fromhex(wire_str), sub_key)
+                    encoded = self._unseal_wire(cr.adapter_name, wire_str)
                 else:
                     encoded = wire_str
                 return cr, Chunk.decode(encoded)
@@ -930,8 +957,7 @@ class Orchestrator:
                 adapter.read_chunk(ref), timeout=self._adapter_timeout
             )
             if self._key_ring:
-                sub_key = self._key_ring.get_sub_key(cr.adapter_name)
-                encoded = unseal(bytes.fromhex(wire_str), sub_key)
+                encoded = self._unseal_wire(cr.adapter_name, wire_str)
             else:
                 encoded = wire_str
             return Chunk.decode(encoded)
@@ -996,13 +1022,13 @@ class Orchestrator:
             # The sealed envelope adds ENVELOPE_OVERHEAD bytes and is then hex
             # encoded (two characters per byte); size the chunk so the string
             # handed to the adapter still fits its limit.
-            limit = limit // 2 - ENVELOPE_OVERHEAD
+            limit = limit // 2 - MAX_ENVELOPE_OVERHEAD
         chunks = chunkify(ct, manifest.manifest_id, bi, limit)
 
         async def _write_one(chunk):
             encoded = chunk.encode()
             if self._key_ring:
-                sub_key = self._key_ring.get_sub_key(prof.name)
+                sub_key = self._key_ring.current_sub_key(prof.name)
                 wire = seal(encoded, sub_key, manifest.manifest_id)
                 wire_str = wire.hex()
             else:
