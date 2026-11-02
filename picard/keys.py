@@ -105,6 +105,13 @@ class KeyRing:
             self._cache[cache_key] = derive_sub_key(self._master, adapter_name, version)
         return self._cache[cache_key]
 
+    def current_version(self, adapter_name: str) -> int:
+        return self.versions.get(adapter_name, 1)
+
+    def current_sub_key(self, adapter_name: str) -> SubKey:
+        """The sub-key new data for *adapter_name* should be sealed with."""
+        return self.get_sub_key(adapter_name, self.current_version(adapter_name))
+
     def rotate(self, adapter_name: str) -> SubKey:
         current = self.versions.get(adapter_name, 1)
         new_version = current + 1

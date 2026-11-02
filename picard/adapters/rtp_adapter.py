@@ -74,17 +74,10 @@ class RtpAdapter(Adapter):
         return header + payload
 
     def _local_addr_for_dest(self) -> str:
-        """Local address the OS would use to reach the destination.
+        """Local address the OS would use to reach the destination."""
+        from picard.netsafe import local_address_for
 
-        A connected UDP socket sends nothing; it just makes the kernel pick a
-        route, so getsockname() tells us which interface address that is.
-        """
-        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        try:
-            probe.connect((self._dest_host, self._dest_port))
-            return probe.getsockname()[0]
-        finally:
-            probe.close()
+        return local_address_for(self._dest_host, self._dest_port)
 
     def _get_sock(self) -> socket.socket:
         """Return the shared send socket, creating it on first use.

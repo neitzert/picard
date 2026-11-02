@@ -159,7 +159,7 @@ The local index (AES-256-GCM encrypted SQLite) maps virtual paths to chunk locat
 
 ## Web Dashboard
 
-`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser.
+`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser. The page runs under a nonce-based Content-Security-Policy with no inline event handlers, so injected markup cannot run script.
 
 ![PICARD dashboard overview](docs/img/ui-overview.png)
 *Storage surface by category, adapter health, and encryption details at a glance.*
@@ -278,7 +278,8 @@ min_adapters = 4
 | `picard scatter-report` | Storage surface map across configured adapters |
 | `picard adapters` | List all registered adapters and their profiles |
 | `picard profiles` | List scatter profiles |
-| `picard recover` | Journal crash recovery |
+| `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
+| `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
 | `picard tor-check / tor-serve / tor-peer / tor-mount` | Tor operations |
 | `picard init` | Create default `picard.toml` |
 

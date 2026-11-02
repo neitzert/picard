@@ -43,6 +43,16 @@ CREATE TABLE IF NOT EXISTS journal_entries (
     created_at  TEXT NOT NULL,
     metadata    TEXT NOT NULL DEFAULT '{}'
 );
+
+-- Every chunk a put has written, recorded as it lands. The manifest is only
+-- saved when the put commits, so after a crash this table is the only record
+-- of which chunks on the backends belong to nothing.
+CREATE TABLE IF NOT EXISTS journal_chunks (
+    journal_id   TEXT NOT NULL,
+    adapter_name TEXT NOT NULL,
+    location     TEXT NOT NULL,
+    PRIMARY KEY (journal_id, adapter_name, location)
+);
 """
 
 
@@ -81,6 +91,31 @@ class Journal:
                 (json.dumps(metadata), journal_id),
             )
 
+    def record_chunk(self, journal_id: str, adapter_name: str, location: str) -> None:
+        """Note that an operation wrote this chunk (so a crash can clean it up)."""
+        with self._lock, self._conn:
+            self._conn.execute(
+                "INSERT OR IGNORE INTO journal_chunks VALUES (?,?,?)",
+                (journal_id, adapter_name, location),
+            )
+
+    def get_chunks(self, journal_id: str) -> list[tuple[str, str]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT adapter_name, location FROM journal_chunks WHERE journal_id=?",
+                (journal_id,),
+            ).fetchall()
+        return [(r["adapter_name"], r["location"]) for r in rows]
+
+    def forget_chunks(self, journal_id: str, chunks: list[tuple[str, str]]) -> None:
+        """Drop rows for chunks that have been deleted from their backend."""
+        with self._lock, self._conn:
+            self._conn.executemany(
+                "DELETE FROM journal_chunks "
+                "WHERE journal_id=? AND adapter_name=? AND location=?",
+                [(journal_id, a, loc) for a, loc in chunks],
+            )
+
     def commit(self, journal_id: str) -> None:
         with self._lock, self._conn:
             self._commit_raw(journal_id)
@@ -91,13 +126,24 @@ class Journal:
             "UPDATE journal_entries SET state=? WHERE journal_id=?",
             (JournalState.COMMITTED.value, journal_id),
         )
+        # The manifest now owns these chunks.
+        self._conn.execute("DELETE FROM journal_chunks WHERE journal_id=?", (journal_id,))
 
-    def rollback(self, journal_id: str) -> None:
+    def rollback(self, journal_id: str, *, keep_chunks: bool = False) -> None:
+        """Mark an operation rolled back.
+
+        Its chunk records are dropped too, unless *keep_chunks* (recovery uses
+        that when some chunks could not be deleted yet).
+        """
         with self._lock, self._conn:
             self._conn.execute(
                 "UPDATE journal_entries SET state=? WHERE journal_id=?",
                 (JournalState.ROLLED_BACK.value, journal_id),
             )
+            if not keep_chunks:
+                self._conn.execute(
+                    "DELETE FROM journal_chunks WHERE journal_id=?", (journal_id,)
+                )
 
     def get_incomplete(self) -> list[JournalEntry]:
         with self._lock:
@@ -129,6 +175,10 @@ class Journal:
                 cur = self._conn.execute(
                     "DELETE FROM journal_entries WHERE state IN (?, ?)",
                     (JournalState.COMMITTED.value, JournalState.ROLLED_BACK.value),
+                )
+                self._conn.execute(
+                    "DELETE FROM journal_chunks WHERE journal_id NOT IN "
+                    "(SELECT journal_id FROM journal_entries)"
                 )
                 return cur.rowcount
         from datetime import timedelta

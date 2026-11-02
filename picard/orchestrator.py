@@ -21,7 +21,7 @@ from picard.adapters.base import Adapter, StoredChunkRef
 from picard.cache import BlockCache
 from picard.chunker import Chunk, chunkify, reassemble
 from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
-from picard.envelope import ENVELOPE_OVERHEAD, seal, unseal
+from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
 from picard.index import Index
 from picard.journal import Journal
 from picard.keys import KeyRing
@@ -40,11 +40,12 @@ DEFAULT_BLOCK_SIZE = 64 * 1024  # 64 KiB
 class _WriteCtx:
     """Per-put state: the file key is derived once, when the first block needs it."""
 
-    __slots__ = ("file_key", "lock")
+    __slots__ = ("file_key", "lock", "jid")
 
     def __init__(self) -> None:
         self.file_key = None
         self.lock = asyncio.Lock()
+        self.jid: str | None = None  # journal entry to log written chunks under
 
 
 # Blocks at or above this size are encrypted off the event loop.
@@ -86,7 +87,33 @@ class Orchestrator:
         # format with a fresh derivation for every block (v2). Both are always
         # readable; this only chooses what new writes use.
         self._per_file_kdf = per_file_kdf
+        self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+
+    def _refresh_key_versions(self) -> None:
+        """Pick up key versions rotated by another process."""
+        if self._key_ring is not None:
+            self._key_ring.versions.update(self._index.get_key_versions())
+
+    def rotate_key(self, adapter_name: str) -> int:
+        """Seal new chunks for *adapter_name* under a fresh sub-key.
+
+        Chunks already stored keep working: each sealed chunk records the
+        key version it used. The new version is saved in the index.
+        Returns the new version.
+        """
+        if self._key_ring is None:
+            raise ValueError("no key ring: sealed chunks are not in use")
+        if adapter_name not in self._adapter_map:
+            raise LookupError(f"no adapter named {adapter_name!r}")
+        new = self._index.rotate_key_version(adapter_name)
+        self._key_ring.versions[adapter_name] = new
+        return new
+
+    def _unseal_wire(self, adapter_name: str, wire_str: str) -> str:
+        envelope = bytes.fromhex(wire_str)
+        sub_key = self._key_ring.get_sub_key(adapter_name, envelope_key_version(envelope))
+        return unseal(envelope, sub_key)
 
     def set_per_file_kdf(self, enabled: bool) -> None:
         """Choose the format for files written from now on."""
@@ -119,6 +146,7 @@ class Orchestrator:
         mode: int = 0o100644,
     ) -> Manifest:
         """Encrypt, chunk, scatter *data* and return its manifest."""
+        self._refresh_key_versions()
         total_blocks = math.ceil(len(data) / self._block_size) if data else 0
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
@@ -142,6 +170,7 @@ class Orchestrator:
         write_ctx = _WriteCtx()
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
+            write_ctx.jid = jid
         try:
             if self._journal and jid:
                 for bi in range(total_blocks):
@@ -180,10 +209,8 @@ class Orchestrator:
                 self._index.flush()
             else:
                 self._index.save_manifest(manifest)
-        except Exception:
-            await self._discard_chunks(manifest)
-            if self._journal and jid:
-                self._journal.rollback(jid)
+        except (Exception, asyncio.CancelledError):
+            await self._abort_put(manifest, jid)
             raise
         return manifest
 
@@ -272,6 +299,7 @@ class Orchestrator:
         mode: int = 0o100644,
     ) -> Manifest:
         """Encrypt and scatter data from an async iterator, one block at a time."""
+        self._refresh_key_versions()
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
         version = self._index.get_next_version(path)
@@ -292,6 +320,7 @@ class Orchestrator:
         write_ctx = _WriteCtx()
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
+            write_ctx.jid = jid
 
         try:
             hasher = hashlib.sha256()
@@ -342,10 +371,8 @@ class Orchestrator:
             else:
                 self._index.save_manifest(manifest)
 
-        except Exception:
-            await self._discard_chunks(manifest)
-            if self._journal and jid:
-                self._journal.rollback(jid)
+        except (Exception, asyncio.CancelledError):
+            await self._abort_put(manifest, jid)
             raise
 
         return manifest
@@ -508,8 +535,7 @@ class Orchestrator:
                 )
                 wire_str = await adapter.read_chunk(ref)
                 if self._key_ring:
-                    sub_key = self._key_ring.get_sub_key(cr.adapter_name)
-                    encoded = unseal(bytes.fromhex(wire_str), sub_key)
+                    encoded = self._unseal_wire(cr.adapter_name, wire_str)
                 else:
                     encoded = wire_str
                 return cr, Chunk.decode(encoded)
@@ -537,7 +563,18 @@ class Orchestrator:
                     block_report["verified"] += 1
 
             if block_ok and raw_chunks:
-                ct = reassemble(raw_chunks)
+                try:
+                    ct = reassemble(
+                        raw_chunks, expected_total=len(block.chunks),
+                        expected_block=block.block_index,
+                    )
+                except ValueError as exc:
+                    block_report["corrupt"] = True
+                    block_report["errors"].append({
+                        "block_index": block.block_index,
+                        "error": f"cannot reassemble: {exc}",
+                    })
+                    return block_report
                 if not hmac.compare_digest(block_digest(ct), block.digest):
                     block_report["corrupt"] = True
                     block_report["errors"].append({
@@ -784,35 +821,100 @@ class Orchestrator:
     # --- recovery ----------------------------------------------------------
 
     async def recover(self) -> dict:
-        """Clean up incomplete journal entries from crashed operations."""
+        """Clean up after puts that never finished (a crash or a killed process).
+
+        Every chunk such a put wrote is listed in the journal, so each one is
+        deleted from its backend and the entry is closed. An entry whose chunks
+        could not all be deleted (backend down) stays open and is retried on
+        the next call. Run this at startup or when no writes are in flight:
+        an unfinished put looks the same as one still running.
+
+        Note: with an encrypted index the journal only reaches disk when the
+        index is flushed, so a hard kill mid-put can lose those records.
+        """
         if self._journal is None:
-            return {"recovered": 0, "cleaned_chunks": 0}
+            return {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
         entries = self._journal.get_incomplete()
         cleaned_chunks = 0
+        failed_chunks = 0
+        recovered = 0
         for entry in entries:
+            candidates: dict[tuple[str, str], None] = {
+                key: None for key in self._journal.get_chunks(entry.journal_id)
+            }
             manifest = self._index.get_manifest(entry.manifest_id)
             if manifest is not None:
-                delete_coros = []
-                for block in manifest.blocks:
-                    for cr in block.chunks:
-                        try:
-                            adapter = self._adapter_by_name(cr.adapter_name)
-                            ref = StoredChunkRef(
-                                adapter_name=cr.adapter_name, location=cr.location,
-                            )
-                            delete_coros.append(adapter.delete_chunk(ref))
-                        except Exception:
-                            pass
-                if delete_coros:
-                    results = await asyncio.gather(
-                        *delete_coros, return_exceptions=True,
+                still_used = self._index.chunk_locations_in_use(
+                    {
+                        (cr.adapter_name, cr.location)
+                        for b in manifest.blocks for cr in b.chunks
+                    },
+                    {manifest.manifest_id},
+                )
+                for b in manifest.blocks:
+                    for cr in b.chunks:
+                        key = (cr.adapter_name, cr.location)
+                        if key not in still_used:
+                            candidates[key] = None
+
+            # The journal logs a chunk only after its write returns, so one that
+            # landed an instant before the process died is not in it. Chunks
+            # carry the put's manifest id, so adapters that can list by id
+            # reveal those too. Best effort: an adapter that cannot list, or a
+            # pool whose members are not registered here, never blocks recovery.
+            swept = 0
+            for adapter in self._adapters:
+                try:
+                    listed = await asyncio.wait_for(
+                        adapter.list_chunks(entry.manifest_id),
+                        timeout=self._adapter_timeout,
                     )
-                    cleaned_chunks += sum(
-                        1 for r in results if not isinstance(r, Exception)
+                except Exception:
+                    continue
+                for ref in listed:
+                    key = (ref.adapter_name, ref.location)
+                    if key in candidates or ref.adapter_name not in self._adapter_map:
+                        continue
+                    try:
+                        await asyncio.wait_for(
+                            self._adapter_map[ref.adapter_name].delete_chunk(ref),
+                            timeout=self._adapter_timeout,
+                        )
+                        swept += 1
+                    except Exception:
+                        pass
+            cleaned_chunks += swept
+
+            gone: list[tuple[str, str]] = []
+            failed = 0
+            for adapter_name, location in candidates:
+                try:
+                    adapter = self._adapter_by_name(adapter_name)
+                    await asyncio.wait_for(
+                        adapter.delete_chunk(
+                            StoredChunkRef(adapter_name=adapter_name, location=location)
+                        ),
+                        timeout=self._adapter_timeout,
                     )
+                except Exception:
+                    failed += 1
+                    continue
+                gone.append((adapter_name, location))
+            cleaned_chunks += len(gone)
+            failed_chunks += failed
+            if gone:
+                self._journal.forget_chunks(entry.journal_id, gone)
+            if failed:
+                continue  # leave it open; the next recover() retries
+            if manifest is not None:
                 self._index.delete_manifest(manifest.manifest_id)
             self._journal.rollback(entry.journal_id)
-        return {"recovered": len(entries), "cleaned_chunks": cleaned_chunks}
+            recovered += 1
+        return {
+            "recovered": recovered,
+            "cleaned_chunks": cleaned_chunks,
+            "failed_chunks": failed_chunks,
+        }
 
     # --- internal ----------------------------------------------------------
 
@@ -855,8 +957,7 @@ class Orchestrator:
                 adapter.read_chunk(ref), timeout=self._adapter_timeout
             )
             if self._key_ring:
-                sub_key = self._key_ring.get_sub_key(cr.adapter_name)
-                encoded = unseal(bytes.fromhex(wire_str), sub_key)
+                encoded = self._unseal_wire(cr.adapter_name, wire_str)
             else:
                 encoded = wire_str
             return Chunk.decode(encoded)
@@ -867,7 +968,10 @@ class Orchestrator:
             raw_chunks = list(
                 await asyncio.gather(*(_fetch_chunk(cr) for cr in block.chunks))
             )
-        ct = reassemble(raw_chunks)
+        ct = reassemble(
+            raw_chunks, expected_total=len(block.chunks),
+            expected_block=block.block_index,
+        )
         if not hmac.compare_digest(block_digest(ct), block.digest):
             raise ValueError(
                 f"block {block.block_index} digest mismatch — data may be corrupted"
@@ -918,13 +1022,13 @@ class Orchestrator:
             # The sealed envelope adds ENVELOPE_OVERHEAD bytes and is then hex
             # encoded (two characters per byte); size the chunk so the string
             # handed to the adapter still fits its limit.
-            limit = limit // 2 - ENVELOPE_OVERHEAD
+            limit = limit // 2 - MAX_ENVELOPE_OVERHEAD
         chunks = chunkify(ct, manifest.manifest_id, bi, limit)
 
         async def _write_one(chunk):
             encoded = chunk.encode()
             if self._key_ring:
-                sub_key = self._key_ring.get_sub_key(prof.name)
+                sub_key = self._key_ring.current_sub_key(prof.name)
                 wire = seal(encoded, sub_key, manifest.manifest_id)
                 wire_str = wire.hex()
             else:
@@ -932,6 +1036,10 @@ class Orchestrator:
             ref = await asyncio.wait_for(
                 adapter.write_chunk(wire_str), timeout=self._adapter_timeout
             )
+            if self._journal is not None and ctx is not None and ctx.jid:
+                # Logged before anything else can fail, so a crash after this
+                # point leaves a record recover() can act on.
+                self._journal.record_chunk(ctx.jid, ref.adapter_name, ref.location)
             chunk_digest = hashlib.sha256(
                 wire_str.encode() if isinstance(wire_str, str) else wire_str
             ).hexdigest()
@@ -974,6 +1082,33 @@ class Orchestrator:
             return 0
         results = await asyncio.gather(*coros, return_exceptions=True)
         return sum(1 for r in results if r is True)
+
+    async def _abort_put(self, manifest: Manifest, jid: str | None) -> None:
+        """Undo a put that failed or was cancelled.
+
+        Removes what the manifest knows about, then everything the journal saw
+        written. If a backend refuses a delete the journal entry stays open so
+        recover() retries, instead of forgetting a chunk nobody else will find.
+        """
+        await self._discard_chunks(manifest)
+        if self._journal is None or not jid:
+            return
+        remaining = 0
+        gone: list[tuple[str, str]] = []
+        for adapter_name, location in self._journal.get_chunks(jid):
+            try:
+                adapter = self._adapter_by_name(adapter_name)
+                await adapter.delete_chunk(
+                    StoredChunkRef(adapter_name=adapter_name, location=location)
+                )
+            except Exception:
+                remaining += 1
+                continue
+            gone.append((adapter_name, location))
+        if gone:
+            self._journal.forget_chunks(jid, gone)
+        if remaining == 0:
+            self._journal.rollback(jid)
 
     async def _discard_chunks(self, manifest: Manifest) -> None:
         """Remove every chunk a failed put already wrote."""

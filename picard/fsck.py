@@ -8,7 +8,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, StoredChunkRef
 from picard.chunker import Chunk, reassemble
-from picard.envelope import unseal
+from picard.envelope import envelope_key_version, unseal
 from picard.index import Index
 from picard.journal import Journal
 from picard.keys import KeyRing
@@ -89,8 +89,11 @@ async def fsck(
                         )
                         wire_str = await adapter.read_chunk(ref)
                         if key_ring:
-                            sub_key = key_ring.get_sub_key(cr.adapter_name)
-                            encoded = unseal(bytes.fromhex(wire_str), sub_key)
+                            envelope = bytes.fromhex(wire_str)
+                            sub_key = key_ring.get_sub_key(
+                                cr.adapter_name, envelope_key_version(envelope)
+                            )
+                            encoded = unseal(envelope, sub_key)
                         else:
                             encoded = wire_str
                         raw_chunks.append(Chunk.decode(encoded))

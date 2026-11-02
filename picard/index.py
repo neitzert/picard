@@ -71,6 +71,12 @@ CREATE TABLE IF NOT EXISTS chunks (
         REFERENCES blocks(manifest_id, block_index)
 );
 
+-- Current sealing key version per adapter (see keys.KeyRing.rotate).
+CREATE TABLE IF NOT EXISTS key_versions (
+    adapter_name TEXT PRIMARY KEY,
+    version      INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_manifests_path ON manifests(path);
 CREATE INDEX IF NOT EXISTS idx_manifests_parent ON manifests(parent_path);
 CREATE INDEX IF NOT EXISTS idx_manifests_path_version ON manifests(path, version);
@@ -445,6 +451,26 @@ class Index:
             version=_col("version", 1),
             parent_path=_col("parent_path", ""),
         )
+
+    def get_key_versions(self) -> dict[str, int]:
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT adapter_name, version FROM key_versions"
+            ).fetchall()
+        return {r["adapter_name"]: r["version"] for r in rows}
+
+    def rotate_key_version(self, adapter_name: str) -> int:
+        """Advance and persist the key version for *adapter_name*; returns the new one."""
+        with self._write_lock, self._conn:
+            row = self._conn.execute(
+                "SELECT version FROM key_versions WHERE adapter_name=?", (adapter_name,)
+            ).fetchone()
+            new = (row["version"] if row else 1) + 1
+            self._conn.execute(
+                "INSERT OR REPLACE INTO key_versions VALUES (?,?)", (adapter_name, new)
+            )
+        self._autoflush()
+        return new
 
     def get_next_version(self, path: str) -> int:
         with self._write_lock:

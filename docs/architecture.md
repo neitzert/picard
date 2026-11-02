@@ -110,8 +110,23 @@ Argon2id --> master key (32 bytes)
            AES-256-GCM --> sealed envelope per chunk
 ```
 
-The `KeyRing` manages sub-key derivation and rotation. Version-based rotation
-allows key changes without re-encrypting existing data.
+The `KeyRing` manages sub-key derivation and rotation.
+
+**Rotation.** `picard rotate-key ADAPTER` (or `Orchestrator.rotate_key`) moves one adapter to the
+next sub-key version. New chunks for that adapter are sealed under the new key; chunks already
+stored are left alone and stay readable, because every sealed envelope records the key version
+that sealed it:
+
+```
+v1: [1 1B][tag 8B][nonce 12B][ciphertext+tag]            sub-key version 1 (37 bytes overhead)
+v2: [2 1B][key_version 2B][tag 8B][nonce 12B][ciphertext+tag]   later versions (39 bytes overhead)
+```
+
+The current version of each adapter is stored in the index (table `key_versions`), so it survives
+restarts and is picked up by other running processes at the start of their next write. Rotation does
+not re-encrypt existing chunks: data sealed under an old key stays protected by that key until it
+is rewritten. It limits how much data any one sub-key ever protects, and it is how you stop using a
+sub-key you no longer trust for new data.
 
 ## PCHK Wire Format
 
