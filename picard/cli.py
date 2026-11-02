@@ -1076,6 +1076,12 @@ def recover_cmd(
         result = asyncio.run(orch.recover())
         typer.echo(f"Recovered {result['recovered']} incomplete operations")
         typer.echo(f"Cleaned {result['cleaned_chunks']} orphan chunks")
+        if result.get("failed_chunks"):
+            typer.echo(
+                f"{result['failed_chunks']} chunks could not be deleted (backend unavailable?); "
+                f"run recover again later",
+                err=True,
+            )
 
 
 @app.command(name="mount")

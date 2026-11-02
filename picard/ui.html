@@ -2588,8 +2588,8 @@ async function runRecover() {
   try {
     const result = await api('/recover', { method: 'POST' });
     const recovered = result.recovered ?? result.entries ?? 0;
-    const errors = result.errors ?? 0;
-    toast(`Recovery complete: ${recovered} recovered, ${errors} errors`);
+    const errors = (result.errors ?? 0) + (result.failed_chunks ?? 0);
+    toast(`Recovery complete: ${recovered} recovered, ${result.cleaned_chunks ?? 0} chunks removed, ${errors} errors`, errors > 0);
     loadJournal();
   } catch (e) { toast(e.message, true); }
 }

@@ -73,6 +73,25 @@ def make(per_file=True, adapter=None, index=None, key_ring=None, block_size=1024
     return orch, idx, ad
 
 
+def swap_blocks_and_forge_headers(idx, ad, path="/f"):
+    """Swap blocks 0 and 1 in the index, then rewrite the chunk headers to match.
+
+    A header that names the wrong block is already caught by reassemble(), so an
+    attacker who wants the swap to get further has to forge it as well. This
+    leaves only the cryptography (and the plaintext hash) to notice.
+    """
+    m = idx.get_manifest_by_path(path)
+    b0, b1 = sorted(m.blocks, key=lambda b: b.block_index)
+    b0.chunks, b1.chunks = b1.chunks, b0.chunks
+    b0.digest, b1.digest = b1.digest, b0.digest
+    for blk in (b0, b1):
+        for c in blk.chunks:
+            parts = ad.store[c.location].split(":")
+            parts[3] = str(blk.block_index)
+            ad.store[c.location] = ":".join(parts)
+    idx.save_manifest(m)
+
+
 @pytest.fixture
 def argon_calls(monkeypatch):
     """Count real Argon2id derivations and record which threads ran them."""
@@ -281,26 +300,29 @@ class TestOrchestrator:
             assert await orch.get("/one", PP) == b"x"
 
     async def test_reordered_blocks_are_rejected_in_v3(self):
-        orch, idx, _ = make(per_file=True)
-        data = os.urandom(2048)  # two blocks
-        await orch.put("/f", data, PP)
-        m = idx.get_manifest_by_path("/f")
-        b0, b1 = sorted(m.blocks, key=lambda b: b.block_index)
-        b0.chunks, b1.chunks = b1.chunks, b0.chunks
-        b0.digest, b1.digest = b1.digest, b0.digest
-        idx.save_manifest(m)
+        orch, idx, ad = make(per_file=True)
+        await orch.put("/f", os.urandom(2048), PP)  # two blocks
+        swap_blocks_and_forge_headers(idx, ad)
         with pytest.raises(InvalidTag):
             await orch.get("/f", PP)
 
     async def test_reordered_blocks_in_the_old_format_are_only_caught_by_the_hash(self):
-        orch, idx, _ = make(per_file=False)
+        orch, idx, ad = make(per_file=False)
+        await orch.put("/f", os.urandom(2048), PP)
+        swap_blocks_and_forge_headers(idx, ad)
+        with pytest.raises(ValueError, match="hash"):
+            await orch.get("/f", PP)
+
+    @pytest.mark.parametrize("per_file", [True, False])
+    async def test_unforged_swap_is_caught_by_the_chunk_header(self, per_file):
+        orch, idx, ad = make(per_file=per_file)
         await orch.put("/f", os.urandom(2048), PP)
         m = idx.get_manifest_by_path("/f")
         b0, b1 = sorted(m.blocks, key=lambda b: b.block_index)
         b0.chunks, b1.chunks = b1.chunks, b0.chunks
         b0.digest, b1.digest = b1.digest, b0.digest
         idx.save_manifest(m)
-        with pytest.raises(ValueError, match="hash"):
+        with pytest.raises(ValueError, match="expected"):
             await orch.get("/f", PP)
 
     async def test_crypto_runs_off_the_event_loop_in_both_modes(self, argon_calls):
