@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import socket
 from urllib.parse import urlparse
 
 _LOOPBACK = {"localhost", "127.0.0.1", "::1"}
@@ -48,3 +49,18 @@ def resolve_password(
         f"{what}: no password given for non-local host {host!r}; "
         f"pass password=... or set {env}"
     )
+
+
+def local_address_for(host: str, port: int) -> str:
+    """The local interface address the OS would use to reach host:port.
+
+    A connected UDP socket sends nothing; it only makes the kernel pick a
+    route, so getsockname() names the one interface we need. Use this instead
+    of binding to 0.0.0.0 when only that interface has to be reachable.
+    """
+    family, _type, _proto, _canon, sockaddr = socket.getaddrinfo(
+        host, port, type=socket.SOCK_DGRAM
+    )[0]
+    with socket.socket(family, socket.SOCK_DGRAM) as probe:
+        probe.connect(sockaddr)
+        return probe.getsockname()[0]

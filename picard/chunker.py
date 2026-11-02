@@ -96,16 +96,52 @@ def chunkify(
     return chunks
 
 
-def reassemble(chunks: list[Chunk]) -> bytes:
-    """Reassemble sorted chunks back into the original ciphertext block.
+# A block is at most 64 MiB of plaintext split into chunks of at least a few
+# hundred bytes, so this is far above anything legitimate and far below what
+# would let a hostile backend make the client build a huge list.
+MAX_CHUNKS_PER_BLOCK = 1 << 20
 
-    Raises if any chunks are missing.
+
+def reassemble(
+    chunks: list[Chunk],
+    *,
+    expected_total: int | None = None,
+    expected_block: int | None = None,
+) -> bytes:
+    """Reassemble the chunks of ONE block back into the original ciphertext.
+
+    Chunks come from storage backends we do not trust, so nothing a chunk says
+    about itself is believed: pass *expected_total* (the manifest's chunk count)
+    and *expected_block* (the block being read) and every chunk must agree with
+    them, belong to the same block, and any duplicate index must carry
+    identical data. Raises ValueError otherwise,
+    and when chunks are missing.
     """
     if not chunks:
         raise ValueError("no chunks to reassemble")
-    total = chunks[0].total_chunks
-    by_index = {c.chunk_index: c for c in chunks}
-    missing = [i for i in range(total) if i not in by_index]
-    if missing:
+    first = chunks[0]
+    total = expected_total if expected_total is not None else first.total_chunks
+    if not 1 <= total <= MAX_CHUNKS_PER_BLOCK:
+        raise ValueError(f"implausible chunk count: {total}")
+    if expected_block is not None and first.block_index != expected_block:
+        raise ValueError(
+            f"chunks belong to block {first.block_index}, expected {expected_block}"
+        )
+    by_index: dict[int, Chunk] = {}
+    for c in chunks:
+        if c.manifest_id != first.manifest_id or c.block_index != first.block_index:
+            raise ValueError("chunks belong to different blocks")
+        if c.total_chunks != total:
+            raise ValueError(
+                f"chunk {c.chunk_index} claims {c.total_chunks} chunks, expected {total}"
+            )
+        if not 0 <= c.chunk_index < total:
+            raise ValueError(f"chunk index {c.chunk_index} outside 0..{total - 1}")
+        prev = by_index.get(c.chunk_index)
+        if prev is not None and prev.payload != c.payload:
+            raise ValueError(f"conflicting copies of chunk {c.chunk_index}")
+        by_index[c.chunk_index] = c
+    if len(by_index) != total:
+        missing = [i for i in range(total) if i not in by_index]
         raise ValueError(f"missing chunk indices: {missing}")
     return b"".join(by_index[i].payload for i in range(total))

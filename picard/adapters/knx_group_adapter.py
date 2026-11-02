@@ -13,6 +13,7 @@ import json
 import uuid
 from typing import Sequence
 
+from picard.netsafe import local_address_for
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
 _NAME = "knx-group"
@@ -31,7 +32,7 @@ class KnxGroupAdapter(Adapter):
         *,
         host: str = "localhost",
         port: int = 3671,
-        local_ip: str = "0.0.0.0",
+        local_ip: str | None = None,
         max_chunk_bytes: int = _MAX_BYTES,
     ) -> None:
         self._host = host
@@ -75,7 +76,7 @@ class KnxGroupAdapter(Adapter):
                     connection_type=xknx.io.ConnectionType.TUNNELING,
                     gateway_ip=self._host,
                     gateway_port=self._port,
-                    local_ip=self._local_ip,
+                    local_ip=self._local_ip or local_address_for(self._host, self._port),
                 ),
             ) as xknx_inst:
                 for i, byte_val in enumerate(data):

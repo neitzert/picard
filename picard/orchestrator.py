@@ -537,7 +537,18 @@ class Orchestrator:
                     block_report["verified"] += 1
 
             if block_ok and raw_chunks:
-                ct = reassemble(raw_chunks)
+                try:
+                    ct = reassemble(
+                        raw_chunks, expected_total=len(block.chunks),
+                        expected_block=block.block_index,
+                    )
+                except ValueError as exc:
+                    block_report["corrupt"] = True
+                    block_report["errors"].append({
+                        "block_index": block.block_index,
+                        "error": f"cannot reassemble: {exc}",
+                    })
+                    return block_report
                 if not hmac.compare_digest(block_digest(ct), block.digest):
                     block_report["corrupt"] = True
                     block_report["errors"].append({
@@ -867,7 +878,10 @@ class Orchestrator:
             raw_chunks = list(
                 await asyncio.gather(*(_fetch_chunk(cr) for cr in block.chunks))
             )
-        ct = reassemble(raw_chunks)
+        ct = reassemble(
+            raw_chunks, expected_total=len(block.chunks),
+            expected_block=block.block_index,
+        )
         if not hmac.compare_digest(block_digest(ct), block.digest):
             raise ValueError(
                 f"block {block.block_index} digest mismatch — data may be corrupted"
