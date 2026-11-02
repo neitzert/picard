@@ -636,6 +636,138 @@ _REQUIRED_METHODS = {"write_chunk", "read_chunk", "delete_chunk", "list_chunks",
 _REQUIRED_CONSTANTS = {"_NAME", "_BASE", "_TOKEN_ENV", "_API_DOCS_URL", "_API_VERSION", "_LAST_VERIFIED", "_AUTH_TYPE"}
 
 
+# Calls allowed while a module is being imported (constants, loggers, locks).
+# Anything else at module or class level would run as soon as the adapter is
+# imported, which happens for every installed adapter at startup.
+_IMPORT_TIME_CALLS = frozenset({
+    "frozenset", "set", "dict", "list", "tuple", "str", "int", "float", "bool",
+    "bytes", "re.compile", "logging.getLogger", "os.environ.get", "os.getenv",
+    "Path", "pathlib.Path", "field", "dataclasses.field", "dataclass",
+    "dataclasses.dataclass", "threading.Lock", "threading.RLock", "defaultdict",
+    "collections.defaultdict", "OrderedDict", "collections.OrderedDict",
+    "TypeVar", "staticmethod", "classmethod", "property",
+    # pure helpers
+    "struct.pack", "struct.Struct", "struct.calcsize", "hasattr", "len",
+    "os.path.join", "os.uname", "base64.b64decode", "base64.urlsafe_b64decode",
+    "bytes.fromhex",
+})
+
+
+def _dotted_name(node: ast.AST) -> str:
+    parts: list[str] = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        parts.append(node.id)
+        return ".".join(reversed(parts))
+    return ""
+
+
+def _expr_runs_only_safe_calls(node: ast.AST | None) -> bool:
+    if node is None:
+        return True
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Call):
+            name = _dotted_name(sub.func)
+            if name not in _IMPORT_TIME_CALLS and not name.endswith(("Error", "Exception", "Warning")):
+                return False
+        if isinstance(sub, (ast.Await, ast.Yield, ast.YieldFrom)):
+            return False
+    return True
+
+
+# A decorator is a call into whatever it names, so a bare ``@helper`` defined in
+# the same file would run its body at import. Only well-known ones are allowed.
+_SAFE_DECORATORS = frozenset({
+    "staticmethod", "classmethod", "property", "dataclass", "dataclasses.dataclass",
+    "abstractmethod", "abc.abstractmethod", "override", "typing.override",
+    "overload", "typing.overload", "final", "typing.final", "functools.wraps",
+    "contextmanager", "contextlib.contextmanager", "asynccontextmanager",
+    "contextlib.asynccontextmanager", "lru_cache", "functools.lru_cache",
+    "cache", "functools.cache",
+})
+
+
+def _decorator_is_safe(dec: ast.AST, extra: frozenset[str] = frozenset()) -> bool:
+    target = dec.func if isinstance(dec, ast.Call) else dec
+    name = _dotted_name(target)
+    if name.rsplit(".", 1)[-1] in ("setter", "getter", "deleter") and "." in name:
+        return True  # accessor of a property defined earlier in the class
+    if name not in _SAFE_DECORATORS and name not in extra:
+        return False
+    return not isinstance(dec, ast.Call) or all(
+        _expr_runs_only_safe_calls(a) for a in [*dec.args, *[k.value for k in dec.keywords]]
+    )
+
+
+def _def_header_is_safe(node: ast.AST, extra: frozenset[str] = frozenset()) -> bool:
+    """Decorators, default arguments and base classes run at definition time."""
+    if not all(_decorator_is_safe(d, extra) for d in getattr(node, "decorator_list", [])):
+        return False
+    exprs: list[ast.AST | None] = []
+    if isinstance(node, ast.ClassDef):
+        exprs += list(node.bases) + [k.value for k in node.keywords]
+    else:
+        args = node.args  # type: ignore[attr-defined]
+        exprs += list(args.defaults) + [d for d in args.kw_defaults if d is not None]
+    return all(_expr_runs_only_safe_calls(e) for e in exprs)
+
+
+def _is_main_guard(node: ast.If) -> bool:
+    t = node.test
+    return (
+        isinstance(t, ast.Compare)
+        and isinstance(t.left, ast.Name) and t.left.id == "__name__"
+        and len(t.comparators) == 1
+        and isinstance(t.comparators[0], ast.Constant)
+        and t.comparators[0].value == "__main__"
+    )
+
+
+def _import_time_problems(
+    body: list[ast.stmt], where: str = "module",
+    extra: frozenset[str] = frozenset(),
+) -> list[str]:
+    problems: list[str] = []
+    for stmt in body:
+        if isinstance(stmt, (ast.Import, ast.ImportFrom, ast.Pass)):
+            continue
+        if isinstance(stmt, ast.Raise):
+            # e.g. re-raising ImportError for a missing optional dependency
+            if not _expr_runs_only_safe_calls(stmt.exc):
+                problems.append(f"line {stmt.lineno}: raise expression calls code at import time")
+            continue
+        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not _def_header_is_safe(stmt, extra):
+                problems.append(f"line {stmt.lineno}: decorator or default argument runs code at import time")
+        elif isinstance(stmt, ast.ClassDef):
+            if not _def_header_is_safe(stmt, extra):
+                problems.append(f"line {stmt.lineno}: class header runs code at import time")
+            problems += _import_time_problems(stmt.body, f"class {stmt.name}", extra)
+        elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant):
+            continue  # docstring
+        elif isinstance(stmt, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            if not _expr_runs_only_safe_calls(getattr(stmt, "value", None)):
+                problems.append(f"line {stmt.lineno}: assignment calls code at import time")
+        elif isinstance(stmt, ast.Try):
+            for block in (stmt.body, stmt.orelse, stmt.finalbody, *[h.body for h in stmt.handlers]):
+                problems += _import_time_problems(block, where, extra)
+        elif isinstance(stmt, ast.If) and _is_main_guard(stmt):
+            continue  # only runs when executed as a script, never on import
+        elif isinstance(stmt, ast.If):
+            if not _expr_runs_only_safe_calls(stmt.test):
+                problems.append(f"line {stmt.lineno}: condition calls code at import time")
+            problems += _import_time_problems(stmt.body, where, extra)
+            problems += _import_time_problems(stmt.orelse, where, extra)
+        else:
+            problems.append(
+                f"line {stmt.lineno}: {type(stmt).__name__} statement in {where} body "
+                f"would run at import time"
+            )
+    return problems
+
+
 def validate_adapter_code(code: str) -> list[str]:
     """Return a list of problems found in the generated adapter code."""
     problems: list[str] = []
@@ -663,7 +795,10 @@ def validate_adapter_code(code: str) -> list[str]:
         problems.append("No class definition found")
         return problems
 
-    cls = classes[0]
+    def _is_adapter(c: ast.ClassDef) -> bool:
+        return any(_dotted_name(b).rsplit(".", 1)[-1] == "Adapter" for b in c.bases)
+
+    cls = next((c for c in classes if _is_adapter(c)), classes[0])
     methods = {n.name for n in ast.walk(cls) if isinstance(n, ast.FunctionDef) or isinstance(n, ast.AsyncFunctionDef)}
     for method in _REQUIRED_METHODS:
         if method not in methods:
@@ -685,6 +820,23 @@ def validate_adapter_code(code: str) -> list[str]:
                     problems.append("RuntimeError in __init__ -- move credential check to write_chunk")
             break
 
+    # ``@register_adapter`` is the project's own registry hook. Trust it only
+    # when imported from picard.registry and not redefined in this file.
+    from_registry = {
+        (a.asname or a.name)
+        for n in tree.body
+        if isinstance(n, ast.ImportFrom) and n.module == "picard.registry"
+        for a in n.names
+        if a.name == "register_adapter"
+    }
+    defined_here = {
+        n.name for n in tree.body
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+    } | {
+        t.id for n in tree.body if isinstance(n, ast.Assign)
+        for t in n.targets if isinstance(t, ast.Name)
+    }
+    problems += _import_time_problems(tree.body, extra=frozenset(from_registry - defined_here))
     return problems
 
 
