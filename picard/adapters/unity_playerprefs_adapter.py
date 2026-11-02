@@ -14,7 +14,7 @@ import re
 import uuid
 from pathlib import Path
 from typing import Sequence
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
 from defusedxml import ElementTree as DET
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef

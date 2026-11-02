@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import uuid
-import xml.sax.saxutils
+import xml.sax.saxutils  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef

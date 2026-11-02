@@ -33,10 +33,10 @@ class OkRuPostAdapter(Adapter):
         self._session = None
 
     def _sig(self, params: dict) -> str:
-        session_secret = hashlib.md5(
+        session_secret = hashlib.md5(  # nosemgrep: python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5 (OK.ru API signature scheme mandates MD5)
             (self._token + self._app_secret).encode()).hexdigest()
         sorted_params = "".join(f"{k}={v}" for k, v in sorted(params.items()))
-        return hashlib.md5((sorted_params + session_secret).encode()).hexdigest()
+        return hashlib.md5((sorted_params + session_secret).encode()).hexdigest()  # nosemgrep: python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5
 
     async def _sess(self):
         if self._session is None:

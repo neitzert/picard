@@ -113,7 +113,7 @@ class OpcuaAdapter(Adapter):
 
             client.set_user(self._username)
 
-            client.set_password(self._password or "")
+            client.set_password(self._password or "")  # nosemgrep: python.django.security.audit.unvalidated-password.unvalidated-password  (outbound client credential, not a Django password)
 
         await client.connect()
 

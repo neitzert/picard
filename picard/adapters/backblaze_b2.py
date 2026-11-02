@@ -101,7 +101,7 @@ class BackblazeB2Adapter(Adapter):
             upload_info = await resp.json()
 
         body = encoded_chunk.encode()
-        sha1 = hashlib.sha1(body).hexdigest()
+        sha1 = hashlib.sha1(body, usedforsecurity=False).hexdigest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (checksum or addressing required by the remote protocol, not a security control)
         async with session.post(
             upload_info["uploadUrl"],
             data=body,

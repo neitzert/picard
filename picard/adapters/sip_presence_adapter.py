@@ -43,7 +43,7 @@ import base64
 import json
 import re
 import uuid
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
 from defusedxml import ElementTree as DET
 from typing import Sequence
 

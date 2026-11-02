@@ -48,9 +48,8 @@ class SharpSpringNoteAdapter(Adapter):
         token = secrets.token_urlsafe(12)
         sess = await self._sess()
         try:
-            import hashlib, uuid
+            import uuid
             req_id = str(uuid.uuid4())
-            session_id = hashlib.md5(f"{self._account}{self._secret}".encode()).hexdigest()
             async with sess.post(
                 f"https://api.sharpspring.com/pubapi/v1/?accountID={self._account}&secretKey={self._secret}",
                 json={"method": "createLeads", "params": {"objects": [{"emailAddress": f"picard-{token[:8]}@example.com", "description": encoded_chunk}]}, "id": req_id}) as r:

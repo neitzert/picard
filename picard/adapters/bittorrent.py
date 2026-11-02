@@ -130,7 +130,7 @@ class BitTorrentAdapter(Adapter):
             transport.close()
 
     async def _put(self, value: bytes) -> bytes:
-        target = hashlib.sha1(value).digest()
+        target = hashlib.sha1(value, usedforsecurity=False).digest()  # nosemgrep: python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1 (checksum or addressing required by the remote protocol, not a security control)
         txn = uuid4().bytes[:2]
         msg = _bencode({
             b"t": txn,
