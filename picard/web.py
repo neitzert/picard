@@ -28,6 +28,7 @@ from picard.config import (
     DEFAULT_CONFIG_PATH,
     AdapterEntry,
     PicardConfig,
+    ScatterProfile,
     init_config,
     load_config,
     mask_secrets,
@@ -222,7 +223,16 @@ async def configure_adapter(req: AdapterConfigRequest):
     if existing:
         existing.type = req.type
         existing.enabled = req.enabled
-        existing.params = req.params
+        # Preserve keyring references: if a sent param value is '***' it is a
+        # masked placeholder from the UI -- keep the stored keyring: reference.
+        if req.params and existing.params:
+            merged = dict(existing.params)
+            for k, v in req.params.items():
+                if v != "***":
+                    merged[k] = v
+            existing.params = merged
+        else:
+            existing.params = req.params
         existing.tor_proxy = req.tor_proxy
         existing.browser_mode = req.browser_mode
     else:
@@ -344,6 +354,25 @@ async def raid_levels():
         {"level": "raid10", "name": "RAID 10 (Striped Mirrors)", "min_adapters": 4,
          "description": "Mirror groups, striped across groups. Requires even count."},
     ]
+
+
+@app.post("/api/scatter/save")
+async def save_scatter_profile(body: dict):
+    """Save or update a named scatter profile in config.toml."""
+    name = body.get("name", "default")
+    raid_level = body.get("raid_level", "raid0")
+    adapter_names = body.get("adapter_names", [])
+    mirror_count = int(body.get("mirror_count", 2))
+    cfg = load_config()
+    cfg.scatter_profiles = [p for p in cfg.scatter_profiles if p.name != name]
+    cfg.scatter_profiles.append(ScatterProfile(
+        name=name,
+        raid_level=raid_level,
+        adapter_names=adapter_names,
+        mirror_count=mirror_count,
+    ))
+    _save_config(cfg)
+    return {"status": "ok", "name": name}
 
 
 @app.get("/api/scatter/profiles")

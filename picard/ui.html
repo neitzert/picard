@@ -11,6 +11,7 @@
   --bg: #080b12;
   --surface: #0e1420;
   --surface2: #141a28;
+  --bg2: #141a28;
   --border: #1a2030;
   --border2: #1e2538;
   --text: #e0e4ee;
@@ -31,6 +32,7 @@
     --bg: #080b12;
     --surface: #0e1420;
     --surface2: #141a28;
+    --bg2: #141a28;
     --border: #1a2030;
     --border2: #1e2538;
     --text: #e0e4ee;
@@ -49,6 +51,7 @@
   --bg: #080b12;
   --surface: #0e1420;
   --surface2: #141a28;
+  --bg2: #141a28;
   --border: #1a2030;
   --border2: #1e2538;
   --text: #e0e4ee;
@@ -66,6 +69,7 @@
   --bg: #f0f2f7;
   --surface: #ffffff;
   --surface2: #f8f9fc;
+  --bg2: #e8ebf0;
   --border: #dce0ea;
   --border2: #e8ebf0;
   --text: #1a1e2e;
@@ -959,6 +963,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   <input type="number" id="raid-mirror-count" value="2" min="2" max="10" style="width:80px">
                 </div>
               </div>
+              <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+                <button class="btn btn-primary" onclick="saveRaidConfig()">Save RAID Config</button>
+                <span id="raid-save-status" style="font-size:11px;color:var(--text3)"></span>
+              </div>
             </div>
           </div>
           <div class="card">
@@ -1228,11 +1236,9 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
             </div>
             <div class="card-body">
               <div style="font-size:12px;color:var(--text2);margin-bottom:16px">Bind adapter traffic to a specific network interface.</div>
-              <div class="form-group">
-                <label>Active Interface</label>
-                <select id="vpn-device-select" onchange="saveVpnDevice()">
-                  <option value="">None (default route)</option>
-                </select>
+              <div style="font-size:12px;color:var(--orange);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px">
+                VPN device binding is configured via CLI:<br>
+                <code style="font-size:11px;color:var(--accent)">picard config set vpn_device eth0</code>
               </div>
               <div id="vpn-interfaces-list" style="margin-top:12px"></div>
             </div>
@@ -1435,7 +1441,7 @@ async function loadAll() {
   try { renderOverview(); } catch(e) { console.warn('renderOverview', e); }
   try { renderAdapters(); } catch(e) { console.warn('renderAdapters', e); }
   try { renderCredentials(); } catch(e) { console.warn('renderCredentials', e); }
-  try { renderRaid(); } catch(e) { console.warn('renderRaid', e); }
+  try { renderRaid(); loadRaidConfig(); } catch(e) { console.warn('renderRaid', e); }
   try { renderRoutingTable(); } catch(e) { console.warn('renderRoutingTable', e); }
   try { renderBrowserSummary(); } catch(e) { console.warn('renderBrowserSummary', e); }
   loadFsLs('/');
@@ -1481,7 +1487,10 @@ async function loadFiles() {
   try {
     const files = await api('/files');
     renderFiles(files);
-  } catch { renderFiles([]); }
+  } catch (e) {
+    const el = document.getElementById('files-table');
+    if (el) el.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">Failed to load files: ${escapeHtml(e.message)}</td></tr>`;
+  }
 }
 
 // ── Global Tor Toggle ── (stub -- real impl below with rest of Tor control)
@@ -1736,6 +1745,7 @@ async function saveAdapter() {
     renderOverview();
     renderAdapters();
     renderCredentials();
+    renderRaid();
     renderRoutingTable();
     renderBrowserSummary();
   } catch (e) {
@@ -2110,6 +2120,38 @@ function updateRaidVis() {
     : `<span style="color:var(--red)">&#10007;</span> Need at least ${minReq} adapters${level === 'raid10' ? ' (even count)' : ''}`;
 }
 
+async function saveRaidConfig() {
+  const level = document.getElementById('raid-level').value;
+  const adapterNames = [...document.querySelectorAll('.raid-adapter-cb:checked')].map(cb => cb.value);
+  const mirrorCount = parseInt(document.getElementById('raid-mirror-count').value) || 2;
+  const statusEl = document.getElementById('raid-save-status');
+  try {
+    await api('/scatter/save', { method: 'POST', body: { name: 'default', raid_level: level, adapter_names: adapterNames, mirror_count: mirrorCount } });
+    if (statusEl) statusEl.textContent = 'Saved as profile "default"';
+    toast('RAID config saved as scatter profile "default"');
+  } catch (e) {
+    if (statusEl) statusEl.textContent = 'Save failed';
+    toast('RAID save failed: ' + e.message, true);
+  }
+}
+
+async function loadRaidConfig() {
+  try {
+    const profiles = await api('/scatter/profiles');
+    const def = profiles.find(p => p.name === 'default');
+    if (!def) return;
+    const levelEl = document.getElementById('raid-level');
+    if (levelEl) levelEl.value = def.raid_level || 'raid0';
+    const mcEl = document.getElementById('raid-mirror-count');
+    if (mcEl && def.mirror_count) mcEl.value = def.mirror_count;
+    // Check the right adapter checkboxes
+    document.querySelectorAll('.raid-adapter-cb').forEach(cb => {
+      cb.checked = (def.adapter_names || []).includes(cb.value);
+    });
+    updateRaidVis();
+  } catch { /* non-fatal */ }
+}
+
 // ── Per-Adapter Routing Table ──
 
 function renderRoutingTable() {
@@ -2201,6 +2243,16 @@ function setDefaultBrowserMode(mode, btn) {
   const btns = document.querySelectorAll('#default-browser-mode button');
   btns.forEach(b => { b.className = ''; });
   btn.className = mode === 'api' ? 'active' : 'active-orange';
+  try { localStorage.setItem('picard-default-browser-mode', mode); } catch {}
+}
+
+function restoreDefaultBrowserMode() {
+  try {
+    const saved = localStorage.getItem('picard-default-browser-mode');
+    if (!saved) return;
+    const btn = document.querySelector(`#default-browser-mode button[onclick*="'${saved}'"]`);
+    if (btn) setDefaultBrowserMode(saved, btn);
+  } catch {}
 }
 
 function renderBrowserSummary() {
@@ -2242,11 +2294,16 @@ function renderFiles(files) {
 // ── Config ──
 
 async function saveConfig() {
+  const bs = parseInt(document.getElementById('cfg-block-size').value);
+  if (isNaN(bs) || bs < 1024 || bs > 67108864) {
+    toast('Block size must be between 1 KB (1024) and 64 MB (67108864)', true);
+    return;
+  }
   try {
     await api('/config', {
       method: 'POST',
       body: {
-        block_size: parseInt(document.getElementById('cfg-block-size').value),
+        block_size: bs,
         index_db: document.getElementById('cfg-index-db').value,
       },
     });
@@ -2321,11 +2378,25 @@ function fsBreadcrumb(path) {
   return html;
 }
 
+function normalizeFsEntry(f) {
+  // list_file_summaries (root) uses different field names than list_children_with_metadata.
+  // Normalize both shapes to {name, type, size, version, mtime, path}.
+  return {
+    path: f.path,
+    name: f.name || (f.path ? f.path.replace(/\/$/, '').split('/').pop() || f.path : ''),
+    type: f.type || f.file_type || 'regular',
+    size: f.size != null ? f.size : (f.original_size != null ? f.original_size : null),
+    version: f.version != null ? f.version : null,
+    mtime: f.mtime || f.created_at || null,
+  };
+}
+
 async function loadFsLs(path) {
   fsCurrentPath = path || '/';
   document.getElementById('fs-breadcrumb').innerHTML = fsBreadcrumb(fsCurrentPath);
   try {
-    const files = await api('/fs/ls?path=' + encodeURIComponent(fsCurrentPath === '/' ? '' : fsCurrentPath));
+    const raw = await api('/fs/ls?path=' + encodeURIComponent(fsCurrentPath === '/' ? '' : fsCurrentPath));
+    const files = (raw || []).map(normalizeFsEntry);
     renderFsTable(files);
     loadFsTree();
   } catch (e) {
@@ -2335,7 +2406,8 @@ async function loadFsLs(path) {
 
 async function loadFsTree() {
   try {
-    const files = await api('/fs/ls?path=');
+    const raw = await api('/fs/ls?path=');
+    const files = (raw || []).map(normalizeFsEntry);
     const dirs = files.filter(f => f.type === 'directory');
     if (dirs.length === 0) {
       document.getElementById('fs-tree').innerHTML = '<div style="color:var(--text2)">No directories</div>';
@@ -2603,8 +2675,12 @@ async function loadHealth() {
         <td style="color:var(--red);font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${a.error ? escapeAttr(a.error) : ''}">${a.error ? escapeHtml(a.error) : '-'}</td>
       </tr>`;
     }).join('');
-  } catch {
-    card.style.display = 'none';
+  } catch (e) {
+    card.style.display = 'block';
+    if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="color:var(--red);padding:16px">
+      Health check failed: ${escapeHtml(e.message)}
+      &nbsp;<button class="btn btn-sm" onclick="loadHealth()">Retry</button>
+    </td></tr>`;
   }
 }
 
@@ -2703,6 +2779,7 @@ async function runCheckDocs(adapterName) {
 // ── Adapter Wizard ────────────────────────────────────────────────────────
 let _wizardLastCode = '';
 let _wizardLastUrl = '';
+let _wizardBusy = false;
 
 async function loadWizardLlmConfig() {
   try {
@@ -2716,9 +2793,11 @@ async function loadWizardLlmConfig() {
 }
 
 async function runWizard(dryRun = false) {
+  if (_wizardBusy) return;
   const url = document.getElementById('wizard-url').value.trim();
   if (!url) { alert('Enter a URL first.'); return; }
   _wizardLastUrl = url;
+  _wizardBusy = true;
 
   const btn = document.getElementById('wizard-run-btn');
   const resultCard = document.getElementById('wizard-result-card');
@@ -2770,6 +2849,7 @@ async function runWizard(dryRun = false) {
     clearTimeout(_wizardTimeout);
     btn.disabled = false;
     btn.textContent = 'Generate';
+    _wizardBusy = false;
   }
 }
 
@@ -2820,8 +2900,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (panel === 'adapters') loadDocsCoverage();
     if (panel === 'credentials') { torCheckStatus(); loadCredPanel(); }
     if (panel === 'config') torCheckStatus();
+    if (panel === 'settings') torCheckStatus();
+    if (panel === 'peers') { loadPeers(); loadJournal(); }
+    if (panel === 'overview') { loadStats().then(() => renderOverview()).catch(() => {}); loadConfigured().then(() => { renderAdapters(); renderBrowserSummary(); }).catch(() => {}); }
+    if (panel === 'files') loadFiles();
+    if (panel === 'filesystem') loadFsLs(fsCurrentPath);
+    if (panel === 'health') loadHealth();
   };
   torCheckStatus();
+  restoreDefaultBrowserMode();
 });
 
 // ── Tor control ────────────────────────────────────────────────────────────
@@ -2950,10 +3037,12 @@ async function torCheckStatus() {
     const ip = document.getElementById('tor-ip-display');
     if (ip) ip.textContent = (d.running && d.ip) ? 'Exit IP: ' + d.ip : '';
 
-    // Binary fields -- only overwrite if the user hasn't started editing
-    const set = (id, val) => { const el = document.getElementById(id); if (el && !el.dataset.userEdited) el.value = val; };
+    // Binary fields -- only overwrite if the user is not currently editing them
+    const set = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val; };
     const port = (d.socks_proxy || '').split(':').pop() || '9050';
     _torSocksPort = port;
+    const hostPart = (d.socks_proxy || '127.0.0.1:9050').replace(/^socks5?:\/\//, '').split(':')[0];
+    if (hostPart) _torSocksHost = hostPart;
     set('tor-binary-input',          d.binary || 'tor');
     set('tor-socks-port',            port);
     set('tor-settings-binary-input', d.binary || 'tor');
@@ -2992,10 +3081,12 @@ async function torBrowse(e, targetId) {
   btn.disabled = false; btn.textContent = 'Browse...';
 }
 
+let _torSocksHost = '127.0.0.1';
+
 async function torSaveConfig() {
   const binary = (document.getElementById('tor-binary-input').value || 'tor').trim();
   const port   = parseInt(document.getElementById('tor-socks-port').value) || 9050;
-  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port } }); toast('Tor config saved'); await torCheckStatus(); }
+  try { await api('/tor/config', { method: 'POST', body: { binary, socks_port: port, socks_host: _torSocksHost } }); toast('Tor config saved'); await torCheckStatus(); }
   catch(e) { toast('Save failed: ' + e.message, true); }
 }
 
