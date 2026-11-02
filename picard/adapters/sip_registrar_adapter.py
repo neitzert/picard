@@ -99,7 +99,7 @@ def _digest_response(
     algorithm: str = "MD5",
 ) -> str:
     def h(s: str) -> str:
-        return hashlib.md5(s.encode()).hexdigest()  # noqa: S324
+        return hashlib.md5(s.encode()).hexdigest()  # noqa: S324  # nosemgrep: python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5 (RFC 2617/3261 digest auth mandates MD5)
 
     ha1 = h(f"{username}:{realm}:{password}")
     ha2 = h(f"{method}:{uri}")

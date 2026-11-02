@@ -37,8 +37,9 @@ def _write(path: Path, encoded_chunk: str) -> None:
 
 
 def _read(path: Path) -> str:
-    import xml.etree.ElementTree as ET
-    tree = ET.parse(str(path))
+    import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+    from defusedxml import ElementTree as DET
+    tree = DET.parse(str(path))
     ns = {"c": "http://www.xml-cml.org/schema"}
     for md in tree.findall(".//c:metaData", ns) + tree.findall(".//metaData"):
         if md.get("name") == "picard:chunk":

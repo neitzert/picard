@@ -28,14 +28,19 @@ class Neo4jAdapter(Adapter):
         self,
         uri: str = "bolt://localhost:7687",
         username: str = "neo4j",
-        password: str = "neo4j",
+        password: str | None = None,
         database: str = "neo4j",
         *,
         max_chunk_bytes: int = 2_097_152,
     ) -> None:
         self._uri = uri
         self._username = username
-        self._password = password
+        from urllib.parse import urlparse
+        from picard.netsafe import resolve_password
+        self._password = resolve_password(
+            password, urlparse(uri).hostname, default="neo4j",
+            env="PICARD_NEO4J_PASSWORD", what="neo4j",
+        )
         self._database = database
         self._max = max_chunk_bytes
         self._driver = None

@@ -12,8 +12,8 @@ from __future__ import annotations
 import asyncio
 import socket
 import threading
-import xmlrpc.client
-import xmlrpc.server
+import xmlrpc.client  # nosemgrep: python.lang.security.use-defused-xmlrpc.use-defused-xmlrpc (in-process loopback XML-RPC server, no untrusted peers)
+import xmlrpc.server  # nosemgrep: python.lang.security.use-defused-xmlrpc.use-defused-xmlrpc (in-process loopback XML-RPC server, no untrusted peers)
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef

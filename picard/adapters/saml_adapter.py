@@ -86,8 +86,10 @@ class SamlAdapter(Adapter):
             import urllib.parse
             saml_b64 = base64.b64encode(assertion_xml.encode()).decode()
             data = urllib.parse.urlencode({"SAMLResponse": saml_b64}).encode()
+            from picard.netsafe import require_http_url
+            require_http_url(self._sp_entity_id, "SAML SP URL")
             req = urllib.request.Request(self._sp_entity_id, data=data, method="POST")
-            urllib.request.urlopen(req, timeout=10)
+            urllib.request.urlopen(req, timeout=10)  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
 
         try:
             await asyncio.to_thread(_write)

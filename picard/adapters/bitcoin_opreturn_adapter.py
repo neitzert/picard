@@ -35,14 +35,18 @@ class BitcoinOpReturnAdapter(Adapter):
         self,
         *,
         rpc_user: str = "bitcoin",
-        rpc_password: str = "bitcoin",
+        rpc_password: str | None = None,
         rpc_host: str = "127.0.0.1",
         rpc_port: int = 8332,
         network: str = "regtest",
         max_chunk_bytes: int = 80,
     ) -> None:
         self._rpc_user = rpc_user
-        self._rpc_password = rpc_password
+        from picard.netsafe import resolve_password
+        self._rpc_password = resolve_password(
+            rpc_password, rpc_host, default="bitcoin",
+            env="PICARD_BITCOIN_RPC_PASSWORD", what="bitcoin-opreturn",
+        )
         self._rpc_host = rpc_host
         self._rpc_port = rpc_port
         self._network = network

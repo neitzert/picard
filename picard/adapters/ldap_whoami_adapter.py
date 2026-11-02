@@ -31,11 +31,16 @@ class LdapWhoamiAdapter(Adapter):
         self,
         server_url: str = "ldap://localhost:389",
         bind_dn: str = "cn=admin,dc=picard,dc=local",
-        bind_password: str = "picard",
+        bind_password: str | None = None,
     ) -> None:
         self._url = server_url
         self._dn = bind_dn
-        self._pw = bind_password
+        from urllib.parse import urlparse
+        from picard.netsafe import resolve_password
+        self._pw = resolve_password(
+            bind_password, urlparse(server_url).hostname, default="picard",
+            env="PICARD_LDAP_PASSWORD", what="ldap-whoami",
+        )
         self._store: dict[str, str] = {}
 
     def profile(self) -> AdapterProfile:

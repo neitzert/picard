@@ -43,7 +43,8 @@ import base64
 import json
 import re
 import uuid
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+from defusedxml import ElementTree as DET
 from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
@@ -118,7 +119,7 @@ def _build_pidf(entity: str, payload_b64: str, data_len: int) -> str:
 def _parse_pidf(body: str) -> tuple[str, int] | None:
     """Extract (payload_b64, data_len) from a PIDF+XML body. Returns None on failure."""
     try:
-        root = ET.fromstring(body)
+        root = DET.fromstring(body)
         ns = {"picard": _PICARD_NS}
         el = root.find(".//{%s}data" % _PICARD_NS)
         if el is None:

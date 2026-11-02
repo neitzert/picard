@@ -64,8 +64,9 @@ def _make_meta_xml(description: str) -> str:
 
 
 def _parse_meta(raw: str) -> str:
-    import xml.etree.ElementTree as ET
-    root = ET.fromstring(raw)
+    import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+    from defusedxml import ElementTree as DET
+    root = DET.fromstring(raw)
     el = root.find(".//{http://purl.org/dc/elements/1.1/}description")
     if el is None or not el.text:
         raise KeyError("no dc:description in ODT meta.xml")

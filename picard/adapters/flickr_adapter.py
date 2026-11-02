@@ -114,8 +114,9 @@ class FlickrAdapter(Adapter):
         ) as resp:
             resp.raise_for_status()
             text = await resp.text()
-            import xml.etree.ElementTree as ET
-            root = ET.fromstring(text)
+            import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+            from defusedxml import ElementTree as DET
+            root = DET.fromstring(text)
             photo_id = root.find("photoid").text
         loc = f"flickr://{photo_id}"
         return StoredChunkRef(adapter_name="flickr", location=loc)

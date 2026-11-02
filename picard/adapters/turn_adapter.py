@@ -145,7 +145,7 @@ def _parse_stun(data: bytes) -> dict:
 
 def _long_term_key(username: str, realm: str, password: str) -> bytes:
     raw = f"{username}:{realm}:{password}"
-    return hashlib.md5(raw.encode()).digest()
+    return hashlib.md5(raw.encode()).digest()  # nosemgrep: python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5 (RFC 5389 long-term credential key is MD5)
 
 
 def _attr_str(attrs: dict, atype: int) -> str:

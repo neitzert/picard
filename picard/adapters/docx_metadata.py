@@ -50,7 +50,7 @@ class DocxMetadataAdapter(Adapter):
 
         def _write():
             import zipfile
-            import xml.etree.ElementTree as ET
+            import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
 
             self._dir.mkdir(parents=True, exist_ok=True)
 
@@ -84,12 +84,13 @@ class DocxMetadataAdapter(Adapter):
 
         def _read():
             import zipfile
-            import xml.etree.ElementTree as ET
+            import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+            from defusedxml import ElementTree as DET
 
             with zipfile.ZipFile(path, "r") as zf:
                 custom_xml = zf.read("docProps/custom.xml")
 
-            root = ET.fromstring(custom_xml)
+            root = DET.fromstring(custom_xml)
             ns = {"cp": "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties",
                   "vt": "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"}
             for prop in root.findall("cp:property", ns):

@@ -14,7 +14,8 @@ import re
 import uuid
 from pathlib import Path
 from typing import Sequence
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (ET imported to build elements only; untrusted XML is parsed with defusedxml)
+from defusedxml import ElementTree as DET
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 
@@ -49,7 +50,7 @@ def _read_prefs(path: Path) -> dict[str, str]:
     if not path.exists():
         return {}
     try:
-        tree = ET.parse(str(path))
+        tree = DET.parse(str(path))
         root = tree.getroot()
         result = {}
         for pref in root.findall("pref"):

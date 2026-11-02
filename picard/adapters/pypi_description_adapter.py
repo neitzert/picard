@@ -104,7 +104,7 @@ class PypiDescriptionAdapter(Adapter):
         data.add_field("filetype", "sdist")
         data.add_field("pyversion", "source")
         import hashlib
-        md5 = hashlib.md5(sdist).hexdigest()
+        md5 = hashlib.md5(sdist, usedforsecurity=False).hexdigest()
         data.add_field("md5_digest", md5)
         data.add_field("content", io.BytesIO(sdist),
                        filename=f"{pkg_name}-{version}.tar.gz",

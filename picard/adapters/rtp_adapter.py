@@ -14,6 +14,7 @@ import asyncio
 import os
 import socket
 import struct
+import threading
 import uuid
 from typing import Sequence
 
@@ -34,12 +35,16 @@ class RtpAdapter(Adapter):
         dest_port: int,
         *,
         src_port: int = 0,
+        bind_host: str | None = None,
         payload_type: int = 96,
         max_chunk_bytes: int = 1200,
     ) -> None:
         self._dest_host = dest_host
         self._dest_port = dest_port
         self._src_port = src_port
+        self._bind_host = bind_host
+        self._sock: socket.socket | None = None
+        self._lock = threading.Lock()
         self._payload_type = payload_type & 0x7F
         self._max = max_chunk_bytes
         self._ssrc = struct.unpack("!I", os.urandom(4))[0]
@@ -68,6 +73,38 @@ class RtpAdapter(Adapter):
         )
         return header + payload
 
+    def _local_addr_for_dest(self) -> str:
+        """Local address the OS would use to reach the destination.
+
+        A connected UDP socket sends nothing; it just makes the kernel pick a
+        route, so getsockname() tells us which interface address that is.
+        """
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            probe.connect((self._dest_host, self._dest_port))
+            return probe.getsockname()[0]
+        finally:
+            probe.close()
+
+    def _get_sock(self) -> socket.socket:
+        """Return the shared send socket, creating it on first use.
+
+        Call with ``self._lock`` held. The socket is only bound when a fixed
+        source port was requested, and then to a single address, never the
+        wildcard, so the send port is not exposed on every interface.
+        """
+        if self._sock is None:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            try:
+                if self._src_port:
+                    host = self._bind_host or self._local_addr_for_dest()
+                    sock.bind((host, self._src_port))
+            except Exception:
+                sock.close()
+                raise
+            self._sock = sock
+        return self._sock
+
     def _location_key(self, encoded_chunk: str) -> str:
         try:
             from picard.chunker import Chunk
@@ -89,18 +126,15 @@ class RtpAdapter(Adapter):
 
         def _send():
             payload = encoded_chunk.encode("utf-8")
-            pkt = self._build_rtp_packet(payload)
-            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            try:
-                if self._src_port:
-                    sock.bind(("", self._src_port))
-                sock.sendto(pkt, (self._dest_host, self._dest_port))
-            finally:
-                sock.close()
+            # Hold the lock across packet build and send so concurrent writes
+            # get distinct sequence numbers and share one socket.
+            with self._lock:
+                pkt = self._build_rtp_packet(payload)
+                self._get_sock().sendto(pkt, (self._dest_host, self._dest_port))
+                self._seq += 1
+                self._timestamp += 160
 
         await asyncio.to_thread(_send)
-        self._seq += 1
-        self._timestamp += 160
         self._cache[loc] = encoded_chunk
         return StoredChunkRef(adapter_name="rtp", location=loc)
 
@@ -120,6 +154,12 @@ class RtpAdapter(Adapter):
             for loc in self._cache
             if search in loc
         ]
+
+    async def close(self) -> None:
+        with self._lock:
+            if self._sock is not None:
+                self._sock.close()
+                self._sock = None
 
     async def health_check(self) -> bool:
         try:
