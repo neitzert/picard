@@ -167,21 +167,20 @@ class TestRaid5:
         result = await pool.read_chunk(ref)
         assert result == enc
 
-    async def test_parity_written_after_full_stripe(self):
-        adapters = _adapters(3)
-        pool = RaidPool(adapters, RaidLevel.RAID5)
-        for i in range(2):
-            await pool.write_chunk(_sample_encoded(idx=i))
-        total_stored = sum(len(a.store) for a in adapters)
-        assert total_stored == 3  # 2 data + 1 parity
-
-    async def test_flush_partial_stripe(self):
+    async def test_each_chunk_stores_data_pieces_plus_parity(self):
         adapters = _adapters(3)
         pool = RaidPool(adapters, RaidLevel.RAID5)
         await pool.write_chunk(_sample_encoded())
+        # n=3: two data pieces and one parity piece, one per adapter
+        assert [len(a.store) for a in adapters] == [1, 1, 1]
+
+    async def test_flush_parity_is_a_harmless_noop(self):
+        adapters = _adapters(3)
+        pool = RaidPool(adapters, RaidLevel.RAID5)
+        await pool.write_chunk(_sample_encoded())
+        before = sum(len(a.store) for a in adapters)
         await pool.flush_parity()
-        total_stored = sum(len(a.store) for a in adapters)
-        assert total_stored == 2  # 1 data + 1 parity
+        assert sum(len(a.store) for a in adapters) == before
 
 
 @pytest.mark.asyncio
