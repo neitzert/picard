@@ -72,6 +72,7 @@ class Orchestrator:
         )
         if self._block_cache is not None:
             self._block_cache.clear()
+        self._index.flush()
 
     # --- public API --------------------------------------------------------
 
@@ -123,10 +124,14 @@ class Orchestrator:
                         await self._scatter_block(
                             manifest, bi, data[start:end], passphrase,
                         )
-                await asyncio.gather(
-                    *(_guarded_scatter(bi) for bi in range(total_blocks))
+                results = await asyncio.gather(
+                    *(_guarded_scatter(bi) for bi in range(total_blocks)),
+                    return_exceptions=True,
                 )
                 manifest.blocks.sort(key=lambda b: b.block_index)
+                errors = [r for r in results if isinstance(r, BaseException)]
+                if errors:
+                    raise errors[0]
             else:
                 for bi in range(total_blocks):
                     start = bi * self._block_size
@@ -137,9 +142,11 @@ class Orchestrator:
                 with self._index.write_lock, self._index.connection:
                     self._index._save_manifest_raw(manifest)
                     self._journal._commit_raw(jid)
+                self._index.flush()
             else:
                 self._index.save_manifest(manifest)
         except Exception:
+            await self._discard_chunks(manifest)
             if self._journal and jid:
                 self._journal.rollback(jid)
             raise
@@ -161,7 +168,9 @@ class Orchestrator:
             parts = list(await asyncio.gather(
                 *(self._decrypt_block(manifest, b, passphrase) for b in blocks)
             ))
-        return b"".join(parts)
+        data = b"".join(parts)
+        self._check_integrity(manifest, len(blocks), data)
+        return data
 
     async def get_block(
         self, path: str, block_index: int, passphrase: str,
@@ -291,10 +300,12 @@ class Orchestrator:
                 with self._index.write_lock, self._index.connection:
                     self._index._save_manifest_raw(manifest)
                     self._journal._commit_raw(jid)
+                self._index.flush()
             else:
                 self._index.save_manifest(manifest)
 
         except Exception:
+            await self._discard_chunks(manifest)
             if self._journal and jid:
                 self._journal.rollback(jid)
             raise
@@ -313,6 +324,12 @@ class Orchestrator:
         blocks = sorted(manifest.blocks, key=lambda b: b.block_index)
         if not blocks:
             return
+        if len(blocks) != manifest.total_blocks:
+            raise ValueError(
+                f"{manifest.path}: index holds {len(blocks)} of "
+                f"{manifest.total_blocks} blocks, refusing partial read"
+            )
+        hasher = hashlib.sha256()
         pending: asyncio.Task | None = asyncio.ensure_future(
             self._decrypt_block(manifest, blocks[0], passphrase)
         )
@@ -324,7 +341,12 @@ class Orchestrator:
                 )
             else:
                 pending = None
+            hasher.update(current)
             yield current
+        if manifest.plaintext_hash and not hmac.compare_digest(
+            hasher.hexdigest(), manifest.plaintext_hash
+        ):
+            raise ValueError(f"{manifest.path}: plaintext hash mismatch")
 
     async def ls(self, path: str = "") -> list[str]:
         """List virtual paths. With *path*, list children of that directory."""
@@ -336,8 +358,14 @@ class Orchestrator:
         """Find paths matching a prefix."""
         return self._index.list_paths_with_prefix(prefix)
 
-    async def rm(self, path: str) -> bool:
-        """Delete a file's chunks from adapters and its manifest from the index."""
+    async def rm(self, path: str, *, all_versions: bool = True) -> bool:
+        """Delete a file and free its chunks.
+
+        By default every version of *path* is removed; deleting only the
+        newest would make the previous version reappear. Chunks that another
+        manifest still references (see cp and rollback) are left on the
+        backend and only the index entry is dropped.
+        """
         manifest = self._index.get_manifest_by_path(path)
         if manifest is None:
             return False
@@ -346,14 +374,26 @@ class Orchestrator:
             if children:
                 raise OSError(f"directory not empty: {path}")
 
+        doomed = (
+            self._index.get_manifests_by_path(path) if all_versions else [manifest]
+        )
+        doomed_ids = {m.manifest_id for m in doomed}
+        wanted: dict[tuple[str, str], ChunkRecord] = {}
+        for m in doomed:
+            for block in m.blocks:
+                for cr in block.chunks:
+                    wanted[(cr.adapter_name, cr.location)] = cr
+        still_used = self._index.chunk_locations_in_use(set(wanted), doomed_ids)
+
         delete_coros = []
         chunk_refs = []
-        for block in manifest.blocks:
-            for cr in block.chunks:
-                adapter = self._adapter_by_name(cr.adapter_name)
-                ref = StoredChunkRef(adapter_name=cr.adapter_name, location=cr.location)
-                delete_coros.append(adapter.delete_chunk(ref))
-                chunk_refs.append(cr)
+        for key, cr in wanted.items():
+            if key in still_used:
+                continue
+            adapter = self._adapter_by_name(cr.adapter_name)
+            ref = StoredChunkRef(adapter_name=cr.adapter_name, location=cr.location)
+            delete_coros.append(adapter.delete_chunk(ref))
+            chunk_refs.append(cr)
         if delete_coros:
             results = await asyncio.gather(*delete_coros, return_exceptions=True)
             failed = [
@@ -367,11 +407,12 @@ class Orchestrator:
                     "rm %s: %d chunk deletes failed, manifest retained", path, len(failed),
                 )
                 raise OSError(
-                    f"rm {path}: {len(failed)} chunk delete(s) failed — "
+                    f"rm {path}: {len(failed)} chunk delete(s) failed, "
                     f"manifest retained to prevent orphans"
                 )
 
-        self._index.delete_manifest(manifest.manifest_id)
+        for mid in doomed_ids:
+            self._index.delete_manifest(mid)
         return True
 
     async def info(self, path: str) -> dict:
@@ -483,7 +524,10 @@ class Orchestrator:
         return report
 
     async def cp(self, src_path: str, dst_path: str) -> bool:
-        """Copy a virtual file to a new path (re-indexes, no re-scatter)."""
+        """Copy a virtual file to a new path (re-indexes, no re-scatter).
+
+        The copy shares chunks with the source; rm keeps shared chunks alive.
+        """
         manifest = self._index.get_manifest_by_path(src_path)
         if manifest is None:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
@@ -491,18 +535,28 @@ class Orchestrator:
         new_manifest.manifest_id = uuid.uuid4().hex
         new_manifest.path = dst_path
         new_manifest.parent_path = self._parent_of(dst_path)
+        new_manifest.version = self._index.get_next_version(dst_path)
         new_manifest.created_at = datetime.now(timezone.utc).isoformat()
         self._index.save_manifest(new_manifest)
         return True
 
     async def mv(self, src_path: str, dst_path: str) -> bool:
-        """Rename a virtual file path."""
-        manifest = self._index.get_manifest_by_path(src_path)
-        if manifest is None:
+        """Rename a virtual file path, moving its whole version history.
+
+        An existing *dst_path* is replaced: the moved versions are numbered
+        after dst's current latest, so they win over what was there.
+        """
+        if src_path == dst_path:
+            return True
+        versions = self._index.get_manifests_by_path(src_path)
+        if not versions:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
-        manifest.path = dst_path
-        manifest.parent_path = self._parent_of(dst_path)
-        self._index.save_manifest(manifest)
+        base = self._index.get_next_version(dst_path) - 1
+        for m in versions:
+            m.path = dst_path
+            m.parent_path = self._parent_of(dst_path)
+            m.version = base + m.version
+            self._index.save_manifest(m)
         return True
 
     async def du(self) -> dict:
@@ -664,7 +718,9 @@ class Orchestrator:
             parts = list(await asyncio.gather(
                 *(self._decrypt_block(manifest, b, passphrase) for b in blocks)
             ))
-        return b"".join(parts)
+        data = b"".join(parts)
+        self._check_integrity(manifest, len(blocks), data)
+        return data
 
     async def list_versions(self, path: str) -> list[dict]:
         """Return version history for a path."""
@@ -819,9 +875,52 @@ class Orchestrator:
         if len(chunks) == 1:
             block.chunks.append(await _write_one(chunks[0]))
         else:
-            records = await asyncio.gather(*(_write_one(c) for c in chunks))
-            block.chunks.extend(sorted(records, key=lambda r: r.chunk_index))
+            results = await asyncio.gather(
+                *(_write_one(c) for c in chunks), return_exceptions=True,
+            )
+            failed = [r for r in results if isinstance(r, BaseException)]
+            written = [r for r in results if isinstance(r, ChunkRecord)]
+            if failed:
+                # Chunks of this block that did land are not in the manifest
+                # yet, so nothing else would ever delete them.
+                await self._delete_records(written)
+                raise failed[0]
+            block.chunks.extend(sorted(written, key=lambda r: r.chunk_index))
         manifest.blocks.append(block)
+
+    async def _delete_records(self, records: Sequence[ChunkRecord]) -> int:
+        """Best-effort delete of chunks; returns how many were removed."""
+        coros = []
+        for cr in records:
+            try:
+                adapter = self._adapter_by_name(cr.adapter_name)
+            except LookupError:
+                continue
+            ref = StoredChunkRef(adapter_name=cr.adapter_name, location=cr.location)
+            coros.append(adapter.delete_chunk(ref))
+        if not coros:
+            return 0
+        results = await asyncio.gather(*coros, return_exceptions=True)
+        return sum(1 for r in results if r is True)
+
+    async def _discard_chunks(self, manifest: Manifest) -> None:
+        """Remove every chunk a failed put already wrote."""
+        await self._delete_records(
+            [cr for block in manifest.blocks for cr in block.chunks]
+        )
+
+    @staticmethod
+    def _check_integrity(manifest: Manifest, block_count: int, data: bytes) -> None:
+        """Refuse to return data that does not match what was stored."""
+        if block_count != manifest.total_blocks:
+            raise ValueError(
+                f"{manifest.path}: index holds {block_count} of "
+                f"{manifest.total_blocks} blocks, refusing partial read"
+            )
+        if manifest.plaintext_hash and not hmac.compare_digest(
+            hashlib.sha256(data).hexdigest(), manifest.plaintext_hash
+        ):
+            raise ValueError(f"{manifest.path}: plaintext hash mismatch")
 
     def _pick_adapter(self) -> Adapter:
         """Round-robin across all adapters."""
