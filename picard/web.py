@@ -76,10 +76,12 @@ def _origin_ok(value: str) -> bool:
 
 _MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 
-# script-src still needs 'unsafe-inline' because ui.html uses inline handlers.
+# Scripts run only with this response's nonce: there are no inline event handlers
+# (ui.html dispatches data-on-* attributes) and an injected <script> without the
+# nonce does not execute. style-src keeps 'unsafe-inline' for style="" attributes.
 _CSP = (
     "default-src 'self'; "
-    "script-src 'unsafe-inline'; "
+    "script-src 'nonce-{nonce}'; "
     "style-src 'unsafe-inline'; "
     "img-src 'self' data:; "
     "connect-src 'self'; "
@@ -120,8 +122,8 @@ def _authorized(request: Request) -> bool:
     return auth.lower().startswith("bearer ") and _token_ok(auth[7:].strip())
 
 
-def _add_security_headers(response):
-    response.headers["Content-Security-Policy"] = _CSP
+def _add_security_headers(response, nonce: str):
+    response.headers["Content-Security-Policy"] = _CSP.replace("{nonce}", nonce)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -132,6 +134,8 @@ def _add_security_headers(response):
 
 @app.middleware("http")
 async def _security_middleware(request: Request, call_next):
+    nonce = secrets.token_urlsafe(16)  # fresh for every response
+    request.state.csp_nonce = nonce
     client = request.client
     if client is None or client.host not in ("127.0.0.1", "::1", "testclient"):
         return JSONResponse(status_code=403, content={"error": "local access only"})
@@ -159,7 +163,7 @@ async def _security_middleware(request: Request, call_next):
             resp.set_cookie(
                 _AUTH_COOKIE, _AUTH_TOKEN, httponly=True, samesite="strict", path="/",
             )
-            return _add_security_headers(resp)
+            return _add_security_headers(resp, nonce)
         if not _authorized(request):
             if request.url.path.startswith("/api/"):
                 return JSONResponse(status_code=401, content={"error": "authentication required"})
@@ -167,7 +171,7 @@ async def _security_middleware(request: Request, call_next):
                 "Authentication required. Open the URL printed by `picard web`.",
                 status_code=401,
             )
-    return _add_security_headers(await call_next(request))
+    return _add_security_headers(await call_next(request), nonce)
 
 
 _UI_HTML = (Path(__file__).parent / "ui.html").read_text(encoding="utf-8")
@@ -234,8 +238,8 @@ class CredentialRequest(BaseModel):
 # ── API routes ────────────────────────────────────────────────────────────
 
 @app.get("/", response_class=HTMLResponse)
-async def index():
-    return _UI_HTML
+async def index(request: Request):
+    return _UI_HTML.replace("__CSP_NONCE__", request.state.csp_nonce)
 
 
 _registry_cache: list[dict] | None = None

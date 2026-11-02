@@ -159,7 +159,7 @@ The local index (AES-256-GCM encrypted SQLite) maps virtual paths to chunk locat
 
 ## Web Dashboard
 
-`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser.
+`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser. The page runs under a nonce-based Content-Security-Policy with no inline event handlers, so injected markup cannot run script.
 
 ![PICARD dashboard overview](docs/img/ui-overview.png)
 *Storage surface by category, adapter health, and encryption details at a glance.*
