@@ -31,9 +31,11 @@ from pydantic import BaseModel
 from picard.adapters.base import Adapter
 from picard.config import (
     DEFAULT_CONFIG_PATH,
+    VALID_BLOCK_KDF,
     AdapterEntry,
     PicardConfig,
     ScatterProfile,
+    block_kdf_per_file,
     init_config,
     load_config,
     mask_secrets,
@@ -376,6 +378,7 @@ async def get_config():
     return {
         "index_db": cfg.index_db,
         "block_size": cfg.block_size,
+        "block_kdf": cfg.block_kdf,
         "adapters": [
             {
                 "name": e.name,
@@ -390,7 +393,7 @@ async def get_config():
     }
 
 
-_CONFIG_ALLOWED_KEYS = {"block_size", "index_db"}
+_CONFIG_ALLOWED_KEYS = {"block_size", "index_db", "block_kdf"}
 
 
 @app.post("/api/config")
@@ -402,12 +405,18 @@ async def update_config(data: dict[str, Any]):
     cfg = load_config()
     if "block_size" in data:
         cfg.block_size = int(data["block_size"])
+    if "block_kdf" in data:
+        if not isinstance(data["block_kdf"], str) or data["block_kdf"] not in VALID_BLOCK_KDF:
+            raise HTTPException(400, f"block_kdf must be one of {sorted(VALID_BLOCK_KDF)}")
+        cfg.block_kdf = data["block_kdf"]
     if "index_db" in data:
         val = str(data["index_db"])
         if ".." in val or (os.path.isabs(val) and not val.startswith("~")):
             raise HTTPException(400, "index_db must be a relative or ~-prefixed path")
         cfg.index_db = val
     _save_config(cfg)
+    if _orch is not None and "block_kdf" in data:
+        _orch.set_per_file_kdf(block_kdf_per_file(cfg))  # applies to new writes at once
     return {"status": "ok"}
 
 
@@ -1473,6 +1482,7 @@ def _save_config(cfg: PicardConfig) -> None:
     lines = ["[general]\n"]
     lines.append(f'index_db = "{_escape_toml(str(cfg.index_db))}"\n')
     lines.append(f"block_size = {cfg.block_size}\n")
+    lines.append(f'block_kdf = "{cfg.block_kdf}"\n')
     lines.append("\n")
     for entry in cfg.adapters:
         lines.append("[[adapters]]\n")
@@ -1555,7 +1565,9 @@ def serve(host: str = "127.0.0.1", port: int = 8471) -> None:
         adapters = [FilesystemAdapter(store_dir)]
 
     journal = Journal(index.connection, write_lock=index.write_lock)
-    orch = Orchestrator(adapters, index, journal=journal)
+    orch = Orchestrator(
+        adapters, index, journal=journal, per_file_kdf=block_kdf_per_file(cfg),
+    )
     _set_state(orch, index)
 
     print(f"PICARD dashboard: {login_url(host, port)}", flush=True)

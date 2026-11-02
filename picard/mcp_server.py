@@ -85,7 +85,10 @@ def _get_orchestrator() -> tuple[Orchestrator, Index]:
             print(f"warning: could not load {config_path}: {exc} — using filesystem adapter", file=sys.stderr)
 
     journal = Journal(idx.connection, write_lock=idx.write_lock)
-    _orch = Orchestrator(adapters, idx, journal=journal)
+    from picard.config import block_kdf_per_file
+    _orch = Orchestrator(
+        adapters, idx, journal=journal, per_file_kdf=block_kdf_per_file(),
+    )
     _index = idx
     return _orch, idx
 

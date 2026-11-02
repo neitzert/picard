@@ -6,6 +6,7 @@ from the OS keyring at runtime.
 
 from __future__ import annotations
 
+import os
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -26,6 +27,11 @@ DEFAULT_BLOCK_SIZE = 65536
 
 
 VALID_BROWSER_MODES = frozenset({"api", "headless", "headed"})
+# per-file: one Argon2id derivation per file (v3 blocks, fast, default).
+# per-block: a fresh derivation for every block (v2 blocks, the older format).
+# Both formats are always readable; this only selects what new writes use.
+VALID_BLOCK_KDF = frozenset({"per-file", "per-block"})
+DEFAULT_BLOCK_KDF = "per-file"
 VALID_RAID_LEVELS = frozenset({"raid0", "raid1", "raid5", "raid10", "erasure"})
 _MAX_ADAPTER_NAME_LEN = 128
 _ADAPTER_NAME_BAD = frozenset("/\\\x00..")
@@ -80,6 +86,7 @@ class PicardConfig:
 
     index_db: str = DEFAULT_INDEX_DB
     block_size: int = DEFAULT_BLOCK_SIZE
+    block_kdf: str = DEFAULT_BLOCK_KDF
     adapters: list[AdapterEntry] = field(default_factory=list)
     raid: list[RaidEntry] = field(default_factory=list)
     scatter_profiles: list[ScatterProfile] = field(default_factory=list)
@@ -100,9 +107,15 @@ def load_config(path: Path | None = None) -> PicardConfig:
         raise ValueError(
             f"block_size must be between 1024 and 67108864, got {block_size}"
         )
+    block_kdf = general.get("block_kdf", DEFAULT_BLOCK_KDF)
+    if block_kdf not in VALID_BLOCK_KDF:
+        raise ValueError(
+            f"block_kdf must be one of {sorted(VALID_BLOCK_KDF)}, got {block_kdf!r}"
+        )
     cfg = PicardConfig(
         index_db=general.get("index_db", DEFAULT_INDEX_DB),
         block_size=block_size,
+        block_kdf=block_kdf,
     )
 
     seen_names: set[str] = set()
@@ -229,6 +242,10 @@ _DEFAULT_TOML = """\
 [general]
 index_db = "~/.picard/index.db"
 block_size = 65536
+# "per-file" (default): one Argon2id key derivation per file, fast.
+# "per-block": derive a key for every block, the older and much slower format.
+# Files written either way stay readable.
+block_kdf = "per-file"
 
 # Add adapters below.  Example:
 #
@@ -274,3 +291,19 @@ block_size = 65536
 # adapter_tags = ["local", "fast"]
 # min_adapters = 2
 """
+
+
+def block_kdf_per_file(cfg: PicardConfig | None = None) -> bool:
+    """Whether new files should use one key derivation per file (the default).
+
+    ``PICARD_BLOCK_KDF`` (per-file or per-block) overrides the config file.
+    An unreadable config falls back to the default rather than blocking use.
+    """
+    env = os.environ.get("PICARD_BLOCK_KDF", "").strip().lower()
+    if env in VALID_BLOCK_KDF:
+        return env == "per-file"
+    try:
+        cfg = cfg or load_config()
+    except Exception:
+        return True
+    return cfg.block_kdf != "per-block"

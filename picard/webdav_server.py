@@ -444,7 +444,10 @@ def serve_webdav(
         adapters = [FilesystemAdapter(store_dir)]
 
     journal = Journal(index.connection, write_lock=index.write_lock)
-    orch = Orchestrator(adapters, index, journal=journal)
+    from picard.config import block_kdf_per_file
+    orch = Orchestrator(
+        adapters, index, journal=journal, per_file_kdf=block_kdf_per_file(),
+    )
 
     pp = passphrase or os.environ.get("PICARD_PASSPHRASE", "")
 

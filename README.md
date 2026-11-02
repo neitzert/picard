@@ -203,6 +203,7 @@ python -m pytest --tb=short -q
 
 [general]
 block_size = 65536
+block_kdf = "per-file"   # or "per-block" for the older, much slower format
 
 [[adapters]]
 name       = "dns-primary"
