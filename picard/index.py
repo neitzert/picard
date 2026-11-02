@@ -6,11 +6,13 @@ adapters can be scanned (slowly) to rebuild it via ``list_chunks``.
 
 from __future__ import annotations
 
+import atexit
 import json
 import os
 import sqlite3
 import tempfile
 import threading
+import weakref
 from pathlib import Path
 
 from picard.manifest import (
@@ -137,12 +139,37 @@ class Index:
             except sqlite3.OperationalError:
                 pass
 
+        if self._encrypted and self._db_path != ":memory:":
+            # An encrypted index lives in memory and reaches disk only through
+            # flush(). Write after every change and again at interpreter exit
+            # so a command that never calls close() cannot strand its chunks.
+            ref = weakref.ref(self)
+
+            def _flush_at_exit(ref=ref) -> None:
+                idx = ref()
+                if idx is not None:
+                    try:
+                        idx._autoflush()
+                    except Exception:
+                        pass
+
+            atexit.register(_flush_at_exit)
+
     # --- write -------------------------------------------------------------
+
+    def _autoflush(self) -> None:
+        """Persist an encrypted index after a change (no-op otherwise)."""
+        if self._encrypted and self._db_path != ":memory:":
+            try:
+                self._write_encrypted()
+            except sqlite3.ProgrammingError:
+                pass  # connection already closed
 
     def save_manifest(self, m: Manifest) -> None:
         """Insert or replace a full manifest (with blocks and chunks)."""
         with self._write_lock, self._conn:
             self._save_manifest_raw(m)
+        self._autoflush()
 
     def _save_manifest_raw(self, m: Manifest) -> None:
         """Execute save_manifest SQL without transaction wrapper."""
@@ -225,6 +252,7 @@ class Index:
                     "WHERE manifest_id=? AND block_index=? AND chunk_index=?",
                     (status.value, manifest_id, block_index, chunk_index),
                 )
+        self._autoflush()
 
     # --- read --------------------------------------------------------------
 
@@ -248,6 +276,42 @@ class Index:
             if row is None:
                 return None
             return self._row_to_manifest(row)
+
+    def get_manifests_by_path(self, path: str) -> list[Manifest]:
+        """Every version of *path*, oldest first."""
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT * FROM manifests WHERE path=? ORDER BY version", (path,)
+            ).fetchall()
+            return [self._row_to_manifest(r) for r in rows]
+
+    def chunk_locations_in_use(
+        self, locations: set[tuple[str, str]], exclude_manifest_ids: set[str],
+    ) -> set[tuple[str, str]]:
+        """Which of *locations* (adapter_name, location) are still referenced
+        by a manifest outside *exclude_manifest_ids*.
+
+        cp and rollback share chunks between manifests, so a chunk may only
+        be deleted from its backend when nothing else points at it.
+        """
+        in_use: set[tuple[str, str]] = set()
+        wanted = list(locations)
+        excl = list(exclude_manifest_ids)
+        with self._write_lock:
+            for i in range(0, len(wanted), 300):
+                batch = wanted[i : i + 300]
+                pairs = ",".join(["(?,?)"] * len(batch))
+                params: list[object] = [v for pair in batch for v in pair]
+                sql = (
+                    "SELECT DISTINCT adapter_name, location FROM chunks "
+                    f"WHERE (adapter_name, location) IN ({pairs})"
+                )
+                if excl:
+                    sql += f" AND manifest_id NOT IN ({','.join('?' * len(excl))})"
+                    params.extend(excl)
+                for r in self._conn.execute(sql, params).fetchall():
+                    in_use.add((r["adapter_name"], r["location"]))
+        return in_use
 
     def list_paths(self) -> list[str]:
         """Return all stored virtual paths."""
@@ -314,7 +378,9 @@ class Index:
             cur = self._conn.execute(
                 "DELETE FROM manifests WHERE manifest_id=?", (manifest_id,)
             )
-            return cur.rowcount > 0
+            deleted = cur.rowcount > 0
+        self._autoflush()
+        return deleted
 
     # --- internal ----------------------------------------------------------
 
@@ -564,6 +630,7 @@ class Index:
                 f"UPDATE manifests SET {', '.join(sets)} WHERE manifest_id=?",
                 vals,
             )
+        self._autoflush()
 
     @property
     def connection(self) -> sqlite3.Connection:
