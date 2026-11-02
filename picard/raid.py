@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import json
-import threading
-from dataclasses import dataclass, field
+import uuid
+from dataclasses import dataclass
 from enum import Enum
 from typing import Sequence
 
@@ -30,6 +31,10 @@ class RaidLevel(str, Enum):
     RAID5 = "raid5"
     RAID10 = "raid10"
     ERASURE = "erasure"
+
+
+# Header and base64 slack added around every RAID 5 piece.
+_R5_WRAP_OVERHEAD = 80
 
 
 def _xor_bytes(a: bytes, b: bytes) -> bytes:
@@ -48,6 +53,9 @@ class RaidRef:
     parity_refs: tuple[StoredChunkRef, ...] = ()
     stripe_id: int = -1
     shard_indices: tuple[int, ...] = ()
+    # RAID 5 self-describing metadata: {"len", "pl", "pi", "dg"}; None for
+    # other levels and for chunks written by the old stripe-registry code.
+    r5: dict | None = None
 
     def pack(self) -> str:
         data: dict = {
@@ -65,6 +73,8 @@ class RaidRef:
             data["stripe_id"] = self.stripe_id
         if self.shard_indices:
             data["shard_indices"] = list(self.shard_indices)
+        if self.r5 is not None:
+            data["r5"] = self.r5
         return json.dumps(data, separators=(",", ":"))
 
     @classmethod
@@ -85,16 +95,8 @@ class RaidRef:
             parity_refs=parity_refs,
             stripe_id=stripe_id,
             shard_indices=shard_indices,
+            r5=data.get("r5"),
         )
-
-
-@dataclass
-class _StripeState:
-    """Accumulator for RAID 5 stripe parity computation."""
-
-    chunks: list[tuple[str, StoredChunkRef]] = field(default_factory=list)
-    parity_accum: bytes = b""
-    parity_adapter_idx: int = 0
 
 
 class RaidPool(Adapter):
@@ -140,19 +142,15 @@ class RaidPool(Adapter):
         self._mirror_count = min(mirror_count, len(adapters))
         self._counter = 0
 
-        # RAID 5 state
-        if level == RaidLevel.RAID5:
-            self._stripe_size = len(adapters) - 1
-            self._stripe = _StripeState()
-            self._stripe_id = 0
-            self._parity_refs: list[StoredChunkRef] = []
-            self._stripe_lock = threading.Lock()
-            self._stripe_registry: dict[int, dict] = {}
-            self._parity_writing: bool = False
-
     def profile(self) -> AdapterProfile:
         min_bytes = min(a.profile().max_chunk_bytes for a in self._adapters)
         all_persistent = all(a.profile().persistent for a in self._adapters)
+        if self._level == RaidLevel.RAID5:
+            # Each chunk is cut into n-1 pieces and every piece is base64
+            # wrapped with a header, so the caller's chunk may be larger than
+            # one piece but not larger than n-1 pieces' worth of payload.
+            piece_payload = max(1, (min_bytes - _R5_WRAP_OVERHEAD) * 3 // 4)
+            min_bytes = piece_payload * (len(self._adapters) - 1)
         return AdapterProfile(
             name=f"raid-pool-{self._level.value}",
             max_chunk_bytes=min_bytes,
@@ -286,21 +284,10 @@ class RaidPool(Adapter):
         data = rs_decode(shards, self._erasure_k, self._erasure_m)
         return data.decode("utf-8")
 
-    # --- RAID 5 flush -------------------------------------------------------
+    # --- RAID 5 (compat) ----------------------------------------------------
 
     async def flush_parity(self) -> None:
-        """Write accumulated parity for any partial stripe (RAID 5 only)."""
-        if self._level != RaidLevel.RAID5:
-            return
-        with self._stripe_lock:
-            has_chunks = bool(self._stripe.chunks)
-            if has_chunks and not self._parity_writing:
-                self._parity_writing = True
-            else:
-                has_chunks = False
-        if not has_chunks:
-            return
-        await self._write_parity()
+        """No-op. RAID 5 parity is written with every chunk, nothing is pending."""
 
     # --- RAID 0 (striping) --------------------------------------------------
 
@@ -327,131 +314,126 @@ class RaidPool(Adapter):
             location=raid_ref.pack(),
         )
 
-    # --- RAID 5 (striping + parity) -----------------------------------------
+    # --- RAID 5 (striping + distributed parity) -----------------------------
+    #
+    # Every chunk is cut into n-1 equal data pieces plus one XOR parity piece,
+    # one piece per adapter, with the parity position rotating per chunk. The
+    # returned RaidRef lists all n pieces and their digests, so a chunk can be
+    # rebuilt after losing (or corrupting) any single piece, with no state
+    # kept in this process.
 
     async def _write_raid5(self, encoded_chunk: str) -> StoredChunkRef:
-        with self._stripe_lock:
-            n = len(self._adapters)
-            stripe = self._stripe
+        n = len(self._adapters)
+        d = n - 1
+        raw = encoded_chunk.encode("utf-8")
+        piece_len = max(1, -(-len(raw) // d))
+        padded = raw.ljust(piece_len * d, b"\x00")
+        data_pieces = [padded[i * piece_len:(i + 1) * piece_len] for i in range(d)]
+        parity = data_pieces[0]
+        for piece in data_pieces[1:]:
+            parity = _xor_bytes(parity, piece)
 
-            parity_idx = stripe.parity_adapter_idx
-            data_slot = len(stripe.chunks) % self._stripe_size
-            data_adapters = [i for i in range(n) if i != parity_idx]
-            adapter_idx = data_adapters[data_slot]
+        parity_pos = self._counter % n
+        self._counter += 1
+        data_iter = iter(data_pieces)
+        pieces = [
+            parity if pos == parity_pos else next(data_iter) for pos in range(n)
+        ]
+        group = f"__r5_{uuid.uuid4().hex}"
+        wrapped = [
+            Chunk(
+                version=1, manifest_id=group, block_index=0,
+                chunk_index=pos, total_chunks=n, payload=pieces[pos],
+            ).encode()
+            for pos in range(n)
+        ]
+        results = await asyncio.gather(
+            *(self._adapters[pos].write_chunk(wrapped[pos]) for pos in range(n)),
+            return_exceptions=True,
+        )
+        failed = [r for r in results if isinstance(r, BaseException)]
+        if failed:
+            # A chunk missing a piece at write time is not protected; fail the
+            # write and remove the pieces that did land.
+            await asyncio.gather(
+                *(self._delete_from(r) for r in results
+                  if isinstance(r, StoredChunkRef)),
+                return_exceptions=True,
+            )
+            raise failed[0]
 
-            current_stripe_id = self._stripe_id
-            stripe_full = False
-
-        ref = await self._adapters[adapter_idx].write_chunk(encoded_chunk)
-
-        with self._stripe_lock:
-            stripe = self._stripe
-            chunk_bytes = encoded_chunk.encode("utf-8")
-            if not stripe.parity_accum:
-                stripe.parity_accum = chunk_bytes
-            else:
-                stripe.parity_accum = _xor_bytes(stripe.parity_accum, chunk_bytes)
-
-            stripe.chunks.append((encoded_chunk, ref))
-
-            if current_stripe_id not in self._stripe_registry:
-                self._stripe_registry[current_stripe_id] = {"data_refs": [], "parity_ref": None}
-            self._stripe_registry[current_stripe_id]["data_refs"].append(ref)
-
-            stripe_full = len(stripe.chunks) >= self._stripe_size
-
-        parity_ref: StoredChunkRef | None = None
-        if stripe_full:
-            with self._stripe_lock:
-                if self._parity_writing:
-                    stripe_full = False
-                else:
-                    self._parity_writing = True
-        if stripe_full:
-            parity_ref = await self._write_parity()
-
-        # Include the parity ref in the RaidRef so recovery survives restarts.
-        # Only the last chunk per stripe has parity_refs populated; earlier
-        # chunks rely on _stripe_registry (in-process only).
         raid_ref = RaidRef(
-            refs=(ref,),
-            stripe_id=current_stripe_id,
-            parity_refs=(parity_ref,) if parity_ref else (),
+            refs=tuple(results),
+            r5={
+                "len": len(raw),
+                "pl": piece_len,
+                "pi": parity_pos,
+                "dg": [hashlib.sha256(p).hexdigest()[:16] for p in pieces],
+            },
         )
         return StoredChunkRef(
             adapter_name=self.profile().name,
             location=raid_ref.pack(),
         )
 
-    async def _write_parity(self) -> StoredChunkRef:
-        with self._stripe_lock:
-            stripe = self._stripe
-            current_stripe_id = self._stripe_id
-            parity_accum = stripe.parity_accum
-            parity_adapter_idx = stripe.parity_adapter_idx
-
-        parity_chunk = Chunk(
-            version=1,
-            manifest_id=f"__parity_s{current_stripe_id}",
-            block_index=0,
-            chunk_index=0,
-            total_chunks=1,
-            payload=parity_accum,
-        )
-        parity_adapter = self._adapters[parity_adapter_idx]
-        parity_ref = await parity_adapter.write_chunk(parity_chunk.encode())
-
-        with self._stripe_lock:
-            self._parity_refs.append(parity_ref)
-            if current_stripe_id in self._stripe_registry:
-                self._stripe_registry[current_stripe_id]["parity_ref"] = parity_ref
-
-            self._stripe = _StripeState(
-                parity_adapter_idx=(parity_adapter_idx + 1) % len(self._adapters),
-            )
-            self._stripe_id += 1
-            self._parity_writing = False
-
-        return parity_ref
-
     async def _read_raid5(self, raid_ref: RaidRef) -> str:
+        meta = raid_ref.r5
+        if meta is None:
+            return await self._read_raid5_legacy(raid_ref)
+
+        n = len(raid_ref.refs)
+        pi = meta["pi"]
+        pl = meta["pl"]
+
+        async def _piece(pos: int) -> bytes:
+            wrapped = await self._read_single(raid_ref.refs[pos])
+            payload = Chunk.decode(wrapped).payload
+            if (
+                len(payload) != pl
+                or hashlib.sha256(payload).hexdigest()[:16] != meta["dg"][pos]
+            ):
+                raise ValueError(f"RAID 5 piece {pos} is corrupt")
+            return payload
+
+        data_positions = [p for p in range(n) if p != pi]
+        results = await asyncio.gather(
+            *(_piece(p) for p in data_positions), return_exceptions=True,
+        )
+        have: dict[int, bytes] = {
+            p: r for p, r in zip(data_positions, results) if isinstance(r, bytes)
+        }
+        missing = [p for p in data_positions if p not in have]
+        if missing:
+            if len(missing) > 1:
+                raise OSError(
+                    f"RAID 5: {len(missing)} data pieces unavailable, "
+                    f"can only rebuild one"
+                )
+            try:
+                rebuilt = await _piece(pi)
+            except Exception as exc:
+                raise OSError(
+                    "RAID 5: a data piece and the parity piece are both unavailable"
+                ) from exc
+            for piece in have.values():
+                rebuilt = _xor_bytes(rebuilt, piece)
+            have[missing[0]] = rebuilt
+        data = b"".join(have[p] for p in data_positions)
+        return data[: meta["len"]].decode("utf-8")
+
+    async def _read_raid5_legacy(self, raid_ref: RaidRef) -> str:
+        """Chunks written before pieces were self-describing.
+
+        Their parity could only be used with in-process state that is gone
+        after a restart, and the old rebuild returned wrong data, so only a
+        direct read is offered.
+        """
         try:
             return await self._read_single(raid_ref.refs[0])
-        except Exception:
-            pass
-
-        stripe_info = self._stripe_registry.get(raid_ref.stripe_id)
-        if stripe_info and stripe_info.get("parity_ref"):
-            try:
-                parity_data = await self._read_single(stripe_info["parity_ref"])
-                parity_bytes = parity_data.encode("utf-8")
-
-                surviving = []
-                for dr in stripe_info["data_refs"]:
-                    if dr.location == raid_ref.refs[0].location:
-                        continue
-                    try:
-                        surviving.append(await self._read_single(dr))
-                    except Exception:
-                        raise OSError("RAID 5: multiple data chunks missing, cannot reconstruct")
-
-                reconstructed = parity_bytes
-                for s in surviving:
-                    reconstructed = _xor_bytes(reconstructed, s.encode("utf-8"))
-                return reconstructed.decode("utf-8")
-            except OSError:
-                raise
-            except Exception:
-                pass
-
-        if raid_ref.parity_refs:
-            try:
-                parity_data = await self._read_single(raid_ref.parity_refs[0])
-                return parity_data
-            except Exception:
-                pass
-
-        raise OSError("RAID 5 read failed: data and parity both unavailable")
+        except Exception as exc:
+            raise OSError(
+                "RAID 5 chunk written by the old stripe format cannot be rebuilt"
+            ) from exc
 
     # --- RAID 10 (striped mirrors) ------------------------------------------
 
