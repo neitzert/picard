@@ -666,6 +666,26 @@ async def api_wizard(req: WizardRequest):
     return result
 
 
+@app.post("/api/wizard/save")
+async def api_wizard_save(request: Request):
+    """Write already-generated adapter code to disk without re-running the LLM."""
+    data = await request.json()
+    code = str(data.get("code", "")).strip()
+    filename = str(data.get("filename", "")).strip()
+    if not code:
+        raise HTTPException(status_code=400, detail="code is required")
+    if not filename:
+        raise HTTPException(status_code=400, detail="filename is required")
+    import re as _re
+    from pathlib import Path as _Path
+    if not _re.match(r'^[a-zA-Z0-9_\-]+\.py$', filename):
+        raise HTTPException(status_code=400, detail="invalid filename")
+    adapters_dir = _Path(__file__).parent / "adapters"
+    out_path = adapters_dir / filename
+    out_path.write_text(code, encoding="utf-8")
+    return {"path": str(out_path), "filename": filename}
+
+
 @app.get("/api/adapters/docs-status")
 async def adapter_docs_status(top_n: int = 20):
     """Return count and top families of adapters missing _API_DOCS_URL."""
@@ -817,8 +837,8 @@ async def save_llm_config(request: Request):
     if not model:
         from picard.wizard import _DEFAULT_LLM_MODEL
         model = _DEFAULT_LLM_MODEL
-    # If key is masked placeholder, preserve existing key
-    if key in ("***",) or (key.endswith("...") and len(key) < 20):
+    # If key is masked placeholder or empty sentinel, preserve existing key
+    if not key or key in ("***", "__UNCHANGED__") or (key.endswith("...") and len(key) < 20):
         existing = _read_llm_from_toml()
         if not existing:
             existing_key = os.environ.get("PICARD_LLM_KEY", os.environ.get("OPENAI_API_KEY", ""))
@@ -946,7 +966,7 @@ _tor_manager = None
 
 
 @app.get("/api/browse-file")
-async def browse_file(title: str = "Select file", filter: str = "exe", initialdir: str = "C:\\"):
+async def browse_file(title: str = "Select file", filter: str = "exe", initialdir: str = ""):
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -956,7 +976,7 @@ async def browse_file(title: str = "Select file", filter: str = "exe", initialdi
             root = tk.Tk()
             root.withdraw()
             root.attributes("-topmost", True)
-            path = filedialog.askopenfilename(title=title, filetypes=filetypes, initialdir=initialdir)
+            path = filedialog.askopenfilename(title=title, filetypes=filetypes, initialdir=initialdir or os.path.expanduser("~"))
             root.destroy()
             return path or ""
         path = await loop.run_in_executor(None, _pick)
