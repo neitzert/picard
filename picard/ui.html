@@ -1253,6 +1253,14 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 <input type="number" id="cfg-block-size" value="65536" min="1">
               </div>
               <div class="form-group">
+                <label>Key derivation for new files</label>
+                <select id="cfg-block-kdf">
+                  <option value="per-file">One Argon2id key per file (fast, default)</option>
+                  <option value="per-block">One Argon2id key per block (older format, slow)</option>
+                </select>
+                <small>Files written either way stay readable. Changing this affects new writes only.</small>
+              </div>
+              <div class="form-group">
                 <label>Index Database Path</label>
                 <input type="text" id="cfg-index-db">
               </div>
@@ -1479,6 +1487,7 @@ async function loadConfigured() {
 async function loadConfig() {
   const cfg = await api('/config');
   document.getElementById('cfg-block-size').value = cfg.block_size;
+  document.getElementById('cfg-block-kdf').value = cfg.block_kdf || 'per-file';
   document.getElementById('cfg-index-db').value = cfg.index_db;
   document.getElementById('cfg-path').value = cfg.config_path;
 }
@@ -2320,6 +2329,7 @@ async function saveConfig() {
       method: 'POST',
       body: {
         block_size: bs,
+        block_kdf: document.getElementById('cfg-block-kdf').value,
         index_db: document.getElementById('cfg-index-db').value,
       },
     });

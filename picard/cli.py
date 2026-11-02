@@ -212,7 +212,11 @@ def _make_orchestrator(
         mk = load_master_key(passphrase=passphrase, keyfile=keyfile)
         key_ring = KeyRing(mk)
 
-    return Orchestrator(adapters, index, key_ring=key_ring, journal=journal)
+    from picard.config import block_kdf_per_file
+    return Orchestrator(
+        adapters, index, key_ring=key_ring, journal=journal,
+        per_file_kdf=block_kdf_per_file(),
+    )
 
 
 def _spinner(description: str):

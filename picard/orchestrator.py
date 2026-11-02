@@ -20,8 +20,8 @@ from typing import Sequence
 from picard.adapters.base import Adapter, StoredChunkRef
 from picard.cache import BlockCache
 from picard.chunker import Chunk, chunkify, reassemble
-from picard.crypto import decrypt, encrypt
-from picard.envelope import seal, unseal
+from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
+from picard.envelope import ENVELOPE_OVERHEAD, seal, unseal
 from picard.index import Index
 from picard.journal import Journal
 from picard.keys import KeyRing
@@ -37,6 +37,23 @@ from picard.manifest import (
 DEFAULT_BLOCK_SIZE = 64 * 1024  # 64 KiB
 
 
+class _WriteCtx:
+    """Per-put state: the file key is derived once, when the first block needs it."""
+
+    __slots__ = ("file_key", "lock")
+
+    def __init__(self) -> None:
+        self.file_key = None
+        self.lock = asyncio.Lock()
+
+
+# Blocks at or above this size are encrypted off the event loop.
+_INLINE_CRYPTO_LIMIT = 1 << 20
+
+# At most this many Argon2id derivations (64 MiB each) run at once.
+_KDF_CONCURRENCY = 2
+
+
 class Orchestrator:
     """High-level API: put / get / ls / rm over an adapter set + index."""
 
@@ -50,6 +67,7 @@ class Orchestrator:
         block_cache: BlockCache | None = None,
         journal: Journal | None = None,
         adapter_timeout: float = 30.0,
+        per_file_kdf: bool = True,
     ) -> None:
         if not adapters:
             raise ValueError("need at least one adapter")
@@ -64,6 +82,22 @@ class Orchestrator:
         self._journal = journal
         self._next_adapter: int = 0
         self._adapter_timeout = adapter_timeout
+        # True: one Argon2id derivation per file, v3 blocks. False: the older
+        # format with a fresh derivation for every block (v2). Both are always
+        # readable; this only chooses what new writes use.
+        self._per_file_kdf = per_file_kdf
+        self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+
+    def set_per_file_kdf(self, enabled: bool) -> None:
+        """Choose the format for files written from now on."""
+        self._per_file_kdf = bool(enabled)
+
+    def _kdf_slot(self) -> asyncio.Semaphore:
+        """Semaphore limiting concurrent Argon2id runs, bound to the running loop."""
+        loop = asyncio.get_running_loop()
+        if self._kdf_sem_state is None or self._kdf_sem_state[0] is not loop:
+            self._kdf_sem_state = (loop, asyncio.Semaphore(_KDF_CONCURRENCY))
+        return self._kdf_sem_state[1]
 
     async def close(self) -> None:
         """Close all adapters and release resources."""
@@ -105,6 +139,7 @@ class Orchestrator:
         )
 
         jid = None
+        write_ctx = _WriteCtx()
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
         try:
@@ -113,7 +148,7 @@ class Orchestrator:
                     start = bi * self._block_size
                     end = start + self._block_size
                     plaintext_block = data[start:end]
-                    await self._scatter_block(manifest, bi, plaintext_block, passphrase)
+                    await self._scatter_block(manifest, bi, plaintext_block, passphrase, write_ctx)
                     self._journal.mark_in_progress(jid, {"last_block": bi})
             elif total_blocks > 1:
                 sem = asyncio.Semaphore(8)
@@ -122,7 +157,7 @@ class Orchestrator:
                     end = start + self._block_size
                     async with sem:
                         await self._scatter_block(
-                            manifest, bi, data[start:end], passphrase,
+                            manifest, bi, data[start:end], passphrase, write_ctx,
                         )
                 results = await asyncio.gather(
                     *(_guarded_scatter(bi) for bi in range(total_blocks)),
@@ -136,7 +171,7 @@ class Orchestrator:
                 for bi in range(total_blocks):
                     start = bi * self._block_size
                     end = start + self._block_size
-                    await self._scatter_block(manifest, bi, data[start:end], passphrase)
+                    await self._scatter_block(manifest, bi, data[start:end], passphrase, write_ctx)
 
             if self._journal and jid:
                 with self._index.write_lock, self._index.connection:
@@ -162,11 +197,12 @@ class Orchestrator:
         if manifest.file_type != "regular":
             raise FileNotFoundError(f"not a regular file: {path}")
         blocks = sorted(manifest.blocks, key=lambda b: b.block_index)
+        memo = KeyMemo()
         if len(blocks) <= 1:
-            parts = [await self._decrypt_block(manifest, b, passphrase) for b in blocks]
+            parts = [await self._decrypt_block(manifest, b, passphrase, memo) for b in blocks]
         else:
             parts = list(await asyncio.gather(
-                *(self._decrypt_block(manifest, b, passphrase) for b in blocks)
+                *(self._decrypt_block(manifest, b, passphrase, memo) for b in blocks)
             ))
         data = b"".join(parts)
         self._check_integrity(manifest, len(blocks), data)
@@ -181,7 +217,7 @@ class Orchestrator:
             raise FileNotFoundError(f"no manifest for path: {path}")
         for block in manifest.blocks:
             if block.block_index == block_index:
-                return await self._decrypt_block(manifest, block, passphrase)
+                return await self._decrypt_block(manifest, block, passphrase, KeyMemo())
         raise IndexError(
             f"block {block_index} not found (file has {manifest.total_blocks} blocks)"
         )
@@ -202,17 +238,18 @@ class Orchestrator:
 
         blocks_by_idx = {b.block_index: b for b in manifest.blocks}
         needed = list(range(start_bi, end_bi + 1))
+        memo = KeyMemo()
         for bi in needed:
             if bi not in blocks_by_idx:
                 raise ValueError(f"missing block {bi}")
 
         if len(needed) <= 1:
             decrypted = [await self._decrypt_block(
-                manifest, blocks_by_idx[needed[0]], passphrase
+                manifest, blocks_by_idx[needed[0]], passphrase, memo
             )] if needed else []
         else:
             decrypted = list(await asyncio.gather(*(
-                self._decrypt_block(manifest, blocks_by_idx[bi], passphrase)
+                self._decrypt_block(manifest, blocks_by_idx[bi], passphrase, memo)
                 for bi in needed
             )))
 
@@ -252,6 +289,7 @@ class Orchestrator:
         )
 
         jid = None
+        write_ctx = _WriteCtx()
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
 
@@ -271,7 +309,7 @@ class Orchestrator:
                     buf_offset += self._block_size
                     hasher.update(plaintext_block)
                     total_size += len(plaintext_block)
-                    await self._scatter_block(manifest, bi, plaintext_block, passphrase)
+                    await self._scatter_block(manifest, bi, plaintext_block, passphrase, write_ctx)
                     bi += 1
                     if self._journal and jid:
                         self._journal.mark_in_progress(
@@ -285,7 +323,7 @@ class Orchestrator:
                 plaintext_block = bytes(buffer)
                 hasher.update(plaintext_block)
                 total_size += len(plaintext_block)
-                await self._scatter_block(manifest, bi, plaintext_block, passphrase)
+                await self._scatter_block(manifest, bi, plaintext_block, passphrase, write_ctx)
                 bi += 1
                 if self._journal and jid:
                     self._journal.mark_in_progress(
@@ -330,14 +368,15 @@ class Orchestrator:
                 f"{manifest.total_blocks} blocks, refusing partial read"
             )
         hasher = hashlib.sha256()
+        memo = KeyMemo()
         pending: asyncio.Task | None = asyncio.ensure_future(
-            self._decrypt_block(manifest, blocks[0], passphrase)
+            self._decrypt_block(manifest, blocks[0], passphrase, memo)
         )
         for i, block in enumerate(blocks):
             current = await pending
             if i + 1 < len(blocks):
                 pending = asyncio.ensure_future(
-                    self._decrypt_block(manifest, blocks[i + 1], passphrase)
+                    self._decrypt_block(manifest, blocks[i + 1], passphrase, memo)
                 )
             else:
                 pending = None
@@ -712,11 +751,12 @@ class Orchestrator:
                 f"no manifest for path {path!r} version {version}"
             )
         blocks = sorted(manifest.blocks, key=lambda b: b.block_index)
+        memo = KeyMemo()
         if len(blocks) <= 1:
-            parts = [await self._decrypt_block(manifest, b, passphrase) for b in blocks]
+            parts = [await self._decrypt_block(manifest, b, passphrase, memo) for b in blocks]
         else:
             parts = list(await asyncio.gather(
-                *(self._decrypt_block(manifest, b, passphrase) for b in blocks)
+                *(self._decrypt_block(manifest, b, passphrase, memo) for b in blocks)
             ))
         data = b"".join(parts)
         self._check_integrity(manifest, len(blocks), data)
@@ -798,6 +838,7 @@ class Orchestrator:
 
     async def _decrypt_block(
         self, manifest: Manifest, block: BlockRecord, passphrase: str,
+        memo: KeyMemo | None = None,
     ) -> bytes:
         """Decrypt a single block, using the block cache if available."""
         if self._block_cache is not None:
@@ -831,23 +872,54 @@ class Orchestrator:
             raise ValueError(
                 f"block {block.block_index} digest mismatch — data may be corrupted"
             )
-        pt = decrypt(ct, passphrase)
+        # Argon2id is CPU and memory heavy: keep it off the event loop and
+        # bound how many run at once. A shared memo makes the blocks of one
+        # file (they share a salt in the v3 format) derive their key once.
+        async with self._kdf_slot():
+            pt = await asyncio.to_thread(
+                decrypt, ct, passphrase,
+                block_index=block.block_index, memo=memo or KeyMemo(),
+            )
 
         if self._block_cache is not None:
             self._block_cache.put(manifest.manifest_id, block.block_index, pt)
 
         return pt
 
+    async def _encrypt_block(
+        self, plaintext: bytes, passphrase: str, bi: int, ctx: _WriteCtx | None,
+    ) -> bytes:
+        if self._per_file_kdf and ctx is not None:
+            if ctx.file_key is None:
+                async with ctx.lock:
+                    if ctx.file_key is None:
+                        async with self._kdf_slot():
+                            ctx.file_key = await asyncio.to_thread(new_file_key, passphrase)
+            if len(plaintext) < _INLINE_CRYPTO_LIMIT:
+                return encrypt(plaintext, passphrase, file_key=ctx.file_key, block_index=bi)
+            return await asyncio.to_thread(
+                encrypt, plaintext, passphrase, file_key=ctx.file_key, block_index=bi,
+            )
+        async with self._kdf_slot():
+            return await asyncio.to_thread(encrypt, plaintext, passphrase)
+
     async def _scatter_block(
         self, manifest: Manifest, bi: int, plaintext_block: bytes, passphrase: str,
+        ctx: _WriteCtx | None = None,
     ) -> None:
         """Encrypt, chunk, and scatter a single block, appending to manifest."""
-        ct = encrypt(plaintext_block, passphrase)
+        ct = await self._encrypt_block(plaintext_block, passphrase, bi, ctx)
         digest = block_digest(ct)
         block = BlockRecord(block_index=bi, digest=digest, size_bytes=len(ct))
         adapter = self._pick_adapter()
         prof = adapter.profile()
-        chunks = chunkify(ct, manifest.manifest_id, bi, prof.max_chunk_bytes)
+        limit = prof.max_chunk_bytes
+        if self._key_ring:
+            # The sealed envelope adds ENVELOPE_OVERHEAD bytes and is then hex
+            # encoded (two characters per byte); size the chunk so the string
+            # handed to the adapter still fits its limit.
+            limit = limit // 2 - ENVELOPE_OVERHEAD
+        chunks = chunkify(ct, manifest.manifest_id, bi, limit)
 
         async def _write_one(chunk):
             encoded = chunk.encode()

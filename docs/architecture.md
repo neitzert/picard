@@ -15,7 +15,7 @@ File (plaintext bytes)
 [Split into blocks] -- default 64 KiB per block
   |
   v
-[Per-block encryption] -- AES-256-GCM, independent salt + nonce per block
+[Per-block encryption] -- AES-256-GCM, one key per file (v3) or per block (v2), fresh nonce per block
   |
   v
 [Block digest] -- SHA-256 of ciphertext, stored in manifest
@@ -48,26 +48,42 @@ passphrase --> Argon2id --> 32-byte master key
                  +-- time_cost:   3
                  +-- memory_cost: 65536 (64 MiB)
                  +-- parallelism: 4
-                 +-- salt:        16 random bytes (per block)
+                 +-- salt:        16 random bytes (per file in v3, per block in v2)
 ```
 
-Every block generates a fresh random salt and nonce, so identical plaintext blocks
-produce different ciphertext. This means each block is independently decryptable
-with no inter-block state.
+Every block gets a fresh random nonce, so identical plaintext blocks produce
+different ciphertext. Two formats exist for the key:
 
-### Ciphertext Format (v2)
+- **v3 (default): one Argon2id run per file.** A random salt is generated when a file
+  is written and the derived key encrypts every block of that file. Writing or reading a
+  file costs one derivation (about 30 ms) instead of one per block. Each block's index is
+  authenticated as GCM associated data, so blocks cannot be reordered or moved to another
+  position. The manifest id is deliberately not part of the associated data, because `cp`
+  and `rollback` share ciphertext between manifests.
+- **v2: one Argon2id run per block.** Every block carries its own salt, so each block is
+  independently decryptable but costs about 85 ms of CPU and 64 MiB of memory to open.
+
+Both are always readable. The setting `block_kdf` in `[general]` (or the **Key derivation
+for new files** control in the dashboard, or `PICARD_BLOCK_KDF`) chooses what *new* writes
+use: `per-file` (default) or `per-block`. Changing it never rewrites existing data, and
+files written either way stay readable together, including different versions of one path.
+
+Key derivation runs off the event loop and at most two derivations run at once (each uses
+64 MiB), so a large upload cannot stall the dashboard or exhaust memory.
+
+### Ciphertext Format (v2 and v3)
 
 ```
 [version 1B][alg 1B][salt 16B][nonce 12B][AES-256-GCM ciphertext + 16B GCM tag]
 ```
 
-Version is `0x02`. Algorithm `0x01` denotes AES-256-GCM with Argon2id key derivation.
+Version is `0x03` (per-file key, salt shared by all blocks of the file) or `0x02`
+(per-block key). Algorithm `0x01` denotes AES-256-GCM with Argon2id key derivation.
 The version and algorithm bytes enable future cipher rotation without re-encrypting
 every stored chunk across all adapters.
 
-The `encrypt()` function always emits v2 format. The `decrypt()` function accepts
-both v2 and legacy format (no version/alg prefix) for backward compatibility with
-data written before the header was introduced.
+`decrypt()` accepts v3, v2 and the legacy format (no version/alg prefix) for backward
+compatibility with data written before the header was introduced.
 
 ### Derived Key Cache
 
