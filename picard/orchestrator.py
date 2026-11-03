@@ -19,6 +19,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, StoredChunkRef
 from picard.cache import BlockCache
+from picard.config import VALID_RM_MODES
 from picard.chunker import Chunk, chunkify, reassemble
 from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
 from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
@@ -69,6 +70,7 @@ class Orchestrator:
         journal: Journal | None = None,
         adapter_timeout: float = 30.0,
         per_file_kdf: bool = True,
+        rm_mode: str = "purge",
     ) -> None:
         if not adapters:
             raise ValueError("need at least one adapter")
@@ -87,6 +89,9 @@ class Orchestrator:
         # format with a fresh derivation for every block (v2). Both are always
         # readable; this only chooses what new writes use.
         self._per_file_kdf = per_file_kdf
+        if rm_mode not in VALID_RM_MODES:
+            raise ValueError(f"rm_mode must be one of {sorted(VALID_RM_MODES)}, got {rm_mode!r}")
+        self._rm_mode = rm_mode
         self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
 
@@ -114,6 +119,27 @@ class Orchestrator:
         envelope = bytes.fromhex(wire_str)
         sub_key = self._key_ring.get_sub_key(adapter_name, envelope_key_version(envelope))
         return unseal(envelope, sub_key)
+
+    def configure(
+        self, *, block_size: int | None = None, per_file_kdf: bool | None = None,
+        rm_mode: str | None = None,
+    ) -> None:
+        """Change settings of a running orchestrator; they apply to later operations."""
+        if block_size is not None:
+            if not isinstance(block_size, int) or block_size < 1:
+                raise ValueError(f"block_size must be a positive integer, got {block_size!r}")
+            self._block_size = block_size
+        if per_file_kdf is not None:
+            self._per_file_kdf = bool(per_file_kdf)
+        if rm_mode is not None:
+            if rm_mode not in VALID_RM_MODES:
+                raise ValueError(f"rm_mode must be one of {sorted(VALID_RM_MODES)}, got {rm_mode!r}")
+            self._rm_mode = rm_mode
+
+    @property
+    def rm_mode(self) -> str:
+        """What rm() does by default: "purge" or "tombstone"."""
+        return self._rm_mode
 
     def set_per_file_kdf(self, enabled: bool) -> None:
         """Choose the format for files written from now on."""
@@ -424,14 +450,24 @@ class Orchestrator:
         """Find paths matching a prefix."""
         return self._index.list_paths_with_prefix(prefix)
 
-    async def rm(self, path: str, *, all_versions: bool = True) -> bool:
-        """Delete a file and free its chunks.
+    async def rm(
+        self, path: str, *, mode: str | None = None, all_versions: bool = True,
+    ) -> bool:
+        """Delete a file. What that means depends on *mode* (default: the rm_mode setting).
 
-        By default every version of *path* is removed; deleting only the
-        newest would make the previous version reappear. Chunks that another
-        manifest still references (see cp and rollback) are left on the
-        backend and only the index entry is dropped.
+        ``purge``: every version goes, and so do its chunks, except chunks another
+        manifest still references (cp and rollback share them). Nothing is left to restore.
+
+        ``tombstone``: a deletion marker becomes the newest version. The file vanishes from
+        listings and reads, but its versions and chunks stay, so undelete() brings it back
+        and get_version() still reads old content. purge() or prune() frees the space.
+        Directories and symlinks hold no data and are always purged.
+
+        *all_versions* only matters for purge: False drops just the newest version.
         """
+        mode = mode or self._rm_mode
+        if mode not in VALID_RM_MODES:
+            raise ValueError(f"mode must be one of {sorted(VALID_RM_MODES)}, got {mode!r}")
         manifest = self._index.get_manifest_by_path(path)
         if manifest is None:
             return False
@@ -440,9 +476,71 @@ class Orchestrator:
             if children:
                 raise OSError(f"directory not empty: {path}")
 
-        doomed = (
-            self._index.get_manifests_by_path(path) if all_versions else [manifest]
-        )
+        if mode == "tombstone" and manifest.file_type == "regular":
+            now = datetime.now(timezone.utc).isoformat()
+            self._index.save_manifest(Manifest(
+                path=path, original_size=0, block_size=0, total_blocks=0, created_at=now,
+                file_type="tombstone", mode=manifest.mode, mtime=now, ctime=now, atime=now,
+                version=self._index.get_next_version(path), parent_path=manifest.parent_path,
+                tags={"deleted": manifest.manifest_id},
+            ))
+            return True
+
+        doomed = self._index.get_manifests_by_path(path) if all_versions else [manifest]
+        await self._delete_manifests(doomed, path)
+        return True
+
+    async def purge(self, path: str) -> bool:
+        """Permanently delete a path: every version, deletion markers, and the chunks only it used.
+
+        Works on files that rm(mode="tombstone") already hid. Returns False if there is nothing.
+        """
+        versions = self._index.get_manifests_by_path(path)
+        if not versions:
+            return False
+        if versions[-1].file_type == "directory" and self._index.list_children(path):
+            raise OSError(f"directory not empty: {path}")
+        await self._delete_manifests(versions, path)
+        return True
+
+    async def undelete(self, path: str) -> Manifest:
+        """Bring back a file hidden by rm(mode="tombstone"); returns the restored version."""
+        latest = self._index.get_latest_manifest(path)
+        if latest is None:
+            raise FileNotFoundError(f"no history for path: {path}")
+        if latest.file_type != "tombstone":
+            raise FileExistsError(f"not deleted: {path}")
+        earlier = [m for m in self._index.get_manifests_by_path(path)
+                   if m.file_type != "tombstone" and m.version < latest.version]
+        if not earlier:
+            raise FileNotFoundError(f"nothing left to restore for {path} (history was purged)")
+        self._index.delete_manifest(latest.manifest_id)
+        return self._index.get_manifest_by_path(path)
+
+    async def prune(self, path: str, keep: int) -> dict:
+        """Keep only the newest *keep* versions of *path* and free the rest.
+
+        A deletion marker counts as a version. The newest version is never removed.
+        """
+        if keep < 1:
+            raise ValueError("keep must be at least 1")
+        versions = self._index.get_manifests_by_path(path)
+        doomed = versions[:-keep] if len(versions) > keep else []
+        if not doomed:
+            return {"removed_versions": 0, "freed_chunks": 0}
+        freed = await self._delete_manifests(doomed, path)
+        return {"removed_versions": len(doomed), "freed_chunks": freed}
+
+    async def deleted(self) -> list[dict]:
+        """Files hidden by a deletion marker: path, when, and which version would return."""
+        return self._index.list_deleted()
+
+    async def _delete_manifests(self, doomed: list[Manifest], label: str) -> int:
+        """Remove manifests and the chunks nothing else references. Returns chunks deleted.
+
+        If a backend refuses a delete, nothing is removed from the index (so no chunk
+        is orphaned) and OSError is raised; a retry deletes what is left.
+        """
         doomed_ids = {m.manifest_id for m in doomed}
         wanted: dict[tuple[str, str], ChunkRecord] = {}
         for m in doomed:
@@ -462,24 +560,18 @@ class Orchestrator:
             chunk_refs.append(cr)
         if delete_coros:
             results = await asyncio.gather(*delete_coros, return_exceptions=True)
-            failed = [
-                {"adapter": chunk_refs[i].adapter_name, "location": chunk_refs[i].location,
-                 "error": str(results[i])}
-                for i in range(len(results))
-                if isinstance(results[i], Exception)
-            ]
+            failed = sum(1 for r in results if isinstance(r, Exception))
             if failed:
                 logging.getLogger(__name__).warning(
-                    "rm %s: %d chunk deletes failed, manifest retained", path, len(failed),
+                    "delete %s: %d chunk deletes failed, manifest retained", label, failed,
                 )
                 raise OSError(
-                    f"rm {path}: {len(failed)} chunk delete(s) failed, "
+                    f"delete {label}: {failed} chunk delete(s) failed, "
                     f"manifest retained to prevent orphans"
                 )
-
         for mid in doomed_ids:
             self._index.delete_manifest(mid)
-        return True
+        return len(delete_coros)
 
     async def info(self, path: str) -> dict:
         """Return detailed metadata about a stored file."""
@@ -624,9 +716,9 @@ class Orchestrator:
         """
         if src_path == dst_path:
             return True
-        versions = self._index.get_manifests_by_path(src_path)
-        if not versions:
+        if self._index.get_manifest_by_path(src_path) is None:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
+        versions = self._index.get_manifests_by_path(src_path)
         base = self._index.get_next_version(dst_path) - 1
         for m in versions:
             m.path = dst_path
@@ -660,6 +752,8 @@ class Orchestrator:
             "total_chunks": total_chunks,
             "total_files": total_files,
             "adapters": adapter_stats,
+            # older versions and everything behind deletion markers: what purge/prune frees
+            "history": self._index.history_stats(),
         }
 
     # --- directories -------------------------------------------------------
@@ -787,6 +881,8 @@ class Orchestrator:
             raise FileNotFoundError(
                 f"no manifest for path {path!r} version {version}"
             )
+        if manifest.file_type == "tombstone":
+            raise FileNotFoundError(f"{path!r} version {version} is a deletion marker")
         blocks = sorted(manifest.blocks, key=lambda b: b.block_index)
         memo = KeyMemo()
         if len(blocks) <= 1:
@@ -810,6 +906,8 @@ class Orchestrator:
             raise FileNotFoundError(
                 f"no manifest for path {path!r} version {version}"
             )
+        if old.file_type == "tombstone":
+            raise FileNotFoundError(f"{path!r} version {version} is a deletion marker")
         new = copy.deepcopy(old)
         new.manifest_id = uuid.uuid4().hex
         new.version = self._index.get_next_version(path)

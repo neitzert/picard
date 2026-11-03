@@ -1070,6 +1070,20 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               </div>
               <div class="card-body" id="fs-detail-body"></div>
             </div>
+            <div class="card" id="fs-deleted-card" style="display:none;margin-bottom:0">
+              <div class="card-header">
+                <h3>Deleted files</h3>
+                <span id="fs-deleted-count" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
+              </div>
+              <div class="card-body" style="padding:0">
+                <table>
+                  <thead>
+                    <tr><th>Path</th><th>Deleted</th><th>Restorable</th><th style="width:150px"></th></tr>
+                  </thead>
+                  <tbody id="fs-deleted-table"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1259,6 +1273,14 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 <small>Files written either way stay readable. Changing this affects new writes only.</small>
               </div>
               <div class="form-group">
+                <label>When a file is deleted</label>
+                <select id="cfg-rm-mode">
+                  <option value="purge">Delete it and free the space (default)</option>
+                  <option value="tombstone">Hide it but keep its history, so it can be restored</option>
+                </select>
+                <small>Kept files are listed under Deleted files in the Filesystem panel until purged.</small>
+              </div>
+              <div class="form-group">
                 <label>Index Database Path</label>
                 <input type="text" id="cfg-index-db">
               </div>
@@ -1385,6 +1407,8 @@ const ACTION_NAMES = new Set([
   'filterAdapters',
   'filterCredFamilies',
   'fsDelete',
+  'fsPurge',
+  'fsUndelete',
   'fsHideDetail',
   'fsNewFolder',
   'fsUploadFiles',
@@ -1584,6 +1608,7 @@ async function loadConfig() {
   const cfg = await api('/config');
   document.getElementById('cfg-block-size').value = cfg.block_size;
   document.getElementById('cfg-block-kdf').value = cfg.block_kdf || 'per-file';
+  document.getElementById('cfg-rm-mode').value = cfg.rm_mode || 'purge';
   document.getElementById('cfg-index-db').value = cfg.index_db;
   document.getElementById('cfg-path').value = cfg.config_path;
 }
@@ -2426,6 +2451,7 @@ async function saveConfig() {
       body: {
         block_size: bs,
         block_kdf: document.getElementById('cfg-block-kdf').value,
+        rm_mode: document.getElementById('cfg-rm-mode').value,
         index_db: document.getElementById('cfg-index-db').value,
       },
     });
@@ -2530,6 +2556,7 @@ async function loadFsLs(path) {
     const files = (raw || []).map(normalizeFsEntry);
     renderFsTable(files);
     loadFsTree();
+    loadFsDeleted();
   } catch (e) {
     document.getElementById('fs-file-table').innerHTML = `<tr><td colspan="6" style="color:var(--text2);padding:16px">${escapeHtml(e.message)}</td></tr>`;
   }
@@ -2619,9 +2646,44 @@ async function fsNewFolder() {
 async function fsDelete(path) {
   if (!confirm('Delete ' + path + '?')) return;
   try {
-    await api('/fs/rm?path=' + encodeURIComponent(path), { method: 'DELETE' });
-    toast('Deleted ' + path);
+    const r = await api('/fs/rm?path=' + encodeURIComponent(path), { method: 'DELETE' });
+    toast(r.mode === 'tombstone' ? 'Deleted ' + path + ' (restorable under Deleted files)' : 'Deleted ' + path);
     loadFsLs(fsCurrentPath);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function loadFsDeleted() {
+  try {
+    const rows = await api('/fs/deleted');
+    document.getElementById('fs-deleted-card').style.display = rows.length ? '' : 'none';
+    document.getElementById('fs-deleted-count').textContent = rows.length + ' hidden';
+    document.getElementById('fs-deleted-table').innerHTML = rows.map(r => `
+      <tr>
+        <td style="font-family:var(--mono)">${escapeHtml(r.path)}</td>
+        <td>${escapeHtml(r.deleted_at || '')}</td>
+        <td>${r.last_version ? 'v' + r.last_version + ', ' + formatBytes(r.last_size) : '<span style="color:var(--text3)">history purged</span>'}</td>
+        <td>
+          ${r.last_version ? `<button class="btn btn-sm" ${onAct('click', 'fsUndelete', [r.path])}>Restore</button>` : ''}
+          <button class="btn btn-sm btn-danger" ${onAct('click', 'fsPurge', [r.path])}>Purge</button>
+        </td>
+      </tr>`).join('');
+  } catch (e) { /* non-fatal: older server without tombstones */ }
+}
+
+async function fsUndelete(path) {
+  try {
+    await api('/fs/undelete', { method: 'POST', body: { path } });
+    toast('Restored ' + path);
+    loadFsLs(fsCurrentPath);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function fsPurge(path) {
+  if (!confirm('Permanently delete ' + path + ' and all its history? This cannot be undone.')) return;
+  try {
+    await api('/fs/purge?path=' + encodeURIComponent(path), { method: 'DELETE' });
+    toast('Purged ' + path);
+    loadFsDeleted();
   } catch (e) { toast(e.message, true); }
 }
 

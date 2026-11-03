@@ -273,7 +273,12 @@ class Index:
             return self._row_to_manifest(row)
 
     def get_manifest_by_path(self, path: str) -> Manifest | None:
-        """Load the manifest for a given virtual path."""
+        """The live manifest at *path*: its newest version, unless that is a tombstone."""
+        m = self.get_latest_manifest(path)
+        return None if m is None or m.file_type == "tombstone" else m
+
+    def get_latest_manifest(self, path: str) -> Manifest | None:
+        """Newest version of *path*, including a tombstone (a deleted marker)."""
         with self._write_lock:
             row = self._conn.execute(
                 "SELECT * FROM manifests WHERE path=? ORDER BY version DESC LIMIT 1",
@@ -320,10 +325,13 @@ class Index:
         return in_use
 
     def list_paths(self) -> list[str]:
-        """Return all stored virtual paths."""
+        """Every live path: the newest version is not a tombstone."""
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests ORDER BY path"
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path"
             ).fetchall()
         return [r["path"] for r in rows]
 
@@ -334,7 +342,7 @@ class Index:
                 "SELECT m.manifest_id, m.path, m.original_size, m.block_size, "
                 "m.total_blocks, m.created_at, m.file_type "
                 "FROM manifests m "
-                "WHERE m.version = ("
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path"
             ).fetchall()
@@ -452,6 +460,64 @@ class Index:
             parent_path=_col("parent_path", ""),
         )
 
+    def list_deleted(self) -> list[dict]:
+        """Paths whose newest version is a tombstone, with what could be restored."""
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT t.path, t.version AS tombstone_version, t.created_at AS deleted_at, "
+                "       p.version AS last_version, p.original_size AS last_size "
+                "FROM manifests t "
+                "LEFT JOIN manifests p ON p.path = t.path AND p.file_type != 'tombstone' "
+                "  AND p.version = ("
+                "    SELECT MAX(p2.version) FROM manifests p2 "
+                "    WHERE p2.path = t.path AND p2.version < t.version AND p2.file_type != 'tombstone') "
+                "WHERE t.file_type = 'tombstone' AND t.version = ("
+                "  SELECT MAX(t2.version) FROM manifests t2 WHERE t2.path = t.path) "
+                "ORDER BY t.path"
+            ).fetchall()
+        return [
+            {
+                "path": r["path"],
+                "deleted_at": r["deleted_at"],
+                "tombstone_version": r["tombstone_version"],
+                "last_version": r["last_version"],
+                "last_size": r["last_size"] or 0,
+            }
+            for r in rows
+        ]
+
+    def history_stats(self) -> dict[str, int]:
+        """Storage held by versions that are not the live newest one.
+
+        Includes everything under a tombstone. This is the space that
+        purge() or prune() would give back.
+        """
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT COUNT(DISTINCT m.manifest_id) AS versions, COUNT(c.chunk_index) AS chunks, "
+                "       COALESCE(SUM(c.size_bytes), 0) AS bytes "
+                "FROM manifests m LEFT JOIN chunks c ON c.manifest_id = m.manifest_id "
+                "WHERE m.file_type != 'tombstone' AND m.version < ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path)"
+            ).fetchone()
+        return {"versions": row["versions"], "chunk_count": row["chunks"], "bytes": row["bytes"]}
+
+    def replace_chunk_location(
+        self, adapter_name: str, old_location: str, new_location: str,
+        size_bytes: int, digest: str,
+    ) -> int:
+        """Point every chunk record at *old_location* to *new_location*.
+
+        Several manifests can share a chunk (cp, rollback), so all of them move
+        together. Returns how many records changed. The caller owns the transaction.
+        """
+        cur = self._conn.execute(
+            "UPDATE chunks SET location=?, size_bytes=?, digest=? "
+            "WHERE adapter_name=? AND location=?",
+            (new_location, size_bytes, digest, adapter_name, old_location),
+        )
+        return cur.rowcount
+
     def get_key_versions(self) -> dict[str, int]:
         with self._write_lock:
             rows = self._conn.execute(
@@ -510,7 +576,10 @@ class Index:
     def list_children(self, parent_path: str) -> list[str]:
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests WHERE parent_path=? ORDER BY path",
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.parent_path=? AND m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path",
                 (parent_path,),
             ).fetchall()
         return [r["path"] for r in rows]
@@ -521,7 +590,7 @@ class Index:
                 "SELECT m.path, m.original_size, m.file_type, m.version, "
                 "m.mode, m.mtime "
                 "FROM manifests m "
-                "WHERE m.parent_path = ? AND m.version = ("
+                "WHERE m.parent_path = ? AND m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path",
                 (parent_path,),
@@ -545,7 +614,7 @@ class Index:
             rows = self._conn.execute(
                 "SELECT m.path, m.file_type, m.original_size "
                 "FROM manifests m WHERE m.parent_path=? "
-                "AND m.version = ("
+                "AND m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path",
                 (parent_path,),
@@ -563,12 +632,12 @@ class Index:
                 "WITH RECURSIVE descendants(path, file_type, original_size, parent_path, depth) AS ("
                 "  SELECT m.path, m.file_type, m.original_size, m.parent_path, 0 "
                 "  FROM manifests m WHERE m.parent_path=? "
-                "  AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
+                "  AND m.file_type != 'tombstone' AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
                 "  UNION ALL "
                 "  SELECT m.path, m.file_type, m.original_size, m.parent_path, d.depth + 1 "
                 "  FROM manifests m INNER JOIN descendants d ON m.parent_path = d.path "
                 "  WHERE d.file_type = 'directory' AND d.depth < ? "
-                "  AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
+                "  AND m.file_type != 'tombstone' AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
                 ") SELECT path, file_type, original_size, parent_path, depth FROM descendants "
                 "ORDER BY path",
                 (root, max_depth),
@@ -593,12 +662,14 @@ class Index:
                 "COALESCE(SUM(c.size_bytes), 0) AS total "
                 "FROM chunks c INNER JOIN manifests m "
                 "ON c.manifest_id = m.manifest_id "
-                "WHERE m.version = ("
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") GROUP BY c.adapter_name"
             ).fetchall()
             fc = self._conn.execute(
-                "SELECT COUNT(DISTINCT path) AS n FROM manifests"
+                "SELECT COUNT(DISTINCT m.path) AS n FROM manifests m "
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path)"
             ).fetchone()
         stats: dict[str, dict[str, int]] = {}
         for r in rows:
@@ -625,10 +696,16 @@ class Index:
         return dist, total
 
     def list_paths_with_prefix(self, prefix: str) -> list[str]:
+        # LIKE treats % and _ as wildcards; escape them so the prefix is literal.
+        escaped = prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests WHERE path LIKE ? ORDER BY path",
-                (prefix + "%",),
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.path LIKE ? ESCAPE '\\' AND m.file_type != 'tombstone' "
+                "AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path",
+                (escaped + "%",),
             ).fetchall()
         return [r["path"] for r in rows]
 

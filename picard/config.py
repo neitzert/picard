@@ -32,6 +32,11 @@ VALID_BROWSER_MODES = frozenset({"api", "headless", "headed"})
 # Both formats are always readable; this only selects what new writes use.
 VALID_BLOCK_KDF = frozenset({"per-file", "per-block"})
 DEFAULT_BLOCK_KDF = "per-file"
+# What `rm` does. purge: delete every version and free its chunks (default).
+# tombstone: hide the file behind a deletion marker and keep its history, so it can
+# be undeleted until purge/prune gives the space back.
+VALID_RM_MODES = frozenset({"purge", "tombstone"})
+DEFAULT_RM_MODE = "purge"
 VALID_RAID_LEVELS = frozenset({"raid0", "raid1", "raid5", "raid10", "erasure"})
 _MAX_ADAPTER_NAME_LEN = 128
 _ADAPTER_NAME_BAD = frozenset("/\\\x00..")
@@ -87,6 +92,7 @@ class PicardConfig:
     index_db: str = DEFAULT_INDEX_DB
     block_size: int = DEFAULT_BLOCK_SIZE
     block_kdf: str = DEFAULT_BLOCK_KDF
+    rm_mode: str = DEFAULT_RM_MODE
     adapters: list[AdapterEntry] = field(default_factory=list)
     raid: list[RaidEntry] = field(default_factory=list)
     scatter_profiles: list[ScatterProfile] = field(default_factory=list)
@@ -112,10 +118,16 @@ def load_config(path: Path | None = None) -> PicardConfig:
         raise ValueError(
             f"block_kdf must be one of {sorted(VALID_BLOCK_KDF)}, got {block_kdf!r}"
         )
+    rm_mode = general.get("rm_mode", DEFAULT_RM_MODE)
+    if rm_mode not in VALID_RM_MODES:
+        raise ValueError(
+            f"rm_mode must be one of {sorted(VALID_RM_MODES)}, got {rm_mode!r}"
+        )
     cfg = PicardConfig(
         index_db=general.get("index_db", DEFAULT_INDEX_DB),
         block_size=block_size,
         block_kdf=block_kdf,
+        rm_mode=rm_mode,
     )
 
     seen_names: set[str] = set()
@@ -246,6 +258,9 @@ block_size = 65536
 # "per-block": derive a key for every block, the older and much slower format.
 # Files written either way stay readable.
 block_kdf = "per-file"
+# What `picard rm` does: "purge" (default) deletes every version and frees the space;
+# "tombstone" hides the file but keeps its history so `picard undelete` can bring it back.
+rm_mode = "purge"
 
 # Add adapters below.  Example:
 #
@@ -307,3 +322,32 @@ def block_kdf_per_file(cfg: PicardConfig | None = None) -> bool:
     except Exception:
         return True
     return cfg.block_kdf != "per-block"
+
+
+def rm_mode_setting(cfg: PicardConfig | None = None) -> str:
+    """Configured delete behaviour; ``PICARD_RM_MODE`` overrides the file."""
+    env = os.environ.get("PICARD_RM_MODE", "").strip().lower()
+    if env in VALID_RM_MODES:
+        return env
+    try:
+        cfg = cfg or load_config()
+    except Exception:
+        return DEFAULT_RM_MODE
+    return cfg.rm_mode
+
+
+def orchestrator_options(cfg: PicardConfig | None = None) -> dict:
+    """Settings every entry point passes to ``Orchestrator``, from one config read.
+
+    An unreadable config falls back to the defaults rather than blocking use.
+    """
+    if cfg is None:
+        try:
+            cfg = load_config()
+        except Exception:
+            cfg = PicardConfig()
+    return {
+        "block_size": cfg.block_size,
+        "per_file_kdf": block_kdf_per_file(cfg),
+        "rm_mode": rm_mode_setting(cfg),
+    }
