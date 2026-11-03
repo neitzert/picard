@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import logging
 import math
+import time
 import uuid
 from datetime import datetime, timezone
 from collections.abc import AsyncIterator
@@ -41,12 +42,14 @@ DEFAULT_BLOCK_SIZE = 64 * 1024  # 64 KiB
 class _WriteCtx:
     """Per-put state: the file key is derived once, when the first block needs it."""
 
-    __slots__ = ("file_key", "lock", "jid")
+    __slots__ = ("file_key", "lock", "jid", "last_flush", "flushing")
 
     def __init__(self) -> None:
         self.file_key = None
         self.lock = asyncio.Lock()
         self.jid: str | None = None  # journal entry to log written chunks under
+        self.last_flush = 0.0
+        self.flushing = False
 
 
 # Blocks at or above this size are encrypted off the event loop.
@@ -54,6 +57,10 @@ _INLINE_CRYPTO_LIMIT = 1 << 20
 
 # At most this many Argon2id derivations (64 MiB each) run at once.
 _KDF_CONCURRENCY = 2
+
+# While a put runs against an encrypted index, its journal is only in memory until the
+# index is written. Write it at most this often (seconds) so a hard kill loses little.
+_JOURNAL_FLUSH_INTERVAL = 1.0
 
 
 class Orchestrator:
@@ -94,6 +101,23 @@ class Orchestrator:
         self._rm_mode = rm_mode
         self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+
+    async def _journal_checkpoint(self, ctx: _WriteCtx | None, *, force: bool = False) -> None:
+        """Make the journal durable if it lives in an encrypted (in-memory) index.
+
+        A plain on-disk index commits every journal write itself, so this does nothing
+        there. Otherwise write the index, at most once per _JOURNAL_FLUSH_INTERVAL.
+        """
+        if ctx is None or self._journal is None or not self._index.persists_on_flush:
+            return
+        if not force and (ctx.flushing or time.monotonic() - ctx.last_flush < _JOURNAL_FLUSH_INTERVAL):
+            return
+        ctx.flushing = True
+        try:
+            await asyncio.to_thread(self._index.flush)
+        finally:
+            ctx.flushing = False
+            ctx.last_flush = time.monotonic()
 
     def _refresh_key_versions(self) -> None:
         """Pick up key versions rotated by another process."""
@@ -197,6 +221,9 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            # The entry must exist on disk before any chunk is written: recover() finds
+            # chunks by the manifest id it records, even ones that were never logged.
+            await self._journal_checkpoint(write_ctx, force=True)
         try:
             if self._journal and jid:
                 for bi in range(total_blocks):
@@ -347,6 +374,9 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            # The entry must exist on disk before any chunk is written: recover() finds
+            # chunks by the manifest id it records, even ones that were never logged.
+            await self._journal_checkpoint(write_ctx, force=True)
 
         try:
             hasher = hashlib.sha256()
@@ -1138,6 +1168,7 @@ class Orchestrator:
                 # Logged before anything else can fail, so a crash after this
                 # point leaves a record recover() can act on.
                 self._journal.record_chunk(ctx.jid, ref.adapter_name, ref.location)
+                await self._journal_checkpoint(ctx)
             chunk_digest = hashlib.sha256(
                 wire_str.encode() if isinstance(wire_str, str) else wire_str
             ).hexdigest()

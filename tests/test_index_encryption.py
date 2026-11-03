@@ -2,7 +2,7 @@
 
 import pytest
 
-from picard.index import Index, _PCIX_MAGIC
+from picard.index import Index, _PCIX_MAGIC, _PCIX_MAGIC_V2
 from picard.manifest import Manifest
 
 
@@ -18,7 +18,7 @@ class TestIndexEncryption:
         idx.close()
 
         raw = db_path.read_bytes()
-        assert raw[:5] == _PCIX_MAGIC
+        assert raw[:5] == _PCIX_MAGIC_V2  # new writes use the reusable-key format
 
         idx2 = Index(db_path, passphrase="secret123")
         loaded = idx2.get_manifest(m.manifest_id)
@@ -38,7 +38,7 @@ class TestIndexEncryption:
         idx.close()
 
         raw = db_path.read_bytes()
-        assert raw[:5] != _PCIX_MAGIC
+        assert raw[:5] not in (_PCIX_MAGIC, _PCIX_MAGIC_V2)
         assert raw[:6] == b"SQLite"
 
     def test_memory_db_ignores_passphrase(self):
@@ -73,13 +73,13 @@ class TestIndexEncryption:
         )
         idx.save_manifest(m)
         idx.close()
-        assert db_path.read_bytes()[:5] != _PCIX_MAGIC
+        assert db_path.read_bytes()[:5] not in (_PCIX_MAGIC, _PCIX_MAGIC_V2)
 
         idx2 = Index(db_path, passphrase="migrate-key")
         loaded = idx2.get_manifest(m.manifest_id)
         assert loaded is not None
         idx2.close()
-        assert db_path.read_bytes()[:5] == _PCIX_MAGIC
+        assert db_path.read_bytes()[:5] == _PCIX_MAGIC_V2  # new writes use the reusable-key format
 
         idx3 = Index(db_path, passphrase="migrate-key")
         assert idx3.get_manifest(m.manifest_id) is not None
@@ -95,7 +95,7 @@ class TestIndexEncryption:
         idx.save_manifest(m)
         idx.flush()
 
-        assert db_path.read_bytes()[:5] == _PCIX_MAGIC
+        assert db_path.read_bytes()[:5] == _PCIX_MAGIC_V2  # new writes use the reusable-key format
 
         m2 = Manifest(
             path="/flush2.txt", original_size=20, block_size=64,

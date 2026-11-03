@@ -22,7 +22,13 @@ from picard.manifest import (
     Manifest,
 )
 
+# PCIX\x01: the whole dump encrypted with a fresh Argon2id key (format v2).
+# PCIX\x02: same, but the key is derived once and reused (format v3, block_index 0),
+# which is what makes writing the index after every change affordable.
 _PCIX_MAGIC = b"PCIX\x01"
+_PCIX_MAGIC_V2 = b"PCIX\x02"
+# Fresh nonces are random 96-bit values, so retire the key long before collisions matter.
+_MAX_FLUSHES_PER_KEY = 1 << 20
 
 _SCHEMA = """\
 CREATE TABLE IF NOT EXISTS manifests (
@@ -112,6 +118,9 @@ class Index:
         self._passphrase = passphrase
         self._encrypted = False
         self._write_lock = threading.RLock()
+        self._flush_lock = threading.Lock()  # keeps snapshots written in order
+        self._file_key = None
+        self._flushes_on_key = 0
 
         if str(db_path) == ":memory:" or passphrase is None:
             self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
@@ -119,7 +128,18 @@ class Index:
             p = Path(db_path)
             if p.exists() and p.stat().st_size > 0:
                 raw = p.read_bytes()
-                if raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
+                if raw[: len(_PCIX_MAGIC_V2)] == _PCIX_MAGIC_V2:
+                    from picard.crypto import FileKey, KeyMemo, decrypt
+                    blob = raw[len(_PCIX_MAGIC_V2) :]
+                    memo = KeyMemo()
+                    sql_bytes = decrypt(blob, passphrase, block_index=0, memo=memo)
+                    # keep the key we just derived: writing back needs no second Argon2id run
+                    salt = blob[2:18]
+                    self._file_key = FileKey(salt=salt, cipher=memo.cipher_for(passphrase, salt))
+                    self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+                    self._conn.executescript(sql_bytes.decode("utf-8"))
+                    self._encrypted = True
+                elif raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
                     from picard.crypto import decrypt
                     sql_bytes = decrypt(raw[len(_PCIX_MAGIC) :], passphrase)
                     self._conn = sqlite3.connect(":memory:", check_same_thread=False)
@@ -749,23 +769,37 @@ class Index:
             return
         self._write_encrypted()
 
+    @property
+    def persists_on_flush(self) -> bool:
+        """True for an encrypted on-disk index, whose changes only reach disk via flush()."""
+        return self._encrypted and self._db_path != ":memory:"
+
     def _write_encrypted(self) -> None:
-        from picard.crypto import encrypt
-        with self._write_lock:
-            sql_text = "\n".join(self._conn.iterdump()) + "\n"
-        ct = encrypt(sql_text.encode("utf-8"), self._passphrase)
-        dest = Path(self._db_path)
-        fd, tmp = tempfile.mkstemp(dir=str(dest.parent), suffix=".tmp")
-        try:
-            with open(fd, "wb") as f:
-                f.write(_PCIX_MAGIC + ct)
-            os.replace(tmp, str(dest))
-        except BaseException:
+        from picard.crypto import encrypt, new_file_key
+        # One writer at a time, so an older snapshot can never replace a newer one.
+        with self._flush_lock:
+            with self._write_lock:
+                sql_text = "\n".join(self._conn.iterdump()) + "\n"
+            if self._file_key is None or self._flushes_on_key >= _MAX_FLUSHES_PER_KEY:
+                self._file_key = new_file_key(self._passphrase)
+                self._flushes_on_key = 0
+            self._flushes_on_key += 1
+            ct = encrypt(
+                sql_text.encode("utf-8"), self._passphrase,
+                file_key=self._file_key, block_index=0,
+            )
+            dest = Path(self._db_path)
+            fd, tmp = tempfile.mkstemp(dir=str(dest.parent), suffix=".tmp")
             try:
-                os.unlink(tmp)
-            except OSError:
-                pass
-            raise
+                with open(fd, "wb") as f:
+                    f.write(_PCIX_MAGIC_V2 + ct)
+                os.replace(tmp, str(dest))
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
 
     def close(self) -> None:
         try:
