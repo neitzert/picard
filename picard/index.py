@@ -22,7 +22,13 @@ from picard.manifest import (
     Manifest,
 )
 
+# PCIX\x01: the whole dump encrypted with a fresh Argon2id key (format v2).
+# PCIX\x02: same, but the key is derived once and reused (format v3, block_index 0),
+# which is what makes writing the index after every change affordable.
 _PCIX_MAGIC = b"PCIX\x01"
+_PCIX_MAGIC_V2 = b"PCIX\x02"
+# Fresh nonces are random 96-bit values, so retire the key long before collisions matter.
+_MAX_FLUSHES_PER_KEY = 1 << 20
 
 _SCHEMA = """\
 CREATE TABLE IF NOT EXISTS manifests (
@@ -71,6 +77,16 @@ CREATE TABLE IF NOT EXISTS chunks (
         REFERENCES blocks(manifest_id, block_index)
 );
 
+-- The salt (and a check value) of the store's master key. The salt must outlive the
+-- process: sub-keys are derived from it, so a new random salt per run made every
+-- sealed chunk unreadable in the next one.
+CREATE TABLE IF NOT EXISTS master_key (
+    id     INTEGER PRIMARY KEY CHECK (id = 1),
+    salt   BLOB NOT NULL,
+    source TEXT NOT NULL,
+    check_value BLOB NOT NULL
+);
+
 -- Current sealing key version per adapter (see keys.KeyRing.rotate).
 CREATE TABLE IF NOT EXISTS key_versions (
     adapter_name TEXT PRIMARY KEY,
@@ -112,6 +128,9 @@ class Index:
         self._passphrase = passphrase
         self._encrypted = False
         self._write_lock = threading.RLock()
+        self._flush_lock = threading.Lock()  # keeps snapshots written in order
+        self._file_key = None
+        self._flushes_on_key = 0
 
         if str(db_path) == ":memory:" or passphrase is None:
             self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
@@ -119,7 +138,18 @@ class Index:
             p = Path(db_path)
             if p.exists() and p.stat().st_size > 0:
                 raw = p.read_bytes()
-                if raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
+                if raw[: len(_PCIX_MAGIC_V2)] == _PCIX_MAGIC_V2:
+                    from picard.crypto import FileKey, KeyMemo, decrypt
+                    blob = raw[len(_PCIX_MAGIC_V2) :]
+                    memo = KeyMemo()
+                    sql_bytes = decrypt(blob, passphrase, block_index=0, memo=memo)
+                    # keep the key we just derived: writing back needs no second Argon2id run
+                    salt = blob[2:18]
+                    self._file_key = FileKey(salt=salt, cipher=memo.cipher_for(passphrase, salt))
+                    self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+                    self._conn.executescript(sql_bytes.decode("utf-8"))
+                    self._encrypted = True
+                elif raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
                     from picard.crypto import decrypt
                     sql_bytes = decrypt(raw[len(_PCIX_MAGIC) :], passphrase)
                     self._conn = sqlite3.connect(":memory:", check_same_thread=False)
@@ -273,7 +303,12 @@ class Index:
             return self._row_to_manifest(row)
 
     def get_manifest_by_path(self, path: str) -> Manifest | None:
-        """Load the manifest for a given virtual path."""
+        """The live manifest at *path*: its newest version, unless that is a tombstone."""
+        m = self.get_latest_manifest(path)
+        return None if m is None or m.file_type == "tombstone" else m
+
+    def get_latest_manifest(self, path: str) -> Manifest | None:
+        """Newest version of *path*, including a tombstone (a deleted marker)."""
         with self._write_lock:
             row = self._conn.execute(
                 "SELECT * FROM manifests WHERE path=? ORDER BY version DESC LIMIT 1",
@@ -320,10 +355,13 @@ class Index:
         return in_use
 
     def list_paths(self) -> list[str]:
-        """Return all stored virtual paths."""
+        """Every live path: the newest version is not a tombstone."""
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests ORDER BY path"
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path"
             ).fetchall()
         return [r["path"] for r in rows]
 
@@ -334,7 +372,7 @@ class Index:
                 "SELECT m.manifest_id, m.path, m.original_size, m.block_size, "
                 "m.total_blocks, m.created_at, m.file_type "
                 "FROM manifests m "
-                "WHERE m.version = ("
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path"
             ).fetchall()
@@ -452,6 +490,109 @@ class Index:
             parent_path=_col("parent_path", ""),
         )
 
+    def list_deleted(self) -> list[dict]:
+        """Paths whose newest version is a tombstone, with what could be restored."""
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT t.path, t.version AS tombstone_version, t.created_at AS deleted_at, "
+                "       p.version AS last_version, p.original_size AS last_size "
+                "FROM manifests t "
+                "LEFT JOIN manifests p ON p.path = t.path AND p.file_type != 'tombstone' "
+                "  AND p.version = ("
+                "    SELECT MAX(p2.version) FROM manifests p2 "
+                "    WHERE p2.path = t.path AND p2.version < t.version AND p2.file_type != 'tombstone') "
+                "WHERE t.file_type = 'tombstone' AND t.version = ("
+                "  SELECT MAX(t2.version) FROM manifests t2 WHERE t2.path = t.path) "
+                "ORDER BY t.path"
+            ).fetchall()
+        return [
+            {
+                "path": r["path"],
+                "deleted_at": r["deleted_at"],
+                "tombstone_version": r["tombstone_version"],
+                "last_version": r["last_version"],
+                "last_size": r["last_size"] or 0,
+            }
+            for r in rows
+        ]
+
+    def history_stats(self) -> dict[str, int]:
+        """Storage held by versions that are not the live newest one.
+
+        Includes everything under a tombstone. This is the space that
+        purge() or prune() would give back.
+        """
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT COUNT(DISTINCT m.manifest_id) AS versions, COUNT(c.chunk_index) AS chunks, "
+                "       COALESCE(SUM(c.size_bytes), 0) AS bytes "
+                "FROM manifests m LEFT JOIN chunks c ON c.manifest_id = m.manifest_id "
+                "WHERE m.file_type != 'tombstone' AND m.version < ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path)"
+            ).fetchone()
+        return {"versions": row["versions"], "chunk_count": row["chunks"], "bytes": row["bytes"]}
+
+    def list_chunk_refs(
+        self, adapter_name: str | None = None, path: str | None = None,
+    ) -> list[tuple[str, str]]:
+        """Distinct (adapter_name, location) of stored chunks, optionally for one
+        adapter and/or one path (every version of it)."""
+        sql = "SELECT DISTINCT c.adapter_name, c.location FROM chunks c"
+        where: list[str] = []
+        params: list[str] = []
+        if path is not None:
+            sql += " JOIN manifests m ON m.manifest_id = c.manifest_id"
+            where.append("m.path = ?")
+            params.append(path)
+        if adapter_name is not None:
+            where.append("c.adapter_name = ?")
+            params.append(adapter_name)
+        if where:
+            sql += " WHERE " + " AND ".join(where)
+        sql += " ORDER BY c.adapter_name, c.location"
+        with self._write_lock:
+            rows = self._conn.execute(sql, params).fetchall()
+        return [(r["adapter_name"], r["location"]) for r in rows]
+
+    def replace_chunk_location(
+        self, adapter_name: str, old_location: str, new_location: str,
+        size_bytes: int, digest: str,
+    ) -> int:
+        """Point every chunk record at *old_location* to *new_location*.
+
+        Several manifests can share a chunk (cp, rollback), so all of them move
+        together. Returns how many records changed. The caller owns the transaction.
+        """
+        cur = self._conn.execute(
+            "UPDATE chunks SET location=?, size_bytes=?, digest=? "
+            "WHERE adapter_name=? AND location=?",
+            (new_location, size_bytes, digest, adapter_name, old_location),
+        )
+        return cur.rowcount
+
+    def get_master_key_record(self) -> tuple[bytes, str, bytes] | None:
+        """(salt, source, check_value) of the store's master key, or None if not set up yet."""
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT salt, source, check_value FROM master_key WHERE id = 1"
+            ).fetchone()
+        return (bytes(row["salt"]), row["source"], bytes(row["check_value"])) if row else None
+
+    def init_master_key_record(
+        self, salt: bytes, source: str, check_value: bytes,
+    ) -> tuple[bytes, str, bytes]:
+        """Store the master-key record unless one exists; returns what is stored.
+
+        Never overwrites: replacing the salt would orphan everything sealed under it.
+        """
+        with self._write_lock, self._conn:
+            self._conn.execute(
+                "INSERT OR IGNORE INTO master_key (id, salt, source, check_value) VALUES (1,?,?,?)",
+                (salt, source, check_value),
+            )
+        self._autoflush()
+        return self.get_master_key_record()
+
     def get_key_versions(self) -> dict[str, int]:
         with self._write_lock:
             rows = self._conn.execute(
@@ -510,7 +651,10 @@ class Index:
     def list_children(self, parent_path: str) -> list[str]:
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests WHERE parent_path=? ORDER BY path",
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.parent_path=? AND m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path",
                 (parent_path,),
             ).fetchall()
         return [r["path"] for r in rows]
@@ -521,7 +665,7 @@ class Index:
                 "SELECT m.path, m.original_size, m.file_type, m.version, "
                 "m.mode, m.mtime "
                 "FROM manifests m "
-                "WHERE m.parent_path = ? AND m.version = ("
+                "WHERE m.parent_path = ? AND m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path",
                 (parent_path,),
@@ -545,7 +689,7 @@ class Index:
             rows = self._conn.execute(
                 "SELECT m.path, m.file_type, m.original_size "
                 "FROM manifests m WHERE m.parent_path=? "
-                "AND m.version = ("
+                "AND m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") ORDER BY m.path",
                 (parent_path,),
@@ -563,12 +707,12 @@ class Index:
                 "WITH RECURSIVE descendants(path, file_type, original_size, parent_path, depth) AS ("
                 "  SELECT m.path, m.file_type, m.original_size, m.parent_path, 0 "
                 "  FROM manifests m WHERE m.parent_path=? "
-                "  AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
+                "  AND m.file_type != 'tombstone' AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
                 "  UNION ALL "
                 "  SELECT m.path, m.file_type, m.original_size, m.parent_path, d.depth + 1 "
                 "  FROM manifests m INNER JOIN descendants d ON m.parent_path = d.path "
                 "  WHERE d.file_type = 'directory' AND d.depth < ? "
-                "  AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
+                "  AND m.file_type != 'tombstone' AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) "
                 ") SELECT path, file_type, original_size, parent_path, depth FROM descendants "
                 "ORDER BY path",
                 (root, max_depth),
@@ -593,12 +737,14 @@ class Index:
                 "COALESCE(SUM(c.size_bytes), 0) AS total "
                 "FROM chunks c INNER JOIN manifests m "
                 "ON c.manifest_id = m.manifest_id "
-                "WHERE m.version = ("
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
                 "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
                 ") GROUP BY c.adapter_name"
             ).fetchall()
             fc = self._conn.execute(
-                "SELECT COUNT(DISTINCT path) AS n FROM manifests"
+                "SELECT COUNT(DISTINCT m.path) AS n FROM manifests m "
+                "WHERE m.file_type != 'tombstone' AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path)"
             ).fetchone()
         stats: dict[str, dict[str, int]] = {}
         for r in rows:
@@ -625,10 +771,16 @@ class Index:
         return dist, total
 
     def list_paths_with_prefix(self, prefix: str) -> list[str]:
+        # LIKE treats % and _ as wildcards; escape them so the prefix is literal.
+        escaped = prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         with self._write_lock:
             rows = self._conn.execute(
-                "SELECT DISTINCT path FROM manifests WHERE path LIKE ? ORDER BY path",
-                (prefix + "%",),
+                "SELECT DISTINCT m.path FROM manifests m "
+                "WHERE m.path LIKE ? ESCAPE '\\' AND m.file_type != 'tombstone' "
+                "AND m.version = ("
+                "  SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path"
+                ") ORDER BY m.path",
+                (escaped + "%",),
             ).fetchall()
         return [r["path"] for r in rows]
 
@@ -672,23 +824,37 @@ class Index:
             return
         self._write_encrypted()
 
+    @property
+    def persists_on_flush(self) -> bool:
+        """True for an encrypted on-disk index, whose changes only reach disk via flush()."""
+        return self._encrypted and self._db_path != ":memory:"
+
     def _write_encrypted(self) -> None:
-        from picard.crypto import encrypt
-        with self._write_lock:
-            sql_text = "\n".join(self._conn.iterdump()) + "\n"
-        ct = encrypt(sql_text.encode("utf-8"), self._passphrase)
-        dest = Path(self._db_path)
-        fd, tmp = tempfile.mkstemp(dir=str(dest.parent), suffix=".tmp")
-        try:
-            with open(fd, "wb") as f:
-                f.write(_PCIX_MAGIC + ct)
-            os.replace(tmp, str(dest))
-        except BaseException:
+        from picard.crypto import encrypt, new_file_key
+        # One writer at a time, so an older snapshot can never replace a newer one.
+        with self._flush_lock:
+            with self._write_lock:
+                sql_text = "\n".join(self._conn.iterdump()) + "\n"
+            if self._file_key is None or self._flushes_on_key >= _MAX_FLUSHES_PER_KEY:
+                self._file_key = new_file_key(self._passphrase)
+                self._flushes_on_key = 0
+            self._flushes_on_key += 1
+            ct = encrypt(
+                sql_text.encode("utf-8"), self._passphrase,
+                file_key=self._file_key, block_index=0,
+            )
+            dest = Path(self._db_path)
+            fd, tmp = tempfile.mkstemp(dir=str(dest.parent), suffix=".tmp")
             try:
-                os.unlink(tmp)
-            except OSError:
-                pass
-            raise
+                with open(fd, "wb") as f:
+                    f.write(_PCIX_MAGIC_V2 + ct)
+                os.replace(tmp, str(dest))
+            except BaseException:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+                raise
 
     def close(self) -> None:
         try:

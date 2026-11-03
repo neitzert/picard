@@ -93,6 +93,25 @@ where the HMAC uses a per-boot random 32-byte secret so cache keys cannot be bru
 from a core dump.
 Max 16 entries, 5-minute TTL. The raw passphrase is never stored.
 
+## Deleting and History
+
+Every `put` to an existing path adds a version; nothing is overwritten. What `rm` does is a setting,
+`rm_mode` in `[general]` (also `PICARD_RM_MODE`, the dashboard, `--keep-history` / `--purge`):
+
+- **`purge`** (default): every version of the path is deleted and so are its chunks, except chunks
+  another manifest still references (`cp` and `rollback` share them). Nothing can be restored.
+- **`tombstone`**: a deletion marker (a manifest with `file_type = "tombstone"` and no blocks) becomes
+  the newest version. The path disappears from listings, `tree`, `find`, `du` file counts and reads,
+  but older versions and their chunks stay: `get_version` still reads them, `picard undelete` removes
+  the marker so the previous version is current again, and `rollback` can restore any version. A new
+  `put` after a delete simply becomes the next version.
+
+Tombstoned history costs storage. `du` reports it as `history` (versions, chunks, bytes). `picard purge`
+removes a path completely, markers included, and `picard prune --keep N` drops all but the newest N
+versions. Both only delete a chunk when no other manifest uses it, and a backend that refuses a delete
+leaves the index untouched so a retry finishes the job. Directories and symlinks hold no data and are
+always purged.
+
 ## Key Hierarchy
 
 For multi-adapter deployments, PICARD supports a key hierarchy:
@@ -124,9 +143,20 @@ v2: [2 1B][key_version 2B][tag 8B][nonce 12B][ciphertext+tag]   later versions (
 
 The current version of each adapter is stored in the index (table `key_versions`), so it survives
 restarts and is picked up by other running processes at the start of their next write. Rotation does
-not re-encrypt existing chunks: data sealed under an old key stays protected by that key until it
-is rewritten. It limits how much data any one sub-key ever protects, and it is how you stop using a
-sub-key you no longer trust for new data.
+not re-encrypt existing chunks by itself. `picard reseal` (or `Orchestrator.reseal`) does that: for each
+chunk sealed under an older key it writes the re-sealed chunk first, switches the index to it in one
+transaction (every manifest sharing the chunk moves together) and only then deletes the old chunk, so a
+crash at any point leaves either the old chunk in use or an unreferenced new one that `recover` removes.
+The data blocks are not touched. Without a reseal, data sealed under an old key stays protected by that
+key until it is rewritten.
+
+**The master key is the same in every process.** A passphrase needs a salt, and `load_master_key`
+generates a random one when none is given; each run then used to derive a different key and could not read
+what an earlier run had sealed. The salt is now stored in the index (table `master_key`, with a keyed check
+value) the first time a store is used and reused afterwards. A wrong passphrase or key file, or a key file
+where a passphrase was used, is reported as such instead of surfacing as an authentication error mid-read.
+The salt is not secret; losing it (the index) loses the ability to open sealed chunks, as it already
+loses the file names.
 
 ## PCHK Wire Format
 

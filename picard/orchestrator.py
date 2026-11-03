@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import logging
 import math
+import time
 import uuid
 from datetime import datetime, timezone
 from collections.abc import AsyncIterator
@@ -19,6 +20,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, StoredChunkRef
 from picard.cache import BlockCache
+from picard.config import VALID_RM_MODES
 from picard.chunker import Chunk, chunkify, reassemble
 from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
 from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
@@ -40,12 +42,14 @@ DEFAULT_BLOCK_SIZE = 64 * 1024  # 64 KiB
 class _WriteCtx:
     """Per-put state: the file key is derived once, when the first block needs it."""
 
-    __slots__ = ("file_key", "lock", "jid")
+    __slots__ = ("file_key", "lock", "jid", "last_flush", "flushing")
 
     def __init__(self) -> None:
         self.file_key = None
         self.lock = asyncio.Lock()
         self.jid: str | None = None  # journal entry to log written chunks under
+        self.last_flush = 0.0
+        self.flushing = False
 
 
 # Blocks at or above this size are encrypted off the event loop.
@@ -53,6 +57,10 @@ _INLINE_CRYPTO_LIMIT = 1 << 20
 
 # At most this many Argon2id derivations (64 MiB each) run at once.
 _KDF_CONCURRENCY = 2
+
+# While a put runs against an encrypted index, its journal is only in memory until the
+# index is written. Write it at most this often (seconds) so a hard kill loses little.
+_JOURNAL_FLUSH_INTERVAL = 1.0
 
 
 class Orchestrator:
@@ -69,6 +77,7 @@ class Orchestrator:
         journal: Journal | None = None,
         adapter_timeout: float = 30.0,
         per_file_kdf: bool = True,
+        rm_mode: str = "purge",
     ) -> None:
         if not adapters:
             raise ValueError("need at least one adapter")
@@ -87,8 +96,28 @@ class Orchestrator:
         # format with a fresh derivation for every block (v2). Both are always
         # readable; this only chooses what new writes use.
         self._per_file_kdf = per_file_kdf
+        if rm_mode not in VALID_RM_MODES:
+            raise ValueError(f"rm_mode must be one of {sorted(VALID_RM_MODES)}, got {rm_mode!r}")
+        self._rm_mode = rm_mode
         self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+
+    async def _journal_checkpoint(self, ctx: _WriteCtx | None, *, force: bool = False) -> None:
+        """Make the journal durable if it lives in an encrypted (in-memory) index.
+
+        A plain on-disk index commits every journal write itself, so this does nothing
+        there. Otherwise write the index, at most once per _JOURNAL_FLUSH_INTERVAL.
+        """
+        if ctx is None or self._journal is None or not self._index.persists_on_flush:
+            return
+        if not force and (ctx.flushing or time.monotonic() - ctx.last_flush < _JOURNAL_FLUSH_INTERVAL):
+            return
+        ctx.flushing = True
+        try:
+            await asyncio.to_thread(self._index.flush)
+        finally:
+            ctx.flushing = False
+            ctx.last_flush = time.monotonic()
 
     def _refresh_key_versions(self) -> None:
         """Pick up key versions rotated by another process."""
@@ -110,10 +139,133 @@ class Orchestrator:
         self._key_ring.versions[adapter_name] = new
         return new
 
+    async def reseal(
+        self, *, adapter: str | None = None, path: str | None = None,
+        dry_run: bool = False, concurrency: int = 8,
+    ) -> dict:
+        """Re-seal stored chunks under the current sub-key of their adapter.
+
+        rotate_key() only changes what NEW chunks use; this brings the old ones along, so a
+        sub-key you no longer trust protects nothing. For each chunk sealed under an older
+        key: the new chunk is written first, the index is switched to it in one transaction
+        (every manifest sharing the chunk moves together), and only then is the old chunk
+        deleted. The data blocks themselves are not touched, so nothing needs the passphrase
+        beyond the key ring. A crash leaves the old chunk in place; recover() removes a new
+        one that was never switched to. Run it when no other writes are in flight.
+
+        *adapter* and *path* narrow the scan; *dry_run* only counts.
+        Returns scanned / resealed / already_current / failed / left_behind (old chunks that
+        could not be deleted) and the first errors.
+        """
+        if self._key_ring is None:
+            raise ValueError("no key ring: chunks are not sealed")
+        if adapter is not None and adapter not in self._adapter_map:
+            raise LookupError(f"no adapter named {adapter!r}")
+        self._refresh_key_versions()
+        refs = self._index.list_chunk_refs(adapter_name=adapter, path=path)
+        report: dict = {
+            "scanned": len(refs), "resealed": 0, "already_current": 0,
+            "failed": 0, "left_behind": 0, "errors": [],
+        }
+        sem = asyncio.Semaphore(max(1, concurrency))
+
+        async def one(adapter_name: str, location: str) -> None:
+            async with sem:
+                try:
+                    outcome = await self._reseal_chunk(adapter_name, location, dry_run)
+                except Exception as exc:
+                    report["failed"] += 1
+                    if len(report["errors"]) < 20:
+                        report["errors"].append(f"{adapter_name} {location}: {exc}")
+                    return
+            if outcome == "current":
+                report["already_current"] += 1
+            else:
+                report["resealed"] += 1
+                if outcome == "resealed_leftover":
+                    report["left_behind"] += 1
+
+        await asyncio.gather(*(one(a, loc) for a, loc in refs))
+        return report
+
+    async def _reseal_chunk(self, adapter_name: str, location: str, dry_run: bool) -> str:
+        adapter = self._adapter_by_name(adapter_name)
+        old_ref = StoredChunkRef(adapter_name=adapter_name, location=location)
+        wire = await asyncio.wait_for(adapter.read_chunk(old_ref), timeout=self._adapter_timeout)
+        if envelope_key_version(bytes.fromhex(wire)) == self._key_ring.current_version(adapter_name):
+            return "current"
+        if dry_run:
+            return "resealed"
+
+        encoded = self._unseal_wire(adapter_name, wire)
+        original_manifest_id = Chunk.decode(encoded).manifest_id  # what the tag was derived from
+        new_wire = seal(
+            encoded, self._key_ring.current_sub_key(adapter_name), original_manifest_id,
+        ).hex()
+        digest = hashlib.sha256(new_wire.encode()).hexdigest()
+
+        jid = None
+        if self._journal is not None:
+            # A synthetic manifest id: recover() must never find a real manifest for this entry
+            jid = self._journal.begin("reseal", location, f"reseal-{uuid.uuid4().hex}")
+        new_ref = None
+        try:
+            new_ref = await asyncio.wait_for(
+                adapter.write_chunk(new_wire), timeout=self._adapter_timeout,
+            )
+            if jid:
+                self._journal.record_chunk(jid, new_ref.adapter_name, new_ref.location)
+            with self._index.write_lock, self._index.connection:
+                moved = self._index.replace_chunk_location(
+                    adapter_name, location, new_ref.location, len(new_wire), digest,
+                )
+                if jid:
+                    self._journal._commit_raw(jid)
+            self._index.flush()
+            if moved == 0:  # nothing references the old chunk any more (deleted meanwhile)
+                await adapter.delete_chunk(new_ref)
+                return "current"
+        except (Exception, asyncio.CancelledError):
+            # The index still points at the old chunk, which is untouched; drop the new one.
+            if new_ref is not None:
+                try:
+                    await adapter.delete_chunk(new_ref)
+                except Exception:
+                    pass
+            if jid and self._journal is not None:
+                self._journal.rollback(jid)
+            raise
+        try:
+            await asyncio.wait_for(adapter.delete_chunk(old_ref), timeout=self._adapter_timeout)
+        except Exception:
+            return "resealed_leftover"
+        return "resealed"
+
     def _unseal_wire(self, adapter_name: str, wire_str: str) -> str:
         envelope = bytes.fromhex(wire_str)
         sub_key = self._key_ring.get_sub_key(adapter_name, envelope_key_version(envelope))
         return unseal(envelope, sub_key)
+
+    def configure(
+        self, *, block_size: int | None = None, per_file_kdf: bool | None = None,
+        rm_mode: str | None = None,
+    ) -> None:
+        """Change settings of a running orchestrator; they apply to later operations."""
+        if block_size is not None:
+            if not isinstance(block_size, int) or block_size < 1:
+                raise ValueError(f"block_size must be a positive integer, got {block_size!r}")
+            self._block_size = block_size
+        if per_file_kdf is not None:
+            self._per_file_kdf = bool(per_file_kdf)
+        if rm_mode is not None:
+            if rm_mode not in VALID_RM_MODES:
+                raise ValueError(f"rm_mode must be one of {sorted(VALID_RM_MODES)}, got {rm_mode!r}")
+            self._rm_mode = rm_mode
+
+    @property
+    def rm_mode(self) -> str:
+        """What rm() does by default: "purge" or "tombstone"."""
+        return self._rm_mode
 
     def set_per_file_kdf(self, enabled: bool) -> None:
         """Choose the format for files written from now on."""
@@ -171,6 +323,9 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            # The entry must exist on disk before any chunk is written: recover() finds
+            # chunks by the manifest id it records, even ones that were never logged.
+            await self._journal_checkpoint(write_ctx, force=True)
         try:
             if self._journal and jid:
                 for bi in range(total_blocks):
@@ -321,6 +476,9 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            # The entry must exist on disk before any chunk is written: recover() finds
+            # chunks by the manifest id it records, even ones that were never logged.
+            await self._journal_checkpoint(write_ctx, force=True)
 
         try:
             hasher = hashlib.sha256()
@@ -424,14 +582,24 @@ class Orchestrator:
         """Find paths matching a prefix."""
         return self._index.list_paths_with_prefix(prefix)
 
-    async def rm(self, path: str, *, all_versions: bool = True) -> bool:
-        """Delete a file and free its chunks.
+    async def rm(
+        self, path: str, *, mode: str | None = None, all_versions: bool = True,
+    ) -> bool:
+        """Delete a file. What that means depends on *mode* (default: the rm_mode setting).
 
-        By default every version of *path* is removed; deleting only the
-        newest would make the previous version reappear. Chunks that another
-        manifest still references (see cp and rollback) are left on the
-        backend and only the index entry is dropped.
+        ``purge``: every version goes, and so do its chunks, except chunks another
+        manifest still references (cp and rollback share them). Nothing is left to restore.
+
+        ``tombstone``: a deletion marker becomes the newest version. The file vanishes from
+        listings and reads, but its versions and chunks stay, so undelete() brings it back
+        and get_version() still reads old content. purge() or prune() frees the space.
+        Directories and symlinks hold no data and are always purged.
+
+        *all_versions* only matters for purge: False drops just the newest version.
         """
+        mode = mode or self._rm_mode
+        if mode not in VALID_RM_MODES:
+            raise ValueError(f"mode must be one of {sorted(VALID_RM_MODES)}, got {mode!r}")
         manifest = self._index.get_manifest_by_path(path)
         if manifest is None:
             return False
@@ -440,9 +608,71 @@ class Orchestrator:
             if children:
                 raise OSError(f"directory not empty: {path}")
 
-        doomed = (
-            self._index.get_manifests_by_path(path) if all_versions else [manifest]
-        )
+        if mode == "tombstone" and manifest.file_type == "regular":
+            now = datetime.now(timezone.utc).isoformat()
+            self._index.save_manifest(Manifest(
+                path=path, original_size=0, block_size=0, total_blocks=0, created_at=now,
+                file_type="tombstone", mode=manifest.mode, mtime=now, ctime=now, atime=now,
+                version=self._index.get_next_version(path), parent_path=manifest.parent_path,
+                tags={"deleted": manifest.manifest_id},
+            ))
+            return True
+
+        doomed = self._index.get_manifests_by_path(path) if all_versions else [manifest]
+        await self._delete_manifests(doomed, path)
+        return True
+
+    async def purge(self, path: str) -> bool:
+        """Permanently delete a path: every version, deletion markers, and the chunks only it used.
+
+        Works on files that rm(mode="tombstone") already hid. Returns False if there is nothing.
+        """
+        versions = self._index.get_manifests_by_path(path)
+        if not versions:
+            return False
+        if versions[-1].file_type == "directory" and self._index.list_children(path):
+            raise OSError(f"directory not empty: {path}")
+        await self._delete_manifests(versions, path)
+        return True
+
+    async def undelete(self, path: str) -> Manifest:
+        """Bring back a file hidden by rm(mode="tombstone"); returns the restored version."""
+        latest = self._index.get_latest_manifest(path)
+        if latest is None:
+            raise FileNotFoundError(f"no history for path: {path}")
+        if latest.file_type != "tombstone":
+            raise FileExistsError(f"not deleted: {path}")
+        earlier = [m for m in self._index.get_manifests_by_path(path)
+                   if m.file_type != "tombstone" and m.version < latest.version]
+        if not earlier:
+            raise FileNotFoundError(f"nothing left to restore for {path} (history was purged)")
+        self._index.delete_manifest(latest.manifest_id)
+        return self._index.get_manifest_by_path(path)
+
+    async def prune(self, path: str, keep: int) -> dict:
+        """Keep only the newest *keep* versions of *path* and free the rest.
+
+        A deletion marker counts as a version. The newest version is never removed.
+        """
+        if keep < 1:
+            raise ValueError("keep must be at least 1")
+        versions = self._index.get_manifests_by_path(path)
+        doomed = versions[:-keep] if len(versions) > keep else []
+        if not doomed:
+            return {"removed_versions": 0, "freed_chunks": 0}
+        freed = await self._delete_manifests(doomed, path)
+        return {"removed_versions": len(doomed), "freed_chunks": freed}
+
+    async def deleted(self) -> list[dict]:
+        """Files hidden by a deletion marker: path, when, and which version would return."""
+        return self._index.list_deleted()
+
+    async def _delete_manifests(self, doomed: list[Manifest], label: str) -> int:
+        """Remove manifests and the chunks nothing else references. Returns chunks deleted.
+
+        If a backend refuses a delete, nothing is removed from the index (so no chunk
+        is orphaned) and OSError is raised; a retry deletes what is left.
+        """
         doomed_ids = {m.manifest_id for m in doomed}
         wanted: dict[tuple[str, str], ChunkRecord] = {}
         for m in doomed:
@@ -462,24 +692,18 @@ class Orchestrator:
             chunk_refs.append(cr)
         if delete_coros:
             results = await asyncio.gather(*delete_coros, return_exceptions=True)
-            failed = [
-                {"adapter": chunk_refs[i].adapter_name, "location": chunk_refs[i].location,
-                 "error": str(results[i])}
-                for i in range(len(results))
-                if isinstance(results[i], Exception)
-            ]
+            failed = sum(1 for r in results if isinstance(r, Exception))
             if failed:
                 logging.getLogger(__name__).warning(
-                    "rm %s: %d chunk deletes failed, manifest retained", path, len(failed),
+                    "delete %s: %d chunk deletes failed, manifest retained", label, failed,
                 )
                 raise OSError(
-                    f"rm {path}: {len(failed)} chunk delete(s) failed, "
+                    f"delete {label}: {failed} chunk delete(s) failed, "
                     f"manifest retained to prevent orphans"
                 )
-
         for mid in doomed_ids:
             self._index.delete_manifest(mid)
-        return True
+        return len(delete_coros)
 
     async def info(self, path: str) -> dict:
         """Return detailed metadata about a stored file."""
@@ -624,9 +848,9 @@ class Orchestrator:
         """
         if src_path == dst_path:
             return True
-        versions = self._index.get_manifests_by_path(src_path)
-        if not versions:
+        if self._index.get_manifest_by_path(src_path) is None:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
+        versions = self._index.get_manifests_by_path(src_path)
         base = self._index.get_next_version(dst_path) - 1
         for m in versions:
             m.path = dst_path
@@ -660,6 +884,8 @@ class Orchestrator:
             "total_chunks": total_chunks,
             "total_files": total_files,
             "adapters": adapter_stats,
+            # older versions and everything behind deletion markers: what purge/prune frees
+            "history": self._index.history_stats(),
         }
 
     # --- directories -------------------------------------------------------
@@ -787,6 +1013,8 @@ class Orchestrator:
             raise FileNotFoundError(
                 f"no manifest for path {path!r} version {version}"
             )
+        if manifest.file_type == "tombstone":
+            raise FileNotFoundError(f"{path!r} version {version} is a deletion marker")
         blocks = sorted(manifest.blocks, key=lambda b: b.block_index)
         memo = KeyMemo()
         if len(blocks) <= 1:
@@ -810,6 +1038,8 @@ class Orchestrator:
             raise FileNotFoundError(
                 f"no manifest for path {path!r} version {version}"
             )
+        if old.file_type == "tombstone":
+            raise FileNotFoundError(f"{path!r} version {version} is a deletion marker")
         new = copy.deepcopy(old)
         new.manifest_id = uuid.uuid4().hex
         new.version = self._index.get_next_version(path)
@@ -1040,6 +1270,7 @@ class Orchestrator:
                 # Logged before anything else can fail, so a crash after this
                 # point leaves a record recover() can act on.
                 self._journal.record_chunk(ctx.jid, ref.adapter_name, ref.location)
+                await self._journal_checkpoint(ctx)
             chunk_digest = hashlib.sha256(
                 wire_str.encode() if isinstance(wire_str, str) else wire_str
             ).hexdigest()

@@ -204,6 +204,7 @@ python -m pytest --tb=short -q
 [general]
 block_size = 65536
 block_kdf = "per-file"   # or "per-block" for the older, much slower format
+rm_mode = "purge"        # or "tombstone": rm hides a file and keeps its history until purged
 
 [[adapters]]
 name       = "dns-primary"
@@ -256,7 +257,11 @@ min_adapters = 4
 | `picard put <file> --as <path>` | Store a file |
 | `picard get <path> -o <file>` | Retrieve a file |
 | `picard ls [path]` | List files |
-| `picard rm <path>` | Delete a file and its chunks |
+| `picard rm <path>` | Delete a file (`--keep-history` hides it but keeps its versions, `--purge` frees everything; default from `rm_mode`) |
+| `picard trash` | List files hidden by `rm --keep-history` |
+| `picard undelete <path>` | Bring back a hidden file |
+| `picard purge <path>` | Permanently delete a path with all its history |
+| `picard prune <path> --keep N` | Keep only the newest N versions of a path |
 | `picard cp / mv` | Copy / rename |
 | `picard tree /` | Directory tree |
 | `picard verify <path>` | Chunk integrity check against all adapters |
@@ -280,6 +285,7 @@ min_adapters = 4
 | `picard profiles` | List scatter profiles |
 | `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
 | `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
+| `picard reseal [--adapter A] [--path P] [--dry-run]` | Re-seal stored chunks under the current key after a rotation |
 | `picard tor-check / tor-serve / tor-peer / tor-mount` | Tor operations |
 | `picard init` | Create default `picard.toml` |
 

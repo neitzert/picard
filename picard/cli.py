@@ -23,7 +23,7 @@ from rich import box
 from picard.adapters.filesystem import FilesystemAdapter
 from picard.config import load_config, resolve_params, DEFAULT_CONFIG_PATH
 from picard.index import Index
-from picard.keys import KeyRing, load_master_key
+from picard.keys import KeyRing, load_master_key, open_key_ring
 from picard.orchestrator import Orchestrator
 from picard.raid import RaidLevel, RaidPool
 from picard.registry import get_adapter_class, instantiate, list_adapter_types
@@ -209,13 +209,12 @@ def _make_orchestrator(
 
     key_ring = None
     if keyfile or passphrase:
-        mk = load_master_key(passphrase=passphrase, keyfile=keyfile)
-        key_ring = KeyRing(mk)
+        key_ring = open_key_ring(index, passphrase=passphrase, keyfile=keyfile)
 
-    from picard.config import block_kdf_per_file
+    from picard.config import orchestrator_options
     return Orchestrator(
         adapters, index, key_ring=key_ring, journal=journal,
-        per_file_kdf=block_kdf_per_file(),
+        **orchestrator_options(),
     )
 
 
@@ -348,18 +347,97 @@ def list_files(
 @app.command()
 def rm(
     virtual_path: str = typer.Argument(..., help="Virtual path to remove."),
+    keep_history: bool = typer.Option(
+        False, "--keep-history",
+        help="Hide the file but keep its versions so it can be undeleted.",
+    ),
+    purge: bool = typer.Option(
+        False, "--purge", help="Delete every version and free the space.",
+    ),
     store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
     db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
 ) -> None:
-    """Delete a file's chunks and index entry."""
+    """Delete a file (see rm_mode in the config; --keep-history / --purge override it)."""
+    if keep_history and purge:
+        typer.echo("choose one of --keep-history and --purge", err=True)
+        raise typer.Exit(2)
+    mode = "tombstone" if keep_history else "purge" if purge else None
     with _handle_errors():
         orch = _make_orchestrator(store_dir, db_path)
-        removed = asyncio.run(orch.rm(virtual_path))
+        removed = asyncio.run(orch.rm(virtual_path, mode=mode))
         if removed:
-            typer.echo(f"removed {virtual_path}")
+            kept = (mode or orch.rm_mode) == "tombstone"
+            suffix = " (history kept, `picard undelete` restores it)" if kept else ""
+            typer.echo(f"removed {virtual_path}{suffix}")
         else:
             typer.echo(f"not found: {virtual_path}", err=True)
             raise typer.Exit(1)
+
+
+@app.command()
+def trash(
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """List files hidden by `rm --keep-history` that can still be undeleted."""
+    with _handle_errors():
+        orch = _make_orchestrator(store_dir, db_path)
+        rows = asyncio.run(orch.deleted())
+        if not rows:
+            typer.echo("nothing deleted")
+            return
+        for r in rows:
+            back = (f"v{r['last_version']}, {r['last_size']} bytes"
+                    if r["last_version"] else "history purged")
+            typer.echo(f"{r['path']}\t{r['deleted_at']}\t{back}")
+
+
+@app.command()
+def undelete(
+    virtual_path: str = typer.Argument(..., help="Deleted path to bring back."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Restore a file hidden by `rm --keep-history`."""
+    with _handle_errors():
+        orch = _make_orchestrator(store_dir, db_path)
+        try:
+            m = asyncio.run(orch.undelete(virtual_path))
+        except (FileNotFoundError, FileExistsError) as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(1)
+        typer.echo(f"restored {virtual_path} (version {m.version})")
+
+
+@app.command(name="purge")
+def purge_cmd(
+    virtual_path: str = typer.Argument(..., help="Path to delete permanently, history included."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Permanently delete a path with every version and free its space."""
+    with _handle_errors():
+        orch = _make_orchestrator(store_dir, db_path)
+        if not asyncio.run(orch.purge(virtual_path)):
+            typer.echo(f"nothing to purge at {virtual_path}", err=True)
+            raise typer.Exit(1)
+        typer.echo(f"purged {virtual_path}")
+
+
+@app.command()
+def prune(
+    virtual_path: str = typer.Argument(..., help="Path whose old versions to drop."),
+    keep: int = typer.Option(..., "--keep", "-n", min=1, help="Newest versions to keep."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Keep only the newest N versions of a path and free the rest."""
+    with _handle_errors():
+        orch = _make_orchestrator(store_dir, db_path)
+        result = asyncio.run(orch.prune(virtual_path, keep))
+        typer.echo(
+            f"removed {result['removed_versions']} versions, freed {result['freed_chunks']} chunks"
+        )
 
 
 @app.command()
@@ -443,8 +521,8 @@ def export_cmd(
         from picard.bundle import export_bundle
 
         pp = _get_passphrase()
-        mk = load_master_key(passphrase=pp, keyfile=keyfile)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
+        mk = orch._key_ring.master  # the master the store was sealed with, so the bundle's salt is real
         manifest = orch._index.get_manifest_by_path(virtual_path)
         if manifest is None:
             typer.echo(f"not found: {virtual_path}", err=True)
@@ -1104,6 +1182,40 @@ def rotate_key_cmd(
         finally:
             index.close()
         typer.echo(f"{adapter}: new chunks will use key version {new}")
+
+
+@app.command(name="reseal")
+def reseal_cmd(
+    adapter: str = typer.Option(None, "--adapter", "-a", help="Only chunks stored on this adapter."),
+    path: str = typer.Option(None, "--path", help="Only this virtual path (all its versions)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Count what would be re-sealed."),
+    keyfile: Path = typer.Option(None, "--keyfile", "-k", help="Key file instead of a passphrase."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Re-seal stored chunks under the current key after `rotate-key`.
+
+    Needs the same passphrase or key file the data was stored with. Run it when
+    nothing else is writing.
+    """
+    with _handle_errors():
+        pp = None if keyfile else _get_passphrase()
+        orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
+        report = asyncio.run(orch.reseal(adapter=adapter, path=path, dry_run=dry_run))
+        verb = "would re-seal" if dry_run else "re-sealed"
+        typer.echo(
+            f"scanned {report['scanned']} chunks: {verb} {report['resealed']}, "
+            f"already current {report['already_current']}, failed {report['failed']}"
+        )
+        if report["left_behind"]:
+            typer.echo(
+                f"{report['left_behind']} old chunks could not be deleted and are still stored "
+                f"under the old key", err=True,
+            )
+        for line in report["errors"]:
+            typer.echo(f"  error: {line}", err=True)
+        if report["failed"]:
+            raise typer.Exit(1)
 
 
 @app.command(name="mount")

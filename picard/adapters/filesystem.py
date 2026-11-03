@@ -6,6 +6,7 @@ needing any external service.
 
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 from typing import Sequence
@@ -46,9 +47,21 @@ class FilesystemAdapter(Adapter):
         d.mkdir(parents=True, exist_ok=True)
         return d / f"b{block_index}_c{chunk_index}.pchk"
 
+    def _opaque_path(self, encoded_chunk: str) -> Path:
+        """Sealed chunks are indistinguishable from random data and carry no manifest or
+        block numbers, so they are filed by content hash."""
+        d = self._root / "_sealed"
+        d.mkdir(parents=True, exist_ok=True)
+        return d / (hashlib.sha256(encoded_chunk.encode("utf-8")).hexdigest()[:40] + ".pchk")
+
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        chunk = Chunk.decode(encoded_chunk)
-        p = self._chunk_path(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
+        try:
+            chunk = Chunk.decode(encoded_chunk)
+        except ValueError:
+            # not a PCHK string: a sealed envelope (key ring) or another opaque payload
+            p = self._opaque_path(encoded_chunk)
+        else:
+            p = self._chunk_path(chunk.manifest_id, chunk.block_index, chunk.chunk_index)
         p.write_text(encoded_chunk, encoding="utf-8")
         loc = str(p.resolve())
         return StoredChunkRef(adapter_name="filesystem", location=loc)
