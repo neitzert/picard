@@ -157,3 +157,39 @@ def open_key_ring(
     if not hmac.compare_digest(check, _key_check(master)):
         raise ValueError(f"wrong {source} for this store")
     return KeyRing(master)
+
+
+class SealedStoreError(RuntimeError):
+    """The store holds sealed chunks but no passphrase or key file was given to open them."""
+
+
+def ring_for_store(
+    index,
+    index_path=None,
+    *,
+    passphrase: str | None = None,
+    keyfile: Path | None = None,
+):
+    """What an unattended entry point (dashboard, MCP, WebDAV) needs to use a store.
+
+    Returns ``(key_ring, data_passphrase)``. The passphrase comes from the argument, then
+    ``PICARD_PASSPHRASE``, then the system keyring (see :mod:`picard.passphrase`).
+
+    A store becomes *sealed* the first time the CLI writes to it (it always has a passphrase).
+    Once it is, every entry point must open it the same way or it cannot read or write
+    consistently, so a missing passphrase is an error here, not a silent downgrade. A store
+    that was never sealed stays unsealed; the key ring is None and reads and writes work as before.
+    """
+    from picard.passphrase import get_passphrase
+
+    pp = passphrase or get_passphrase(index_path)
+    if index.get_master_key_record() is None:
+        return None, pp
+    if keyfile:
+        return open_key_ring(index, keyfile=keyfile), pp
+    if not pp:
+        raise SealedStoreError(
+            "this store holds sealed chunks and needs its passphrase to open them. "
+            "Store it in the system keyring with `picard keyring set`, or set PICARD_PASSPHRASE."
+        )
+    return open_key_ring(index, passphrase=pp), pp

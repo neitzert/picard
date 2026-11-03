@@ -262,8 +262,9 @@ class TestPurgeAndPrune:
         await orch.put("/f", b"x", PP)
         with pytest.raises(ValueError):
             await orch.prune("/f", keep=0)
-        assert await orch.prune("/f", keep=5) == {"removed_versions": 0, "freed_chunks": 0}
-        assert await orch.prune("/missing", keep=1) == {"removed_versions": 0, "freed_chunks": 0}
+        none = {"removed_versions": 0, "freed_chunks": 0, "pending_chunks": 0}
+        assert await orch.prune("/f", keep=5) == none
+        assert await orch.prune("/missing", keep=1) == none
 
     async def test_prune_never_removes_the_newest_version(self):
         orch, _, _ = make()
@@ -272,16 +273,27 @@ class TestPurgeAndPrune:
         await orch.prune("/f", keep=1)
         assert await orch.get("/f", PP) == b"v2"
 
-    async def test_backend_failure_keeps_the_index_so_nothing_is_orphaned(self):
+    async def test_backend_failure_queues_the_chunks_instead_of_orphaning_them(self):
         orch, idx, ad = make()
         await orch.put("/f", DATA, PP)
         await orch.rm("/f")
+        held = len(ad.store)
         ad.refuse_deletes = True
-        with pytest.raises(OSError):
-            await orch.purge("/f")
-        assert len(idx.get_manifests_by_path("/f")) == 2 and ad.store
+        assert await orch.purge("/f") is True
+        assert idx.get_manifests_by_path("/f") == [] and len(ad.store) == held
+        assert orch.pending_deletes() == held, "nothing is lost track of"
+        assert (await orch.du())["pending_deletes"] == held
         ad.refuse_deletes = False
-        assert await orch.purge("/f") is True and ad.store == {}
+        await orch.recover()
+        assert ad.store == {} and orch.pending_deletes() == 0
+
+    async def test_prune_reports_chunks_a_backend_would_not_delete(self):
+        orch, _, ad = make()
+        for _ in range(3):
+            await orch.put("/f", os.urandom(1500), PP)
+        ad.refuse_deletes = True
+        result = await orch.prune("/f", keep=1)
+        assert result["removed_versions"] == 2 and result["pending_chunks"] >= 2 and result["freed_chunks"] == 0
 
     async def test_history_stats_count_what_purge_would_free(self):
         orch, idx, _ = make()
@@ -529,7 +541,7 @@ class TestDashboardApi:
         await orch.put("/f.txt", b"hello", PP)
 
         r = await api.delete("/api/fs/rm", params={"path": "/f.txt"})
-        assert r.status_code == 200 and r.json() == {"deleted": True, "path": "/f.txt", "mode": "tombstone"}
+        assert r.status_code == 200 and r.json() == {"deleted": True, "path": "/f.txt", "mode": "tombstone", "pending_deletes": 0}
         rows = (await api.get("/api/fs/deleted")).json()
         assert [x["path"] for x in rows] == ["/f.txt"] and rows[0]["last_version"] == 1
 

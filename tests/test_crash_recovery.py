@@ -23,6 +23,11 @@ from picard.orchestrator import Orchestrator
 PP = "pw"
 
 
+def core(result):
+    """The counts that matter, without the in-flight bookkeeping key."""
+    return {k: result[k] for k in ("recovered", "cleaned_chunks", "failed_chunks")}
+
+
 class MemAdapter(Adapter):
     def __init__(self, fail_after=None, undeletable=False):
         self.store: dict[str, str] = {}
@@ -151,7 +156,7 @@ class TestInProcess:
         assert len(j.get_incomplete()) == 1 and chunk_rows(idx) == 3
         ad.undeletable = False
         result = await orch.recover()
-        assert result == {"recovered": 1, "cleaned_chunks": 3, "failed_chunks": 0}
+        assert core(result) == {"recovered": 1, "cleaned_chunks": 3, "failed_chunks": 0}
         assert ad.store == {} and j.get_incomplete() == []
 
 
@@ -170,7 +175,7 @@ class TestRecover:
     async def test_recover_deletes_the_orphans(self):
         orch, idx, j, ad, jid = await self._interrupted(4)
         result = await orch.recover()
-        assert result == {"recovered": 1, "cleaned_chunks": 4, "failed_chunks": 0}
+        assert core(result) == {"recovered": 1, "cleaned_chunks": 4, "failed_chunks": 0}
         assert ad.store == {}
         assert j.get_incomplete() == [] and chunk_rows(idx) == 0
 
@@ -178,7 +183,7 @@ class TestRecover:
         orch, idx, j, ad = make()
         await orch.put("/f", os.urandom(2000), PP)
         before = dict(ad.store)
-        assert await orch.recover() == {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
+        assert core(await orch.recover()) == {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
         assert ad.store == before
         assert await orch.get("/f", PP)
 
@@ -189,16 +194,17 @@ class TestRecover:
         await orch.recover()
         assert await orch.get("/keep", PP) == data
 
-    async def test_failed_deletes_leave_the_entry_for_a_retry(self):
+    async def test_failed_deletes_are_queued_and_the_next_recover_finishes_them(self):
         orch, idx, j, ad, jid = await self._interrupted(3)
         ad.undeletable = True
         result = await orch.recover()
-        assert result["recovered"] == 0 and result["failed_chunks"] == 3
-        assert len(j.get_incomplete()) == 1 and len(ad.store) == 3
+        assert result["recovered"] == 1 and result["failed_chunks"] == 3
+        assert j.get_incomplete() == [] and len(ad.store) == 3
+        assert orch.pending_deletes() == 3
         ad.undeletable = False
         result = await orch.recover()
-        assert result == {"recovered": 1, "cleaned_chunks": 3, "failed_chunks": 0}
-        assert ad.store == {}
+        assert core(result) == {"recovered": 0, "cleaned_chunks": 3, "failed_chunks": 0}
+        assert ad.store == {} and orch.pending_deletes() == 0
 
     async def test_partial_failure_only_retries_what_is_left(self):
         orch, idx, j, ad, jid = await self._interrupted(4)
@@ -213,10 +219,11 @@ class TestRecover:
         ad.delete_chunk = flaky
         result = await orch.recover()
         assert result["cleaned_chunks"] == 3 and result["failed_chunks"] == 1
-        assert [loc for _a, loc in j.get_chunks(jid)] == [locs[0]]
+        assert idx.pending_deletes() == [("mem", locs[0])], "only the chunk that failed stays queued"
         ad.delete_chunk = real_delete
-        assert (await orch.recover())["recovered"] == 1
-        assert ad.store == {}
+        again = await orch.recover()
+        assert again["cleaned_chunks"] == 1 and again["failed_chunks"] == 0
+        assert ad.store == {} and orch.pending_deletes() == 0
 
     async def test_chunk_that_landed_just_before_the_kill_is_found_by_listing(self):
         class Listing(MemAdapter):
@@ -250,7 +257,7 @@ class TestRecover:
 
     async def test_no_journal_means_nothing_to_do(self):
         orch = Orchestrator([MemAdapter()], Index(":memory:"))
-        assert await orch.recover() == {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
+        assert core(await orch.recover()) == {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
 
 
 CRASH_SCRIPT = textwrap.dedent('''

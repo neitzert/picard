@@ -159,6 +159,11 @@ The local index (AES-256-GCM encrypted SQLite) maps virtual paths to chunk locat
 
 ## Web Dashboard
 
+The MCP server (`picard-mcp`) exposes the same operations to agents as 25 tools: store, read, list, copy, move, find,
+version, roll back, delete (with or without keeping history), restore, purge, prune, verify, rotate and re-seal keys,
+recover, and report where the passphrase comes from. Set `PICARD_MCP_READONLY=1` to hide and refuse every tool that
+changes anything.
+
 `picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser. The page runs under a nonce-based Content-Security-Policy with no inline event handlers, so injected markup cannot run script.
 
 ![PICARD dashboard overview](docs/img/ui-overview.png)
@@ -284,6 +289,8 @@ min_adapters = 4
 | `picard adapters` | List all registered adapters and their profiles |
 | `picard profiles` | List scatter profiles |
 | `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
+| `picard recover [--force]` | Clean up after interrupted writes and retry deletions that failed; safe while other writes run |
+| `picard keyring set|clear|status` | Keep the data passphrase in the system keyring so the dashboard, MCP server, WebDAV and the CLI open the store without a prompt |
 | `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
 | `picard reseal [--adapter A] [--path P] [--dry-run]` | Re-seal stored chunks under the current key after a rotation |
 | `picard tor-check / tor-serve / tor-peer / tor-mount` | Tor operations |

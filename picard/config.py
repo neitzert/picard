@@ -351,3 +351,25 @@ def orchestrator_options(cfg: PicardConfig | None = None) -> dict:
         "per_file_kdf": block_kdf_per_file(cfg),
         "rm_mode": rm_mode_setting(cfg),
     }
+
+
+def default_index_path(cfg: PicardConfig | None = None) -> Path:
+    """The index every entry point should open: ``PICARD_DB``, else the config's ``index_db``.
+
+    The CLI and the MCP server used to ignore ``index_db`` and always took ~/.picard/index.db,
+    so a configured path was honoured by the dashboard and WebDAV only.
+    """
+    env = os.environ.get("PICARD_DB")
+    if env:
+        return Path(env).expanduser()
+    try:
+        cfg = cfg or load_config()
+        return Path(cfg.index_db).expanduser()
+    except Exception:
+        return Path(DEFAULT_INDEX_DB)
+
+
+def default_store_dir() -> Path:
+    """Where the default filesystem store keeps chunks: ``PICARD_STORE`` or ~/.picard/chunks."""
+    env = os.environ.get("PICARD_STORE")
+    return Path(env).expanduser() if env else DEFAULT_CONFIG_DIR / "chunks"

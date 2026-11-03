@@ -93,6 +93,49 @@ where the HMAC uses a per-boot random 32-byte secret so cache keys cannot be bru
 from a core dump.
 Max 16 entries, 5-minute TTL. The raw passphrase is never stored.
 
+## Opening a store
+
+The dashboard, the MCP server and WebDAV run unattended, so none of them can prompt. All of them (and the CLI) look for
+the data passphrase in the same order: the `PICARD_PASSPHRASE` environment variable, the system keyring entry for this
+store, the keyring's `default` entry, and only the CLI then prompts. `picard keyring set` stores it once (Windows
+Credential Manager, macOS Keychain or the Secret Service); entries are keyed by the index file, so two stores can have
+different passphrases. `picard keyring status` shows where a store's passphrase would come from, never the passphrase.
+
+A store becomes *sealed* the first time the CLI writes to it (the CLI always has a passphrase). From then on every entry
+point must open it with the passphrase, because it needs the key ring to read and write consistently; one that cannot
+refuses to start with a message saying so instead of silently reading garbage. A store that was never sealed stays
+unsealed. Sealing is a property of each chunk: sealed and plain chunks can sit side by side and both read correctly.
+
+`picard.runtime.build_runtime` is the one place that builds the index, adapters (RAID pools and erasure parameters
+included), key ring and orchestrator for the dashboard, MCP and WebDAV, so they cannot drift apart again. The index
+comes from `PICARD_DB`, else the config's `index_db`; adapters from `config.toml`.
+
+## Concurrent writers
+
+Several things can write at once: concurrent requests to the dashboard or MCP server, and separate processes (the CLI
+next to the dashboard) sharing one plain index file. The index is a SQLite database in WAL mode, and the operations
+that used to read-then-write are now single transactions that take SQLite's write lock first (`BEGIN IMMEDIATE`):
+
+- **Version numbers** are assigned inside the transaction that saves the manifest. Before, two puts to one path both
+  read "next version = N" and saved the same version (20 concurrent puts all got version 1).
+- **Deleting** removes the manifests and, in the same transaction, works out which chunks nothing else references and
+  queues them in `pending_deletes`. Only then are backends contacted, and each queue entry is claimed again just before
+  its delete (a chunk that something references after all is left alone). `cp` and `rollback` check inside their own
+  transaction that the source manifest still exists, so a copy can never point at chunks a delete has already decided
+  to remove. Before, a copy racing a delete left an unreadable file every time. A backend that refuses a delete no
+  longer blocks the delete or loses track of the chunk: it stays queued and `picard recover` retries it. `du` reports
+  the queue and `rm`/`purge` warn about it.
+- **`mv`** moves every version in one transaction, so a crash cannot split the history between two paths.
+- **`reseal`** writes the new chunk, switches the index, then deletes the old chunk. A reader that loaded its manifest
+  just before the switch re-asks the index for the chunk's new location when its read fails. A chunk deleted by someone
+  else mid-scan is counted as vanished, not as a failure.
+- **`recover`** only touches operations whose owner is gone. Each journal entry records the process that started it;
+  recover skips entries this process is still running and entries of another process that is alive (`--force` overrides
+  the second case). Process liveness is checked without `os.kill(pid, 0)`, which on Windows terminates the process.
+- **An encrypted index** is a private in-memory copy written back whole, so two processes would silently overwrite each
+  other. The first process takes a lock on `<index>.lock`; a second one is refused with a message saying which process
+  has it. Use a plain index if the dashboard and the CLI must run at the same time.
+
 ## Deleting and History
 
 Every `put` to an existing path adds a version; nothing is overwritten. What `rm` does is a setting,

@@ -21,7 +21,13 @@ from rich.table import Table
 from rich import box
 
 from picard.adapters.filesystem import FilesystemAdapter
-from picard.config import load_config, resolve_params, DEFAULT_CONFIG_PATH
+from picard.config import (
+    DEFAULT_CONFIG_PATH,
+    default_index_path,
+    default_store_dir,
+    load_config,
+    resolve_params,
+)
 from picard.index import Index
 from picard.keys import KeyRing, load_master_key, open_key_ring
 from picard.orchestrator import Orchestrator
@@ -104,8 +110,8 @@ def _main(
 console = Console()
 err_console = Console(stderr=True)
 
-_DEFAULT_STORE = Path.home() / ".picard" / "chunks"
-_DEFAULT_DB = Path.home() / ".picard" / "index.db"
+_DEFAULT_STORE = default_store_dir()
+_DEFAULT_DB = default_index_path()
 _ADAPTERS_DIR = Path(__file__).parent / "adapters"
 
 
@@ -124,11 +130,15 @@ def _handle_errors():
         raise typer.Exit(1)
 
 
-def _get_passphrase() -> str:
-    """Prompt for a passphrase (no echo)."""
+def _get_passphrase(db_path=None) -> str:
+    """The data passphrase: PICARD_PASSPHRASE, then the system keyring, then a prompt."""
     import getpass
 
-    pp = getpass.getpass("Passphrase: ")
+    from picard.passphrase import get_passphrase
+
+    pp = get_passphrase(db_path if db_path is not None else _DEFAULT_DB)
+    if not pp:
+        pp = getpass.getpass("Passphrase: ")
     if not pp:
         typer.echo("passphrase must not be empty", err=True)
         raise typer.Exit(1)
@@ -136,54 +146,13 @@ def _get_passphrase() -> str:
 
 
 def _adapters_from_config(store_dir: Path) -> list:
-    """Build adapter instances from config.toml, or fall back to filesystem.
+    """Adapters from config.toml (RAID pools applied), or the filesystem store."""
+    from picard.runtime import build_adapters
 
-    If ``[raid]`` sections are present, named adapters are wrapped in
-    RaidPool instances and replaced in the returned list.
-    """
-    cfg = load_config()
-    by_name: dict[str, object] = {}
-    adapters: list = []
-    for entry in cfg.adapters:
-        if not entry.enabled:
-            continue
-        try:
-            params = resolve_params(entry.params)
-            adapter = instantiate(entry.type, **params)
-            adapters.append(adapter)
-            by_name[entry.name] = adapter
-        except Exception as exc:
-            err_console.print(
-                f"[yellow]warning:[/yellow] adapter {entry.name!r} ({entry.type}) "
-                f"failed to load: {exc}"
-            )
-
-    if cfg.raid:
-        pooled_names: set[str] = set()
-        pools: list = []
-        for raid_entry in cfg.raid:
-            pool_adapters = [by_name[n] for n in raid_entry.adapters if n in by_name]
-            if len(pool_adapters) < 2:
-                continue
-            level = RaidLevel(raid_entry.level)
-            pool = RaidPool(
-                pool_adapters,
-                level,
-                mirror_count=raid_entry.mirror_count,
-                erasure_k=raid_entry.erasure_k,
-                erasure_m=raid_entry.erasure_m,
-            )
-            pools.append(pool)
-            pooled_names.update(raid_entry.adapters)
-        remaining = [a for a in adapters if not any(
-            name in pooled_names for name, obj in by_name.items() if obj is a
-        )]
-        adapters = pools + remaining
-
-    if not adapters:
-        store_dir.mkdir(parents=True, exist_ok=True)
-        adapters.append(FilesystemAdapter(store_dir))
-    return adapters
+    return build_adapters(
+        load_config(), store_dir,
+        warn=lambda m: err_console.print(f"[yellow]warning:[/yellow] {m}"),
+    )
 
 
 def _make_orchestrator(
@@ -218,6 +187,16 @@ def _make_orchestrator(
     )
 
 
+def _warn_pending(orch) -> None:
+    """Say so when a backend left deleted chunks behind (they are queued, not lost)."""
+    pending = orch.pending_deletes()
+    if pending:
+        err_console.print(
+            f"[yellow]warning:[/yellow] {pending} chunk(s) could not be deleted from their backend yet "
+            f"and are queued; `picard recover` retries them."
+        )
+
+
 def _spinner(description: str):
     return Progress(
         SpinnerColumn(),
@@ -248,7 +227,7 @@ def put(
         raise typer.Exit(1)
     with _handle_errors():
         vpath = virtual_path or file.name
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp, profile_name=profile)
         file_size = file.stat().st_size
         block_size = orch._block_size
@@ -288,7 +267,7 @@ def get(
 ) -> None:
     """Retrieve and decrypt a file."""
     with _handle_errors():
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         with _spinner("Fetching and decrypting...") as progress:
             progress.add_task("Fetching and decrypting...", total=None)
@@ -369,6 +348,7 @@ def rm(
             kept = (mode or orch.rm_mode) == "tombstone"
             suffix = " (history kept, `picard undelete` restores it)" if kept else ""
             typer.echo(f"removed {virtual_path}{suffix}")
+            _warn_pending(orch)
         else:
             typer.echo(f"not found: {virtual_path}", err=True)
             raise typer.Exit(1)
@@ -422,6 +402,7 @@ def purge_cmd(
             typer.echo(f"nothing to purge at {virtual_path}", err=True)
             raise typer.Exit(1)
         typer.echo(f"purged {virtual_path}")
+        _warn_pending(orch)
 
 
 @app.command()
@@ -484,7 +465,7 @@ def verify(
     with _handle_errors():
         pp = None
         if keyfile:
-            pp = _get_passphrase()
+            pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         with _spinner("Verifying chunks...") as progress:
             progress.add_task("Verifying chunks...", total=None)
@@ -520,7 +501,7 @@ def export_cmd(
     with _handle_errors():
         from picard.bundle import export_bundle
 
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         mk = orch._key_ring.master  # the master the store was sealed with, so the bundle's salt is real
         manifest = orch._index.get_manifest_by_path(virtual_path)
@@ -549,7 +530,7 @@ def import_cmd(
         from picard.bundle import import_bundle
 
         bundle_str = bundle_file.read_text(encoding="utf-8")
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         manifest, adapter_hints, key_versions = import_bundle(
             bundle_str, passphrase=pp, keyfile=keyfile
         )
@@ -1001,7 +982,7 @@ def touch(
             orch._index.update_manifest_metadata(m.manifest_id, mtime=now, atime=now)
             typer.echo(f"touched {virtual_path}")
         else:
-            pp = _get_passphrase()
+            pp = _get_passphrase(db_path)
             asyncio.run(orch.put(virtual_path, b"", pp))
             typer.echo(f"created {virtual_path}")
 
@@ -1030,7 +1011,7 @@ def head(
 ) -> None:
     """Read the first N bytes of a file."""
     with _handle_errors():
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         data = asyncio.run(orch.read_range(virtual_path, 0, bytes_count, pp))
         sys.stdout.buffer.write(data)
@@ -1046,7 +1027,7 @@ def tail(
 ) -> None:
     """Read the last N bytes of a file."""
     with _handle_errors():
-        pp = _get_passphrase()
+        pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
 
         async def _do_tail():
@@ -1073,7 +1054,7 @@ def fsck_cmd(
 
         pp = None
         if keyfile:
-            pp = _get_passphrase()
+            pp = _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         with _spinner("Checking filesystem integrity...") as progress:
             progress.add_task("Checking filesystem integrity...", total=None)
@@ -1145,14 +1126,23 @@ def log(
 
 @app.command(name="recover")
 def recover_cmd(
+    force: bool = typer.Option(
+        False, "--force",
+        help="Also clean operations whose owning process still exists (only if you know it is stuck).",
+    ),
     store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
     db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
 ) -> None:
-    """Recover from crashed operations using the journal."""
+    """Clean up after interrupted writes and retry chunk deletions that failed.
+
+    Safe to run while other writes are in progress: operations that are still running are skipped.
+    """
     with _handle_errors():
         orch = _make_orchestrator(store_dir, db_path)
-        result = asyncio.run(orch.recover())
+        result = asyncio.run(orch.recover(force=force))
         typer.echo(f"Recovered {result['recovered']} incomplete operations")
+        if result.get("skipped_in_flight"):
+            typer.echo(f"Skipped {result['skipped_in_flight']} still running (use --force to override)")
         typer.echo(f"Cleaned {result['cleaned_chunks']} orphan chunks")
         if result.get("failed_chunks"):
             typer.echo(
@@ -1160,6 +1150,72 @@ def recover_cmd(
                 f"run recover again later",
                 err=True,
             )
+
+
+keyring_app = typer.Typer(help="Keep the data passphrase in the system keyring (Credential Manager, Keychain, Secret Service).")
+app.add_typer(keyring_app, name="keyring")
+
+
+@keyring_app.command("set")
+def keyring_set(
+    default: bool = typer.Option(False, "--default", help="Use for every store without its own entry."),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Store the passphrase so the dashboard, MCP server, WebDAV and the CLI can open the store unattended."""
+    import getpass
+
+    from picard.passphrase import KeyringUnavailable, set_passphrase
+
+    pp = getpass.getpass("Passphrase to store: ")
+    if not pp or pp != getpass.getpass("Again: "):
+        typer.echo("empty or mismatched passphrase; nothing stored", err=True)
+        raise typer.Exit(1)
+    try:
+        set_passphrase(pp, db_path, default=default)
+    except KeyringUnavailable as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+    typer.echo("stored for every store" if default else f"stored for {db_path}")
+
+
+@keyring_app.command("clear")
+def keyring_clear(
+    default: bool = typer.Option(False, "--default", help="Remove the default entry instead."),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Remove the stored passphrase."""
+    from picard.passphrase import KeyringUnavailable, clear_passphrase
+
+    try:
+        removed = clear_passphrase(db_path, default=default)
+    except KeyringUnavailable as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1)
+    typer.echo("removed" if removed else "nothing was stored")
+    if not removed:
+        raise typer.Exit(1)
+
+
+@keyring_app.command("status")
+def keyring_status(
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Show where the passphrase for a store would come from (never the passphrase itself)."""
+    from picard.passphrase import keyring_available, passphrase_source
+
+    src = passphrase_source(db_path)
+    typer.echo(f"store:      {db_path}")
+    typer.echo(f"keyring:    {'available' if keyring_available() else 'not available'}")
+    typer.echo(f"passphrase: {src or 'none found (the CLI will prompt)'}")
+    if Path(db_path).exists():
+        try:
+            index = Index(db_path, passphrase=os.environ.get("PICARD_INDEX_PASSPHRASE") or None)
+        except Exception as exc:  # an encrypted index without its passphrase, or one open elsewhere
+            typer.echo(f"sealed:     unknown ({exc.__class__.__name__}: {exc})")
+        else:
+            sealed = index.get_master_key_record() is not None
+            index.close()
+            typer.echo(f"sealed:     {'yes, the passphrase is required by every entry point' if sealed else 'no'}")
 
 
 @app.command(name="rotate-key")
@@ -1199,7 +1255,7 @@ def reseal_cmd(
     nothing else is writing.
     """
     with _handle_errors():
-        pp = None if keyfile else _get_passphrase()
+        pp = None if keyfile else _get_passphrase(db_path)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
         report = asyncio.run(orch.reseal(adapter=adapter, path=path, dry_run=dry_run))
         verb = "would re-seal" if dry_run else "re-sealed"
@@ -1240,7 +1296,7 @@ def mount_cmd(
         )
         raise typer.Exit(1)
 
-    pp = _get_passphrase()
+    pp = _get_passphrase(db_path)
     orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
     cache = BlockCache()
     typer.echo(f"Mounting PICARD at {mountpoint} ...")

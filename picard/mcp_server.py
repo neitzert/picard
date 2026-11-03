@@ -3,7 +3,8 @@
 Run with: picard-mcp
 Or: python -m picard.mcp_server
 
-Expects PICARD_PASSPHRASE in environment. Without it, all writes fail.
+The passphrase comes from PICARD_PASSPHRASE or the system keyring (`picard keyring set`).
+Without one, reads and writes fail with a message that says so.
 """
 
 from __future__ import annotations
@@ -33,19 +34,19 @@ from picard.index import Index
 from picard.journal import Journal
 from picard.orchestrator import Orchestrator
 
-_DEFAULT_STORE = Path(os.environ.get("PICARD_STORE", Path.home() / ".picard" / "chunks"))
-_DEFAULT_DB = Path(os.environ.get("PICARD_DB", Path.home() / ".picard" / "index.db"))
-
 _orch: Orchestrator | None = None
 _index: Index | None = None
 
 
 def _passphrase() -> str:
-    pp = os.environ.get("PICARD_PASSPHRASE", "")
+    """Looked up on every call, so `picard keyring set` takes effect without a restart."""
+    from picard.passphrase import get_passphrase
+
+    pp = get_passphrase(_index.path if _index is not None else None)
     if not pp:
         raise RuntimeError(
-            "PICARD_PASSPHRASE not set. "
-            "Set it in your environment before starting the MCP server."
+            "no passphrase available. Set PICARD_PASSPHRASE in the environment, "
+            "or store it with `picard keyring set`."
         )
     return pp
 
@@ -54,43 +55,11 @@ def _get_orchestrator() -> tuple[Orchestrator, Index]:
     global _orch, _index
     if _orch is not None and _index is not None:
         return _orch, _index
+    from picard.runtime import build_runtime
 
-    _DEFAULT_STORE.mkdir(parents=True, exist_ok=True)
-    _DEFAULT_DB.parent.mkdir(parents=True, exist_ok=True)
-
-    idx_pp = os.environ.get("PICARD_INDEX_PASSPHRASE") or None
-    idx = Index(_DEFAULT_DB, passphrase=idx_pp)
-
-    adapters = [FilesystemAdapter(_DEFAULT_STORE)]
-
-    config_path = Path.home() / ".picard" / "picard.toml"
-    if config_path.exists():
-        try:
-            from picard.config import load_config, resolve_params
-            from picard.registry import instantiate
-            cfg = load_config(config_path)
-            if cfg.adapters:
-                loaded = []
-                for entry in cfg.adapters:
-                    if not entry.enabled:
-                        continue
-                    try:
-                        params = resolve_params(entry.params)
-                        loaded.append(instantiate(entry.type, **params))
-                    except Exception as exc:
-                        print(f"warning: skipping adapter '{entry.type}': {exc}", file=sys.stderr)
-                if loaded:
-                    adapters = loaded
-        except Exception as exc:
-            print(f"warning: could not load {config_path}: {exc} — using filesystem adapter", file=sys.stderr)
-
-    journal = Journal(idx.connection, write_lock=idx.write_lock)
-    from picard.config import orchestrator_options
-    _orch = Orchestrator(
-        adapters, idx, journal=journal, **orchestrator_options(),
-    )
-    _index = idx
-    return _orch, idx
+    rt = build_runtime()
+    _orch, _index = rt.orchestrator, rt.index
+    return _orch, _index
 
 
 TOOLS = [
@@ -142,6 +111,11 @@ TOOLS = [
                     "default": "utf-8",
                     "description": "Output encoding. Use base64 for binary data.",
                 },
+                "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Read this older version instead of the newest (see picard_versions).",
+                },
             },
             "required": ["path"],
         },
@@ -165,8 +139,10 @@ TOOLS = [
     Tool(
         name="picard_rm",
         description=(
-            "Delete a file and its chunks from all adapters. "
-            "This is permanent — scattered chunks are removed from every adapter that holds them."
+            "Delete a file. By default (the server's rm_mode setting, normally 'purge') this is "
+            "permanent: every version is removed and so are its chunks on every adapter. With "
+            "mode='tombstone' the file is only hidden and its history is kept, so picard_undelete "
+            "can bring it back until picard_purge or picard_prune frees the space."
         ),
         inputSchema={
             "type": "object",
@@ -174,6 +150,11 @@ TOOLS = [
                 "path": {
                     "type": "string",
                     "description": "Virtual path to delete",
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": ["purge", "tombstone"],
+                    "description": "purge = delete everything; tombstone = hide it but keep history. Default: the server's setting.",
                 },
             },
             "required": ["path"],
@@ -239,6 +220,155 @@ TOOLS = [
                 },
             },
             "required": ["path"],
+        },
+    ),
+    Tool(
+        name="picard_cp",
+        description=(
+            "Copy a file to a new path. No data is re-uploaded: the copy shares the original's chunks."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'src': {'type': 'string', 'description': 'Existing virtual path'}, 'dst': {'type': 'string', 'description': 'New virtual path'}},
+            "required": ['src', 'dst'],
+        },
+    ),
+    Tool(
+        name="picard_mv",
+        description=(
+            'Rename a path, moving its whole version history. An existing destination is replaced.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'src': {'type': 'string', 'description': 'Existing virtual path'}, 'dst': {'type': 'string', 'description': 'New virtual path'}},
+            "required": ['src', 'dst'],
+        },
+    ),
+    Tool(
+        name="picard_find",
+        description=(
+            'Find stored paths that start with a prefix.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'prefix': {'type': 'string', 'description': 'Path prefix, matched literally'}},
+            "required": ['prefix'],
+        },
+    ),
+    Tool(
+        name="picard_du",
+        description=(
+            'Storage usage per adapter, plus the space held by old versions and deleted files that picard_purge / picard_prune would free, and any chunk deletions still pending.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {},
+        },
+    ),
+    Tool(
+        name="picard_versions",
+        description=(
+            "List the versions of a path (version number, time, size, type; a deleted file shows a 'tombstone')."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'path': {'type': 'string', 'description': 'Virtual path'}},
+            "required": ['path'],
+        },
+    ),
+    Tool(
+        name="picard_rollback",
+        description=(
+            'Make an older version of a path the newest again (creates a new version; nothing is lost).'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'path': {'type': 'string', 'description': 'Virtual path'}, 'version': {'type': 'integer', 'minimum': 1}},
+            "required": ['path', 'version'],
+        },
+    ),
+    Tool(
+        name="picard_trash",
+        description=(
+            "List files hidden by picard_rm mode='tombstone' that picard_undelete can still restore."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {},
+        },
+    ),
+    Tool(
+        name="picard_undelete",
+        description=(
+            "Bring back a file hidden by picard_rm mode='tombstone'."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'path': {'type': 'string', 'description': 'Virtual path'}},
+            "required": ['path'],
+        },
+    ),
+    Tool(
+        name="picard_purge",
+        description=(
+            'PERMANENTLY delete a path with every version and free its space. Works on hidden (deleted) files too. Cannot be undone.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'path': {'type': 'string', 'description': 'Virtual path'}},
+            "required": ['path'],
+        },
+    ),
+    Tool(
+        name="picard_prune",
+        description=(
+            'PERMANENTLY drop all but the newest N versions of a path and free their space.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'path': {'type': 'string', 'description': 'Virtual path'}, 'keep': {'type': 'integer', 'minimum': 1, 'description': 'How many of the newest versions to keep'}},
+            "required": ['path', 'keep'],
+        },
+    ),
+    Tool(
+        name="picard_rotate_key",
+        description=(
+            'Seal new chunks for an adapter under a fresh key. Existing chunks stay readable; use picard_reseal to re-seal them.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'adapter': {'type': 'string', 'description': 'Adapter name (see picard_du)'}},
+            "required": ['adapter'],
+        },
+    ),
+    Tool(
+        name="picard_reseal",
+        description=(
+            'Re-seal stored chunks under the current key after picard_rotate_key. Slow on a large store; dry_run only counts.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'adapter': {'type': 'string', 'description': 'Only chunks on this adapter'}, 'path': {'type': 'string', 'description': 'Only this path (every version)'}, 'dry_run': {'type': 'boolean', 'default': False}},
+        },
+    ),
+    Tool(
+        name="picard_recover",
+        description=(
+            'Clean up after interrupted writes: deletes chunks they left behind and retries chunk deletions that failed. Safe while other writes run (it skips operations that are still active).'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {'force': {'type': 'boolean', 'default': False, 'description': 'Also clean operations that look idle but are not old yet'}},
+        },
+    ),
+    Tool(
+        name="picard_keyring_status",
+        description=(
+            "Where this server finds the store's passphrase (environment, system keyring or nowhere) and whether the store is sealed. Never returns the passphrase."
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {},
         },
     ),
     Tool(
@@ -318,9 +448,23 @@ TOOLS = [
 
 server = Server("picard-store")
 
+# Tools that change data, keys or files. PICARD_MCP_READONLY=1 hides them and refuses to run them,
+# for an agent that should be able to look but not touch.
+MUTATING_TOOLS = frozenset({
+    "picard_put", "picard_rm", "picard_mkdir", "picard_cp", "picard_mv", "picard_rollback",
+    "picard_undelete", "picard_purge", "picard_prune", "picard_rotate_key", "picard_reseal",
+    "picard_recover", "picard_wizard",
+})
+
+
+def _readonly() -> bool:
+    return os.environ.get("PICARD_MCP_READONLY", "").strip().lower() in ("1", "true", "yes", "on")
+
 
 @server.list_tools()
 async def list_tools():
+    if _readonly():
+        return [t for t in TOOLS if t.name not in MUTATING_TOOLS]
     return TOOLS
 
 
@@ -346,6 +490,8 @@ def _validate_path(path: str) -> str | None:
 
 @server.call_tool()
 async def call_tool(name: str, arguments: dict):
+    if name in MUTATING_TOOLS and _readonly():
+        return [TextContent(type="text", text=f"error: {name} is disabled (PICARD_MCP_READONLY is set)")]
     try:
         orch, index = _get_orchestrator()
     except Exception as e:
@@ -356,11 +502,18 @@ async def call_tool(name: str, arguments: dict):
             "picard_put", "picard_get", "picard_rm",
             "picard_mkdir", "picard_stat", "picard_verify",
             "picard_ls", "picard_tree",
+            "picard_versions", "picard_rollback", "picard_undelete", "picard_purge", "picard_prune",
         }
         _PATH_REQUIRED = {
             "picard_put", "picard_get", "picard_rm",
             "picard_mkdir", "picard_stat", "picard_verify",
+            "picard_versions", "picard_rollback", "picard_undelete", "picard_purge", "picard_prune",
         }
+        for key in {"picard_cp": ("src", "dst"), "picard_mv": ("src", "dst")}.get(name, ()):
+            err = _validate_path(arguments.get(key, ""))
+            if err:
+                return [TextContent(type="text", text=f"error: {key}: {err}")]
+            arguments[key] = _sanitize_path(arguments[key])
         if name in _PATH_REQUIRED:
             err = _validate_path(arguments.get("path", ""))
             if err:
@@ -403,7 +556,10 @@ async def call_tool(name: str, arguments: dict):
             path = arguments["path"]
             encoding = arguments.get("encoding", "utf-8")
             pp = _passphrase()
-            data = await orch.get(path, pp)
+            if arguments.get("version") is not None:
+                data = await orch.get_version(path, int(arguments["version"]), pp)
+            else:
+                data = await orch.get(path, pp)
 
             if encoding == "base64":
                 content = base64.b64encode(data).decode("ascii")
@@ -429,9 +585,86 @@ async def call_tool(name: str, arguments: dict):
 
         elif name == "picard_rm":
             path = arguments["path"]
-            ok = await orch.rm(path)
-            status = "deleted" if ok else "not_found"
-            return [TextContent(type="text", text=json.dumps({"status": status, "path": path}))]
+            mode = arguments.get("mode")
+            if mode not in (None, "purge", "tombstone"):
+                return [TextContent(type="text", text="error: mode must be 'purge' or 'tombstone'")]
+            ok = await orch.rm(path, mode=mode)
+            used = mode or orch.rm_mode
+            out = {"status": "deleted" if ok else "not_found", "path": path}
+            if ok:
+                out["mode"] = used
+                out["restorable"] = used == "tombstone"
+            return [TextContent(type="text", text=json.dumps(out))]
+
+        elif name == "picard_cp":
+            await orch.cp(arguments["src"], arguments["dst"])
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "copied", "src": arguments["src"], "dst": arguments["dst"]}))]
+
+        elif name == "picard_mv":
+            await orch.mv(arguments["src"], arguments["dst"])
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "moved", "src": arguments["src"], "dst": arguments["dst"]}))]
+
+        elif name == "picard_find":
+            return [TextContent(type="text", text=json.dumps(await orch.find(arguments.get("prefix", "")), indent=2))]
+
+        elif name == "picard_du":
+            return [TextContent(type="text", text=json.dumps(await orch.du(), indent=2))]
+
+        elif name == "picard_versions":
+            return [TextContent(type="text", text=json.dumps(await orch.list_versions(arguments["path"]), indent=2))]
+
+        elif name == "picard_rollback":
+            m = await orch.rollback(arguments["path"], int(arguments["version"]))
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "rolled_back", "path": m.path, "version": m.version, "size": m.original_size}))]
+
+        elif name == "picard_trash":
+            return [TextContent(type="text", text=json.dumps(await orch.deleted(), indent=2))]
+
+        elif name == "picard_undelete":
+            m = await orch.undelete(arguments["path"])
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "restored", "path": m.path, "version": m.version, "size": m.original_size}))]
+
+        elif name == "picard_purge":
+            ok = await orch.purge(arguments["path"])
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "purged" if ok else "not_found", "path": arguments["path"]}))]
+
+        elif name == "picard_prune":
+            keep = int(arguments["keep"])
+            if keep < 1:
+                return [TextContent(type="text", text="error: keep must be at least 1")]
+            result = await orch.prune(arguments["path"], keep)
+            return [TextContent(type="text", text=json.dumps({"path": arguments["path"], **result}))]
+
+        elif name == "picard_rotate_key":
+            version = orch.rotate_key(arguments["adapter"])
+            return [TextContent(type="text", text=json.dumps(
+                {"status": "rotated", "adapter": arguments["adapter"], "new_chunks_use_key_version": version}))]
+
+        elif name == "picard_reseal":
+            report = await orch.reseal(
+                adapter=arguments.get("adapter") or None,
+                path=arguments.get("path") or None,
+                dry_run=bool(arguments.get("dry_run", False)),
+            )
+            return [TextContent(type="text", text=json.dumps(report, indent=2))]
+
+        elif name == "picard_recover":
+            result = await orch.recover(force=bool(arguments.get("force", False)))
+            return [TextContent(type="text", text=json.dumps(result))]
+
+        elif name == "picard_keyring_status":
+            from picard.passphrase import keyring_available, passphrase_source
+            return [TextContent(type="text", text=json.dumps({
+                "passphrase_source": passphrase_source(index.path),
+                "keyring_available": keyring_available(),
+                "store_is_sealed": index.get_master_key_record() is not None,
+                "index": index.path,
+            }))]
 
         elif name == "picard_mkdir":
             path = arguments["path"]

@@ -88,7 +88,7 @@ async def fsck(
                             location=cr.location,
                         )
                         wire_str = await adapter.read_chunk(ref)
-                        if key_ring:
+                        if key_ring and not wire_str.startswith("PCHK:"):
                             envelope = bytes.fromhex(wire_str)
                             sub_key = key_ring.get_sub_key(
                                 cr.adapter_name, envelope_key_version(envelope)

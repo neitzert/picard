@@ -2647,7 +2647,8 @@ async function fsDelete(path) {
   if (!confirm('Delete ' + path + '?')) return;
   try {
     const r = await api('/fs/rm?path=' + encodeURIComponent(path), { method: 'DELETE' });
-    toast(r.mode === 'tombstone' ? 'Deleted ' + path + ' (restorable under Deleted files)' : 'Deleted ' + path);
+    const queued = r.pending_deletes ? ' (' + r.pending_deletes + ' chunks queued for retry: a backend is unavailable)' : '';
+    toast((r.mode === 'tombstone' ? 'Deleted ' + path + ' (restorable under Deleted files)' : 'Deleted ' + path) + queued, !!queued);
     loadFsLs(fsCurrentPath);
   } catch (e) { toast(e.message, true); }
 }
