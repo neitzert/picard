@@ -164,7 +164,7 @@ version, roll back, delete (with or without keeping history), restore, purge, pr
 recover, and report where the passphrase comes from. Set `PICARD_MCP_READONLY=1` to hide and refuse every tool that
 changes anything.
 
-`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser. The page runs under a nonce-based Content-Security-Policy with no inline event handlers, so injected markup cannot run script.
+`picard web` opens a browser dashboard at [http://localhost:8471](http://localhost:8471). It prints and opens a one-time login URL containing a random token; the browser keeps it in an HttpOnly cookie, and any other client must send it as `X-Picard-Token`. Set `PICARD_WEB_TOKEN` to choose the token yourself, or pass `--no-open` to skip the browser. The page runs under a Content-Security-Policy that allows nothing inline: scripts and the stylesheet need a per-response nonce, and inline event handlers and style attributes are refused outright, so injected markup can neither run script nor restyle the page.
 
 ![PICARD dashboard overview](docs/img/ui-overview.png)
 *Storage surface by category, adapter health, and encryption details at a glance.*

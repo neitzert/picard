@@ -45,12 +45,48 @@ class TestStaticInvariants:
 
     def test_nothing_else_inline_that_csp_would_block(self):
         assert "javascript:" not in UI.lower()
-        assert len(re.findall(r"<script\b", UI, re.I)) == 1
-        assert '<script nonce="__CSP_NONCE__">' in UI
+        scripts = re.findall(r"<script\b[^>]*>", UI, re.I)
+        assert scripts == ['<script nonce="__CSP_NONCE__">'] * 2, scripts  # the data-css loader and the app
         assert UI.lower().count("<style") == 1
         assert '<style nonce="__CSP_NONCE__">' in UI
-        assert "stylesheet" not in UI.lower()
+        assert "<link" not in UI.lower(), "an external stylesheet would need its own CSP source"
         assert "eval(" not in UI and "new Function(" not in UI
+
+    def test_no_inline_style_attributes_anywhere(self):
+        """322 of them used to force style-src-attr 'unsafe-inline'; the policy now forbids them."""
+        assert not re.search(r"""\sstyle\s*=""", UI, re.I), re.findall(r"""\sstyle\s*=.{0,40}""", UI)[:3]
+        assert "setAttribute('style'" not in UI and 'setAttribute("style"' not in UI
+
+    def test_generated_classes_are_all_defined_and_none_hides_an_element(self):
+        """display:none must stay on the CSSOM path: script reads and resets el.style.display."""
+        used = set(re.findall(r"\bu-[0-9a-f]{7}\b", UI.split("</style>")[1]))
+        rules = dict(re.findall(r"^\.(u-[0-9a-f]{7})\{([^}]*)\}$", UI, re.M))
+        assert used and used <= set(rules), sorted(used - set(rules))[:5]
+        assert len(rules) >= 150
+        hiding = [n for n, body in rules.items() if re.search(r"display\s*:\s*none", body)]
+        assert hiding == [], hiding
+
+    def test_utility_classes_beat_the_base_layer_like_an_inline_style_did(self):
+        css = UI[UI.index("<style"):UI.index("</style>")]
+        assert css.count("@layer base {") == 1
+        layer_end = css.index("\n}\n", css.index("@layer base {"))
+        assert ".u-" in css[layer_end:] and ".c-orange{" in css[layer_end:]
+        assert ".u-" not in css[:layer_end].split("@layer base {")[1]
+
+    def test_elements_that_start_hidden_use_data_css(self):
+        assert len(re.findall(r'data-css="[^"]*display:none', UI)) >= 8
+        for ident in ("fs-detail", "wizard-save-btn", "fs-deleted-card"):
+            tag = re.search(rf'<[^>]*id="{ident}"[^>]*>', UI).group(0)
+            assert "display:none" in tag and "data-css=" in tag, ident
+
+    def test_dynamic_values_go_through_data_css_or_a_choice_of_classes(self):
+        assert re.findall(r'data-css="[^"]*\$\{', UI), "arbitrary dynamic styles use data-css"
+        for cls in ("c-accent", "c-orange", "c-green", "c-text2", "bg-green", "bg-orange", "bg-surface2"):
+            assert f".{cls}{{" in UI
+
+    def test_the_loader_runs_before_the_body_so_nothing_flashes(self):
+        head = UI[:UI.index("</head>")]
+        assert "MutationObserver" in head and "style.cssText" in head
 
     def test_no_external_resources_the_csp_would_refuse(self):
         # the Google Fonts <link> violated style-src and never loaded
@@ -126,9 +162,17 @@ class TestServedPage:
         csp = r.headers["content-security-policy"]
         style_src = re.search(r"style-src ([^;]*)", csp).group(1)
         assert style_src.startswith("'nonce-") and "unsafe-inline" not in style_src
-        assert "style-src-attr 'unsafe-inline'" in csp
+        assert "style-src-attr 'none'" in csp
+        assert "unsafe-inline" not in csp, "no directive allows anything inline any more"
         nonce = re.search(r"nonce-([\w-]+)", csp).group(1)
         assert f'<style nonce="{nonce}">' in r.text
+
+    async def test_both_scripts_and_the_stylesheet_carry_the_nonce(self):
+        r = await client().get("/")
+        nonce = re.search(r"nonce-([\w-]+)", r.headers["content-security-policy"]).group(1)
+        assert r.text.count(f'<script nonce="{nonce}">') == 2
+        assert r.text.count(f'<style nonce="{nonce}">') == 1
+        assert "__CSP_NONCE__" not in r.text
 
     async def test_api_responses_carry_a_policy_too(self):
         r = await client().get("/api/config")
