@@ -47,6 +47,9 @@ class TestStaticInvariants:
         assert "javascript:" not in UI.lower()
         assert len(re.findall(r"<script\b", UI, re.I)) == 1
         assert '<script nonce="__CSP_NONCE__">' in UI
+        assert UI.lower().count("<style") == 1
+        assert '<style nonce="__CSP_NONCE__">' in UI
+        assert "stylesheet" not in UI.lower()
         assert "eval(" not in UI and "new Function(" not in UI
 
     def test_no_external_resources_the_csp_would_refuse(self):
@@ -120,7 +123,12 @@ class TestServedPage:
         script_src = re.search(r"script-src ([^;]*)", r.headers["content-security-policy"]).group(1)
         assert "unsafe-inline" not in script_src and "unsafe-eval" not in script_src
         assert "'self'" not in script_src and "*" not in script_src
-        assert "style-src 'unsafe-inline'" in r.headers["content-security-policy"]
+        csp = r.headers["content-security-policy"]
+        style_src = re.search(r"style-src ([^;]*)", csp).group(1)
+        assert style_src.startswith("'nonce-") and "unsafe-inline" not in style_src
+        assert "style-src-attr 'unsafe-inline'" in csp
+        nonce = re.search(r"nonce-([\w-]+)", csp).group(1)
+        assert f'<style nonce="{nonce}">' in r.text
 
     async def test_api_responses_carry_a_policy_too(self):
         r = await client().get("/api/config")
