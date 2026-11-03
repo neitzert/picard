@@ -1,0 +1,8 @@
+{
+  "name": "picard-ui-tests",
+  "private": true,
+  "description": "Browser test for the PICARD dashboard (see ../test_ui_browser.py). Not part of the Python package.",
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
