@@ -67,6 +67,23 @@ class Adapter(ABC):
         Used for scan-based recovery when the local index is lost.
         """
 
+    async def list_sealed(self, tags: Sequence[str]) -> Sequence[StoredChunkRef]:
+        """List sealed chunks whose envelope carries one of *tags* (16 hex characters each).
+
+        A sealed chunk has no manifest id in clear, so list_chunks cannot find it. Its
+        correlation tag is derived from the manifest id and a key, so whoever holds the key can
+        compute the tags a given put would have used and ask for them here. This is what lets
+        recover() clean up after a hard kill. The default finds nothing: an adapter that cannot
+        index by tag simply does not take part, and gc() is the backstop for its leftovers.
+        """
+        return []
+
+    async def iter_chunks(self) -> Sequence[tuple[StoredChunkRef, float | None]]:
+        """Every chunk this adapter holds, with its last-modified time (epoch seconds, or
+        None when unknown). Used by gc() to find chunks no manifest references. The default
+        returns nothing: an adapter that cannot enumerate its chunks is never swept."""
+        return []
+
     async def close(self) -> None:
         """Release resources held by this adapter. Called on shutdown."""
 

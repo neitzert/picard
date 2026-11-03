@@ -275,6 +275,11 @@ class Index:
         escaped = path.rstrip("/").replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         return escaped + "/%"
 
+    def has_any_manifest(self) -> bool:
+        """True if the index references at least one file version (live or deleted)."""
+        with self._write_lock:
+            return self._conn.execute("SELECT 1 FROM manifests LIMIT 1").fetchone() is not None
+
     def has_descendants(self, path: str) -> bool:
         """True if any live path lies below *path* (a directory that has no manifest of its own)."""
         with self._write_lock:

@@ -1152,6 +1152,38 @@ def recover_cmd(
             )
 
 
+@app.command(name="gc")
+def gc_cmd(
+    delete: bool = typer.Option(False, "--delete", help="Actually delete. Without it, only report."),
+    min_age: float = typer.Option(3600.0, "--min-age", help="Ignore chunks written less than this many seconds ago."),
+    adapter: str = typer.Option("", "--adapter", help="Only this adapter."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Find chunks on the backends that no file references, and optionally delete them.
+
+    Backstop for what `recover` cannot see, such as a hard kill on a backend that cannot list
+    sealed chunks. Reports only, unless --delete is given.
+    """
+    with _handle_errors():
+        orch = _make_orchestrator(store_dir, db_path)
+        r = asyncio.run(orch.gc(min_age=min_age, dry_run=not delete, adapter=adapter or None))
+        typer.echo(
+            f"Scanned {r['scanned']} chunks: {r['referenced']} in use, {r['too_new']} too new to judge, "
+            f"{r['protected']} held by running writes, {r['unreferenced']} unreferenced"
+        )
+        if r["skipped_adapters"]:
+            typer.echo(f"Could not list: {', '.join(r['skipped_adapters'])}", err=True)
+        if delete:
+            typer.echo(f"Deleted {r['deleted']}" + (f", {r['failed']} failed (run again later)" if r["failed"] else ""))
+        elif r["unreferenced"]:
+            for c in r["candidates"][:20]:
+                typer.echo(f"  {c}")
+            if len(r["candidates"]) > 20:
+                typer.echo(f"  ... and {len(r['candidates']) - 20} more")
+            typer.echo("Nothing deleted. Run again with --delete to remove them.")
+
+
 keyring_app = typer.Typer(help="Keep the data passphrase in the system keyring (Credential Manager, Keychain, Secret Service).")
 app.add_typer(keyring_app, name="keyring")
 

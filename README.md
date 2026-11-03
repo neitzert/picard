@@ -159,7 +159,7 @@ The local index (AES-256-GCM encrypted SQLite) maps virtual paths to chunk locat
 
 ## Web Dashboard
 
-The MCP server (`picard-mcp`) exposes the same operations to agents as 25 tools: store, read, list, copy, move, find,
+The MCP server (`picard-mcp`) exposes the same operations to agents as 26 tools: store, read, list, copy, move, find,
 version, roll back, delete (with or without keeping history), restore, purge, prune, verify, rotate and re-seal keys,
 recover, and report where the passphrase comes from. Set `PICARD_MCP_READONLY=1` to hide and refuse every tool that
 changes anything.
@@ -290,6 +290,7 @@ min_adapters = 4
 | `picard profiles` | List scatter profiles |
 | `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
 | `picard recover [--force]` | Clean up after interrupted writes and retry deletions that failed; safe while other writes run |
+| `picard gc [--delete] [--min-age S] [--adapter NAME]` | Find chunks no file references (what a hard kill can leave on a backend that cannot list sealed chunks) and optionally delete them; reports only without `--delete`, skips chunks younger than `--min-age`, refuses an empty index |
 | `picard keyring set|clear|status` | Keep the data passphrase in the system keyring so the dashboard, MCP server, WebDAV and the CLI open the store without a prompt |
 | `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
 | `picard reseal [--adapter A] [--path P] [--dry-run]` | Re-seal stored chunks under the current key after a rotation |

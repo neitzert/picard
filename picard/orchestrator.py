@@ -27,7 +27,7 @@ from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
 from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
 from picard.index import Index
 from picard.journal import Journal
-from picard.keys import KeyRing, SealedStoreError
+from picard.keys import KeyRing, SealedStoreError, derive_correlation_tag
 from picard.proc import pid_alive
 from picard.manifest import (
     BlockRecord,
@@ -1192,6 +1192,10 @@ class Orchestrator:
                 for ref in listed:
                     if ref.adapter_name in self._adapter_map:
                         candidates.setdefault((ref.adapter_name, ref.location), None)
+            # Sealed chunks carry no manifest id, so the listing above cannot see them. Their
+            # correlation tag can be recomputed from the manifest id and the keys.
+            for ref in await self._list_sealed_for(entry.manifest_id):
+                candidates.setdefault((ref.adapter_name, ref.location), None)
 
             # Queue them like any other orphan; the drain claims each one first, so a chunk some
             # manifest references (a copy made meanwhile) is never deleted.
@@ -1218,6 +1222,97 @@ class Orchestrator:
             "failed_chunks": failed_chunks + failed,
             "skipped_in_flight": skipped,
         }
+
+    def _tags_for(self, adapter_name: str, manifest_id: str) -> list[str]:
+        """Every correlation tag a put of *manifest_id* could have sealed with: one per key
+        version the adapter has had (rotation moves the current version up, never down)."""
+        if self._key_ring is None:
+            return []
+        top = self._key_ring.current_version(adapter_name)
+        return [
+            derive_correlation_tag(self._key_ring.get_sub_key(adapter_name, v), manifest_id).hex()
+            for v in range(1, top + 1)
+        ]
+
+    async def _list_sealed_for(self, manifest_id: str) -> list[StoredChunkRef]:
+        found: list[StoredChunkRef] = []
+        if self._key_ring is None:
+            return found
+        for adapter in self._adapters:
+            tags = self._tags_for(adapter.profile().name, manifest_id)
+            if not tags:
+                continue
+            try:
+                listed = await asyncio.wait_for(adapter.list_sealed(tags), timeout=self._adapter_timeout)
+            except Exception:
+                continue  # best effort, like list_chunks
+            found.extend(r for r in listed if r.adapter_name in self._adapter_map)
+        return found
+
+    async def gc(
+        self, *, min_age: float = 3600.0, dry_run: bool = True, adapter: str | None = None,
+        allow_empty_index: bool = False,
+    ) -> dict:
+        """Find chunks on the backends that no manifest references, and delete them.
+
+        recover() cleans up after a put it knows about; this is the backstop for what it cannot
+        see (an adapter that cannot list a put's sealed chunks, a journal lost with an encrypted
+        index). A chunk is only touched when ALL of these hold: its adapter can enumerate and
+        date its chunks; it is older than *min_age* seconds (so a write still in flight is
+        safe); no manifest in the index references it; no journaled put that is still running
+        has logged it. *dry_run* (the default) only reports.
+
+        An index that holds no manifests at all is refused unless *allow_empty_index*: a lost
+        or freshly replaced index would make every chunk look unreferenced.
+        """
+        if not allow_empty_index and not self._index.has_any_manifest():
+            raise ValueError(
+                "the index holds no files, so every chunk on the backends would look unreferenced; "
+                "refusing. Pass allow_empty_index only if the backends really hold nothing but garbage."
+            )
+        names = [a.profile().name for a in self._adapters]
+        if adapter is not None and adapter not in names:
+            raise KeyError(f"no such adapter: {adapter}")
+        now = time.time()
+        protected: set[tuple[str, str]] = set()
+        if self._journal is not None:
+            for entry in self._journal.get_incomplete():
+                if not self._recoverable(entry, False):
+                    protected.update(self._journal.get_chunks(entry.journal_id))
+        report: dict = {
+            "scanned": 0, "referenced": 0, "too_new": 0, "protected": 0, "unreferenced": 0,
+            "deleted": 0, "failed": 0, "dry_run": dry_run, "skipped_adapters": [], "candidates": [],
+        }
+        for a in self._adapters:
+            name = a.profile().name
+            if adapter is not None and name != adapter:
+                continue
+            try:
+                listing = await asyncio.wait_for(a.iter_chunks(), timeout=self._adapter_timeout * 10)
+            except Exception:
+                report["skipped_adapters"].append(name)
+                continue
+            keys = [(ref.adapter_name, ref.location) for ref, _ in listing]
+            in_use = self._index.chunk_locations_in_use(set(keys), set())
+            garbage: list[tuple[str, str]] = []
+            for (ref, mtime), key in zip(listing, keys):
+                report["scanned"] += 1
+                if key in in_use:
+                    report["referenced"] += 1
+                elif mtime is None or now - mtime < min_age:
+                    report["too_new"] += 1
+                elif key in protected:
+                    report["protected"] += 1
+                else:
+                    report["unreferenced"] += 1
+                    garbage.append(key)
+            report["candidates"].extend(f"{n}:{loc}" for n, loc in garbage)
+            if garbage and not dry_run:
+                self._index.queue_deletes(garbage)
+                done, failed = await self._drain_pending(garbage)
+                report["deleted"] += done
+                report["failed"] += failed
+        return report
 
     # --- internal ----------------------------------------------------------
 

@@ -13,6 +13,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
+from picard.envelope import extract_correlation_tag
 
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/functions/open.html"
 _API_VERSION   = "posix"
@@ -47,10 +48,23 @@ class FilesystemAdapter(Adapter):
         d.mkdir(parents=True, exist_ok=True)
         return d / f"b{block_index}_c{chunk_index}.pchk"
 
+    @staticmethod
+    def _tag_of(encoded_chunk: str) -> str | None:
+        """The correlation tag (hex) of a sealed envelope, or None if this is not one."""
+        try:
+            return extract_correlation_tag(bytes.fromhex(encoded_chunk)).hex()
+        except ValueError:
+            return None
+
     def _opaque_path(self, encoded_chunk: str) -> Path:
-        """Sealed chunks are indistinguishable from random data and carry no manifest or
-        block numbers, so they are filed by content hash."""
+        """Sealed chunks carry no manifest or block numbers, so they are filed by content hash,
+        in a directory named for their correlation tag. The tag is already visible in the
+        envelope; the directory only lets list_sealed() find a put's chunks without opening
+        every file."""
         d = self._root / "_sealed"
+        tag = self._tag_of(encoded_chunk)
+        if tag is not None:
+            d = d / tag
         d.mkdir(parents=True, exist_ok=True)
         return d / (hashlib.sha256(encoded_chunk.encode("utf-8")).hexdigest()[:40] + ".pchk")
 
@@ -94,6 +108,35 @@ class FilesystemAdapter(Adapter):
             StoredChunkRef(adapter_name="filesystem", location=str(f.resolve()))
             for f in sorted(d.glob("*.pchk"))
         ]
+
+    async def list_sealed(self, tags: Sequence[str]) -> Sequence[StoredChunkRef]:
+        sealed = self._root / "_sealed"
+        if not sealed.is_dir():
+            return []
+        wanted = {t.lower() for t in tags}
+        found: list[Path] = []
+        for tag in sorted(wanted):
+            d = sealed / tag
+            if d.is_dir() and d.resolve().is_relative_to(sealed.resolve()):
+                found.extend(sorted(d.glob("*.pchk")))
+        # chunks written before the tag directories existed sit directly in _sealed/
+        for f in sorted(sealed.glob("*.pchk")):
+            try:
+                if self._tag_of(f.read_text(encoding="utf-8")) in wanted:
+                    found.append(f)
+            except OSError:
+                continue
+        return [StoredChunkRef(adapter_name="filesystem", location=str(f.resolve())) for f in found]
+
+    async def iter_chunks(self) -> Sequence[tuple[StoredChunkRef, float | None]]:
+        out: list[tuple[StoredChunkRef, float | None]] = []
+        for f in sorted(self._root.rglob("*.pchk")):
+            try:
+                mtime = f.stat().st_mtime
+            except OSError:
+                continue
+            out.append((StoredChunkRef(adapter_name="filesystem", location=str(f.resolve())), mtime))
+        return out
 
     async def health_check(self) -> bool:
         return self._root.is_dir() and os.access(self._root, os.W_OK)
