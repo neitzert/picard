@@ -12,6 +12,7 @@ import hashlib
 import hmac
 import logging
 import math
+import os
 import time
 import uuid
 from datetime import datetime, timezone
@@ -27,6 +28,7 @@ from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, u
 from picard.index import Index
 from picard.journal import Journal
 from picard.keys import KeyRing, SealedStoreError
+from picard.proc import pid_alive
 from picard.manifest import (
     BlockRecord,
     ChunkRecord,
@@ -101,6 +103,8 @@ class Orchestrator:
         self._rm_mode = rm_mode
         self._refresh_key_versions()
         self._kdf_sem_state: tuple[object, asyncio.Semaphore] | None = None
+        # journal entries of operations running in THIS process; recover() never touches them
+        self._active_jids: set[str] = set()
 
     async def _journal_checkpoint(self, ctx: _WriteCtx | None, *, force: bool = False) -> None:
         """Make the journal durable if it lives in an encrypted (in-memory) index.
@@ -154,8 +158,8 @@ class Orchestrator:
         one that was never switched to. Run it when no other writes are in flight.
 
         *adapter* and *path* narrow the scan; *dry_run* only counts.
-        Returns scanned / resealed / already_current / failed / left_behind (old chunks that
-        could not be deleted) and the first errors.
+        Returns scanned / resealed / already_current / unsealed (never sealed) / vanished (deleted
+        meanwhile) / failed / left_behind (old chunks that could not be deleted) and the first errors.
         """
         if self._key_ring is None:
             raise ValueError("no key ring: chunks are not sealed")
@@ -164,7 +168,7 @@ class Orchestrator:
         self._refresh_key_versions()
         refs = self._index.list_chunk_refs(adapter_name=adapter, path=path)
         report: dict = {
-            "scanned": len(refs), "resealed": 0, "already_current": 0, "unsealed": 0,
+            "scanned": len(refs), "resealed": 0, "already_current": 0, "unsealed": 0, "vanished": 0,
             "failed": 0, "left_behind": 0, "errors": [],
         }
         sem = asyncio.Semaphore(max(1, concurrency))
@@ -182,6 +186,8 @@ class Orchestrator:
                 report["already_current"] += 1
             elif outcome == "plain":
                 report["unsealed"] += 1  # never sealed: nothing to bring up to date
+            elif outcome == "gone":
+                report["vanished"] += 1  # deleted by someone else while we scanned
             else:
                 report["resealed"] += 1
                 if outcome == "resealed_leftover":
@@ -193,7 +199,14 @@ class Orchestrator:
     async def _reseal_chunk(self, adapter_name: str, location: str, dry_run: bool) -> str:
         adapter = self._adapter_by_name(adapter_name)
         old_ref = StoredChunkRef(adapter_name=adapter_name, location=location)
-        wire = await asyncio.wait_for(adapter.read_chunk(old_ref), timeout=self._adapter_timeout)
+        try:
+            wire = await asyncio.wait_for(adapter.read_chunk(old_ref), timeout=self._adapter_timeout)
+        except Exception:
+            # deleted while we were looking: nothing references it any more, so nothing to re-seal.
+            # A chunk the index still points at that cannot be read is a real failure.
+            if not self._index.chunk_locations_in_use({(adapter_name, location)}, set()):
+                return "gone"
+            raise
         if wire.startswith("PCHK:"):
             return "plain"
         if envelope_key_version(bytes.fromhex(wire)) == self._key_ring.current_version(adapter_name):
@@ -212,6 +225,7 @@ class Orchestrator:
         if self._journal is not None:
             # A synthetic manifest id: recover() must never find a real manifest for this entry
             jid = self._journal.begin("reseal", location, f"reseal-{uuid.uuid4().hex}")
+            self._active_jids.add(jid)
         new_ref = None
         try:
             new_ref = await asyncio.wait_for(
@@ -239,6 +253,9 @@ class Orchestrator:
             if jid and self._journal is not None:
                 self._journal.rollback(jid)
             raise
+        finally:
+            if jid:
+                self._active_jids.discard(jid)
         try:
             await asyncio.wait_for(adapter.delete_chunk(old_ref), timeout=self._adapter_timeout)
         except Exception:
@@ -322,7 +339,6 @@ class Orchestrator:
         total_blocks = math.ceil(len(data) / self._block_size) if data else 0
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
-        version = self._index.get_next_version(path)
         manifest = Manifest(
             path=path,
             original_size=len(data),
@@ -334,7 +350,7 @@ class Orchestrator:
             ctime=now,
             atime=now,
             mode=mode,
-            version=version,
+            version=0,  # assigned inside the transaction that saves it
             parent_path=parent,
         )
 
@@ -343,6 +359,7 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            self._active_jids.add(jid)
             # The entry must exist on disk before any chunk is written: recover() finds
             # chunks by the manifest id it records, even ones that were never logged.
             await self._journal_checkpoint(write_ctx, force=True)
@@ -379,14 +396,17 @@ class Orchestrator:
 
             if self._journal and jid:
                 with self._index.write_lock, self._index.connection:
-                    self._index._save_manifest_raw(manifest)
+                    self._index._save_manifest_raw(manifest, assign_version=True)
                     self._journal._commit_raw(jid)
                 self._index.flush()
             else:
-                self._index.save_manifest(manifest)
+                self._index.save_manifest(manifest, assign_version=True)
         except (Exception, asyncio.CancelledError):
             await self._abort_put(manifest, jid)
             raise
+        finally:
+            if jid:
+                self._active_jids.discard(jid)
         return manifest
 
     async def get(
@@ -477,7 +497,6 @@ class Orchestrator:
         self._refresh_key_versions()
         now = datetime.now(timezone.utc).isoformat()
         parent = self._parent_of(path)
-        version = self._index.get_next_version(path)
 
         manifest = Manifest(
             path=path,
@@ -487,7 +506,7 @@ class Orchestrator:
             created_at=now,
             mtime=now, ctime=now, atime=now,
             mode=mode,
-            version=version,
+            version=0,  # assigned inside the transaction that saves it
             parent_path=parent,
         )
 
@@ -496,6 +515,7 @@ class Orchestrator:
         if self._journal:
             jid = self._journal.begin("put", path, manifest.manifest_id)
             write_ctx.jid = jid
+            self._active_jids.add(jid)
             # The entry must exist on disk before any chunk is written: recover() finds
             # chunks by the manifest id it records, even ones that were never logged.
             await self._journal_checkpoint(write_ctx, force=True)
@@ -543,15 +563,18 @@ class Orchestrator:
 
             if self._journal and jid:
                 with self._index.write_lock, self._index.connection:
-                    self._index._save_manifest_raw(manifest)
+                    self._index._save_manifest_raw(manifest, assign_version=True)
                     self._journal._commit_raw(jid)
                 self._index.flush()
             else:
-                self._index.save_manifest(manifest)
+                self._index.save_manifest(manifest, assign_version=True)
 
         except (Exception, asyncio.CancelledError):
             await self._abort_put(manifest, jid)
             raise
+        finally:
+            if jid:
+                self._active_jids.discard(jid)
 
         return manifest
 
@@ -633,9 +656,9 @@ class Orchestrator:
             self._index.save_manifest(Manifest(
                 path=path, original_size=0, block_size=0, total_blocks=0, created_at=now,
                 file_type="tombstone", mode=manifest.mode, mtime=now, ctime=now, atime=now,
-                version=self._index.get_next_version(path), parent_path=manifest.parent_path,
+                version=0, parent_path=manifest.parent_path,
                 tags={"deleted": manifest.manifest_id},
-            ))
+            ), assign_version=True)
             return True
 
         doomed = self._index.get_manifests_by_path(path) if all_versions else [manifest]
@@ -679,51 +702,59 @@ class Orchestrator:
         versions = self._index.get_manifests_by_path(path)
         doomed = versions[:-keep] if len(versions) > keep else []
         if not doomed:
-            return {"removed_versions": 0, "freed_chunks": 0}
-        freed = await self._delete_manifests(doomed, path)
-        return {"removed_versions": len(doomed), "freed_chunks": freed}
+            return {"removed_versions": 0, "freed_chunks": 0, "pending_chunks": 0}
+        freed, pending = await self._delete_manifests(doomed, path)
+        return {"removed_versions": len(doomed), "freed_chunks": freed, "pending_chunks": pending}
 
     async def deleted(self) -> list[dict]:
         """Files hidden by a deletion marker: path, when, and which version would return."""
         return self._index.list_deleted()
 
-    async def _delete_manifests(self, doomed: list[Manifest], label: str) -> int:
-        """Remove manifests and the chunks nothing else references. Returns chunks deleted.
+    async def _delete_manifests(self, doomed: list[Manifest], label: str) -> tuple[int, int]:
+        """Remove manifests and free the chunks nothing else references.
 
-        If a backend refuses a delete, nothing is removed from the index (so no chunk
-        is orphaned) and OSError is raised; a retry deletes what is left.
+        Returns (chunks deleted, chunks still waiting). The manifests are gone as soon as this
+        returns; chunks a backend would not delete stay queued (pending_deletes) and are retried
+        by recover(). That order is what lets a delete run next to cp, rollback, reseal and other
+        writers without ever removing a chunk that something still points at.
         """
-        doomed_ids = {m.manifest_id for m in doomed}
-        wanted: dict[tuple[str, str], ChunkRecord] = {}
-        for m in doomed:
-            for block in m.blocks:
-                for cr in block.chunks:
-                    wanted[(cr.adapter_name, cr.location)] = cr
-        still_used = self._index.chunk_locations_in_use(set(wanted), doomed_ids)
+        orphans = self._index.remove_manifests([m.manifest_id for m in doomed])
+        done, failed = await self._drain_pending(orphans)
+        if failed:
+            logging.getLogger(__name__).warning(
+                "delete %s: %d chunk(s) could not be deleted yet and are queued for retry", label, failed,
+            )
+        return done, failed
 
-        delete_coros = []
-        chunk_refs = []
-        for key, cr in wanted.items():
-            if key in still_used:
-                continue
-            adapter = self._adapter_by_name(cr.adapter_name)
-            ref = StoredChunkRef(adapter_name=cr.adapter_name, location=cr.location)
-            delete_coros.append(adapter.delete_chunk(ref))
-            chunk_refs.append(cr)
-        if delete_coros:
-            results = await asyncio.gather(*delete_coros, return_exceptions=True)
-            failed = sum(1 for r in results if isinstance(r, Exception))
-            if failed:
-                logging.getLogger(__name__).warning(
-                    "delete %s: %d chunk deletes failed, manifest retained", label, failed,
-                )
-                raise OSError(
-                    f"delete {label}: {failed} chunk delete(s) failed, "
-                    f"manifest retained to prevent orphans"
-                )
-        for mid in doomed_ids:
-            self._index.delete_manifest(mid)
-        return len(delete_coros)
+    async def _drain_pending(self, items=None, *, concurrency: int = 8) -> tuple[int, int]:
+        """Delete queued orphan chunks from their backends. Returns (deleted, failed)."""
+        todo = list(items) if items is not None else self._index.pending_deletes()
+        done = failed = 0
+        sem = asyncio.Semaphore(max(1, concurrency))
+
+        async def one(adapter_name: str, location: str) -> None:
+            nonlocal done, failed
+            async with sem:
+                if not self._index.claim_pending(adapter_name, location):
+                    return  # something references it again: leave it alone
+                try:
+                    adapter = self._adapter_by_name(adapter_name)
+                    await asyncio.wait_for(
+                        adapter.delete_chunk(StoredChunkRef(adapter_name=adapter_name, location=location)),
+                        timeout=self._adapter_timeout,
+                    )
+                except Exception:
+                    failed += 1
+                    return
+                self._index.finish_pending(adapter_name, location)
+                done += 1
+
+        await asyncio.gather(*(one(a, loc) for a, loc in todo))
+        return done, failed
+
+    def pending_deletes(self) -> int:
+        """Chunks removed from the index whose backend delete has not succeeded yet."""
+        return self._index.pending_delete_count()
 
     async def info(self, path: str) -> dict:
         """Return detailed metadata about a stored file."""
@@ -773,12 +804,8 @@ class Orchestrator:
             }
 
             async def _read_cr(cr):
-                adapter = self._adapter_by_name(cr.adapter_name)
-                ref = StoredChunkRef(
-                    adapter_name=cr.adapter_name, location=cr.location,
-                )
-                wire_str = await adapter.read_chunk(ref)
-                encoded = self._decode_wire(cr.adapter_name, wire_str)
+                wire_str, adapter_name = await self._read_chunk_following_moves(manifest, block.block_index, cr)
+                encoded = self._decode_wire(adapter_name, wire_str)
                 return cr, Chunk.decode(encoded)
 
             results = await asyncio.gather(
@@ -852,9 +879,12 @@ class Orchestrator:
         new_manifest.manifest_id = uuid.uuid4().hex
         new_manifest.path = dst_path
         new_manifest.parent_path = self._parent_of(dst_path)
-        new_manifest.version = self._index.get_next_version(dst_path)
         new_manifest.created_at = datetime.now(timezone.utc).isoformat()
-        self._index.save_manifest(new_manifest)
+        try:
+            # checks the source still exists in the same transaction as the insert
+            self._index.save_derived_manifest(manifest.manifest_id, new_manifest)
+        except LookupError:
+            raise FileNotFoundError(f"{src_path} was deleted while it was being copied") from None
         return True
 
     async def mv(self, src_path: str, dst_path: str) -> bool:
@@ -867,13 +897,10 @@ class Orchestrator:
             return True
         if self._index.get_manifest_by_path(src_path) is None:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
-        versions = self._index.get_manifests_by_path(src_path)
-        base = self._index.get_next_version(dst_path) - 1
-        for m in versions:
-            m.path = dst_path
-            m.parent_path = self._parent_of(dst_path)
-            m.version = base + m.version
-            self._index.save_manifest(m)
+        try:
+            self._index.move_path(src_path, dst_path, self._parent_of(dst_path))
+        except LookupError:
+            raise FileNotFoundError(f"no manifest for path: {src_path}") from None
         return True
 
     async def du(self) -> dict:
@@ -903,6 +930,7 @@ class Orchestrator:
             "adapters": adapter_stats,
             # older versions and everything behind deletion markers: what purge/prune frees
             "history": self._index.history_stats(),
+            "pending_deletes": self._index.pending_delete_count(),
         }
 
     # --- directories -------------------------------------------------------
@@ -926,10 +954,10 @@ class Orchestrator:
             mtime=now,
             ctime=now,
             atime=now,
-            version=self._index.get_next_version(path),
+            version=0,
             parent_path=parent,
         )
-        self._index.save_manifest(manifest)
+        self._index.save_manifest(manifest, assign_version=True)
         return manifest
 
     async def rmdir(self, path: str) -> bool:
@@ -981,10 +1009,10 @@ class Orchestrator:
                     mtime=now,
                     ctime=now,
                     atime=now,
-                    version=self._index.get_next_version(dir_path),
+                    version=0,
                     parent_path=parent,
                 )
-                self._index.save_manifest(m)
+                self._index.save_manifest(m, assign_version=True)
 
     # --- symlinks ----------------------------------------------------------
 
@@ -1004,10 +1032,10 @@ class Orchestrator:
             mtime=now,
             ctime=now,
             atime=now,
-            version=self._index.get_next_version(link_path),
+            version=0,
             parent_path=parent,
         )
-        self._index.save_manifest(manifest)
+        self._index.save_manifest(manifest, assign_version=True)
         return manifest
 
     async def readlink(self, path: str) -> str:
@@ -1059,33 +1087,54 @@ class Orchestrator:
             raise FileNotFoundError(f"{path!r} version {version} is a deletion marker")
         new = copy.deepcopy(old)
         new.manifest_id = uuid.uuid4().hex
-        new.version = self._index.get_next_version(path)
         new.created_at = datetime.now(timezone.utc).isoformat()
         new.mtime = new.created_at
-        self._index.save_manifest(new)
+        try:
+            self._index.save_derived_manifest(old.manifest_id, new)
+        except LookupError:
+            raise FileNotFoundError(f"{path!r} version {version} was deleted meanwhile") from None
         return new
 
     # --- recovery ----------------------------------------------------------
 
-    async def recover(self) -> dict:
-        """Clean up after puts that never finished (a crash or a killed process).
+    def _recoverable(self, entry, force: bool) -> bool:
+        """May recover() clean up after this journal entry?
 
-        Every chunk such a put wrote is listed in the journal, so each one is
-        deleted from its backend and the entry is closed. An entry whose chunks
-        could not all be deleted (backend down) stays open and is retried on
-        the next call. Run this at startup or when no writes are in flight:
-        an unfinished put looks the same as one still running.
+        Never one this process is still running. One owned by another process that is alive is
+        left alone too (it is a write in progress, not a crash), unless *force*. Anything whose
+        owner is gone, or that predates owner tracking, is fair game.
+        """
+        if entry.journal_id in self._active_jids:
+            return False
+        owner = entry.owner_pid
+        if owner is None or owner == os.getpid():
+            return True
+        return force or not pid_alive(owner)
 
-        Note: with an encrypted index the journal only reaches disk when the
-        index is flushed, so a hard kill mid-put can lose those records.
+    async def recover(self, *, force: bool = False) -> dict:
+        """Clean up after writes that died, and retry chunk deletions that failed.
+
+        Safe to run while other writes are in flight: it skips operations this process is still
+        running and, by default, ones whose owning process is still alive (*force* overrides the
+        latter, for an owner that is alive but known to be stuck). For each dead put it deletes
+        the chunks the journal logged, plus any the backend can list under that put's manifest
+        id; an entry whose chunks could not all be deleted stays open and is retried.
+
+        Note: with an encrypted index the journal only reaches disk when the index is written
+        (see _JOURNAL_FLUSH_INTERVAL), so a hard kill can lose the newest records.
         """
         if self._journal is None:
-            return {"recovered": 0, "cleaned_chunks": 0, "failed_chunks": 0}
-        entries = self._journal.get_incomplete()
+            done, failed = await self._drain_pending()
+            return {"recovered": 0, "cleaned_chunks": done, "failed_chunks": failed, "skipped_in_flight": 0}
         cleaned_chunks = 0
         failed_chunks = 0
         recovered = 0
-        for entry in entries:
+        skipped = 0
+        attempted: set[tuple[str, str]] = set()
+        for entry in self._journal.get_incomplete():
+            if not self._recoverable(entry, force):
+                skipped += 1
+                continue
             candidates: dict[tuple[str, str], None] = {
                 key: None for key in self._journal.get_chunks(entry.journal_id)
             }
@@ -1104,63 +1153,45 @@ class Orchestrator:
                         if key not in still_used:
                             candidates[key] = None
 
-            # The journal logs a chunk only after its write returns, so one that
-            # landed an instant before the process died is not in it. Chunks
-            # carry the put's manifest id, so adapters that can list by id
-            # reveal those too. Best effort: an adapter that cannot list, or a
-            # pool whose members are not registered here, never blocks recovery.
-            swept = 0
+            # The journal logs a chunk only after its write returns, so one that landed an
+            # instant before the process died is not in it. Chunks carry the put's manifest id,
+            # so adapters that can list by id reveal those too. Best effort: an adapter that
+            # cannot list never blocks recovery.
             for adapter in self._adapters:
                 try:
                     listed = await asyncio.wait_for(
-                        adapter.list_chunks(entry.manifest_id),
-                        timeout=self._adapter_timeout,
+                        adapter.list_chunks(entry.manifest_id), timeout=self._adapter_timeout,
                     )
                 except Exception:
                     continue
                 for ref in listed:
-                    key = (ref.adapter_name, ref.location)
-                    if key in candidates or ref.adapter_name not in self._adapter_map:
-                        continue
-                    try:
-                        await asyncio.wait_for(
-                            self._adapter_map[ref.adapter_name].delete_chunk(ref),
-                            timeout=self._adapter_timeout,
-                        )
-                        swept += 1
-                    except Exception:
-                        pass
-            cleaned_chunks += swept
+                    if ref.adapter_name in self._adapter_map:
+                        candidates.setdefault((ref.adapter_name, ref.location), None)
 
-            gone: list[tuple[str, str]] = []
-            failed = 0
-            for adapter_name, location in candidates:
-                try:
-                    adapter = self._adapter_by_name(adapter_name)
-                    await asyncio.wait_for(
-                        adapter.delete_chunk(
-                            StoredChunkRef(adapter_name=adapter_name, location=location)
-                        ),
-                        timeout=self._adapter_timeout,
-                    )
-                except Exception:
-                    failed += 1
-                    continue
-                gone.append((adapter_name, location))
-            cleaned_chunks += len(gone)
-            failed_chunks += failed
-            if gone:
-                self._journal.forget_chunks(entry.journal_id, gone)
-            if failed:
-                continue  # leave it open; the next recover() retries
+            # Queue them like any other orphan; the drain claims each one first, so a chunk some
+            # manifest references (a copy made meanwhile) is never deleted.
             if manifest is not None:
+                # remove it first: the drain refuses to delete a chunk a manifest still references
                 self._index.delete_manifest(manifest.manifest_id)
+            if candidates:
+                self._index.queue_deletes(list(candidates))
+            attempted.update(candidates)
+            done, failed = await self._drain_pending(list(candidates))
+            self._journal.forget_chunks(entry.journal_id, list(candidates))
+            cleaned_chunks += done
+            failed_chunks += failed
             self._journal.rollback(entry.journal_id)
             recovered += 1
+
+        # whatever else is still queued from earlier failed deletes (not what was just tried)
+        done, failed = await self._drain_pending(
+            [k for k in self._index.pending_deletes() if k not in attempted]
+        )
         return {
             "recovered": recovered,
-            "cleaned_chunks": cleaned_chunks,
-            "failed_chunks": failed_chunks,
+            "cleaned_chunks": cleaned_chunks + done,
+            "failed_chunks": failed_chunks + failed,
+            "skipped_in_flight": skipped,
         }
 
     # --- internal ----------------------------------------------------------
@@ -1196,14 +1227,8 @@ class Orchestrator:
                 return cached
 
         async def _fetch_chunk(cr):
-            adapter = self._adapter_by_name(cr.adapter_name)
-            ref = StoredChunkRef(
-                adapter_name=cr.adapter_name, location=cr.location,
-            )
-            wire_str = await asyncio.wait_for(
-                adapter.read_chunk(ref), timeout=self._adapter_timeout
-            )
-            encoded = self._decode_wire(cr.adapter_name, wire_str)
+            wire_str, adapter_name = await self._read_chunk_following_moves(manifest, block.block_index, cr)
+            encoded = self._decode_wire(adapter_name, wire_str)
             return Chunk.decode(encoded)
 
         if len(block.chunks) == 1:
@@ -1373,6 +1398,33 @@ class Orchestrator:
             hashlib.sha256(data).hexdigest(), manifest.plaintext_hash
         ):
             raise ValueError(f"{manifest.path}: plaintext hash mismatch")
+
+    async def _read_chunk_following_moves(
+        self, manifest: Manifest, block_index: int, cr: ChunkRecord,
+    ) -> tuple[str, str]:
+        """Read a chunk; if that fails because reseal moved it meanwhile, read it where it is now.
+
+        The manifest a reader holds can be a moment older than the index: reseal writes the new
+        chunk, switches the index, then deletes the old one, so the old location can vanish under
+        a read that started earlier. Returns (wire string, adapter name it was read from).
+        """
+        adapter = self._adapter_by_name(cr.adapter_name)
+        try:
+            wire = await asyncio.wait_for(
+                adapter.read_chunk(StoredChunkRef(adapter_name=cr.adapter_name, location=cr.location)),
+                timeout=self._adapter_timeout,
+            )
+            return wire, cr.adapter_name
+        except Exception:
+            now = self._index.get_chunk_location(manifest.manifest_id, block_index, cr.chunk_index)
+            if now is None or now == (cr.adapter_name, cr.location):
+                raise
+        adapter = self._adapter_by_name(now[0])
+        wire = await asyncio.wait_for(
+            adapter.read_chunk(StoredChunkRef(adapter_name=now[0], location=now[1])),
+            timeout=self._adapter_timeout,
+        )
+        return wire, now[0]
 
     def _pick_adapter(self) -> Adapter:
         """Round-robin across all adapters."""

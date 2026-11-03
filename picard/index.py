@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import atexit
 import json
+import time
 import os
 import sqlite3
 import tempfile
@@ -77,6 +78,18 @@ CREATE TABLE IF NOT EXISTS chunks (
         REFERENCES blocks(manifest_id, block_index)
 );
 
+-- Chunks that no manifest references any more but that are still on a backend. A delete
+-- first removes the manifests and records the orphans here in ONE transaction, then deletes
+-- them from the backends and clears each row. Doing it in that order is what makes a delete
+-- safe against a concurrent cp/rollback (which cannot reference a chunk whose source is gone),
+-- and a backend that is down just leaves rows behind for the next attempt.
+CREATE TABLE IF NOT EXISTS pending_deletes (
+    adapter_name TEXT NOT NULL,
+    location     TEXT NOT NULL,
+    queued_at    TEXT NOT NULL,
+    PRIMARY KEY (adapter_name, location)
+);
+
 -- The salt (and a check value) of the store's master key. The salt must outlive the
 -- process: sub-keys are derived from it, so a new random salt per run made every
 -- sealed chunk unreadable in the next one.
@@ -131,39 +144,25 @@ class Index:
         self._flush_lock = threading.Lock()  # keeps snapshots written in order
         self._file_key = None
         self._flushes_on_key = 0
+        self._lock_path = None
 
         if str(db_path) == ":memory:" or passphrase is None:
-            self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
+            # other processes may write the same file: wait for them instead of failing at 5 s
+            self._conn = sqlite3.connect(self._db_path, check_same_thread=False, timeout=30)
         else:
             p = Path(db_path)
-            if p.exists() and p.stat().st_size > 0:
-                raw = p.read_bytes()
-                if raw[: len(_PCIX_MAGIC_V2)] == _PCIX_MAGIC_V2:
-                    from picard.crypto import FileKey, KeyMemo, decrypt
-                    blob = raw[len(_PCIX_MAGIC_V2) :]
-                    memo = KeyMemo()
-                    sql_bytes = decrypt(blob, passphrase, block_index=0, memo=memo)
-                    # keep the key we just derived: writing back needs no second Argon2id run
-                    salt = blob[2:18]
-                    self._file_key = FileKey(salt=salt, cipher=memo.cipher_for(passphrase, salt))
-                    self._conn = sqlite3.connect(":memory:", check_same_thread=False)
-                    self._conn.executescript(sql_bytes.decode("utf-8"))
-                    self._encrypted = True
-                elif raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
-                    from picard.crypto import decrypt
-                    sql_bytes = decrypt(raw[len(_PCIX_MAGIC) :], passphrase)
-                    self._conn = sqlite3.connect(":memory:", check_same_thread=False)
-                    self._conn.executescript(sql_bytes.decode("utf-8"))
-                    self._encrypted = True
-                else:
-                    self._conn = sqlite3.connect(":memory:", check_same_thread=False)
-                    file_conn = sqlite3.connect(str(db_path))
-                    file_conn.backup(self._conn)
-                    file_conn.close()
-                    self._encrypted = True
-            else:
-                self._conn = sqlite3.connect(":memory:", check_same_thread=False)
-                self._encrypted = True
+            # An encrypted index is a private in-memory copy written back whole: a second
+            # process would silently overwrite this one's changes. Refuse instead.
+            from picard import filelock
+            filelock.acquire(p)
+            self._lock_path = p
+            try:
+                self._open_encrypted(p, passphrase)
+            except BaseException:
+                # a wrong passphrase must not leave the file locked for the life of the process
+                filelock.release(p)
+                self._lock_path = None
+                raise
 
         self._conn.row_factory = sqlite3.Row
         if self._db_path != ":memory:":
@@ -193,6 +192,47 @@ class Index:
 
     # --- write -------------------------------------------------------------
 
+    def _open_encrypted(self, p: Path, passphrase: str) -> None:
+        """Load the encrypted index file into memory (or start an empty one)."""
+        if p.exists() and p.stat().st_size > 0:
+            raw = p.read_bytes()
+            if raw[: len(_PCIX_MAGIC_V2)] == _PCIX_MAGIC_V2:
+                from picard.crypto import FileKey, KeyMemo, decrypt
+                blob = raw[len(_PCIX_MAGIC_V2) :]
+                memo = KeyMemo()
+                sql_bytes = decrypt(blob, passphrase, block_index=0, memo=memo)
+                # keep the key we just derived: writing back needs no second Argon2id run
+                salt = blob[2:18]
+                self._file_key = FileKey(salt=salt, cipher=memo.cipher_for(passphrase, salt))
+                self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+                self._conn.executescript(sql_bytes.decode("utf-8"))
+                self._encrypted = True
+            elif raw[: len(_PCIX_MAGIC)] == _PCIX_MAGIC:
+                from picard.crypto import decrypt
+                sql_bytes = decrypt(raw[len(_PCIX_MAGIC) :], passphrase)
+                self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+                self._conn.executescript(sql_bytes.decode("utf-8"))
+                self._encrypted = True
+            else:
+                self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+                file_conn = sqlite3.connect(str(p))
+                file_conn.backup(self._conn)
+                file_conn.close()
+                self._encrypted = True
+        else:
+            self._conn = sqlite3.connect(":memory:", check_same_thread=False)
+            self._encrypted = True
+
+    def _begin_immediate(self) -> None:
+        """Take SQLite's write lock now.
+
+        Python only opens a transaction at the first INSERT/UPDATE/DELETE, so a SELECT that
+        decides what to write (the next version number, whether a chunk is still referenced)
+        would run outside it and another process could change the answer in between.
+        """
+        if not self._conn.in_transaction:
+            self._conn.execute("BEGIN IMMEDIATE")
+
     def _autoflush(self) -> None:
         """Persist an encrypted index after a change (no-op otherwise)."""
         if self._encrypted and self._db_path != ":memory:":
@@ -201,14 +241,66 @@ class Index:
             except sqlite3.ProgrammingError:
                 pass  # connection already closed
 
-    def save_manifest(self, m: Manifest) -> None:
-        """Insert or replace a full manifest (with blocks and chunks)."""
+    def save_manifest(self, m: Manifest, *, assign_version: bool = False) -> None:
+        """Insert or replace a full manifest (with blocks and chunks).
+
+        With *assign_version* the manifest gets the next free version of its path, decided inside
+        the same transaction as the insert (m.version is updated). Reading the next version
+        beforehand and saving later let two writers pick the same one.
+        """
         with self._write_lock, self._conn:
-            self._save_manifest_raw(m)
+            self._save_manifest_raw(m, assign_version=assign_version)
         self._autoflush()
 
-    def _save_manifest_raw(self, m: Manifest) -> None:
+    def save_derived_manifest(self, source_manifest_id: str, new: Manifest, *, assign_version: bool = True) -> None:
+        """Save *new*, a copy that shares chunks with an existing manifest.
+
+        The source is checked again inside the transaction: if a concurrent delete removed it (and
+        queued its chunks for deletion) between the caller reading it and now, this raises
+        LookupError instead of creating a manifest that points at chunks about to disappear.
+        """
+        with self._write_lock, self._conn:
+            self._begin_immediate()
+            row = self._conn.execute(
+                "SELECT 1 FROM manifests WHERE manifest_id=?", (source_manifest_id,)
+            ).fetchone()
+            if row is None:
+                raise LookupError(f"source manifest {source_manifest_id} no longer exists")
+            self._save_manifest_raw(new, assign_version=assign_version)
+        self._autoflush()
+
+    def move_path(self, src: str, dst: str, dst_parent: str) -> int:
+        """Move every version of *src* to *dst*, numbered after dst's newest, atomically.
+
+        Returns how many versions moved. Done in one transaction so a crash cannot leave the
+        history split between two paths.
+        """
+        with self._write_lock, self._conn:
+            self._begin_immediate()
+            rows = self._conn.execute(
+                "SELECT manifest_id, version FROM manifests WHERE path=? ORDER BY version", (src,)
+            ).fetchall()
+            if not rows:
+                raise LookupError(f"no manifest for path: {src}")
+            base = self._conn.execute(
+                "SELECT COALESCE(MAX(version), 0) AS v FROM manifests WHERE path=?", (dst,)
+            ).fetchone()["v"]
+            for r in rows:
+                self._conn.execute(
+                    "UPDATE manifests SET path=?, parent_path=?, version=? WHERE manifest_id=?",
+                    (dst, dst_parent, base + r["version"], r["manifest_id"]),
+                )
+        self._autoflush()
+        return len(rows)
+
+    def _save_manifest_raw(self, m: Manifest, *, assign_version: bool = False) -> None:
         """Execute save_manifest SQL without transaction wrapper."""
+        if assign_version:
+            self._begin_immediate()
+            row = self._conn.execute(
+                "SELECT COALESCE(MAX(version), 0) AS v FROM manifests WHERE path=?", (m.path,)
+            ).fetchone()
+            m.version = row["v"] + 1
         self._conn.execute(
             "INSERT OR REPLACE INTO manifests "
             "(manifest_id, path, original_size, block_size, total_blocks, "
@@ -264,6 +356,11 @@ class Index:
                 self._conn.executemany(
                     "INSERT OR REPLACE INTO chunks VALUES (?,?,?,?,?,?,?,?)",
                     chunk_rows,
+                )
+                # a location that was queued for deletion and is referenced again must not be deleted
+                self._conn.executemany(
+                    "DELETE FROM pending_deletes WHERE adapter_name=? AND location=?",
+                    [(r[3], r[4]) for r in chunk_rows],
                 )
 
     def update_chunk_status(
@@ -593,6 +690,105 @@ class Index:
         self._autoflush()
         return self.get_master_key_record()
 
+    def remove_manifests(self, manifest_ids) -> list[tuple[str, str]]:
+        """Delete manifests and queue the chunks nothing else uses; returns those orphans.
+
+        One transaction: the rows go, the chunks that no remaining manifest references are
+        decided and recorded in pending_deletes, and only then does anyone touch a backend. A
+        concurrent cp cannot slip in a reference to those chunks, because it needs a source
+        manifest that no longer exists (see save_derived_manifest).
+        """
+        ids = list(dict.fromkeys(manifest_ids))
+        if not ids:
+            return []
+        orphans: list[tuple[str, str]] = []
+        with self._write_lock, self._conn:
+            self._begin_immediate()
+            candidates: set[tuple[str, str]] = set()
+            for i in range(0, len(ids), 400):
+                batch = ids[i:i + 400]
+                marks = ",".join("?" * len(batch))
+                for r in self._conn.execute(
+                    f"SELECT DISTINCT adapter_name, location FROM chunks WHERE manifest_id IN ({marks})", batch,
+                ):
+                    candidates.add((r["adapter_name"], r["location"]))
+                self._conn.execute(f"DELETE FROM chunks WHERE manifest_id IN ({marks})", batch)
+                self._conn.execute(f"DELETE FROM blocks WHERE manifest_id IN ({marks})", batch)
+                self._conn.execute(f"DELETE FROM manifests WHERE manifest_id IN ({marks})", batch)
+            wanted = list(candidates)
+            still_used: set[tuple[str, str]] = set()
+            for i in range(0, len(wanted), 300):
+                batch = wanted[i:i + 300]
+                pairs = ",".join(["(?,?)"] * len(batch))
+                params = [v for pair in batch for v in pair]
+                for r in self._conn.execute(
+                    f"SELECT DISTINCT adapter_name, location FROM chunks WHERE (adapter_name, location) IN ({pairs})", params,
+                ):
+                    still_used.add((r["adapter_name"], r["location"]))
+            orphans = [c for c in wanted if c not in still_used]
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            self._conn.executemany(
+                "INSERT OR IGNORE INTO pending_deletes (adapter_name, location, queued_at) VALUES (?,?,?)",
+                [(a, loc, now) for a, loc in orphans],
+            )
+        self._autoflush()
+        return orphans
+
+    def pending_deletes(self) -> list[tuple[str, str]]:
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT adapter_name, location FROM pending_deletes ORDER BY queued_at, adapter_name, location"
+            ).fetchall()
+        return [(r["adapter_name"], r["location"]) for r in rows]
+
+    def pending_delete_count(self) -> int:
+        with self._write_lock:
+            return self._conn.execute("SELECT COUNT(*) AS n FROM pending_deletes").fetchone()["n"]
+
+    def queue_deletes(self, items) -> None:
+        """Record chunks that must be removed from a backend (used for strays found by recovery)."""
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        with self._write_lock, self._conn:
+            self._conn.executemany(
+                "INSERT OR IGNORE INTO pending_deletes (adapter_name, location, queued_at) VALUES (?,?,?)",
+                [(a, loc, now) for a, loc in items],
+            )
+        self._autoflush()
+
+    def claim_pending(self, adapter_name: str, location: str) -> bool:
+        """True if the chunk may be deleted from its backend now.
+
+        False (and the queue entry is dropped) if some manifest references it again, which can
+        happen when an adapter hands back the same location for identical content.
+        """
+        with self._write_lock, self._conn:
+            self._begin_immediate()
+            used = self._conn.execute(
+                "SELECT 1 FROM chunks WHERE adapter_name=? AND location=? LIMIT 1", (adapter_name, location),
+            ).fetchone()
+            if used is not None:
+                self._conn.execute(
+                    "DELETE FROM pending_deletes WHERE adapter_name=? AND location=?", (adapter_name, location),
+                )
+                return False
+        return True
+
+    def finish_pending(self, adapter_name: str, location: str) -> None:
+        with self._write_lock, self._conn:
+            self._conn.execute(
+                "DELETE FROM pending_deletes WHERE adapter_name=? AND location=?", (adapter_name, location),
+            )
+        self._autoflush()
+
+    def get_chunk_location(self, manifest_id: str, block_index: int, chunk_index: int) -> tuple[str, str] | None:
+        """Where the index says a chunk lives now (it moves when reseal rewrites it)."""
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT adapter_name, location FROM chunks WHERE manifest_id=? AND block_index=? AND chunk_index=?",
+                (manifest_id, block_index, chunk_index),
+            ).fetchone()
+        return (row["adapter_name"], row["location"]) if row else None
+
     def get_key_versions(self) -> dict[str, int]:
         with self._write_lock:
             rows = self._conn.execute(
@@ -867,3 +1063,7 @@ class Index:
                 self._write_encrypted()
         finally:
             self._conn.close()
+            if self._lock_path is not None:
+                from picard import filelock
+                filelock.release(self._lock_path)
+                self._lock_path = None

@@ -7,6 +7,7 @@ sharing its connection for transactional atomicity.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 import uuid
@@ -31,6 +32,7 @@ class JournalEntry:
     state: JournalState
     created_at: str
     metadata: dict
+    owner_pid: int | None = None
 
 
 _JOURNAL_SCHEMA = """\
@@ -41,7 +43,9 @@ CREATE TABLE IF NOT EXISTS journal_entries (
     manifest_id TEXT,
     state       TEXT NOT NULL DEFAULT 'pending',
     created_at  TEXT NOT NULL,
-    metadata    TEXT NOT NULL DEFAULT '{}'
+    metadata    TEXT NOT NULL DEFAULT '{}',
+    owner_pid   INTEGER,
+    updated_at  TEXT
 );
 
 -- Every chunk a put has written, recorded as it lands. The manifest is only
@@ -56,6 +60,10 @@ CREATE TABLE IF NOT EXISTS journal_chunks (
 """
 
 
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
 class Journal:
     """WAL backed by a SQLite table."""
 
@@ -66,22 +74,29 @@ class Journal:
         self._conn.row_factory = sqlite3.Row
         self._lock = write_lock or threading.Lock()
         self._conn.executescript(_JOURNAL_SCHEMA)
+        for column in ("owner_pid INTEGER", "updated_at TEXT"):  # journals made before these existed
+            try:
+                self._conn.execute(f"ALTER TABLE journal_entries ADD COLUMN {column}")
+            except sqlite3.OperationalError:
+                pass
 
     def begin(self, operation: str, path: str, manifest_id: str) -> str:
         jid = uuid.uuid4().hex
         now = datetime.now(timezone.utc).isoformat()
         with self._lock, self._conn:
             self._conn.execute(
-                "INSERT INTO journal_entries VALUES (?,?,?,?,?,?,?)",
-                (jid, operation, path, manifest_id, JournalState.PENDING.value, now, "{}"),
+                "INSERT INTO journal_entries "
+                "(journal_id, operation, path, manifest_id, state, created_at, metadata, owner_pid, updated_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (jid, operation, path, manifest_id, JournalState.PENDING.value, now, "{}", os.getpid(), now),
             )
         return jid
 
     def mark_in_progress(self, journal_id: str, metadata: dict | None = None) -> None:
         with self._lock, self._conn:
             self._conn.execute(
-                "UPDATE journal_entries SET state=?, metadata=? WHERE journal_id=?",
-                (JournalState.IN_PROGRESS.value, json.dumps(metadata or {}), journal_id),
+                "UPDATE journal_entries SET state=?, metadata=?, updated_at=? WHERE journal_id=?",
+                (JournalState.IN_PROGRESS.value, json.dumps(metadata or {}), _now(), journal_id),
             )
 
     def update_metadata(self, journal_id: str, metadata: dict) -> None:
@@ -97,6 +112,9 @@ class Journal:
             self._conn.execute(
                 "INSERT OR IGNORE INTO journal_chunks VALUES (?,?,?)",
                 (journal_id, adapter_name, location),
+            )
+            self._conn.execute(
+                "UPDATE journal_entries SET updated_at=? WHERE journal_id=?", (_now(), journal_id),
             )
 
     def get_chunks(self, journal_id: str) -> list[tuple[str, str]]:
@@ -160,6 +178,7 @@ class Journal:
                 state=JournalState(r["state"]),
                 created_at=r["created_at"],
                 metadata=json.loads(r["metadata"]),
+                owner_pid=r["owner_pid"],
             )
             for r in rows
         ]

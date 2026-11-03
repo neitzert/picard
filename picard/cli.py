@@ -187,6 +187,16 @@ def _make_orchestrator(
     )
 
 
+def _warn_pending(orch) -> None:
+    """Say so when a backend left deleted chunks behind (they are queued, not lost)."""
+    pending = orch.pending_deletes()
+    if pending:
+        err_console.print(
+            f"[yellow]warning:[/yellow] {pending} chunk(s) could not be deleted from their backend yet "
+            f"and are queued; `picard recover` retries them."
+        )
+
+
 def _spinner(description: str):
     return Progress(
         SpinnerColumn(),
@@ -338,6 +348,7 @@ def rm(
             kept = (mode or orch.rm_mode) == "tombstone"
             suffix = " (history kept, `picard undelete` restores it)" if kept else ""
             typer.echo(f"removed {virtual_path}{suffix}")
+            _warn_pending(orch)
         else:
             typer.echo(f"not found: {virtual_path}", err=True)
             raise typer.Exit(1)
@@ -391,6 +402,7 @@ def purge_cmd(
             typer.echo(f"nothing to purge at {virtual_path}", err=True)
             raise typer.Exit(1)
         typer.echo(f"purged {virtual_path}")
+        _warn_pending(orch)
 
 
 @app.command()
@@ -1114,14 +1126,23 @@ def log(
 
 @app.command(name="recover")
 def recover_cmd(
+    force: bool = typer.Option(
+        False, "--force",
+        help="Also clean operations whose owning process still exists (only if you know it is stuck).",
+    ),
     store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
     db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
 ) -> None:
-    """Recover from crashed operations using the journal."""
+    """Clean up after interrupted writes and retry chunk deletions that failed.
+
+    Safe to run while other writes are in progress: operations that are still running are skipped.
+    """
     with _handle_errors():
         orch = _make_orchestrator(store_dir, db_path)
-        result = asyncio.run(orch.recover())
+        result = asyncio.run(orch.recover(force=force))
         typer.echo(f"Recovered {result['recovered']} incomplete operations")
+        if result.get("skipped_in_flight"):
+            typer.echo(f"Skipped {result['skipped_in_flight']} still running (use --force to override)")
         typer.echo(f"Cleaned {result['cleaned_chunks']} orphan chunks")
         if result.get("failed_chunks"):
             typer.echo(
@@ -1186,11 +1207,15 @@ def keyring_status(
     typer.echo(f"store:      {db_path}")
     typer.echo(f"keyring:    {'available' if keyring_available() else 'not available'}")
     typer.echo(f"passphrase: {src or 'none found (the CLI will prompt)'}")
-    index = Index(db_path) if Path(db_path).exists() else None
-    if index is not None:
-        sealed = index.get_master_key_record() is not None
-        index.close()
-        typer.echo(f"sealed:     {'yes, the passphrase is required by every entry point' if sealed else 'no'}")
+    if Path(db_path).exists():
+        try:
+            index = Index(db_path, passphrase=os.environ.get("PICARD_INDEX_PASSPHRASE") or None)
+        except Exception as exc:  # an encrypted index without its passphrase, or one open elsewhere
+            typer.echo(f"sealed:     unknown ({exc.__class__.__name__}: {exc})")
+        else:
+            sealed = index.get_master_key_record() is not None
+            index.close()
+            typer.echo(f"sealed:     {'yes, the passphrase is required by every entry point' if sealed else 'no'}")
 
 
 @app.command(name="rotate-key")

@@ -634,8 +634,10 @@ async def fs_rm(path: str, mode: str | None = None):
     except OSError as e:
         raise HTTPException(409, str(e))
     effective = mode or _orch.rm_mode
+    pending = _orch.pending_deletes()
     return {"deleted": result, "path": path,
-            "mode": effective if isinstance(effective, str) else None}
+            "mode": effective if isinstance(effective, str) else None,
+            "pending_deletes": pending if isinstance(pending, int) else 0}
 
 
 @app.get("/api/fs/deleted")
@@ -673,7 +675,8 @@ async def fs_purge(path: str):
         raise HTTPException(409, str(e))
     if not result:
         raise HTTPException(404, f"nothing to purge at {path}")
-    return {"purged": True, "path": path}
+    pending = _orch.pending_deletes()
+    return {"purged": True, "path": path, "pending_deletes": pending if isinstance(pending, int) else 0}
 
 
 @app.post("/api/fs/write")

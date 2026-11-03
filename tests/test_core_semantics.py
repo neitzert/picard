@@ -163,17 +163,28 @@ class TestRm:
         orch, _, _ = make()
         assert await orch.rm("/nope") is False
 
-    async def test_rm_failure_retains_manifest(self):
+    async def test_rm_with_a_backend_that_refuses_succeeds_and_queues_the_chunks(self):
+        """The file is gone as soon as rm returns; undeletable chunks wait in a queue.
+
+        Deleting the manifests first (in one transaction that also decides which chunks are
+        orphaned) is what makes rm safe next to a concurrent cp; the price is that a backend
+        outage no longer blocks the delete, it defers the cleanup.
+        """
         orch, _, ad = make()
         await orch.put("/s", b"data", PP)
+        held = len(ad.store)
 
         async def boom(ref):
             raise RuntimeError("backend down")
 
         ad.delete_chunk = boom
-        with pytest.raises(OSError):
-            await orch.rm("/s")
-        assert await orch.ls() == ["/s"]
+        assert await orch.rm("/s") is True
+        assert await orch.ls() == []
+        assert orch.pending_deletes() == held and len(ad.store) == held
+        del ad.delete_chunk  # the backend is back
+        result = await orch.recover()
+        assert result["cleaned_chunks"] == held and result["failed_chunks"] == 0
+        assert orch.pending_deletes() == 0 and ad.store == {}
 
 
 @pytest.mark.asyncio
