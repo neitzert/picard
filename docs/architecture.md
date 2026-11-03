@@ -125,7 +125,11 @@ that used to read-then-write are now single transactions that take SQLite's writ
   to remove. Before, a copy racing a delete left an unreadable file every time. A backend that refuses a delete no
   longer blocks the delete or loses track of the chunk: it stays queued and `picard recover` retries it. `du` reports
   the queue and `rm`/`purge` warn about it.
-- **`mv`** moves every version in one transaction, so a crash cannot split the history between two paths.
+- **`mv`** moves every version in one transaction, so a crash cannot split the history between two paths. A
+  directory moves with everything below it, deleted files included (they stay restorable at the new path), also when
+  the directory exists only because files live under it. The rules follow `rename(2)`: not into itself, not onto a file
+  or a non-empty directory, a file cannot replace a directory; anything else at the destination is replaced and keeps
+  its history.
 - **`reseal`** writes the new chunk, switches the index, then deletes the old chunk. A reader that loaded its manifest
   just before the switch re-asks the index for the chunk's new location when its read fails. A chunk deleted by someone
   else mid-scan is counted as vanished, not as a failure.

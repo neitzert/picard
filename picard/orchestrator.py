@@ -888,17 +888,42 @@ class Orchestrator:
         return True
 
     async def mv(self, src_path: str, dst_path: str) -> bool:
-        """Rename a virtual file path, moving its whole version history.
+        """Rename a path, moving its whole version history.
 
-        An existing *dst_path* is replaced: the moved versions are numbered
-        after dst's current latest, so they win over what was there.
+        A directory moves with everything below it, in one transaction (a directory that exists
+        only because files live under it counts). The rules follow rename(2): a directory cannot
+        move into itself, onto a file, or onto a directory that has contents; a file cannot
+        replace a directory. Anything else at *dst_path* is replaced: the moved versions are
+        numbered after what was there, so they win, and the old ones stay in the history.
         """
-        if src_path == dst_path:
+        src = src_path.rstrip("/") or "/"
+        dst = dst_path.rstrip("/") or "/"
+        if src == dst:
             return True
-        if self._index.get_manifest_by_path(src_path) is None:
+        if src == "/":
+            raise OSError("cannot move the root directory")
+        manifest = self._index.get_manifest_by_path(src)
+        implicit_dir = manifest is None and self._index.has_descendants(src)
+        if manifest is None and not implicit_dir:
             raise FileNotFoundError(f"no manifest for path: {src_path}")
+        is_dir = implicit_dir or manifest.file_type == "directory"
+
+        if is_dir and dst.startswith(src + "/"):
+            raise OSError(f"cannot move a directory into itself: {src_path} -> {dst_path}")
+        target = self._index.get_manifest_by_path(dst)
+        if is_dir:
+            if target is not None and target.file_type != "directory":
+                raise NotADirectoryError(f"not a directory: {dst_path}")
+            if self._index.list_children(dst):
+                raise OSError(f"directory not empty: {dst_path}")
+        elif target is not None and target.file_type == "directory":
+            raise IsADirectoryError(f"is a directory: {dst_path}")
+
         try:
-            self._index.move_path(src_path, dst_path, self._parent_of(dst_path))
+            if is_dir:
+                self._index.move_tree(src, dst)
+            else:
+                self._index.move_path(src, dst, self._parent_of(dst))
         except LookupError:
             raise FileNotFoundError(f"no manifest for path: {src_path}") from None
         return True
