@@ -96,6 +96,7 @@ def import_master_key(
 class KeyRing:
     def __init__(self, master: MasterKey) -> None:
         self._master = master
+        # kept so callers (bundle export) can reuse the exact master the store was sealed with
         self._cache: dict[tuple[str, int], SubKey] = {}
         self.versions: dict[str, int] = {}
 
@@ -104,6 +105,10 @@ class KeyRing:
         if cache_key not in self._cache:
             self._cache[cache_key] = derive_sub_key(self._master, adapter_name, version)
         return self._cache[cache_key]
+
+    @property
+    def master(self) -> MasterKey:
+        return self._master
 
     def current_version(self, adapter_name: str) -> int:
         return self.versions.get(adapter_name, 1)
@@ -117,3 +122,38 @@ class KeyRing:
         new_version = current + 1
         self.versions[adapter_name] = new_version
         return self.get_sub_key(adapter_name, new_version)
+
+
+def _key_check(master: MasterKey) -> bytes:
+    return hmac.new(master.key, b"picard-master-key-check-v1", hashlib.sha256).digest()
+
+
+def open_key_ring(
+    index,
+    passphrase: str | None = None,
+    keyfile: Path | None = None,
+) -> KeyRing:
+    """The store's KeyRing, with a master key that is the same in every process.
+
+    A master key made from a passphrase needs a salt, and load_master_key picks a random one
+    when none is given, so each run used to get a different key and could not read what an
+    earlier run had sealed. The salt is kept in the index: the first call stores it, later
+    calls reuse it. A check value stored with it turns a wrong passphrase or key file into a
+    clear error here instead of an InvalidTag deep inside a read.
+    """
+    record = index.get_master_key_record()
+    master = load_master_key(
+        passphrase=passphrase, keyfile=keyfile, salt=record[0] if record else None,
+    )
+    if record is None:
+        index.init_master_key_record(master.salt, master.source, _key_check(master))
+        return KeyRing(master)
+    salt, source, check = record
+    if source != master.source:
+        raise ValueError(
+            f"this store's chunks were sealed with a {source}; "
+            f"give a {source} (not a {master.source})"
+        )
+    if not hmac.compare_digest(check, _key_check(master)):
+        raise ValueError(f"wrong {source} for this store")
+    return KeyRing(master)

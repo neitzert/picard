@@ -143,9 +143,20 @@ v2: [2 1B][key_version 2B][tag 8B][nonce 12B][ciphertext+tag]   later versions (
 
 The current version of each adapter is stored in the index (table `key_versions`), so it survives
 restarts and is picked up by other running processes at the start of their next write. Rotation does
-not re-encrypt existing chunks: data sealed under an old key stays protected by that key until it
-is rewritten. It limits how much data any one sub-key ever protects, and it is how you stop using a
-sub-key you no longer trust for new data.
+not re-encrypt existing chunks by itself. `picard reseal` (or `Orchestrator.reseal`) does that: for each
+chunk sealed under an older key it writes the re-sealed chunk first, switches the index to it in one
+transaction (every manifest sharing the chunk moves together) and only then deletes the old chunk, so a
+crash at any point leaves either the old chunk in use or an unreferenced new one that `recover` removes.
+The data blocks are not touched. Without a reseal, data sealed under an old key stays protected by that
+key until it is rewritten.
+
+**The master key is the same in every process.** A passphrase needs a salt, and `load_master_key`
+generates a random one when none is given; each run then used to derive a different key and could not read
+what an earlier run had sealed. The salt is now stored in the index (table `master_key`, with a keyed check
+value) the first time a store is used and reused afterwards. A wrong passphrase or key file, or a key file
+where a passphrase was used, is reported as such instead of surfacing as an authentication error mid-read.
+The salt is not secret; losing it (the index) loses the ability to open sealed chunks, as it already
+loses the file names.
 
 ## PCHK Wire Format
 

@@ -77,6 +77,16 @@ CREATE TABLE IF NOT EXISTS chunks (
         REFERENCES blocks(manifest_id, block_index)
 );
 
+-- The salt (and a check value) of the store's master key. The salt must outlive the
+-- process: sub-keys are derived from it, so a new random salt per run made every
+-- sealed chunk unreadable in the next one.
+CREATE TABLE IF NOT EXISTS master_key (
+    id     INTEGER PRIMARY KEY CHECK (id = 1),
+    salt   BLOB NOT NULL,
+    source TEXT NOT NULL,
+    check_value BLOB NOT NULL
+);
+
 -- Current sealing key version per adapter (see keys.KeyRing.rotate).
 CREATE TABLE IF NOT EXISTS key_versions (
     adapter_name TEXT PRIMARY KEY,
@@ -522,6 +532,28 @@ class Index:
             ).fetchone()
         return {"versions": row["versions"], "chunk_count": row["chunks"], "bytes": row["bytes"]}
 
+    def list_chunk_refs(
+        self, adapter_name: str | None = None, path: str | None = None,
+    ) -> list[tuple[str, str]]:
+        """Distinct (adapter_name, location) of stored chunks, optionally for one
+        adapter and/or one path (every version of it)."""
+        sql = "SELECT DISTINCT c.adapter_name, c.location FROM chunks c"
+        where: list[str] = []
+        params: list[str] = []
+        if path is not None:
+            sql += " JOIN manifests m ON m.manifest_id = c.manifest_id"
+            where.append("m.path = ?")
+            params.append(path)
+        if adapter_name is not None:
+            where.append("c.adapter_name = ?")
+            params.append(adapter_name)
+        if where:
+            sql += " WHERE " + " AND ".join(where)
+        sql += " ORDER BY c.adapter_name, c.location"
+        with self._write_lock:
+            rows = self._conn.execute(sql, params).fetchall()
+        return [(r["adapter_name"], r["location"]) for r in rows]
+
     def replace_chunk_location(
         self, adapter_name: str, old_location: str, new_location: str,
         size_bytes: int, digest: str,
@@ -537,6 +569,29 @@ class Index:
             (new_location, size_bytes, digest, adapter_name, old_location),
         )
         return cur.rowcount
+
+    def get_master_key_record(self) -> tuple[bytes, str, bytes] | None:
+        """(salt, source, check_value) of the store's master key, or None if not set up yet."""
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT salt, source, check_value FROM master_key WHERE id = 1"
+            ).fetchone()
+        return (bytes(row["salt"]), row["source"], bytes(row["check_value"])) if row else None
+
+    def init_master_key_record(
+        self, salt: bytes, source: str, check_value: bytes,
+    ) -> tuple[bytes, str, bytes]:
+        """Store the master-key record unless one exists; returns what is stored.
+
+        Never overwrites: replacing the salt would orphan everything sealed under it.
+        """
+        with self._write_lock, self._conn:
+            self._conn.execute(
+                "INSERT OR IGNORE INTO master_key (id, salt, source, check_value) VALUES (1,?,?,?)",
+                (salt, source, check_value),
+            )
+        self._autoflush()
+        return self.get_master_key_record()
 
     def get_key_versions(self) -> dict[str, int]:
         with self._write_lock:

@@ -23,7 +23,7 @@ from rich import box
 from picard.adapters.filesystem import FilesystemAdapter
 from picard.config import load_config, resolve_params, DEFAULT_CONFIG_PATH
 from picard.index import Index
-from picard.keys import KeyRing, load_master_key
+from picard.keys import KeyRing, load_master_key, open_key_ring
 from picard.orchestrator import Orchestrator
 from picard.raid import RaidLevel, RaidPool
 from picard.registry import get_adapter_class, instantiate, list_adapter_types
@@ -209,8 +209,7 @@ def _make_orchestrator(
 
     key_ring = None
     if keyfile or passphrase:
-        mk = load_master_key(passphrase=passphrase, keyfile=keyfile)
-        key_ring = KeyRing(mk)
+        key_ring = open_key_ring(index, passphrase=passphrase, keyfile=keyfile)
 
     from picard.config import orchestrator_options
     return Orchestrator(
@@ -522,8 +521,8 @@ def export_cmd(
         from picard.bundle import export_bundle
 
         pp = _get_passphrase()
-        mk = load_master_key(passphrase=pp, keyfile=keyfile)
         orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
+        mk = orch._key_ring.master  # the master the store was sealed with, so the bundle's salt is real
         manifest = orch._index.get_manifest_by_path(virtual_path)
         if manifest is None:
             typer.echo(f"not found: {virtual_path}", err=True)
@@ -1183,6 +1182,40 @@ def rotate_key_cmd(
         finally:
             index.close()
         typer.echo(f"{adapter}: new chunks will use key version {new}")
+
+
+@app.command(name="reseal")
+def reseal_cmd(
+    adapter: str = typer.Option(None, "--adapter", "-a", help="Only chunks stored on this adapter."),
+    path: str = typer.Option(None, "--path", help="Only this virtual path (all its versions)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Count what would be re-sealed."),
+    keyfile: Path = typer.Option(None, "--keyfile", "-k", help="Key file instead of a passphrase."),
+    store_dir: Path = typer.Option(_DEFAULT_STORE, "--store", envvar="PICARD_STORE"),
+    db_path: Path = typer.Option(_DEFAULT_DB, "--db", envvar="PICARD_DB"),
+) -> None:
+    """Re-seal stored chunks under the current key after `rotate-key`.
+
+    Needs the same passphrase or key file the data was stored with. Run it when
+    nothing else is writing.
+    """
+    with _handle_errors():
+        pp = None if keyfile else _get_passphrase()
+        orch = _make_orchestrator(store_dir, db_path, keyfile=keyfile, passphrase=pp)
+        report = asyncio.run(orch.reseal(adapter=adapter, path=path, dry_run=dry_run))
+        verb = "would re-seal" if dry_run else "re-sealed"
+        typer.echo(
+            f"scanned {report['scanned']} chunks: {verb} {report['resealed']}, "
+            f"already current {report['already_current']}, failed {report['failed']}"
+        )
+        if report["left_behind"]:
+            typer.echo(
+                f"{report['left_behind']} old chunks could not be deleted and are still stored "
+                f"under the old key", err=True,
+            )
+        for line in report["errors"]:
+            typer.echo(f"  error: {line}", err=True)
+        if report["failed"]:
+            raise typer.Exit(1)
 
 
 @app.command(name="mount")

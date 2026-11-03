@@ -28,8 +28,13 @@ PP = "pw"
 ENCODED = "PCHK:1:m1:0:0:1:dGVzdA=="
 
 
+# one master key for the whole module: a second KeyRing built from the same passphrase must
+# derive the same sub-keys, as it does in a new process now that the salt is stored
+MASTER = load_master_key(passphrase="master")
+
+
 def ring():
-    return KeyRing(load_master_key(passphrase="master"))
+    return KeyRing(MASTER)
 
 
 class MemAdapter(Adapter):

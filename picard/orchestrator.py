@@ -139,6 +139,108 @@ class Orchestrator:
         self._key_ring.versions[adapter_name] = new
         return new
 
+    async def reseal(
+        self, *, adapter: str | None = None, path: str | None = None,
+        dry_run: bool = False, concurrency: int = 8,
+    ) -> dict:
+        """Re-seal stored chunks under the current sub-key of their adapter.
+
+        rotate_key() only changes what NEW chunks use; this brings the old ones along, so a
+        sub-key you no longer trust protects nothing. For each chunk sealed under an older
+        key: the new chunk is written first, the index is switched to it in one transaction
+        (every manifest sharing the chunk moves together), and only then is the old chunk
+        deleted. The data blocks themselves are not touched, so nothing needs the passphrase
+        beyond the key ring. A crash leaves the old chunk in place; recover() removes a new
+        one that was never switched to. Run it when no other writes are in flight.
+
+        *adapter* and *path* narrow the scan; *dry_run* only counts.
+        Returns scanned / resealed / already_current / failed / left_behind (old chunks that
+        could not be deleted) and the first errors.
+        """
+        if self._key_ring is None:
+            raise ValueError("no key ring: chunks are not sealed")
+        if adapter is not None and adapter not in self._adapter_map:
+            raise LookupError(f"no adapter named {adapter!r}")
+        self._refresh_key_versions()
+        refs = self._index.list_chunk_refs(adapter_name=adapter, path=path)
+        report: dict = {
+            "scanned": len(refs), "resealed": 0, "already_current": 0,
+            "failed": 0, "left_behind": 0, "errors": [],
+        }
+        sem = asyncio.Semaphore(max(1, concurrency))
+
+        async def one(adapter_name: str, location: str) -> None:
+            async with sem:
+                try:
+                    outcome = await self._reseal_chunk(adapter_name, location, dry_run)
+                except Exception as exc:
+                    report["failed"] += 1
+                    if len(report["errors"]) < 20:
+                        report["errors"].append(f"{adapter_name} {location}: {exc}")
+                    return
+            if outcome == "current":
+                report["already_current"] += 1
+            else:
+                report["resealed"] += 1
+                if outcome == "resealed_leftover":
+                    report["left_behind"] += 1
+
+        await asyncio.gather(*(one(a, loc) for a, loc in refs))
+        return report
+
+    async def _reseal_chunk(self, adapter_name: str, location: str, dry_run: bool) -> str:
+        adapter = self._adapter_by_name(adapter_name)
+        old_ref = StoredChunkRef(adapter_name=adapter_name, location=location)
+        wire = await asyncio.wait_for(adapter.read_chunk(old_ref), timeout=self._adapter_timeout)
+        if envelope_key_version(bytes.fromhex(wire)) == self._key_ring.current_version(adapter_name):
+            return "current"
+        if dry_run:
+            return "resealed"
+
+        encoded = self._unseal_wire(adapter_name, wire)
+        original_manifest_id = Chunk.decode(encoded).manifest_id  # what the tag was derived from
+        new_wire = seal(
+            encoded, self._key_ring.current_sub_key(adapter_name), original_manifest_id,
+        ).hex()
+        digest = hashlib.sha256(new_wire.encode()).hexdigest()
+
+        jid = None
+        if self._journal is not None:
+            # A synthetic manifest id: recover() must never find a real manifest for this entry
+            jid = self._journal.begin("reseal", location, f"reseal-{uuid.uuid4().hex}")
+        new_ref = None
+        try:
+            new_ref = await asyncio.wait_for(
+                adapter.write_chunk(new_wire), timeout=self._adapter_timeout,
+            )
+            if jid:
+                self._journal.record_chunk(jid, new_ref.adapter_name, new_ref.location)
+            with self._index.write_lock, self._index.connection:
+                moved = self._index.replace_chunk_location(
+                    adapter_name, location, new_ref.location, len(new_wire), digest,
+                )
+                if jid:
+                    self._journal._commit_raw(jid)
+            self._index.flush()
+            if moved == 0:  # nothing references the old chunk any more (deleted meanwhile)
+                await adapter.delete_chunk(new_ref)
+                return "current"
+        except (Exception, asyncio.CancelledError):
+            # The index still points at the old chunk, which is untouched; drop the new one.
+            if new_ref is not None:
+                try:
+                    await adapter.delete_chunk(new_ref)
+                except Exception:
+                    pass
+            if jid and self._journal is not None:
+                self._journal.rollback(jid)
+            raise
+        try:
+            await asyncio.wait_for(adapter.delete_chunk(old_ref), timeout=self._adapter_timeout)
+        except Exception:
+            return "resealed_leftover"
+        return "resealed"
+
     def _unseal_wire(self, adapter_name: str, wire_str: str) -> str:
         envelope = bytes.fromhex(wire_str)
         sub_key = self._key_ring.get_sub_key(adapter_name, envelope_key_version(envelope))
