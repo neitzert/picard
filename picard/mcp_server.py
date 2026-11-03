@@ -362,6 +362,21 @@ TOOLS = [
         },
     ),
     Tool(
+        name="picard_gc",
+        description=(
+            'Find chunks on the backends that no file references (left by a hard kill, a lost journal) and delete them. '
+            'Reports only unless dry_run is false. Only touches chunks older than min_age seconds, so writes in flight are safe.'
+        ),
+        inputSchema={
+            "type": "object",
+            "properties": {
+                'dry_run': {'type': 'boolean', 'default': True, 'description': 'Report what would be deleted without deleting'},
+                'min_age': {'type': 'number', 'default': 3600, 'description': 'Ignore chunks written less than this many seconds ago'},
+                'adapter': {'type': 'string', 'description': 'Only this adapter'},
+            },
+        },
+    ),
+    Tool(
         name="picard_keyring_status",
         description=(
             "Where this server finds the store's passphrase (environment, system keyring or nowhere) and whether the store is sealed. Never returns the passphrase."
@@ -453,7 +468,7 @@ server = Server("picard-store")
 MUTATING_TOOLS = frozenset({
     "picard_put", "picard_rm", "picard_mkdir", "picard_cp", "picard_mv", "picard_rollback",
     "picard_undelete", "picard_purge", "picard_prune", "picard_rotate_key", "picard_reseal",
-    "picard_recover", "picard_wizard",
+    "picard_recover", "picard_gc", "picard_wizard",
 })
 
 
@@ -656,6 +671,14 @@ async def call_tool(name: str, arguments: dict):
         elif name == "picard_recover":
             result = await orch.recover(force=bool(arguments.get("force", False)))
             return [TextContent(type="text", text=json.dumps(result))]
+
+        elif name == "picard_gc":
+            report = await orch.gc(
+                dry_run=bool(arguments.get("dry_run", True)),
+                min_age=float(arguments.get("min_age", 3600)),
+                adapter=arguments.get("adapter") or None,
+            )
+            return [TextContent(type="text", text=json.dumps(report, indent=2))]
 
         elif name == "picard_keyring_status":
             from picard.passphrase import keyring_available, passphrase_source

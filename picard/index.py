@@ -269,6 +269,68 @@ class Index:
             self._save_manifest_raw(new, assign_version=assign_version)
         self._autoflush()
 
+    @staticmethod
+    def _like_prefix(path: str) -> str:
+        """LIKE pattern for everything strictly below *path*, with % _ and \\ taken literally."""
+        escaped = path.rstrip("/").replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        return escaped + "/%"
+
+    def has_any_manifest(self) -> bool:
+        """True if the index references at least one file version (live or deleted)."""
+        with self._write_lock:
+            return self._conn.execute("SELECT 1 FROM manifests LIMIT 1").fetchone() is not None
+
+    def has_descendants(self, path: str) -> bool:
+        """True if any live path lies below *path* (a directory that has no manifest of its own)."""
+        with self._write_lock:
+            row = self._conn.execute(
+                "SELECT 1 FROM manifests m WHERE m.path LIKE ? ESCAPE '\\' AND m.file_type != 'tombstone' "
+                "AND m.version = (SELECT MAX(m2.version) FROM manifests m2 WHERE m2.path = m.path) LIMIT 1",
+                (self._like_prefix(path),),
+            ).fetchone()
+        return row is not None
+
+    def move_tree(self, src: str, dst: str) -> int:
+        """Move *src* and everything below it to *dst*, atomically. Returns manifests moved.
+
+        Each path keeps its whole history, numbered after whatever already lives at its new path
+        (those versions are kept, the moved ones become newer). Deleted files under *src* move
+        too, so they stay restorable at the new place. One transaction: a crash or a failure
+        part-way leaves everything where it was.
+        """
+        src, dst = src.rstrip("/") or "/", dst.rstrip("/") or "/"
+
+        def parent_of(p: str) -> str:
+            head = p.rsplit("/", 1)
+            return head[0] if len(head) > 1 and head[0] else "/"
+
+        with self._write_lock, self._conn:
+            self._begin_immediate()
+            rows = self._conn.execute(
+                "SELECT manifest_id, path, version FROM manifests "
+                "WHERE path = ? OR path LIKE ? ESCAPE '\\' ORDER BY path, version",
+                (src, self._like_prefix(src)),
+            ).fetchall()
+            if not rows:
+                raise LookupError(f"no manifest for path: {src}")
+            moving = {r["manifest_id"] for r in rows}
+            base_cache: dict[str, int] = {}
+            for r in rows:
+                new_path = dst + r["path"][len(src):]
+                if new_path not in base_cache:
+                    others = self._conn.execute(
+                        "SELECT manifest_id, version FROM manifests WHERE path = ?", (new_path,)
+                    ).fetchall()
+                    base_cache[new_path] = max(
+                        (o["version"] for o in others if o["manifest_id"] not in moving), default=0,
+                    )
+                self._conn.execute(
+                    "UPDATE manifests SET path=?, parent_path=?, version=? WHERE manifest_id=?",
+                    (new_path, parent_of(new_path), base_cache[new_path] + r["version"], r["manifest_id"]),
+                )
+        self._autoflush()
+        return len(rows)
+
     def move_path(self, src: str, dst: str, dst_parent: str) -> int:
         """Move every version of *src* to *dst*, numbered after dst's newest, atomically.
 

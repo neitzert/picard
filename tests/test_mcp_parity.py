@@ -57,7 +57,7 @@ class TestToolList:
     async def test_all_tools_are_listed_and_well_formed(self):
         tools = await mod.list_tools()
         names = [t.name for t in tools]
-        assert len(names) == len(set(names)) == 25
+        assert len(names) == len(set(names)) == 26
         assert NEW_TOOLS <= set(names)
         for t in tools:
             assert t.description and t.inputSchema["type"] == "object"

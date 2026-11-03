@@ -83,13 +83,13 @@ _MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MiB
 # Scripts run only with this response's nonce: there are no inline event handlers
 # (ui.html dispatches data-on-* attributes) and an injected <script> without the
 # nonce does not execute. Stylesheets need the nonce too, so an injected <style> or
-# <link> is refused; only style="" attributes stay allowed (style-src-attr), because
-# the page has 300+ of them and an attribute cannot select other elements.
+# <link> is refused, and so is any inline style attribute (style-src-attr 'none'): the page
+# has none left. Styling from script (el.style.x = ...) is not covered by CSP and still works.
 _CSP = (
     "default-src 'self'; "
     "script-src 'nonce-{nonce}'; "
     "style-src 'nonce-{nonce}'; "
-    "style-src-attr 'unsafe-inline'; "
+    "style-src-attr 'none'; "
     "img-src 'self' data:; "
     "connect-src 'self'; "
     "base-uri 'none'; "

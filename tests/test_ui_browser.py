@@ -145,13 +145,21 @@ def test_injected_markup_is_refused(report):
     assert report["violationsFromInjection"] >= 3, "the policy should have reported the attempts"
 
 
-def test_the_page_itself_still_renders_and_inline_style_attributes_work(report):
+def test_the_page_still_renders_and_style_attributes_are_refused(report):
     inj = report["injection"]
     assert inj["ownStylesApply"] is True
-    assert inj["styleAttributeStillWorks"] is True
+    assert inj["styleAttributeBlocked"] is True, "an injected style attribute must not apply"
+    assert inj["cssomAssignmentWorks"] is True, "el.style.x = ... is not covered by CSP and must keep working"
+    assert inj["dataCssApplied"] is True, "the data-css loader applies declarations through the CSSOM"
+
+
+def test_elements_that_start_hidden_keep_their_inline_display(report):
+    """Script reads and resets el.style.display on these, so a class would break showing them."""
+    assert report["injection"]["hiddenStartsHidden"] is True
 
 
 def test_the_policy_header(report):
     csp = report["cspHeader"]
-    assert "script-src 'nonce-" in csp and "unsafe-inline" not in csp.split("style-src-attr")[0]
-    assert "style-src 'nonce-" in csp and "style-src-attr 'unsafe-inline'" in csp
+    assert "script-src 'nonce-" in csp and "style-src 'nonce-" in csp
+    assert "style-src-attr 'none'" in csp
+    assert "unsafe-inline" not in csp

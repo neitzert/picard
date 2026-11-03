@@ -158,14 +158,30 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ln.rel = 'stylesheet'; ln.href = 'data:text/css,body{outline:6px solid red !important}';
     document.head.appendChild(ln);
     await new Promise((r) => setTimeout(r, 400));
-    const styled = document.createElement('div');
-    styled.setAttribute('style', 'color:rgb(1,2,3)');
-    document.body.appendChild(styled);
+    // a style attribute (the old way) must now be refused...
+    const attr = document.createElement('div');
+    attr.setAttribute('style', 'color:rgb(1,2,3)');
+    document.body.appendChild(attr);
+    // ...while the CSSOM, and the data-css loader built on it, keep working
+    const cssom = document.createElement('div');
+    document.body.appendChild(cssom);
+    cssom.style.color = 'rgb(4,5,6)';
+    const viaData = document.createElement('div');
+    viaData.setAttribute('data-css', 'color:rgb(7,8,9);display:inline-block');
+    document.body.appendChild(viaData);
+    await new Promise((r) => setTimeout(r, 100));
+    const startsHidden = (id) => {
+      const e = document.getElementById(id);
+      return !!e && getComputedStyle(e).display === 'none' && e.style.display === 'none';
+    };
     return {
       ran: window.__ran,
       injectedStyleApplied: getComputedStyle(document.body).outlineStyle !== before,
       ownStylesApply: getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)',
-      styleAttributeStillWorks: getComputedStyle(styled).color === 'rgb(1, 2, 3)',
+      styleAttributeBlocked: getComputedStyle(attr).color !== 'rgb(1, 2, 3)',
+      cssomAssignmentWorks: getComputedStyle(cssom).color === 'rgb(4, 5, 6)',
+      dataCssApplied: getComputedStyle(viaData).color === 'rgb(7, 8, 9)' && viaData.style.display === 'inline-block',
+      hiddenStartsHidden: ['fs-detail', 'wizard-save-btn', 'fs-upload-progress'].every(startsHidden),
     };
   });
 

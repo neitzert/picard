@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PICARD Control</title>
 <style nonce="__CSP_NONCE__">
+@layer base {
 :root {
   --bg: #080b12;
   --surface: #0e1420;
@@ -604,7 +605,231 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
 .toggle-row-info { flex: 1; }
 .toggle-row-title { font-size: 13px; color: var(--text); margin-bottom: 2px; }
 .toggle-row-desc { font-size: 11px; color: var(--text3); }
+}
+
+/* Rules that replace the old inline style attributes. They are NOT in the layer, so like an inline
+   style they beat every rule in `base`; a value set from script (el.style.x = ...) still beats them. */
+.c-accent{color:var(--accent)}
+.c-orange{color:var(--orange)}
+.c-green{color:var(--green)}
+.c-text{color:var(--text)}
+.c-text2{color:var(--text2)}
+.c-amber{color:#f59e0b}
+.bg-green{background:var(--green)}
+.bg-orange{background:var(--orange)}
+.bg-text3{background:var(--text3)}
+.bg-surface2{background:var(--surface2)}
+.u-015a5e7{display:flex;align-items:center;gap:8px}
+.u-0237f13{display:flex;align-items:flex-end}
+.u-025dc2f{color:var(--red);font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-02a2d33{font-weight:500}
+.u-03d6666{padding:4px 8px;cursor:pointer;border-radius:6px}
+.u-03dfc26{color:var(--text3)}
+.u-04ad6c4{font-size:13px;color:var(--orange)}
+.u-0a556d8{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.u-0cd86b0{font-size:13px;color:var(--text)}
+.u-0e34927{margin:1px}
+.u-0f19432{font-family:var(--mono)}
+.u-10b16ac{color:var(--text2);font-size:12px}
+.u-1169661{margin:0}
+.u-1188185{margin-left:8px;min-width:90px}
+.u-11a5081{font-size:11px}
+.u-143e030{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.u-145919b{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.u-146e884{font-size:12px;font-weight:500;color:var(--text);flex:1}
+.u-14fbdbd{font-size:11px;color:var(--text3);margin-bottom:6px}
+.u-15c345d{font-size:11px;font-weight:600;color:#f59e0b;margin-bottom:6px}
+.u-1c86004{width:48px;height:48px;border-radius:12px;background:rgba(167,139,250,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.u-2689cd4{width:260px;flex-shrink:0;overflow-y:auto;margin-bottom:0}
+.u-2988517{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+.u-2992d92{color:var(--text2);padding:16px;text-align:center}
+.u-2c3bd46{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px}
+.u-2e9c03c{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.u-2ea7fe0{height:60%}
+.u-2eea7e4{border-top:1px solid var(--border)}
+.u-2f2790b{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12px}
+.u-313aee2{color:var(--accent2)}
+.u-32014df{color:var(--text2);font-size:11px;margin-top:8px}
+.u-32da9fe{font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text)}
+.u-374e91f{color:var(--red,#e55)}
+.u-3b6a3a6{cursor:pointer}
+.u-3ce73a1{display:flex;gap:8px;margin-left:auto}
+.u-3d17cd4{color:var(--accent);font-size:14px;font-weight:600}
+.u-3d524de{color:var(--text3);font-size:11px;padding:6px 12px;background:var(--bg)}
+.u-3d701b9{font-size:9px;margin-top:4px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u-3f957d0{font-size:12px;color:var(--text2)}
+.u-40f70dc{flex:1;overflow-y:auto;margin-bottom:0;position:relative}
+.u-41d7d7e{padding:0}
+.u-423b2ae{color:var(--text3);font-size:11px;margin-left:auto}
+.u-44981f4{color:var(--text3);margin:2px 0}
+.u-45e7ae4{color:var(--red)}
+.u-46456ac{padding:0 12px 12px}
+.u-4645a1f{text-align:right;display:flex;gap:4px;justify-content:flex-end}
+.u-46cec89{margin-left:4px}
+.u-482c42a{border-top:1px solid var(--border);padding-top:14px}
+.u-49cd092{display:flex;gap:6px}
+.u-4a1b20e{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.u-4bdcfad{color:var(--text2);font-size:12px;margin-top:12px}
+.u-4c6a817{font-size:11px;color:var(--text3);margin-left:auto}
+.u-4de72c3{margin:0;padding-left:20px;font-size:12px;color:var(--red,#e55)}
+.u-51f2108{color:var(--text2);font-size:11px}
+.u-53d0ffa{font-size:11px;color:var(--accent)}
+.u-54c2afb{text-align:right}
+.u-54c6ca1{font-size:11px;color:var(--text3);display:flex;gap:16px;align-items:center}
+.u-55d088e{font-size:11px;color:var(--text3);margin-top:8px}
+.u-56f4356{margin-top:12px}
+.u-5a8941c{padding-bottom:0}
+.u-5b80f40{font-weight:bold;font-size:11px}
+.u-5d91f11{color:var(--text2)}
+.u-5dd2a67{margin-left:8px}
+.u-5fb30e7{gap:16px;margin-bottom:16px}
+.u-60ca03c{color:var(--text2);font-size:12px;margin:12px 0}
+.u-62ba2f8{font-size:20px;font-weight:700}
+.u-64ac89c{color:var(--accent);font-weight:600}
+.u-6580a9e{font-size:11px;color:var(--text3);font-family:monospace;min-height:18px;margin-bottom:8px}
+.u-678f600{position:sticky;top:0;background:var(--surface)}
+.u-6825649{font-size:11px;color:var(--text3);display:block;margin-bottom:4px}
+.u-68c4858{width:100%;box-sizing:border-box;margin-bottom:12px}
+.u-695067a{transform:scale(0.85);transform-origin:left}
+.u-6a757b7{display:block;margin-top:4px;font-size:11px;color:var(--text3)}
+.u-6cb285c{font-size:12px}
+.u-6d00061{margin-left:auto}
+.u-6fcc094{flex:1;font-family:var(--mono);font-size:12px}
+.u-7099603{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto}
+.u-71331b2{width:6px;height:6px;border-radius:50%;background:var(--text3);margin-left:auto}
+.u-7562e23{font-size:22px;font-weight:700;font-family:var(--mono);color:var(--accent)}
+.u-75ceeb4{font-size:12px;font-weight:500;text-transform:uppercase}
+.u-763f991{font-size:12px;font-weight:700;color:#c4b5fd;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.u-785f5b1{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.u-78ae4fe{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.u-797681c{color:var(--text2);font-size:12px;margin:0}
+.u-79a122a{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.u-79b8276{height:100%;border-radius:4px;transition:width 0.3s}
+.u-79d005e{font-size:11px;color:var(--text2);width:80px;text-align:right;flex-shrink:0}
+.u-7c07cdf{width:150px}
+.u-7de4dc1{margin-top:4px;color:var(--text2)}
+.u-7e1f802{font-size:11px;color:var(--text3)}
+.u-7f24e27{color:var(--green)}
+.u-80c7020{flex:1;font-size:12px;color:var(--text2)}
+.u-8573bae{width:80px}
+.u-864b95c{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.u-866cd5b{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.u-8677744{margin-bottom:24px}
+.u-86abdab{white-space:nowrap}
+.u-87c136d{margin-bottom:16px}
+.u-8baf0a1{display:flex;flex-wrap:wrap;gap:6px}
+.u-8da9334{font-size:15px;font-weight:600}
+.u-8e92faa{font-size:11px;color:var(--text3);margin-top:5px;font-family:var(--mono)}
+.u-8f42c5f{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.u-902f653{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:12px 14px;margin-bottom:16px}
+.u-91b7ec5{color:var(--red);padding:16px}
+.u-95fd837{display:flex;align-items:center;gap:12px}
+.u-9631cb2{height:1px;background:var(--border);margin:16px 0}
+.u-96ad609{margin-top:4px}
+.u-97445a8{flex:1}
+.u-989bc2a{color:var(--text3);font-size:12px}
+.u-9aa231c{display:flex;align-items:flex-start;gap:20px}
+.u-9ad3285{font-size:12px;color:var(--text3);margin-top:4px}
+.u-9babb07{display:block;font-size:11px;color:var(--text3)}
+.u-9d6820f{display:flex;gap:8px;margin-bottom:6px}
+.u-9f9ddec{font-size:12px;font-family:var(--mono);color:var(--text)}
+.u-a1fa259{width:100%;font-size:12px}
+.u-a2e2a08{font-family:var(--mono);font-weight:600}
+.u-a2f7c5b{font-size:11px;color:var(--text3);margin-top:6px;font-family:var(--mono)}
+.u-a37f4e4{color:var(--text3);font-size:11px}
+.u-a39737b{display:inline-block;vertical-align:middle}
+.u-a76d597{display:flex;gap:8px}
+.u-a805525{color:var(--accent)}
+.u-a9214bc{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.u-aae6fd8{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600}
+.u-aba76af{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.u-abea3be{margin-top:4px;font-size:11px;color:var(--text3)}
+.u-ac0a2ba{gap:8px;font-size:12px}
+.u-ac5aaeb{font-size:12px;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.u-b0eb59c{color:#ef4444}
+.u-b12c27c{padding:16px;display:flex;flex-direction:column;gap:12px}
+.u-b349abf{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.u-b3adad5{font-size:13px;color:var(--purple)}
+.u-b419b20{font-size:12px;color:var(--text2);margin-bottom:12px}
+.u-b4cec7f{color:var(--text2);text-align:center;padding:20px}
+.u-b559c2d{display:flex;gap:8px;align-items:flex-end}
+.u-b88d181{display:flex;align-items:center;gap:6px}
+.u-b9b9861{color:var(--yellow)}
+.u-ba6396e{font-size:10px;padding:2px 8px}
+.u-bb20f09{font-family:var(--mono);font-size:11px}
+.u-bb7f518{flex:1;height:20px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.u-bdd7739{width:80px;font-size:12px}
+.u-c114ecb{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--border)}
+.u-c3b4a52{font-family:var(--mono);font-size:11px;color:var(--text2)}
+.u-c3d3ca1{font-size:12px;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.u-c48fe7a{margin-top:16px;display:flex;gap:8px;align-items:center}
+.u-c4f362b{font-size:13px;font-weight:500}
+.u-c664a95{display:flex;gap:16px;flex-wrap:wrap}
+.u-ca95521{color:var(--accent);min-width:28px;text-align:right;font-family:var(--mono);font-size:12px}
+.u-cdb3595{color:var(--text2);font-size:12px;font-family:monospace}
+.u-ce58ef8{background:var(--bg2);border-radius:6px;padding:8px 10px;font-size:11px}
+.u-cf154a2{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;width:0%}
+.u-d331221{font-size:11px;font-family:var(--mono);color:var(--text2)}
+.u-d383fd3{font-size:12px;color:var(--orange);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+.u-d6758a1{margin:0 0 14px}
+.u-d7d1638{background:var(--text3)}
+.u-d8103c0{margin-left:auto;font-size:11px;padding:2px 10px;border-radius:10px;background:var(--bg2);color:var(--text2)}
+.u-da12f28{margin-bottom:12px}
+.u-db4cf10{width:100px}
+.u-ddaf9ee{padding:24px}
+.u-e1549fd{opacity:0.5}
+.u-e19e6fe{color:var(--text2);padding:16px}
+.u-e1e124f{font-family:var(--mono);font-size:12px}
+.u-e3751ad{font-size:12px;color:var(--text2);line-height:1.5}
+.u-e38ead6{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative}
+.u-e574e14{max-height:420px;overflow-y:auto;border-top:1px solid var(--border)}
+.u-e58be3c{font-size:11px;font-weight:600;color:var(--purple);letter-spacing:1px}
+.u-e604a32{font-size:13px;color:var(--text2)}
+.u-e9a8c00{margin-top:6px;line-height:1.8;color:var(--text2)}
+.u-e9ecf54{background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.35);border-radius:6px;padding:12px 14px;margin-bottom:16px}
+.u-eb74c6e{color:var(--text2);padding:12px 0}
+.u-edd685d{max-height:200px;overflow-y:auto}
+.u-eed0f8f{font-weight:600}
+.u-ef0b7a1{margin-bottom:0}
+.u-f26a3c6{color:var(--text2);font-size:10px}
+.u-f842f46{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.u-f8f2e7c{margin:0;padding:12px 16px;overflow-x:auto;font-size:11px;line-height:1.5;max-height:500px;overflow-y:auto}
+.u-f918b2a{color:#22c55e}
+.u-fa33939{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)}
+.u-fa9516c{display:flex;gap:16px;height:calc(100vh - 200px);min-height:400px}
+.u-fab1362{font-family:var(--mono);font-size:11px;background:var(--bg2);padding:2px 6px;border-radius:4px}
+.u-fb8c3aa{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.u-fdf20b9{padding:12px 16px}
+.u-ff3e922{font-size:10px;color:var(--text3)}
+.u-ff47f62{font-size:12px;color:var(--text2);margin-bottom:16px}
 </style>
+<script nonce="__CSP_NONCE__">
+// A few elements keep an inline style on purpose: the page shows and hides them by assigning and
+// reading el.style.display, which a stylesheet class cannot support. They carry the declarations in
+// data-css and this applies them with the CSSOM, which the Content-Security-Policy allows (it only
+// refuses inline style attributes). It watches the document, so markup parsed later and anything the
+// script renders with innerHTML is covered too, before the browser paints.
+(function () {
+  var done = new WeakMap();
+  function apply(el) {
+    var v = el.getAttribute('data-css');
+    if (v !== null && done.get(el) !== v) { el.style.cssText = v; done.set(el, v); }
+  }
+  function scan(n) {
+    if (n.nodeType !== 1) return;
+    apply(n);
+    var all = n.querySelectorAll('[data-css]');
+    for (var i = 0; i < all.length; i++) apply(all[i]);
+  }
+  new MutationObserver(function (records) {
+    for (var r = 0; r < records.length; r++) {
+      var rec = records[r];
+      if (rec.type === 'attributes') apply(rec.target);
+      for (var j = 0; j < rec.addedNodes.length; j++) scan(rec.addedNodes[j]);
+    }
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-css'] });
+})();
+</script>
 </head>
 <body>
 
@@ -662,12 +887,12 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
       </button>
     </nav>
     <div class="sidebar-footer">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div class="u-866cd5b">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span style="font-size:11px;font-weight:600;color:var(--purple);letter-spacing:1px">TOR</span>
-        <span id="tor-sidebar-dot" style="width:6px;height:6px;border-radius:50%;background:var(--text3);margin-left:auto"></span>
+        <span class="u-e58be3c">TOR</span>
+        <span id="tor-sidebar-dot" class="u-71331b2"></span>
       </div>
-      <div id="tor-sidebar-status" style="font-size:10px;color:var(--text3);font-family:var(--mono)">SOCKS5 :9050</div>
+      <div id="tor-sidebar-status" class="u-b349abf">SOCKS5 :9050</div>
     </div>
   </div>
 
@@ -676,13 +901,13 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
     <!-- Top bar -->
     <div class="topbar">
       <h2 id="topbar-title">Overview</h2>
-      <div style="flex:1"></div>
+      <div class="u-97445a8"></div>
 
       <!-- Global Tor toggle -->
       <div class="tor-global">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span class="tor-global-label">ALL VIA TOR</span>
-        <label class="toggle toggle-purple" style="margin-left:4px">
+        <label class="toggle toggle-purple u-46cec89">
           <input type="checkbox" id="global-tor-toggle" data-on-change='{"f":"toggleGlobalTor","a":[{"$":"event"}]}'>
           <span class="toggle-track"></span>
           <span class="toggle-thumb"></span>
@@ -704,7 +929,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
     <div class="content">
       <!-- Overview -->
       <div class="panel active" id="panel-overview">
-        <div class="grid-4" id="overview-stats" style="margin-bottom:24px"></div>
+        <div class="grid-4 u-8677744" id="overview-stats"></div>
         <div class="grid-2">
           <div class="card">
             <div class="card-header"><h3>Storage Surface by Category</h3></div>
@@ -713,19 +938,19 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
           <div class="card">
             <div class="card-header">
               <h3>Active Adapters</h3>
-              <span style="color:var(--text3);font-size:11px;margin-left:auto" id="configured-count"></span>
+              <span id="configured-count" class="u-423b2ae"></span>
             </div>
-            <div class="card-body" id="configured-list" style="padding:0 12px 12px"></div>
+            <div class="card-body u-46456ac" id="configured-list"></div>
           </div>
         </div>
-        <div class="card" id="health-card" style="display:none">
+        <div class="card" id="health-card" data-css="display:none">
           <div class="card-header">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
             <h3>Storage Health</h3>
-            <span id="health-summary" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
-            <button class="btn btn-sm" data-on-click='{"f":"loadHealth","a":[]}' style="margin-left:8px">Refresh</button>
+            <span id="health-summary" class="u-423b2ae"></span>
+            <button class="btn btn-sm u-5dd2a67" data-on-click='{"f":"loadHealth","a":[]}'>Refresh</button>
           </div>
-          <div class="card-body" style="padding:0">
+          <div class="card-body u-41d7d7e">
             <table>
               <thead>
                 <tr>
@@ -738,7 +963,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 </tr>
               </thead>
               <tbody id="health-table">
-                <tr><td colspan="6" style="color:var(--text2);padding:16px;text-align:center">Loading...</td></tr>
+                <tr><td colspan="6" class="u-2992d92">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -751,30 +976,30 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
           <input type="text" id="adapter-search" placeholder="Search adapters...">
           <div class="filter-pills" id="category-filters"></div>
         </div>
-        <div class="card" id="docs-coverage-card" style="margin-bottom:12px">
+        <div class="card u-da12f28" id="docs-coverage-card">
           <div class="card-header">
             <h3>API Docs Coverage</h3>
-            <button class="btn btn-sm" data-on-click='{"f":"loadDocsCoverage","a":[]}' style="margin-left:auto">Refresh</button>
+            <button class="btn btn-sm u-6d00061" data-on-click='{"f":"loadDocsCoverage","a":[]}'>Refresh</button>
           </div>
-          <div class="card-body" id="docs-coverage-body" style="padding:12px 16px">
-            <span style="color:var(--text3);font-size:12px">Loading...</span>
+          <div class="card-body u-fdf20b9" id="docs-coverage-body">
+            <span class="u-989bc2a">Loading...</span>
           </div>
         </div>
-        <div class="card" id="check-docs-card" style="margin-bottom:12px">
+        <div class="card u-da12f28" id="check-docs-card">
           <div class="card-header">
             <h3>Docs Change Detection</h3>
-            <button class="btn btn-sm" id="check-docs-btn" data-on-click='{"f":"runCheckDocs","a":[]}' style="margin-left:auto">Check All</button>
+            <button class="btn btn-sm u-6d00061" id="check-docs-btn" data-on-click='{"f":"runCheckDocs","a":[]}'>Check All</button>
           </div>
-          <div class="card-body" id="check-docs-body" style="padding:12px 16px">
-            <span style="color:var(--text3);font-size:12px">Fetches each adapter's <code>_API_DOCS_URL</code> and compares content fingerprints to detect spec changes.</span>
+          <div class="card-body u-fdf20b9" id="check-docs-body">
+            <span class="u-989bc2a">Fetches each adapter's <code>_API_DOCS_URL</code> and compares content fingerprints to detect spec changes.</span>
           </div>
         </div>
         <div class="card">
           <div class="card-header">
             <h3>Adapter Registry</h3>
-            <span id="adapter-count" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
+            <span id="adapter-count" class="u-423b2ae"></span>
           </div>
-          <div class="card-body" style="padding:0">
+          <div class="card-body u-41d7d7e">
             <table>
               <thead>
                 <tr>
@@ -782,7 +1007,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   <th>Category</th>
                   <th>Parameters</th>
                   <th>Status</th>
-                  <th style="width:100px"></th>
+                  <th class="u-db4cf10"></th>
                 </tr>
               </thead>
               <tbody id="adapter-table"></tbody>
@@ -798,10 +1023,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="card">
           <div class="card-header">
             <h3>LLM Configuration</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">Used by the adapter wizard and update-adapter skill</span>
+            <span class="u-423b2ae">Used by the adapter wizard and update-adapter skill</span>
           </div>
           <div class="card-body">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+            <div class="u-f842f46">
               <button class="btn btn-sm" data-on-click='{"f":"llmQuickFill","a":["https://api.openai.com/v1","gpt-4o"]}'>OpenAI</button>
               <button class="btn btn-sm" data-on-click='{"f":"llmQuickFill","a":["https://api.x.ai/v1","grok-3"]}'>xAI Grok</button>
               <button class="btn btn-sm" data-on-click='{"f":"llmQuickFill","a":["https://generativelanguage.googleapis.com/v1beta/openai","gemini-2.0-flash"]}'>Google Gemini</button>
@@ -809,30 +1034,30 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               <button class="btn btn-sm" data-on-click='{"f":"llmQuickFill","a":["http://localhost:11434/v1","llama3.2"]}'>Ollama</button>
               <button class="btn btn-sm" data-on-click='{"f":"llmQuickFill","a":["http://localhost:1234/v1","local-model"]}'>LM Studio</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-              <div class="form-group" style="margin:0">
+            <div class="u-0a556d8">
+              <div class="form-group u-1169661">
                 <label>Base URL</label>
                 <input type="text" id="llm-url" placeholder="https://api.openai.com/v1" data-on-input='{"f":"llmModelReset","a":[]}'>
               </div>
-              <div class="form-group" style="margin:0">
+              <div class="form-group u-1169661">
                 <label>API Key</label>
                 <input type="password" id="llm-key" placeholder="sk-... (leave blank for local)" data-on-input='{"f":"llmModelReset","a":[]}'>
               </div>
             </div>
-            <div class="form-group" style="margin:0 0 14px">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-                <label style="margin:0">Model</label>
-                <button class="btn btn-sm" id="llm-fetch-models-btn" data-on-click='{"f":"llmFetchModels","a":[]}' style="font-size:10px;padding:2px 8px">Fetch models</button>
-                <span id="llm-models-status" style="font-size:11px;color:var(--text3)"></span>
+            <div class="form-group u-d6758a1">
+              <div class="u-143e030">
+                <label class="u-1169661">Model</label>
+                <button class="btn btn-sm u-ba6396e" id="llm-fetch-models-btn" data-on-click='{"f":"llmFetchModels","a":[]}'>Fetch models</button>
+                <span id="llm-models-status" class="u-7e1f802"></span>
               </div>
-              <div style="display:flex;gap:8px">
-                <select id="llm-model-select" style="flex:1;display:none" data-on-change='{"f":"llmUseSelectedModel","a":[{"$":"value"}]}'></select>
-                <input type="text" id="llm-model" placeholder="gpt-4o" style="flex:1">
+              <div class="u-a76d597">
+                <select id="llm-model-select" data-on-change='{"f":"llmUseSelectedModel","a":[{"$":"value"}]}' data-css="flex:1;display:none"></select>
+                <input type="text" id="llm-model" placeholder="gpt-4o" class="u-97445a8">
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:12px">
+            <div class="u-95fd837">
               <button class="btn btn-primary" data-on-click='{"f":"saveLlmConfig","a":[]}'>Save LLM Config</button>
-              <span id="llm-source" style="font-size:11px;color:var(--text3)"></span>
+              <span id="llm-source" class="u-7e1f802"></span>
             </div>
           </div>
         </div>
@@ -841,16 +1066,15 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="card">
           <div class="card-header">
             <h3>Adapter Credentials</h3>
-            <span id="cred-family-count" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
+            <span id="cred-family-count" class="u-423b2ae"></span>
           </div>
-          <div class="card-body" style="padding-bottom:0">
+          <div class="card-body u-5a8941c">
             <input type="search" id="cred-search" placeholder="Search adapters, env vars, auth types..."
-              data-on-input='{"f":"filterCredFamilies","a":[]}'
-              style="width:100%;box-sizing:border-box;margin-bottom:12px">
+              data-on-input='{"f":"filterCredFamilies","a":[]}' class="u-68c4858">
           </div>
-          <div style="max-height:420px;overflow-y:auto;border-top:1px solid var(--border)">
+          <div class="u-e574e14">
             <table id="cred-families-table">
-              <thead style="position:sticky;top:0;background:var(--surface)">
+              <thead class="u-678f600">
                 <tr>
                   <th>Family</th>
                   <th>Adapters</th>
@@ -860,7 +1084,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 </tr>
               </thead>
               <tbody id="cred-families-body">
-                <tr><td colspan="5" style="color:var(--text2);text-align:center;padding:20px">Loading...</td></tr>
+                <tr><td colspan="5" class="u-b4cec7f">Loading...</td></tr>
               </tbody>
             </table>
           </div>
@@ -868,11 +1092,11 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
 
         <!-- Active Adapter Credentials (collapsible) -->
         <div class="card">
-          <div class="card-header" style="cursor:pointer" data-on-click='{"f":"toggleCredTable","a":[]}'>
+          <div class="card-header u-3b6a3a6" data-on-click='{"f":"toggleCredTable","a":[]}'>
             <h3>Active Adapter Credentials</h3>
-            <span id="cred-table-toggle" style="color:var(--text3);font-size:11px;margin-left:auto">&#9660; show</span>
+            <span id="cred-table-toggle" class="u-423b2ae">&#9660; show</span>
           </div>
-          <div id="cred-table-body" style="display:none;padding:0">
+          <div id="cred-table-body" data-css="display:none;padding:0">
             <table>
               <thead>
                 <tr>
@@ -891,43 +1115,43 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="card">
           <div class="card-header">
             <h3>Tor</h3>
-            <span id="tor-status-badge" style="margin-left:auto;font-size:11px;padding:2px 10px;border-radius:10px;background:var(--bg2);color:var(--text2)">checking...</span>
+            <span id="tor-status-badge" class="u-d8103c0">checking...</span>
           </div>
           <div class="card-body">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <div class="u-4a1b20e">
               <button id="tor-toggle-btn" class="btn" data-on-click='{"f":"torToggle","a":[]}'>Start Tor</button>
-              <span id="tor-ip-display" style="color:var(--text2);font-size:12px;font-family:monospace"></span>
+              <span id="tor-ip-display" class="u-cdb3595"></span>
             </div>
-            <div id="tor-log" style="font-size:11px;color:var(--text3);font-family:monospace;min-height:18px;margin-bottom:8px"></div>
-            <div id="tor-binary-warning" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#ef4444">
+            <div id="tor-log" class="u-6580a9e"></div>
+            <div id="tor-binary-warning" data-css="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#ef4444">
               <strong>tor binary not found.</strong> Set the path below or install Tor:
-              <div style="margin-top:6px;line-height:1.8;color:var(--text2)">
-                <code style="font-size:11px">apt install tor</code> &nbsp;·&nbsp;
-                <code style="font-size:11px">brew install tor</code> &nbsp;·&nbsp;
-                <code style="font-size:11px">pip install tor</code> &nbsp;·&nbsp;
-                <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser</a>
-                <span style="display:block;margin-top:4px;font-size:11px;color:var(--text3)">Tor Browser: point to <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</span>
-                <span style="display:block;font-size:11px;color:var(--text3)">pip install tor: binary lands in <code>…\site-packages\tor\bin\tor.exe</code></span>
+              <div class="u-e9a8c00">
+                <code class="u-11a5081">apt install tor</code> &nbsp;·&nbsp;
+                <code class="u-11a5081">brew install tor</code> &nbsp;·&nbsp;
+                <code class="u-11a5081">pip install tor</code> &nbsp;·&nbsp;
+                <a href="https://www.torproject.org/download/" target="_blank" class="u-a805525">Tor Browser</a>
+                <span class="u-6a757b7">Tor Browser: point to <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</span>
+                <span class="u-9babb07">pip install tor: binary lands in <code>…\site-packages\tor\bin\tor.exe</code></span>
               </div>
             </div>
-            <div class="form-group" style="margin-bottom:12px">
-              <label style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3)">Tor binary</label>
-              <div style="display:flex;gap:8px;margin-bottom:6px">
-                <input type="text" id="tor-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
+            <div class="form-group u-da12f28">
+              <label class="u-fa33939">Tor binary</label>
+              <div class="u-9d6820f">
+                <input type="text" id="tor-binary-input" placeholder="tor" class="u-6fcc094">
                 <button class="btn" id="tor-browse-btn" data-on-click='{"f":"torBrowse","a":[{"$":"event"},"tor-binary-input"]}'>Browse...</button>
               </div>
-              <div style="display:flex;gap:8px">
-                <div style="flex:1">
-                  <label style="font-size:10px;color:var(--text3)">SOCKS5 port</label>
-                  <input type="number" id="tor-socks-port" value="9050" min="1" max="65535" style="width:100%;font-size:12px">
+              <div class="u-a76d597">
+                <div class="u-97445a8">
+                  <label class="u-ff3e922">SOCKS5 port</label>
+                  <input type="number" id="tor-socks-port" value="9050" min="1" max="65535" class="u-a1fa259">
                 </div>
-                <div style="display:flex;align-items:flex-end">
+                <div class="u-0237f13">
                   <button class="btn btn-primary" data-on-click='{"f":"torSaveConfig","a":[]}'>Save</button>
                 </div>
               </div>
-              <div id="tor-binary-resolved" style="font-size:11px;color:var(--text3);margin-top:6px;font-family:var(--mono)"></div>
+              <div id="tor-binary-resolved" class="u-a2f7c5b"></div>
             </div>
-            <p style="color:var(--text2);font-size:12px;margin:0">
+            <p class="u-797681c">
               Routes adapter traffic marked "Via Tor" through SOCKS5. SOCKS5 port default is 9050.
             </p>
           </div>
@@ -950,20 +1174,20 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                   <option value="raid10">RAID 10 - Striped Mirrors</option>
                 </select>
               </div>
-              <div id="raid-desc" style="color:var(--text2);font-size:12px;margin:12px 0"></div>
+              <div id="raid-desc" class="u-60ca03c"></div>
               <div class="form-group">
                 <label>Adapters in Pool</label>
-                <div id="raid-adapter-list" style="max-height:200px;overflow-y:auto"></div>
+                <div id="raid-adapter-list" class="u-edd685d"></div>
               </div>
-              <div id="raid-mirror-group" style="display:none">
+              <div id="raid-mirror-group" data-css="display:none">
                 <div class="form-group">
                   <label>Mirror Count</label>
-                  <input type="number" id="raid-mirror-count" value="2" min="2" max="10" style="width:80px">
+                  <input type="number" id="raid-mirror-count" value="2" min="2" max="10" class="u-8573bae">
                 </div>
               </div>
-              <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+              <div class="u-c48fe7a">
                 <button class="btn btn-primary" data-on-click='{"f":"saveRaidConfig","a":[]}'>Save RAID Config</button>
-                <span id="raid-save-status" style="font-size:11px;color:var(--text3)"></span>
+                <span id="raid-save-status" class="u-7e1f802"></span>
               </div>
             </div>
           </div>
@@ -971,20 +1195,20 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
             <div class="card-header"><h3>Pool Visualization</h3></div>
             <div class="card-body">
               <div id="raid-visual" class="raid-visual"></div>
-              <div id="raid-info" style="color:var(--text2);font-size:12px;margin-top:12px"></div>
+              <div id="raid-info" class="u-4bdcfad"></div>
             </div>
           </div>
         </div>
         <div class="card">
           <div class="card-header"><h3>RAID Levels Reference</h3></div>
-          <div class="card-body" style="padding:0">
+          <div class="card-body u-41d7d7e">
             <table>
               <thead><tr><th>Level</th><th>Strategy</th><th>Min Adapters</th><th>Redundancy</th><th>Storage Overhead</th></tr></thead>
               <tbody>
-                <tr><td style="color:var(--accent)">RAID 0</td><td>Striping</td><td>2</td><td>None</td><td>0%</td></tr>
-                <tr><td style="color:var(--accent)">RAID 1</td><td>Mirroring</td><td>2</td><td>Full</td><td>(N-1)x</td></tr>
-                <tr><td style="color:var(--accent)">RAID 5</td><td>Striping + Parity</td><td>3</td><td>1 adapter failure</td><td>1/N</td></tr>
-                <tr><td style="color:var(--accent)">RAID 10</td><td>Striped Mirrors</td><td>4 (even)</td><td>1 per mirror group</td><td>50%</td></tr>
+                <tr><td class="u-a805525">RAID 0</td><td>Striping</td><td>2</td><td>None</td><td>0%</td></tr>
+                <tr><td class="u-a805525">RAID 1</td><td>Mirroring</td><td>2</td><td>Full</td><td>(N-1)x</td></tr>
+                <tr><td class="u-a805525">RAID 5</td><td>Striping + Parity</td><td>3</td><td>1 adapter failure</td><td>1/N</td></tr>
+                <tr><td class="u-a805525">RAID 10</td><td>Striped Mirrors</td><td>4 (even)</td><td>1 per mirror group</td><td>50%</td></tr>
               </tbody>
             </table>
           </div>
@@ -996,9 +1220,9 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="card">
           <div class="card-header">
             <h3>Stored Files</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">Virtual filesystem mount-points</span>
+            <span class="u-423b2ae">Virtual filesystem mount-points</span>
           </div>
-          <div class="card-body" style="padding:0">
+          <div class="card-body u-41d7d7e">
             <table>
               <thead>
                 <tr>
@@ -1018,27 +1242,27 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
 
       <!-- Filesystem -->
       <div class="panel" id="panel-filesystem">
-        <div style="display:flex;gap:16px;height:calc(100vh - 200px);min-height:400px">
-          <div class="card" style="width:260px;flex-shrink:0;overflow-y:auto;margin-bottom:0">
+        <div class="u-fa9516c">
+          <div class="card u-2689cd4">
             <div class="card-header"><h3>Directory Tree</h3></div>
-            <div class="card-body" id="fs-tree" style="font-size:12px"></div>
+            <div class="card-body u-6cb285c" id="fs-tree"></div>
           </div>
-          <div id="fs-main" style="flex:1;display:flex;flex-direction:column;gap:16px;min-width:0;position:relative">
-            <div style="display:flex;align-items:center;gap:12px">
-              <div id="fs-breadcrumb" style="flex:1;font-size:12px;color:var(--text2)"></div>
-              <label class="btn btn-sm" style="cursor:pointer">
+          <div id="fs-main" class="u-e38ead6">
+            <div class="u-95fd837">
+              <div id="fs-breadcrumb" class="u-80c7020"></div>
+              <label class="btn btn-sm u-3b6a3a6">
                 Upload
-                <input type="file" id="fs-file-input" multiple style="display:none" data-on-change='{"f":"fsUploadFiles","a":[{"$":"files"}]}'>
+                <input type="file" id="fs-file-input" multiple data-on-change='{"f":"fsUploadFiles","a":[{"$":"files"}]}' data-css="display:none">
               </label>
               <button class="btn btn-sm" data-on-click='{"f":"fsNewFolder","a":[]}'>New Folder</button>
             </div>
-            <div id="fs-drop-zone" class="card" style="flex:1;overflow-y:auto;margin-bottom:0;position:relative">
-              <div id="fs-drop-overlay" style="display:none;position:absolute;inset:0;background:rgba(0,216,255,0.06);border:2px dashed var(--accent);border-radius:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none">
+            <div id="fs-drop-zone" class="card u-40f70dc">
+              <div id="fs-drop-overlay" data-css="display:none;position:absolute;inset:0;background:rgba(0,216,255,0.06);border:2px dashed var(--accent);border-radius:10px;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <span style="color:var(--accent);font-size:14px;font-weight:600">Drop files to upload</span>
-                <span style="color:var(--text2);font-size:12px" id="fs-drop-path"></span>
+                <span class="u-3d17cd4">Drop files to upload</span>
+                <span id="fs-drop-path" class="u-10b16ac"></span>
               </div>
-              <div class="card-body" style="padding:0">
+              <div class="card-body u-41d7d7e">
                 <table>
                   <thead>
                     <tr>
@@ -1047,38 +1271,38 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                       <th>Size</th>
                       <th>Version</th>
                       <th>Modified</th>
-                      <th style="width:80px"></th>
+                      <th class="u-8573bae"></th>
                     </tr>
                   </thead>
                   <tbody id="fs-file-table"></tbody>
                 </table>
               </div>
-              <div id="fs-upload-progress" style="display:none;padding:12px 20px;border-top:1px solid var(--border)">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
-                  <span style="font-size:12px;color:var(--text2)" id="fs-upload-label">Uploading...</span>
-                  <span style="font-size:11px;color:var(--text3);margin-left:auto" id="fs-upload-count"></span>
+              <div id="fs-upload-progress" data-css="display:none;padding:12px 20px;border-top:1px solid var(--border)">
+                <div class="u-78ae4fe">
+                  <span id="fs-upload-label" class="u-3f957d0">Uploading...</span>
+                  <span id="fs-upload-count" class="u-4c6a817"></span>
                 </div>
-                <div style="height:4px;background:var(--surface2);border-radius:2px;overflow:hidden">
-                  <div id="fs-upload-bar" style="height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;width:0%"></div>
+                <div class="u-2e9c03c">
+                  <div id="fs-upload-bar" class="u-cf154a2"></div>
                 </div>
               </div>
             </div>
-            <div class="card" id="fs-detail" style="display:none;margin-bottom:0">
+            <div class="card" id="fs-detail" data-css="display:none;margin-bottom:0">
               <div class="card-header">
                 <h3 id="fs-detail-title">File Detail</h3>
-                <button class="btn btn-sm" data-on-click='{"f":"fsHideDetail","a":[]}' style="margin-left:auto">&times;</button>
+                <button class="btn btn-sm u-6d00061" data-on-click='{"f":"fsHideDetail","a":[]}'>&times;</button>
               </div>
               <div class="card-body" id="fs-detail-body"></div>
             </div>
-            <div class="card" id="fs-deleted-card" style="display:none;margin-bottom:0">
+            <div class="card" id="fs-deleted-card" data-css="display:none;margin-bottom:0">
               <div class="card-header">
                 <h3>Deleted files</h3>
-                <span id="fs-deleted-count" style="color:var(--text3);font-size:11px;margin-left:auto"></span>
+                <span id="fs-deleted-count" class="u-423b2ae"></span>
               </div>
-              <div class="card-body" style="padding:0">
+              <div class="card-body u-41d7d7e">
                 <table>
                   <thead>
-                    <tr><th>Path</th><th>Deleted</th><th>Restorable</th><th style="width:150px"></th></tr>
+                    <tr><th>Path</th><th>Deleted</th><th>Restorable</th><th class="u-7c07cdf"></th></tr>
                   </thead>
                   <tbody id="fs-deleted-table"></tbody>
                 </table>
@@ -1093,7 +1317,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="grid-2">
           <div class="card">
             <div class="card-header"><h3>Known Peers</h3></div>
-            <div class="card-body" style="padding:0">
+            <div class="card-body u-41d7d7e">
               <table>
                 <thead>
                   <tr>
@@ -1117,10 +1341,10 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               </div>
               <button class="btn btn-primary" data-on-click='{"f":"addPeer","a":[]}'>Add Peer</button>
             </div>
-            <div class="card-header" style="border-top:1px solid var(--border)"><h3>Journal Status</h3></div>
+            <div class="card-header u-2eea7e4"><h3>Journal Status</h3></div>
             <div class="card-body">
-              <div id="journal-status" style="color:var(--text2);font-size:12px">Loading...</div>
-              <button class="btn btn-sm" data-on-click='{"f":"runRecover","a":[]}' style="margin-top:12px">Run Recovery</button>
+              <div id="journal-status" class="u-10b16ac">Loading...</div>
+              <button class="btn btn-sm u-56f4356" data-on-click='{"f":"runRecover","a":[]}'>Run Recovery</button>
             </div>
           </div>
         </div>
@@ -1128,44 +1352,44 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
 
       <!-- Wizard -->
       <div class="panel" id="panel-wizard">
-        <div class="card" style="margin-bottom:12px">
+        <div class="card u-da12f28">
           <div class="card-header">
             <h3>Adapter Wizard</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">Generate a storage adapter from any API spec or docs URL</span>
+            <span class="u-423b2ae">Generate a storage adapter from any API spec or docs URL</span>
           </div>
-          <div class="card-body" style="padding:16px;display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;gap:8px;align-items:flex-end">
-              <div style="flex:1">
-                <label style="font-size:11px;color:var(--text3);display:block;margin-bottom:4px">API Spec or Docs URL</label>
+          <div class="card-body u-b12c27c">
+            <div class="u-b559c2d">
+              <div class="u-97445a8">
+                <label class="u-6825649">API Spec or Docs URL</label>
                 <input type="text" id="wizard-url" placeholder="https://api.example.com/openapi.json  or  https://docs.example.com/api  or  RFC URL"
-                  style="width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12px"
-                  data-on-keydown='{"f":"runWizard","a":[],"key":"Enter"}'>
+                 
+                  data-on-keydown='{"f":"runWizard","a":[],"key":"Enter"}' class="u-2f2790b">
               </div>
-              <button class="btn btn-primary" id="wizard-run-btn" data-on-click='{"f":"runWizard","a":[]}' style="white-space:nowrap">Generate</button>
-              <button class="btn" data-on-click='{"f":"runWizard","a":[true]}' style="white-space:nowrap" title="Validate only, do not write file">Dry Run</button>
+              <button class="btn btn-primary u-86abdab" id="wizard-run-btn" data-on-click='{"f":"runWizard","a":[]}'>Generate</button>
+              <button class="btn u-86abdab" data-on-click='{"f":"runWizard","a":[true]}' title="Validate only, do not write file">Dry Run</button>
             </div>
-            <div id="wizard-llm-bar" style="font-size:11px;color:var(--text3);display:flex;gap:16px;align-items:center">
-              <span>LLM: <span id="wizard-llm-label" style="font-family:var(--mono)">loading...</span></span>
-              <span style="color:var(--text3)">Set <code>PICARD_LLM_URL</code> / <code>PICARD_LLM_KEY</code> / <code>PICARD_LLM_MODEL</code> to use a different endpoint (Ollama, OpenAI, etc.)</span>
+            <div id="wizard-llm-bar" class="u-54c6ca1">
+              <span>LLM: <span id="wizard-llm-label" class="u-0f19432">loading...</span></span>
+              <span class="u-03dfc26">Set <code>PICARD_LLM_URL</code> / <code>PICARD_LLM_KEY</code> / <code>PICARD_LLM_MODEL</code> to use a different endpoint (Ollama, OpenAI, etc.)</span>
             </div>
           </div>
         </div>
-        <div id="wizard-result-card" class="card" style="display:none">
+        <div id="wizard-result-card" class="card" data-css="display:none">
           <div class="card-header">
             <h3 id="wizard-result-title">Generated Adapter</h3>
-            <div style="display:flex;gap:8px;margin-left:auto">
-              <button class="btn btn-sm" id="wizard-save-btn" data-on-click='{"f":"saveWizardAdapter","a":[]}' style="display:none">Save to adapters/</button>
+            <div class="u-3ce73a1">
+              <button class="btn btn-sm" id="wizard-save-btn" data-on-click='{"f":"saveWizardAdapter","a":[]}' data-css="display:none">Save to adapters/</button>
               <button class="btn btn-sm" data-on-click='{"f":"copyWizardCode","a":[]}'>Copy</button>
             </div>
           </div>
-          <div class="card-body" style="padding:0">
-            <pre id="wizard-output" style="margin:0;padding:12px 16px;overflow-x:auto;font-size:11px;line-height:1.5;max-height:500px;overflow-y:auto"></pre>
+          <div class="card-body u-41d7d7e">
+            <pre id="wizard-output" class="u-f8f2e7c"></pre>
           </div>
         </div>
-        <div id="wizard-error-card" class="card" style="display:none;border-color:var(--red,#e55)">
-          <div class="card-header"><h3 style="color:var(--red,#e55)">Validation Errors</h3></div>
-          <div class="card-body" style="padding:12px 16px">
-            <ul id="wizard-errors" style="margin:0;padding-left:20px;font-size:12px;color:var(--red,#e55)"></ul>
+        <div id="wizard-error-card" class="card" data-css="display:none;border-color:var(--red,#e55)">
+          <div class="card-header"><h3 class="u-374e91f">Validation Errors</h3></div>
+          <div class="card-body u-fdf20b9">
+            <ul id="wizard-errors" class="u-4de72c3"></ul>
           </div>
         </div>
       </div>
@@ -1173,91 +1397,91 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
       <!-- Config / Settings -->
       <div class="panel" id="panel-config">
         <!-- Network & Privacy section -->
-        <div class="card" style="margin-bottom:16px">
-          <div class="card-body" style="padding:24px">
-            <div style="display:flex;align-items:flex-start;gap:20px">
-              <div style="width:48px;height:48px;border-radius:12px;background:rgba(167,139,250,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <div class="card u-87c136d">
+          <div class="card-body u-ddaf9ee">
+            <div class="u-9aa231c">
+              <div class="u-1c86004">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
-                  <span style="font-size:15px;font-weight:600">Route All Traffic via Tor</span>
-                  <label class="toggle toggle-purple" style="margin-left:auto">
+              <div class="u-97445a8">
+                <div class="u-a9214bc">
+                  <span class="u-8da9334">Route All Traffic via Tor</span>
+                  <label class="toggle toggle-purple u-6d00061">
                     <input type="checkbox" id="settings-tor-toggle" data-on-change='{"f":"toggleGlobalTor","a":[{"$":"event"}]}'>
                     <span class="toggle-track"></span>
                     <span class="toggle-thumb"></span>
                   </label>
                 </div>
-                <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Every adapter connection routes through SOCKS5 proxy. Hides your IP from all storage services.</div>
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-                  <span id="tor-settings-dot" class="status-dot" style="background:var(--text3)"></span>
-                  <span id="tor-settings-label" style="font-size:13px;color:var(--text2)">Stopped</span>
-                  <button id="tor-settings-btn" class="btn btn-primary" style="margin-left:8px;min-width:90px" data-on-click='{"f":"torToggle","a":[]}'>Start Tor</button>
+                <div class="u-b419b20">Every adapter connection routes through SOCKS5 proxy. Hides your IP from all storage services.</div>
+                <div class="u-fb8c3aa">
+                  <span id="tor-settings-dot" class="status-dot u-d7d1638"></span>
+                  <span id="tor-settings-label" class="u-e604a32">Stopped</span>
+                  <button id="tor-settings-btn" class="btn btn-primary u-1188185" data-on-click='{"f":"torToggle","a":[]}'>Start Tor</button>
                 </div>
-                <div class="grid-3" style="gap:16px;margin-bottom:16px">
+                <div class="grid-3 u-5fb30e7">
                   <div>
-                    <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Status</div>
-                    <div style="display:flex;align-items:center;gap:6px">
-                      <span class="status-dot" style="background:var(--text3)"></span>
-                      <span style="font-size:12px;color:var(--text2)">see above</span>
+                    <div class="u-785f5b1">Status</div>
+                    <div class="u-b88d181">
+                      <span class="status-dot u-d7d1638"></span>
+                      <span class="u-3f957d0">see above</span>
                     </div>
                   </div>
                   <div>
-                    <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">SOCKS5 Proxy</div>
-                    <div id="tor-settings-socks" style="font-size:12px;font-family:var(--mono);color:var(--text)">127.0.0.1:9050</div>
+                    <div class="u-785f5b1">SOCKS5 Proxy</div>
+                    <div id="tor-settings-socks" class="u-9f9ddec">127.0.0.1:9050</div>
                   </div>
                   <div>
-                    <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Binary</div>
-                    <div id="tor-settings-binary" style="font-size:11px;font-family:var(--mono);color:var(--text2)">tor</div>
+                    <div class="u-785f5b1">Binary</div>
+                    <div id="tor-settings-binary" class="u-d331221">tor</div>
                   </div>
                 </div>
-                <div style="border-top:1px solid var(--border);padding-top:14px">
-                  <div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text)">Tor Binary</div>
-                  <div id="tor-settings-warning" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:#ef4444">
+                <div class="u-482c42a">
+                  <div class="u-32da9fe">Tor Binary</div>
+                  <div id="tor-settings-warning" data-css="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:11px;color:#ef4444">
                     Binary not found. Install Tor or set the full path below.
-                    <div style="margin-top:4px;color:var(--text2)"><code>apt install tor</code> &nbsp;·&nbsp; <code>brew install tor</code> &nbsp;·&nbsp; <code>pip install tor</code> &nbsp;·&nbsp; <a href="https://www.torproject.org/download/" target="_blank" style="color:var(--accent)">Tor Browser</a></div>
-                    <div style="margin-top:4px;font-size:11px;color:var(--text3)">Tor Browser path: <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</div>
+                    <div class="u-7de4dc1"><code>apt install tor</code> &nbsp;·&nbsp; <code>brew install tor</code> &nbsp;·&nbsp; <code>pip install tor</code> &nbsp;·&nbsp; <a href="https://www.torproject.org/download/" target="_blank" class="u-a805525">Tor Browser</a></div>
+                    <div class="u-abea3be">Tor Browser path: <code>…\Tor Browser\Browser\TorBrowser\Tor\tor.exe</code> (not firefox.exe)</div>
                   </div>
-                  <div style="display:flex;gap:8px;align-items:flex-end">
-                    <div style="flex:1">
-                      <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">Path or command</label>
-                      <div style="display:flex;gap:6px">
-                        <input type="text" id="tor-settings-binary-input" placeholder="tor" style="flex:1;font-family:var(--mono);font-size:12px">
+                  <div class="u-b559c2d">
+                    <div class="u-97445a8">
+                      <label class="u-2c3bd46">Path or command</label>
+                      <div class="u-49cd092">
+                        <input type="text" id="tor-settings-binary-input" placeholder="tor" class="u-6fcc094">
                         <button class="btn" data-on-click='{"f":"torBrowse","a":[{"$":"event"},"tor-settings-binary-input"]}'>Browse...</button>
                       </div>
                     </div>
                     <div>
-                      <label style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);display:block;margin-bottom:4px">SOCKS port</label>
-                      <input type="number" id="tor-settings-port-input" value="9050" min="1" max="65535" style="width:80px;font-size:12px">
+                      <label class="u-2c3bd46">SOCKS port</label>
+                      <input type="number" id="tor-settings-port-input" value="9050" min="1" max="65535" class="u-bdd7739">
                     </div>
                     <button class="btn btn-primary" data-on-click='{"f":"torSaveConfigFromSettings","a":[]}'>Save</button>
                   </div>
-                  <div id="tor-settings-resolved" style="font-size:11px;color:var(--text3);margin-top:5px;font-family:var(--mono)"></div>
+                  <div id="tor-settings-resolved" class="u-8e92faa"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:16px">
+        <div class="grid-2 u-87c136d">
           <!-- VPN Device -->
-          <div class="card" style="margin-bottom:0">
+          <div class="card u-ef0b7a1">
             <div class="card-header">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h4M6 14h12"/></svg>
               <h3>VPN Device</h3>
             </div>
             <div class="card-body">
-              <div style="font-size:12px;color:var(--text2);margin-bottom:16px">Bind adapter traffic to a specific network interface.</div>
-              <div style="font-size:12px;color:var(--orange);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px">
+              <div class="u-ff47f62">Bind adapter traffic to a specific network interface.</div>
+              <div class="u-d383fd3">
                 VPN device binding is configured via CLI:<br>
-                <code style="font-size:11px;color:var(--accent)">picard config set vpn_device eth0</code>
+                <code class="u-53d0ffa">picard config set vpn_device eth0</code>
               </div>
-              <div id="vpn-interfaces-list" style="margin-top:12px"></div>
+              <div id="vpn-interfaces-list" class="u-56f4356"></div>
             </div>
           </div>
 
           <!-- General Settings -->
-          <div class="card" style="margin-bottom:0">
+          <div class="card u-ef0b7a1">
             <div class="card-header"><h3>General Settings</h3></div>
             <div class="card-body">
               <div class="form-group">
@@ -1286,9 +1510,9 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
               </div>
               <div class="form-group">
                 <label>Config File</label>
-                <input type="text" id="cfg-path" disabled style="opacity:0.5">
+                <input type="text" id="cfg-path" disabled class="u-e1549fd">
               </div>
-              <div style="display:flex;gap:8px">
+              <div class="u-a76d597">
                 <button class="btn btn-primary" data-on-click='{"f":"saveConfig","a":[]}'>Save Settings</button>
                 <button class="btn" data-on-click='{"f":"initConfig","a":[]}' id="init-btn">Initialize Config</button>
               </div>
@@ -1297,18 +1521,18 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         </div>
 
         <!-- Browser Automation -->
-        <div class="card" style="margin-bottom:16px">
+        <div class="card u-87c136d">
           <div class="card-header">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
             <h3>Browser Automation</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">Playwright headless/headed per adapter</span>
+            <span class="u-423b2ae">Playwright headless/headed per adapter</span>
           </div>
           <div class="card-body">
-            <div style="font-size:12px;color:var(--text2);margin-bottom:16px">When API keys are unavailable, adapters can use Playwright to access data via browser. <strong>Headless</strong> runs invisibly; <strong>Headed</strong> opens a visible browser window (useful for login flows).</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="u-ff47f62">When API keys are unavailable, adapters can use Playwright to access data via browser. <strong>Headless</strong> runs invisibly; <strong>Headed</strong> opens a visible browser window (useful for login flows).</div>
+            <div class="u-aba76af">
               <div>
-                <div style="font-size:13px;font-weight:500">Default Browser Mode</div>
-                <div style="font-size:11px;color:var(--text3)">Applied to new adapters</div>
+                <div class="u-c4f362b">Default Browser Mode</div>
+                <div class="u-7e1f802">Applied to new adapters</div>
               </div>
               <div class="seg-control" id="default-browser-mode">
                 <button class="active" data-on-click='{"f":"setDefaultBrowserMode","a":["api",{"$":"el"}]}'>API</button>
@@ -1316,7 +1540,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
                 <button data-on-click='{"f":"setDefaultBrowserMode","a":["headed",{"$":"el"}]}'>Headed</button>
               </div>
             </div>
-            <div id="browser-mode-summary" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+            <div id="browser-mode-summary" class="u-c664a95"></div>
           </div>
         </div>
 
@@ -1324,9 +1548,9 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <div class="card">
           <div class="card-header">
             <h3>Per-Adapter Routing</h3>
-            <span style="color:var(--text3);font-size:11px;margin-left:auto">Override global settings per adapter</span>
+            <span class="u-423b2ae">Override global settings per adapter</span>
           </div>
-          <div class="card-body" style="padding:0">
+          <div class="card-body u-41d7d7e">
             <table>
               <thead>
                 <tr>
@@ -1381,7 +1605,7 @@ input[type="password"] { letter-spacing: 2px; font-family: var(--mono); }
         <label>Value</label>
         <input type="password" id="cred-value" placeholder="Enter credential value...">
       </div>
-      <div style="color:var(--text2);font-size:11px;margin-top:8px">
+      <div class="u-32014df">
         Stored securely in the OS keyring. Config.toml will reference it as
         <code>keyring:picard/&lt;adapter&gt;/&lt;param&gt;</code>
       </div>
@@ -1619,7 +1843,7 @@ async function loadFiles() {
     renderFiles(files);
   } catch (e) {
     const el = document.getElementById('files-table');
-    if (el) el.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">Failed to load files: ${escapeHtml(e.message)}</td></tr>`;
+    if (el) el.innerHTML = `<tr><td colspan="5" class="u-91b7ec5">Failed to load files: ${escapeHtml(e.message)}</td></tr>`;
   }
 }
 
@@ -1643,7 +1867,7 @@ function renderOverview() {
     <div class="stat-card">
       <div class="label">Protocol Adapters</div>
       <div class="number">${statsData.total_adapters}</div>
-      <div class="note" style="color:var(--green)">All registered</div>
+      <div class="note u-7f24e27">All registered</div>
     </div>
     <div class="stat-card">
       <div class="label">Storage Categories</div>
@@ -1670,25 +1894,25 @@ function renderOverview() {
     packages: '#84cc16', 'os-level': '#a8a29e', misc: '#94a3b8', other: '#64748b',
   };
   document.getElementById('category-chart').innerHTML = catEntries.map(([cat, count]) => `
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-      <span style="font-size:11px;color:var(--text2);width:80px;text-align:right;flex-shrink:0">${escapeHtml(cat)}</span>
-      <div style="flex:1;height:20px;background:var(--surface2);border-radius:4px;overflow:hidden">
-        <div style="height:100%;width:${(count/maxCount*100).toFixed(0)}%;background:${barColors[cat] || '#64748b'};border-radius:4px;transition:width 0.3s"></div>
+    <div class="u-145919b">
+      <span class="u-79d005e">${escapeHtml(cat)}</span>
+      <div class="u-bb7f518">
+        <div data-css="width:${(count/maxCount*100).toFixed(0)}%;background:${barColors[cat] || '#64748b'}" class="u-79b8276"></div>
       </div>
-      <span style="color:var(--accent);min-width:28px;text-align:right;font-family:var(--mono);font-size:12px">${count}</span>
+      <span class="u-ca95521">${count}</span>
     </div>
   `).join('');
 
   document.getElementById('configured-count').textContent = configuredData.length + ' configured';
   if (configuredData.length === 0) {
     document.getElementById('configured-list').innerHTML =
-      '<p style="color:var(--text2);padding:12px 0">No adapters configured yet. Go to the Adapters tab to add some.</p>';
+      '<p class="u-eb74c6e">No adapters configured yet. Go to the Adapters tab to add some.</p>';
   } else {
     document.getElementById('configured-list').innerHTML = configuredData.map((a, i) => `
       <div class="adapter-row">
-        <span class="status-dot" style="background:${a.enabled ? 'var(--green)' : 'var(--orange)'}"></span>
-        <span style="font-size:12px;font-weight:500;color:var(--text);flex:1">${escapeHtml(a.name)}</span>
-        <span style="font-size:10px;color:var(--text3);font-family:var(--mono)">${escapeHtml(a.type)}</span>
+        <span class="status-dot ${a.enabled ? 'bg-green' : 'bg-orange'}"></span>
+        <span class="u-146e884">${escapeHtml(a.name)}</span>
+        <span class="u-b349abf">${escapeHtml(a.type)}</span>
         ${a.tor_proxy ? '<span class="badge badge-tor">TOR</span>' : ''}
       </div>
     `).join('');
@@ -1717,16 +1941,16 @@ function renderAdapters() {
     const ce = configuredData.find(c => c.type === a.type);
     return `
       <tr>
-        <td style="color:var(--accent);font-weight:600">${escapeHtml(a.type)}</td>
+        <td class="u-64ac89c">${escapeHtml(a.type)}</td>
         <td><span class="badge badge-${escapeAttr(a.category)}">${escapeHtml(a.category)}</span></td>
         <td>
-          ${a.params.length === 0 ? '<span style="color:var(--text3)">none</span>' :
+          ${a.params.length === 0 ? '<span class="u-03dfc26">none</span>' :
             a.params.map(p =>
-              `<span style="color:${p.is_credential ? 'var(--orange)' : p.required ? 'var(--text)' : 'var(--text2)'}">${escapeHtml(p.name)}${p.required ? '*' : ''}</span>`
+              `<span class="${p.is_credential ? 'c-orange' : p.required ? 'c-text' : 'c-text2'}">${escapeHtml(p.name)}${p.required ? '*' : ''}</span>`
             ).join(', ')}
         </td>
         <td>${isConfigured ? '<span class="badge badge-enabled">configured</span>' : ''}${(a.category === 'hardware-vulnerability' || a.category === 'unconventional-substrate') ? ' <span class="badge badge-experimental">experimental</span>' : ''}${ce && ce.tor_proxy ? ' <span class="badge badge-tor">TOR</span>' : ''}${ce && ce.browser_mode === 'headless' ? ' <span class="badge badge-browser">HEADLESS</span>' : ''}${ce && ce.browser_mode === 'headed' ? ' <span class="badge badge-headed">HEADED</span>' : ''}</td>
-        <td style="text-align:right;display:flex;gap:4px;justify-content:flex-end">
+        <td class="u-4645a1f">
           <button class="btn btn-sm" ${onAct('click', 'openConfigure', [a])}>${isConfigured ? 'Edit' : 'Add'}</button>
           ${ce ? `<button class="btn btn-sm btn-danger" ${onAct('click', 'removeAdapter', [ce.name])}>Remove</button>` : ''}
         </td>
@@ -1757,23 +1981,23 @@ function openConfigure(adapter) {
   document.getElementById('modal-title').textContent = `Configure: ${adapter.type}`;
   document.getElementById('modal-body').innerHTML = `
     ${adapter.category === 'hardware-vulnerability' ? `
-    <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:12px 14px;margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Experimental: Hardware Vulnerability Adapter</div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.5">This adapter uses a hardware vulnerability as a storage primitive. Results are hardware-specific and non-deterministic across machines. Use only on hardware you own and control. Running against shared or cloud infrastructure is unauthorized access in most jurisdictions.</div>
+    <div class="u-902f653">
+      <div class="u-c3d3ca1">Experimental: Hardware Vulnerability Adapter</div>
+      <div class="u-e3751ad">This adapter uses a hardware vulnerability as a storage primitive. Results are hardware-specific and non-deterministic across machines. Use only on hardware you own and control. Running against shared or cloud infrastructure is unauthorized access in most jurisdictions.</div>
     </div>` : ''}
     ${adapter.category === 'unconventional-substrate' ? `
-    <div style="background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.35);border-radius:6px;padding:12px 14px;margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#c4b5fd;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Experimental: Unconventional Substrate Adapter</div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.5">This adapter uses a non-standard or ephemeral substrate (network state, process memory, hardware telemetry). Behavior is platform-specific, may require elevated privileges, and storage is not guaranteed to persist. Use only on hardware and systems you own and control.</div>
+    <div class="u-e9ecf54">
+      <div class="u-763f991">Experimental: Unconventional Substrate Adapter</div>
+      <div class="u-e3751ad">This adapter uses a non-standard or ephemeral substrate (network state, process memory, hardware telemetry). Behavior is platform-specific, may require elevated privileges, and storage is not guaranteed to persist. Use only on hardware and systems you own and control.</div>
     </div>` : ''}
     <div class="form-group">
       <label>Instance Name</label>
       <input type="text" id="cfg-name" value="${escapeAttr(name)}">
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div class="u-8f42c5f">
       <div>
-        <div style="font-size:13px;color:var(--text)">Enabled</div>
-        <div style="font-size:11px;color:var(--text3)">Accept scatter operations</div>
+        <div class="u-0cd86b0">Enabled</div>
+        <div class="u-7e1f802">Accept scatter operations</div>
       </div>
       <label class="toggle toggle-accent">
         <input type="checkbox" id="cfg-enabled" ${enabled ? 'checked' : ''}>
@@ -1781,10 +2005,10 @@ function openConfigure(adapter) {
         <span class="toggle-thumb"></span>
       </label>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div class="u-8f42c5f">
       <div>
-        <div style="font-size:13px;color:var(--purple)">Route via Tor</div>
-        <div style="font-size:11px;color:var(--text3)">SOCKS5 proxy &mdash; hides your IP</div>
+        <div class="u-b3adad5">Route via Tor</div>
+        <div class="u-7e1f802">SOCKS5 proxy &mdash; hides your IP</div>
       </div>
       <label class="toggle toggle-purple">
         <input type="checkbox" id="cfg-tor-proxy" ${torProxy ? 'checked' : ''}>
@@ -1792,10 +2016,10 @@ function openConfigure(adapter) {
         <span class="toggle-thumb"></span>
       </label>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div class="u-8f42c5f">
       <div>
-        <div style="font-size:13px;color:var(--orange)">Browser Mode</div>
-        <div style="font-size:11px;color:var(--text3)">Data access method for this adapter</div>
+        <div class="u-04ad6c4">Browser Mode</div>
+        <div class="u-7e1f802">Data access method for this adapter</div>
       </div>
       <div class="seg-control" id="cfg-browser-mode">
         <button class="${browserMode === 'api' ? 'active' : ''}" ${onAct('click', 'setBrowserMode', ['api'])}>API</button>
@@ -1803,16 +2027,16 @@ function openConfigure(adapter) {
         <button class="${browserMode === 'headed' ? 'active-orange' : ''}" ${onAct('click', 'setBrowserMode', ['headed'])}>Headed</button>
       </div>
     </div>
-    ${adapter.params.length > 0 ? '<div style="height:1px;background:var(--border);margin:16px 0"></div><div style="font-size:12px;color:var(--text2);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px">Parameters</div>' : ''}
+    ${adapter.params.length > 0 ? '<div class="u-9631cb2"></div><div class="u-ac5aaeb">Parameters</div>' : ''}
     ${adapter.params.map(p => `
       <div class="form-group">
-        <label>${escapeHtml(p.name)} ${p.required ? '<span style="color:var(--red)">*</span>' : ''} ${p.is_credential ? '<span class="lock">&#128274;</span>' : ''}</label>
+        <label>${escapeHtml(p.name)} ${p.required ? '<span class="u-45e7ae4">*</span>' : ''} ${p.is_credential ? '<span class="lock">&#128274;</span>' : ''}</label>
         <input type="${p.is_credential ? 'password' : 'text'}"
                id="param-${escapeAttr(p.name)}"
                data-param-name="${escapeAttr(p.name)}"
                value="${escapeAttr(params[p.name] || (p.default && !p.required ? p.default.replace(/^'|'$/g, '') : ''))}"
                placeholder="${escapeAttr(p.is_credential ? 'Stored in OS keyring' : (p.default || ''))}">
-        ${p.annotation ? `<span style="color:var(--text2);font-size:10px">${escapeHtml(p.annotation)}</span>` : ''}
+        ${p.annotation ? `<span class="u-f26a3c6">${escapeHtml(p.annotation)}</span>` : ''}
       </div>
     `).join('')}
   `;
@@ -1914,7 +2138,7 @@ const AUTH_BADGE = {
 
 function authBadge(auth) {
   const s = AUTH_BADGE[auth] || AUTH_BADGE.none;
-  return `<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;background:${s.bg};color:${s.fg}">${s.label}</span>`;
+  return `<span data-css="background:${s.bg};color:${s.fg}" class="u-aae6fd8">${s.label}</span>`;
 }
 
 async function loadCredPanel() {
@@ -1938,7 +2162,7 @@ async function loadCredPanel() {
   } catch (e) {
     console.error('loadCredPanel', e);
     const tbody = document.getElementById('cred-families-body');
-    if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="color:var(--red);padding:16px">Failed to load credentials: ${escapeHtml(e.message)}</td></tr>`;
+    if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="u-91b7ec5">Failed to load credentials: ${escapeHtml(e.message)}</td></tr>`;
     toast('Failed to load credentials panel: ' + e.message, true);
   }
 }
@@ -1967,30 +2191,30 @@ function filterCredFamilies() {
   }
 
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text2);text-align:center;padding:20px">No results</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="u-b4cec7f">No results</td></tr>';
     return;
   }
 
   function familyRow(f) {
     const envCell = f.token_env
-      ? `<code style="font-size:11px;color:var(--accent)">${escapeHtml(f.token_env)}</code>`
-      : `<span style="color:var(--text3);font-size:11px">none</span>`;
+      ? `<code class="u-53d0ffa">${escapeHtml(f.token_env)}</code>`
+      : `<span class="u-a37f4e4">none</span>`;
     const setBtn = f.token_env
       ? `<button class="btn btn-sm" ${onAct('click', 'openEnvVarModal', [f.family, f.token_env])}>Set</button>`
       : '';
     return `<tr>
-      <td style="font-weight:600">${escapeHtml(f.family)}</td>
-      <td style="color:var(--text2);font-size:12px">${f.count}</td>
+      <td class="u-eed0f8f">${escapeHtml(f.family)}</td>
+      <td class="u-10b16ac">${f.count}</td>
       <td>${envCell}</td>
       <td>${authBadge(f.auth_type)}</td>
-      <td style="text-align:right">${setBtn}</td>
+      <td class="u-54c2afb">${setBtn}</td>
     </tr>`;
   }
 
   let html = '';
   if (withCreds.length) html += withCreds.map(familyRow).join('');
   if (withoutCreds.length && !q) {
-    html += `<tr><td colspan="5" style="color:var(--text3);font-size:11px;padding:6px 12px;background:var(--bg)">Protocols and file formats (no credentials needed)</td></tr>`;
+    html += `<tr><td colspan="5" class="u-3d524de">Protocols and file formats (no credentials needed)</td></tr>`;
     html += withoutCreds.map(familyRow).join('');
   } else if (withoutCreds.length) {
     html += withoutCreds.map(familyRow).join('');
@@ -2115,19 +2339,19 @@ function renderCredentials() {
 
   if (rows.length === 0) {
     document.getElementById('cred-table').innerHTML =
-      '<tr><td colspan="4" style="color:var(--text2);text-align:center;padding:20px">No configured adapters with credential fields.</td></tr>';
+      '<tr><td colspan="4" class="u-b4cec7f">No configured adapters with credential fields.</td></tr>';
     return;
   }
 
   document.getElementById('cred-table').innerHTML = rows.map(({ cfg, credFields }) => `
     <tr>
-      <td style="color:var(--accent)">${escapeHtml(cfg.name)}</td>
+      <td class="u-a805525">${escapeHtml(cfg.name)}</td>
       <td>${escapeHtml(cfg.type)}</td>
       <td>${credFields.map(f => {
         const hasValue = cfg.params[f.name] && (cfg.params[f.name] === '***' || cfg.params[f.name].startsWith('keyring:'));
-        return `<span style="color:${hasValue ? 'var(--green)' : 'var(--orange)'}">${hasValue ? '&#9679;' : '&#9675;'} ${escapeHtml(f.name)}</span>`;
+        return `<span class="${hasValue ? 'c-green' : 'c-orange'}">${hasValue ? '&#9679;' : '&#9675;'} ${escapeHtml(f.name)}</span>`;
       }).join('&nbsp;&nbsp;')}</td>
-      <td style="text-align:right">
+      <td class="u-54c2afb">
         ${credFields.map(f => `<button class="btn btn-sm" ${onAct('click', 'openCredential', [cfg.name, f.name])}>Set ${escapeHtml(f.name)}</button>`).join(' ')}
       </td>
     </tr>
@@ -2192,13 +2416,13 @@ function renderRaid() {
 
   const listEl = document.getElementById('raid-adapter-list');
   if (configuredData.length === 0) {
-    listEl.innerHTML = '<span style="color:var(--text2)">Configure adapters first to build a RAID pool.</span>';
+    listEl.innerHTML = '<span class="u-5d91f11">Configure adapters first to build a RAID pool.</span>';
   } else {
     listEl.innerHTML = configuredData.map(a => `
-      <label style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer">
+      <label class="u-864b95c">
         <input type="checkbox" class="raid-adapter-cb" value="${escapeAttr(a.name)}" ${a.enabled ? 'checked' : ''}>
-        <span style="color:var(--accent)">${escapeHtml(a.name)}</span>
-        <span style="color:var(--text2);font-size:11px">(${escapeHtml(a.type)})</span>
+        <span class="u-a805525">${escapeHtml(a.name)}</span>
+        <span class="u-51f2108">(${escapeHtml(a.type)})</span>
       </label>
     `).join('');
   }
@@ -2219,7 +2443,7 @@ function updateRaidVis() {
   const info = document.getElementById('raid-info');
 
   if (selected.length < 2) {
-    vis.innerHTML = '<span style="color:var(--text2)">Select at least 2 adapters</span>';
+    vis.innerHTML = '<span class="u-5d91f11">Select at least 2 adapters</span>';
     info.textContent = '';
     return;
   }
@@ -2245,10 +2469,10 @@ function updateRaidVis() {
 
   vis.innerHTML = labels.map(l => `
     <div class="raid-disk">
-      <div class="fill" style="height:60%"></div>
+      <div class="fill u-2ea7fe0"></div>
       <div class="label">
-        <div style="color:${l.color};font-weight:bold;font-size:11px">${l.role}</div>
-        <div style="font-size:9px;margin-top:4px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(l.name)}</div>
+        <div data-css="color:${l.color}" class="u-5b80f40">${l.role}</div>
+        <div class="u-3d701b9">${escapeHtml(l.name)}</div>
       </div>
     </div>
   `).join('');
@@ -2262,8 +2486,8 @@ function updateRaidVis() {
     raid10: `${selected.length / 2} mirror groups, 50% overhead`,
   }[level];
   info.innerHTML = valid
-    ? `<span style="color:var(--green)">&#10003;</span> Valid configuration: ${storageNote}`
-    : `<span style="color:var(--red)">&#10007;</span> Need at least ${minReq} adapters${level === 'raid10' ? ' (even count)' : ''}`;
+    ? `<span class="u-7f24e27">&#10003;</span> Valid configuration: ${storageNote}`
+    : `<span class="u-45e7ae4">&#10007;</span> Need at least ${minReq} adapters${level === 'raid10' ? ' (even count)' : ''}`;
 }
 
 async function saveRaidConfig() {
@@ -2303,7 +2527,7 @@ async function loadRaidConfig() {
 function renderRoutingTable() {
   const tbody = document.getElementById('routing-table');
   if (configuredData.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text2);text-align:center;padding:20px">No configured adapters.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="u-b4cec7f">No configured adapters.</td></tr>';
     return;
   }
   tbody.innerHTML = configuredData.map(a => {
@@ -2311,14 +2535,14 @@ function renderRoutingTable() {
     return `
     <tr>
       <td>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="status-dot" style="background:${a.enabled ? 'var(--green)' : 'var(--text3)'}"></span>
-          <span style="font-weight:500">${escapeHtml(a.name)}</span>
+        <div class="u-015a5e7">
+          <span class="status-dot ${a.enabled ? 'bg-green' : 'bg-text3'}"></span>
+          <span class="u-02a2d33">${escapeHtml(a.name)}</span>
         </div>
       </td>
-      <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${escapeHtml(a.type)}</td>
+      <td class="u-c3b4a52">${escapeHtml(a.type)}</td>
       <td>
-        <div class="seg-control" style="transform:scale(0.85);transform-origin:left">
+        <div class="seg-control u-695067a">
           <button class="${bm === 'api' ? 'active' : ''}" ${onAct('click', 'updateAdapterBrowserMode', [a.name, 'api'])}>API</button>
           <button class="${bm === 'headless' ? 'active-orange' : ''}" ${onAct('click', 'updateAdapterBrowserMode', [a.name, 'headless'])}>HL</button>
           <button class="${bm === 'headed' ? 'active-orange' : ''}" ${onAct('click', 'updateAdapterBrowserMode', [a.name, 'headed'])}>HD</button>
@@ -2407,11 +2631,11 @@ function renderBrowserSummary() {
   const counts = { api: 0, headless: 0, headed: 0 };
   configuredData.forEach(a => { counts[a.browser_mode || 'api']++; });
   el.innerHTML = Object.entries(counts).map(([mode, count]) => `
-    <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:var(--surface2);border:1px solid var(--border)">
-      <span style="font-size:20px;font-weight:700;color:${mode === 'api' ? 'var(--accent)' : 'var(--orange)'}">${count}</span>
+    <div class="u-c114ecb">
+      <span class="${mode === 'api' ? 'c-accent' : 'c-orange'} u-62ba2f8">${count}</span>
       <div>
-        <div style="font-size:12px;font-weight:500;text-transform:uppercase">${escapeHtml(mode)}</div>
-        <div style="font-size:10px;color:var(--text3)">adapter${count !== 1 ? 's' : ''}</div>
+        <div class="u-75ceeb4">${escapeHtml(mode)}</div>
+        <div class="u-ff3e922">adapter${count !== 1 ? 's' : ''}</div>
       </div>
     </div>
   `).join('');
@@ -2422,17 +2646,17 @@ function renderBrowserSummary() {
 function renderFiles(files) {
   const tbody = document.getElementById('files-table');
   if (files.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text2);text-align:center;padding:20px">No files stored yet. Use <code>picard put</code> to scatter a file.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="u-b4cec7f">No files stored yet. Use <code>picard put</code> to scatter a file.</td></tr>';
     return;
   }
   tbody.innerHTML = files.map(f => `
     <tr>
-      <td style="color:var(--accent)">${escapeHtml(f.path)}</td>
+      <td class="u-a805525">${escapeHtml(f.path)}</td>
       <td>${formatBytes(f.original_size)}</td>
       <td>${f.total_blocks}</td>
       <td>${f.total_chunks}</td>
-      <td>${f.adapters.map(a => `<span class="badge badge-${escapeAttr(getCat(a))}" style="margin:1px">${escapeHtml(a)}</span>`).join(' ')}</td>
-      <td style="color:var(--text2)">${f.created_at ? new Date(f.created_at).toLocaleString() : '-'}</td>
+      <td>${f.adapters.map(a => `<span class="badge badge-${escapeAttr(getCat(a))} u-0e34927">${escapeHtml(a)}</span>`).join(' ')}</td>
+      <td class="u-5d91f11">${f.created_at ? new Date(f.created_at).toLocaleString() : '-'}</td>
     </tr>
   `).join('');
 }
@@ -2525,12 +2749,12 @@ let fsCurrentPath = '/';
 
 function fsBreadcrumb(path) {
   const parts = path === '/' ? [''] : path.split('/');
-  let html = '<a href="#" ' + onAct('click', 'loadFsLs', ['/'], {p: true}) + ' style="color:var(--accent)">/</a>';
+  let html = '<a href="#" ' + onAct('click', 'loadFsLs', ['/'], {p: true}) + ' class="u-a805525">/</a>';
   let accum = '';
   for (let i = 1; i < parts.length; i++) {
     accum += '/' + parts[i];
     const p = accum;
-    html += ` <span style="color:var(--text3)">/</span> <a href="#" ${onAct('click', 'loadFsLs', [p], {p: true})} style="color:var(--accent)">${escapeHtml(parts[i])}</a>`;
+    html += ` <span class="u-03dfc26">/</span> <a href="#" ${onAct('click', 'loadFsLs', [p], {p: true})} class="u-a805525">${escapeHtml(parts[i])}</a>`;
   }
   return html;
 }
@@ -2558,7 +2782,7 @@ async function loadFsLs(path) {
     loadFsTree();
     loadFsDeleted();
   } catch (e) {
-    document.getElementById('fs-file-table').innerHTML = `<tr><td colspan="6" style="color:var(--text2);padding:16px">${escapeHtml(e.message)}</td></tr>`;
+    document.getElementById('fs-file-table').innerHTML = `<tr><td colspan="6" class="u-e19e6fe">${escapeHtml(e.message)}</td></tr>`;
   }
 }
 
@@ -2568,30 +2792,30 @@ async function loadFsTree() {
     const files = (raw || []).map(normalizeFsEntry);
     const dirs = files.filter(f => f.type === 'directory');
     if (dirs.length === 0) {
-      document.getElementById('fs-tree').innerHTML = '<div style="color:var(--text2)">No directories</div>';
+      document.getElementById('fs-tree').innerHTML = '<div class="u-5d91f11">No directories</div>';
       return;
     }
     document.getElementById('fs-tree').innerHTML = dirs.map(d => `
-      <div style="padding:4px 8px;cursor:pointer;border-radius:6px;${d.path === fsCurrentPath ? 'background:var(--surface2)' : ''}"
+      <div class="${d.path === fsCurrentPath ? 'bg-surface2' : ''} u-03d6666"
            ${onAct('click', 'loadFsLs', [d.path])}>
-        <span style="color:var(--accent2)">&#128193;</span> ${escapeHtml(d.name)}
+        <span class="u-313aee2">&#128193;</span> ${escapeHtml(d.name)}
       </div>
     `).join('');
-  } catch { document.getElementById('fs-tree').innerHTML = '<div style="color:var(--text2)">Unavailable</div>'; }
+  } catch { document.getElementById('fs-tree').innerHTML = '<div class="u-5d91f11">Unavailable</div>'; }
 }
 
 function renderFsTable(files) {
   const tbody = document.getElementById('fs-file-table');
   if (!files.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text2);padding:16px">Empty directory</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="u-e19e6fe">Empty directory</td></tr>';
     return;
   }
   tbody.innerHTML = files.map(f => {
     const isDir = f.type === 'directory';
     const icon = isDir ? '&#128193;' : f.type === 'symlink' ? '&#128279;' : '&#128196;';
     const nameHtml = isDir
-      ? `<a href="#" ${onAct('click', 'loadFsLs', [f.path], {p: true})} style="color:var(--accent2)">${escapeHtml(f.name)}</a>`
-      : `<a href="#" ${onAct('click', 'showFsStat', [f.path], {p: true})} style="color:var(--accent)">${escapeHtml(f.name)}</a>`;
+      ? `<a href="#" ${onAct('click', 'loadFsLs', [f.path], {p: true})} class="u-313aee2">${escapeHtml(f.name)}</a>`
+      : `<a href="#" ${onAct('click', 'showFsStat', [f.path], {p: true})} class="u-a805525">${escapeHtml(f.name)}</a>`;
     return `<tr>
       <td>${icon} ${nameHtml}</td>
       <td>${escapeHtml(f.type || '-')}</td>
@@ -2610,21 +2834,21 @@ async function showFsStat(path) {
     const detail = document.getElementById('fs-detail');
     document.getElementById('fs-detail-title').textContent = path;
     document.getElementById('fs-detail-body').innerHTML = `
-      <div class="grid-2" style="gap:8px;font-size:12px">
+      <div class="grid-2 u-ac0a2ba">
         <div><b>Type:</b> ${escapeHtml(s.type)}</div>
         <div><b>Size:</b> ${fmtSize(s.size)}</div>
         <div><b>Mode:</b> ${s.mode != null ? '0' + s.mode.toString(8) : '-'}</div>
         <div><b>Version:</b> ${s.version}</div>
         <div><b>Blocks:</b> ${s.total_blocks}</div>
         <div><b>Block size:</b> ${s.block_size}</div>
-        <div><b>Manifest:</b> <span style="font-family:var(--mono);font-size:11px">${escapeHtml(s.manifest_id || '-')}</span></div>
-        <div><b>Hash:</b> <span style="font-family:var(--mono);font-size:11px">${s.plaintext_hash ? escapeHtml(s.plaintext_hash.slice(0, 16)) + '...' : '-'}</span></div>
+        <div><b>Manifest:</b> <span class="u-bb20f09">${escapeHtml(s.manifest_id || '-')}</span></div>
+        <div><b>Hash:</b> <span class="u-bb20f09">${s.plaintext_hash ? escapeHtml(s.plaintext_hash.slice(0, 16)) + '...' : '-'}</span></div>
         <div><b>Symlink:</b> ${escapeHtml(s.symlink_target || '-')}</div>
         <div><b>nlink:</b> ${s.nlink ?? '-'}</div>
         <div><b>uid/gid:</b> ${s.uid}/${s.gid}</div>
         <div><b>Parent:</b> ${escapeHtml(s.parent_path || '/')}</div>
       </div>
-      ${versions.length > 1 ? '<h4 style="margin-top:12px">Version History</h4><table><thead><tr><th>Version</th><th>Type</th><th>Size</th><th>Created</th></tr></thead><tbody>' +
+      ${versions.length > 1 ? '<h4 class="u-56f4356">Version History</h4><table><thead><tr><th>Version</th><th>Type</th><th>Size</th><th>Created</th></tr></thead><tbody>' +
         versions.map(v => `<tr><td>v${v.version}</td><td>${escapeHtml(v.file_type || '-')}</td><td>${fmtSize(v.original_size)}</td><td>${escapeHtml(v.created_at || '-')}</td></tr>`).join('') +
         '</tbody></table>' : ''}
     `;
@@ -2660,9 +2884,9 @@ async function loadFsDeleted() {
     document.getElementById('fs-deleted-count').textContent = rows.length + ' hidden';
     document.getElementById('fs-deleted-table').innerHTML = rows.map(r => `
       <tr>
-        <td style="font-family:var(--mono)">${escapeHtml(r.path)}</td>
+        <td class="u-0f19432">${escapeHtml(r.path)}</td>
         <td>${escapeHtml(r.deleted_at || '')}</td>
-        <td>${r.last_version ? 'v' + r.last_version + ', ' + formatBytes(r.last_size) : '<span style="color:var(--text3)">history purged</span>'}</td>
+        <td>${r.last_version ? 'v' + r.last_version + ', ' + formatBytes(r.last_size) : '<span class="u-03dfc26">history purged</span>'}</td>
         <td>
           ${r.last_version ? `<button class="btn btn-sm" ${onAct('click', 'fsUndelete', [r.path])}>Restore</button>` : ''}
           <button class="btn btn-sm btn-danger" ${onAct('click', 'fsPurge', [r.path])}>Purge</button>
@@ -2695,17 +2919,17 @@ async function loadPeers() {
     const peers = await api('/peers');
     const tbody = document.getElementById('peers-table');
     if (!peers.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text2);padding:16px">No peers registered</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="u-e19e6fe">No peers registered</td></tr>';
       return;
     }
     tbody.innerHTML = peers.map(p => `<tr>
       <td><span class="badge badge-${p.status === 'online' ? 'enabled' : 'disabled'}">${escapeHtml(p.status)}</span></td>
-      <td style="font-family:var(--mono);font-size:12px">${escapeHtml(p.url)}</td>
+      <td class="u-e1e124f">${escapeHtml(p.url)}</td>
       <td>${(p.adapters || []).length}</td>
       <td>${p.last_seen ? new Date(p.last_seen * 1000).toLocaleString() : '-'}</td>
       <td><button class="btn btn-sm btn-danger" ${onAct('click', 'removePeer', [p.url])}>Remove</button></td>
     </tr>`).join('');
-  } catch { document.getElementById('peers-table').innerHTML = '<tr><td colspan="5" style="color:var(--text2);padding:16px">Unavailable</td></tr>'; }
+  } catch { document.getElementById('peers-table').innerHTML = '<tr><td colspan="5" class="u-e19e6fe">Unavailable</td></tr>'; }
 }
 
 async function addPeer() {
@@ -2735,11 +2959,11 @@ async function loadJournal() {
     const entries = await api('/journal');
     const el = document.getElementById('journal-status');
     if (!entries.length) {
-      el.innerHTML = '<span style="color:var(--green)">Clean — no incomplete journal entries</span>';
+      el.innerHTML = '<span class="u-7f24e27">Clean — no incomplete journal entries</span>';
       return;
     }
-    el.innerHTML = `<span style="color:var(--yellow)">${entries.length} incomplete entries</span><br>` +
-      entries.map(e => `<div style="margin-top:4px"><code>${escapeHtml(e.path)}</code> — ${escapeHtml(e.state)} (${escapeHtml(e.operation)})</div>`).join('');
+    el.innerHTML = `<span class="u-b9b9861">${entries.length} incomplete entries</span><br>` +
+      entries.map(e => `<div class="u-96ad609"><code>${escapeHtml(e.path)}</code> — ${escapeHtml(e.state)} (${escapeHtml(e.operation)})</div>`).join('');
   } catch { document.getElementById('journal-status').textContent = 'Unavailable'; }
 }
 
@@ -2855,7 +3079,7 @@ async function loadHealth() {
     summary.textContent = s.healthy + ' healthy, ' + s.errors + ' errors, ' + s.disabled + ' disabled';
 
     if (data.adapters.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text2);padding:16px;text-align:center">No adapters configured</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="u-2992d92">No adapters configured</td></tr>';
       return;
     }
 
@@ -2863,17 +3087,17 @@ async function loadHealth() {
       const dot = a.status === 'healthy' ? 'var(--green)' : a.status === 'error' ? 'var(--red)' : 'var(--text3)';
       const badge = a.status === 'healthy' ? 'badge-enabled' : a.status === 'error' ? 'badge-disabled' : '';
       return `<tr>
-        <td><span class="status-dot" style="background:${dot};display:inline-block;vertical-align:middle"></span> <span class="badge ${badge}">${escapeHtml(a.status)}</span></td>
-        <td style="font-weight:500">${escapeHtml(a.name)}</td>
-        <td style="font-family:var(--mono);font-size:11px;color:var(--text2)">${escapeHtml(a.type)}</td>
-        <td style="font-family:var(--mono)">${a.latency_ms != null ? a.latency_ms.toFixed(1) + ' ms' : '-'}</td>
-        <td style="font-family:var(--mono)">${a.chunks != null ? a.chunks : '-'}</td>
-        <td style="color:var(--red);font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${a.error ? escapeAttr(a.error) : ''}">${a.error ? escapeHtml(a.error) : '-'}</td>
+        <td><span class="status-dot u-a39737b" data-css="background:${dot}"></span> <span class="badge ${badge}">${escapeHtml(a.status)}</span></td>
+        <td class="u-02a2d33">${escapeHtml(a.name)}</td>
+        <td class="u-c3b4a52">${escapeHtml(a.type)}</td>
+        <td class="u-0f19432">${a.latency_ms != null ? a.latency_ms.toFixed(1) + ' ms' : '-'}</td>
+        <td class="u-0f19432">${a.chunks != null ? a.chunks : '-'}</td>
+        <td title="${a.error ? escapeAttr(a.error) : ''}" class="u-025dc2f">${a.error ? escapeHtml(a.error) : '-'}</td>
       </tr>`;
     }).join('');
   } catch (e) {
     card.style.display = 'block';
-    if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="color:var(--red);padding:16px">
+    if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="u-91b7ec5">
       Health check failed: ${escapeHtml(e.message)}
       &nbsp;<button class="btn btn-sm" ${onAct('click', 'loadHealth', [])}>Retry</button>
     </td></tr>`;
@@ -2887,31 +3111,31 @@ document.addEventListener('DOMContentLoaded', () => { setTimeout(loadHealth, 500
 async function loadDocsCoverage() {
   const body = document.getElementById('docs-coverage-body');
   if (!body) return;
-  body.innerHTML = '<span style="color:var(--text3);font-size:12px">Loading...</span>';
+  body.innerHTML = '<span class="u-989bc2a">Loading...</span>';
   try {
     const r = await fetch('/api/adapters/docs-status?top_n=8');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const d = await r.json();
     const families = (d.top_families || []).slice(0, 6).map(f =>
-      `<span style="font-family:var(--mono);font-size:11px;background:var(--bg2);padding:2px 6px;border-radius:4px">${f.family} <strong>${f.count}</strong></span>`
+      `<span class="u-fab1362">${f.family} <strong>${f.count}</strong></span>`
     ).join(' ');
     body.innerHTML = `
-      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <div class="u-79a122a">
         <div>
-          <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:var(--accent)">${d.total_missing.toLocaleString()}</div>
-          <div style="font-size:11px;color:var(--text3)">adapters missing <code>_API_DOCS_URL</code></div>
+          <div class="u-7562e23">${d.total_missing.toLocaleString()}</div>
+          <div class="u-7e1f802">adapters missing <code>_API_DOCS_URL</code></div>
         </div>
-        <div style="flex:1">
-          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Top families to verify:</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">${families}</div>
+        <div class="u-97445a8">
+          <div class="u-14fbdbd">Top families to verify:</div>
+          <div class="u-8baf0a1">${families}</div>
         </div>
-        <div style="font-size:11px;color:var(--text3)">
+        <div class="u-7e1f802">
           Use <code>picard wizard &lt;url&gt;</code> or the<br>
           <code>update-adapter</code> skill to fix in waves.
         </div>
       </div>`;
   } catch(e) {
-    body.innerHTML = `<span style="color:var(--text3);font-size:12px">Could not load coverage data</span>`;
+    body.innerHTML = `<span class="u-989bc2a">Could not load coverage data</span>`;
   }
 }
 
@@ -2920,7 +3144,7 @@ async function runCheckDocs() {
   const body = document.getElementById('check-docs-body');
   const btn = document.getElementById('check-docs-btn');
   if (!body) return;
-  body.innerHTML = '<span style="color:var(--text3);font-size:12px">Fetching docs and comparing hashes... this may take a minute.</span>';
+  body.innerHTML = '<span class="u-989bc2a">Fetching docs and comparing hashes... this may take a minute.</span>';
   if (btn) btn.disabled = true;
   try {
     const payload = adapterName ? { adapter_name: adapterName } : { check_all: true };
@@ -2937,36 +3161,36 @@ async function runCheckDocs() {
     const unchanged = d.unchanged || 0;
     const noUrl = d.no_url || 0;
 
-    let html = `<div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;font-size:12px">
-      <span><strong style="color:var(--accent)">${unchanged}</strong> unchanged</span>
-      <span><strong style="color:${changed.length ? '#f59e0b' : 'var(--text2)'}">${changed.length}</strong> changed</span>
-      <span><strong style="color:var(--text2)">${newHashes.length}</strong> new (no hash yet)</span>
-      <span><strong style="color:var(--text3)">${errors.length}</strong> unreachable</span>
-      <span><strong style="color:var(--text3)">${noUrl}</strong> no URL</span>
+    let html = `<div class="u-2988517">
+      <span><strong class="u-a805525">${unchanged}</strong> unchanged</span>
+      <span><strong class="${changed.length ? 'c-amber' : 'c-text2'}">${changed.length}</strong> changed</span>
+      <span><strong class="u-5d91f11">${newHashes.length}</strong> new (no hash yet)</span>
+      <span><strong class="u-03dfc26">${errors.length}</strong> unreachable</span>
+      <span><strong class="u-03dfc26">${noUrl}</strong> no URL</span>
     </div>`;
 
     if (changed.length) {
-      html += `<div style="font-size:11px;font-weight:600;color:#f59e0b;margin-bottom:6px">Changed specs (re-verify these):</div>`;
-      html += `<div style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto">`;
+      html += `<div class="u-15c345d">Changed specs (re-verify these):</div>`;
+      html += `<div class="u-7099603">`;
       for (const c of changed) {
-        html += `<div style="background:var(--bg2);border-radius:6px;padding:8px 10px;font-size:11px">
-          <div style="font-family:var(--mono);font-weight:600">${escapeHtml(c.adapter || '')}</div>
-          <div style="color:var(--text3);margin:2px 0">${escapeHtml(c.url || '')}</div>
-          <div style="color:var(--text3)"><span style="color:#ef4444">${escapeHtml(c.old_hash || 'none')}</span> &rarr; <span style="color:#22c55e">${escapeHtml(c.new_hash || '?')}</span></div>
+        html += `<div class="u-ce58ef8">
+          <div class="u-a2e2a08">${escapeHtml(c.adapter || '')}</div>
+          <div class="u-44981f4">${escapeHtml(c.url || '')}</div>
+          <div class="u-03dfc26"><span class="u-b0eb59c">${escapeHtml(c.old_hash || 'none')}</span> &rarr; <span class="u-f918b2a">${escapeHtml(c.new_hash || '?')}</span></div>
         </div>`;
       }
       html += `</div>`;
     } else if (unchanged > 0) {
-      html += `<div style="font-size:12px;color:var(--text3);margin-top:4px">All reachable docs match stored hashes.</div>`;
+      html += `<div class="u-9ad3285">All reachable docs match stored hashes.</div>`;
     }
 
     if (newHashes.length) {
-      html += `<div style="font-size:11px;color:var(--text3);margin-top:8px">${newHashes.length} adapters need <code>--populate</code> to store initial hashes.</div>`;
+      html += `<div class="u-55d088e">${newHashes.length} adapters need <code>--populate</code> to store initial hashes.</div>`;
     }
 
     body.innerHTML = html;
   } catch(e) {
-    body.innerHTML = `<span style="color:var(--text3);font-size:12px">Check failed: ${e.message}</span>`;
+    body.innerHTML = `<span class="u-989bc2a">Check failed: ${e.message}</span>`;
   } finally {
     if (btn) btn.disabled = false;
   }
