@@ -13,7 +13,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
-from picard.envelope import extract_correlation_tag
+from picard.envelope import wire_tag
 
 _API_DOCS_URL  = "https://pubs.opengroup.org/onlinepubs/9699919799/functions/open.html"
 _API_VERSION   = "posix"
@@ -48,13 +48,7 @@ class FilesystemAdapter(Adapter):
         d.mkdir(parents=True, exist_ok=True)
         return d / f"b{block_index}_c{chunk_index}.pchk"
 
-    @staticmethod
-    def _tag_of(encoded_chunk: str) -> str | None:
-        """The correlation tag (hex) of a sealed envelope, or None if this is not one."""
-        try:
-            return extract_correlation_tag(bytes.fromhex(encoded_chunk)).hex()
-        except ValueError:
-            return None
+    _tag_of = staticmethod(wire_tag)
 
     def _opaque_path(self, encoded_chunk: str) -> Path:
         """Sealed chunks carry no manifest or block numbers, so they are filed by content hash,
@@ -72,7 +66,9 @@ class FilesystemAdapter(Adapter):
         try:
             chunk = Chunk.decode(encoded_chunk)
         except ValueError:
-            # not a PCHK string: a sealed envelope (key ring) or another opaque payload
+            chunk = None
+        if chunk is None or wire_tag(encoded_chunk) is not None:
+            # a sealed envelope (key ring), a tagged RAID piece, or another opaque payload
             p = self._opaque_path(encoded_chunk)
         else:
             p = self._chunk_path(chunk.manifest_id, chunk.block_index, chunk.chunk_index)

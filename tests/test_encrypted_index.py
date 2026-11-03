@@ -321,9 +321,12 @@ class TestHardKillWithAnEncryptedIndex:
         result = await recover(tmp_path, can_list=True)
         assert result["recovered"] == 1 and chunk_files(tmp_path) == []
 
-    async def test_without_a_checkpoint_or_listing_the_loss_is_bounded_by_the_interval(self, tmp_path):
-        # the documented limit: no listing and no periodic checkpoint means chunks stay
+    async def test_without_a_checkpoint_or_listing_the_chunk_log_still_finds_them(self, tmp_path):
+        # no listing and no periodic checkpoint: the index never saw the chunks, but each was
+        # appended to the encrypted chunk log next to it. (This used to leave them behind.)
         kill_put(tmp_path, interval=3600, can_list=False, kill_at=4)
         result = await recover(tmp_path, can_list=False)
         assert result["recovered"] == 1
-        assert len(chunk_files(tmp_path)) == 4
+        # the 4th landed an instant before the kill, before it could be logged
+        assert result["cleaned_chunks"] == 3
+        assert len(chunk_files(tmp_path)) == 1

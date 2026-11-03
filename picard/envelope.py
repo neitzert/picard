@@ -19,6 +19,7 @@ readable afterwards.
 from __future__ import annotations
 
 import os
+import re
 import struct
 import threading
 
@@ -99,6 +100,29 @@ def unseal(envelope: bytes, sub_key: SubKey) -> str:
         nonce, ciphertext, associated_data=correlation_tag
     )
     return plaintext.decode()
+
+
+_TAG_IN_GROUP = re.compile(r"^__t([0-9a-f]{16})_")
+_TAG_PREFIX = re.compile(r"^T([0-9a-f]{16}):")
+
+
+def wire_tag(wire: str) -> str | None:
+    """The correlation tag (16 hex characters) a stored string carries, or None.
+
+    Three shapes carry one: a sealed envelope (hex, tag inside), a RAID piece wrapped in a chunk
+    whose manifest id starts ``__t<tag>_``, and an erasure shard prefixed ``T<tag>:``. The RAID
+    pool adds the last two so that its pieces, which are not envelopes, can still be found by tag.
+    """
+    if wire.startswith("PCHK:"):
+        m = _TAG_IN_GROUP.match(wire[5:].split(":", 2)[1] if wire.count(":") >= 2 else "")
+        return m.group(1) if m else None
+    m = _TAG_PREFIX.match(wire)
+    if m:
+        return m.group(1)
+    try:
+        return extract_correlation_tag(bytes.fromhex(wire)).hex()
+    except ValueError:
+        return None
 
 
 def extract_correlation_tag(envelope: bytes) -> bytes:

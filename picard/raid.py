@@ -23,6 +23,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
+from picard.envelope import wire_tag
 
 
 class RaidLevel(str, Enum):
@@ -135,9 +136,15 @@ class RaidPool(Adapter):
         self._erasure_m = erasure_m
 
         self._adapters = list(adapters)
-        self._adapter_map: dict[str, Adapter] = {
-            a.profile().name: a for a in self._adapters
-        }
+        # Members are told apart by the name in the refs they return. Adapters of one type (three
+        # filesystem directories, two accounts of one service) all report the same name, which
+        # sent a read or delete for one member to another. Such members get "<name>#<position>".
+        # Refs stored before this keep the bare name and resolve as they always did (last wins).
+        names = [a.profile().name for a in self._adapters]
+        self._raw_names = names
+        self._ids = [n if names.count(n) == 1 else f"{n}#{i}" for i, n in enumerate(names)]
+        self._adapter_map: dict[str, Adapter] = dict(zip(self._ids, self._adapters))
+        self._legacy_map: dict[str, Adapter] = dict(zip(names, self._adapters))
         self._level = level
         self._mirror_count = min(mirror_count, len(adapters))
         self._counter = 0
@@ -157,6 +164,63 @@ class RaidPool(Adapter):
             persistent=all_persistent,
             ordered=False,
         )
+
+    def _label(self, i: int, ref: StoredChunkRef) -> StoredChunkRef:
+        """A member's ref, named so the pool can tell which member holds it."""
+        if self._ids[i] == ref.adapter_name:
+            return ref
+        return StoredChunkRef(adapter_name=self._ids[i], location=ref.location)
+
+    def _raw(self, ref: StoredChunkRef) -> StoredChunkRef:
+        """The ref as the member itself knows it, for handing back to the member."""
+        try:
+            i = self._ids.index(ref.adapter_name)
+        except ValueError:
+            return ref
+        return StoredChunkRef(adapter_name=self._raw_names[i], location=ref.location)
+
+    async def _wr(self, i: int, encoded: str) -> StoredChunkRef:
+        return self._label(i, await self._adapters[i].write_chunk(encoded))
+
+    @staticmethod
+    def _single_ref(pool_name: str, ref: StoredChunkRef) -> StoredChunkRef:
+        """A pool-level ref that stands for one member's piece, so the pool can delete it."""
+        return StoredChunkRef(adapter_name=pool_name, location=RaidRef(refs=(ref,)).pack())
+
+    async def list_sealed(self, tags: Sequence[str]) -> Sequence[StoredChunkRef]:
+        """Pieces of sealed chunks, one pool-level ref per member piece.
+
+        A put killed half way leaves pieces on some members and no ref anywhere. Mirrors keep
+        the envelope whole; RAID 5 and erasure pieces carry the tag in their wrapper.
+        """
+        results = await asyncio.gather(
+            *(a.list_sealed(tags) for a in self._adapters), return_exceptions=True,
+        )
+        name = self.profile().name
+        seen: set[tuple[str, str]] = set()
+        out: list[StoredChunkRef] = []
+        for i, res in enumerate(results):
+            if isinstance(res, BaseException):
+                continue
+            for r in res:
+                r = self._label(i, r)
+                if (r.adapter_name, r.location) not in seen:
+                    seen.add((r.adapter_name, r.location))
+                    out.append(self._single_ref(name, r))
+        return out
+
+    async def iter_chunks(self) -> Sequence[tuple[StoredChunkRef, float | None]]:
+        """Every piece on every member, as pool-level refs (see list_sealed)."""
+        results = await asyncio.gather(
+            *(a.iter_chunks() for a in self._adapters), return_exceptions=True,
+        )
+        name = self.profile().name
+        out: list[tuple[StoredChunkRef, float | None]] = []
+        for i, res in enumerate(results):
+            if isinstance(res, BaseException):
+                raise res  # a member that cannot be listed makes the whole listing untrustworthy
+            out.extend((self._single_ref(name, self._label(i, r)), mtime) for r, mtime in res)
+        return out
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
         if self._level == RaidLevel.RAID0:
@@ -202,15 +266,18 @@ class RaidPool(Adapter):
             *(a.list_chunks(manifest_id) for a in self._adapters),
             return_exceptions=True,
         )
-        seen_locations: set[str] = set()
+        seen_locations: set[tuple[str, str]] = set()
         refs: list[StoredChunkRef] = []
-        for result in all_results:
+        name = self.profile().name
+        for i, result in enumerate(all_results):
             if isinstance(result, Exception):
                 continue
             for r in result:
-                if r.location not in seen_locations:
-                    seen_locations.add(r.location)
-                    refs.append(r)
+                r = self._label(i, r)
+                if (r.adapter_name, r.location) not in seen_locations:
+                    seen_locations.add((r.adapter_name, r.location))
+                    # pool-level, so the pool (and recover) can delete it
+                    refs.append(self._single_ref(name, r))
         return refs
 
     async def health_check(self) -> bool:
@@ -248,11 +315,15 @@ class RaidPool(Adapter):
         data = encoded_chunk.encode("utf-8")
         shards = rs_encode(data, self._erasure_k, self._erasure_m)
 
-        # Store each shard as a base64 string -- adapters accept arbitrary strings.
-        shard_strs = [base64.b64encode(s).decode() for s in shards]
+        # Store each shard as a base64 string -- adapters accept arbitrary strings. Shards of a
+        # sealed chunk are prefixed with its correlation tag (base64 has no ':', so the prefix
+        # cannot be mistaken for data) so list_sealed() can find them after a crash.
+        tag = wire_tag(encoded_chunk)
+        prefix = f"T{tag}:" if tag else ""
+        shard_strs = [prefix + base64.b64encode(s).decode() for s in shards]
 
         results = await asyncio.gather(
-            *(self._adapters[i].write_chunk(shard_strs[i]) for i in range(self._erasure_m))
+            *(self._wr(i, shard_strs[i]) for i in range(self._erasure_m))
         )
         raid_ref = RaidRef(
             refs=tuple(results),
@@ -269,6 +340,8 @@ class RaidPool(Adapter):
         async def _try_read(ref: StoredChunkRef, idx: int) -> tuple[int, bytes | None]:
             try:
                 chunk_str = await self._read_single(ref)
+                if chunk_str[:1] == "T" and chunk_str[17:18] == ":":
+                    chunk_str = chunk_str[18:]
                 return idx, base64.b64decode(chunk_str)
             except Exception:
                 return idx, None
@@ -294,7 +367,7 @@ class RaidPool(Adapter):
     async def _write_raid0(self, encoded_chunk: str) -> StoredChunkRef:
         idx = self._counter % len(self._adapters)
         self._counter += 1
-        ref = await self._adapters[idx].write_chunk(encoded_chunk)
+        ref = await self._wr(idx, encoded_chunk)
         raid_ref = RaidRef(refs=(ref,))
         return StoredChunkRef(
             adapter_name=self.profile().name,
@@ -304,9 +377,8 @@ class RaidPool(Adapter):
     # --- RAID 1 (mirroring) -------------------------------------------------
 
     async def _write_raid1(self, encoded_chunk: str) -> StoredChunkRef:
-        targets = self._adapters[: self._mirror_count]
         results = await asyncio.gather(
-            *(a.write_chunk(encoded_chunk) for a in targets)
+            *(self._wr(i, encoded_chunk) for i in range(self._mirror_count))
         )
         raid_ref = RaidRef(refs=tuple(results))
         return StoredChunkRef(
@@ -339,7 +411,8 @@ class RaidPool(Adapter):
         pieces = [
             parity if pos == parity_pos else next(data_iter) for pos in range(n)
         ]
-        group = f"__r5_{uuid.uuid4().hex}"
+        tag = wire_tag(encoded_chunk)
+        group = f"__t{tag}_{uuid.uuid4().hex}" if tag else f"__r5_{uuid.uuid4().hex}"
         wrapped = [
             Chunk(
                 version=1, manifest_id=group, block_index=0,
@@ -348,7 +421,7 @@ class RaidPool(Adapter):
             for pos in range(n)
         ]
         results = await asyncio.gather(
-            *(self._adapters[pos].write_chunk(wrapped[pos]) for pos in range(n)),
+            *(self._wr(pos, wrapped[pos]) for pos in range(n)),
             return_exceptions=True,
         )
         failed = [r for r in results if isinstance(r, BaseException)]
@@ -443,9 +516,8 @@ class RaidPool(Adapter):
         self._counter += 1
 
         group = groups[group_idx]
-        targets = [self._adapters[i] for i in group]
         results = await asyncio.gather(
-            *(a.write_chunk(encoded_chunk) for a in targets)
+            *(self._wr(i, encoded_chunk) for i in group)
         )
         raid_ref = RaidRef(refs=tuple(results))
         return StoredChunkRef(
@@ -493,13 +565,13 @@ class RaidPool(Adapter):
 
     async def _read_single(self, ref: StoredChunkRef) -> str:
         adapter = self._adapter_by_name(ref.adapter_name)
-        return await adapter.read_chunk(ref)
+        return await adapter.read_chunk(self._raw(ref))
 
     async def _read_with_fallback(self, refs: tuple[StoredChunkRef, ...]) -> str:
         for ref in refs:
             try:
                 adapter = self._adapter_by_name(ref.adapter_name)
-                return await adapter.read_chunk(ref)
+                return await adapter.read_chunk(self._raw(ref))
             except Exception:
                 continue
         raise OSError(
@@ -509,12 +581,12 @@ class RaidPool(Adapter):
     async def _delete_from(self, ref: StoredChunkRef) -> bool:
         try:
             adapter = self._adapter_by_name(ref.adapter_name)
-            return await adapter.delete_chunk(ref)
+            return await adapter.delete_chunk(self._raw(ref))
         except Exception:
             return False
 
     def _adapter_by_name(self, name: str) -> Adapter:
-        adapter = self._adapter_map.get(name)
+        adapter = self._adapter_map.get(name) or self._legacy_map.get(name)
         if adapter is None:
             raise LookupError(f"no adapter named {name!r} in pool")
         return adapter

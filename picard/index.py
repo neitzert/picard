@@ -145,6 +145,10 @@ class Index:
         self._file_key = None
         self._flushes_on_key = 0
         self._lock_path = None
+        # chunk log next to an encrypted index (see wal_append); the cipher is made on first use
+        self._wal_f = None
+        self._wal_cipher = None
+        self._wal_floor: int | None = None  # bytes left by an earlier process end here
 
         if str(db_path) == ":memory:" or passphrase is None:
             # other processes may write the same file: wait for them instead of failing at 5 s
@@ -274,6 +278,15 @@ class Index:
         """LIKE pattern for everything strictly below *path*, with % _ and \\ taken literally."""
         escaped = path.rstrip("/").replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         return escaped + "/%"
+
+    def pool_locations(self) -> list[tuple[str, str]]:
+        """(adapter_name, location) of every chunk a RAID pool placed: locations that are packed
+        RaidRefs. Used to tell which member pieces some file still needs."""
+        with self._write_lock:
+            rows = self._conn.execute(
+                "SELECT DISTINCT adapter_name, location FROM chunks WHERE location LIKE '{\"refs\"%'"
+            ).fetchall()
+        return [(r["adapter_name"], r["location"]) for r in rows]
 
     def has_any_manifest(self) -> bool:
         """True if the index references at least one file version (live or deleted)."""
@@ -1098,6 +1111,7 @@ class Index:
         with self._flush_lock:
             with self._write_lock:
                 sql_text = "\n".join(self._conn.iterdump()) + "\n"
+                wal_mark = self._wal_size()
             if self._file_key is None or self._flushes_on_key >= _MAX_FLUSHES_PER_KEY:
                 self._file_key = new_file_key(self._passphrase)
                 self._flushes_on_key = 0
@@ -1118,12 +1132,155 @@ class Index:
                 except OSError:
                     pass
                 raise
+            # everything logged before the snapshot is in it now; the log keeps only what came later
+            self._wal_trim(wal_mark)
+
+    # --- chunk log for an encrypted index ----------------------------------------
+    #
+    # An encrypted index lives in memory and reaches disk only when flush() runs, so a put that
+    # is killed loses the records of the chunks it wrote since the last flush. Each record is
+    # therefore also appended to <index>.wal, encrypted under a key derived from the same
+    # passphrase, as it is made. A flush trims the part its snapshot already holds. After a
+    # kill, recover() reads what is left and restores it into the journal.
+
+    _WAL_MAGIC = b"PCWAL1\n"
+    _WAL_HEADER = len(_WAL_MAGIC) + 16
+
+    def _wal_path(self) -> Path | None:
+        return Path(self._db_path + ".wal") if self.persists_on_flush else None
+
+    def _wal_size(self) -> int:
+        path = self._wal_path()
+        if path is None or not path.exists():
+            return 0
+        if self._wal_f is not None:
+            self._wal_f.flush()
+        return path.stat().st_size
+
+    def _wal_touch(self) -> None:
+        """First contact with the file: whatever is there now was left by an earlier process."""
+        if self._wal_floor is None:
+            path = self._wal_path()
+            self._wal_floor = path.stat().st_size if path is not None and path.exists() else 0
+
+    def _wal_ready(self, create: bool) -> bool:
+        """Open the log for appending (creating it if *create*); False if there is none."""
+        from picard.crypto import KeyMemo
+        path = self._wal_path()
+        if path is None:
+            return False
+        self._wal_touch()
+        if path.exists() and path.stat().st_size >= self._WAL_HEADER:
+            if self._wal_cipher is None:
+                head = path.read_bytes()[: self._WAL_HEADER]
+                if head[: len(self._WAL_MAGIC)] != self._WAL_MAGIC:
+                    raise ValueError(f"{path} is not a PICARD chunk log")
+                self._wal_cipher = KeyMemo().cipher_for(self._passphrase, head[len(self._WAL_MAGIC):])
+        elif create:
+            salt = os.urandom(16)
+            self._wal_cipher = KeyMemo().cipher_for(self._passphrase, salt)
+            path.write_bytes(self._WAL_MAGIC + salt)
+            self._wal_floor = self._WAL_HEADER
+        else:
+            return False
+        if self._wal_f is None and create:
+            self._wal_f = open(path, "ab")
+        return True
+
+    def wal_append(self, journal_id: str, adapter_name: str, location: str) -> None:
+        """Log that *journal_id* wrote this chunk. A no-op unless the index is encrypted on disk."""
+        if not self.persists_on_flush:
+            return
+        import json
+        with self._write_lock:
+            self._wal_ready(create=True)
+            nonce = os.urandom(12)
+            ct = self._wal_cipher.encrypt(
+                nonce, json.dumps([journal_id, adapter_name, location]).encode(), b"picard-wal",
+            )
+            self._wal_f.write(len(nonce + ct).to_bytes(4, "big") + nonce + ct)
+            self._wal_f.flush()  # to the OS: survives the process being killed
+
+    def wal_read(self) -> list[tuple[str, str, str]]:
+        """Every (journal_id, adapter_name, location) in the log, including earlier processes'."""
+        import json
+        with self._write_lock:
+            if not self._wal_ready(create=False):
+                return []
+            if self._wal_f is not None:
+                self._wal_f.flush()
+            data = self._wal_path().read_bytes()
+        out: list[tuple[str, str, str]] = []
+        pos = self._WAL_HEADER
+        while pos + 4 <= len(data):
+            n = int.from_bytes(data[pos : pos + 4], "big")
+            if n < 13 or pos + 4 + n > len(data):
+                break  # torn last record from the kill
+            blob = data[pos + 4 : pos + 4 + n]
+            pos += 4 + n
+            try:
+                rec = json.loads(self._wal_cipher.decrypt(blob[:12], blob[12:], b"picard-wal"))
+            except Exception:
+                continue
+            out.append((rec[0], rec[1], rec[2]))
+        return out
+
+    def _wal_rewrite(self, keep: bytes) -> None:
+        path = self._wal_path()
+        if self._wal_f is not None:
+            self._wal_f.close()
+            self._wal_f = None
+        if len(keep) <= self._WAL_HEADER:
+            path.unlink(missing_ok=True)
+            self._wal_cipher = None
+            self._wal_floor = None
+            return
+        tmp = path.with_suffix(".wal.tmp")
+        tmp.write_bytes(keep)
+        os.replace(tmp, path)
+
+    def _wal_trim(self, mark: int) -> None:
+        """Drop the part of this process's log that a snapshot taken at *mark* already holds."""
+        path = self._wal_path()
+        if path is None:
+            return
+        with self._write_lock:
+            if not path.exists():
+                return
+            self._wal_touch()
+            if self._wal_f is not None:
+                self._wal_f.flush()
+            data = path.read_bytes()
+            floor = self._wal_floor or self._WAL_HEADER
+            if mark <= floor:
+                return
+            self._wal_rewrite(data[:floor] + data[mark:])
+
+    def wal_consume(self) -> None:
+        """Forget what an earlier process left (the caller has restored it). Later records stay."""
+        path = self._wal_path()
+        if path is None:
+            return
+        with self._write_lock:
+            if not path.exists():
+                return
+            self._wal_touch()
+            if self._wal_f is not None:
+                self._wal_f.flush()
+            data = path.read_bytes()
+            floor = self._wal_floor or self._WAL_HEADER
+            self._wal_rewrite(data[: self._WAL_HEADER] + data[floor:])
+            if path.exists():
+                self._wal_floor = self._WAL_HEADER
 
     def close(self) -> None:
         try:
             if self._encrypted and self._db_path != ":memory:":
                 self._write_encrypted()
         finally:
+            if self._wal_f is not None:
+                self._wal_f.close()
+                self._wal_f = None
             self._conn.close()
             if self._lock_path is not None:
                 from picard import filelock

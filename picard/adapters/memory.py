@@ -8,7 +8,7 @@ from typing import Sequence
 
 from picard.adapters.base import Adapter, AdapterProfile, StoredChunkRef
 from picard.chunker import Chunk
-from picard.envelope import extract_correlation_tag
+from picard.envelope import wire_tag
 
 _API_DOCS_URL  = "https://www.kernel.org/doc/html/latest/admin-guide/mm/"
 _API_VERSION   = "kernel"
@@ -35,13 +35,13 @@ class MemoryAdapter(Adapter):
         )
 
     async def write_chunk(self, encoded_chunk: str) -> StoredChunkRef:
-        try:
-            chunk = Chunk.decode(encoded_chunk)
-            loc = f"mem://{self._name}/{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
-        except ValueError:
+        tag = wire_tag(encoded_chunk)
+        if tag is not None:
+            loc = f"mem://{self._name}/_sealed/{tag}/{uuid.uuid4().hex}"
+        else:
             try:
-                tag = extract_correlation_tag(bytes.fromhex(encoded_chunk)).hex()
-                loc = f"mem://{self._name}/_sealed/{tag}/{uuid.uuid4().hex}"
+                chunk = Chunk.decode(encoded_chunk)
+                loc = f"mem://{self._name}/{chunk.manifest_id}/{chunk.block_index}/{chunk.chunk_index}"
             except ValueError:
                 loc = f"mem://{self._name}/{uuid.uuid4().hex}"
         self.store[loc] = encoded_chunk

@@ -117,6 +117,21 @@ class Journal:
                 "UPDATE journal_entries SET updated_at=? WHERE journal_id=?", (_now(), journal_id),
             )
 
+    def restore_chunks(self, records: list[tuple[str, str, str]]) -> int:
+        """Re-add chunk records read back from the chunk log of an encrypted index.
+
+        Only operations still open are restored; the others finished and need nothing.
+        Returns how many rows were added. Does not touch updated_at: this is not activity.
+        """
+        open_ids = {e.journal_id for e in self.get_incomplete()}
+        rows = [r for r in records if r[0] in open_ids]
+        if not rows:
+            return 0
+        with self._lock, self._conn:
+            before = self._conn.total_changes
+            self._conn.executemany("INSERT OR IGNORE INTO journal_chunks VALUES (?,?,?)", rows)
+            return self._conn.total_changes - before
+
     def get_chunks(self, journal_id: str) -> list[tuple[str, str]]:
         with self._lock:
             rows = self._conn.execute(

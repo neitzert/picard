@@ -233,6 +233,7 @@ class Orchestrator:
             )
             if jid:
                 self._journal.record_chunk(jid, new_ref.adapter_name, new_ref.location)
+                self._index.wal_append(jid, new_ref.adapter_name, new_ref.location)
             with self._index.write_lock, self._index.connection:
                 moved = self._index.replace_chunk_location(
                     adapter_name, location, new_ref.location, len(new_wire), digest,
@@ -1145,12 +1146,15 @@ class Orchestrator:
         the chunks the journal logged, plus any the backend can list under that put's manifest
         id; an entry whose chunks could not all be deleted stays open and is retried.
 
-        Note: with an encrypted index the journal only reaches disk when the index is written
-        (see _JOURNAL_FLUSH_INTERVAL), so a hard kill can lose the newest records.
+        With an encrypted index the journal only reaches disk when the index is written, so the
+        chunk records made since then would be lost in a hard kill. Each is also appended to the
+        index's chunk log (Index.wal_append); the records an earlier process left are restored
+        here, before anything is cleaned up.
         """
         if self._journal is None:
             done, failed = await self._drain_pending()
             return {"recovered": 0, "cleaned_chunks": done, "failed_chunks": failed, "skipped_in_flight": 0}
+        self._journal.restore_chunks(self._index.wal_read())
         cleaned_chunks = 0
         failed_chunks = 0
         recovered = 0
@@ -1203,6 +1207,9 @@ class Orchestrator:
                 # remove it first: the drain refuses to delete a chunk a manifest still references
                 self._index.delete_manifest(manifest.manifest_id)
             if candidates:
+                kept = self._not_needed_by_pools(list(candidates))
+                candidates = {k: None for k in kept}
+            if candidates:
                 self._index.queue_deletes(list(candidates))
             attempted.update(candidates)
             done, failed = await self._drain_pending(list(candidates))
@@ -1212,6 +1219,8 @@ class Orchestrator:
             self._journal.rollback(entry.journal_id)
             recovered += 1
 
+        await asyncio.to_thread(self._index.flush)  # the restored rows reach disk before their log goes
+        self._index.wal_consume()  # restored above and acted on; the journal holds what is left
         # whatever else is still queued from earlier failed deletes (not what was just tried)
         done, failed = await self._drain_pending(
             [k for k in self._index.pending_deletes() if k not in attempted]
@@ -1222,6 +1231,39 @@ class Orchestrator:
             "failed_chunks": failed_chunks + failed,
             "skipped_in_flight": skipped,
         }
+
+    def _not_needed_by_pools(self, keys: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        """Drop the keys whose chunk some file still uses through a RAID pool.
+
+        A pool's piece on a member is referenced by the packed RaidRef a manifest holds, not by
+        its own location, so the plain "is this location in the index" check cannot see it. This
+        one opens every packed RaidRef in the index, so a piece found by listing a member is only
+        deleted if no file's RaidRef names it.
+        """
+        from picard.raid import RaidRef
+        needed: set[tuple[str, str]] = set()
+        for _adapter, packed in self._index.pool_locations():
+            try:
+                ref = RaidRef.unpack(packed)
+            except Exception:
+                continue
+            needed.update((r.adapter_name, r.location) for r in (*ref.refs, *ref.parity_refs))
+        if not needed:
+            return keys
+        kept = []
+        for adapter_name, location in keys:
+            if (adapter_name, location) in needed:
+                continue
+            if location.startswith('{"refs"'):
+                try:
+                    ref = RaidRef.unpack(location)
+                except Exception:
+                    kept.append((adapter_name, location))
+                    continue
+                if any((r.adapter_name, r.location) in needed for r in (*ref.refs, *ref.parity_refs)):
+                    continue
+            kept.append((adapter_name, location))
+        return kept
 
     def _tags_for(self, adapter_name: str, manifest_id: str) -> list[str]:
         """Every correlation tag a put of *manifest_id* could have sealed with: one per key
@@ -1306,6 +1348,11 @@ class Orchestrator:
                 else:
                     report["unreferenced"] += 1
                     garbage.append(key)
+            # (a packed RaidRef a manifest holds is not the member piece's own location)
+            before = len(garbage)
+            garbage = self._not_needed_by_pools(garbage)
+            report["unreferenced"] -= before - len(garbage)
+            report["referenced"] += before - len(garbage)
             report["candidates"].extend(f"{n}:{loc}" for n, loc in garbage)
             if garbage and not dry_run:
                 self._index.queue_deletes(garbage)
@@ -1429,6 +1476,7 @@ class Orchestrator:
                 # Logged before anything else can fail, so a crash after this
                 # point leaves a record recover() can act on.
                 self._journal.record_chunk(ctx.jid, ref.adapter_name, ref.location)
+                self._index.wal_append(ctx.jid, ref.adapter_name, ref.location)
                 await self._journal_checkpoint(ctx)
             chunk_digest = hashlib.sha256(
                 wire_str.encode() if isinstance(wire_str, str) else wire_str
