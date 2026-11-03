@@ -413,43 +413,16 @@ def serve_webdav(
     from cheroot.wsgi import Server as CherootServer
     from wsgidav.wsgidav_app import WsgiDAVApp
 
-    from picard.adapters.base import Adapter
-    from picard.adapters.filesystem import FilesystemAdapter
-    from picard.config import load_config, resolve_params, DEFAULT_CONFIG_PATH
-    from picard.journal import Journal
-    from picard.registry import instantiate
+    from picard.config import DEFAULT_CONFIG_PATH
+    from picard.runtime import build_runtime
 
-    cfg = load_config(config_path or DEFAULT_CONFIG_PATH)
-    db_path = cfg.index_db
-    if db_path.startswith("~"):
-        db_path = str(Path(db_path).expanduser())
-
-    idx_pp = index_passphrase or os.environ.get("PICARD_INDEX_PASSPHRASE") or None
-    index = Index(db_path, passphrase=idx_pp)
-
-    store_dir = Path("~/.picard/chunks").expanduser()
-    adapters: list[Adapter] = []
-    for entry in cfg.adapters:
-        if not entry.enabled:
-            continue
-        try:
-            params = resolve_params(entry.params)
-            adapter = instantiate(entry.type, **params)
-            adapters.append(adapter)
-        except Exception:
-            pass
-
-    if not adapters:
-        store_dir.mkdir(parents=True, exist_ok=True)
-        adapters = [FilesystemAdapter(store_dir)]
-
-    journal = Journal(index.connection, write_lock=index.write_lock)
-    from picard.config import orchestrator_options
-    orch = Orchestrator(
-        adapters, index, journal=journal, **orchestrator_options(),
+    rt = build_runtime(
+        config_path=config_path or DEFAULT_CONFIG_PATH,
+        index_passphrase=index_passphrase,
+        passphrase=passphrase or None,
     )
-
-    pp = passphrase or os.environ.get("PICARD_PASSPHRASE", "")
+    orch, index = rt.orchestrator, rt.index
+    pp = rt.passphrase or ""
 
     provider = PicardProvider(orch, index, pp, read_only=read_only)
 

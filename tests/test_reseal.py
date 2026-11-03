@@ -318,7 +318,7 @@ class TestCli:
 
         from picard import cli
         monkeypatch.setattr("picard.config.DEFAULT_CONFIG_PATH", tmp_path / "config.toml")
-        monkeypatch.setattr(cli, "_get_passphrase", lambda: "pw")
+        monkeypatch.setattr(cli, "_get_passphrase", lambda *a, **k: "pw")
         store, db = tmp_path / "chunks", tmp_path / "idx.db"
         orch = cli._make_orchestrator(store, db, passphrase="pw")
         name = orch._adapters[0].profile().name

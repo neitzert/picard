@@ -28,8 +28,6 @@ def _isolate(monkeypatch, tmp_path):
     import picard.mcp_server as mod
     mod._orch = None
     mod._index = None
-    mod._DEFAULT_STORE = store
-    mod._DEFAULT_DB = db
     yield
     mod._orch = None
     mod._index = None

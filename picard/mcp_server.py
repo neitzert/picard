@@ -3,7 +3,8 @@
 Run with: picard-mcp
 Or: python -m picard.mcp_server
 
-Expects PICARD_PASSPHRASE in environment. Without it, all writes fail.
+The passphrase comes from PICARD_PASSPHRASE or the system keyring (`picard keyring set`).
+Without one, reads and writes fail with a message that says so.
 """
 
 from __future__ import annotations
@@ -33,19 +34,19 @@ from picard.index import Index
 from picard.journal import Journal
 from picard.orchestrator import Orchestrator
 
-_DEFAULT_STORE = Path(os.environ.get("PICARD_STORE", Path.home() / ".picard" / "chunks"))
-_DEFAULT_DB = Path(os.environ.get("PICARD_DB", Path.home() / ".picard" / "index.db"))
-
 _orch: Orchestrator | None = None
 _index: Index | None = None
 
 
 def _passphrase() -> str:
-    pp = os.environ.get("PICARD_PASSPHRASE", "")
+    """Looked up on every call, so `picard keyring set` takes effect without a restart."""
+    from picard.passphrase import get_passphrase
+
+    pp = get_passphrase(_index.path if _index is not None else None)
     if not pp:
         raise RuntimeError(
-            "PICARD_PASSPHRASE not set. "
-            "Set it in your environment before starting the MCP server."
+            "no passphrase available. Set PICARD_PASSPHRASE in the environment, "
+            "or store it with `picard keyring set`."
         )
     return pp
 
@@ -54,43 +55,11 @@ def _get_orchestrator() -> tuple[Orchestrator, Index]:
     global _orch, _index
     if _orch is not None and _index is not None:
         return _orch, _index
+    from picard.runtime import build_runtime
 
-    _DEFAULT_STORE.mkdir(parents=True, exist_ok=True)
-    _DEFAULT_DB.parent.mkdir(parents=True, exist_ok=True)
-
-    idx_pp = os.environ.get("PICARD_INDEX_PASSPHRASE") or None
-    idx = Index(_DEFAULT_DB, passphrase=idx_pp)
-
-    adapters = [FilesystemAdapter(_DEFAULT_STORE)]
-
-    config_path = Path.home() / ".picard" / "picard.toml"
-    if config_path.exists():
-        try:
-            from picard.config import load_config, resolve_params
-            from picard.registry import instantiate
-            cfg = load_config(config_path)
-            if cfg.adapters:
-                loaded = []
-                for entry in cfg.adapters:
-                    if not entry.enabled:
-                        continue
-                    try:
-                        params = resolve_params(entry.params)
-                        loaded.append(instantiate(entry.type, **params))
-                    except Exception as exc:
-                        print(f"warning: skipping adapter '{entry.type}': {exc}", file=sys.stderr)
-                if loaded:
-                    adapters = loaded
-        except Exception as exc:
-            print(f"warning: could not load {config_path}: {exc} — using filesystem adapter", file=sys.stderr)
-
-    journal = Journal(idx.connection, write_lock=idx.write_lock)
-    from picard.config import orchestrator_options
-    _orch = Orchestrator(
-        adapters, idx, journal=journal, **orchestrator_options(),
-    )
-    _index = idx
-    return _orch, idx
+    rt = build_runtime()
+    _orch, _index = rt.orchestrator, rt.index
+    return _orch, _index
 
 
 TOOLS = [

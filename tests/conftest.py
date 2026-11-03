@@ -18,3 +18,45 @@ def pytest_collection_modifyitems(config, items):
             item.obj.__class__.__dict__.get(item.originalname, "")
         ):
             item.add_marker(pytest.mark.asyncio)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_system_keyring():
+    """Never touch the developer's real system keyring from a test.
+
+    Every test sees an empty in-memory backend. Tests that need to store something get this same
+    object through the fixture's value.
+    """
+    try:
+        import keyring
+        import keyring.backend
+        import keyring.errors
+    except ImportError:
+        yield None
+        return
+
+    class MemoryKeyring(keyring.backend.KeyringBackend):
+        priority = 1
+
+        def __init__(self):
+            super().__init__()
+            self.items: dict[tuple[str, str], str] = {}
+
+        def get_password(self, service, username):
+            return self.items.get((service, username))
+
+        def set_password(self, service, username, password):
+            self.items[(service, username)] = password
+
+        def delete_password(self, service, username):
+            if (service, username) not in self.items:
+                raise keyring.errors.PasswordDeleteError("not found")
+            del self.items[(service, username)]
+
+    previous = keyring.get_keyring()
+    backend = MemoryKeyring()
+    keyring.set_keyring(backend)
+    try:
+        yield backend
+    finally:
+        keyring.set_keyring(previous)

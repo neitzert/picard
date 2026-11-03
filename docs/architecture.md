@@ -93,6 +93,23 @@ where the HMAC uses a per-boot random 32-byte secret so cache keys cannot be bru
 from a core dump.
 Max 16 entries, 5-minute TTL. The raw passphrase is never stored.
 
+## Opening a store
+
+The dashboard, the MCP server and WebDAV run unattended, so none of them can prompt. All of them (and the CLI) look for
+the data passphrase in the same order: the `PICARD_PASSPHRASE` environment variable, the system keyring entry for this
+store, the keyring's `default` entry, and only the CLI then prompts. `picard keyring set` stores it once (Windows
+Credential Manager, macOS Keychain or the Secret Service); entries are keyed by the index file, so two stores can have
+different passphrases. `picard keyring status` shows where a store's passphrase would come from, never the passphrase.
+
+A store becomes *sealed* the first time the CLI writes to it (the CLI always has a passphrase). From then on every entry
+point must open it with the passphrase, because it needs the key ring to read and write consistently; one that cannot
+refuses to start with a message saying so instead of silently reading garbage. A store that was never sealed stays
+unsealed. Sealing is a property of each chunk: sealed and plain chunks can sit side by side and both read correctly.
+
+`picard.runtime.build_runtime` is the one place that builds the index, adapters (RAID pools and erasure parameters
+included), key ring and orchestrator for the dashboard, MCP and WebDAV, so they cannot drift apart again. The index
+comes from `PICARD_DB`, else the config's `index_db`; adapters from `config.toml`.
+
 ## Deleting and History
 
 Every `put` to an existing path adds a version; nothing is overwritten. What `rm` does is a setting,

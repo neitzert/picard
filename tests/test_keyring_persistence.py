@@ -177,7 +177,7 @@ class TestCommandLine:
         """picard put with a passphrase used to fail on the default store, and get could never read it."""
         from picard import cli
         monkeypatch.setattr("picard.config.DEFAULT_CONFIG_PATH", tmp_path / "config.toml")
-        monkeypatch.setattr(cli, "_get_passphrase", lambda: PP)
+        monkeypatch.setattr(cli, "_get_passphrase", lambda *a, **k: PP)
         src = tmp_path / "in.bin"
         src.write_bytes(os.urandom(70000))
         flags = ["--store", str(tmp_path / "chunks"), "--db", str(tmp_path / "idx.db")]
@@ -194,9 +194,9 @@ class TestCommandLine:
         src = tmp_path / "in.bin"
         src.write_bytes(b"secret" * 100)
         flags = ["--store", str(tmp_path / "chunks"), "--db", str(tmp_path / "idx.db")]
-        monkeypatch.setattr(cli, "_get_passphrase", lambda: PP)
+        monkeypatch.setattr(cli, "_get_passphrase", lambda *a, **k: PP)
         assert CliRunner().invoke(cli.app, ["put", str(src), "--as", "/s", *flags]).exit_code == 0
-        monkeypatch.setattr(cli, "_get_passphrase", lambda: "wrong")
+        monkeypatch.setattr(cli, "_get_passphrase", lambda *a, **k: "wrong")
         r = CliRunner().invoke(cli.app, ["get", "/s", "-o", str(tmp_path / "x"), *flags])
         assert r.exit_code != 0
         assert "wrong passphrase" in r.output

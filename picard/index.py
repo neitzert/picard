@@ -825,6 +825,11 @@ class Index:
         self._write_encrypted()
 
     @property
+    def path(self) -> str:
+        """The index file (or ':memory:')."""
+        return self._db_path
+
+    @property
     def persists_on_flush(self) -> bool:
         """True for an encrypted on-disk index, whose changes only reach disk via flush()."""
         return self._encrypted and self._db_path != ":memory:"

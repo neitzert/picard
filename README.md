@@ -284,6 +284,7 @@ min_adapters = 4
 | `picard adapters` | List all registered adapters and their profiles |
 | `picard profiles` | List scatter profiles |
 | `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
+| `picard keyring set|clear|status` | Keep the data passphrase in the system keyring so the dashboard, MCP server, WebDAV and the CLI open the store without a prompt |
 | `picard rotate-key ADAPTER` | Seal new chunks for an adapter under a fresh sub-key; stored chunks stay readable |
 | `picard reseal [--adapter A] [--path P] [--dry-run]` | Re-seal stored chunks under the current key after a rotation |
 | `picard tor-check / tor-serve / tor-peer / tor-mount` | Tor operations |

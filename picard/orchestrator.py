@@ -26,7 +26,7 @@ from picard.crypto import KeyMemo, decrypt, encrypt, new_file_key
 from picard.envelope import MAX_ENVELOPE_OVERHEAD, envelope_key_version, seal, unseal
 from picard.index import Index
 from picard.journal import Journal
-from picard.keys import KeyRing
+from picard.keys import KeyRing, SealedStoreError
 from picard.manifest import (
     BlockRecord,
     ChunkRecord,
@@ -164,7 +164,7 @@ class Orchestrator:
         self._refresh_key_versions()
         refs = self._index.list_chunk_refs(adapter_name=adapter, path=path)
         report: dict = {
-            "scanned": len(refs), "resealed": 0, "already_current": 0,
+            "scanned": len(refs), "resealed": 0, "already_current": 0, "unsealed": 0,
             "failed": 0, "left_behind": 0, "errors": [],
         }
         sem = asyncio.Semaphore(max(1, concurrency))
@@ -180,6 +180,8 @@ class Orchestrator:
                     return
             if outcome == "current":
                 report["already_current"] += 1
+            elif outcome == "plain":
+                report["unsealed"] += 1  # never sealed: nothing to bring up to date
             else:
                 report["resealed"] += 1
                 if outcome == "resealed_leftover":
@@ -192,6 +194,8 @@ class Orchestrator:
         adapter = self._adapter_by_name(adapter_name)
         old_ref = StoredChunkRef(adapter_name=adapter_name, location=location)
         wire = await asyncio.wait_for(adapter.read_chunk(old_ref), timeout=self._adapter_timeout)
+        if wire.startswith("PCHK:"):
+            return "plain"
         if envelope_key_version(bytes.fromhex(wire)) == self._key_ring.current_version(adapter_name):
             return "current"
         if dry_run:
@@ -240,6 +244,22 @@ class Orchestrator:
         except Exception:
             return "resealed_leftover"
         return "resealed"
+
+    def _decode_wire(self, adapter_name: str, wire_str: str) -> str:
+        """The PCHK string inside whatever a backend stored.
+
+        Sealing is a property of each chunk, not of the whole store: the CLI seals everything it
+        writes, but chunks stored before the store was sealed, or by an entry point that had no
+        passphrase, are plain PCHK strings. Both can sit side by side.
+        """
+        if wire_str.startswith("PCHK:"):
+            return wire_str
+        if self._key_ring is None:
+            raise SealedStoreError(
+                "this chunk is sealed and no key is available; give the passphrase "
+                "(`picard keyring set`, or PICARD_PASSPHRASE)"
+            )
+        return self._unseal_wire(adapter_name, wire_str)
 
     def _unseal_wire(self, adapter_name: str, wire_str: str) -> str:
         envelope = bytes.fromhex(wire_str)
@@ -758,10 +778,7 @@ class Orchestrator:
                     adapter_name=cr.adapter_name, location=cr.location,
                 )
                 wire_str = await adapter.read_chunk(ref)
-                if self._key_ring:
-                    encoded = self._unseal_wire(cr.adapter_name, wire_str)
-                else:
-                    encoded = wire_str
+                encoded = self._decode_wire(cr.adapter_name, wire_str)
                 return cr, Chunk.decode(encoded)
 
             results = await asyncio.gather(
@@ -1186,10 +1203,7 @@ class Orchestrator:
             wire_str = await asyncio.wait_for(
                 adapter.read_chunk(ref), timeout=self._adapter_timeout
             )
-            if self._key_ring:
-                encoded = self._unseal_wire(cr.adapter_name, wire_str)
-            else:
-                encoded = wire_str
+            encoded = self._decode_wire(cr.adapter_name, wire_str)
             return Chunk.decode(encoded)
 
         if len(block.chunks) == 1:

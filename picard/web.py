@@ -18,6 +18,7 @@ import logging
 import os
 import re
 import secrets
+import sys
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -191,6 +192,14 @@ def _set_state(orch: Orchestrator | None, index: Index | None) -> None:
     global _orch, _index
     _orch = orch
     _index = index
+
+
+def _data_passphrase() -> str | None:
+    """PICARD_PASSPHRASE, else the system keyring entry for this store."""
+    from picard.passphrase import get_passphrase
+
+    idx = _index or _fallback_index
+    return get_passphrase(getattr(idx, "path", None))
 
 
 def _ensure_index() -> Index:
@@ -671,9 +680,11 @@ async def fs_purge(path: str):
 async def fs_write(file: UploadFile = File(...), path: str = Form("/")):
     if _orch is None:
         raise HTTPException(503, "orchestrator not initialized")
-    passphrase = os.environ.get("PICARD_PASSPHRASE")
+    passphrase = _data_passphrase()
     if not passphrase:
-        raise HTTPException(500, "PICARD_PASSPHRASE env var not set")
+        raise HTTPException(
+            500, "no passphrase: set the PICARD_PASSPHRASE env var or run `picard keyring set`",
+        )
     data = await file.read(_MAX_UPLOAD_BYTES + 1)
     if len(data) > _MAX_UPLOAD_BYTES:
         raise HTTPException(413, f"file exceeds {_MAX_UPLOAD_BYTES // (1024*1024)} MiB limit")
@@ -1589,54 +1600,16 @@ def _save_config(cfg: PicardConfig) -> None:
 
 def serve(host: str = "127.0.0.1", port: int = 8471) -> None:
     import uvicorn
-    from picard.adapters.filesystem import FilesystemAdapter
-    from picard.config import resolve_params
-    from picard.journal import Journal
-    from picard.raid import RaidLevel, RaidPool
-    from picard.registry import instantiate
 
-    cfg = load_config()
-    db_path = cfg.index_db
-    if db_path.startswith("~"):
-        db_path = str(Path(db_path).expanduser())
-    pp = os.environ.get("PICARD_INDEX_PASSPHRASE") or None
-    index = Index(db_path, passphrase=pp)
+    from picard.keys import SealedStoreError
+    from picard.runtime import build_runtime
 
-    store_dir = Path("~/.picard/chunks").expanduser()
-    by_name: dict[str, Adapter] = {}
-    adapters: list[Adapter] = []
-    for entry in cfg.adapters:
-        if not entry.enabled:
-            continue
-        try:
-            params = resolve_params(entry.params)
-            adapter = instantiate(entry.type, **params)
-            adapters.append(adapter)
-            by_name[entry.name] = adapter
-        except Exception:
-            pass
-    if cfg.raid:
-        pooled_names: set[str] = set()
-        pools: list[Adapter] = []
-        for raid_entry in cfg.raid:
-            pool_adapters = [by_name[n] for n in raid_entry.adapters if n in by_name]
-            if len(pool_adapters) < 2:
-                continue
-            level = RaidLevel(raid_entry.level)
-            pool = RaidPool(pool_adapters, level, mirror_count=raid_entry.mirror_count)
-            pools.append(pool)
-            pooled_names.update(raid_entry.adapters)
-        remaining = [a for a in adapters if not any(
-            name in pooled_names for name, obj in by_name.items() if obj is a
-        )]
-        adapters = pools + remaining
-    if not adapters:
-        store_dir.mkdir(parents=True, exist_ok=True)
-        adapters = [FilesystemAdapter(store_dir)]
-
-    journal = Journal(index.connection, write_lock=index.write_lock)
-    orch = Orchestrator(adapters, index, journal=journal, **orchestrator_options(cfg))
-    _set_state(orch, index)
+    try:
+        rt = build_runtime(config_path=DEFAULT_CONFIG_PATH)
+    except SealedStoreError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
+    _set_state(rt.orchestrator, rt.index)
 
     print(f"PICARD dashboard: {login_url(host, port)}", flush=True)
     uvicorn.run(app, host=host, port=port, log_level="info")
