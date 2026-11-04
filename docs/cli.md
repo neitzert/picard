@@ -7,11 +7,11 @@ progress indicators. Most commands support `--json` for machine-readable output.
 
 All commands that access stored files accept:
 
-- `--store PATH` — chunk storage directory (default: `~/.picard/chunks`)
-- `--db PATH` — index database path (default: `~/.picard/index.db`)
-- `--keyfile PATH` — master key file for envelope sealing
-- `--profile NAME` — scatter profile (quiet, resilient, speed, paranoid, or custom)
-- `--index-passphrase TEXT` — passphrase for encrypted index database (or set `PICARD_INDEX_PASSPHRASE` env var)
+- `--store PATH`: chunk storage directory (default: `~/.picard/chunks`)
+- `--db PATH`: index database path (default: `~/.picard/index.db`)
+- `--keyfile PATH`: master key file for envelope sealing
+- `--profile NAME`: scatter profile (quiet, resilient, speed, paranoid, or custom)
+- `--index-passphrase TEXT`: passphrase for encrypted index database (or set `PICARD_INDEX_PASSPHRASE` env var)
 
 ## Core Commands
 
@@ -246,7 +246,7 @@ picard demo --profile paranoid
 
 ### scatter-report
 
-Show the storage surface map — how data is distributed.
+Show the storage surface map: how data is distributed.
 
 ```bash
 picard scatter-report /docs/myfile.txt

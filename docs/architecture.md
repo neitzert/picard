@@ -315,5 +315,5 @@ A write-ahead log (WAL) in the same SQLite database as the index:
 ### Streaming I/O
 
 For files larger than RAM:
-- `put_stream(path, async_iterator, passphrase)` — encrypts and scatters block-by-block as data arrives
-- `get_stream(path, passphrase)` — yields decrypted blocks one at a time
+- `put_stream(path, async_iterator, passphrase)`: encrypts and scatters block-by-block as data arrives
+- `get_stream(path, passphrase)`: yields decrypted blocks one at a time

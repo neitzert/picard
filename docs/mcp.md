@@ -1,4 +1,4 @@
-# MCP Server — Agent Storage Interface
+# MCP Server: Agent Storage Interface
 
 PICARD exposes scattered encrypted storage as [MCP](https://modelcontextprotocol.io) tools,
 letting any agent that speaks MCP store and retrieve data through PICARD's
@@ -8,7 +8,7 @@ split into blocks, and scattered across whatever protocol adapters are configure
 ## Expectations
 
 **Your data might survive. It might not.** This is not S3. Adapters are protocol
-gaps — social media posts get moderated, DNS records expire, MQTT topics get
+gaps: social media posts get moderated, DNS records expire, MQTT topics get
 cleaned, free-tier quotas run out. The filesystem adapter is reliable for local
 work. Everything else is "maybe."
 
@@ -58,10 +58,10 @@ PICARD_PASSPHRASE=my-secret python -m picard.mcp_server
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `PICARD_PASSPHRASE` | Yes | — | Encryption passphrase for all read/write operations |
+| `PICARD_PASSPHRASE` | Yes | none | Encryption passphrase for all read/write operations |
 | `PICARD_STORE` | No | `~/.picard/chunks` | Chunk storage directory |
 | `PICARD_DB` | No | `~/.picard/index.db` | Index database path |
-| `PICARD_INDEX_PASSPHRASE` | No | — | Passphrase for encrypted index database |
+| `PICARD_INDEX_PASSPHRASE` | No | none | Passphrase for encrypted index database |
 
 The server loads adapters from `~/.picard/picard.toml` if it exists,
 falling back to a single filesystem adapter.
@@ -176,6 +176,6 @@ if verify.ok:
 
 ## What NOT to Store
 
-- **Secrets or credentials** — the passphrase is in an env var and paths are cleartext in the index
-- **Files over ~100MB** — Argon2id per block adds up; use the CLI's streaming mode for large files
-- **Anything you can't afford to lose** — see "Expectations" above
+- **Secrets or credentials**: the passphrase is in an env var and paths are cleartext in the index
+- **Files over ~100MB**: Argon2id per block adds up; use the CLI's streaming mode for large files
+- **Anything you can't afford to lose**: see "Expectations" above

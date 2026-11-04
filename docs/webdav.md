@@ -1,7 +1,7 @@
 # WebDAV Server
 
 PICARD includes a WebDAV server that lets you mount the encrypted filesystem
-as a network drive in your OS file manager — Explorer, Finder, or Nautilus.
+as a network drive in your OS file manager: Explorer, Finder, or Nautilus.
 Drag-and-drop files in, and they're automatically encrypted, chunked, and
 scattered across your configured adapters.
 
@@ -46,7 +46,7 @@ picard webdav [OPTIONS]
 # GNOME/Nautilus
 gio mount dav://localhost:8472
 
-# KDE/Dolphin — enter in address bar:
+# KDE/Dolphin, enter in address bar:
 webdav://localhost:8472
 
 # Command line (davfs2)
@@ -55,7 +55,7 @@ sudo mount -t davfs http://localhost:8472 /mnt/picard
 
 ## Security
 
-- Binds to `127.0.0.1` by default — localhost only
+- Binds to `127.0.0.1` by default, localhost only
 - For remote access, use an SSH tunnel: `ssh -L 8472:localhost:8472 user@host`
 - Read-only mode prevents accidental modifications
 - All data is encrypted before touching any adapter

@@ -21,15 +21,15 @@ pip install -e ".[tor]"
 ```
 
 This installs:
-- `stem` — Tor controller library for hidden service management
-- `httpx-socks` — SOCKS5 proxy transport for httpx
+- `stem`: Tor controller library for hidden service management
+- `httpx-socks`: SOCKS5 proxy transport for httpx
 
 You also need the Tor binary installed on your system:
 - Linux: `sudo apt install tor`
 - macOS: `brew install tor`
 - Windows: download from https://www.torproject.org/download/
 
-## Tor Proxy — Route Existing Adapters Through Tor
+## Tor Proxy: Route Existing Adapters Through Tor
 
 The Tor proxy wraps outbound HTTP connections so your real IP is never
 exposed to public chunk storage services.
@@ -60,7 +60,7 @@ picard tor-check
 This hits the Tor Project's check API through your SOCKS proxy and
 reports whether traffic is actually routed through Tor.
 
-## Tor Adapter — Connect to .onion Peers
+## Tor Adapter: Connect to .onion Peers
 
 The `TorAdapter` connects to a remote PICARD node running as a Tor
 hidden service. All chunk operations (write, read, delete, list) go
@@ -82,8 +82,8 @@ adapter = TorAdapter(
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `onion_url` | — | .onion URL of the remote PICARD peer |
-| `adapter_name` | — | Name of the adapter on the remote node |
+| `onion_url` | none | .onion URL of the remote PICARD peer |
+| `adapter_name` | none | Name of the adapter on the remote node |
 | `secret` | `""` | HMAC shared secret for request signing |
 | `socks_proxy` | `socks5://127.0.0.1:9050` | Local Tor SOCKS proxy |
 | `timeout` | `120.0` | Request timeout in seconds |
@@ -116,11 +116,11 @@ config = TorConfig(
 )
 
 with TorManager(config) as tor:
-    # Ephemeral — address changes on restart
+    # Ephemeral: address changes on restart
     hs = tor.create_hidden_service(local_port=8471)
     print(f"Reachable at: http://{hs.onion_address}")
 
-    # Persistent — same address across restarts
+    # Persistent: same address across restarts
     hs = tor.create_persistent_hidden_service(local_port=8471)
     print(f"Stable at: http://{hs.onion_address}")
 ```
@@ -168,7 +168,7 @@ adapters = ["tor-peer-1", "tor-peer-2"]
 
 ## Security Notes
 
-- **Never log .onion addresses** in production — they identify hidden services
-- **Key files** in `~/.picard/tor/hidden_service/` are sensitive — protect with filesystem permissions
-- **The SOCKS proxy is local** — if Tor isn't running, connections fail silently (health_check returns False)
+- **Never log .onion addresses** in production; they identify hidden services
+- **Key files** in `~/.picard/tor/hidden_service/` are sensitive; protect with filesystem permissions
+- **The SOCKS proxy is local**; if Tor isn't running, connections fail silently (health_check returns False)
 - **HMAC secrets** should be strong random values, not passwords
