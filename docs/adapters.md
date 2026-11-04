@@ -229,7 +229,7 @@ class StoredChunkRef:
 This example shows every required and recommended method with resource cleanup:
 
 ```python
-"""Pastebin adapter — stores chunks as paste text.
+"""Pastebin adapter -- stores chunks as paste text.
 
 Each chunk is uploaded as an anonymous paste via the Pastebin API.
 The paste key is the chunk reference.
@@ -372,7 +372,7 @@ The following rules apply to every adapter. When in doubt, look at any existing 
 Every adapter file must have a module docstring in this format:
 
 ```python
-"""<Protocol> adapter — <one line what it stores and where>.
+"""<Protocol> adapter -- <one line what it stores and where>.
 
 <One to three sentences describing the storage mechanism.>
 <If dual-mode: document both API mode and browser mode.>
@@ -458,7 +458,7 @@ To use it from config:
 ```toml
 [[adapters]]
 name = "my-pastebin"
-type = "pastebin"           # derived from the filename — see below
+type = "pastebin"           # derived from the filename -- see below
 enabled = true
 params = { api_key = "your-api-key", expire = "1W" }
 ```
