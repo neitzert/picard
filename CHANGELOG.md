@@ -1,22 +1,35 @@
 # Changelog
 
-## 0.5.0 (2026-10-31)
+## 0.5.0 (2026-11-04)
 
 ### Added
-- 4,959 new protocol adapters across 15 waves, bringing the total from 290 to 5,249 registered adapters.
-- Waves 1-15 cover: SaaS platforms, DNS providers, cloud infrastructure, IoT/embedded, messaging, blockchain, cipher/encoding substrates, file format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog/physical, cross-domain, and hundreds of niche protocols.
-- `register_adapter` alias in registry for more flexible plugin registration.
-- Test suite expanded from ~4,159 to 7,432 tests, with full coverage for all new adapters.
+- 15 waves of new protocol adapters, bringing the registry to 10,064 registered adapters (from 505 in 0.4.0).
+- Waves cover SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, cross-domain protocols, and hundreds of niche protocols.
+- `register_adapter` alias in the registry for more flexible plugin registration.
+- Test suite expanded to 22,102 tests across 5,588 files.
+
+### Security and core hardening
+This release folds in a full SAST scan (bufo, Semgrep, Trivy) and a manual review of the core:
+- Dashboard: token-cookie authentication, Host, Origin, and Sec-Fetch checks, and a per-response nonce Content-Security-Policy with no `unsafe-inline` anywhere. Scripts and the stylesheet carry the nonce, inline event handlers are gone, and inline style attributes are refused (`style-src-attr 'none'`); dynamic styling goes through generated classes or a `data-css` CSSOM loader.
+- Backends are treated as hostile: chunks read back are validated, `reassemble()` trusts only the manifest, XML parsing uses defusedxml, and no service binds to `0.0.0.0` or ships a default secret on a non-loopback host (`picard/netsafe.py`).
+- Crypto: a per-file Argon2id key (block format v3) with per-block KDF kept as a setting, sealed envelopes that are indistinguishable from random data and record their key version, real key rotation (`rotate-key`) and `reseal`, and a key-ring salt stored in the index so data sealed by one process is readable by the next.
+- Encrypted index: the key is derived once and reused, the journal is checkpointed, a second process is refused via `<index>.lock` instead of silently overwriting, and every chunk write is mirrored to an encrypted `<index>.wal` so a hard kill does not lose the records made since the last flush.
+- Soft delete: `rm_mode = purge | tombstone`, `rm --keep-history`, and `trash`, `undelete`, `purge`, and `prune` commands.
+- One runtime builds the adapter set for the CLI, dashboard, MCP server, and WebDAV, so they all see the same store. The passphrase comes from `PICARD_PASSPHRASE`, then the system keyring (`keyring set | clear | status`), then a prompt; a sealed store refuses to start a background service unattended, with a message saying what to run.
+- MCP server exposes the same operations as the CLI and dashboard (26 tools), with `PICARD_MCP_READONLY=1` hiding and refusing every mutating tool.
+- Concurrency: writers, deleters, resealers, and recoverers are safe to run at the same time. Versions are assigned inside the save transaction, deletes queue orphan chunks in a `pending_deletes` outbox, `mv` is a single transaction and now moves a directory's children, readers follow a chunk that a reseal has moved, and `recover` skips operations whose owning process is still alive.
+- Recovery: a killed put's chunks are cleaned up, including sealed chunks, which are found by recomputing their correlation tag across every key version, across RAID pools, and from the encrypted index's chunk log. `picard gc` (and the `picard_gc` MCP tool) is the backstop for chunks that no file references, and reports without deleting unless asked.
+- RAID: RAID 5 redesigned to be self-describing with no in-process state, and pool members of the same adapter type are now told apart so reads and deletes reach the right member.
 
 ### Fixed
-- Windows registry adapter test (`test_windows_registry_adapter.py`) no longer permanently replaces `winreg` in `sys.modules`, preventing `dateutil/tz/win` timezone read failures in subsequent tests.
-- `pocketbase_adapter.py`: corrected class name to `PocketBaseAdapter` (was `PocketAdapter`).
-- `test_opcua_variable_adapter.py`: use `monkeypatch.delitem` so adapter module removal is properly restored between tests.
-- `icmp_inflight_adapter.py`: test fixture now reloads the module after mocking scapy so `_SCAPY_OK` is evaluated correctly.
-- Various asyncio event loop contamination fixes (`asyncio.run` replaces `new_event_loop/run_until_complete/close` pattern in 7 test files).
+- Windows registry adapter test (`test_windows_registry_adapter.py`) no longer permanently replaces `winreg` in `sys.modules`, which had caused `dateutil/tz/win` timezone read failures in later tests.
+- `pocketbase_adapter.py`: corrected the class name to `PocketBaseAdapter` (was `PocketAdapter`).
+- `test_opcua_variable_adapter.py`: use `monkeypatch.delitem` so the adapter module is restored between tests.
+- `icmp_inflight_adapter.py`: the test fixture reloads the module after mocking scapy so `_SCAPY_OK` is evaluated correctly.
+- Various asyncio event-loop contamination fixes (`asyncio.run` replaces the `new_event_loop/run_until_complete/close` pattern in 7 test files).
 
 ### Changed
-- Adapter count: 290 -> 5,249.
+- Registered adapter count: 505 -> 10,064.
 - Version bumped to 0.5.0.
 
 ---
