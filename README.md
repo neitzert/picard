@@ -25,7 +25,7 @@ Not efficient. Protocol-agnostic.
 
 ### Thousands of new protocol adapters
 
-Fifteen waves of new adapters extend coverage across SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, and hundreds of niche protocols. The tier tables further down show representative adapters; the full catalogue is in [docs/adapters.md](docs/adapters.md).
+Fifteen waves of new adapters extend coverage across SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, and hundreds of niche protocols. The tier tables further down show representative adapters; run `picard adapters` for the full list, and see [docs/adapters.md](docs/adapters.md) for the adapter guide.
 
 ### Real cloud and SaaS implementations
 
@@ -44,7 +44,7 @@ The Tier 3 cloud and SaaS adapters are no longer thin stubs. Over 7,000 now make
 
 ### Security and core hardening
 
-A full SAST pass (bufo, Semgrep, Trivy) and a manual review of the core landed in this release:
+A full SAST pass (Bufo-Hirsutus, Semgrep, Trivy) and a manual review of the core landed in this release:
 
 - **Strict dashboard CSP.** Token-cookie authentication plus Host, Origin, and Sec-Fetch checks, under a per-response nonce Content-Security-Policy that allows nothing inline: no inline scripts, no inline event handlers, and no inline style attributes (`style-src-attr 'none'`). Injected markup can neither run script nor restyle the page.
 - **Backends treated as hostile.** Chunks read back are validated, `reassemble()` trusts only the manifest, XML parsing uses defusedxml, and no service binds to `0.0.0.0` or ships a default secret on a non-loopback host.
@@ -380,7 +380,7 @@ See [docs/mcp.md](docs/mcp.md) for available tools and setup details.
 
 ## Adapters
 
-10,064 adapters in five tiers by authorization and risk level. The tables below highlight representative adapters in each tier; the full list is in [docs/adapters.md](docs/adapters.md).
+10,064 adapters in five tiers by authorization and risk level. The tables below highlight representative adapters in each tier. Run `picard adapters` for the full registered list; [docs/adapters.md](docs/adapters.md) covers the tiers and how to write or generate your own.
 
 Each adapter implements `write_chunk()` and `read_chunk()`. It does not manage encryption or track manifests. It stores bytes and retrieves them. You can generate a new adapter from an API spec, docs page, or RFC with `picard wizard`.
 

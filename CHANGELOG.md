@@ -7,9 +7,13 @@
 - Waves cover SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, cross-domain protocols, and hundreds of niche protocols.
 - `register_adapter` alias in the registry for more flexible plugin registration.
 - Test suite expanded to 22,102 tests across 5,588 files.
+- Adapter wizard: `picard wizard <url>` generates an adapter from an OpenAPI or Swagger spec (parsed directly, no LLM needed), or from a REST documentation page or RFC (via an OpenAI-compatible or Anthropic LLM). Also available in the dashboard, as the `picard_wizard` MCP tool, and as the `adapter-from-spec` skill.
+- Adapter upkeep: adapters carry `_API_DOCS_URL`, `_API_VERSION`, `_LAST_VERIFIED`, `_AUTH_TYPE`, and a content-hash fingerprint of their API docs. `adapter_docs_checker.py` fetches the live docs, strips structural noise, and flags real spec changes; the `picard_adapter_docs_status` MCP tool and the `update-adapter` skill drive verification waves.
+- Over 7,000 Tier 3 cloud and SaaS adapters replaced thin filesystem stubs with real `aiohttp` API calls. They are credential-gated, so their live tests are skipped without an account.
+- Dashboard: a rebuilt Credentials panel with searchable adapters and LLM configuration (OpenAI-compatible, with Grok and Gemini quick-fill and an auto-fetched model list), Tor controls (start and stop, a route-everything toggle, and a server-side file browser for the Tor binary), and config-write and wizard-save endpoints that require the auth token and validate their input.
 
 ### Security and core hardening
-This release folds in a full SAST scan (bufo, Semgrep, Trivy) and a manual review of the core:
+This release folds in a full SAST scan (Bufo-Hirsutus, Semgrep, Trivy) and a manual review of the core:
 - Dashboard: token-cookie authentication, Host, Origin, and Sec-Fetch checks, and a per-response nonce Content-Security-Policy with no `unsafe-inline` anywhere. Scripts and the stylesheet carry the nonce, inline event handlers are gone, and inline style attributes are refused (`style-src-attr 'none'`); dynamic styling goes through generated classes or a `data-css` CSSOM loader.
 - Backends are treated as hostile: chunks read back are validated, `reassemble()` trusts only the manifest, XML parsing uses defusedxml, and no service binds to `0.0.0.0` or ships a default secret on a non-loopback host (`picard/netsafe.py`).
 - Crypto: a per-file Argon2id key (block format v3) with per-block KDF kept as a setting, sealed envelopes that are indistinguishable from random data and record their key version, real key rotation (`rotate-key`) and `reseal`, and a key-ring salt stored in the index so data sealed by one process is readable by the next.

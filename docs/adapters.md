@@ -11,6 +11,24 @@ This guide covers the complete contract, walks through a working example, and gi
 
 ---
 
+## Generating an Adapter Automatically
+
+Before writing one by hand, try the wizard. It produces a complete adapter from an API description:
+
+```bash
+# OpenAPI or Swagger spec: parsed directly, no API key needed
+picard wizard https://api.example.com/openapi.json
+
+# REST docs page or an RFC: needs an OpenAI-compatible or Anthropic LLM
+ANTHROPIC_API_KEY=sk-... picard wizard https://docs.example.com/api
+```
+
+Use `--dry-run` to validate without writing, `--info` to print what was detected, and `-o`/`--name` to control the output path. The same wizard is available in the web dashboard and as the `picard_wizard` MCP tool and the `adapter-from-spec` skill.
+
+Generated adapters carry API-docs metadata (`_API_DOCS_URL`, `_API_VERSION`, `_LAST_VERIFIED`, `_AUTH_TYPE`, and a content-hash fingerprint). `adapter_docs_checker.py` uses the fingerprint to detect when a provider's spec has drifted, and the `update-adapter` skill brings an adapter back in line. The rest of this guide is the manual path, and the reference for reading and fixing generated code.
+
+---
+
 ## Adapter Tiers
 
 Adapters are organized by what authorization they require. Choose the right tier for your use case.
@@ -493,7 +511,7 @@ Requires: `pip install picard-store[browser]` (installs `playwright` and runs `p
 
 ## Agent Notes
 
-If you are an AI agent writing a new PICARD adapter:
+If you are an AI agent writing a new PICARD adapter, first check whether the wizard can do it for you: for an HTTP API with an OpenAPI spec or usable docs, `picard wizard <url>` (see [Generating an Adapter Automatically](#generating-an-adapter-automatically)) gives you a working draft to refine rather than a blank file. When writing one by hand:
 
 1. **Read an existing adapter first.** Pick one in the same category as what you're building. For HTTP APIs: `spotify_adapter.py`. For network protocols: `dns.py`. For browser-mode: `reddit.py`.
 
