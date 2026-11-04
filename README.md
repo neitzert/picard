@@ -19,6 +19,30 @@ Not efficient. Protocol-agnostic.
 
 ---
 
+## New in 0.5.0
+
+**10,064 adapters** -- up from 505. **22,102 tests.** This release multiplies the adapter catalogue roughly twentyfold and folds in a full security and core-hardening review of everything underneath it.
+
+### Thousands of new protocol adapters
+
+Fifteen waves of new adapters extend coverage across SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, and hundreds of niche protocols. The tier tables further down show representative adapters; the full catalogue is in [docs/adapters.md](docs/adapters.md).
+
+### Security and core hardening
+
+A full SAST pass (bufo, Semgrep, Trivy) and a manual review of the core landed in this release:
+
+- **Strict dashboard CSP.** Token-cookie authentication plus Host, Origin, and Sec-Fetch checks, under a per-response nonce Content-Security-Policy that allows nothing inline: no inline scripts, no inline event handlers, and no inline style attributes (`style-src-attr 'none'`). Injected markup can neither run script nor restyle the page.
+- **Backends treated as hostile.** Chunks read back are validated, `reassemble()` trusts only the manifest, XML parsing uses defusedxml, and no service binds to `0.0.0.0` or ships a default secret on a non-loopback host.
+- **Stronger crypto path.** A per-file Argon2id key (block format v3) with per-block KDF kept as a setting, sealed envelopes that are indistinguishable from random data and record their key version, real key rotation (`rotate-key`) and `reseal`, and a key-ring salt stored in the index so data sealed by one process is readable by the next.
+- **Durable encrypted index.** The key is derived once and reused, the journal is checkpointed, a second process is refused via a lock instead of silently overwriting, and every chunk write is mirrored to an encrypted write-ahead log, so a hard kill does not lose the records made since the last flush.
+- **Soft delete.** `rm_mode = purge | tombstone`, `rm --keep-history`, and `trash`, `undelete`, `purge`, and `prune`.
+- **One runtime, one passphrase source.** The CLI, dashboard, MCP server, and WebDAV build the same adapter set and read the passphrase from `PICARD_PASSPHRASE`, then the system keyring, then a prompt. A sealed store refuses to start a background service unattended, and tells you what to run.
+- **MCP parity.** The MCP server exposes the same operations as the CLI and dashboard (26 tools), with `PICARD_MCP_READONLY=1` for agents that should look but not touch.
+- **Concurrency safety.** Writers, deleters, resealers, and recoverers are safe to run at the same time: versions are assigned inside the save transaction, deletes queue orphan chunks in an outbox, `mv` is a single transaction and now moves a directory's children, and `recover` skips operations whose owning process is still alive.
+- **Crash and garbage recovery.** `recover` cleans up a killed put's chunks, including sealed chunks, which it finds by recomputing their correlation tag, across RAID pools and from the index's chunk log. `picard gc` is the backstop for chunks that no file references, reporting by default and deleting only when asked.
+
+---
+
 ## New in 0.4.0
 
 **505 adapters** -- up from 264. 4,159 tests. Five additions in this release:
@@ -170,7 +194,7 @@ changes anything.
 *Storage surface by category, adapter health, and encryption details at a glance.*
 
 ![PICARD adapter registry](docs/img/ui-adapters.png)
-*505 adapters browsable by category, with required parameters and one-click add.*
+*10,064 adapters browsable by category, with required parameters and one-click add.*
 
 ---
 
@@ -340,7 +364,7 @@ See [docs/mcp.md](docs/mcp.md) for available tools and setup details.
 
 ## Adapters
 
-505 adapters in five tiers by authorization and risk level. Full list: [docs/adapters.md](docs/adapters.md).
+10,064 adapters in five tiers by authorization and risk level. The tables below highlight representative adapters in each tier; the full list is in [docs/adapters.md](docs/adapters.md).
 
 Each adapter implements `write_chunk()` and `read_chunk()`. It does not manage encryption or track manifests. It stores bytes and retrieves them.
 
@@ -494,7 +518,7 @@ By using PICARD you accept full responsibility for your actions and their conseq
 
 ## Test Coverage and Contributing
 
-The core cryptographic path, orchestrator, RAID layer (including Reed-Solomon erasure coding), index, and scatter profiles are fully tested (4,159 tests across 505 adapters). Many protocol adapters have unit tests with mocked transports; a significant portion has not been exercised against live infrastructure, particularly browser-automation paths and adapters for exotic protocols (RF, hardware buses, satellite, raw sockets). The Tier 3 cloud/SaaS adapters are validated structurally but not against live APIs.
+The core cryptographic path, orchestrator, RAID layer (including Reed-Solomon erasure coding), index, and scatter profiles are fully tested (22,102 tests across 10,064 adapters). Many protocol adapters have unit tests with mocked transports; a significant portion has not been exercised against live infrastructure, particularly browser-automation paths and adapters for exotic protocols (RF, hardware buses, satellite, raw sockets). The Tier 3 cloud/SaaS adapters are validated structurally but not against live APIs.
 
 **Pull requests are welcomed**, especially for:
 
