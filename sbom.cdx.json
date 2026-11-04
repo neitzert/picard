@@ -884,7 +884,7 @@
       "version": "2.6.1"
     },
     {
-      "bom-ref": "aiohttp==3.10.5",
+      "bom-ref": "aiohttp==3.14.5",
       "description": "Async http client/server framework (asyncio)",
       "externalReferences": [
         {
@@ -918,23 +918,21 @@
           "url": "https://github.com/aio-libs/aiohttp/issues"
         },
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/aio-libs/aiohttp"
         }
       ],
       "licenses": [
         {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Apache Software License"
-          }
+          "acknowledgement": "declared",
+          "expression": "Apache-2.0 AND MIT"
         }
       ],
       "name": "aiohttp",
-      "purl": "pkg:pypi/aiohttp@3.10.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5",
       "type": "library",
-      "version": "3.10.5"
+      "version": "3.14.5"
     },
     {
       "bom-ref": "aioredis==2.0.1",
@@ -4558,7 +4556,7 @@
       "version": "3.3.0"
     },
     {
-      "bom-ref": "grpcio==1.78.0",
+      "bom-ref": "grpcio==1.85.1",
       "description": "HTTP/2-based RPC framework",
       "externalReferences": [
         {
@@ -4591,9 +4589,9 @@
         }
       ],
       "name": "grpcio",
-      "purl": "pkg:pypi/grpcio@1.78.0",
+      "purl": "pkg:pypi/grpcio@1.85.1",
       "type": "library",
-      "version": "1.78.0"
+      "version": "1.85.1"
     },
     {
       "bom-ref": "h11==0.16.0",
@@ -4655,6 +4653,44 @@
       "purl": "pkg:pypi/hf-xet@1.4.2",
       "type": "library",
       "version": "1.4.2"
+    },
+    {
+      "bom-ref": "hpack==4.2.0",
+      "description": "Pure-Python HPACK header encoding",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://python-hyper.org/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Bug Reports",
+          "type": "issue-tracker",
+          "url": "https://github.com/python-hyper/hpack/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/python-hyper/hpack/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/python-hyper/hpack/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "hpack",
+      "purl": "pkg:pypi/hpack@4.2.0",
+      "type": "library",
+      "version": "4.2.0"
     },
     {
       "bom-ref": "html5lib==1.1",
@@ -6386,6 +6422,84 @@
       "version": "5.2.1"
     },
     {
+      "bom-ref": "momento==1.29.1",
+      "description": "SDK for Momento",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://docs.momentohq.com/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/momentohq/client-sdk-python"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://gomomento.com"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "name": "License :: OSI Approved :: Apache Software License"
+          }
+        }
+      ],
+      "name": "momento",
+      "purl": "pkg:pypi/momento@1.29.1",
+      "type": "library",
+      "version": "1.29.1"
+    },
+    {
+      "bom-ref": "momento-wire-types==0.135.0",
+      "description": "Momento Client Proto Generated Files",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://docs.momentohq.com/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/momentohq/client-protos"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://gomomento.com"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "name": "License :: OSI Approved :: Apache Software License"
+          }
+        }
+      ],
+      "name": "momento-wire-types",
+      "purl": "pkg:pypi/momento-wire-types@0.135.0",
+      "type": "library",
+      "version": "0.135.0"
+    },
+    {
       "bom-ref": "more-itertools==10.8.0",
       "description": "More routines for operating on iterables, beyond itertools",
       "externalReferences": [
@@ -6581,6 +6695,34 @@
       "purl": "pkg:pypi/multiregex@2.0.4",
       "type": "library",
       "version": "2.0.4"
+    },
+    {
+      "bom-ref": "mutagen==1.48.1",
+      "description": "read and write audio tags for many formats",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/quodlibet/mutagen"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://mutagen.readthedocs.io"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "name": "mutagen",
+      "purl": "pkg:pypi/mutagen@1.48.1",
+      "type": "library",
+      "version": "1.48.1"
     },
     {
       "bom-ref": "networkx==3.5",
@@ -9320,6 +9462,44 @@
       "version": "3.2.5"
     },
     {
+      "bom-ref": "pypdf==6.21.4",
+      "description": "A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://pypdf.readthedocs.io/en/latest/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Bug Reports",
+          "type": "issue-tracker",
+          "url": "https://github.com/py-pdf/pypdf/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/py-pdf/pypdf"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://pypdf.readthedocs.io/en/latest/meta/CHANGELOG.html"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "pypdf",
+      "purl": "pkg:pypi/pypdf@6.21.4",
+      "type": "library",
+      "version": "6.21.4"
+    },
+    {
       "bom-ref": "pyphen==0.17.2",
       "description": "Pure Python module to hyphenate text",
       "externalReferences": [
@@ -11710,6 +11890,29 @@
       "version": "0.38.6"
     },
     {
+      "bom-ref": "stem==1.8.2",
+      "description": "Stem is a Python controller library that allows applications to interact with Tor (https://www.torproject.org/).",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://stem.torproject.org/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "name": "stem",
+      "purl": "pkg:pypi/stem@1.8.2",
+      "type": "library",
+      "version": "1.8.2"
+    },
+    {
       "bom-ref": "stevedore==5.6.0",
       "description": "Manage dynamic plugins for Python applications",
       "externalReferences": [
@@ -13755,7 +13958,7 @@
       "version": "4.0.1"
     },
     {
-      "bom-ref": "yarl==1.22.0",
+      "bom-ref": "yarl==1.25.1",
       "description": "Yet another URL library",
       "externalReferences": [
         {
@@ -13805,18 +14008,12 @@
             "acknowledgement": "declared",
             "id": "Apache-2.0"
           }
-        },
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Apache Software License"
-          }
         }
       ],
       "name": "yarl",
-      "purl": "pkg:pypi/yarl@1.22.0",
+      "purl": "pkg:pypi/yarl@1.25.1",
       "type": "library",
-      "version": "1.22.0"
+      "version": "1.25.1"
     },
     {
       "bom-ref": "yt-dlp==2025.9.23",
@@ -14177,9 +14374,11 @@
         "attrs==25.4.0",
         "frozenlist==1.8.0",
         "multidict==6.7.0",
-        "yarl==1.22.0"
+        "propcache==0.4.1",
+        "typing_extensions==4.15.0",
+        "yarl==1.25.1"
       ],
-      "ref": "aiohttp==3.10.5"
+      "ref": "aiohttp==3.14.5"
     },
     {
       "dependsOn": [
@@ -14222,7 +14421,7 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "anyio==4.11.0",
         "boto3==1.35.20",
         "botocore==1.35.99",
@@ -14504,7 +14703,7 @@
         "build==1.3.0",
         "chroma-hnswlib==0.7.6",
         "fastapi==0.115.2",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "httpx==0.28.1",
         "importlib_resources==6.5.2",
         "kubernetes==35.0.0",
@@ -14989,7 +15188,7 @@
     {
       "dependsOn": [
         "Jinja2==3.1.4",
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "numpy==1.26.4",
         "pandas==2.3.2",
         "pyarrow==25.0.0",
@@ -15001,7 +15200,7 @@
         "ruff==0.15.0",
         "tqdm==4.67.1",
         "urllib3==2.5.0",
-        "yarl==1.22.0",
+        "yarl==1.25.1",
         "zstandard==0.25.0"
       ],
       "ref": "fsspec==2025.9.0"
@@ -15035,7 +15234,7 @@
       "dependsOn": [
         "google-auth==2.49.2",
         "googleapis-common-protos==1.72.0",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "importlib_metadata==8.7.0",
         "proto-plus==1.27.1",
         "protobuf==7.35.1",
@@ -15072,9 +15271,9 @@
       "dependsOn": [
         "Flask==2.2.5",
         "PyJWT==2.10.1",
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "cryptography==46.0.4",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "packaging==26.2",
         "pyOpenSSL==25.3.0",
         "pyasn1_modules==0.4.2",
@@ -15088,7 +15287,7 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "anyio==4.11.0",
         "distro==1.9.0",
         "google-auth==2.49.2",
@@ -15107,7 +15306,7 @@
     },
     {
       "dependsOn": [
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "protobuf==7.35.1"
       ],
       "ref": "googleapis-common-protos==1.72.0"
@@ -15123,7 +15322,7 @@
       "dependsOn": [
         "typing_extensions==4.15.0"
       ],
-      "ref": "grpcio==1.78.0"
+      "ref": "grpcio==1.85.1"
     },
     {
       "ref": "h11==0.16.0"
@@ -15133,6 +15332,9 @@
         "pytest==8.3.3"
       ],
       "ref": "hf-xet==1.4.2"
+    },
+    {
+      "ref": "hpack==4.2.0"
     },
     {
       "dependsOn": [
@@ -15182,7 +15384,7 @@
         "Authlib==1.3.1",
         "Jinja2==3.1.4",
         "PyYAML==6.0.3",
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "fastapi==0.115.2",
         "filelock==3.20.0",
         "fsspec==2025.9.0",
@@ -15389,7 +15591,7 @@
         "SQLAlchemy==2.0.35",
         "amqp==5.3.1",
         "boto3==1.35.20",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "msgpack==1.1.1",
         "packaging==26.2",
         "protobuf==7.35.1",
@@ -15616,6 +15818,21 @@
       "ref": "mmh3==5.2.1"
     },
     {
+      "dependsOn": [
+        "grpcio==1.85.1",
+        "protobuf==7.35.1"
+      ],
+      "ref": "momento-wire-types==0.135.0"
+    },
+    {
+      "dependsOn": [
+        "PyJWT==2.10.1",
+        "grpcio==1.85.1",
+        "momento-wire-types==0.135.0"
+      ],
+      "ref": "momento==1.29.1"
+    },
+    {
       "ref": "more-itertools==10.8.0"
     },
     {
@@ -15646,6 +15863,9 @@
         "pyahocorasick==2.3.1"
       ],
       "ref": "multiregex==2.0.4"
+    },
+    {
+      "ref": "mutagen==1.48.1"
     },
     {
       "dependsOn": [
@@ -15796,7 +16016,7 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "anyio==4.11.0",
         "distro==1.9.0",
         "httpx==0.28.1",
@@ -15845,7 +16065,7 @@
     {
       "dependsOn": [
         "googleapis-common-protos==1.72.0",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "opentelemetry-api==1.41.0",
         "opentelemetry-exporter-otlp-proto-common==1.41.0",
         "opentelemetry-proto==1.41.0",
@@ -16027,7 +16247,7 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "argon2-cffi==25.1.0",
         "asyncpg==0.31.0",
         "boto3==1.35.20",
@@ -16045,6 +16265,7 @@
         "redis==5.0.7",
         "refuse==0.0.4",
         "rich==15.0.0",
+        "stem==1.8.2",
         "typer==0.24.1",
         "uvicorn==0.38.0",
         "websockets==15.0.1",
@@ -16387,6 +16608,18 @@
     },
     {
       "dependsOn": [
+        "Brotli==1.1.0",
+        "cryptography==46.0.4",
+        "fonttools==4.60.0",
+        "pillow==10.4.0",
+        "pytest-timeout==2.4.0",
+        "typing_extensions==4.15.0",
+        "wheel==0.48.0"
+      ],
+      "ref": "pypdf==6.21.4"
+    },
+    {
+      "dependsOn": [
         "pytest==8.3.3",
         "ruff==0.15.0"
       ],
@@ -16675,12 +16908,13 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "argon2-cffi==25.1.0",
         "asyncpg==0.31.0",
         "boto3==1.35.20",
         "cheroot==11.1.2",
         "cryptography==46.0.4",
+        "defusedxml==0.7.1",
         "dnspython==2.8.0",
         "fastapi==0.115.2",
         "httpx==0.28.1",
@@ -16693,6 +16927,7 @@
         "redis==5.0.7",
         "refuse==0.0.4",
         "rich==15.0.0",
+        "stem==1.8.2",
         "typer==0.24.1",
         "uvicorn==0.38.0",
         "websockets==15.0.1",
@@ -16946,14 +17181,14 @@
         "Flask==2.2.5",
         "MarkupSafe==3.0.3",
         "SQLAlchemy==2.0.35",
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "anthropic==0.94.1",
         "asyncpg==0.31.0",
         "celery==5.3.6",
         "certifi==2025.8.3",
         "fastapi==0.115.2",
         "google-genai==1.73.0",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "httpcore==1.0.9",
         "httpx==0.28.1",
         "huggingface_hub==0.36.2",
@@ -17098,6 +17333,9 @@
       "ref": "starlette==0.38.6"
     },
     {
+      "ref": "stem==1.8.2"
+    },
+    {
       "ref": "stevedore==5.6.0"
     },
     {
@@ -17191,7 +17429,7 @@
         "Jinja2==3.1.4",
         "PyYAML==6.0.3",
         "accelerate==1.14.0",
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "fsspec==2025.9.0",
         "huggingface_hub==0.36.2",
         "matplotlib==3.10.6",
@@ -17563,9 +17801,9 @@
     },
     {
       "dependsOn": [
-        "aiohttp==3.10.5",
+        "aiohttp==3.14.5",
         "googleapis-common-protos==1.72.0",
-        "grpcio==1.78.0",
+        "grpcio==1.85.1",
         "opentelemetry-exporter-otlp-proto-grpc==1.41.0",
         "opentelemetry-exporter-otlp-proto-http==1.37.0",
         "opentelemetry-sdk==1.41.0",
@@ -17602,7 +17840,7 @@
         "multidict==6.7.0",
         "propcache==0.4.1"
       ],
-      "ref": "yarl==1.22.0"
+      "ref": "yarl==1.25.1"
     },
     {
       "dependsOn": [
@@ -17610,6 +17848,7 @@
         "build==1.3.0",
         "certifi==2025.8.3",
         "cffi==2.0.0",
+        "mutagen==1.48.1",
         "pip==25.0.1",
         "pytest==8.3.3",
         "requests==2.32.3",
@@ -17697,10 +17936,10 @@
         }
       ],
       "name": "picard-store",
-      "type": "library",
-      "version": "0.4.0"
+      "type": "application",
+      "version": "0.5.0"
     },
-    "timestamp": "2026-10-30T01:30:31.807154+00:00",
+    "timestamp": "2026-11-04T09:37:50.243291+00:00",
     "tools": {
       "components": [
         {
@@ -17804,7 +18043,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:80de32b6-82a3-46c7-8e13-0227cb573c16",
+  "serialNumber": "urn:uuid:50145a64-33c3-4f9a-9a9f-2c1a0154012b",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
