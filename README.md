@@ -27,6 +27,21 @@ Not efficient. Protocol-agnostic.
 
 Fifteen waves of new adapters extend coverage across SaaS platforms, DNS providers, cloud infrastructure, IoT and embedded, messaging, blockchain and DeFi, cipher and encoding substrates, file-format steganography, media platforms, developer tools, academic, legal, civic, pharma, manufacturing, AI platforms, security tools, game platforms, analog and physical channels, and hundreds of niche protocols. The tier tables further down show representative adapters; the full catalogue is in [docs/adapters.md](docs/adapters.md).
 
+### Real cloud and SaaS implementations
+
+The Tier 3 cloud and SaaS adapters are no longer thin stubs. Over 7,000 now make real HTTP calls through `aiohttp` against the provider's actual API. They are credential-gated: the matching live tests are skipped unless you supply an account, and without credentials the adapter behaves as before.
+
+### Generate and maintain adapters
+
+- **Adapter wizard.** `picard wizard <url>` generates a working adapter from an OpenAPI or Swagger spec (parsed directly, no LLM needed), or from a REST documentation page or an RFC (via an OpenAI-compatible or Anthropic LLM). It is also in the dashboard, as the `picard_wizard` MCP tool, and as the `adapter-from-spec` skill.
+- **Keeping adapters current.** Adapters now carry `_API_DOCS_URL`, `_API_VERSION`, `_LAST_VERIFIED`, `_AUTH_TYPE`, and a content-hash fingerprint of their API docs. `adapter_docs_checker.py` fetches the live docs, strips structural noise so nav and footer edits do not flip the hash, and flags real spec changes; the `picard_adapter_docs_status` MCP tool and the `update-adapter` skill drive verification waves.
+
+### Dashboard
+
+- A rebuilt Credentials panel with searchable adapters and an LLM configuration (OpenAI-compatible, with Grok and Gemini quick-fill and an auto-fetched model list) that feeds the wizard.
+- Tor controls in the Settings and Credentials panels: start and stop the Tor process, route every adapter through Tor with one toggle, and choose the Tor binary with a server-side file browser.
+- Dashboard hardening: the config-write and wizard-save endpoints require the auth token and validate their input.
+
 ### Security and core hardening
 
 A full SAST pass (bufo, Semgrep, Trivy) and a manual review of the core landed in this release:
@@ -311,6 +326,7 @@ min_adapters = 4
 | `picard web` | Web dashboard at port 8471 (dark/light, drag-and-drop, adapter health) |
 | `picard scatter-report` | Storage surface map across configured adapters |
 | `picard adapters` | List all registered adapters and their profiles |
+| `picard wizard <url>` | Generate an adapter from an OpenAPI/Swagger spec, REST docs page, or RFC |
 | `picard profiles` | List scatter profiles |
 | `picard recover` | Journal crash recovery (deletes chunks left by an interrupted put) |
 | `picard recover [--force]` | Clean up after interrupted writes and retry deletions that failed; safe while other writes run |
@@ -366,7 +382,7 @@ See [docs/mcp.md](docs/mcp.md) for available tools and setup details.
 
 10,064 adapters in five tiers by authorization and risk level. The tables below highlight representative adapters in each tier; the full list is in [docs/adapters.md](docs/adapters.md).
 
-Each adapter implements `write_chunk()` and `read_chunk()`. It does not manage encryption or track manifests. It stores bytes and retrieves them.
+Each adapter implements `write_chunk()` and `read_chunk()`. It does not manage encryption or track manifests. It stores bytes and retrieves them. You can generate a new adapter from an API spec, docs page, or RFC with `picard wizard`.
 
 ---
 
@@ -485,7 +501,7 @@ PICARD is not magic, perhaps poetic. It is certainly not efficient, will not be 
 - **Best for small, critical datasets** -- a few MB to low GB. Larger files compound retrieval slowness and chunk-loss risk.
 - **Adapters age.** As protocols evolve or get patched, adapters may need updates.
 - **Invisible to standard monitoring.** Chunks are opaque to conventional storage tools.
-- **API adapters are stubs.** The Tier 3 cloud/SaaS adapters require credentials and working accounts. Many have not been tested against live infrastructure.
+- **Cloud and SaaS adapters need accounts.** The Tier 3 adapters now make real API calls, but they require valid credentials, and their live tests are skipped without them, so a given adapter may not have been exercised against the live service.
 
 If you need uptime guarantees, deterministic performance, or expect everything to work without tinkering, this is not for you.
 
@@ -518,7 +534,7 @@ By using PICARD you accept full responsibility for your actions and their conseq
 
 ## Test Coverage and Contributing
 
-The core cryptographic path, orchestrator, RAID layer (including Reed-Solomon erasure coding), index, and scatter profiles are fully tested (22,102 tests across 10,064 adapters). Many protocol adapters have unit tests with mocked transports; a significant portion has not been exercised against live infrastructure, particularly browser-automation paths and adapters for exotic protocols (RF, hardware buses, satellite, raw sockets). The Tier 3 cloud/SaaS adapters are validated structurally but not against live APIs.
+The core cryptographic path, orchestrator, RAID layer (including Reed-Solomon erasure coding), index, and scatter profiles are fully tested (22,102 tests across 10,064 adapters). Many protocol adapters have unit tests with mocked transports; a significant portion has not been exercised against live infrastructure, particularly browser-automation paths and adapters for exotic protocols (RF, hardware buses, satellite, raw sockets). The Tier 3 cloud and SaaS adapters make real `aiohttp` API calls and are validated structurally and against mocked transports; their live-service tests are credential-gated and skipped without accounts.
 
 **Pull requests are welcomed**, especially for:
 
