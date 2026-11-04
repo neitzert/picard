@@ -24,12 +24,8 @@ env/
 *.swo
 *~
 
-# Claude Code -- ignore personal settings, track project config and skills
-# Use .claude/* (not .claude/) so negation exceptions can re-include files
-.claude/*
-!.claude/CLAUDE.md
-!.claude/skills/
-!.claude/skills/*.md
+# Local agent and editor config, not published
+.claude/
 
 # Testing / Coverage
 .coverage

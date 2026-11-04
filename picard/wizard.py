@@ -61,7 +61,7 @@ def llm_config() -> tuple[str, str, str]:
     return url, key, model
 
 # --------------------------------------------------------------------------- #
-# System prompt used when calling Claude for non-OpenAPI specs                #
+# System prompt used when calling the LLM for non-OpenAPI specs               #
 # --------------------------------------------------------------------------- #
 
 _SYSTEM_PROMPT = textwrap.dedent("""
@@ -548,7 +548,7 @@ def generate_from_openapi(url: str, text: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Claude-assisted generation (HTML / RFC)                                     #
+# LLM-assisted generation (HTML / RFC)                                        #
 # --------------------------------------------------------------------------- #
 
 def _strip_html(text: str) -> str:
@@ -615,7 +615,7 @@ async def generate_via_llm(url: str, text: str, spec_type: str) -> str:
 
 
 def _extract_code_block(text: str) -> str:
-    """Extract the first Python code block from a Claude response."""
+    """Extract the first Python code block from an LLM response."""
     # ```python ... ```
     m = re.search(r"```python\s*\n(.*?)```", text, re.S)
     if m:
@@ -624,7 +624,7 @@ def _extract_code_block(text: str) -> str:
     m = re.search(r"```\s*\n(.*?)```", text, re.S)
     if m:
         return m.group(1)
-    # No fences -- return the whole thing (Claude sometimes outputs bare code)
+    # No fences -- return the whole thing (the model sometimes outputs bare code)
     return text.strip()
 
 

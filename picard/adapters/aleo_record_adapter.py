@@ -50,7 +50,7 @@ class AleoRecordAdapter(Adapter):
         return AdapterProfile(
             name=_NAME,
             max_chunk_bytes=self._max,
-            persistent=True,
+            persistent=False,  # in-process only: not durable across a restart
             ordered=False,
             rate_limit_per_min=5,
             tags={

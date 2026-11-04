@@ -47,7 +47,7 @@ class ParticleVariableAdapter(Adapter):
         return AdapterProfile(
             name=_NAME,
             max_chunk_bytes=622,
-            persistent=True,
+            persistent=False,  # in-process only: not durable across a restart
             ordered=False,
             tags={"substrate": "particle-function", "iot": "embedded"},
         )

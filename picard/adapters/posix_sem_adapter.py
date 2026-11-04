@@ -47,7 +47,7 @@ class PosixSemAdapter(Adapter):
         return AdapterProfile(
             name=_NAME,
             max_chunk_bytes=65536,
-            persistent=True,
+            persistent=False,  # in-process only: not durable across a restart
             ordered=False,
             tags={"requires": "Linux", "substrate": "posix-named-semaphore"},
         )
